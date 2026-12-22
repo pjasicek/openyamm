@@ -29,6 +29,121 @@
 
 namespace OpenYAMM::Game
 {
+uint32_t evtDamageTypeFromCombatDamageType(CombatDamageType damageType)
+{
+    switch (damageType)
+    {
+        case CombatDamageType::Fire: return 0;
+        case CombatDamageType::Air: return 1;
+        case CombatDamageType::Water: return 2;
+        case CombatDamageType::Earth: return 3;
+        case CombatDamageType::Physical: return 4;
+        case CombatDamageType::Irresistible: return 5;
+        case CombatDamageType::Spirit: return 6;
+        case CombatDamageType::Mind: return 7;
+        case CombatDamageType::Body: return 8;
+        case CombatDamageType::Light: return 9;
+        case CombatDamageType::Dark: return 10;
+        case CombatDamageType::Energy: return 12;
+        case CombatDamageType::Arcane: return 13;
+        default: return 4;
+    }
+}
+
+void IGameplayWorldRuntime::dispatchModEvent(ModGameplayEvent &event)
+{
+    EventRuntimeState *pState = eventRuntimeState();
+    if (pState == nullptr)
+    {
+        return;
+    }
+    auto outer = std::move(pState->activeHookContext);
+    EventRuntimeState::ActiveHookContext &context = pState->activeHookContext.emplace();
+    context.kind = EventRuntimeHookKind::ModGameplay;
+    context.gameplay = event;
+    executeEventHooks(context.kind);
+    event.amount = context.damageOverride.value_or(event.amount);
+    pState->activeHookContext = std::move(outer);
+}
+
+void IGameplayWorldRuntime::dispatchPendingModEvents()
+{
+    if (observes(ModHook::EquipmentChanged) && party() != nullptr)
+    {
+        for (const Party::EquipmentChange &change : party()->takeEquipmentChanges())
+        {
+            ModGameplayEvent event = {};
+            event.hook = ModHook::EquipmentChanged;
+            event.member = change.member;
+            event.slot = change.slot;
+            event.previousItem = change.previousItem;
+            event.item = change.item;
+            dispatchModEvent(event);
+        }
+    }
+    if (observes(ModHook::DamageApplied) || observes(ModHook::SpellCast))
+    {
+        EventRuntimeState *pState = eventRuntimeState();
+        if (pState != nullptr && !pState->pendingModEvents.empty())
+        {
+            std::vector<ModGameplayEvent> events;
+            events.swap(pState->pendingModEvents);
+            for (ModGameplayEvent &event : events)
+            {
+                dispatchModEvent(event);
+            }
+            if (pState->pendingModEvents.empty())
+            {
+                events.clear();
+                events.swap(pState->pendingModEvents);
+            }
+        }
+    }
+}
+
+void IGameplayWorldRuntime::modifyDamage(ModGameplayEvent &event, int &amount)
+{
+    event.originalAmount = event.amount = amount;
+    if (observes(ModHook::Damage))
+    {
+        dispatchModEvent(event);
+        amount = event.amount;
+    }
+}
+
+void IGameplayWorldRuntime::modifyPartyHit(ModGameplayEvent &event, const PartyDamageSource &source,
+    size_t actor, int monster, bool critical, int hp, int &amount)
+{
+    if (source.pResolved == nullptr || party() == nullptr || source.member >= party()->members().size()
+        || monster <= 0 || amount <= 0)
+    {
+        return;
+    }
+    event.byParty = true;
+    event.member = uint32_t(source.member);
+    event.spellId = source.spellId;
+    event.weaponItemId = source.weapon;
+    event.ranged = source.ranged;
+    event.actor = uint32_t(actor);
+    event.monster = uint32_t(monster);
+    event.critical = critical;
+    event.hpBefore = hp;
+    event.damageType = evtDamageTypeFromCombatDamageType(source.type);
+    modifyDamage(event, amount);
+    *source.pResolved = amount;
+}
+
+void IGameplayWorldRuntime::finishDamage(ModGameplayEvent &event, int hp, bool killed)
+{
+    if (event.originalAmount > 0 && observes(ModHook::DamageApplied) && eventRuntimeState() != nullptr)
+    {
+        event.hook = ModHook::DamageApplied;
+        event.hpAfter = hp;
+        event.killed = killed;
+        eventRuntimeState()->pendingModEvents.push_back(event);
+    }
+}
+
 namespace
 {
 constexpr uint32_t KillSpeechChancePercent = 20;
@@ -638,6 +753,33 @@ void playPersonalShieldSound(
         pMonsterTable != nullptr ? pMonsterTable->shields().findSound(soundName) : nullptr;
     request.fallbackSoundName = pSound != nullptr ? pSound->fallback : std::string();
     pEventRuntimeState->pendingSounds.push_back(std::move(request));
+}
+
+bool applyMemberHit(const GameplayCombatController::PendingCombatEventContext &context,
+    const GameplayCombatController::CombatEvent &event, const std::optional<GameplayCombatActorInfo> &actor,
+    size_t index, int &amount, bool allowUnconscious)
+{
+    IGameplayWorldRuntime *pWorld = context.pWorldRuntime;
+    if (pWorld == nullptr || !pWorld->observesDamage() || !actor || actor->pet || actor->monsterId <= 0
+        || event.deathBlast || amount <= 0 || index >= context.party.members().size())
+    {
+        return context.party.applyDamageToMember(index, amount, "", allowUnconscious);
+    }
+
+    const Character &member = context.party.members()[index];
+    ModGameplayEvent hit = {};
+    hit.actor = actor->actorIndex;
+    hit.monster = actor->monsterId;
+    hit.member = uint32_t(index);
+    hit.spellId = uint32_t(std::max(0, event.spellId));
+    hit.damageType = evtDamageTypeFromCombatDamageType(event.damageType);
+    hit.ranged = event.type != GameplayCombatController::CombatEventType::MonsterMeleeImpact;
+    hit.hpBefore = member.health;
+    const bool dead = member.conditions.test(size_t(CharacterCondition::Dead));
+    pWorld->modifyDamage(hit, amount);
+    const bool applied = context.party.applyDamageToMember(index, amount, "", allowUnconscious);
+    pWorld->finishDamage(hit, member.health, !dead && member.conditions.test(size_t(CharacterCondition::Dead)));
+    return applied;
 }
 
 // The member's personal shield takes the hit first (Physical and Energy; every school at Shield Tech Master); what
@@ -2433,12 +2575,12 @@ void GameplayCombatController::handlePendingCombatEvents(
                 specialAttackMembers.push_back(memberIndex);
 
                 const int shieldedDamage = personalShieldPassedDamage(context, event, sourceActor, memberIndex);
-                const int adjustedDamage = shieldedDamage > 0
+                int adjustedDamage = shieldedDamage > 0
                     ? adjustedIncomingDamageForMember(
                         context, event, sourceActor, *pMember, memberIndex, isPhysicalProjectile, shieldedDamage)
                     : 0;
                 context.party.setIncomingDamageSource(monsterHitKind(event), damageCause);
-                const bool applied = context.party.applyDamageToMember(memberIndex, adjustedDamage, "", true);
+                const bool applied = applyMemberHit(context, event, sourceActor, memberIndex, adjustedDamage, true);
                 damagedParty = applied || damagedParty;
 
                 GAMEPLAY_COMBAT_TRACE_BLOCK(
@@ -2514,7 +2656,7 @@ void GameplayCombatController::handlePendingCombatEvents(
             const int shieldedDamage = pTargetMember != nullptr && targetMemberIndex && !evaded
                 ? personalShieldPassedDamage(context, event, sourceActor, *targetMemberIndex)
                 : event.damage;
-            const int adjustedDamage =
+            int adjustedDamage =
                 pTargetMember != nullptr && targetMemberIndex
                     ? (shieldedDamage > 0
                         ? adjustedIncomingDamageForMember(
@@ -2535,7 +2677,7 @@ void GameplayCombatController::handlePendingCombatEvents(
             }
 
             damagedParty = targetMemberIndex
-                ? (!evaded && context.party.applyDamageToMember(*targetMemberIndex, adjustedDamage, ""))
+                ? (!evaded && applyMemberHit(context, event, sourceActor, *targetMemberIndex, adjustedDamage, false))
                 : false;
 
             if (!evaded)

@@ -197,6 +197,8 @@ inline constexpr const char *LuaApi = "lua_api";
 inline constexpr const char *LuaFeature = "lua_feature";
 // {mod}: its numbers clash with those of another mod that is on before it.
 inline constexpr const char *IdClash = "id_clash";
+// {mod}: it replaces an event that mod, on before it, replaces too (mod.yml replaces_events).
+inline constexpr const char *EventClash = "event_clash";
 // {owner}: its numbers lie in a block the game keeps (a world, a ruleset or a layer).
 inline constexpr const char *IdReserved = "id_reserved";
 // Its numbers do not fit this game (outside what a lookup can hold, outside its own ranges).
@@ -340,6 +342,8 @@ struct ContentModSaveRecord
 {
     std::vector<SavedContentMod> mods;
     std::vector<ContentIdAssignment> assignments;
+    // Fixed records use the owning mod id as key. Absent before save version 238.
+    std::vector<ContentIdAssignment> owners;
 
     bool operator==(const ContentModSaveRecord &other) const = default;
 };
@@ -359,7 +363,10 @@ std::string contentModSaveRecordProblem(const ContentModSaveRecord &record);
 // or reorder. A save from before content mods records none, and continues while none is on. The numbers bound to
 // symbolic records must be the same too: no game assigns any yet (assignContentIds is not called), so a save that
 // carries some was not written by this game and is refused.
-std::string contentModSaveMismatch(const ContentModSaveRecord &saved, const ContentModSaveRecord &current);
+bool contentModUpgradeAvailable(const std::vector<SavedContentMod> &saved,
+    const std::vector<SavedContentMod> &current, const std::vector<ContentModManifest> &mounted);
+std::string contentModSaveMismatch(const ContentModSaveRecord &saved, const ContentModSaveRecord &current,
+    const std::vector<ContentModManifest> &approved = {});
 
 // How one mod of a save compares with the mods that are on now, for the Load screen and the player's refusal text.
 enum class SavedContentModStatus

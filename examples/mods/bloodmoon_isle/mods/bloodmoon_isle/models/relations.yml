@@ -1,0 +1,10 @@
+# Whom the ghouls notice, and from how far (docs/ENERGY_SHIELDS_AND_RELATIONS.md), on Evenmorn Island: once the pact is
+# broken (QBit 140002) they only notice a party that comes close. On the mod's own two maps the `relations` rows of
+# their Map Studio projects win over this file, and there the ghouls notice the party from afar.
+schema: openyamm.monsterRelations.v1
+factions:
+  bloodmoon_ghouls: {monsters: [20401-20403]}
+relations:
+  - {from: bloodmoon_ghouls, to: party, relation: medium, until_qbit: 140002}
+  - {from: bloodmoon_ghouls, to: party, relation: close, after_qbit: 140002}
+  - {from: bloodmoon_ghouls, to: bloodmoon_ghouls, relation: friendly}

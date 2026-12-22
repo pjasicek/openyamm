@@ -367,7 +367,9 @@ operations: maps/<stem>.yml}` (or `<stem>.blv`). The grammar is the comment at t
   x.json` (heights, models, decorations, spawns) and
   `$O render assets_dev/worlds/<world>/maps/<map>.odm --assets $A --out x.png`.
   Check the spot in the game: a scenario `press_interact` with a `pose` next to it, as the example below does.
-- Not yet: changing or removing a shipped thing, and anchors relative to a shipped object (no package).
+- What a shipped thing does when the player uses it can change:
+  [Replacing an event](LUA.md#replacing-an-event-of-a-shipped-map).
+- Not yet: moving or removing a shipped thing, and anchors relative to a shipped object (no package).
 
 Examples: `tests/scenarios/mods/fixtures/content_map_additions/fc_ferry/maps/out09.yml` and its scenario
 `tests/scenarios/mods/content_map_additions.yml`; chests, items and spawns on Evenmorn Island and in the Temple of the

@@ -12,6 +12,32 @@
 
 using namespace OpenYAMM::Game;
 
+TEST_CASE("save upgrade routing keeps an external namesake separate and returns only a live party to pause")
+{
+    const auto root = OpenYAMM::Tests::processTempPath("save_route");
+    const auto saves = root / "saves";
+    const auto local = saves / "beach.oysav";
+    const auto external = root / "beach.oysav";
+    GameSaveData save;
+    std::string error;
+    save.mapFileName = "out09.odm";
+    REQUIRE(saveGameDataToPath(local, save, error));
+    save.mapFileName = "out01.odm";
+    REQUIRE(saveGameDataToPath(external, save, error));
+    CHECK(loadMenuSavePath(saves / "." / local.filename(), saves) == local);
+    CHECK(loadMenuSavePath(external, saves) == external);
+    CHECK(loadMenuSavePath({}, saves).empty());
+    REQUIRE(protectSave(external, {}, error, saves));
+    std::string map;
+    bool available = false;
+    CHECK(mostRecentSave(saves, map, available) == local);
+    CHECK(map == "out09.odm");
+    CHECK_FALSE(upgradeReturnsToPause(false, false));
+    CHECK_FALSE(upgradeReturnsToPause(true, true));
+    CHECK(upgradeReturnsToPause(true, false));
+    std::filesystem::remove_all(root);
+}
+
 TEST_CASE("save location labels resolve legacy and canonical map ids")
 {
     MapStatsEntry sorpigal = {};

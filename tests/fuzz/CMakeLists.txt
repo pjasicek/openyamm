@@ -56,6 +56,7 @@ openyamm_add_fuzz_target(openyamm_fuzz_glb FuzzGlb.cpp)
 openyamm_add_fuzz_target(openyamm_fuzz_oytex FuzzOytex.cpp)
 openyamm_add_fuzz_target(openyamm_fuzz_image FuzzImage.cpp)
 openyamm_add_fuzz_target(openyamm_fuzz_wav FuzzWav.cpp)
+openyamm_add_fuzz_target(openyamm_fuzz_ogv FuzzOgv.cpp)
 openyamm_add_fuzz_target(openyamm_fuzz_music FuzzMusic.cpp)
 openyamm_add_fuzz_target(openyamm_fuzz_po FuzzPo.cpp)
 openyamm_add_fuzz_target(openyamm_fuzz_save FuzzSave.cpp)
@@ -65,4 +66,4 @@ add_dependencies(openyamm_fuzz
     openyamm_fuzz_blv openyamm_fuzz_odm openyamm_fuzz_indoor_lighting openyamm_fuzz_outdoor_lighting
     openyamm_fuzz_lamps openyamm_fuzz_landshade openyamm_fuzz_nav openyamm_fuzz_render openyamm_fuzz_scene_indoor
     openyamm_fuzz_scene_outdoor openyamm_fuzz_glb openyamm_fuzz_oytex openyamm_fuzz_image openyamm_fuzz_wav
-    openyamm_fuzz_music openyamm_fuzz_po openyamm_fuzz_save)
+    openyamm_fuzz_ogv openyamm_fuzz_music openyamm_fuzz_po openyamm_fuzz_save)

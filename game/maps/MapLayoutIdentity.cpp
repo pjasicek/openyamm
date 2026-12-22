@@ -1,6 +1,8 @@
 #include "game/maps/MapLayoutIdentity.h"
 
 #include "game/maps/MapIdentity.h"
+#include "game/content/ContentModManifest.h"
+#include "game/content/ContentModMapAdditions.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -46,6 +48,15 @@ public:
         for (const T &value : values)
         {
             add(int64_t(value));
+        }
+    }
+
+    void add(const std::string &text)
+    {
+        add(uint64_t(text.size()));
+        for (unsigned char c : text)
+        {
+            add(uint64_t(c));
         }
     }
 
@@ -102,6 +113,55 @@ void addInitialStateLayout(LayoutHasher &hasher, const std::optional<MapDeltaDat
         hasher.addList(door.sectorIds);
     }
 }
+}
+
+uint64_t contentMapRevision(const std::vector<ContentModManifest> &mods, const std::string &file)
+{
+    LayoutHasher hash(3);
+    bool changed = false;
+    for (const ContentModManifest &mod : mods)
+    {
+        const auto revision = mod.mapStateRevisions.find(file);
+        if (revision != mod.mapStateRevisions.end() && revision->second > 1)
+        {
+            hash.add(mod.id);
+            hash.add(uint64_t(revision->second));
+            changed = true;
+        }
+    }
+    return changed ? hash.identity() : 0;
+}
+
+uint64_t contentMapPlacements(const std::vector<ContentModMapAdditionSet> &sets, uint32_t firstChest)
+{
+    LayoutHasher hash(4);
+    for (const ContentModMapAdditionSet &set : sets)
+    {
+        for (size_t i = 0; i < set.additions.size(); ++i)
+        {
+            const ContentModMapAddition &addition = set.additions[i];
+            if (addition.kind == ContentModMapAdditionAmbientSound)
+            {
+                continue;
+            }
+
+            // Owner and id are also the pickup key. Actor lists in append order identify their relative slots.
+            hash.add(set.mod);
+            hash.add(addition.id);
+            hash.add(addition.kind);
+            hash.add(uint64_t(set.eventIds.at(i)));
+            hash.add(uint64_t(set.groupIds.at(i)));
+            if (addition.kind == ContentModMapAdditionChest)
+            {
+                hash.add(uint64_t(firstChest++));
+            }
+            if (addition.kind == ContentModMapAdditionActor || addition.kind == ContentModMapAdditionSpawn)
+            {
+                hash.addList(set.actorMonsterIds.at(i));
+            }
+        }
+    }
+    return hash.identity();
 }
 
 uint64_t computeIndoorMapLayoutIdentity(const IndoorMapData &map, const std::optional<MapDeltaData> &initialState)

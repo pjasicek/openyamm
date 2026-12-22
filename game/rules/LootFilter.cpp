@@ -1,3 +1,4 @@
+#include "game/content/LootItemTypeNames.h"
 #include "game/rules/LootFilter.h"
 
 #include "engine/Localization.h"
@@ -53,14 +54,7 @@ const char *lootFilterKindName(RulesetLootKind kind)
 
 const char *lootItemTypeName(LootItemType type)
 {
-    constexpr std::array<std::string_view, LootItemTypeCount> Names = {Engine::trNoop("Sword"),
-        Engine::trNoop("Dagger"), Engine::trNoop("Axe"), Engine::trNoop("Spear"), Engine::trNoop("Mace"),
-        Engine::trNoop("Club"), Engine::trNoop("Staff"), Engine::trNoop("Bow"), Engine::trNoop("Throwing"),
-        Engine::trNoop("Leather"), Engine::trNoop("Chain"), Engine::trNoop("Plate"), Engine::trNoop("Shield"),
-        Engine::trNoop("Helm"), Engine::trNoop("Belt"), Engine::trNoop("Cloak"), Engine::trNoop("Gauntlets"),
-        Engine::trNoop("Boots"), Engine::trNoop("Ring"), Engine::trNoop("Amulet"), Engine::trNoop("Wands"),
-        Engine::trNoop("Scrolls"), Engine::trNoop("Potions"), Engine::trNoop("Reagents"), Engine::trNoop("Gems")};
-    return size_t(type) < Names.size() ? Names[size_t(type)].data() : "";
+    return size_t(type) < LootItemTypeNames.size() ? LootItemTypeNames[size_t(type)].data() : "";
 }
 
 std::optional<LootItemType> lootItemType(const std::string &equipStat, const std::string &skillGroup)

@@ -32,6 +32,7 @@ once, under ASan.
 | `_nav`, `_render` | `.nav`, `.render` | mm8 `out07.odm` (`OPENYAMM_FUZZ_ODM`) |
 | `_scene_indoor`, `_scene_outdoor` | `.scene.yml` | the example mod's `bloodmoon.blv`, `bloodmoonisle.odm` |
 | `_glb`, `_oytex`, `_image`, `_wav`, `_po`, `_save` | the file | |
+| `_ogv` | the mod ending's Ogg page, stream header and packet validator | generated 64 × 64 Theora clip, `corpus/ogv/black.ogv` |
 | `_music` | a mod track (MP3 forced: the demuxer, decoder and resampler `MusicStream` runs) | |
 
 Each harness writes the header fields a companion copies from its map (geometry hash, counts, lighting hash) so the

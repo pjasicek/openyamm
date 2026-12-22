@@ -14,3 +14,16 @@
   text: Win a game of Arcomage at the Red Lantern on Bloodmoon Isle, then claim the purse from the barrel outside.
 - number: 140012
   text: You won the Red Lantern wager and collected the moon hunters' purse.
+# Ysolde's shore watch (hand_ins.yml 61009 and 61010; the kill is maps/out09.yml, shore_ghouls).
+- number: 140020
+  text: Clear the ghouls from Evenmorn's south shore for Ysolde, who waits in The Laughing Monk.
+  notes: "Given by Ysolde (topic 61009); taken by her (topic 61010)."
+- number: 140022
+  text: You cleared Evenmorn's south shore, and Ysolde gave you her talisman.
+  notes: "Set by the hand-in of topic 61010."
+- number: 140023
+  text: You killed the horned one that guarded the skull altar.
+  notes: "Set by tables/kill_credits.yml."
+- number: 140024
+  text: The altar on Evenmorn answered you. The Blood Moon's pact is broken for good.
+  notes: "Set by scripts/evenmorn.lua."

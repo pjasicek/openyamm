@@ -1,4 +1,5 @@
 #include "core/Mods.h"
+#include "core/RgbaPng.h"
 #include "core/Schema.h"
 #include "game/content/ContentModManifest.h"
 #include "game/content/ContentModTableCatalog.h"
@@ -75,7 +76,11 @@ TEST_CASE("content mods: the format 2 schema and the game's reader accept the de
     // The table catalogue is the game's: the first change is playable, the design's other tables are not yet.
     REQUIRE(OpenYAMM::Game::findContentModTable("map_stats") != nullptr);
     CHECK(OpenYAMM::Game::findContentModTable("map_stats")->allows(OpenYAMM::Game::ContentModOperation::Patch));
-    CHECK(OpenYAMM::Game::findContentModTable("spells") == nullptr);
+    const auto *pSpells = OpenYAMM::Game::findContentModTable("spells");
+    REQUIRE(pSpells != nullptr);
+    CHECK(pSpells->allows(OpenYAMM::Game::ContentModOperation::Patch));
+    CHECK_FALSE(pSpells->allows(OpenYAMM::Game::ContentModOperation::Append));
+    REQUIRE(OpenYAMM::Game::findContentModTable("item_sets") != nullptr);
 }
 
 TEST_CASE("content mods: the format 2 schema refuses format 1's operations and layout")
@@ -410,6 +415,245 @@ TEST_CASE("content mods: mod check reports collision")
     request.modsRoot.clear();
     REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
     CHECK(report.clean());
+    std::filesystem::remove_all(root);
+}
+
+TEST_CASE("content mods: mod check loads actor behaviours, reads their calls and extracts their lines")
+{
+    const std::filesystem::path root = modScratch("behaviors");
+    const std::filesystem::path mod = root / "mods" / "warded";
+    writeModFile(mod / "mod.yml", "format: 2\nid: warded\nname: Warded\nversion: \"1.0.0\"\napi: \"1.1\"\n"
+        "save_schema: 1\nworlds: [mm7]\nbindings:\n  - {kind: behaviors, file: models/behaviors.yml}\n");
+    writeModFile(mod / "models/behaviors.yml", "schema: openyamm.actorBehaviors.v1\n"
+        "behaviors: {warded/warden: assets/behaviors/warden.lua}\n");
+    const std::string good = "local function shout(self) self:say(\"The ward holds!\") end\n"
+        "return Behavior.define{onStart = function(self, s) shout(self) s.n = math.floor(self:hp()) end}\n";
+    writeModFile(mod / "assets/behaviors/warden.lua", good);
+
+    ModCheckRequest request;
+    request.modFolder = mod;
+    request.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+    ModCheckReport report;
+    std::string error;
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(report.problems.empty(), allLines(report.problems));
+    CHECK_FALSE(anyContains(report.warnings, "warden.lua"));
+
+    std::string pot;
+    std::vector<std::string> warnings;
+    REQUIRE_MESSAGE(contentModPot(mod, OPENYAMM_DEV_ASSETS_DIR, pot, warnings, error), error);
+    CHECK(pot.find("The ward holds!") != std::string::npos);
+
+    writeModFile(mod / "assets/behaviors/warden.lua", "return Behavior.define{onStart = function(self, s)\n"
+        "self:sing()\nself:setSpeed(\"fast\")\nevt.StatusText(\"x\")\nend}\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(anyContains(report.problems, "warden.lua:2: self:sing is no function"), allLines(report.problems));
+    CHECK_MESSAGE(anyContains(report.problems, "warden.lua:3: self:setSpeed: no call form"), allLines(report.problems));
+    CHECK_MESSAGE(anyContains(report.problems, "warden.lua:4: evt is not there"), allLines(report.problems));
+    std::filesystem::remove_all(root);
+}
+
+TEST_CASE("content mods: mod check refuses an event number the shipped map or another script has")
+{
+    const std::filesystem::path root = modScratch("event_clash");
+    const std::filesystem::path mod = root / "mods" / "clash";
+    writeModFile(mod / "mod.yml", "format: 2\nid: clash\nname: Clash\nversion: \"1.0.0\"\napi: \"1.0\"\n"
+        "save_schema: 1\nworlds: [mm7]\nscripts:\n  - {file: events/arena.lua, map: 7d05.blv}\n"
+        "  - {file: events/second.lua, map: 7d05.blv}\n");
+    const auto registers = [&mod](const std::string &file, int eventId)
+    {
+        writeModFile(mod / "events" / file, "local text = \"Leave\"\nRegisterEvent(" + std::to_string(eventId)
+            + ", text, function()\n    evt.StatusText(\"clash\")\nend)\n");
+    };
+    ModCheckRequest request;
+    request.modFolder = mod;
+    request.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+    ModCheckReport report;
+    std::string error;
+
+    // 501 is the Arena's own way out.
+    registers("arena.lua", 501);
+    registers("second.lua", 41001);
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    REQUIRE_MESSAGE(report.problems.size() == 1, allLines(report.problems));
+    CHECK_MESSAGE(report.problems.front().starts_with("events/arena.lua:2: "), report.problems.front());
+    CHECK(anyContains(report.problems, "event 501 is already registered on this map"));
+    CHECK(anyContains(report.problems, "7d05.blv"));
+
+    // Two scripts of the mod itself on one number.
+    registers("arena.lua", 41001);
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    REQUIRE_MESSAGE(report.problems.size() == 1, allLines(report.problems));
+    CHECK(anyContains(report.problems, "events/second.lua:2: "));
+
+    registers("arena.lua", 41002);
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(report.problems.empty(), allLines(report.problems));
+    std::filesystem::remove_all(root);
+}
+
+TEST_CASE("content mods: mod check says what a replaced event of the game did")
+{
+    const std::filesystem::path root = modScratch("event_replacement");
+    const std::filesystem::path mod = root / "mods" / "gatekeeper";
+    const auto writeManifest = [&mod](const std::string &entries)
+    {
+        writeModFile(mod / "mod.yml", "format: 2\nid: gatekeeper\nname: Gatekeeper\nversion: \"1.0.0\"\napi: \"1.1\"\n"
+            "save_schema: 1\nworlds: [mm7]\nscripts:\n  - {file: events/arena.lua, map: 7d05.blv}\n"
+            "replaces_events:\n" + entries);
+    };
+    writeModFile(mod / "events" / "arena.lua", "mod.replaceEvent(501, \"Locked Gate\", function()\n"
+        "    mod.original()\nend)\n");
+    ModCheckRequest request;
+    request.modFolder = mod;
+    request.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+    ModCheckReport report;
+    std::string error;
+
+    writeManifest("  - {map: 7d05.blv, event: 501, reason: The exit is locked}\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(report.problems.empty(), allLines(report.problems));
+    CHECK(anyContains(report.warnings, "event 501 of 7d05.blv (\"Leave the Arena\") does this in the game: leave to "
+        "7out02.odm;"));
+    const auto note = std::ranges::find_if(report.notes,
+        [](const std::string &line) { return line.find("add expect: \"") != std::string::npos; });
+    REQUIRE(note != report.notes.end());
+    const std::string fingerprint = note->substr(note->find("expect: \"") + 9, 8);
+    CHECK(manifestIssues(readFixture(mod / "mod.yml")).empty());
+
+    // The recorded fingerprint says nothing until the event differs from it.
+    writeManifest("  - {map: 7d05.blv, event: 501, reason: The exit is locked, expect: \"" + fingerprint + "\"}\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_FALSE(anyContains(report.warnings, "is not the event the mod was written for"));
+    CHECK_FALSE(anyContains(report.notes, "add expect"));
+    CHECK(manifestIssues(readFixture(mod / "mod.yml")).empty());
+    writeManifest("  - {map: 7d05.blv, event: 501, reason: The exit is locked, expect: \"00000000\"}\n"
+        "  - {map: 7d05.blv, event: 41000, reason: Nothing there}\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK(anyContains(report.warnings, "is not the event the mod was written for"));
+    CHECK(anyContains(report.warnings, "event 41000 of 7d05.blv is replaced by no script"));
+    CHECK(anyContains(report.warnings, "event 41000 of 7d05.blv is no event the map has"));
+    CHECK_MESSAGE(report.problems.empty(), allLines(report.problems));
+
+    // Undeclared: the game leaves the script out, so the check refuses it.
+    writeManifest("  - {map: 7d05.blv, event: 41000, reason: Nothing there}\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK(anyContains(report.problems, "event 501 of 7d05.blv is not in mod.yml replaces_events"));
+    std::filesystem::remove_all(root);
+}
+
+TEST_CASE("content mods: mod check runs the scripts beside the events the game generates and each ruleset's")
+{
+    const std::filesystem::path root = modScratch("generated_events");
+    const std::filesystem::path mod = root / "mods" / "clasher";
+    const std::string head = "format: 2\nid: clasher\nname: Clasher\nversion: \"1.0.0\"\napi: \"1.1\"\n"
+        "save_schema: 1\nworlds: [mm7]\n";
+    ModCheckRequest request;
+    request.modFolder = mod;
+    request.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+    ModCheckReport report;
+    std::string error;
+
+    // A topic that answers from its table, and the same topic in a script.
+    writeModFile(mod / "mod.yml", head + "idRanges:\n  npc_topics: {begin: 61101, end: 61101}\n"
+        "  npc_texts: {begin: 61101, end: 61101}\ntables:\n  - {table: npc_topics, append: tables/topics.yml}\n"
+        "  - {table: npc_texts, append: tables/texts.yml}\nscripts: [events/topics.lua]\n");
+    writeModFile(mod / "tables" / "topics.yml", "- {number: 61101, title: The tide, text: 61101}\n");
+    writeModFile(mod / "tables" / "texts.yml", "- {number: 61101, text: It turns.}\n");
+    writeModFile(mod / "events" / "topics.lua", "RegisterGlobalEvent(61101, 'The tide', function() end)\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(anyContains(report.problems, "event 61101 is already registered"), allLines(report.problems));
+
+    // A chest added to a shipped map takes the first number of the band.
+    writeModFile(mod / "mod.yml", head + "maps:\n  - {world: mm7, file: out09.odm, kind: overlay, operations: maps/out09.yml}\n"
+        "scripts:\n  - {file: events/isle.lua, map: out09.odm}\n");
+    writeModFile(mod / "maps" / "out09.yml", "- add: chest\n  id: cache\n  at: [8650, -3400]\n"
+        "  decoration: bag01\n  items: [1]\n");
+    writeModFile(mod / "events" / "isle.lua", "RegisterEvent(62000, 'Mine', function() end)\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(anyContains(report.problems, "event 62000 is already registered"), allLines(report.problems));
+
+    // A number only MAW's script of the map has; a map there is none of.
+    writeModFile(mod / "mod.yml", head + "scripts:\n  - {file: events/isle.lua, map: 7d06.blv}\n"
+        "  - {file: events/gone.lua, map: nosuch.blv}\n");
+    writeModFile(mod / "events" / "isle.lua", "RegisterEvent(60001, 'Mine', function() end)\n");
+    writeModFile(mod / "events" / "gone.lua", "RegisterEvent(60001, 'Mine', function() end)\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(anyContains(report.problems, "under the ruleset maw"), allLines(report.problems));
+    CHECK(anyContains(report.problems, "a script runs on nosuch.blv, which is no map"));
+
+    // Declared, and no script on that map at all.
+    writeModFile(mod / "mod.yml", head + "replaces_events:\n  - {map: 7d05.blv, event: 501, reason: Nothing}\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK(anyContains(report.warnings, "event 501 of 7d05.blv is replaced by no script"));
+    CHECK_FALSE(anyContains(report.warnings, "does this in the game"));
+    std::filesystem::remove_all(root);
+}
+
+TEST_CASE("content mods: mod check names what a script asks of mod.yml that is not there")
+{
+    const std::filesystem::path root = modScratch("script_names");
+    const std::filesystem::path mod = root / "mods" / "namer";
+    const auto writeManifest = [&mod](const std::string &api, const std::string &more)
+    {
+        writeModFile(mod / "mod.yml", "format: 2\nid: namer\nname: Namer\nversion: \"1.0.0\"\napi: \"" + api
+            + "\"\nsave_schema: 1\nworlds: [mm7]\nidRanges:\n  qbits: {begin: 140900, end: 140901}\n"
+            "scripts: [events/names.lua]\naliases: {qbits: {seal: 140900}}\n" + more);
+    };
+    ModCheckRequest request;
+    request.modFolder = mod;
+    request.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+    ModCheckReport report;
+    std::string error;
+    writeModFile(mod / "events" / "names.lua", "mod.on(\"map_enter\", {cause = \"travel\"}, function(e)\n"
+        "    if mod.setting(\"hint\") == 1 then evt.SetQuestBit(mod.qbit(\"seal\")) end\nend)\n");
+    writeManifest("1.1", "settings:\n  - {id: hint, name: Hint, type: toggle, default: 1}\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(report.problems.empty(), allLines(report.problems));
+
+    writeModFile(mod / "events" / "names.lua", "mod.on(\"map_enter\", {caus = \"travel\"}, function(e)\n"
+        "    if mod.setting(\"hynt\") == 1 then evt.SetQuestBit(mod.qbit(\"seel\")) end\n"
+        "    mod.ending(\"dawn\")\nend)\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK(anyContains(report.problems, "events/names.lua:1: mod.on: map_enter has no field 'caus'"));
+    CHECK(anyContains(report.problems, "events/names.lua:2: mod.yml settings has no 'hynt'"));
+    CHECK(anyContains(report.problems, "events/names.lua:2: mod.yml aliases has no qbits named 'seel'"));
+    CHECK(anyContains(report.problems, "events/names.lua:3: mod.yml endings has no 'dawn'"));
+
+    // v3.28 has api 1.0 and neither of these.
+    writeModFile(mod / "events" / "names.lua", "mod.modify(\"damage\", {}, function(hit) return hit.amount end)\n"
+        "mod.on(\"spell_cast\", {}, function(e) end)\n");
+    writeManifest("1.0", "");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK(anyContains(report.problems, "mod.modify needs api: \"1.1\""));
+    CHECK(anyContains(report.problems, "mod.on(\"spell_cast\") needs api: \"1.1\""));
+    std::filesystem::remove_all(root);
+}
+
+TEST_CASE("content mods: mod check refuses corrupt ending artwork")
+{
+    const std::filesystem::path root = modScratch("ending");
+    const std::filesystem::path example = exampleModCopy(root / "mods");
+    // One more ending, beside the example's own.
+    std::string manifest = readFixture(example / "mod.yml");
+    const std::string endings = "\nendings:\n";
+    const size_t list = manifest.find(endings);
+    REQUIRE(list != std::string::npos);
+    manifest.insert(list + endings.size(), "  - {id: dawn, headline: Dawn, text: Victory}\n");
+    writeModFile(example / "mod.yml", manifest);
+    const std::vector<uint8_t> bytes = encodeRgbaPng(1, 1, {0, 0, 0, 255});
+    const std::string png(bytes.begin(), bytes.end());
+    writeModFile(example / "assets/endings/dawn.png", png.substr(0, 33));
+    ModCheckRequest request;
+    request.modFolder = example;
+    request.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+    ModCheckReport report;
+    std::string error;
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(anyContains(report.problems, "assets/endings/dawn.png needs"), allLines(report.problems));
+    writeModFile(example / "assets/endings/dawn.png", png);
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(report.clean(), allLines(report.problems));
     std::filesystem::remove_all(root);
 }
 

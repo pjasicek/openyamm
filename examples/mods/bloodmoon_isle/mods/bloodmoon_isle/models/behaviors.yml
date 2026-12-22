@@ -1,0 +1,5 @@
+# The mod's own actor scripts (docs/modding/MONSTERS.md, "Behaviours"). No `monsters:` here: every Revenant is monster
+# 20403, and only Abbot Corvin gets this one, from scripts/revenant.lua (evt.SetActorBehavior).
+schema: openyamm.actorBehaviors.v1
+behaviors:
+  bloodmoon_isle/corvin: assets/behaviors/corvin.lua

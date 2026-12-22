@@ -607,38 +607,38 @@ end)
 
 RegisterEvent(457, "Fire the Cannon !", function()
     evt.CastSpell(6, 1, 2, 8704, 2000, 686, 8704, 1965, 686) -- Fireball
-    evt.CastSpell(136, 1, 2, 8704, 1950, 686, 8704, -2592, 686)
+    evt.CastSpell(136, 1, 2, 8704, 1950, 686, 8704, -2592, 686) -- Cannonball
 end, "Fire the Cannon !")
 
 RegisterEvent(458, "Fire the Cannon !", function()
     evt.CastSpell(6, 1, 2, 15872, 1500, 686, 15872, -1000, 686) -- Fireball
-    evt.CastSpell(136, 1, 2, 15872, 1440, 686, 15872, -3100, 686)
+    evt.CastSpell(136, 1, 2, 15872, 1440, 686, 15872, -3100, 686) -- Cannonball
 end, "Fire the Cannon !")
 
 RegisterEvent(459, "Fire the Cannon !", function()
     evt.CastSpell(6, 1, 2, 18400, 3584, 652, 18522, 3584, 652) -- Fireball
-    evt.CastSpell(136, 1, 2, 18522, 3584, 652, 22880, 3584, 100)
+    evt.CastSpell(136, 1, 2, 18522, 3584, 652, 22880, 3584, 100) -- Cannonball
 end, "Fire the Cannon !")
 
 RegisterEvent(460, nil, function()
     if IsQBitSet(QBit(6)) then return end -- Pirate Leader in Dagger Wound Pirate Outpost killed (quest given at Q Bit 5). Ends pirate/lizardman war on Dagger Wound. Shuts off pirate timer.
     if not evt.CheckMonstersKilled(ActorKillCheck.UniqueNameId, 8, 1, true) then -- unique actor 8 "Lizardman Lookout"; at least 1 matching actor defeated
         evt.CastSpell(6, 1, 2, 15872, 1500, 686, 15872, -1000, 686) -- Fireball
-        evt.CastSpell(136, 1, 2, 15872, 1440, 686, 15872, -3100, 100)
+        evt.CastSpell(136, 1, 2, 15872, 1440, 686, 15872, -3100, 100) -- Cannonball
     end
     if evt.CheckMonstersKilled(ActorKillCheck.UniqueNameId, 9, 1, true) then return end -- unique actor 9 "Lizardman Lookout"; at least 1 matching actor defeated
     evt.CastSpell(6, 1, 2, 1536, 16400, 682, 1536, 16480, 682) -- Fireball
-    evt.CastSpell(136, 1, 2, 1536, 16480, 682, 1536, 21528, 100)
+    evt.CastSpell(136, 1, 2, 1536, 16480, 682, 1536, 21528, 100) -- Cannonball
 end)
 
 RegisterEvent(461, "Fire the Cannon !", function()
     evt.CastSpell(6, 1, 2, 1536, 16400, 682, 1536, 16480, 682) -- Fireball
-    evt.CastSpell(136, 1, 2, 1536, 16480, 682, 1536, 21528, 100)
+    evt.CastSpell(136, 1, 2, 1536, 16480, 682, 1536, 21528, 100) -- Cannonball
 end, "Fire the Cannon !")
 
 RegisterEvent(462, "Fire the Cannon !", function()
     evt.CastSpell(6, 1, 2, -520, 15360, 682, -610, 15360, 682) -- Fireball
-    evt.CastSpell(136, 1, 2, -610, 15360, 682, -6320, 15360, 100)
+    evt.CastSpell(136, 1, 2, -610, 15360, 682, -6320, 15360, 100) -- Cannonball
 end, "Fire the Cannon !")
 
 RegisterEvent(463, nil, function()

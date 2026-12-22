@@ -20,6 +20,17 @@ endfunction()
 oymap_reuse_fetched(yaml-cpp)
 oymap_reuse_fetched(bx)
 
+# Decode ending pictures with the PNG decoder bundled with the game's bimg revision.
+oymap_reuse_fetched(bimg)
+FetchContent_Declare(bimg
+    GIT_REPOSITORY https://github.com/bkaradzic/bimg.git
+    GIT_TAG 6c13a0c8a8908243df475dfcab276554458dcd13
+    SOURCE_SUBDIR 3rdparty/lodepng)
+FetchContent_MakeAvailable(bimg)
+add_library(oymap_png STATIC ${bimg_SOURCE_DIR}/3rdparty/lodepng/lodepng.cpp)
+target_include_directories(oymap_png PUBLIC ${bimg_SOURCE_DIR}/3rdparty/lodepng)
+target_compile_definitions(oymap_png PUBLIC LODEPNG_NO_COMPILE_ENCODER LODEPNG_NO_COMPILE_DISK)
+
 # yaml-cpp
 set(YAML_CPP_BUILD_CONTRIB OFF CACHE BOOL "" FORCE)
 set(YAML_CPP_BUILD_TESTS OFF CACHE BOOL "" FORCE)

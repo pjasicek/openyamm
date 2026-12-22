@@ -1,0 +1,10 @@
+# What one piece gives by itself. The ring's Accuracy grows with the wearer: one point for five ranks of Bow, from rank
+# 5, at most 8 (docs/modding/COMBAT.md has the formula).
+- item_id: 14003
+  formula_stat: accuracy
+  formula_source: Bow
+  formula_minimum: 5
+  formula_scale: 1
+  formula_divisor: 5
+  formula_cap: 8
+- {item_id: 14004, body_resistance: 10, luck: 5}

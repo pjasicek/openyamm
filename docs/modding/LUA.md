@@ -21,10 +21,10 @@ and guard the code with `if mod.supports("summons", 1) then ... end`.
 ```yaml
 lua_api:
   version: "1.0"
-  features: {npc_dialogue: 1, map_timers: 1, map_objects: 1, summons: 1}
+  features: {npc_dialogue: 1, map_timers: 1, map_objects: 3, summons: 1}
 ```
 
-These are additive features of Lua API 1.0. Published stable call forms keep their names, arguments
+These are additive features of Lua API 1.x. Published stable call forms keep their names, arguments
 and results across 1.x. New capabilities get their own feature or a higher revision.
 
 | Feature | Calls and ownership |
@@ -32,7 +32,17 @@ and results across 1.x. New capabilities get their own feature or a higher revis
 | `npc_dialogue` | `evt.MoveNPC(npc, house)`, `evt.SpeakNPC(npc)`, `evt.SetNPCGreeting(npc, greeting)` and `evt.SetNPCTopic(npc, slot, topic)` work on NPCs in your `npcs` range or a required mod's. Use an owned `npc_topics` ID or zero to clear a slot (0–5). House and greeting IDs may reference existing rows. House zero removes the NPC from houses. |
 | `map_timers` | `RegisterMapOnLoadEvent` and `RegisterMapTimerEvent` need free event numbers in a map script. `evt.StartTimer(event, delaySeconds)` and `evt.StopTimer(event)` control only your mod's timers on that map. Avoid numbers shared with a global timer. |
 | `map_objects` | On a map **your mod adds**, use `evt.SetMonsterBit(actor, MonsterBits.Invisible, true)` or `evt.SetChestBit(chest, ChestFlag.Trapped, false)` in that map's script or a file bound to it. Indices start at zero. Pass one flag. The other flags are `MonsterBits.Hostile`, `ChestFlag.ItemsPlaced` and `ChestFlag.Opened`. |
+| `map_objects` 2 | On a map **your mod adds**, call `evt.DamageMonstersInBox(group, minX, minY, minZ, maxX, maxY, maxZ, damage)` once at impact. It returns how many actors lost HP. |
+| `map_objects` 3 | `evt.GetMapActorPosition(actor)` returns `x, y, z` of its feet, or nil without such an actor. `evt.IsMapActorHostile(actor)` asks. On a map **your mod adds**, `evt.SetMapActorPosition(actor, x, y, z)` moves it there and makes the point its home. Give a point on the floor. |
+| `behaviors` | On a map **your mod adds**, `evt.SetActorBehavior(actor, "<mod>/<name>")` gives one placed monster a [behaviour of your mod](MONSTERS.md#behaviours-the-mods-own-actor-scripts) and `evt.TriggerActor(actor, message)` sends it a message. |
+| `party` | `evt.PartyMemberKnowsSpell(slot, spell)`, `evt.RulesetInfo()` (use `id` and `soloRun`), `evt.QuestCompleteFeedback()` (sound and sparkle only) and `evt.FaceAnimation(FaceAnimation.ShakeHeadNo)` for the members `evt.ForPlayer` selects. |
 | `summons` | `local placed, actors = evt.SummonMonstersById{monster=1, x=8700, y=-3176, z=32, count=2}` uses a monster row (1–32767). Each monster requested uses one of the handler's 64 queued effects. Check `placed` before using `actors[1]`, a zero-based map actor index. |
+
+For a trap, `evt.DamageMonstersInBox(7, 100, 200, -8, 700, 500, 48, 80)` deals 80 physical damage before
+shields to living, shown members of group 7 whose feet lie within those inclusive bounds. Group 0 matches
+only group 0. A wall inside the box gives no protection, so fit it to the hazard. Use integer coordinates
+and damage of 1–65535. This environmental hit gives no party kill credit and leaves the party untouched.
+Call it from an ordinary map event outside hooks. One call counts once toward the handler's queue limit.
 
 For a summon, `count` is a positive integer (default 1). The position defaults to the origin and
 `radius` to 256. Set `nearActor` to place beside an actor instead. Use `peaceful=true` to prevent
@@ -66,6 +76,76 @@ and sixth arguments are title, hint and initial delay. Pass `nil` for unused tit
 Omit the delay in `evt.StartTimer(5101)` to restart one interval from now. The
 [Evenmorn fixture](../../tests/scenarios/mods/fixtures/content_lua/fl_watch/scripts/evenmorn.lua)
 combines both hooks with a summon. For an arrival's cause use `mod.on("map_enter", ...)`.
+
+### What to call instead of a game script's function
+
+Game scripts use some functions the mod API leaves out. Most have an equivalent.
+
+| In a game script | In a mod |
+|---|---|
+| `evt.Subtract`, `InventoryItem` | `RemoveItem(item)`, `HasItem(item)`, `evt.CheckItemsCount`, `SubtractValue(variable, value)` |
+| `evt.SetMapContextAction` | `contextActions` of `SetMapMetadata`, in the script of a map your mod adds |
+| `RegisterGlobalTimerEvent` | `mod.on("time_of_day", ...)` in a global script, or `RegisterMapTimerEvent` on one map |
+| `RegisterMonsterDamageHook`, `evt.SetHookDamage` | `mod.modify("damage", ...)` and `mod.on("damage_applied", ...)` ([COMBAT.md](COMBAT.md#changing-a-hit)). They cover hits between the party and monsters, not monsters fighting each other. |
+| `RegisterNpcExitHook`, `evt.SetHookBlocked` | None: a mod cannot cancel the game's own behaviour. Use a topic or a QBit check instead of holding the player in a dialogue. |
+
+### Replacing an event of a shipped map
+
+To react after an event of the game, use `mod.on("event_completed", ...)` ([COMBAT.md](COMBAT.md#other-observers-and-queries)).
+To run something before it, only sometimes, or instead of it, replace it (feature `event_replacement: 1`, `api: "1.1"`).
+Declare the event in `mod.yml` with a reason a reviewer and a player can read. The example below also needs an item of
+the mod's own under the alias `letter`:
+
+```yaml
+api: "1.1"
+lua_api: {version: "1.1", features: {event_replacement: 1}}
+aliases: {items: {letter: 14005}}    # an item of your tables/items.yml
+replaces_events:
+  - map: out09.odm
+    event: 452
+    reason: "Evenmorn's altar answers a party that broke the Blood Moon's pact"
+    expect: "af670290"        # optional: from `oymap mod check`, which then says when a game update changed the event
+```
+
+Then register the handler in a script bound to that map. `mod.original()` runs the game's event:
+
+```lua
+mod.replaceEvent(452, nil, function()      -- nil keeps the game's title and hint
+    if HasItem(mod.item("letter")) then
+        evt.StatusText("The altar stays cold.")
+        return                             -- the game's event does not run
+    end
+
+    if mod.original() then                 -- true: it ran to its end
+        evt.StatusText("The altar answers.")
+    end
+end)
+```
+
+- **Find the number** with `oymap flow <map file> --world <world> --assets <root>`, which lists each event with what it
+  does. When the event sets quest bits, gives items or leaves the map, `oymap mod check` lists that: a quest of the
+  game may need it, and it happens only where your handler calls `mod.original()`.
+- **What can be replaced**: an event the player sets off on a map of the game, numbers 1 to 61999. Not one that runs on map
+  load, on leaving, on a timer or as a hook, not an NPC's topic and not another mod's own event. The map keeps the
+  event's chest, quest marker and map door.
+- **Once each time**: `mod.original()` runs the event once each time the handler runs; a second call is an error.
+- **When the game's event asks a question**, `mod.original()` returns false at once. The player's answer goes to the
+  game's event, not to your handler. A question your own handler asks comes back to your handler as usual.
+- **When your handler fails**, it is turned off and the game's event is back from its next use, under your title if you
+  gave one, until the map loads again.
+- **A question of your own** (`evt.AskQuestion`, `evt.AskChoiceWithAnswerSteps`) names an event of the mod: one it
+  registered or replaces, or one of its topics.
+- **Two mods that replace the same event** cannot be on together, unless the later one `requires` the first and names it
+  in its entry (`supersedes: <mod id>`). Its `mod.original()` then runs the first mod's handler.
+
+Example: `scripts/evenmorn.lua` of [Bloodmoon Isle](../../examples/mods/bloodmoon_isle/README.md).
+
+## Combat, event extensions and player options
+
+- [Equipment and combat](COMBAT.md) covers `combat: 1`, `equipment: 1` and `observers: 3`.
+  Use `mod.modify("damage", filter, handler)` for a number and `mod.on` to react after an event.
+- [Player options and endings](OPTIONS_AND_ENDINGS.md) covers `mod.setting` (`settings: 1`) and
+  `mod.ending` (`endings: 1`), including save behavior and asset paths.
 
 ## Where a mod's Lua runs
 
@@ -103,8 +183,13 @@ given; `{T}` a list, `{a: T, b?: T}` a table with those fields, `A|B` either. Ty
   off until the map loads again. The game's own scripts are not checked.
 - **`oymap mod check`** reports, before anyone plays, a name outside the contract (`maps/x.lua:4: GiveItem is not in
   the mod Lua API`) and a call whose argument count or literal arguments fit no form, with the game's own message.
+  It also runs each script's registrations beside the shipped map's own events, as the game does before play, and names
+  an event number that is taken: use a free one, or [replace the shipped event](#replacing-an-event-of-a-shipped-map).
   The game and Studio also check literal NPC numbers against the mod's ranges. With dependencies,
   Studio warns about unresolved ownership and the game checks the required mods' ranges.
+  It also checks literal names against `mod.yml` (`mod.item("x")`, `mod.qbit`, `mod.npc`, `mod.ref`, `mod.setting`,
+  `mod.ending`), the fields of an observer's filter, and that `api` is `"1.1"` for the functions newer than v3.28. It
+  cannot know a name built in play, or a set's name: play every handler once and read the log.
   It knows the kind of a literal (a number, a string, `true`/`false`, `nil`, a table constructor, a `function ...
   end`); any other expression (a variable, `mod.qbit("seal")`, `a + 1`) fits every type and is checked only in play.
   A call whose last argument may stand for several values (another call, `...`) is not counted.

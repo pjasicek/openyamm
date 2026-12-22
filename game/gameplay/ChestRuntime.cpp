@@ -682,7 +682,7 @@ GameplayChestViewState buildMaterializedChestView(
                     const ItemDefinition *pDefinition = pItemTable->get(generatedItem->objectDescriptionId);
                     const FilteredLoot filtered = pDefinition != nullptr
                         ? filterDroppedLoot(*generatedItem, *pDefinition, pParty, pStandardItemEnchantTable,
-                              pSpecialItemEnchantTable)
+                              pSpecialItemEnchantTable, true)
                         : FilteredLoot{};
 
                     if (filtered.verdict == LootFilterVerdict::Gold)

@@ -3,6 +3,7 @@
 #include "core/Json.h"
 
 #include "engine/scripting/LuaStateOwner.h"
+#include "engine/update/Sha256.h"
 #include "game/events/ModLuaSandbox.h"
 
 #include <lua.hpp>
@@ -10,6 +11,7 @@
 
 #include <map>
 #include <algorithm>
+#include <iterator>
 #include <set>
 
 namespace OpenYAMM::Studio
@@ -19,7 +21,27 @@ namespace
 // Runs before the game's scripts: `evt` as a recorder. A test (a function the handler branches on) takes its
 // answer from the current list of decisions; everything else is written down and returns nothing.
 const char *const SandboxPrelude = R"lua(
-__flow = {decisions = {}, limits = {}, cursor = 0, trace = {}, known = {}}
+-- Tables in the order of their keys: Lua's own order of names differs from run to run, and with it the flow (and the
+-- fingerprint) of a handler that goes through one.
+local rawPairs = pairs
+function pairs(values)
+    local keys = {}
+    for key in rawPairs(values) do keys[#keys + 1] = key end
+    table.sort(keys, function(a, b)
+        local typeA, typeB = type(a), type(b)
+        if typeA ~= typeB then return typeA < typeB end
+        return (typeA == "number" or typeA == "string") and a < b
+    end)
+    local at = 0
+    return function()
+        while at < #keys do
+            at = at + 1
+            local value = values[keys[at]]
+            if value ~= nil then return keys[at], value end
+        end
+    end, values, nil
+end
+__flow = {decisions = {}, limits = {}, cursor = 0, trace = {}, known = {}, asked = {}}
 local flow = __flow
 for name in __flow_known_names:gmatch("%S+") do flow.known[name] = true end
 -- Questions about a count: answered "none" or "plenty" as a test is answered no or yes.
@@ -78,6 +100,17 @@ evt = setmetatable({global = {}, map = {}, CanShowTopic = {}, meta = {global = {
                     name = "random " .. args[1] .. " to " .. args[2] .. " is " .. (args[1] + taken)}
                 return args[1] + taken
             end
+            -- A content mod's replacement runs the shipped handler (__modapi.original): whether it asked something on
+            -- any way so far, so that the answers' steps are explored in it.
+            if name == "_RunReplacedEvent" then
+                local first = #flow.trace + 1
+                args[1](args[2])
+                for index = first, #flow.trace do
+                    local entry = flow.trace[index]
+                    if not entry.test and entry.name:find("^Ask") then flow.asked[args[1]] = true end
+                end
+                return flow.asked[args[1]] == true
+            end
             if name:sub(1, 1) == "_" then return nil end
             -- A function the game does not give scripts: the game would stop the handler there.
             local unknown = not flow.known[name] or nil
@@ -108,7 +141,9 @@ local flow = __flow
 local support = eventSupport or {}
 local tagNames = {}
 for name, tag in pairs(support.varTag or {}) do
-    if type(tag) == "number" and (tagNames[tag] == nil or #name < #tagNames[tag]) then tagNames[tag] = name end
+    -- The shortest name, the first of equal ones: two readings of one handler agree.
+    if type(tag) == "number" and (tagNames[tag] == nil or #name < #tagNames[tag]
+        or (#name == #tagNames[tag] and name < tagNames[tag])) then tagNames[tag] = name end
 end
 local doorActions = {[0] = "open", [1] = "close", [2] = "toggle"}
 
@@ -129,6 +164,7 @@ end
 local function argText(value)
     if type(value) == "string" then return '"' .. value .. '"' end
     if type(value) == "table" then return "{...}" end
+    if type(value) == "function" then return "a function" end
     return tostring(value)
 end
 
@@ -340,7 +376,7 @@ bool exploreEventHandlers(const LoadedMap &map, std::string &json, std::string &
     {
         modSandbox.emplace(lua);
         // The game turns a failing mod handler off and goes on; here every error ends the way, as a game handler's.
-        modSandbox->setHandlerEndedCheck([]() { return true; });
+        modSandbox->setHandlerEndedCheck([](std::string_view) { return true; });
 
         for (const auto &[chunks, scope] :
             {std::pair{&map.modGlobalChunks, Game::ScriptedEventScope::Global},
@@ -437,6 +473,70 @@ __reference = "Helper functions (called without evt.):\n" .. table.concat(helper
     text = pText != nullptr ? std::string(pText, length) : std::string();
     lua_pop(lua.state(), 1);
     return true;
+}
+
+std::optional<EventFlowSummary> summarizeEventFlow(const std::string &eventFlowJson, int eventId)
+{
+    YAML::Node events;
+
+    try
+    {
+        events = YAML::Load(eventFlowJson);
+    }
+    catch (const YAML::Exception &)
+    {
+        return std::nullopt;
+    }
+
+    static constexpr const char *LastingEffects[] = {"set qbit ", "clear qbit ", "set award ", "clear award ",
+        "set autonote ", "give item ", "take item ", "GiveItem(", "leave to ", "teleport to ", "open chest ",
+        "EnterHouse(", "SpeakNPC(", "SpeakInHouse("};
+
+    for (const YAML::Node &event : events)
+    {
+        if (event["event"].as<int>() != eventId)
+        {
+            continue;
+        }
+
+        EventFlowSummary summary;
+        summary.title = event["title"].Scalar();
+        // Everything the handler tests and does, in order.
+        std::string flow = summary.title + "\n";
+
+        for (const YAML::Node &path : event["paths"])
+        {
+            for (const YAML::Node &test : path["tests"])
+            {
+                flow += test["taken"].Scalar() + " " + test["what"].Scalar() + "\n";
+            }
+
+            for (const YAML::Node &effect : path["effects"])
+            {
+                std::string text = effect.Scalar();
+                flow += text + "\n";
+                const bool lasting = std::any_of(std::begin(LastingEffects), std::end(LastingEffects),
+                    [&text](const char *pStart) { return text.starts_with(pStart); });
+
+                // "leave to 7out02.odm at -5692, ...": the map says enough.
+                if (text.starts_with("leave to "))
+                {
+                    text = text.substr(0, text.find(" at "));
+                }
+
+                if (lasting && std::find(summary.lasting.begin(), summary.lasting.end(), text)
+                        == summary.lasting.end())
+                {
+                    summary.lasting.push_back(text);
+                }
+            }
+        }
+
+        summary.fingerprint = Engine::sha256Hex(flow.data(), flow.size()).substr(0, 8);
+        return summary;
+    }
+
+    return std::nullopt;
 }
 
 std::vector<std::string> eventFlowProblems(const std::string &eventFlowJson, const std::vector<int> &onlyEvents)

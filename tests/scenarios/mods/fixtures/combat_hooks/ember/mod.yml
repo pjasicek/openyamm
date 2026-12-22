@@ -1,0 +1,19 @@
+format: 2
+id: ember
+name: Ember rings
+version: "1.0.0"
+api: "1.1"
+save_schema: 1
+worlds: [mm7]
+idRanges:
+  items: {begin: 14001, end: 14002}
+tables:
+  - {table: items, append: tables/items.yml}
+  - {table: item_sets, append: tables/sets.yml}
+  - {table: spells, patch: tables/spells.yml}
+lua_api:
+  version: "1.1"
+  features: {equipment: 1, combat: 1, observers: 3, settings: 1}
+settings:
+  - {id: boost, name: Empower Fireball, type: toggle, default: 1}
+scripts: [events/combat.lua]

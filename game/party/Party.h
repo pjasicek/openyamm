@@ -1148,6 +1148,16 @@ public:
     // Puts a changed copy of a worn item back in its slot (crafting); nothing about wearing it is checked again.
     bool replaceEquippedItem(size_t memberIndex, EquipmentSlot slot, const InventoryItem &item);
     // Debug paperdoll review: wears the item in the slot without any wearing rules (an item id of 0 empties it).
+    struct EquipmentChange
+    {
+        uint32_t member;
+        EquipmentSlot slot;
+        uint32_t previousItem;
+        uint32_t item;
+    };
+    void observeEquipment(bool enabled);
+    RulesetLootFilter modLootFilter;
+    std::vector<EquipmentChange> takeEquipmentChanges();
     bool forceEquippedItem(size_t memberIndex, EquipmentSlot slot, const InventoryItem &item);
     bool tryEquipItemOnMember(
         size_t memberIndex,
@@ -1492,6 +1502,9 @@ private:
     // The last thing that hurt each member (by statistics identity), named in the death log.
     std::unordered_map<uint64_t, std::string> m_lastDamageCause;
     CampaignLink m_campaign;
+    void noteEquipmentChange(size_t memberIndex, EquipmentSlot slot, uint32_t before);
+    bool m_observeEquipment = false;
+    std::vector<EquipmentChange> m_equipmentChanges;
     std::vector<Character> m_members;
     std::vector<AdventurersInnMember> m_adventurersInnMembers;
     size_t m_activeMemberIndex = 0;

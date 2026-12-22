@@ -59,6 +59,10 @@ mods/bloodmoon_isle/
 
 - Use a lower-case stem of at most ten letters, digits and underscores. Prefix it with your mod ID or
   its first four characters, then an underscore. The name must be unique across the game and enabled mods.
+- **Bringing in a finished map** (a BLV or ODM made elsewhere): the map file itself stores each face's texture name, ten
+  characters at most with the prefix (`ambe_sgmer`). Rename every custom texture inside the map file to its prefixed
+  name, not only the PNG. A changed map file makes its `.lighting` stale even when no geometry moved, because the bake
+  records the hash of the whole map: rename first, then [bake](MAPS.md#lighting).
 - Each PNG dimension must be a power of two from 8 to 8192. Rectangles are fine. The minimum keeps
   the half-size mobile image at least one 4 × 4 compression block wide and tall.
 - Keep the PNG in the mod repository. The cooker makes both outputs. Leave `assets/textures/`,
@@ -117,6 +121,10 @@ light, sound, sprite) and, for a 3D look, a model bound by name in `assets_dev/e
 binding field. A world adds its own rows in a declared range without touching the engine table:
 [World decoration contributions](../WORLD_DECORATION_CONTRIBUTIONS.md). Moving parts (a chest lid):
 [Animated decorations](../ANIMATED_DECORATIONS.md).
+
+In a content mod a decoration is always drawn by a 3D model (`decoration_models`, `indoor_decoration_models`,
+[below](#walkable-decorations-collision-meshes)). Its `sprite` number is only an ID of the mod's own: the game has no way to
+load a mod's decoration sprite.
 
 Reuse first: `oymap assets <word> --assets assets_dev --world <w> --kind decoration`; the models are
 `assets_source/engine/models/mm6_deco_*.glb`, `mm7_deco_*`, `mm8_deco_*` and `assets_source/worlds/mm9/models/
@@ -253,7 +261,16 @@ python3 tools/cook_mod.py <mod repo>/mods/<id> --force    # cook everything agai
 `pack.sh` (from `oymap mod new`) runs it first. It needs python3 with NumPy, Pillow and PyYAML and, once the mod has
 something to cook, the core's cooker (`cmake --build build --target openyamm_model_texture_cook`).
 
-**What it cooks**, by the game's own cook rules:
+### Cooking on Windows
+
+`cook_mod.py` and `install_model.py` run on Windows too. Build the cooker and run both commands in the **MSYS2 UCRT64**
+shell ([Windows build](../windows_distribution_build.md)), since the cooker needs that shell's runtime DLLs. Started
+from another terminal it stops with exit code 0xC0000135 (a DLL is missing) or 0xC0000139 (a DLL of another MinGW was
+found first): the script then says so. Put `C:\msys64\ucrt64\bin` first in `PATH`, or use the UCRT64 shell.
+
+### What is cooked
+
+By the game's own cook rules:
 
 - **[Map face textures](#new-face-textures)** from `assets/textures_x4/*.png`. The surface cooker generates
   a full mip chain and drops its largest level for mobile. The game preserves the same logical dimensions

@@ -800,10 +800,15 @@ bool ScriptedEventProgram::populateMetadataFromLua(
         readIntegerArrayFromField<uint16_t>(pLuaState, -1, "monsterKilledHooks", true);
     program.m_monsterDamageHookEventIds =
         readIntegerArrayFromField<uint16_t>(pLuaState, -1, "monsterDamageHooks", true);
+    for (size_t i = 0; !program.m_modChunks.empty() && i < ModHookNames.size(); ++i)
+    {
+        program.m_observes[i] = !readIntegerArrayFromField<uint16_t>(pLuaState, -1, ModHookNames[i], true).empty();
+    }
     program.m_hints = readStringMapFromField(pLuaState, -1, "hint");
     program.m_learnedEffects = readLearnedEffects(pLuaState, -1);
     program.m_summaries = readStringMapFromField(pLuaState, -1, "title");
     program.m_eventOwners = readStringMapFromField(pLuaState, -1, "owners");
+    program.m_replacedEvents = readStringMapFromField(pLuaState, -1, "replaced");
     readTextContexts(pLuaState, -1, program.m_titleContexts, program.m_hintContexts);
 
     if (program.m_summaries.empty())
@@ -959,6 +964,11 @@ const std::optional<std::string> &ScriptedEventProgram::luaSourceName() const
 const std::vector<ModLuaChunk> &ScriptedEventProgram::modChunks() const
 {
     return m_modChunks;
+}
+
+const std::unordered_map<uint16_t, std::string> &ScriptedEventProgram::replacedEvents() const
+{
+    return m_replacedEvents;
 }
 
 std::string ScriptedEventProgram::eventOwner(uint16_t eventId) const

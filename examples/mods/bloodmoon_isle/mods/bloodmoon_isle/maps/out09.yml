@@ -21,8 +21,7 @@
   at: [4672, -3516]
   facing: 90
 # The cult's mark on Evenmorn's south shore: an altar of the Blood Moon (the mod's own decoration,
-# tables/decorations.yml) facing the sea towards the isle. The mod's monsters live on its own maps (Map Studio
-# projects); an `add: actor` or `add: spawn` here would place them on Evenmorn the same way.
+# tables/decorations.yml) facing the sea towards the isle.
 - id: moon_altar
   add: decoration
   decoration: bloodmoon_isle_moon_altar
@@ -36,3 +35,26 @@
   radius: 1600
   inner_radius: 400
   volume: 0.5
+# The hunters' cache by the campfire: a chest with fixed items and one random item of treasure level 2.
+- id: hunters_cache
+  add: chest
+  decoration: bag01
+  at: [9150, -2800]
+  hint: "Moon hunters' cache"
+  items: [14003, 222]
+  level: 2
+  random_slots: 1
+# A letter on the sand, taken once (tables/scrolls.yml).
+- id: washed_up_letter
+  add: item
+  item: 14005
+  at: [8800, -3400]
+# Three of the mod's ghouls round the altar. When the party kills the last of them, QBit 140021 is set, which Ysolde's
+# hand-in reads (tables/hand_ins.yml 61010).
+- id: shore_ghouls
+  add: spawn
+  monster: Bloodmoon Ghoul A
+  at: [9900, -7900]
+  count: 3
+  radius: 256
+  on_killed: {set_qbits: [140021]}

@@ -280,6 +280,22 @@ TEST_CASE("content mod saves: the summary of version 237 names the mods, and a s
     const std::filesystem::path plainPath = folder / "plain.oysav";
     REQUIRE_MESSAGE(saveGameDataToPath(plainPath, plain, error), error);
     std::vector<uint8_t> bytes = readBytes(path);
+    // Remove the v238 fixed owner count and the two pairs of map signatures.
+    bytes.resize(bytes.size() - sizeof(uint32_t) - 4 * sizeof(uint64_t));
+    const uint32_t previous = 237;
+    std::memcpy(bytes.data() + 8, &previous, sizeof(previous));
+    const auto release = parseContentModManifest(
+        "format: 2\nid: saltwatch\nname: Saltwatch\nversion: '1.2'\napi: '1.1'\nsave_schema: 1\ncompatible_from: '1.0'",
+        "saltwatch", error);
+    REQUIRE_MESSAGE(release, error);
+    ContentModSaveRecord target = save.contentMods;
+    target.mods[0] = {"saltwatch", "1.2", 1, 1, 1, std::string(64, 'b')};
+    const std::filesystem::path previousPath = folder / "previous.oysav";
+    writeBytes(previousPath, bytes);
+    loaded = loadGameDataFromPath(previousPath, error);
+    REQUIRE_MESSAGE(loaded, error);
+    CHECK(loaded->contentMods == save.contentMods);
+    CHECK(contentModSaveMismatch(loaded->contentMods, target, {*release}).empty());
     const uint32_t summarySize = summarySizeOf(bytes);
     const uint32_t blockSize = summarySize - summarySizeOf(readBytes(plainPath)) + uint32_t(sizeof(uint32_t));
     const size_t blockOffset = SaveHeaderSize + sizeof(uint32_t) + summarySize - blockSize;
@@ -301,6 +317,7 @@ TEST_CASE("content mod saves: the summary of version 237 names the mods, and a s
     loaded = loadGameDataFromPath(legacyPath, error);
     REQUIRE_MESSAGE(loaded, error);
     CHECK(loaded->contentMods == save.contentMods);
+    CHECK(contentModSaveMismatch(loaded->contentMods, target, {*release}).empty());
     std::filesystem::remove_all(folder);
 }
 

@@ -3,6 +3,7 @@
 #include "core/Audit.h"
 #include "core/MapLoad.h"
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -28,6 +29,19 @@ extern const char *const EventFunctionNames;
 // the enumerations (DoorAction.Open ...). Plain text. `supportSource` is the support script with the world's
 // common scripts, as a map's `fullScriptSource` begins.
 bool scriptReference(const std::string &supportSource, std::string &text, std::string &errorMessage);
+
+// One event of a flow, for a content mod that replaces it.
+struct EventFlowSummary
+{
+    std::string title;
+    // What outlasts the click: QBits, awards, autonotes, items, exits, chests and houses, each once ("set qbit 12").
+    std::vector<std::string> lasting;
+    // Changes when what the handler tests or does changes ("9f31c2aa").
+    std::string fingerprint;
+};
+
+// Nothing when the flow has no handler of that event.
+std::optional<EventFlowSummary> summarizeEventFlow(const std::string &eventFlowJson, int eventId);
 
 // What is wrong with the handlers whichever way their tests come out: calls to functions the game does not have,
 // variable selectors that are not numbers, and calls of something that is not a function. One line per event and

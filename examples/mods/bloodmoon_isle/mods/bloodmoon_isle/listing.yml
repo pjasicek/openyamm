@@ -5,30 +5,37 @@ example: true
 description: |
   Bloodmoon Isle is OpenYAMM's example content mod. It is small and not a full adventure: its files show how a mod
   adds maps, a quest, items, NPCs, monsters, an adventurer, a boat route, a walkable decoration, scripts and a
-  translation.
+  translation. It also has a boss script, matched gear, options, an ending and its own handler for one of the game's
+  events.
 
   It adds an island south of Evenmorn Island, a dungeon under its shrine, the Blood Moon Ghouls that haunt both and
-  one quest from Sister Vela. Once it is done, Ysolde the moon hunter, in Evenmorn's tavern, joins the party. Take
-  Evenmorn's boat on a Monday or a Thursday, or light the signal brazier on Evenmorn's beach.
+  two quests, from Sister Vela and from Ysolde the moon hunter in Evenmorn's tavern. Once both are done, Ysolde joins
+  the party. Take Evenmorn's boat on a Monday or a Thursday, or light the signal brazier on Evenmorn's beach.
 
   Follow the road south from the pier. Look for a barrel by the red-roofed inn. Win at Arcomage in the Red Lantern
   and return to the barrel for the hunters' purse. The shops across the road sell spellbooks, bows and blades.
 
   Listen for the bell under the shrine. When Abbot Corvin falls, ask Sister Vela about the silent bell.
 
-  Requires OpenYAMM 3.28 or later and the Might and Magic VII world.
+  Ysolde needs help on Evenmorn's south shore. Wear her talisman with the hunters' ring and the Moonsilver Blade.
+  Choose how many ghouls answer Corvin in Settings, on the Rules tab.
+
+  Two things change outside the isle: Destroy Undead does a tenth more damage everywhere, and Evenmorn's own altar asks
+  about the letter from the beach and answers a party that broke the pact.
+
+  Requires an OpenYAMM newer than 3.28 and the Might and Magic VII world.
 adds:
-  - "Bloodmoon Isle, an outdoor map"
-  - "The House of the Blood Moon, a dungeon"
-  - "Sister Vela's quest"
-  - "Two items: the Moonsilver Blade and the Blood Moon Seal"
-  - "The Blood Moon Ghouls in three tiers, and Abbot Corvin, a named Revenant"
+  - "Bloodmoon Isle, an outdoor map, and the House of the Blood Moon, a dungeon"
+  - "Two quests: Sister Vela's on the isle and Ysolde's shore watch on Evenmorn Island"
+  - "The Moonsilver Blade, and the moon hunters' ring and talisman that make a set with it"
+  - "The Blood Moon Ghouls in three tiers, and Abbot Corvin, who fights in phases"
   - "Ysolde the moon hunter, who joins the party"
   - "A boat route, a signal brazier, an altar and a ruined arch on Evenmorn Island"
   - "An altar on the isle that asks before it marks each adventurer once"
   - "The Red Lantern inn, custom Arcomage rules and a wager with a one-time prize"
   - "Tidebound Books and Strand Outfitters, with separate standard and special weapon shelves"
   - "Wren, a follower from Vela's Hut"
+  - "Four options in Settings and an ending"
   - "A Czech translation"
 tags: [quest, map, dungeon, monsters, items, translation]
 preview: listing/preview.png

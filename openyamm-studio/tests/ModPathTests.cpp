@@ -85,6 +85,64 @@ ModCheckReport checkTrader(const std::filesystem::path &allocations = {})
 }
 }
 
+TEST_CASE("mod path: compare two releases, including ordered placements and reserved ids")
+{
+    const auto root = pathScratch("upgrade");
+    ModCheckRequest check;
+    check.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+    check.against = root / "old/mods/fq_ops";
+    check.modFolder = root / "new/mods/fq_ops";
+    std::filesystem::create_directories(check.against.parent_path());
+    std::filesystem::create_directories(check.modFolder.parent_path());
+    std::filesystem::copy(PathRepository / "tests/scenarios/mods/fixtures/content_map_operations/fq_ops",
+        check.against, std::filesystem::copy_options::recursive);
+    std::filesystem::copy(check.against, check.modFolder, std::filesystem::copy_options::recursive);
+    const auto manifest = check.modFolder / "mod.yml";
+    std::string text = readPathFile(manifest);
+    text.replace(text.find("1.0.0"), 5, "1.0.1");
+    text.replace(text.find("api: "), 10, "api: \"1.1\"");
+    text += "\ncompatible_from: '1.0.0'\n";
+    writePathFile(manifest, text);
+    ModCheckReport report;
+    std::string error;
+    REQUIRE_MESSAGE(checkContentMod(check, report, error), error);
+    CHECK_MESSAGE(report.clean(), joined(report.problems));
+    const auto map = check.modFolder / "maps/out09.yml";
+    std::string operations = readPathFile(map);
+    std::string moved = operations;
+    moved.replace(moved.find("8900"), 4, "9000");
+    moved.replace(moved.find("142101"), 6, "142102");
+    writePathFile(map, moved);
+    REQUIRE_MESSAGE(checkContentMod(check, report, error), error);
+    CHECK(anyLine(report.warnings, "out09.odm can reset"));
+    CHECK(anyLine(report.warnings, "changed quest credit for goblin_raiders"));
+    const auto oldManifest = check.against / "mod.yml";
+    const std::string previous = readPathFile(oldManifest);
+    writePathFile(oldManifest, previous.substr(0, previous.find("  - {world: mm7, file: 7d06.blv")));
+    REQUIRE_MESSAGE(checkContentMod(check, report, error), error);
+    CHECK(anyLine(report.warnings, "7d06.blv can reset"));
+    writePathFile(oldManifest, previous);
+    operations.replace(operations.find("sea_chest"), 9, "new_chest");
+    writePathFile(map, operations);
+    REQUIRE_MESSAGE(checkContentMod(check, report, error), error);
+    CHECK(anyLine(report.problems, "placements changed"));
+    text += "map_state_revisions: {out09.odm: 2}\n";
+    text.replace(text.find("142109"), 6, "142108");
+    writePathFile(manifest, text);
+    REQUIRE_MESSAGE(checkContentMod(check, report, error), error);
+    CHECK_FALSE(anyLine(report.problems, "placements changed"));
+    CHECK(anyLine(report.problems, "reserved qbits"));
+    writePathFile(root / "old/studio/temple/ids.lock.yml", "events: {bell: 123}");
+    writePathFile(root / "new/studio/temple/ids.lock.yml", "events: {bell: 125}");
+    REQUIRE_MESSAGE(checkContentMod(check, report, error), error);
+    CHECK(anyLine(report.problems, "bell 123 -> 125"));
+    check.against /= "";
+    check.modFolder /= "";
+    REQUIRE_MESSAGE(checkContentMod(check, report, error), error);
+    CHECK(anyLine(report.problems, "bell 123 -> 125"));
+    std::filesystem::remove_all(root);
+}
+
 TEST_CASE("mod path: a mod adds to a map of the mod it requires, resolved from the whole dependency set")
 {
     const ModCheckReport report = checkTrader();

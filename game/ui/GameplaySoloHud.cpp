@@ -510,7 +510,7 @@ void renderTile(GameplayScreenRuntime &context, const SoloPainter &painter, cons
         GameplayUiSkin::renderTexture(context, tile.icon, resolved(box, painter.scale()));
     }
     // No timer text (unreadable at the tile's size): the sweep and the rim tell the time left, hovering the exact time.
-    const bool timed = !tile.debuff && tile.remainingSeconds > 0;
+    const bool timed = !tile.debuff && tile.remainingSeconds > 0 && std::isfinite(tile.remainingSeconds);
     const SoloBuffExpiry expiry = timed && tile.expiryRim ? soloBuffExpiry(tile.remainingSeconds)
         : SoloBuffExpiry::Lasting;
     SoloPainter::Quads quads;

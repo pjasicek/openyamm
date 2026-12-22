@@ -158,6 +158,18 @@ TEST_CASE("loot filter on a MAW drop: gold with a combat log line, or left greye
     CHECK_EQ(left.rulesetFields.lootFiltered, 1);
     CHECK_EQ(log.entries().size(), 1u);
 
+    // A selected category still applies with the rarity preset off.
+    options.preferences.lootFilter = rulesetLootFilterWithPreset(RulesetLootFilterPreset::Off, true);
+    options.preferences.lootFilter.goldKinds = 1u << unsigned(RulesetLootKind::Potions);
+    rules.setOptions(options);
+    party.modLootFilter.preset = RulesetLootFilterPreset::Custom;
+    party.modLootFilter.rules.push_back({1u << unsigned(LootItemType::Potions), 1, 0, LootFilterAction::Gold});
+    ItemDefinition potion = definition(2, "Bottle", "Red");
+    potion.value = 100;
+    InventoryItem red;
+    red.objectDescriptionId = 2;
+    CHECK(filterDroppedLoot(red, potion, &party, nullptr, nullptr, true).verdict == LootFilterVerdict::Ground);
+
     // A spellbook is never filtered; Standard has no filter.
     InventoryItem book;
     book.objectDescriptionId = 400;
@@ -347,4 +359,28 @@ TEST_CASE("loot filter Custom: the first rule that fits decides, then everything
     CHECK_EQ(trial.gold, 200);
     CHECK_EQ(trial.byRule[0], 2u);
     CHECK_EQ(trial.byOtherwise, 1u);
+}
+
+TEST_CASE("loot filter mod presets touch only opted-in random common loot")
+{
+    Party party;
+    ItemDefinition sword = definition(1, "Weapon", "Blade");
+    sword.skillGroup = "Sword";
+    sword.value = 100;
+    InventoryItem item;
+    item.objectDescriptionId = 1;
+    const auto verdict = [&](bool generated)
+    {
+        return filterDroppedLoot(item, sword, &party, nullptr, nullptr, generated).verdict;
+    };
+    CHECK(verdict(true) == LootFilterVerdict::Keep);
+    party.modLootFilter.preset = RulesetLootFilterPreset::Custom;
+    party.modLootFilter.rules.push_back({1, 1, 0, LootFilterAction::Gold});
+    CHECK(verdict(false) == LootFilterVerdict::Keep);
+    CHECK(verdict(true) == LootFilterVerdict::Gold);
+    sword.rarity = ItemRarity::Relic;
+    CHECK(verdict(true) == LootFilterVerdict::Keep);
+    sword.rarity = ItemRarity::Common;
+    sword.value = 0;
+    CHECK(verdict(true) == LootFilterVerdict::Keep);
 }

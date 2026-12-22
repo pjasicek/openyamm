@@ -15,7 +15,7 @@ steps:
       start_map: out09.odm
   - setup_shortcut: {kind: immortal}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.2.0: on, content mod"}
 
   # Into the mod's dungeon by its own ways: the brazier to the isle, the isle's door to the dungeon.
   - press_interact:
@@ -45,7 +45,7 @@ steps:
   - load_map: {map: oute3.odm}
   - advance_runtime: {seconds: 0.5}
   - assert: {map: oute3.odm}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.2.0: on, content mod"}
   - save_game: {name: beacon_set}
   - load_game: {name: beacon_set}
   - advance_runtime: {seconds: 0.5}
@@ -65,6 +65,33 @@ steps:
       party_position: {x: -2816, y: 0, radius: 96}
   - console: {line: map, expect_contains: "session_map=bloodmoon.blv"}
 
+  # A second beacon away from the door. On a changed layout the recall lands at the start and clears both.
+  - set_pose: {map: bloodmoon.blv, x: -2560, y: 0, z: 0, yaw_degrees: 0}
+  - advance_runtime: {seconds: 1}
+  - assert: {party_position: {x: -2560, y: 0, radius: 64}}
+  - cast_spell: {member_index: 0, spell_id: 33, skill: 10, mastery: 4, scroll: true, beacon: {action: set, slot: 1}}
+  - load_map: {map: oute3.odm}
+  - advance_runtime: {seconds: 1}
+  - save_game: {name: changed_dungeon, rebuilt_maps: [bloodmoon.blv]}
+  - load_game: changed_dungeon
+  - cast_spell:
+      member_index: 0
+      spell_id: 33
+      skill: 10
+      mastery: 4
+      scroll: true
+      beacon: {action: recall, slot: 1}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoon.blv, party_position: {x: -2816, y: 0, radius: 64}}
+  - cast_spell:
+      member_index: 0
+      spell_id: 33
+      skill: 10
+      mastery: 4
+      scroll: true
+      beacon: {action: recall, slot: 0}
+      expect: refused
+
   # Defeated on the mod's island: the party wakes where MM7's parties wake (Emerald Island while its contest is
   # unfinished), alive, the mod still on.
   - setup_shortcut: {kind: immortal, value: false}
@@ -75,7 +102,7 @@ steps:
   - advance_runtime: {seconds: 1}
   - assert: {condition: {name: dead, present: false, member_index: 0}}
   - assert: {condition: {name: unconscious, present: false, member_index: 0}}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.2.0: on, content mod"}
 
   # The woken party saves and loads, and the isle is reached again.
   - save_game: {name: woke}

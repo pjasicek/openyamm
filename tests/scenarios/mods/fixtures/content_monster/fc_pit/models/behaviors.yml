@@ -1,0 +1,6 @@
+schema: openyamm.actorBehaviors.v1
+behaviors:
+  fc_pit/warden: assets/behaviors/warden.lua
+  fc_pit/sleeper: assets/behaviors/sleeper.lua
+monsters:
+  20101: fc_pit/warden

@@ -20,6 +20,15 @@ steps:
   - advance_runtime: {seconds: 0.5}
   - assert: {map: fc_pit.blv}
   - assert: {actor_count: {monster_id: 20101, min: 1, max: 1}}
+  - save_game: {name: before_trap}
+  - execute_event: {id: 1}
+  - assert: {actor_visible: {actor_index: 0, hp: 30}}
+  - execute_event: {id: 2}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:pit_done", value: 1}}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: 0, hp: 0}}
+  - assert: {world_item_spawned: {item_id: 14301}}
+  - load_game: {name: before_trap}
   - damage_actor: {actor_index: 0, amount: 100000}
   - advance_runtime: {seconds: 2}
   - assert:

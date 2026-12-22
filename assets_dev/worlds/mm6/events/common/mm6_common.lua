@@ -368,7 +368,19 @@ function MM6.RepairStoneTemple()
     evt.EnterHouse(1442)
 end
 
+-- One eruption throws some 150 projectiles and is over in about five real seconds. The volcano answers the buoy again
+-- only then: eruptions piled up by quick clicks brought the game to a halt.
+MM6.VolcanoQuietAtVariable = 0x7003
+MM6.VolcanoEruptionGameMinutes = 3
+
 function MM6.RunNewSorpigalVolcanoSequence()
+    local now = CurrentGameMinutes()
+
+    if now < GetRuntimeVariable(MM6.VolcanoQuietAtVariable) then
+        return
+    end
+
+    SetRuntimeVariable(MM6.VolcanoQuietAtVariable, now + MM6.VolcanoEruptionGameMinutes)
     evt.PlaySound(18090)
 
     for i = 1, 6 do

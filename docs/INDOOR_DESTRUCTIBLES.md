@@ -225,4 +225,5 @@ A game that joins later loads the broken map whole. `tests/scenarios/coop/net_de
 
 - MM9's debris models and DestroyFilename swaps (a prop's broken model); SpawnObject other than a TreasureBag
   (Ta'Sar Academy's DestructableProp0 spawns a Dagrell). Explosions hurt the party and the other exploding
-  destructibles only, not monsters (no Lua call damages actors in an area).
+  destructibles automatically. For a scripted hit on a monster group, call
+  [`evt.DamageMonstersInBox`](modding/LUA.md#stock-event-functions-in-a-mod) from the destruction event.

@@ -1,6 +1,9 @@
 #include "game/data/GameDataRepository.h"
 
 #include "game/data/GameDataLoader.h"
+#include "game/maps/SaveGame.h"
+
+#include <set>
 
 #include "engine/Localization.h"
 #include "game/content/ContentModTableCatalog.h"
@@ -90,7 +93,7 @@ void GameDataRepository::clear()
     m_pMergedRaceSkillTable = nullptr;
     m_pMergedTeacherAutonoteTable = nullptr;
     m_pTrainerDirectory = nullptr;
-    m_pContentModSaveRecord = nullptr;
+    m_pLoader = nullptr;
     m_contentModTranslations.clear();
     Engine::setModTexts({}, {});
 }
@@ -109,6 +112,12 @@ void GameDataRepository::setContentModTranslations(const std::vector<ContentModM
 }
 
 void GameDataRepository::bind(const GameDataLoader &loader)
+{
+    bindTables(loader);
+    bindContentModTexts(loader);
+}
+
+void GameDataRepository::bindTables(const GameDataLoader &loader)
 {
     m_pMapStats = &loader.getMapStats();
     m_pMonsterTable = &loader.getMonsterTable();
@@ -183,8 +192,7 @@ void GameDataRepository::bind(const GameDataLoader &loader)
     m_pMergedRaceSkillTable = &loader.getMergedRaceSkillTable();
     m_pMergedTeacherAutonoteTable = &loader.getMergedTeacherAutonoteTable();
     m_pTrainerDirectory = &loader.getTrainerDirectory();
-    m_pContentModSaveRecord = &loader.contentModSaveRecord();
-    bindContentModTexts(loader);
+    m_pLoader = &loader;
 }
 
 void GameDataRepository::bindContentModTexts(const GameDataLoader &loader)
@@ -602,8 +610,52 @@ const TrainerDirectory &GameDataRepository::trainerDirectory() const
     return requireBound(m_pTrainerDirectory);
 }
 
-const ContentModSaveRecord &GameDataRepository::contentModSaveRecord() const
+ContentModSaveRecord GameDataRepository::contentModSaveRecord(const GameSaveData &save) const
 {
-    return requireBound(m_pContentModSaveRecord);
+    const GameDataLoader &loader = requireBound(m_pLoader);
+    ContentModSaveRecord record = loader.contentModSaveRecord();
+    if (record.mods.empty())
+    {
+        return record;
+    }
+
+    // Script flags can persist without table rows. Bind only the bits in use, including inn members.
+    std::set<uint32_t> playerBits;
+    const auto collect = [&](const Character &character)
+    {
+        playerBits.insert(character.playerBits.begin(), character.playerBits.end());
+    };
+    for (const Character &member : save.party.members)
+    {
+        collect(member);
+    }
+    for (const AdventurersInnMember &member : save.party.adventurersInnMembers)
+    {
+        collect(member.character);
+    }
+    std::set<uint32_t> questBits(save.party.campaign.questBits.begin(), save.party.campaign.questBits.end());
+    for (const ContentIdAssignment &owner : record.owners)
+    {
+        if (owner.domain == "qbits")
+        {
+            questBits.erase(owner.id);
+        }
+    }
+    for (const ContentModManifest &mod : loader.contentMods())
+    {
+        for (const ContentModIdRange &range : mod.idRanges)
+        {
+            if (range.domain != "qbits" && range.domain != "player_bits")
+            {
+                continue;
+            }
+            const auto &bits = range.domain == "qbits" ? questBits : playerBits;
+            for (auto it = bits.lower_bound(range.begin); it != bits.end() && *it <= range.end; ++it)
+            {
+                record.owners.push_back({range.domain, mod.id, *it});
+            }
+        }
+    }
+    return record;
 }
 } // namespace OpenYAMM::Game

@@ -1007,6 +1007,21 @@ void knockBackClassBlow(
     }
 }
 
+uint32_t meleeWeaponId(const Character &attacker, const ItemTable *pItems)
+{
+    const auto usable = [pItems](uint32_t id, bool broken)
+    {
+        const ItemDefinition *pItem = pItems && id && !broken ? pItems->get(id) : nullptr;
+        return pItem && pItem->equipStat != "WeaponW" && ClassWeapons::meleeWeapon(*pItem);
+    };
+    if (usable(attacker.equipment.mainHand, attacker.equipmentRuntime.mainHand.broken))
+    {
+        return attacker.equipment.mainHand;
+    }
+    return usable(attacker.equipment.offHand, attacker.equipmentRuntime.offHand.broken)
+        ? attacker.equipment.offHand : 0;
+}
+
 void strikeClassAbilityFollowUps(
     const GameplayActionController::PartyAttackConfig &config,
     size_t attackerMemberIndex,
@@ -1056,12 +1071,12 @@ void strikeClassAbilityFollowUps(
 
         return actors;
     };
-    const auto strike = [&config, &world, &attacker, &rng](
+    const auto strike = [&config, &world, &attacker, &rng, attackerMemberIndex](
                             const GameplayActionController::PartyAttackActorFacts &other,
                             const CharacterAttackResult &part)
     {
         int elementalDamage = 0;
-        const int damage = resolveMeleeAppliedDamage(config, attacker, other, part, rng, elementalDamage);
+        int damage = resolveMeleeAppliedDamage(config, attacker, other, part, rng, elementalDamage);
 
         if (!GameplayCombatController::partyHitLands(damage, false))
         {
@@ -1071,7 +1086,9 @@ void strikeClassAbilityFollowUps(
         const int beforeHp = other.currentHp;
 
         if (!world.applyPartyAttackMeleeDamage(other.actorIndex, damage, toRuntimeWorldPoint(config.partyPosition),
-                part.shieldTier, part.shieldModifiers, false, false, 0))
+                part.shieldTier, part.shieldModifiers, false, false, 0,
+                {attackerMemberIndex, 0, world.observesDamage() ? meleeWeaponId(attacker, config.pItemTable) : 0,
+                    part.damageType, &damage}))
         {
             return false;
         }
@@ -2275,9 +2292,9 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
             && config.pWorldRuntime != nullptr)
         {
             int elementalDamage = 0;
-            const int appliedDamage =
-                resolveMeleeAppliedDamage(config, *pAttacker, *target, attack, rng, elementalDamage);
-            appliedMeleeDamage = appliedDamage;
+            int appliedDamage = resolveMeleeAppliedDamage(config, *pAttacker, *target, attack, rng, elementalDamage);
+            const uint32_t weapon = pAttacker->equipment.mainHand != 0
+                ? pAttacker->equipment.mainHand : pAttacker->equipment.offHand;
             hitWithoutDamage = !GameplayCombatController::partyHitLands(appliedDamage, attack.stunTarget);
             const int beforeHp = target->currentHp;
             const std::optional<MeleeContact> contact = resolveMeleeContact(config, *target);
@@ -2302,7 +2319,11 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
                     attack.shieldModifiers,
                     attack.criticalDamage,
                     !config.talentNoHitReaction,
-                    pAttacker->equipment.mainHand != 0 ? pAttacker->equipment.mainHand : pAttacker->equipment.offHand);
+                    weapon,
+                    {actingMemberIndex, 0,
+                        config.pWorldRuntime->observesDamage() ? meleeWeaponId(*pAttacker, config.pItemTable) : 0,
+                        attack.damageType, &appliedDamage});
+            appliedMeleeDamage = appliedDamage;
 
             if (attacked)
             {
@@ -2556,8 +2577,23 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
             }
 
             const std::optional<PartyGunMissile> partyGun = resolvePartyGunMissile(config, *pAttacker, attack);
+            uint32_t sourceWeapon = 0;
+            if (config.pWorldRuntime->observesDamage())
+            {
+                sourceWeapon = pAttacker->equipment.bow;
+                if (attack.mode == CharacterAttackMode::Blaster && config.pItemTable)
+                {
+                    const ItemDefinition *pMain = config.pItemTable->get(pAttacker->equipment.mainHand);
+                    if (pMain && !pAttacker->equipmentRuntime.mainHand.broken
+                        && canonicalSkillName(pMain->skillGroup) == "Blaster")
+                    {
+                        sourceWeapon = pAttacker->equipment.mainHand;
+                    }
+                }
+            }
             GameplayPartyAttackProjectileRequest projectileRequest = {
                 .sourcePartyMemberIndex = actingMemberIndex,
+                .sourceWeaponId = sourceWeapon,
                 .objectId = partyGun ? uint32_t(partyGun->pMissile->objectId)
                     : attack.mode == CharacterAttackMode::Blaster
                         ? config.blasterProjectileObjectId

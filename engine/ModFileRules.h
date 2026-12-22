@@ -1,5 +1,7 @@
 #pragma once
 
+#include "engine/ModVideo.h"
+
 #include <algorithm>
 #include <array>
 #include <cctype>
@@ -25,6 +27,7 @@ inline constexpr uintmax_t ModTotalSizeLimit = 1024u * 1024u * 1024u;
 // A mod's music tracks (its `music` table, docs/modding/AUDIO.md): MP3 files directly in assets/music/, read by the
 // game's MP3 demuxer and decoder only (game/audio/MusicStream.cpp), each at most ModMusicFileSizeLimit (about eleven
 // minutes at 256 kbit/s; the largest track the game ships is 12.2 MiB).
+inline constexpr std::string_view ModVideoFolder = "assets/videos/";
 inline constexpr std::string_view ModMusicFolder = "assets/music/";
 inline constexpr uintmax_t ModMusicFileSizeLimit = 24u * 1024u * 1024u;
 
@@ -72,6 +75,10 @@ inline bool isAllowedModFile(std::string_view path)
 
     const std::string extension = lowered.substr(dot + 1);
 
+    if (extension == "ogv")
+    {
+        return lowered.starts_with(ModVideoFolder) && lowered.find('/', ModVideoFolder.size()) == std::string::npos;
+    }
     if (extension == "mp3")
     {
         return lowered.starts_with(ModMusicFolder) && lowered.find('/', ModMusicFolder.size()) == std::string::npos;
@@ -83,6 +90,11 @@ inline bool isAllowedModFile(std::string_view path)
 // The largest a file at this path inside a mod may be: a music track's own cap, else ModFileSizeLimit.
 inline uintmax_t modFileSizeLimit(std::string_view path)
 {
-    return lowerModPath(path).ends_with(".mp3") ? ModMusicFileSizeLimit : ModFileSizeLimit;
+    const std::string lowered = lowerModPath(path);
+    if (lowered.ends_with(".ogv"))
+    {
+        return ModVideoSizeLimit;
+    }
+    return lowered.ends_with(".mp3") ? ModMusicFileSizeLimit : ModFileSizeLimit;
 }
 }

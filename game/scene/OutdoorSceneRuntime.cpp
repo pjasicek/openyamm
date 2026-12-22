@@ -210,6 +210,7 @@ OutdoorSceneRuntime::OutdoorSceneRuntime(
     , m_globalEventProgram(globalEventProgram)
     , m_eventRuntime(pHouseTable, pNpcDialogTable)
 {
+    m_pWorldRuntime->configureModHooks(m_localEventProgram, m_globalEventProgram, partyRuntime.party(), m_eventRuntime);
     m_pWorldRuntime->setMonsterKilledHooksEnabled(
         (m_localEventProgram && !m_localEventProgram->monsterKilledHookEventIds().empty())
         || (m_globalEventProgram && !m_globalEventProgram->monsterKilledHookEventIds().empty()));
@@ -639,21 +640,22 @@ bool OutdoorSceneRuntime::executeEventById(
     }
 
     pEventRuntimeState->activeDecorationContext = activeDecorationContext;
-    const std::optional<ScriptedEventProgram> emptyLocalProgram;
-    const std::optional<ScriptedEventProgram> &effectiveLocalEventProgram =
-        activeDecorationContext.has_value() && allowGlobalFallback ? emptyLocalProgram : localEventProgram;
+    // Restrict lookup without replacing the session's programs and discarding mod callback state.
+    const std::optional<ScriptedEventScope> requiredScope =
+        activeDecorationContext && allowGlobalFallback ? std::optional(ScriptedEventScope::Global) : std::nullopt;
     const std::vector<int64_t> statsBefore =
         activeDecorationContext ? partyBaseStatSnapshot(eventParty()) : std::vector<int64_t>{};
 
     const bool executed = m_eventRuntime.executeEventById(
-        effectiveLocalEventProgram,
+        localEventProgram,
         m_globalEventProgram,
         eventId,
         *pEventRuntimeState,
         &eventParty(),
         m_pWorldRuntime,
         std::nullopt,
-        allowGlobalFallback
+        allowGlobalFallback,
+        requiredScope
     );
     pEventRuntimeState->activeDecorationContext.reset();
 
@@ -761,6 +763,11 @@ bool OutdoorSceneRuntime::executeEventHooks(EventRuntimeHookKind kind)
     if (!executed)
     {
         return false;
+    }
+
+    if (kind == EventRuntimeHookKind::ModGameplay)
+    {
+        return true;
     }
 
     m_pWorldRuntime->applyEventRuntimeState();

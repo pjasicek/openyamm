@@ -26,3 +26,8 @@ steps:
         assert(IsQBitSet(QBit(1192)), "Silvertongue was not exposed")
         assert(IsAtLeast(ReputationInCurrentLocation, -12), "exposing Silvertongue improved reputation by more than 10")
         assert(not IsAtLeast(ReputationInCurrentLocation, -11), "exposing Silvertongue did not improve reputation")
+  - load_map: {map: oute3.odm}
+  - lua_event:
+      source: |
+        assert(IsAtLeast(ReputationInCurrentLocation, -12) and not IsAtLeast(ReputationInCurrentLocation, -11),
+               "the combined reputation reward did not carry over to New Sorpigal")

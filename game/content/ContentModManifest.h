@@ -3,6 +3,7 @@
 #include <array>
 #include <compare>
 #include <cstdint>
+#include <map>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -20,7 +21,7 @@ inline constexpr const char *ContentModAssetFolder = "assets";
 // The content contract this build implements. A mod's `api: "<major>.<minor>"` needs this major and a minor that is
 // not above this one.
 inline constexpr uint32_t ContentModApiMajor = 1;
-inline constexpr uint32_t ContentModApiMinor = 0;
+inline constexpr uint32_t ContentModApiMinor = 1;
 // The longest mod id (isValidContentModId): the game, the schema and Map Studio's check share it.
 inline constexpr size_t ContentModIdMaxLength = 48;
 
@@ -140,10 +141,11 @@ struct ContentModBinding
 // modifiers, shields: the monster add-ons (relations.yml, modifiers.yml, shields.yml); decoration_models,
 // indoor_decoration_models: the decoration model bindings (DecorationModelManifest); item_models:
 // world_items/items.yml; sky: rendering/sky.yml (SkyPresets); maw_items, maw_balance: the mod's own items, maps and
-// monsters under the MAW ruleset, rulesets/maw/items.yml and balance.yml in a world's formats (ContentModMaw.h).
-inline constexpr std::array<std::string_view, 11> ContentModBindingKinds = {"actor_models", "actor_sounds",
-    "relations", "modifiers", "shields", "decoration_models", "indoor_decoration_models", "item_models", "sky",
-    "maw_items", "maw_balance"};
+// monsters under the MAW ruleset, rulesets/maw/items.yml and balance.yml in a world's formats (ContentModMaw.h);
+// behaviors: the mod's own actor behaviours, a behaviors.yml of its scripts and monsters (ContentModBehaviors.h).
+inline constexpr std::array<std::string_view, 12> ContentModBindingKinds = {"actor_models", "actor_sounds",
+    "relations", "modifiers", "shields", "behaviors", "decoration_models", "indoor_decoration_models",
+    "item_models", "sky", "maw_items", "maw_balance"};
 
 // `writes_qbits`: a QBit outside the mod's ranges (the game's, another mod's) its scripts may set and clear, with the
 // reason a reviewer reads. A script's write of any other QBit is refused (ModLuaApi.yml evt.SetQuestBit).
@@ -151,6 +153,22 @@ struct ContentModQBitWrite
 {
     uint32_t qbit = 0;
     std::string reason;
+};
+
+// `replaces_events`: an interaction event of a shipped map its scripts replace (ModLuaApi.yml mod.replaceEvent), with
+// the reason a reviewer reads. Two mods never replace one event, unless the later one requires the other and names it
+// in `supersedes`.
+struct ContentModEventReplacement
+{
+    // The map file, lower case.
+    std::string map;
+    uint16_t event = 0;
+    std::string reason;
+    // The mod whose replacement this one builds on, or empty.
+    std::string supersedes;
+    // The shipped event's fingerprint when the mod was written ("9f31c2aa", oymap mod check gives it), or empty. Only
+    // the check compares it: a changed event is a warning, never a refusal.
+    std::string expect;
 };
 
 // `aliases`: a name the mod's scripts give one of its own numbers (mod.item("seal") for 14002). Names only: the
@@ -161,6 +179,29 @@ struct ContentModAlias
     std::string domain;
     std::string name;
     uint32_t value = 0;
+};
+
+struct ContentModSetting
+{
+    std::string id;
+    std::string name;
+    int initial = 0;
+    int maximum = 1;
+    std::vector<std::string> choices;
+    uint32_t lootTypes = 0;
+
+    int checked(int value) const
+    {
+        return value >= 0 && value <= maximum ? value : initial;
+    }
+};
+
+struct ContentModEnding
+{
+    std::string id;
+    std::string headline;
+    std::string text;
+    bool video = false;
 };
 
 struct ContentModManifest
@@ -175,6 +216,8 @@ struct ContentModManifest
     uint32_t apiMinor = 0;
     // The version of what the mod persists in saves; 0 for a translation add-on, which persists nothing.
     uint32_t saveSchema = 0;
+    std::optional<ContentModVersion> compatibleFrom;
+    std::map<std::string, uint32_t> mapStateRevisions;
     std::vector<std::string> worlds;
     std::vector<ContentModRequirement> requirements;
     std::vector<ContentModTableEntry> tables;
@@ -184,7 +227,10 @@ struct ContentModManifest
     std::vector<std::string> scripts;
     std::vector<std::string> scriptMaps;
     std::vector<ContentModQBitWrite> writesQBits;
+    std::vector<ContentModEventReplacement> replacesEvents;
     std::vector<ContentModAlias> aliases;
+    std::vector<ContentModSetting> settings;
+    std::vector<ContentModEnding> endings;
     ContentModLuaApiRequirement luaApi;
     std::vector<ContentModIdRange> idRanges;
     std::vector<ContentModBinding> bindings;

@@ -172,6 +172,7 @@ add_executable(openyamm_unit_tests
     LegacyLuaExportTests.cpp
     EventScriptingTests.cpp
     LuaSandboxTests.cpp
+    ContentModBehaviorTests.cpp
     ModLuaApiTests.cpp
     ModderReportEngineTests.cpp
     ModderReportTablesTests.cpp
@@ -467,7 +468,6 @@ add_executable(openyamm_unit_tests
     ../game/party/LloydsBeaconRuntime.cpp
     ../game/party/PartySpellSystem.cpp
     ../game/party/WorldSpells.cpp
-    ../game/party/SkillData.cpp
     ../game/party/SpellSchool.cpp
     ../game/tables/ChestTable.cpp
     ../game/tables/AwardTable.cpp
@@ -524,6 +524,7 @@ add_executable(openyamm_unit_tests
     ../game/rules/maw/MawProgress.cpp
     ../game/rules/maw/MawNpcPresence.cpp
     ../game/rules/maw/MawRules.cpp
+    ../game/rules/maw/MawRulesFactory.cpp
     ../game/rules/maw/MawSkillFormulas.cpp
     ../game/rules/maw/MawClassRules.cpp
     ../game/rules/maw/MawClassSpells.cpp

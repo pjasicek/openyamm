@@ -1,0 +1,183 @@
+# The example content mod's fights, options and ending (examples/mods/bloodmoon_isle, README.md "What it shows";
+# bloodmoon_isle.yml plays its quest, shops and travel). On Evenmorn Island: the moon hunters' cache and the letter added
+# to the shipped map, Ysolde's shore watch (a spawn's on_killed QBit, a hand-in), a line after the game's own well
+# (event_completed), and the game's altar (event 452), which the mod replaces (mod.yml replaces_events): it gives the
+# game's +10 Accuracy once, asks about the letter first and answers a party that broke the pact, with the mod's ending.
+# The moon hunters' gear: the ring's formula, two and three pieces of the set, a blow raised by a quarter
+# (mod.modify "damage") and the setting that turns it off. In the dungeon: Abbot Corvin's own behaviour (a ward, the
+# ghouls who answer him as the setting says, back to his altar), across a save, and the horned one's kill credit.
+# Settings are written as the Settings screen saves them (mod_setting:<mod>:<id>), as scenarios open no such screen.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/bloodmoon_isle_hunters.yml --scenario-no-color
+id: mods.bloodmoon_isle_hunters
+title: "Content mods: the example mod's set, combat hooks, options, boss behaviour, replaced altar and ending"
+world: mm7
+mode: faithful
+tags: [mods, combat, actors, items, events]
+mods:
+  fixture: ../../../examples/mods/bloodmoon_isle/mods
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+      party:
+        gold: 100
+        food: 20
+        members:
+          - {name: Ana, class: Archer, level: 20, accuracy: 20, speed: 20, endurance: 60,
+             skills: [{name: Bow, level: 10, mastery: 2}, {name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.2.0: on, content mod"}
+
+  # The cache (map event 62001: the brazier has 62000) and the letter on the sand.
+  - play_lua: {source: "loot_chest(62001)"}
+  - assert: {inventory_any_member: [{item_id: 14003, count: 1}, {item_id: 222, min_count: 1}]}
+  - set_pose: {map: out09.odm, x: 8650, y: -3400, z: 32, yaw_degrees: 0}
+  - advance_runtime: {seconds: 0.5}
+  - pick_up: {item_id: 14005}
+  - assert: {inventory_any_member: [{item_id: 14005, count: 1}]}
+
+  # The replaced altar. With the letter it asks: "no" keeps it, and the game's prayer does not run.
+  - play_lua: {source: 'remember("accuracy", 0)'}
+  - execute_event: {id: 452}
+  - advance_runtime: {seconds: 0.2}
+  - answer_input: {text: "no", expect_before: {input_prompt: {event_id: 452}}, expect: {matched: false}}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {inventory_any_member: [{item_id: 14005, count: 1}]}
+  - play_lua:
+      source: |
+        assert(string.find(status(), "You keep the letter", 1, true), "status: " .. status())
+  # "Yes" burns it and runs the game's own event: its line, its +10 Accuracy.
+  - lua_event: {source: "evt.SetGlobalVar('test_accuracy', evt.GetPlayerStat(0, 'accuracy', 'base'))"}
+  - execute_event: {id: 452}
+  - advance_runtime: {seconds: 0.2}
+  - answer_input: {text: "yes", expect_before: {input_prompt: {event_id: 452}}, expect: {matched: true}}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {inventory_any_member: [{item_id: 14005, count: 0}], qbit_clear: [140024]}
+  - play_lua:
+      source: |
+        assert(string.find(status(), "+10 Accuracy and Speed", 1, true), "status: " .. status())
+  - lua_event:
+      source: |
+        assert(evt.GetPlayerStat(0, 'accuracy', 'base') == evt.GetGlobalVar('test_accuracy', 0) + 10, 'no +10')
+  # Without the letter it is the game's altar again, which gives its bonus once.
+  - execute_event: {id: 452}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {input_prompt: {active: false}}
+  - play_lua: {source: 'assert(string.find(status(), "You Pray", 1, true), "status: " .. status())'}
+
+  # The game's well, then the mod's line.
+  - execute_event: {id: 205}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_named_global_var: {name: "mod:bloodmoon_isle:wells", value: 1}}
+
+  # Ysolde's shore watch: taken, not payable while a ghoul stands, paid once the last one falls.
+  - lua_event: {source: "evt.EnterHouse(247)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Ysolde"}
+  - assert: {dialog: {active: true, action_label_present: "The south shore", action_label_absent: "The shore is clear"}}
+  - select_topic: {match_label: "The south shore"}
+  - assert: {qbit_set: [140020], qbit_clear: [140021, 140022]}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, action_label_absent: "The shore is clear"}}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: false}}
+  - assert: {actor_count: {monster_id: 20401, min: 3, max: 3}}
+  - damage_actor: {all: true, monster_ids: [20401], limit: 2, amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_clear: [140021]}
+  - damage_actor: {all: true, monster_ids: [20401], amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_set: [140021]}
+  - lua_event: {source: "evt.EnterHouse(247)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Ysolde"}
+  - select_topic: {match_label: "The shore is clear"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {qbit_set: [140022], qbit_clear: [140020]}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: 'stow()'}
+  - assert: {inventory_any_member: [{item_id: 14004, count: 1}]}
+
+  # The set, piece by piece. The ring: 10 ranks of Bow are +2 Accuracy. Two pieces: +5 Speed. Three: +15 hit points.
+  - lua_event:
+      source: |
+        evt.SetGlobalVar('test_accuracy', evt.GetPlayerStat(0, 'accuracy', 'actual'))
+        evt.SetGlobalVar('test_speed', evt.GetPlayerStat(0, 'speed', 'actual'))
+  - equip_item: {item_id: 14003, member_index: 0, slot: ring1}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {state_dump_named_global_var: {name: "mod:bloodmoon_isle:pieces_0", value: 1}}
+  - lua_event:
+      source: |
+        assert(evt.GetPlayerStat(0, 'accuracy', 'actual') == evt.GetGlobalVar('test_accuracy', 0) + 2, 'the ring')
+        assert(evt.GetPlayerStat(0, 'speed', 'actual') == evt.GetGlobalVar('test_speed', 0), 'one piece')
+  - equip_item: {item_id: 14004, member_index: 0, slot: amulet}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {state_dump_named_global_var: {name: "mod:bloodmoon_isle:pieces_0", value: 2}}
+  - play_lua: {source: 'assert(string.find(status(), "The moonsilver hums", 1, true), "status: " .. status())'}
+  - lua_event:
+      source: |
+        assert(evt.GetPlayerStat(0, 'speed', 'actual') == evt.GetGlobalVar('test_speed', 0) + 5, 'two pieces')
+  - console: {line: "item give 14001"}
+  - equip_item: {item_id: 14001, member_index: 0, slot: main_hand}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {state_dump_named_global_var: {name: "mod:bloodmoon_isle:pieces_0", value: 3}}
+
+  # The blade on a Blood Moon Ghast, with real blows: a quarter more with the setting on (rounded down, so a little less
+  # on its small rolls), the game's own damage with it off. Its death by the party is counted (damage_applied).
+  - set_pose: {map: out09.odm, x: 8650, y: -3400, z: 32, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 20401, near_party: true}
+  - lua_event: {source: "evt.SetGlobalVar('mod_setting:bloodmoon_isle:hunters_edge', 0)"}
+  - party_attack: {actor_index: last, count: 400, record: plain, min_hit_rate: 0.3, report: true}
+  - lua_event: {source: "evt.SetGlobalVar('mod_setting:bloodmoon_isle:hunters_edge', 1)"}
+  - party_attack: {actor_index: last, count: 400, ratio_to: plain, applied_ratio: [1.12, 1.32], report: true}
+  - party_attack: {actor_index: last, count: 100, kill: true, report: true}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_named_global_var: {name: "mod:bloodmoon_isle:hunted", value: 1}}
+
+  # Abbot Corvin (actor 10), with two ghouls to answer him.
+  - lua_event: {source: "evt.SetGlobalVar('mod_setting:bloodmoon_isle:guards', 2)"}
+  - load_map: {map: bloodmoon.blv}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {actor_count: {name: "Abbot Corvin", monster_id: 20403, hostile: true, min: 1, max: 1}}
+  - assert: {actor_count: {near: [320, 192, 700], monster_id: 20401, min: 0, max: 1}}
+  # His blood veil (models/shields.yml) takes the first 25 of a blow.
+  - assert: {actor_visible: {actor_index: 10, hp: 88, shield_raised: true, shield_fraction: [1, 1]}}
+  - damage_actor: {actor_index: 10, amount: 75}
+  - assert: {actor_visible: {actor_index: 10, hp: 38, shield_raised: false}}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: 'assert(string.find(status(), "Abbot Corvin calls", 1, true), "status: " .. status())'}
+  - assert: {actor_count: {monster_id: 20401, min: 3, max: 3}}
+  # His ward stands, with the timer that ends it.
+  - console: {line: "actor behavior", expect_contains: "10 bloodmoon_isle/corvin hp=38/88 wards=1 timers=1"}
+  # Saved and loaded: he does not call again.
+  - save_game: {name: corvin}
+  - load_game: {name: corvin}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 20401, min: 3, max: 3}}
+  # A load raises his veil again (its charge is not saved), so this blow has 25 to spend on it.
+  - assert: {actor_visible: {actor_index: 10, hp: 38, shield_raised: true}}
+  - damage_actor: {actor_index: 10, amount: 51}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_visible: {actor_index: 10, hp: 12}}
+  - assert: {actor_count: {name: "Abbot Corvin", near: [320, 192, 400], min: 1, max: 1}}
+  - damage_actor: {actor_index: 10, amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_set: [140010], qbit_clear: [140023]}
+  # The horned one: tables/kill_credits.yml.
+  - damage_actor: {actor_index: 4, amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_set: [140023]}
+
+  # The pact broken: Evenmorn's altar runs the game's prayer, then answers once and queues the mod's ending.
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "evt.SetQuestBit(140002)"}
+  - execute_event: {id: 452}
+  - assert: {state_dump_named_global_var: {name: "mod_ending:bloodmoon_isle:pact", value: 1}}
+  - assert: {qbit_set: [140024]}

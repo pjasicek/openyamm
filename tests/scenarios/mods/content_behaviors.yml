@@ -1,0 +1,43 @@
+# A content mod's own actor behaviours (docs/modding/MONSTERS.md, "Behaviours") on the map and monster of
+# fixtures/content_monster: event 3 wakes the wisp's behaviour, which turns invulnerable, summons and runs an event of
+# the mod's map script. Its state and its invulnerability survive a save; evt.SetActorBehavior replaces it. Event 8
+# calls the actor and party functions added with Lua API 1.1.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_behaviors.yml --scenario-no-color
+id: mods.content_behaviors
+title: "Content mods: a mod's own actor behaviour wakes, summons, survives a save and is replaced"
+world: mm7
+mode: faithful
+tags: [mods, actors]
+mods:
+  fixture: fixtures/content_monster
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - load_map: {map: fc_pit.blv}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 8}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:functions", value: 1}}
+  - execute_event: {id: 3}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:woken", value: 1}}
+  - assert: {actor_count: {monster_id: 20102, min: 2, max: 2}}
+  - execute_event: {id: 9}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:hits", value: 1}}
+  - assert: {actor_visible: {actor_index: 0, hp: 40}}
+  - save_game: {name: woken}
+  - load_game: {name: woken}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 9}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:hits", value: 2}}
+  - assert: {actor_visible: {actor_index: 0, hp: 40}}
+  - execute_event: {id: 3}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:woken", value: 2}}
+  - assert: {actor_count: {monster_id: 20102, min: 2, max: 2}}
+  - execute_event: {id: 6}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:sleeping", value: 1}}
+  - damage_actor: {actor_index: 0, amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: 0, hp: 0}}

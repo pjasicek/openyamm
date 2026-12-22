@@ -198,7 +198,6 @@ materials:
     normal_ao_rough: snow/normal_ao_rough.oytex
     mean_color: [0.874, 0.9345, 0.9872]
     physical_size_m: 2.0
-    specular: 0.15
     license: CC0 1.0
     origin: https://ambientcg.com/view?id=Snow008A
   soil:
@@ -221,7 +220,6 @@ materials:
     normal_ao_rough: swamp/normal_ao_rough.oytex
     mean_color: [0.1409, 0.2343, 0.1078]
     physical_size_m: 2.0
-    specular: 0.6
     license: CC0 1.0
     origin: https://ambientcg.com/view?id=Moss004
     pools: true

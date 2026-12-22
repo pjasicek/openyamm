@@ -3,8 +3,11 @@
 #include "game/gameplay/Mm9ActorRules.h"
 
 #include "game/audio/SoundRef.h"
+#include "game/content/ContentModBehaviors.h"
 #include "game/events/EventRuntime.h"
 #include "game/events/EvtEnums.h"
+#include "game/events/ModLuaApi.h"
+#include "game/events/ScriptedEventProgram.h"
 #include "game/gameplay/ActorBehaviorCatalog.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/MonsterSpellSupport.h"
@@ -36,6 +39,15 @@ struct ActorBehaviorRuntime::LuaCallContext
     const Party *pParty = nullptr;
     // An MM9 boss script's hold on its loop (phase 5).
     ActorBehaviorMm9Script *pMm9 = nullptr;
+    // The content mod whose script runs (empty for the game's own) and what its handler has used so far.
+    std::string owner;
+    const ScriptedEventProgram *pMapEvents = nullptr;
+    uint32_t actorCount = 0;
+    size_t queued = 0;
+    // Self calls that did not return: a script may catch their errors, but not without end.
+    size_t failedCalls = 0;
+    // Why the script must stop even when it caught the error.
+    const char *pStopReason = nullptr;
 };
 
 namespace
@@ -48,6 +60,17 @@ constexpr const char *SelfActorKey = "__actor";
 constexpr float DefaultThinkIntervalSeconds = 0.5f;
 constexpr float DefaultPerformSeconds = 1.5f;
 constexpr int MaxSerializedDepth = 16;
+constexpr size_t MaxSerializedBytes = size_t(1024) * 1024;
+// A content mod's self functions (ModLuaApi.yml `behavior`).
+constexpr double ModSelfNumberLimit = 10000000.0;
+constexpr size_t ModSelfTextLimit = 1024;
+// onTrigger messages an actor holds until its next step.
+constexpr size_t PendingEventCap = 64;
+constexpr size_t ModSelfFailedCallLimit = 64;
+constexpr size_t ModSelfWardLimit = 8;
+constexpr size_t ModSelfTimerLimit = 32;
+// No mod's script summons past this many actors on the map: the worlds themselves have no limit.
+constexpr uint32_t ModSummonActorLimit = 1000;
 
 enum class SerializedTag : uint8_t
 {
@@ -103,9 +126,17 @@ bool readSerializedValue(const std::vector<uint8_t> &data, size_t &offset, Value
 }
 
 // Script state holds plain data only: booleans, numbers, strings and nested tables of them.
-bool serializeLuaValue(lua_State *pLuaState, int index, std::vector<uint8_t> &out, int depth, std::string &error)
+bool serializeLuaValue(lua_State *pLuaState, int index, std::vector<uint8_t> &out, int depth, size_t byteLimit,
+    std::string &error)
 {
     index = lua_absindex(pLuaState, index);
+
+    // The limit also ends a table that holds itself.
+    if (out.size() > byteLimit || !lua_checkstack(pLuaState, 4))
+    {
+        error = "script state is larger than " + std::to_string(byteLimit / 1024) + " KiB";
+        return false;
+    }
 
     switch (lua_type(pLuaState, index))
     {
@@ -130,6 +161,13 @@ bool serializeLuaValue(lua_State *pLuaState, int index, std::vector<uint8_t> &ou
         {
             size_t length = 0;
             const char *pText = lua_tolstring(pLuaState, index, &length);
+
+            if (length > byteLimit)
+            {
+                error = "script state is larger than " + std::to_string(byteLimit / 1024) + " KiB";
+                return false;
+            }
+
             appendValue(out, SerializedTag::String);
             appendValue(out, static_cast<uint32_t>(length));
             appendBytes(out, pText, length);
@@ -161,8 +199,8 @@ bool serializeLuaValue(lua_State *pLuaState, int index, std::vector<uint8_t> &ou
                     return false;
                 }
 
-                if (!serializeLuaValue(pLuaState, -2, out, depth + 1, error)
-                    || !serializeLuaValue(pLuaState, -1, out, depth + 1, error))
+                if (!serializeLuaValue(pLuaState, -2, out, depth + 1, byteLimit, error)
+                    || !serializeLuaValue(pLuaState, -1, out, depth + 1, byteLimit, error))
                 {
                     lua_pop(pLuaState, 2);
                     return false;
@@ -186,7 +224,7 @@ bool deserializeLuaValue(lua_State *pLuaState, const std::vector<uint8_t> &data,
 {
     SerializedTag tag = SerializedTag::False;
 
-    if (depth > MaxSerializedDepth || !readSerializedValue(data, offset, tag))
+    if (depth > MaxSerializedDepth || !lua_checkstack(pLuaState, 4) || !readSerializedValue(data, offset, tag))
     {
         return false;
     }
@@ -543,14 +581,20 @@ int luaSelfRandom(lua_State *pLuaState)
     const lua_Integer low = argumentCount >= 3 ? luaL_checkinteger(pLuaState, 2) : 1;
     const lua_Integer high = luaL_checkinteger(pLuaState, argumentCount >= 3 ? 3 : 2);
     luaL_argcheck(pLuaState, high >= low, argumentCount >= 3 ? 3 : 2, "empty random interval");
-    lua_pushinteger(pLuaState, low + lua_Integer(value % uint32_t(high - low + 1)));
+    // The generator gives 24 bits; the difference is taken unsigned, since it can pass the largest integer.
+    const uint64_t span = uint64_t(high) - uint64_t(low);
+    luaL_argcheck(pLuaState, span < (uint64_t(1) << 24), argumentCount >= 3 ? 3 : 2, "random interval too wide");
+    lua_pushinteger(pLuaState, low + lua_Integer(value % uint32_t(span + 1)));
     return 1;
 }
 
 int luaSelfSay(lua_State *pLuaState)
 {
-    // A behaviour's line, in the interface language as the evt bindings show theirs.
-    callContext(pLuaState).pResult->statusMessages.push_back(Engine::localize(luaL_checkstring(pLuaState, 2)));
+    // A behaviour's line, in the interface language as the evt bindings show theirs: a mod's by its own catalogue.
+    const ActorBehaviorRuntime::LuaCallContext &context = callContext(pLuaState);
+    const char *pText = luaL_checkstring(pLuaState, 2);
+    context.pResult->statusMessages.push_back(
+        context.owner.empty() ? Engine::localize(pText) : Engine::localizeOwned(pText, context.owner, {}));
     return 0;
 }
 
@@ -1429,6 +1473,316 @@ const luaL_Reg SelfMethods[] = {
     {nullptr, nullptr},
 };
 
+ModLuaValueKind luaValueKind(lua_State *pLuaState, int index)
+{
+    switch (lua_type(pLuaState, index))
+    {
+        case LUA_TNONE:
+        case LUA_TNIL: return ModLuaValueKind::Nil;
+        case LUA_TBOOLEAN: return ModLuaValueKind::Boolean;
+        case LUA_TSTRING: return ModLuaValueKind::String;
+        case LUA_TTABLE: return ModLuaValueKind::Table;
+        case LUA_TFUNCTION: return ModLuaValueKind::Function;
+        case LUA_TNUMBER:
+        {
+            int isInteger = 0;
+            lua_tointegerx(pLuaState, index, &isInteger);
+            return isInteger != 0 ? ModLuaValueKind::Integer : ModLuaValueKind::Number;
+        }
+        // No type of the contract takes a coroutine or userdata, and a mod has neither.
+        default: return ModLuaValueKind::Function;
+    }
+}
+
+// What is wrong with a value a mod's script passes as `type`: the kinds of a table's fields, which the call's own
+// check leaves to the function, and numbers and texts no function needs that large.
+std::string modValueProblem(lua_State *pLuaState, int index, const ModLuaApiType &type, const std::string &name)
+{
+    index = lua_absindex(pLuaState, index);
+    const ModLuaValueKind kind = luaValueKind(pLuaState, index);
+
+    if (!modLuaApiTypeAccepts(type, kind))
+    {
+        return name + " needs " + modLuaApiTypeText(type) + ", not " + modLuaValueKindName(kind);
+    }
+
+    if (kind == ModLuaValueKind::Integer || kind == ModLuaValueKind::Number)
+    {
+        const double value = lua_tonumber(pLuaState, index);
+        return value >= -ModSelfNumberLimit && value <= ModSelfNumberLimit ? std::string() : name + " is out of range";
+    }
+
+    if (kind == ModLuaValueKind::String)
+    {
+        return lua_rawlen(pLuaState, index) <= ModSelfTextLimit ? std::string() : name + " is too long";
+    }
+
+    if (kind != ModLuaValueKind::Table)
+    {
+        return {};
+    }
+
+    const ModLuaApiType *pTable = &type;
+
+    if (type.kind == ModLuaApiTypeKind::Union)
+    {
+        pTable = &*std::find_if(type.items.begin(), type.items.end(),
+            [](const ModLuaApiType &item) { return modLuaApiTypeAccepts(item, ModLuaValueKind::Table); });
+    }
+
+    if (!lua_checkstack(pLuaState, 4))
+    {
+        return name + " nests too deep";
+    }
+
+    if (pTable->kind == ModLuaApiTypeKind::Record)
+    {
+        for (const ModLuaApiField &field : pTable->fields)
+        {
+            lua_pushstring(pLuaState, field.name.c_str());
+            lua_rawget(pLuaState, index);
+            const bool absent = lua_isnil(pLuaState, -1);
+            const std::string problem = absent
+                ? (field.optional ? std::string() : name + " needs " + field.name)
+                : modValueProblem(pLuaState, -1, field.type, field.name);
+            lua_pop(pLuaState, 1);
+
+            if (!problem.empty())
+            {
+                return problem;
+            }
+        }
+    }
+
+    lua_pushnil(pLuaState);
+
+    while (lua_next(pLuaState, index) != 0)
+    {
+        std::string problem;
+
+        if (pTable->kind == ModLuaApiTypeKind::List)
+        {
+            problem = lua_type(pLuaState, -2) == LUA_TNUMBER
+                ? modValueProblem(pLuaState, -1, pTable->items.front(), name) : name + " needs a list";
+        }
+        else if (pTable->kind == ModLuaApiTypeKind::Record)
+        {
+            const std::string key = lua_type(pLuaState, -2) == LUA_TSTRING ? lua_tostring(pLuaState, -2) : "?";
+            const bool known = std::any_of(pTable->fields.begin(), pTable->fields.end(),
+                [&key](const ModLuaApiField &field) { return field.name == key; });
+            problem = known ? std::string() : name + " has no field '" + key.substr(0, 64) + "'";
+        }
+
+        if (!problem.empty())
+        {
+            lua_pop(pLuaState, 2);
+            return problem;
+        }
+
+        lua_pop(pLuaState, 1);
+    }
+
+    return {};
+}
+
+// The monsters a self:summon or self:summonAt call asks for, 0 for every other function.
+size_t modSummonCount(lua_State *pLuaState, const ModLuaApiEntry &entry)
+{
+    const int argument = entry.name == "self:summon" ? 3 : entry.name == "self:summonAt" ? 6 : 0;
+
+    if (argument == 0)
+    {
+        return 0;
+    }
+
+    return lua_isnoneornil(pLuaState, argument)
+        ? 1 : size_t(std::clamp<lua_Integer>(lua_tointeger(pLuaState, argument), 1, 16));
+}
+
+std::string modSelfCallProblem(lua_State *pLuaState, const ModLuaApiEntry &entry,
+    ActorBehaviorRuntime::LuaCallContext &context)
+{
+    std::vector<ModLuaValueKind> kinds;
+
+    for (int index = 2; index <= lua_gettop(pLuaState); ++index)
+    {
+        kinds.push_back(luaValueKind(pLuaState, index));
+    }
+
+    const ModLuaApiSignature *pForm = modLuaApiMatchSignature(entry, kinds);
+
+    if (pForm == nullptr)
+    {
+        return modLuaApiCallProblem(entry, kinds);
+    }
+
+    for (size_t index = 0; index < std::min(kinds.size(), pForm->parameters.size()); ++index)
+    {
+        const ModLuaApiParameter &parameter = pForm->parameters[index];
+
+        if (kinds[index] == ModLuaValueKind::Nil)
+        {
+            continue;
+        }
+
+        if (std::string problem = modValueProblem(pLuaState, int(index) + 2, parameter.type, parameter.name);
+            !problem.empty())
+        {
+            return entry.name + ": " + problem;
+        }
+    }
+
+    if (entry.queued)
+    {
+        context.queued += std::max<size_t>(modSummonCount(pLuaState, entry), 1);
+
+        if (context.queued > ModLuaQueueCap)
+        {
+            context.pStopReason = "one handler queued more than 64 messages, sounds, effects, commands and monsters";
+            return context.pStopReason;
+        }
+    }
+
+    if (entry.name == "self:addWard" && context.pState->wards.size() >= ModSelfWardLimit)
+    {
+        lua_getfield(pLuaState, 2, "id");
+        const std::string id = lua_tostring(pLuaState, -1);
+        lua_pop(pLuaState, 1);
+
+        if (std::none_of(context.pState->wards.begin(), context.pState->wards.end(),
+                [&id](const ActorBehaviorWard &ward) { return ward.id == id; }))
+        {
+            return "self:addWard: at most " + std::to_string(ModSelfWardLimit) + " wards at once";
+        }
+    }
+
+    if (entry.name == "self:startTimer" && context.pState->timers.size() >= ModSelfTimerLimit)
+    {
+        const std::string name = lua_tostring(pLuaState, 2);
+
+        if (std::none_of(context.pState->timers.begin(), context.pState->timers.end(),
+                [&name](const ActorBehaviorTimer &timer) { return timer.name == name; }))
+        {
+            return "self:startTimer: at most " + std::to_string(ModSelfTimerLimit) + " timers at once";
+        }
+    }
+
+    if (entry.name == "self:runEvent")
+    {
+        const lua_Integer eventId = lua_tointeger(pLuaState, 2);
+
+        if (eventId <= 0 || eventId > 65535 || context.pMapEvents == nullptr
+            || context.pMapEvents->eventOwner(uint16_t(eventId)) != context.owner)
+        {
+            return "self:runEvent(" + std::to_string(eventId) + "): not an event this mod registered on this map";
+        }
+    }
+
+    return {};
+}
+
+// A self function as a content mod's script calls it: checked against the contract (upvalue 1: its entry), then the
+// game's own function (upvalue 2).
+int modSelfCall(lua_State *pLuaState)
+{
+    const ModLuaApiEntry &entry = modLuaApi().behavior[size_t(lua_tointeger(pLuaState, lua_upvalueindex(1)))];
+    ActorBehaviorRuntime::LuaCallContext &context = callContext(pLuaState);
+
+    if (context.pStopReason == nullptr && ++context.failedCalls > ModSelfFailedCallLimit)
+    {
+        context.pStopReason = "too many failed self calls in one handler";
+    }
+
+    if (context.pStopReason != nullptr)
+    {
+        return luaL_error(pLuaState, "%s", context.pStopReason);
+    }
+
+    bool refused = false;
+
+    {
+        // On the stack before the string is gone: lua_error does not return.
+        const std::string problem = modSelfCallProblem(pLuaState, entry, context);
+
+        if (!problem.empty())
+        {
+            luaL_where(pLuaState, 1);
+            lua_pushlstring(pLuaState, problem.data(), problem.size());
+            lua_concat(pLuaState, 2);
+            refused = true;
+        }
+    }
+
+    if (refused)
+    {
+        return lua_error(pLuaState);
+    }
+
+    const size_t summons = modSummonCount(pLuaState, entry);
+
+    if (summons != 0 && context.actorCount + context.pResult->summons.size() + summons > ModSummonActorLimit)
+    {
+        --context.failedCalls;
+        lua_pushboolean(pLuaState, 0);
+        return 1;
+    }
+
+    // An optional argument passed as nil is one left out.
+    while (lua_gettop(pLuaState) > 1 && lua_isnil(pLuaState, -1))
+    {
+        lua_pop(pLuaState, 1);
+    }
+
+    const int argumentCount = lua_gettop(pLuaState);
+    lua_pushvalue(pLuaState, lua_upvalueindex(2));
+    lua_insert(pLuaState, 1);
+    lua_call(pLuaState, argumentCount, LUA_MULTRET);
+    --context.failedCalls;
+
+    if (summons != 0)
+    {
+        lua_pushboolean(pLuaState, 1);
+    }
+
+    return lua_gettop(pLuaState);
+}
+
+// The metatable of self: every function of the engine for the game's scripts, the contract's for a mod's.
+void registerSelfMetatable(lua_State *pLuaState, bool contentMod)
+{
+    luaL_newmetatable(pLuaState, SelfMetatableName);
+
+    if (!contentMod)
+    {
+        luaL_newlib(pLuaState, SelfMethods);
+        lua_setfield(pLuaState, -2, "__index");
+        lua_pop(pLuaState, 1);
+        return;
+    }
+
+    lua_newtable(pLuaState);
+    const std::vector<ModLuaApiEntry> &entries = modLuaApi().behavior;
+
+    for (size_t index = 0; index < entries.size(); ++index)
+    {
+        const std::string name = entries[index].name.substr(std::strlen("self:"));
+
+        for (const luaL_Reg *pMethod = SelfMethods; pMethod->name != nullptr; ++pMethod)
+        {
+            if (name == pMethod->name)
+            {
+                lua_pushinteger(pLuaState, lua_Integer(index));
+                lua_pushcfunction(pLuaState, pMethod->func);
+                lua_pushcclosure(pLuaState, modSelfCall, 2);
+                lua_setfield(pLuaState, -2, pMethod->name);
+            }
+        }
+    }
+
+    lua_setfield(pLuaState, -2, "__index");
+    lua_pop(pLuaState, 1);
+}
+
 void applySpellFacts(ActorStatsFacts &stats, const ActorBehaviorSpell &spell, const SpellTable *pSpellTable)
 {
     stats.hasSpell1 = true;
@@ -1509,6 +1863,8 @@ ActorBehaviorFrameFacts ActorBehaviorRuntime::collectFrameFacts(
     facts.deltaSeconds = deltaSeconds;
     facts.partyPosition = {world.partyX(), world.partyY(), world.partyFootZ()};
     facts.pParty = world.party();
+    const std::optional<ScriptedEventProgram> *pMapEvents = world.localEventProgram();
+    facts.pMapEvents = pMapEvents != nullptr && *pMapEvents ? &**pMapEvents : nullptr;
     facts.actorCount = static_cast<uint32_t>(world.mapActorCount());
 
     std::vector<size_t> actorIndices;
@@ -2021,7 +2377,8 @@ bool ActorBehaviorRuntime::trigger(size_t actorIndex, const std::string &message
 {
     const auto iterator = m_instances.find(actorIndex);
 
-    if (iterator == m_instances.end() || iterator->second.state.deathHandled)
+    if (iterator == m_instances.end() || iterator->second.state.deathHandled
+        || iterator->second.mm9.events.size() >= PendingEventCap)
     {
         return false;
     }
@@ -2508,10 +2865,10 @@ bool ActorBehaviorRuntime::attach(
 
     if (existing != m_instances.end())
     {
-        if (m_lua)
+        if (const LuaHost *pHost = existing->second.pHost)
         {
-            m_lua->releaseRegistryReference(existing->second.selfReference);
-            m_lua->releaseRegistryReference(existing->second.stateReference);
+            pHost->lua().releaseRegistryReference(existing->second.selfReference);
+            pHost->lua().releaseRegistryReference(existing->second.stateReference);
         }
 
         m_instances.erase(existing);
@@ -2606,100 +2963,136 @@ ActorBehaviorRuntime::LuaCallContext *ActorBehaviorRuntime::activeCall() const
     return m_pActiveCall;
 }
 
-bool ActorBehaviorRuntime::ensureLua()
+ActorBehaviorRuntime::ActorBehaviorRuntime() = default;
+ActorBehaviorRuntime::~ActorBehaviorRuntime() = default;
+ActorBehaviorRuntime::LuaHost::LuaHost() = default;
+ActorBehaviorRuntime::LuaHost::~LuaHost() = default;
+
+const Engine::LuaStateOwner &ActorBehaviorRuntime::LuaHost::lua() const
 {
-    if (m_lua)
+    return pMod != nullptr ? pMod->lua() : *game;
+}
+
+bool ActorBehaviorRuntime::LuaHost::call(int argumentCount, int resultCount, std::optional<std::string> &error) const
+{
+    return pMod != nullptr ? pMod->call(argumentCount, resultCount, error)
+                           : game->call(argumentCount, resultCount, error);
+}
+
+ActorBehaviorRuntime::LuaHost *ActorBehaviorRuntime::ensureHost(const std::string &owner)
+{
+    if (m_pCatalog == nullptr)
     {
-        return true;
+        return nullptr;
     }
 
-    if (m_luaFailed || m_pCatalog == nullptr)
+    const auto [iterator, added] = m_hosts.try_emplace(owner);
+    LuaHost &host = iterator->second;
+
+    if (!added)
     {
-        return false;
+        return host.failed ? nullptr : &host;
     }
 
-    Engine::LuaStateOwner lua;
+    host.failed = true;
 
-    if (!lua.isValid())
+    if (!owner.empty())
     {
-        m_luaFailed = true;
-        return false;
+        host.pMod = std::make_unique<ContentModBehaviorState>(owner);
+        std::string error;
+
+        if (!host.pMod->open(m_pCatalog->librarySource(), m_pCatalog->librarySourcePath(), error))
+        {
+            std::cerr << "Mod " << owner << ": actor behaviour library failed: " << error << '\n';
+            return nullptr;
+        }
+    }
+    else
+    {
+        host.game.emplace();
+
+        if (!host.game->isValid())
+        {
+            return nullptr;
+        }
+
+        host.game->openApprovedLibraries();
+        lua_State *pLuaState = host.game->state();
+
+        // Behaviours only use what the engine hands them: no file or chunk loading, and self:random() for randomness so
+        // a fight replays identically from a save.
+        host.game->removeCodeLoading();
+
+        lua_getglobal(pLuaState, LUA_MATHLIBNAME);
+        lua_pushnil(pLuaState);
+        lua_setfield(pLuaState, -2, "random");
+        lua_pushnil(pLuaState);
+        lua_setfield(pLuaState, -2, "randomseed");
+        lua_pop(pLuaState, 1);
+        std::optional<std::string> error;
+
+        if (!m_pCatalog->librarySource().empty()
+            && !host.game->runChunk(m_pCatalog->librarySource(), "@" + m_pCatalog->librarySourcePath(), error))
+        {
+            std::cerr << "Actor behaviour library failed: " << error.value_or("unknown error") << '\n';
+            return nullptr;
+        }
     }
 
-    lua.openApprovedLibraries();
-    lua_State *pLuaState = lua.state();
-
-    // Behaviours only use what the engine hands them: no file or chunk loading, and self:random() for randomness so
-    // a fight replays identically from a save.
-    lua.removeCodeLoading();
-
-    lua_getglobal(pLuaState, LUA_MATHLIBNAME);
-    lua_pushnil(pLuaState);
-    lua_setfield(pLuaState, -2, "random");
-    lua_pushnil(pLuaState);
-    lua_setfield(pLuaState, -2, "randomseed");
-    lua_pop(pLuaState, 1);
-
+    lua_State *pLuaState = host.lua().state();
     lua_pushlightuserdata(pLuaState, this);
     lua_setfield(pLuaState, LUA_REGISTRYINDEX, RuntimeRegistryKey);
-
-    luaL_newmetatable(pLuaState, SelfMetatableName);
-    luaL_newlib(pLuaState, SelfMethods);
-    lua_setfield(pLuaState, -2, "__index");
-    lua_pop(pLuaState, 1);
-
-    std::optional<std::string> error;
-
-    if (!m_pCatalog->librarySource().empty()
-        && !lua.runChunk(m_pCatalog->librarySource(), "@" + m_pCatalog->librarySourcePath(), error))
-    {
-        std::cerr << "Actor behaviour library failed: " << error.value_or("unknown error") << '\n';
-        m_luaFailed = true;
-        return false;
-    }
-
-    m_lua.emplace(std::move(lua));
-    return true;
+    registerSelfMetatable(pLuaState, !owner.empty());
+    host.failed = false;
+    return &host;
 }
 
 void ActorBehaviorRuntime::destroyLua()
 {
     for (auto &[actorIndex, record] : m_instances)
     {
+        record.pHost = nullptr;
+        record.moduleReference = LUA_NOREF;
         record.selfReference = LUA_NOREF;
         record.stateReference = LUA_NOREF;
     }
 
-    m_moduleReferences.clear();
-    m_lua.reset();
-    m_luaFailed = false;
+    m_hosts.clear();
 }
 
-int ActorBehaviorRuntime::moduleReference(const std::string &behaviorId)
+int ActorBehaviorRuntime::moduleReference(LuaHost &host, const std::string &behaviorId)
 {
-    const auto cached = m_moduleReferences.find(behaviorId);
+    const auto [cached, added] = host.moduleReferences.try_emplace(behaviorId, LUA_NOREF);
 
-    if (cached != m_moduleReferences.end())
+    if (!added)
     {
         return cached->second;
     }
 
-    const ActorBehaviorDefinition *pDefinition = m_pCatalog->findBehavior(behaviorId);
+    const ActorBehaviorDefinition &definition = *m_pCatalog->findBehavior(behaviorId);
 
-    if (pDefinition == nullptr || !ensureLua())
+    if (host.pMod != nullptr)
     {
-        return LUA_NOREF;
+        std::string error;
+
+        if (!host.pMod->loadModule(definition.sourcePath, definition.source, error))
+        {
+            std::cerr << "Mod " << definition.owner << ": actor behaviour " << behaviorId << " failed: " << error
+                      << '\n';
+            return LUA_NOREF;
+        }
+
+        cached->second = host.lua().createRegistryReference();
+        return cached->second;
     }
 
-    lua_State *pLuaState = m_lua->state();
-    const std::string chunkName = "@" + pDefinition->sourcePath;
+    lua_State *pLuaState = host.lua().state();
+    const std::string chunkName = "@" + definition.sourcePath;
 
-    if (luaL_loadbuffer(pLuaState, pDefinition->source.c_str(), pDefinition->source.size(), chunkName.c_str())
-        != LUA_OK)
+    if (luaL_loadbuffer(pLuaState, definition.source.c_str(), definition.source.size(), chunkName.c_str()) != LUA_OK)
     {
         std::cerr << "Actor behaviour load failed: " << lua_tostring(pLuaState, -1) << '\n';
         lua_pop(pLuaState, 1);
-        m_moduleReferences[behaviorId] = LUA_NOREF;
         return LUA_NOREF;
     }
 
@@ -2713,10 +3106,9 @@ int ActorBehaviorRuntime::moduleReference(const std::string &behaviorId)
 
     std::optional<std::string> error;
 
-    if (!m_lua->call(0, 1, error))
+    if (!host.call(0, 1, error))
     {
         std::cerr << "Actor behaviour " << behaviorId << " failed: " << error.value_or("unknown error") << '\n';
-        m_moduleReferences[behaviorId] = LUA_NOREF;
         return LUA_NOREF;
     }
 
@@ -2724,13 +3116,11 @@ int ActorBehaviorRuntime::moduleReference(const std::string &behaviorId)
     {
         std::cerr << "Actor behaviour " << behaviorId << " must return Behavior.define{...}\n";
         lua_pop(pLuaState, 1);
-        m_moduleReferences[behaviorId] = LUA_NOREF;
         return LUA_NOREF;
     }
 
-    const int reference = m_lua->createRegistryReference();
-    m_moduleReferences[behaviorId] = reference;
-    return reference;
+    cached->second = host.lua().createRegistryReference();
+    return cached->second;
 }
 
 bool ActorBehaviorRuntime::ensureInstanceLua(InstanceRecord &record)
@@ -2740,14 +3130,24 @@ bool ActorBehaviorRuntime::ensureInstanceLua(InstanceRecord &record)
         return false;
     }
 
-    if (moduleReference(record.state.behaviorId) == LUA_NOREF)
+    if (record.pHost == nullptr)
+    {
+        const ActorBehaviorDefinition *pDefinition =
+            m_pCatalog != nullptr ? m_pCatalog->findBehavior(record.state.behaviorId) : nullptr;
+        record.pHost = pDefinition != nullptr ? ensureHost(pDefinition->owner) : nullptr;
+        record.moduleReference =
+            record.pHost != nullptr ? moduleReference(*record.pHost, record.state.behaviorId) : LUA_NOREF;
+    }
+
+    if (record.moduleReference == LUA_NOREF)
     {
         // A removed or broken script must not leave its saved wards or overrides active.
         reportScriptError(record, "behaviour script unavailable");
         return false;
     }
 
-    lua_State *pLuaState = m_lua->state();
+    const Engine::LuaStateOwner &lua = record.pHost->lua();
+    lua_State *pLuaState = lua.state();
 
     if (record.selfReference == LUA_NOREF)
     {
@@ -2755,7 +3155,7 @@ bool ActorBehaviorRuntime::ensureInstanceLua(InstanceRecord &record)
         lua_pushinteger(pLuaState, static_cast<lua_Integer>(record.state.actorIndex));
         lua_setfield(pLuaState, -2, SelfActorKey);
         luaL_setmetatable(pLuaState, SelfMetatableName);
-        record.selfReference = m_lua->createRegistryReference();
+        record.selfReference = lua.createRegistryReference();
     }
 
     if (record.stateReference == LUA_NOREF)
@@ -2774,7 +3174,7 @@ bool ActorBehaviorRuntime::ensureInstanceLua(InstanceRecord &record)
             std::cerr << "Actor behaviour state of actor " << record.state.actorIndex << " was unreadable; reset\n";
         }
 
-        record.stateReference = m_lua->createRegistryReference();
+        record.stateReference = lua.createRegistryReference();
     }
 
     return true;
@@ -2787,9 +3187,9 @@ bool ActorBehaviorRuntime::pushHandler(InstanceRecord &record, const char *pHand
         return false;
     }
 
-    lua_State *pLuaState = m_lua->state();
+    lua_State *pLuaState = record.pHost->lua().state();
     const int top = lua_gettop(pLuaState);
-    m_lua->pushRegistryReference(m_moduleReferences.at(record.state.behaviorId));
+    record.pHost->lua().pushRegistryReference(record.moduleReference);
     lua_getfield(pLuaState, -1, pHandlerName);
 
     // A handler table (onTimer = {name = fn}) is indexed by the key; a plain function handles every key.
@@ -2818,10 +3218,11 @@ bool ActorBehaviorRuntime::callPushedHandler(
     int argumentCount,
     const std::function<void(lua_State *)> &pushArguments)
 {
-    lua_State *pLuaState = m_lua->state();
+    LuaHost &host = *record.pHost;
+    lua_State *pLuaState = host.lua().state();
     const int top = lua_gettop(pLuaState) - 1;
-    m_lua->pushRegistryReference(record.selfReference);
-    m_lua->pushRegistryReference(record.stateReference);
+    host.lua().pushRegistryReference(record.selfReference);
+    host.lua().pushRegistryReference(record.stateReference);
 
     if (pushArguments)
     {
@@ -2836,10 +3237,25 @@ bool ActorBehaviorRuntime::callPushedHandler(
     context.partyPosition = actor.partyPosition;
     context.pParty = facts.pParty;
     context.pMm9 = &record.mm9;
+    context.pMapEvents = facts.pMapEvents;
+    context.actorCount = facts.actorCount;
+    const bool contentMod = host.pMod != nullptr;
+
+    if (contentMod)
+    {
+        context.owner = host.pMod->modId();
+    }
+
     m_pActiveCall = &context;
     std::optional<std::string> error;
-    const bool called = m_lua->call(2 + argumentCount, 0, error);
+    bool called = host.call(2 + argumentCount, 0, error);
     m_pActiveCall = nullptr;
+
+    if (called && context.pStopReason != nullptr)
+    {
+        called = false;
+        error = context.pStopReason;
+    }
 
     if (!called)
     {
@@ -2850,9 +3266,10 @@ bool ActorBehaviorRuntime::callPushedHandler(
 
     std::vector<uint8_t> serialized;
     std::string serializeError;
-    m_lua->pushRegistryReference(record.stateReference);
+    host.lua().pushRegistryReference(record.stateReference);
 
-    if (serializeLuaValue(pLuaState, -1, serialized, 0, serializeError))
+    if (serializeLuaValue(pLuaState, -1, serialized, 0,
+            contentMod ? ContentModBehaviorStateCap : MaxSerializedBytes, serializeError))
     {
         record.state.scriptState = std::move(serialized);
     }
@@ -3093,8 +3510,8 @@ void ActorBehaviorRuntime::updateInstance(
 
     if (state.thinkCooldownSeconds <= 0.0f && !record.failed && ensureInstanceLua(record))
     {
-        lua_State *pLuaState = m_lua->state();
-        m_lua->pushRegistryReference(m_moduleReferences.at(state.behaviorId));
+        lua_State *pLuaState = record.pHost->lua().state();
+        record.pHost->lua().pushRegistryReference(record.moduleReference);
         lua_getfield(pLuaState, -1, "think_interval");
         const float interval = lua_isnumber(pLuaState, -1)
             ? std::max(0.05f, static_cast<float>(lua_tonumber(pLuaState, -1))) : DefaultThinkIntervalSeconds;
@@ -3116,9 +3533,9 @@ void ActorBehaviorRuntime::fireHealthThresholds(
         return;
     }
 
-    lua_State *pLuaState = m_lua->state();
+    lua_State *pLuaState = record.pHost->lua().state();
     const int top = lua_gettop(pLuaState);
-    m_lua->pushRegistryReference(m_moduleReferences.at(record.state.behaviorId));
+    record.pHost->lua().pushRegistryReference(record.moduleReference);
     lua_getfield(pLuaState, -1, "onHealthBelow");
 
     if (!lua_istable(pLuaState, -1))
@@ -3161,10 +3578,18 @@ void ActorBehaviorRuntime::fireHealthThresholds(
             return;
         }
 
-        m_lua->pushRegistryReference(m_moduleReferences.at(record.state.behaviorId));
+        record.pHost->lua().pushRegistryReference(record.moduleReference);
         lua_getfield(pLuaState, -1, "onHealthBelow");
+
+        // The handler before this one may have taken the table away.
+        if (!lua_istable(pLuaState, -1))
+        {
+            lua_settop(pLuaState, top);
+            return;
+        }
+
         lua_pushnumber(pLuaState, threshold);
-        lua_gettable(pLuaState, -2);
+        lua_rawget(pLuaState, -2);
 
         if (!lua_isfunction(pLuaState, -1))
         {
@@ -3238,9 +3663,20 @@ void ActorBehaviorRuntime::rebuildProjectileWards(const ActorBehaviorFrameFacts 
 
 void ActorBehaviorRuntime::reportScriptError(InstanceRecord &record, const std::string &message)
 {
-    std::cerr << "Actor behaviour " << record.state.behaviorId << " (actor " << record.state.actorIndex
-              << ") stopped: " << message << '\n';
+    const bool contentMod = record.pHost != nullptr && record.pHost->pMod != nullptr;
+    std::cerr << (contentMod ? "Mod " + record.pHost->pMod->modId() + ": actor behaviour " : "Actor behaviour ")
+              << record.state.behaviorId << " (actor " << record.state.actorIndex << ") stopped: " << message << '\n';
+    // Nothing the script set outlives it: an actor it made invulnerable would otherwise stay so for good.
     record.failed = true;
+    record.state.timers.clear();
+    record.state.aiTypeOverride.reset();
+    record.state.suppressFlee = false;
+    record.state.speedMultiplier = 1.0f;
+    record.state.invulnerable = false;
+    record.state.leashRadius.reset();
+    record.state.rangedBand.reset();
+    record.state.moveTarget.reset();
+    record.state.armoredFront.reset();
     record.state.perform.reset();
     record.state.wards.clear();
     record.state.nextCast.reset();

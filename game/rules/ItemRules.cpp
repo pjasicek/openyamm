@@ -126,6 +126,12 @@ void ItemRules::applyEquippedEnchantEffects(
 {
     ItemEnchantRuntime::applyEquippedEnchantEffects(
         itemDefinition, runtimeState, pStandardTable, pSpecialTable, bonuses);
+
+    // Ghost Ring (ExtraArtifacts.lua). MAW maintains its own timed Preservation buff.
+    if (itemDefinition.itemId == 1347 && !runtimeState.broken)
+    {
+        bonuses.equippedItemEffectFlags.insert("Preservation");
+    }
 }
 
 ItemWield ItemRules::wield(const Character &character, const ItemDefinition &itemDefinition) const

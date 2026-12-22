@@ -1,12 +1,13 @@
 # Bloodmoon Isle: OpenYAMM's example content mod
 
-**Version 1.1.2 requires OpenYAMM 3.28 or later.** For saves started with 1.1.1, keep that version installed.
+**Version 1.2.0 requires an OpenYAMM newer than 3.28** (content API and mod Lua API 1.1). A save made with 1.1.2 goes
+on with it; Evenmorn Island is rebuilt once. For saves started with 1.1.1, keep that version installed.
 On your first visit to the House of the Blood Moon, a bell calls a guard into the well. Defeat Abbot Corvin
 and ask Sister Vela about the silent bell.
 
 An example mod for [OpenYAMM](https://github.com/pjasicek/openyamm), made to show how content mods are built. It is
 small and not a full adventure: an island south of Evenmorn Island, a dungeon under its shrine, one quest, the Blood
-Moon Ghouls and their named Revenant, Ysolde the moon hunter who joins the party, a music track, placed sounds and a
+Moon Ghouls and their named Revenant, Ysolde the moon hunter with a quest of her own who then joins the party, a music track, placed sounds and a
 loading picture of its own, a walkable ruined arch, scripts and a Czech translation, in the Might and Magic VII
 world. The example's README in the OpenYAMM repository (`examples/mods/bloodmoon_isle/README.md`) lists which file
 shows which feature.
@@ -31,7 +32,8 @@ source/                  the art's makers: ghoul model, blade, altar and howl fr
 mods/enabled.yml         turns the mod on for tests and test runs
 mods/bloodmoon_isle/     the mod itself, what players install: mod.yml, listing.yml, maps/, tables/, assets/,
                          models/, world_items/, rendering/, rulesets/, scripts/, languages/
-tests/bloodmoon_isle.yml the headless scenario that plays the mod from the boat to the quest's reward
+tests/                    two headless scenarios: bloodmoon_isle.yml plays the mod from the boat to the quest's reward,
+                         bloodmoon_isle_hunters.yml the set, Corvin's fight, the replaced altar and the ending
 dist/                    release ZIPs (not committed)
 ```
 
@@ -48,7 +50,9 @@ Evenmorn Island's boat sails to the isle on Mondays and Thursdays; the brazier o
 From the pier, walk south to the red roof. The barrel outside the Red Lantern offers a wager on the inn's
 Arcomage game. Win and return to it for the purse. Across the road you can buy spellbooks, bows and blades.
 The roof and the dungeon's Rain and Ash seals each start as one PNG in `mods/bloodmoon_isle/assets/textures_x4/`.
-Use a game build with the `arcomage: 1` Lua feature for this version of the example.
+
+In the tavern on Evenmorn, Ysolde asks for help on the south shore. Her talisman, the ring in the hunters' cache by the
+campfire and the Moonsilver Blade belong together. The mod's options are in Settings, on the Rules tab.
 
 ## Build, test, release
 
@@ -59,6 +63,7 @@ bash source/build.sh                                             # optional, reg
 bash pack.sh                                                     # cook art and rebuild both maps
 ../openyamm/openyamm-studio/build/oymap mod check mods/bloodmoon_isle --assets ../openyamm/assets_dev --mods mods
 ../openyamm/build/game/openyamm --headless-run-scenario "$PWD/tests/bloodmoon_isle.yml" --scenario-no-color
+../openyamm/build/game/openyamm --headless-run-scenario "$PWD/tests/bloodmoon_isle_hunters.yml" --scenario-no-color
 ../openyamm/openyamm-studio/build/oymap mod zip mods/bloodmoon_isle --out dist
 ```
 

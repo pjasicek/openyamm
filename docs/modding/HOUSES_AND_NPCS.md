@@ -74,6 +74,30 @@ own rules: `tests/scenarios/mods/fixtures/mr2_house/mr2_hut/tables/` and `tests/
 - {number: 2122, type_index: 2122, type: Weapon Shop, map: 68, video: "246", name: Moon Bowyer}
 ```
 
+### Open directly on the services
+
+For a shop, training hall (`Training`) or healer's tent (`Temple`) that only offers services, put the keeper
+on the `houses` row. Leave the house out of `npcs`. It needs no topic. For example, these fields on
+[Strand Outfitters](../../examples/mods/bloodmoon_isle/mods/bloodmoon_isle/tables/houses.yml) give the bowyer
+his name, title and portrait.
+
+```yaml
+  proprietor_name: Orin
+  proprietor_title: Bowyer
+  proprietor_picture: 536
+```
+
+For a keeper who also talks, add a resident to `npcs` with the **same nonzero portrait number** and attach
+topics to that NPC. For example, to give Orin dialogue in a copy of Bloodmoon Isle, use this row in `npcs.yml`.
+
+```yaml
+- {number: 7004, name: Orin, title: Bowyer, house: 2004, portrait: 536}
+```
+
+As the only resident, Orin opens directly with services first and his topics below. A resident with a different
+portrait is a separate person, so the player must choose whom to visit. If `proprietor_picture` is missing,
+the keeper's place in that chooser can look empty. Adding a topic to the other resident won't fix it.
+
 ### Copy a working inn or shop
 
 In [Bloodmoon Isle](../../examples/mods/bloodmoon_isle/README.md), follow the door's `house` from

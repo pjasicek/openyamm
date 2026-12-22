@@ -1,0 +1,5 @@
+# The party's Destroy Undead rolls a tenth more damage. `expect` is the game's value: when another mod or an update has
+# changed it, the mod is refused with both values instead of one change hiding the other.
+- target: engine:spell/79
+  expect: {party_damage_percent: 100}
+  set: {party_damage_percent: 110}

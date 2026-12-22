@@ -14,6 +14,9 @@ namespace OpenYAMM::Studio
 // nothing when it is not one.
 std::optional<int> cellNumber(const std::vector<std::string> &row, size_t column);
 
+// Use the first matching place_mon.txt row's spelling and number. Keep an unmatched scene name with index 0.
+int resolvePlacedMonsterName(const std::vector<std::vector<std::string>> &rows, std::string &displayName);
+
 // The row of a numbered table (first cell its number, rows as parseTableRows gives them) that a project value names:
 // the number itself (or `cardNumber`, the number a table of project.yml gives the name, `pCardTable`), or a name
 // found in one of `nameColumns` (first column that has it wins; upper and lower case are the same). A name that

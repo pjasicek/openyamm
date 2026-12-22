@@ -691,7 +691,10 @@ int runEventFunctions(const std::vector<std::string> &rawArguments)
     // form as a Lua-style declaration (a value table by its name), its kind and the version it came in.
     if (mod)
     {
-        for (const Game::ModLuaApiEntry &entry : Game::modLuaApi().entries)
+        std::vector<Game::ModLuaApiEntry> entries = Game::modLuaApi().entries;
+        entries.insert(entries.end(), Game::modLuaApi().behavior.begin(), Game::modLuaApi().behavior.end());
+
+        for (const Game::ModLuaApiEntry &entry : entries)
         {
             if (entry.signatures.empty())
             {

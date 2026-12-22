@@ -4529,6 +4529,11 @@ int runMod(const std::vector<std::string> &rawArguments)
     const bool dryRun = takeFlag(arguments, "--dry-run");
 
     const std::string action = arguments.empty() ? std::string() : arguments.front();
+    std::string against;
+    if (action == "check")
+    {
+        takeOption(arguments, "--against", against);
+    }
     std::string errorMessage;
 
     // --maps <first>-<last>: the map numbers the mod declares (mod.yml idRanges.maps).
@@ -4690,6 +4695,7 @@ int runMod(const std::vector<std::string> &rawArguments)
         checkRequest.assetRoot = assets;
         checkRequest.modsRoot = mods;
         checkRequest.allocations = allocations;
+        checkRequest.against = against;
         ModCheckReport report;
 
         if (!checkContentMod(checkRequest, report, errorMessage))
@@ -4959,7 +4965,7 @@ int runMod(const std::vector<std::string> &rawArguments)
                  "       oymap mod list --mods <mods folder>\n"
                  "       oymap mod tables [table]\n"
                  "       oymap mod check <mod folder> --assets <asset root> [--mods <mods folder>] [--json] "
-                 "[--scenario <file>] [--allocations <file>]\n"
+                 "[--scenario <file>] [--allocations <file>] [--against <earlier mod folder>]\n"
                  "       oymap mod stage <mod folder> --assets <asset root> --mount <folder> [--mods <mods folder>]\n"
                  "       oymap mod pot <mod folder> --assets <asset root> [--out <file.pot>] [--mods <mods folder>]\n";
     return 2;

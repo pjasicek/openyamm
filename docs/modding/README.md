@@ -6,7 +6,10 @@ command below from the core's root unless it says otherwise; `<mod repo>` is the
 
 ## Check support in this build
 
-Use the game and Map Studio from the same checkout. This guide includes work after v3.27.
+Use the game and Map Studio from the same checkout. This guide includes work after v3.28:
+`api: "1.1"` and what needs it are newer: combat hooks, the gameplay observers (`observers: 3`), sets, `spells` patches,
+player options, endings, actor behaviours, replacing an event of a shipped map, `map_objects` 2 and 3, `party: 1` and the
+shop tables. `oymap mod check` says when a mod uses one with `api: "1.0"`, which `oymap mod new` writes.
 Check the installed tools before promising a feature to an author.
 
 | Task | Where to check |
@@ -14,6 +17,11 @@ Check the installed tools before promising a feature to an author.
 | Add or change records | [Tables](TABLES.md) and `oymap mod tables <name>`. Look for `npc_greetings`, `transitions`, `transition_map_texts` and `scrolls`. |
 | Build shops, docks or an Arcomage inn | [House rules](HOUSES_AND_NPCS.md#shops-guilds-training-halls-taverns-and-docks-with-their-own-rules) and the [working market](HOUSES_AND_NPCS.md#copy-a-working-inn-or-shop). |
 | Make a minimap or custom walls and floors | [Outdoor minimaps](MAPS.md#minimap) use a prefixed icon. [Face textures](TEXTURES_AND_PROPS.md#new-face-textures) take one x4 PNG each. |
+| Add a set, a formula, a spell damage patch or hooks | [Equipment and combat](COMBAT.md) covers hit order, fields, filters, execution cost and event extensions. |
+| Add settings, a loot filter or a finale | [Player options and endings](OPTIONS_AND_ENDINGS.md) covers the manifest, saves, translation, stills and video. |
+| Script a boss or a special monster | [Behaviours](MONSTERS.md#behaviours-the-mods-own-actor-scripts): phases, wards, timers and summons over the game's own monster AI. |
+| Change what a door, altar or chest of a shipped map does | [Replacing an event](LUA.md#replacing-an-event-of-a-shipped-map): `replaces_events` in `mod.yml`, `mod.replaceEvent` and `mod.original`. To react only after it, the `event_completed` [observer](COMBAT.md#other-observers-and-queries). |
+| See a feature in a working mod | The table in the [example's README](../../examples/mods/bloodmoon_isle/README.md) names the file that shows each one. |
 | Script a quest | [NPC dialogue and moves, map timers, chest and actor flags, summons by ID](LUA.md#stock-event-functions-in-a-mod) and `oymap event-functions --mod --reference`. |
 
 ## What a content mod is
@@ -21,7 +29,7 @@ Check the installed tools before promising a feature to an author.
 A content mod is a folder `mods/<id>/` with a `mod.yml` of `format: 2`. It never replaces a game file: the game reads
 only the files the mod declares, from the mod's own private folder, and refuses the whole mod, with the reason, when
 anything clashes. It plays from the next start of the game; a save records the mods it was made with and loads only
-with the same mods, versions and bytes. The format, every table and every rule: [Named mods](../NAMED_MODS.md),
+with the same mods, versions and bytes, or with a newer release that [accepts it](#updating-a-mod). The format, every table and every rule: [Named mods](../NAMED_MODS.md),
 section "Content mods (format 2), as built so far"; manifest schema `openyamm-studio/schema/mod2.schema.json`; the
 tables a mod may write are listed by `oymap mod tables`. Use `oymap mod tables <name>` for required fields,
 patchable fields and attachment slots. See [Tables](TABLES.md) for the operation list, limits and a patch example.
@@ -32,7 +40,7 @@ patchable fields and attachment slots. See [Tables](TABLES.md) for the operation
   terrain materials and sky theme; their `map_stats` and `bolster_maps` rows; patches of a shipped map's published
   `map_stats` fields; names over unique monsters (`placed_monster_names`).
 - Additions to a shipped map, outdoor or indoor: decorations (a brazier or torch is a light), entrances to a map or a
-  house, monsters with a kill hook, placed sounds ([MAPS.md](MAPS.md#adding-to-a-shipped-map); indoors each point
+  house, monsters and groups of them with a kill hook, chests, items on the ground, placed sounds ([MAPS.md](MAPS.md#adding-to-a-shipped-map); indoors each point
   lies in a sector of the map).
 - Quests without Lua: journal lines (`quests`), `items` and their bonuses (`item_effects`), `npcs`, topics and
   answers (`npc_topics`, `npc_texts`, topics attached to any NPC), `houses` (with a still picture and sounds of
@@ -41,8 +49,10 @@ patchable fields and attachment slots. See [Tables](TABLES.md) for the operation
 - Travel: new destinations (`transport_locations`) attached to the game's boats and stables; walking over an edge
   of the mod's outdoor map onto another of its maps (`map_navigation`, [MAPS.md](MAPS.md#the-edge-of-an-outdoor-map)).
 - New monsters: `monster_stats`, `monster_descriptors`, `monster_drops`, the mod's own 3D models and sounds
-  (`actor_models`, `actor_sounds` bindings), relations, modifiers and shields ([MONSTERS.md](MONSTERS.md)).
-- New decorations (`decorations`, with their models and sprites) and sounds (`sounds`, the mod's own WAV clips):
+  (`actor_models`, `actor_sounds` bindings), relations, modifiers, shields and Lua behaviours
+  ([MONSTERS.md](MONSTERS.md)).
+- New decorations (`decorations`, each drawn by a 3D model of the mod or the game: a mod brings no decoration sprites)
+  and sounds (`sounds`, the mod's own WAV clips):
   [Named mods](../NAMED_MODS.md), "Decorations" and "Sounds".
 - Music and sounds of its own on its maps: MP3 tracks (`music`) that its new maps play, placed sounds in its Map
   Studio projects and `ambient_sound` additions on shipped maps ([AUDIO.md](AUDIO.md)); loading pictures of its own
@@ -61,13 +71,19 @@ patchable fields and attachment slots. See [Tables](TABLES.md) for the operation
 - Translations of the mod's texts: `languages/<lang>/text/mod.po`, also as a separate translation add-on.
 - The mod's own Lua (`scripts:` in mod.yml, global or bound to a map): handlers, NPC topics with predicates and
   observers of arriving on a map, leaving it, kills, topics and the time of day, NPCs of its own who follow the
-  party, in an environment of the mod's own ([LUA.md](LUA.md)). The functions a script may call, each with its call
+  party, damage rules and equipment sets ([COMBAT.md](COMBAT.md)), player options and endings
+  ([OPTIONS_AND_ENDINGS.md](OPTIONS_AND_ENDINGS.md)), and its own handler for a clickable event of a shipped map, which
+  can still run the game's ([LUA.md](LUA.md#replacing-an-event-of-a-shipped-map)), in an environment of the mod's own
+  ([LUA.md](LUA.md)). The functions a script may call, each with its call
   forms, are in the [mod Lua API](../plans/MOD_LUA_API.md#the-functions-and-their-forms) (`oymap event-functions
   --mod --reference`).
 
 **Not yet** (the package of the [finish plan](../plans/modding_finish/FINISH_PLAN.md) that adds it):
 
 - New buildings on shipped outdoor maps. Use an entrance prop that leads to a new interior.
+- Decoration sprites (2D art) of a mod's own.
+- Replacing what a shipped map does by itself (on load, on leaving, on a timer), an NPC's topic of the game, or
+  keeping the player in a dialogue.
 - A whole continent from a mod (its own New Game entry, Town Portal page and dimensional travel landing): wave 8 of
   the finish plan, [design](../plans/modding_finish/MOD_CONTINENTS.md). The formats will be in `CONTINENTS.md` here
   as each part lands; until then a mod's new maps join a shipped continent.
@@ -111,6 +127,7 @@ cmake --build ~/openyamm/build --target openyamm -j8        # the game: build/ga
 ~/openyamm/openyamm-studio/build.sh                         # Map Studio: openyamm-studio/build/oymap
 ```
 
+- On Windows build and cook in the MSYS2 UCRT64 shell ([Windows](TEXTURES_AND_PROPS.md#cooking-on-windows)).
 - Python 3.11+ with PyYAML, Pillow, NumPy and SciPy; `rsync`; the GitHub CLI `gh`, logged in (`gh auth login`).
 - For art: Blender 5.x (models, rigs, lighting bakes; `blender` on PATH or `BLENDER=<path>`), Node and Google Chrome
   (model viewers), Playwright (the paperdoll bench's checks). For donor animations a virtual environment with
@@ -246,8 +263,9 @@ Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod 
 15. **Update.** A released version never changes (the registry pins its SHA-256). Change the mod, then steps 8 to 14
     again: step 12 raises `version` and the scenarios' expectation and runs `pack.sh`, so that a changed project's
     map and its lighting are rebuilt and checked before the final checks (a map edited after the last `pack.sh`, or a
-    bake made for the old map, would otherwise ship). Tell players in the release notes that saves made with the old
-    version need it.
+    bake made for the old map, would otherwise ship). A save of an older version loads with the new one only when
+    `compatible_from` covers it ([Updating a mod](#updating-a-mod)); otherwise say in the release notes that it needs
+    the old one.
 
 **Your own saves while you work.** A save loads only with the mods, versions and bytes it was made with, so a save
 made before you changed a table or a script refuses to load. To keep testing with it on your machine, set
@@ -256,9 +274,44 @@ true`): a save whose mods differ only by a mod at the same `version` and `save_s
 with a log line and the status line "Loaded with changed files of the mod <name>: what the edit removed may be
 missing." The risk is that: a record, map event or QBit the edit removed or renumbered is still named by the save
 (an item in a pack, a follower, a quest's state, a map's saved state), and shows as missing or wrong until a new game.
-Another version or save schema, a mod turned off or added, another order and every co-op session still refuse. It is
+A version its `compatible_from` does not cover, another save schema, a mod turned off or added, another order and every co-op session still refuse. It is
 for authors only: never ask players to turn it on; raise `version` (and `save_schema` when old saves cannot work)
 instead.
+
+## Updating a mod
+
+Existing releases require exact files. To support older saves, set the following fields in the **new** gameplay
+release. Leave both optional keys off translation add-ons.
+
+```yaml
+version: "0.2.7"
+api: "1.1"
+save_schema: 1
+compatible_from: "0.2.2"
+map_state_revisions:
+  exiles_castle.blv: 2
+```
+
+This promises a direct load from every release starting with 0.2.2 in schema 1. Keep all old IDs and their
+meanings, even when you stop dropping an item. Increase the schema and withdraw the promise when campaign
+data needs conversion. Changes to sound, dialogue and balance normally need only a new version.
+
+A local revision starts at 1. Raise it when a saved map variable, timer or placement changes meaning, including
+an actor reorder with the same actor count. Keep the higher value in future releases. Use the lowercase filename
+of a map declared in `maps` or explicitly named by a script. Each changed map resets once on entry, including
+the other mods' contents there. Reconstruct consumed keys and unique rewards from persistent quest flags.
+A map reset cannot repair a reused campaign flag.
+
+Compare the unpacked releases at the floor and at the previous version, with dependencies mounted.
+
+```sh
+oymap mod check mods/the_exiles --assets assets_dev --mods mods --against releases/0.2.2/the_exiles
+```
+
+With both release folders in their source trees under `mods/`, Studio compares the sibling
+`studio/<project>/ids.lock.yml` files too. ZIPs omit those locks. Check warnings for new overlays, moved
+placements and changes to the quest flags awarded for kills. Review scripts, shared maps and timer order.
+Play an old save before publishing. See [save compatibility](../plans/MOD_SAVE_COMPATIBILITY.md) for examples.
 
 ## What only the author does
 
@@ -271,12 +324,15 @@ instead.
 ## Where to look things up
 
 - Topic pages: [MAPS.md](MAPS.md) (Map Studio, minimaps, the square an outdoor map's party walks, lighting, additions
-  to shipped maps, loading pictures), [LUA.md](LUA.md) (the mod's Lua, call forms and their checks, `MoveToMap`,
+  to shipped maps, loading pictures), [LUA.md](LUA.md) (the mod's Lua, call forms and their checks, replacing
+  a shipped event, `MoveToMap`,
   followers, NPCs, timers, flags and summons), [HOUSES_AND_NPCS.md](HOUSES_AND_NPCS.md) (houses, their pictures, sounds and rules, NPCs, portraits),
   [AUDIO.md](AUDIO.md) (music, clips, placed sounds),
   [MAP_FINISHING.md](MAP_FINISHING.md) (audits, checklists, the player pass),
   [TEXTURES_AND_PROPS.md](TEXTURES_AND_PROPS.md), [MONSTERS.md](MONSTERS.md),
-  [PCS_AND_PAPERDOLLS.md](PCS_AND_PAPERDOLLS.md), [SECURITY.md](SECURITY.md) (what the game checks in a mod's files),
+  [PCS_AND_PAPERDOLLS.md](PCS_AND_PAPERDOLLS.md), [TABLES.md](TABLES.md) (every table and what may change),
+  [COMBAT.md](COMBAT.md) (sets, formulas, damage hooks), [OPTIONS_AND_ENDINGS.md](OPTIONS_AND_ENDINGS.md) (settings,
+  loot presets, endings), [SECURITY.md](SECURITY.md) (what the game checks in a mod's files),
   [RULESETS_MAW.md](RULESETS_MAW.md) (the mod under the MAW ruleset: derived defaults, its MAW files).
 - The format: [Named mods](../NAMED_MODS.md) "Content mods"; schemas `openyamm-studio/schema/mod2.schema.json`,
   `listing.schema.json`; the map additions grammar at the top of `game/content/ContentModMapAdditions.h`.

@@ -5,7 +5,7 @@
 # changes what it lists. Keys are what quest files and map projects use (A3 resolves them through
 # ctx.shared['items']); ids never move once used. The built maps' provisional ids 12001-12299 stay where they are.
 #
-# Ranges: 12000-12299 the maps' own items (in each built map's block), 12300-12499 story and side-quest items,
+# Ranges: 12000-12299 the maps' own items, 12300-12499 story and side-quest items except 12433-12443 Arcane books,
 # 12500-12599 artifacts and relics (12540-12549 the gemsmith gear, 12550-12599 the fourth delivery's own-art artifacts,
 # D-255), 12600-12699 the armour ladder, 12700-12799 the accessories (12790-12793 the two-handed maces, D-255),
 # 12800-12829 the second and third deliveries' artifacts and relics, 12830-12899 the third delivery's
@@ -227,6 +227,8 @@ books:
 # place, D-2.2): name, price, picture, ground object, description and random-treasure weights; World:xeen, no new art
 # (U-1). Without them every Xeen guild's shelf was empty (feedback F7, 2026-11-21).
 spellbooks: {id_base: 12900, like_first: 400}
+# Arcane spells 133-143 use a separate block because Xeen's item range ends at 12999.
+arcane_spellbooks: {id_base: 12300, like_first: 2202}
 
 # Gemsmith gear (Q-D7, MONSTERS_AND_ITEMS 4.2): named items the four gemsmiths make from five rocks and two gems,
 # made again for each payment, so not unique (12540-12549): NoRandom|NoShop|World:xeen, the tier as normalized_tier.

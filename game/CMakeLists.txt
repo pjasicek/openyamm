@@ -374,7 +374,6 @@ add_library(openyamm_game STATIC
     scenario/ScenarioYamlLoader.cpp
     audio/SoundCatalog.cpp
     SpawnPreview.cpp
-    party/SkillData.cpp
     tables/SpeechReactionTable.cpp
     ui/SpellbookUiLayout.cpp
     party/SpellSchool.cpp

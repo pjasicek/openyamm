@@ -877,6 +877,38 @@ TEST_CASE("flying monsters pass the scene's monster-only walls (pin 140)")
     CHECK_LT(walkEast(map, true), 300.0f);
 }
 
+TEST_CASE("a flyer pressed into the foot of a cave wall stays under the cave's sloped roof")
+{
+    // Goblinwatch's Blood Suckers followed the party into the rock: the steep floor at the foot of a wall lifted them
+    // through the roof sloping down to it (faces 1174 and 1190), and nothing could hit them there.
+    using namespace OpenYAMM::Tests;
+    REQUIRE_MESSAGE(regressionMapLoaderLoaded(), regressionMapLoaderFailure());
+    GameDataLoader data = regressionMapLoader().gameDataLoader;
+    REQUIRE(data.loadMapByFileNameForHeadlessGameplay(regressionMapLoader().assetFileSystem, "6d01.blv"));
+    const MapAssetInfo &loaded = *data.getSelectedMap();
+    const IndoorMapData &map = *loaded.indoorMapData;
+    std::optional<MapDeltaData> delta = loaded.indoorMapDeltaData;
+    std::optional<EventRuntimeState> events = loaded.eventRuntimeState;
+    IndoorMovementController controller(map, &delta, &events);
+    IndoorFaceGeometryCache geometryCache(map.faces.size());
+    const IndoorFaceGeometryData *pRoof = geometryCache.geometryForFace(map, map.vertices, 1190);
+    REQUIRE(pRoof != nullptr);
+    REQUIRE_LT(pRoof->normal.z, 0.0f);
+
+    const IndoorBodyDimensions body = {59, 109};
+    IndoorMoveState state = controller.initializeStateFromEyePosition(6942.32f, 6828.65f, 226.17f + body.height, body);
+    float highestOverRoof = 0.0f;
+    for (int step = 0; step < 256; ++step)
+    {
+        state = controller.resolveFlyingActorMove(state, body, 520.951f, 733.901f, 1.0f / 128.0f);
+        const bx::Vec3 &corner = pRoof->vertices.front();
+        const float roofZ = corner.z - (pRoof->normal.x * (state.x - corner.x) + pRoof->normal.y * (state.y - corner.y))
+            / pRoof->normal.z;
+        highestOverRoof = std::max(highestOverRoof, state.footZ + body.height - roofZ);
+    }
+    CHECK_LT(highestOverRoof, 2.0f);
+}
+
 namespace
 {
 // MM9 terrain running on under a buried bridge deck (Ravensford's moat bridge, 2026-11-07): the terrain falls 1 in 4

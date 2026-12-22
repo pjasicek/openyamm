@@ -951,6 +951,40 @@ bool restoreContentMods(const std::filesystem::path &modsRoot, const std::filesy
         }
     }
 
+    // Only the selected playthrough can rotate these slots when it resumes after the switch.
+    std::vector<SavedContentMod> target;
+    for (const ContentModRestoreStep &step : plan.steps)
+    {
+        target.push_back(step.mod);
+    }
+    for (int index = 0; index <= MaxQuickSaveSlotCount; ++index)
+    {
+        const auto slot = index == 0 ? autosavePath(plan.playthroughId) : quickSavePath(plan.playthroughId, index);
+        if (cancel)
+        {
+            return abandon("cancelled");
+        }
+        if (slot.parent_path() != "saves")
+        {
+            return abandon("invalid playthrough id");
+        }
+        const auto path = savesFolder / slot.filename();
+        std::error_code ec;
+        if (!std::filesystem::exists(path, ec) && !ec)
+        {
+            continue;
+        }
+        std::string problem;
+        if (!protectRotatingSave(path, target, problem))
+        {
+            return abandon(problem);
+        }
+        if (index > 0)
+        {
+            break; // The newest surviving quicksave, even if the player deleted slot one.
+        }
+    }
+
     // 2. Published one by one, each under the installer's journal; a failure or a cancel undoes the ones done.
     const auto undo = [&](const std::string &reason)
     {

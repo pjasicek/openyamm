@@ -3,12 +3,18 @@
 #include "engine/ModFileRules.h"
 #include "game/content/ContentModManifest.h"
 #include "game/content/ContentModMapAdditions.h"
+#include "game/content/ContentModSelection.h"
 #include "game/content/NamedMods.h"
 #include "game/content/RulesetDefinition.h"
 #include "game/data/GameDataLoader.h"
+#include "game/data/GameDataRepository.h"
+#include "game/rules/maw/MawRules.h"
 #include "game/items/ItemGenerator.h"
+#include "game/maps/SaveGame.h"
+#include "game/SpriteObjectDefs.h"
 #include "game/items/ItemRuntime.h"
 #include "game/party/Party.h"
+#include "game/party/PartySpellSystem.h"
 #include "game/tables/ItemTable.h"
 #include "tests/ContentModsTestSupport.h"
 
@@ -121,6 +127,48 @@ TEST_CASE("content mod relic never rolls, and a mod item is its mod's package")
     REQUIRE(loader.getLoadedContentPackageSchemas().contains("isle"));
     CHECK(loader.getLoadedContentPackageSchemas().at("isle") == 1);
 
+    GameSaveData save;
+    const auto &schemas = loader.getLoadedContentPackageSchemas();
+    std::string validation;
+    save.party.waitingGivenItems.emplace_back().objectDescriptionId = 14002;
+    CHECK(collectRequiredContentPackages(save, items, loader.getHouseTable(), schemas).contains("isle"));
+    CHECK_FALSE(validateRequiredContentPackages(save, items, loader.getHouseTable(), schemas, validation));
+    save.sourceSaveVersion = 237;
+    CHECK(validateRequiredContentPackages(save, items, loader.getHouseTable(), schemas, validation));
+    save.party.waitingGivenItems.front().objectDescriptionId = 15000;
+    CHECK_FALSE(validateRequiredContentPackages(save, items, loader.getHouseTable(), schemas, validation));
+    save.party.waitingGivenItems.clear();
+    auto &drop = save.indoorSceneStates["castle.blv"].mapDeltaData.emplace().spriteObjects.emplace_back();
+    drop.heldItem.emplace().objectDescriptionId = 14001;
+    CHECK(collectRequiredContentPackages(save, items, loader.getHouseTable(), schemas).contains("isle"));
+    drop.heldItem->objectDescriptionId = 15000;
+    CHECK_FALSE(validateRequiredContentPackages(save, items, loader.getHouseTable(), schemas, validation));
+
+    drop.heldItem.reset();
+    writeSpriteObjectContainedItemPayload(drop.rawContainingItem, 14001);
+    CHECK(collectRequiredContentPackages(save, items, loader.getHouseTable(), schemas).contains("isle"));
+    drop.attributes = SpriteAttrRemoved;
+    CHECK_FALSE(collectRequiredContentPackages(save, items, loader.getHouseTable(), schemas).contains("isle"));
+
+    const auto checkLoot = [&](uint32_t &itemId)
+    {
+        itemId = 15000;
+        CHECK_FALSE(validateRequiredContentPackages(save, items, loader.getHouseTable(), schemas, validation));
+        itemId = 14001;
+        CHECK(validateRequiredContentPackages(save, items, loader.getHouseTable(), schemas, validation));
+        CHECK(collectRequiredContentPackages(save, items, loader.getHouseTable(), schemas).contains("isle"));
+        itemId = 0;
+    };
+    auto &scene = save.indoorSceneStates.at("castle.blv");
+    checkLoot(scene.mapDeltaData->actors.emplace_back().carriedItemId);
+    checkLoot(scene.eventRuntimeState.emplace().actorExtraItemOverrides[1].emplace_back());
+    checkLoot(scene.worldRuntime.mapActorRevealedLoot.emplace_back().emplace().items.emplace_back()
+        .item.objectDescriptionId);
+    auto &outside = save.outdoorWorldStates["out09.odm"];
+    checkLoot(outside.mapActors.emplace_back().specialItemId);
+    checkLoot(outside.eventRuntimeState.emplace().actorExtraItemOverrides[0].emplace_back());
+    checkLoot(outside.mapActorRevealedLoot.emplace_back().emplace().items.emplace_back().item.objectDescriptionId);
+
     // A shipped artifact that random rare loot can give, as the control.
     uint32_t shippedRelic = 0;
 
@@ -197,6 +245,60 @@ TEST_CASE("content mod item_effects give signed bonuses to a mod's own item and 
     // A skill bonus the game cannot read refuses the mod instead of failing the load silently.
     CHECK(textContains(refusal(assetFileSystem, withEffects("- {item_id: 14001, skill_bonuses: \"Sword\"}\n")),
         "item_effects: item 14001: invalid skill bonus token 'Sword'"));
+}
+
+TEST_CASE("content mod saves: validation leaves the running MAW map and script flags alone")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    AssetFileSystem files;
+    REQUIRE(files.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1, "mm7"));
+    const std::string a = "idRanges: {qbits: {begin: 142101, end: 142109}, player_bits: {begin: 20000, end: 20009}}";
+    const std::string b = "idRanges: {qbits: {begin: 142201, end: 142209}, player_bits: {begin: 21000, end: 21009}}";
+    GameDataLoader loader;
+    loader.setContentMods({loaderMod("isle", a), loaderMod("lamp", b)});
+    REQUIRE(loader.loadCommonForGameplay(files));
+    GameDataRepository tables;
+    tables.bindTables(loader);
+    GameSaveData save;
+    save.mapFileName = "out09.odm";
+    save.party.campaign.questBits.insert(142101);
+    save.party.members.emplace_back().playerBits.insert(21001);
+    save.party.adventurersInnMembers.emplace_back().character.playerBits.insert(20001);
+    save.contentMods = tables.contentModSaveRecord(save);
+    CHECK(save.contentMods.owners.size() == 3);
+    CHECK(contentModSaveRecordProblem(save.contentMods).empty());
+
+    MawRules live(RulesetOptions{}, MawMapLevels{});
+    live.setCurrentMap("out01.odm");
+    std::vector<std::string> problems;
+    const GameRules &previous = boundGameRules();
+    bindGameRules(&live.gameRules());
+    const bool ready = loader.preflightContentMods(files, standardRulesetDefinition(), AdventureScenario::Original,
+        problems, &save);
+    bindGameRules(&previous);
+    CHECK_MESSAGE(ready, joined(problems));
+    CHECK(live.currentMap() == "out01.odm");
+    CHECK(live.lastOutdoorMap() == "out01.odm");
+
+    ContentModManifest first = loaderMod("isle", b);
+    ContentModManifest second = loaderMod("lamp", a);
+    for (auto *pMod : {&first, &second})
+    {
+        pMod->compatibleFrom = pMod->version;
+        pMod->versionText = "1.1";
+        pMod->version = *parseContentModVersion("1.1");
+        pMod->apiMinor = 1;
+    }
+    loader.setContentMods({first, second});
+    const auto now = tables.contentModSaveRecord(save);
+    REQUIRE(contentModUpgradeAvailable(save.contentMods.mods, now.mods, loader.contentMods()));
+    for (const auto &owner : save.contentMods.owners)
+    {
+        ContentModSaveRecord one = save.contentMods;
+        one.owners = {owner};
+        CHECK_FALSE(contentModSaveMismatch(one, now, loader.contentMods()).empty());
+    }
 }
 
 TEST_CASE("content mod house type_index names an existing stock rule")
@@ -472,8 +574,9 @@ TEST_CASE("content mod published Bloodmoon Isle 1.1.0 tables: the dungeon is on 
     // Its folder served as the game serves it (NamedModCatalog::privateRoots after the selection).
     PrivateModRoot root;
     root.id = "bloodmoon_isle";
-    root.files = declaredContentModFiles(*pEntry->contentManifest);
-    root.directories = {ContentModAssetFolder, std::string(ModAndroidOverlayFolder)};
+    const ContentModServedFiles served = contentModServedFiles(*pEntry->contentManifest);
+    root.files = served.files;
+    root.directories = served.directories;
     REQUIRE(assetFileSystem.setPrivateMods({root}));
     GameDataLoader loader;
     loader.setContentMods({*pEntry->contentManifest});
@@ -582,4 +685,100 @@ TEST_CASE("content mod auxiliary tables reach the gameplay readers and a weighte
     CHECK(loader.getObjectTable().findByObjectId(30561)->speed == 500);
     REQUIRE(loader.getMonsterProjectileTable().findByToken("signal"));
     CHECK(loader.getMonsterProjectileTable().findByToken("signal")->objectId == 30561);
+}
+
+TEST_CASE("content mod set formula counts intact pieces and patches the party spell roll")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    AssetFileSystem assets;
+    REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1, "mm7"));
+    const std::string manifest = ItemManifest +
+        "  - {table: item_sets, append: tables/sets.yml}\n"
+        "  - {table: spells, patch: tables/spells.yml}\n";
+    const auto mod = loaderMod("isle", manifest, {
+        {"tables/items.yml",
+            "- {number: 14001, picture: item001, name: Ash, value: 10, equip_stat: Ring, set_id: ember}\n"
+            "- {number: 14002, picture: item001, name: Coal, value: 10, equip_stat: Ring, set_id: ember}\n"},
+        {"tables/sets.yml",
+            "- {set_id: ember, required_piece_count: 2, formula_stat: might, formula_source: level, "
+            "formula_scale: 1, formula_divisor: 5, formula_minimum: 10, spell_damage_pct: 20}\n"},
+        {"tables/spells.yml",
+            "- target: engine:spell/6\n  expect: {party_damage_percent: 100}\n  set: {party_damage_percent: 120}\n"}});
+    GameDataLoader loader;
+    loader.setContentMods({mod});
+    REQUIRE(loader.loadCommonForGameplay(assets));
+    REQUIRE(loader.getSpellTable().findById(6));
+    CHECK(loader.getSpellTable().findById(6)->partyDamagePercent == 120);
+    const ItemTable &items = loader.getItemTable();
+    REQUIRE(items.get(14001));
+    CHECK(items.get(14001)->setId == "isle:set/ember");
+    PartySeed seed;
+    seed.members.emplace_back().level = 14;
+    Party party;
+    party.seed(seed);
+    party.setItemTable(&items);
+    party.observeEquipment(true);
+    party.member(0)->skills["FireMagic"] = {"FireMagic", 10, SkillMastery::Master};
+    const auto fireball = [&]()
+    {
+        return PartySpellSystem::damagePreview(party, *party.member(0), loader.getSpellTable(), 6, 100);
+    };
+    const auto patched = fireball();
+    REQUIRE(patched);
+    CHECK(patched->hit.minimum == 12);
+    CHECK(patched->hit.maximum == 72);
+    InventoryItem ring;
+    ring.objectDescriptionId = 14001;
+    REQUIRE(party.forceEquippedItem(0, EquipmentSlot::Ring1, ring));
+    CHECK(party.members()[0].magicalBonuses.might == 0);
+    ring.objectDescriptionId = 14002;
+    REQUIRE(party.forceEquippedItem(0, EquipmentSlot::Ring2, ring));
+    CHECK(party.members()[0].magicalBonuses.might == 2);
+    CHECK(party.equippedItemSetPieceCount(0, "isle:set/ember") == 2);
+    const auto equipped = fireball();
+    REQUIRE(equipped);
+    CHECK(equipped->hit.maximum == 86);
+    CHECK(party.takeEquipmentChanges().size() == 2);
+    CHECK(party.takeEquipmentChanges().empty());
+    ring.broken = true;
+    REQUIRE(party.forceEquippedItem(0, EquipmentSlot::Ring2, ring));
+    CHECK(party.equippedItemSetPieceCount(0, "isle:set/ember") == 1);
+    CHECK(party.members()[0].magicalBonuses.might == 0);
+    CHECK(party.takeEquipmentChanges().empty());
+    ring.broken = false;
+    REQUIRE(party.forceEquippedItem(0, EquipmentSlot::Ring1, ring));
+    ring.objectDescriptionId = 14001;
+    REQUIRE(party.forceEquippedItem(0, EquipmentSlot::Ring2, ring));
+    CHECK(party.members()[0].magicalBonuses.might == 2);
+
+    party.member(0)->experience = 1000000;
+    uint32_t level = 0;
+    uint32_t points = 0;
+    REQUIRE(party.trainActiveMember(20, level, points));
+    CHECK(level == 15);
+    CHECK(party.members()[0].magicalBonuses.might == 3);
+
+    ContentModManifest invalid = mod;
+    std::string &sets = invalid.tables.at(1).text;
+    sets.replace(sets.find("level"), 5, "Swrod");
+    CHECK(textContains(joined(contentModOwnedRecordProblems(invalid, {})), "invalid formula_source"));
+    sets.replace(sets.find("Swrod"), 5, "Sword");
+    sets.replace(sets.find("count: 2"), 8, "count: 6");
+    CHECK(contentModOwnedRecordProblems(invalid, {}).empty());
+    sets.replace(sets.find("scale: 1"), 8, "scale: -0");
+    CHECK(textContains(joined(contentModOwnedRecordProblems(invalid, {})), "nonzero"));
+    sets.replace(sets.find("scale: -0"), 9, "scale: 1");
+    sets.replace(sets.find("count: 6"), 8, "count: 7");
+    CHECK(textContains(joined(contentModOwnedRecordProblems(invalid, {})), "available equipment slots"));
+
+    ContentModManifest stale = mod;
+    stale.tables.back().text =
+        "- target: engine:spell/6\n  expect: {party_damage_percent: 75}\n  set: {party_damage_percent: 120}\n";
+    CHECK(textContains(refusal(assets, stale), "party_damage_percent"));
+    stale.tables.back().text = "- target: engine:spell/6\n  expect: {name: Fireball}\n  set: {name: X}\n";
+    CHECK(textContains(refusal(assets, stale), "name"));
+    stale.tables.back().text =
+        "- target: engine:spell/8\n  expect: {party_damage_percent: 100}\n  set: {party_damage_percent: 120}\n";
+    CHECK(textContains(refusal(assets, stale), "engine:spell/8"));
 }

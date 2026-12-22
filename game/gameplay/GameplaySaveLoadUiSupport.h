@@ -4,6 +4,7 @@
 #include "game/ui/GameplayUiController.h"
 
 #include <array>
+#include <filesystem>
 #include <string>
 #include <vector>
 
@@ -14,6 +15,9 @@ constexpr std::array<int, 5> GameplayJournalMapZoomLevels = {384, 768, 1536, 307
 constexpr int GameplayJournalMapStandardMaxZoomStep = 2;
 constexpr float GameplayJournalMapWorldHalfExtent = 32768.0f;
 
+// Resolve the requested file against the menu's folder without substituting a namesake from another folder.
+std::filesystem::path loadMenuSavePath(const std::filesystem::path &requested, const std::filesystem::path &folder);
+bool upgradeReturnsToPause(bool playing, bool reloadingDefeat);
 void clampJournalMapState(GameplayUiController::JournalScreenState &journalScreen);
 std::string resolveSaveLocationName(const std::vector<MapStatsEntry> &mapEntries, const std::string &mapFileName);
 void refreshSaveGameSlots(

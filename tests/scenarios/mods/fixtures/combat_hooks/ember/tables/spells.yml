@@ -1,0 +1,3 @@
+- target: engine:spell/6
+  expect: {party_damage_percent: 100}
+  set: {party_damage_percent: 120}

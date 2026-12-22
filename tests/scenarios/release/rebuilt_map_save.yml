@@ -52,6 +52,11 @@ steps:
       actor_count: {max: 0}
   - assert: {gold: 4321}
   - assert: {qbit_set: [10001]}
+  # A fresh snapshot of the rebuilt dungeon must not reset again.
+  - lua_event: {source: "SetValue(MapVar(41), 13)"}
+  - save_game: after_rebuild
+  - load_game: after_rebuild
+  - assert: {state_dump_map_var: {index: 41, value: 13}}
   - load_map:
       map: oute3.odm
   - assert:

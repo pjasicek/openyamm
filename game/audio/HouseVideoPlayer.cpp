@@ -1,6 +1,7 @@
 #include "game/audio/HouseVideoPlayer.h"
 
 #include "engine/BgfxContext.h"
+#include "engine/ModVideo.h"
 #include "game/render/TextureFiltering.h"
 
 #include <bgfx/bgfx.h>
@@ -182,7 +183,7 @@ using SwsContextPtr = std::unique_ptr<SwsContext, SwsContextCloser>;
 using SwrContextPtr = std::unique_ptr<SwrContext, SwrContextCloser>;
 using AvioContextPtr = std::unique_ptr<AVIOContext, AvioContextCloser>;
 
-AvCodecContextPtr createDecoderContext(const AVStream &stream)
+AvCodecContextPtr createDecoderContext(const AVStream &stream, bool modVideo)
 {
     const AVCodec *pCodec = avcodec_find_decoder(stream.codecpar->codec_id);
 
@@ -207,6 +208,11 @@ AvCodecContextPtr createDecoderContext(const AVStream &stream)
         return nullptr;
     }
 
+    if (modVideo)
+    {
+        pCodecContext->max_pixels = 1920 * 1088;
+        pCodecContext->thread_count = 1;
+    }
     result = avcodec_open2(pCodecContext.get(), pCodec, nullptr);
 
     if (result < 0)
@@ -302,6 +308,8 @@ struct StreamClipReader
 {
     Engine::AssetReadStream *pStream = nullptr;
     std::atomic_bool *pStopRequested = nullptr;
+    std::vector<uint8_t> validated;
+    size_t cursor = 0;
 };
 
 int readStreamClip(void *pOpaque, uint8_t *pBuffer, int bufferSize)
@@ -318,6 +326,13 @@ int readStreamClip(void *pOpaque, uint8_t *pBuffer, int bufferSize)
         return AVERROR_EXIT;
     }
 
+    if (!pReader->validated.empty())
+    {
+        const size_t count = std::min(size_t(bufferSize), pReader->validated.size() - pReader->cursor);
+        std::memcpy(pBuffer, pReader->validated.data() + pReader->cursor, count);
+        pReader->cursor += count;
+        return count ? int(count) : AVERROR_EOF;
+    }
     const int64_t bytesRead = pReader->pStream->read(pBuffer, static_cast<size_t>(bufferSize));
 
     if (bytesRead < 0)
@@ -337,7 +352,8 @@ int64_t seekStreamClip(void *pOpaque, int64_t offset, int whence)
         return AVERROR(EINVAL);
     }
 
-    const int64_t streamLength = pReader->pStream->length();
+    const bool memory = !pReader->validated.empty();
+    const int64_t streamLength = memory ? int64_t(pReader->validated.size()) : pReader->pStream->length();
 
     if ((whence & AVSEEK_SIZE) != 0)
     {
@@ -353,7 +369,7 @@ int64_t seekStreamClip(void *pOpaque, int64_t offset, int whence)
             break;
 
         case SEEK_CUR:
-            baseOffset = pReader->pStream->tell();
+            baseOffset = memory ? int64_t(pReader->cursor) : pReader->pStream->tell();
             break;
 
         case SEEK_END:
@@ -378,6 +394,11 @@ int64_t seekStreamClip(void *pOpaque, int64_t offset, int whence)
         return AVERROR(EINVAL);
     }
 
+    if (memory)
+    {
+        pReader->cursor = size_t(targetOffset);
+        return targetOffset;
+    }
     return pReader->pStream->seek(static_cast<uint64_t>(targetOffset)) ? targetOffset : AVERROR(EIO);
 }
 
@@ -546,7 +567,11 @@ struct HouseVideoPlayer::StreamingSession
 
     void stop()
     {
-        stopRequested.store(true);
+        {
+            // Publish the stop under the same lock as the wait predicates to avoid a lost wakeup.
+            std::lock_guard<std::mutex> lock(queueMutex);
+            stopRequested.store(true);
+        }
 
         if (worker.joinable())
         {
@@ -557,7 +582,25 @@ struct HouseVideoPlayer::StreamingSession
 
     bool enqueueVideoFrame(DecodedVideoFrame frame, double frameEndSeconds)
     {
-        std::lock_guard<std::mutex> lock(queueMutex);
+        std::unique_lock<std::mutex> lock(queueMutex);
+        if (modVideo)
+        {
+            constexpr size_t MaxBytes = 320u * 1024 * 1024;
+            if (frameEndSeconds > 600 || frame.pixels.size() > MaxBytes)
+            {
+                return false;
+            }
+            // A second of HD video can exceed the queue budget. Wait for playback to catch up.
+            queueChanged.wait(lock, [this, &frame]()
+            {
+                return stopRequested.load() || (videoFrames.size() < 120
+                    && (videoFrames.size() + 1) * frame.pixels.size() <= MaxBytes);
+            });
+            if (stopRequested.load())
+            {
+                return false;
+            }
+        }
         endTimeSeconds = std::max(endTimeSeconds, frameEndSeconds);
         decodedVideoEndSeconds = std::max(decodedVideoEndSeconds, frameEndSeconds);
         videoFrames.push_back(std::move(frame));
@@ -576,6 +619,10 @@ struct HouseVideoPlayer::StreamingSession
         }
 
         std::lock_guard<std::mutex> lock(queueMutex);
+        if (modVideo && (bufferedAudioFrames + frameCount > 4 * HouseVideoAudioFrequency || chunkEndSeconds > 600))
+        {
+            return false;
+        }
         bufferedAudioFrames += frameCount;
         endTimeSeconds = std::max(endTimeSeconds, chunkEndSeconds);
         decodedAudioEndSeconds = std::max(decodedAudioEndSeconds, chunkEndSeconds);
@@ -633,7 +680,23 @@ struct HouseVideoPlayer::StreamingSession
             return;
         }
 
-        StreamClipReader streamReader = {pInputStream.get(), &stopRequested};
+        StreamClipReader streamReader = {pInputStream.get(), &stopRequested, {}};
+        if (modVideo)
+        {
+            const int64_t length = pInputStream->length();
+            if (length <= 0 || uint64_t(length) > Engine::ModVideoSizeLimit)
+            {
+                fail();
+                return;
+            }
+            streamReader.validated.resize(size_t(length));
+            if (pInputStream->read(streamReader.validated.data(), size_t(length)) != length
+                || !Engine::validModVideo(streamReader.validated))
+            {
+                fail();
+                return;
+            }
+        }
         uint8_t *pAvioBuffer = static_cast<uint8_t *>(av_malloc(HouseVideoAvioBufferSize));
 
         if (pAvioBuffer == nullptr)
@@ -678,7 +741,14 @@ struct HouseVideoPlayer::StreamingSession
         };
         pRawFormatContext->interrupt_callback.opaque = this;
 
-        int result = avformat_open_input(&pRawFormatContext, virtualPath.c_str(), nullptr, nullptr);
+        const AVInputFormat *pFormat = modVideo ? av_find_input_format("ogg") : nullptr;
+        if (modVideo && !pFormat)
+        {
+            avformat_free_context(pRawFormatContext);
+            fail();
+            return;
+        }
+        int result = avformat_open_input(&pRawFormatContext, virtualPath.c_str(), pFormat, nullptr);
 
         if (result < 0 || pRawFormatContext == nullptr)
         {
@@ -697,7 +767,24 @@ struct HouseVideoPlayer::StreamingSession
         }
 
         AvFormatContextPtr pFormatContext(pRawFormatContext);
-        result = avformat_find_stream_info(pFormatContext.get(), nullptr);
+        if (modVideo)
+        {
+            for (size_t i = 0; i < pFormatContext->nb_streams; ++i)
+            {
+                const AVCodecParameters &params = *pFormatContext->streams[i]->codecpar;
+                const bool video = params.codec_id == AV_CODEC_ID_THEORA
+                    && params.width > 0 && params.width <= 1920 && params.height > 0 && params.height <= 1088;
+                const bool audio = params.codec_id == AV_CODEC_ID_VORBIS && params.ch_layout.nb_channels >= 1
+                    && params.ch_layout.nb_channels <= 2 && params.sample_rate >= 8000 && params.sample_rate <= 48000;
+                if ((!audio && !video) || pFormatContext->nb_streams > 2)
+                {
+                    fail();
+                    return;
+                }
+            }
+        }
+        // Theora and Vorbis carry all the stream parameters in their identification headers.
+        result = modVideo ? 0 : avformat_find_stream_info(pFormatContext.get(), nullptr);
 
         if (result < 0)
         {
@@ -726,7 +813,7 @@ struct HouseVideoPlayer::StreamingSession
         }
 
         AVStream &videoStream = *pFormatContext->streams[videoStreamIndex];
-        AvCodecContextPtr pVideoCodecContext = createDecoderContext(videoStream);
+        AvCodecContextPtr pVideoCodecContext = createDecoderContext(videoStream, modVideo);
 
         if (pVideoCodecContext == nullptr || pVideoCodecContext->width <= 0 || pVideoCodecContext->height <= 0)
         {
@@ -768,7 +855,7 @@ struct HouseVideoPlayer::StreamingSession
 
         if (audioStreamIndex >= 0)
         {
-            pAudioCodecContext = createDecoderContext(*pFormatContext->streams[audioStreamIndex]);
+            pAudioCodecContext = createDecoderContext(*pFormatContext->streams[audioStreamIndex], modVideo);
 
             if (pAudioCodecContext != nullptr && pAudioCodecContext->sample_rate > 0)
             {
@@ -1092,6 +1179,10 @@ struct HouseVideoPlayer::StreamingSession
                             static_cast<size_t>(convertedFrameCount),
                             audioEndSeconds))
                     {
+                        if (!stopRequested.load())
+                        {
+                            fail();
+                        }
                         return;
                     }
                 }
@@ -1166,6 +1257,7 @@ struct HouseVideoPlayer::StreamingSession
     }
 
     std::string virtualPath;
+    bool modVideo = virtualPath.starts_with("@mods/");
     std::unique_ptr<Engine::AssetReadStream> pInputStream;
     bool loopPlayback = true;
     std::mutex queueMutex;

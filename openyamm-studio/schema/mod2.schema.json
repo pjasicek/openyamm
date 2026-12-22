@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "mod.yml format 2: a content mod's manifest (docs/plans/CONTENT_MODS.md)",
-  "description": "A content mod adds records to the game and changes published fields of existing ones; it replaces no game file. Its folder is private: the game reads only the files this manifest declares (tables, map operations, scripts) and never mounts the folder over its own files, so the folder holds no engine/ or worlds/ folder. The `format` value selects the reader: 1 is the overlay mod of mod.schema.json, which keeps working unchanged. The game's reader (game/content/ContentModManifest.cpp) is the authority; this schema is the same envelope for editors and for `oymap mod check`.",
+  "description": "A content mod adds records to the game and changes published fields of existing ones; it replaces no game file. Its folder is private: the game reads only the files this manifest declares (tables, map operations, scripts) and never mounts the folder over its own files, so the folder holds no engine/ or worlds/ folder. The `format` value selects the reader: 1 is the overlay mod of mod.schema.json, which keeps working unchanged. The game's reader (game/content/ContentModManifest.cpp) is the authority; this schema is the same envelope for editors. `oymap mod check` uses the game's reader, not this file.",
   "type": "object",
   "required": [
     "format",
@@ -11,6 +11,12 @@
     "api"
   ],
   "additionalProperties": false,
+  "if": {"anyOf": [{"required": ["compatible_from"]}, {"required": ["map_state_revisions"]}]},
+  "then": {
+    "required": ["save_schema"],
+    "not": {"required": ["translation_for"]},
+    "properties": {"api": {"pattern": "^1\\.0*[1-9][0-9]*$"}}
+  },
   "x-groups": [
     [
       "Mod",
@@ -29,6 +35,8 @@
         "api",
         "lua_api",
         "save_schema",
+        "compatible_from",
+        "map_state_revisions",
         "requires",
         "translation_for"
       ]
@@ -43,7 +51,8 @@
         "idRanges",
         "bindings",
         "writes_qbits",
-        "aliases"
+        "replaces_events",
+        "aliases", "settings", "endings"
       ]
     ]
   ],
@@ -75,6 +84,17 @@
       "description": "The content API the mod was written for, \"<major>.<minor>\" and quoted. The game runs a mod of its own major and of its minor or an older one.",
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "compatible_from": {
+      "description": "API 1.1. The oldest earlier release whose saves this release accepts within the same schema.",
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+){0,2}$"
+    },
+    "map_state_revisions": {
+      "description": "API 1.1. Local state revisions by declared map filename. An omitted revision is 1.",
+      "type": "object",
+      "propertyNames": {"pattern": "^[^A-Z/\\\\]+\\.(blv|odm)$"},
+      "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 4294967295}
     },
     "save_schema": {
       "description": "The version of what this mod writes into a save: raise it when a release changes the meaning of its stored ids or variables. Every mod but a translation add-on declares it.",
@@ -277,6 +297,49 @@
         }
       }
     },
+    "replaces_events": {
+      "description": "Interaction events of shipped maps that the mod's scripts replace with mod.replaceEvent, each with the reason a reviewer reads. Needs api 1.1. Two mods that replace one event cannot be on together, unless the later one requires the other and supersedes it.",
+      "type": "array",
+      "x-key": "event",
+      "items": {
+        "type": "object",
+        "required": [
+          "map",
+          "event",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "x-flow": true,
+        "properties": {
+          "map": {
+            "description": "The shipped map's file.",
+            "type": "string",
+            "pattern": "\\.([Oo][Dd][Mm]|[Bb][Ll][Vv])$"
+          },
+          "event": {
+            "description": "The event's number on that map (oymap flow <map file> lists them).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 61999,
+            "x-unit": "index"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supersedes": {
+            "description": "The id of a required mod that replaces this event too: this mod's handler runs, and mod.original() runs that mod's.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "expect": {
+            "description": "The shipped event's fingerprint, as oymap mod check gives it. The check warns when a game update changes the event; the game ignores it.",
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}$"
+          }
+        }
+      }
+    },
     "lua_api": {
       "description": "The mod Lua API the mod's scripts need (game/events/ModLuaApi.yml, `oymap event-functions --mod`): its version, and the least revision of each optional feature the scripts cannot do without. The game refuses the mod before it goes on when it lacks the version or a feature at that revision.",
       "type": "object",
@@ -300,6 +363,46 @@
             "type": "integer",
             "minimum": 1
           }
+        }
+      }
+    },
+    "settings": {
+      "type": "array", "maxItems": 32,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "type"],
+        "properties": {
+          "id": {"$ref": "#/properties/id"},
+          "name": {"type": "string", "minLength": 1, "maxLength": 80},
+          "type": {"enum": ["toggle", "integer", "choice", "loot"]},
+          "default": {"type": "integer", "minimum": 0, "maximum": 100},
+          "max": {"type": "integer", "minimum": 1, "maximum": 100},
+          "choices": {"type": "array", "minItems": 2, "maxItems": 32,
+            "items": {"type": "string", "minLength": 1, "maxLength": 64}},
+          "types": {"type": "array", "minItems": 1, "maxItems": 32,
+            "items": {"enum": ["Sword", "Dagger", "Axe", "Spear", "Mace", "Club", "Staff", "Bow", "Throwing",
+              "Leather", "Chain", "Plate", "Shield", "Helm", "Belt", "Cloak", "Gauntlets", "Boots", "Ring",
+              "Amulet", "Wands", "Scrolls", "Potions", "Reagents", "Gems"]}}
+        },
+        "oneOf": [
+          {"properties": {"type": {"const": "toggle"}, "default": {"maximum": 1},
+            "choices": false, "types": false, "max": false}},
+          {"properties": {"type": {"const": "integer"}, "choices": false, "types": false}, "required": ["max"]},
+          {"properties": {"type": {"const": "choice"}, "max": false, "types": false}, "required": ["choices"]},
+          {"properties": {"type": {"const": "loot"}, "default": {"const": 0}, "choices": false, "max": false},
+            "required": ["types"]}
+        ]
+      }
+    },
+    "endings": {
+      "type": "array", "maxItems": 32,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "headline"],
+        "properties": {
+          "id": {"$ref": "#/properties/id"},
+          "headline": {"type": "string", "minLength": 1, "maxLength": 120},
+          "text": {"type": "string", "maxLength": 2048},
+          "video": {"type": "boolean"}
         }
       }
     },
@@ -416,13 +519,14 @@
         "x-flow": true,
         "properties": {
           "kind": {
-            "description": "actor_models (models/actors.yml), actor_sounds, relations, modifiers, shields, decoration_models, indoor_decoration_models, item_models (world_items/items.yml), sky (rendering/sky.yml), maw_items (rulesets/maw/items.yml) or maw_balance (rulesets/maw/balance.yml).",
+            "description": "actor_models (models/actors.yml), actor_sounds, relations, modifiers, shields, behaviors (the mod's actor behaviours: its scripts and the monsters that run them), decoration_models, indoor_decoration_models, item_models (world_items/items.yml), sky (rendering/sky.yml), maw_items (rulesets/maw/items.yml) or maw_balance (rulesets/maw/balance.yml).",
             "enum": [
               "actor_models",
               "actor_sounds",
               "relations",
               "modifiers",
               "shields",
+              "behaviors",
               "decoration_models",
               "indoor_decoration_models",
               "item_models",
@@ -470,7 +574,7 @@
       "pattern": "^[a-z][a-z0-9_]*$",
       "examples": ["map_stats", "placed_monster_names", "quests", "npcs", "npc_topics", "npc_texts", "houses",
         "items", "transport_locations", "boat_routes", "stable_routes", "bolster_maps", "hand_ins",
-        "item_effects", "kill_credits", "monster_stats", "monster_descriptors", "monster_drops", "sounds",
+        "item_effects", "item_sets", "spells", "kill_credits", "monster_stats", "monster_descriptors", "monster_drops", "sounds",
         "decorations", "character_data", "roster", "music", "loading_pictures", "map_navigation", "awards",
         "autonotes", "scrolls", "npc_greetings", "transitions", "transition_map_texts", "house_exits",
         "outdoor_travels", "random_items", "item_visuals", "item_placements", "complex_item_pictures",

@@ -3,7 +3,7 @@
 Back to the [modding root](README.md).
 
 **What a mod carries.** A content mod places the game's own monsters: in its new maps (Studio `objects.yml`
-`monsters`, outdoor `actors`) and on shipped outdoor maps (`add: actor`, by the `Picture` name in
+`monsters`, outdoor `actors`) and on shipped maps, outdoor or indoor (`add: actor`, by the `Picture` name in
 `assets_dev/engine/data_tables/monster_data.txt`), and names its unique ones with `placed_monster_names`. It also adds
 monster kinds of its own: `monster_stats` and `monster_descriptors` rows (families of three, A, B and C, numbered
 from one past a multiple of three inside its `monsters` range), `monster_drops`, and the `actor_models` binding that
@@ -12,7 +12,8 @@ monster; check it in a development checkout first, then bind it into the mod.
 
 For scripted spawns, declare `summons: 1` and use `evt.SummonMonstersById`. It returns the number
 placed and their map actor indices. On a map you add, `map_objects: 1` lets you change an actor's
-visibility or hostility with `evt.SetMonsterBit`. See [the Lua guide](LUA.md#stock-event-functions-in-a-mod).
+visibility or hostility with `evt.SetMonsterBit`. Revision 2 also supports `evt.DamageMonstersInBox`
+for a physical hazard that hits one group. See [the Lua guide](LUA.md#stock-event-functions-in-a-mod).
 
 For a new monster family, set the party relation explicitly on each map. The monster's `hostility` stat
 alone does not make the family attack the party. In `studio/isle/sketch.yml` outdoors or `studio/house/objects.yml`
@@ -23,8 +24,29 @@ relations:
   - {of: [20401, 20402, 20403], toward: party, relation: hostile}
 ```
 
+A map's own row wins over the mod's [`relations` binding](#behaviours-the-mods-own-actor-scripts) on that map: with the
+row above, a `medium` or `until_qbit` relation of `models/relations.yml` has no effect there. Use the binding for maps
+whose project has no row for that monster, shipped maps among them.
+
 Run `pack.sh` so Studio sees the mod's monster tables when resolving names and IDs. For manual builds pass the
 mount from `oymap mod stage` to both `validate` and `build`. Check `actor_count` with `hostile: true` in a scenario.
+
+**Name a placed monster.** Use `name` on an outdoor `sketch.yml` actor or an indoor `objects.yml` monster.
+For example, with `{number: 2001, name: Abbot Corvin}` in the mod's
+[placed_monster_names table](../../examples/mods/bloodmoon_isle/mods/bloodmoon_isle/tables/placed_monster_names.yml),
+this outdoor sketch gives one cleric that name.
+
+```yaml
+actors:
+  - {monster: Cleric of the Moon, name: Abbot Corvin, at: [66, 65]}
+```
+
+Declare the table and its `idRanges.placed_monster_names` range in `mod.yml`. Choose the range by hand (`oymap mod ids`
+proposes none for this domain): numbers go up to 32767, the game uses those up to 162, and `oymap mod check` names a
+clash with the other mods beside yours. Studio matches the first name
+ignoring case and writes the table spelling and row number into the scene. If it warns that the name is missing,
+check the table and staged mount. An unmatched name leaves `unique_name_index` at zero. With `count` above one,
+every actor in that entry gets the name.
 
 Before modelling, look for a model that already fits: every shipped creature GLB is a source in
 `assets_source/worlds/<world>/models/` (MM6, MM7, MM8, MM9, Xeen, Hesper), and one model can serve several
@@ -206,10 +228,77 @@ The working fixture is `tests/scenarios/mods/fixtures/content_monster/fc_pit/` (
 3. **Binding**: `models/actors.yml` in the `actors.yml` format, one entry per descriptor the mod adds, `model:
    assets/models/<name>.glb`, `scale` (no `scale_reference`), skins, clips; declared in `mod.yml` as
    `bindings: [{kind: actor_models, file: models/actors.yml}]` (and `actor_sounds`, `relations`, `modifiers`,
-   `shields` the same way). Copy an entry of a similar creature from `assets_dev/worlds/<world>/models/actors.yml`.
+   `shields` and `behaviors` the same way). Copy an entry of a similar creature from `assets_dev/worlds/<world>/models/actors.yml`.
 4. **Check**: `openyamm-studio/build/oymap mod check <mod> --assets assets_dev --mods <mods folder>` and the mod's
    scenario (the [root](README.md), steps 9 and 10); the game loads every model with its textures, skins and clips
    before play and names what is wrong.
+
+### Behaviours: the mod's own actor scripts
+
+A behaviour is a Lua script that runs **on top of** the game's monster AI. The game still moves the monster, picks its
+targets and times its attacks. The script decides when something special happens: a phase at half health, a ward, a
+summon, a changed spell. It cannot replace the AI. Try the data first: `modifiers`
+([every modifier](../MONSTER_MODIFIERS.md)), `shields` and `relations` need no Lua.
+
+Declare the binding `{kind: behaviors, file: models/behaviors.yml}` and the feature
+`lua_api: {version: "1.1", features: {behaviors: 1}}` in `mod.yml`.
+
+```yaml
+# models/behaviors.yml
+schema: openyamm.actorBehaviors.v1
+behaviors:
+  my_mod/warden: assets/behaviors/warden.lua   # <mod id>/<name>: a Lua file under the mod's assets/
+monsters:                                      # optional: every monster of the type runs it
+  20101: my_mod/warden                         # one of the mod's own idRanges monsters
+```
+
+```lua
+-- assets/behaviors/warden.lua
+return Behavior.define{
+    onHealthBelow = {
+        [0.5] = function(self, s)
+            self:say("The warden raises a ward!")
+            self:addWard{id = "shell", radius = 400, seconds = 20}
+            self:startTimer("call", 5)
+        end,
+    },
+    onTimer = {
+        call = function(self, s)
+            s.calls = (s.calls or 0) + 1
+            self:summon(20102, 2, 300)
+
+            if s.calls < 3 then
+                self:startTimer("call", 10)
+            end
+        end,
+    },
+}
+```
+
+- **Handlers**: `onStart`, `onLoad` (after a save or a return to the map), `onThink` (every `think_interval` seconds,
+  0.5 by default), `onDamaged(self, s, amount)`, `onHealthBelow` (each fraction once), `onTimer`, `onWardBlocked`,
+  `onWardExpired`, `onPerformDone`, `onChargeEnd`, `onTrigger(self, s, message)` and `onDeath`. A misspelt name
+  refuses the mod.
+- **`self`** has the functions in the [Lua reference](../plans/MOD_LUA_API.md#actor-behaviours-the-functions-of-self)
+  (`oymap event-functions --mod --reference`). `self:summon` returns false when the map already has about 1000
+  actors.
+- **`s`** is saved with the map: booleans, numbers, strings and tables of them, at most 64 KiB. Keep nothing in the
+  script's own variables between handlers, since a load starts them afresh. A release that changes the meaning of `s` raises
+  the map's [local revision](README.md#updating-a-mod).
+- **Other scripts**: a behaviour has no `evt` or `mod`. `self:runEvent(<event>)` runs an event that your mod's own
+  script registered on that map, and `self:qbit(<id>)` reads a QBit. The other way, on a map your mod adds,
+  `evt.TriggerActor(actor, "wake")` calls `onTrigger`, and `evt.SetActorBehavior(actor, "my_mod/warden")` gives one
+  placed monster a behaviour that its type does not have.
+- **Limits**: 20000 Lua instructions a handler (keep `onThink` short, it runs for every such monster), 64 messages,
+  sounds, effects and monsters a handler, 8 wards and 32 timers an actor, 16 MiB for all of a mod's behaviours.
+  An error or a passed limit stops that monster's script until the map is loaded afresh, clears what the script had set (a ward, an
+  invulnerability) and writes `Mod <id>: actor behaviour ...` to the log. The monster goes on with its own AI.
+- **Example**: Abbot Corvin in Bloodmoon Isle
+  ([corvin.lua](../../examples/mods/bloodmoon_isle/mods/bloodmoon_isle/assets/behaviors/corvin.lua)): a ward at half
+  health, ghouls that answer him through `self:runEvent`, and a move back to his altar. The same mod's
+  `models/modifiers.yml`, `shields.yml` and `relations.yml` change how its ghouls fight without a script.
+- **Check**: `oymap mod check` loads each script as the game does and names unknown functions and wrong arguments.
+  Then wake the behaviour in a scenario, as `tests/scenarios/mods/content_behaviors.yml` does with the fixture above.
 
 Under the MAW ruleset the mod's monsters take the level of the map's band as the game's do; boss health and Beyond
 Madness exclusions go in the mod's MAW balance file: [RULESETS_MAW.md](RULESETS_MAW.md).

@@ -270,9 +270,9 @@ Performance pass (2026-10-11, 1600×900, main view at the gate/hills/shore/field
   gradients would fix it, but bgfx's OpenGL path has no gradient sampling of texture arrays.
 - Ground highlights (2026-10-16, lighting plan phase 6, `video.terrain_specular`): a GGX highlight from the baked sun
   and the light grid's dynamic lights. A material's `specular` in `library.yml` (from `sources.yml` through
-  `tools/terrain_materials.py prepare`) sets how much it glints: rock, gravel, flagstones and swamp do, soil and grass
-  do not (their roughness maps are not reliable enough to decide it). Rain-wet level ground takes a damp sheen, scaled by
-  the material's `wet_sheen` (grass 0.25: blades scatter instead of forming a film).
+  `tools/terrain_materials.py prepare`) controls the highlight on rock, gravel and flagstones. Soil, grass, snow
+  and swamp moss stay matte when dry. Swamp pools have their own glint on level ground. Rain adds a damp sheen
+  scaled by the material's `wet_sheen` (0.25 for grass because the blades scatter light).
 - One weight array (2026-10-16, lighting plan phase 4): the two weight images are the two layers of one 2D array
   (`s_terrainWeights`, stage 10), which freed stage 11 for the clustered light grid (`light_grid.sh`; the baked
   shadowed program had used all 16 stages). The terrain's dynamic lights (torch, spells, effects) now come from the

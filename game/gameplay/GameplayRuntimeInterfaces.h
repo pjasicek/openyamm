@@ -253,6 +253,7 @@ struct GameplayIdleActorPose
 struct GameplayRuntimeActorState
 {
     uint32_t actorId = 0;
+    uint32_t group = 0;
     float yawRadians = 0.0f;
     // Original placement or spawn heading. Models with a traverse joint keep their pedestal at this angle.
     float placementYawRadians = 0.0f;
@@ -856,6 +857,8 @@ enum class GameplayActorHitDebuff : uint8_t
 
 struct GameplayCombatActorInfo
 {
+    uint32_t actorIndex = 0;
+    bool pet = false;
     uint32_t actorId = 0;
     int16_t monsterId = 0;
     int monsterLevel = 0;
@@ -896,6 +899,7 @@ struct GameplayPartyAttackSpellRequest
 struct GameplayPartyAttackProjectileRequest
 {
     size_t sourcePartyMemberIndex = 0;
+    uint32_t sourceWeaponId = 0;
     uint32_t objectId = 0;
     uint32_t impactObjectId = 0;
     // Its impact's sound (a party gun's world missile), 0: the object's own.
@@ -1152,13 +1156,45 @@ struct ReplicaActorSmoothing
     }
 };
 
+struct PartyDamageSource
+{
+    size_t member = 0;
+    uint32_t spellId = 0;
+    uint32_t weapon = 0;
+    CombatDamageType type = CombatDamageType::Physical;
+    int *pResolved = nullptr;
+    bool ranged = false;
+};
+
+uint32_t evtDamageTypeFromCombatDamageType(CombatDamageType damageType);
+
 class IGameplayWorldRuntime
 {
+    std::array<bool, ModHookNames.size()> m_modHooks = {};
+    void dispatchModEvent(ModGameplayEvent &event);
+    void dispatchPendingModEvents();
+
     BossRuntime m_bossRuntime;
 
 public:
     BossRuntime &bossRuntime() { return m_bossRuntime; }
     virtual ~IGameplayWorldRuntime() = default;
+
+    void configureModHooks(const std::optional<ScriptedEventProgram> &local,
+        const std::optional<ScriptedEventProgram> &global, Party &party, EventRuntime &runtime);
+    bool observes(ModHook hook) const { return m_modHooks[size_t(hook)]; }
+    bool observesDamage() const { return observes(ModHook::Damage) || observes(ModHook::DamageApplied); }
+    void drainModEvents()
+    {
+        if (observes(ModHook::DamageApplied) || observes(ModHook::SpellCast) || observes(ModHook::EquipmentChanged))
+        {
+            dispatchPendingModEvents();
+        }
+    }
+    void modifyDamage(ModGameplayEvent &event, int &amount);
+    void finishDamage(ModGameplayEvent &event, int hp, bool killed);
+    void modifyPartyHit(ModGameplayEvent &event, const PartyDamageSource &source, size_t actor, int monster,
+        bool critical, int hp, int &amount);
 
     virtual const std::string &mapName() const = 0;
     virtual const MonsterTable *monsterTable() const
@@ -2021,9 +2057,8 @@ public:
         (void)damage;
         return false;
     }
-    // Scenarios: a physical blow on the actor from no one (as a monster's, not the party's: no friendly-fire rule, no
-    // hostility, no reward), e.g. on a Summoner's pet the party's own hits never touch. False when nothing landed.
-    virtual bool debugDamageActorUnattributed(size_t actorIndex, int damage)
+    // Environmental physical hit. Shields apply and no party member receives kill credit. Returns whether HP changed.
+    virtual bool applyUnattributedPhysicalDamage(size_t actorIndex, int damage)
     {
         (void)actorIndex;
         (void)damage;
@@ -2351,7 +2386,8 @@ public:
         const ShieldHitModifiers &shieldModifiers = {},
         bool critical = false,
         bool hitReaction = true,
-        uint32_t weaponItemId = 0) = 0;
+        uint32_t weaponItemId = 0,
+        const PartyDamageSource &attack = {}) = 0;
     virtual bool applyPartyAttackMeleeBModelDamage(size_t bModelIndex, int damage)
     {
         (void)bModelIndex;

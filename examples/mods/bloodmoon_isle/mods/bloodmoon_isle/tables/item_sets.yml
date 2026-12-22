@@ -1,0 +1,4 @@
+# The moon hunters' set: the Moonsilver Blade, the ring and the talisman on one member. Each threshold is a row, and
+# with three pieces both rows count. Two pieces also bite deeper into the ghouls (scripts/hunters.lua).
+- {set_id: moon_hunter, required_piece_count: 2, speed: 5, ranged_attack: 2}
+- {set_id: moon_hunter, required_piece_count: 3, max_health: 15, skill_bonuses: "Bow:2|Sword:2"}

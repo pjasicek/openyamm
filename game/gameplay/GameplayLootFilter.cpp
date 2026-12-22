@@ -32,12 +32,31 @@ FilteredLoot filterDroppedLoot(
     const ItemDefinition &definition,
     const Party *pParty,
     const StandardItemEnchantTable *pStandardTable,
-    const SpecialItemEnchantTable *pSpecialTable)
+    const SpecialItemEnchantTable *pSpecialTable,
+    bool generated)
 {
     const ItemRules &rules = gameRulesFor(pParty).items;
     const RulesetLootFilter *pFilter = rules.lootFilter();
-    const std::optional<LootFilterFacts> facts =
-        pFilter != nullptr ? rules.lootFilterFacts(item, definition) : std::nullopt;
+    // Only random drops, never placed rewards. An explicit ruleset filter takes precedence.
+    const bool modFilter = generated && pParty && !pParty->modLootFilter.rules.empty()
+        && (!pFilter || (pFilter->preset == RulesetLootFilterPreset::Off && !pFilter->goldKinds))
+        && definition.value > 0 && definition.rarity == ItemRarity::Common && definition.setId.empty()
+        && definition.effectProfile.empty() && !definition.hasContentFlag("QuestItem") && item.artifactId == 0;
+    std::optional<LootFilterFacts> facts;
+    if (pFilter)
+    {
+        facts = rules.lootFilterFacts(item, definition);
+    }
+    else if (modFilter && !item.standardEnchantId && !item.specialEnchantId)
+    {
+        facts.emplace();
+        facts->type = lootItemType(definition.equipStat, definition.skillGroup);
+        facts->rarity = 1;
+    }
+    if (modFilter)
+    {
+        pFilter = &pParty->modLootFilter;
+    }
 
     if (!facts)
     {
@@ -45,7 +64,12 @@ FilteredLoot filterDroppedLoot(
     }
 
     const int partyLevel = meanPartyLevel(pParty);
-    const int gold = std::max(1, rules.filteredLootGold(item, definition, pStandardTable, pSpecialTable));
+    const int value = rules.filteredLootGold(item, definition, pStandardTable, pSpecialTable);
+    if (modFilter && value <= 0)
+    {
+        return {};
+    }
+    const int gold = std::max(1, value);
 
     if (RecentLootDrops *pRecent = rules.recentLootDrops())
     {

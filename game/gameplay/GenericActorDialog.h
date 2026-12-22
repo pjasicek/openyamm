@@ -17,6 +17,8 @@ class MergedNpcProfessionTable;
 class MergedNewsTopicTable;
 struct MapStatsEntry;
 
+bool isGeneratedNpcSlot(uint32_t npcId);
+
 struct GenericActorDialogResolution
 {
     uint32_t npcId = 0;

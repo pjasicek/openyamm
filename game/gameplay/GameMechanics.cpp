@@ -19,6 +19,7 @@
 #include <bx/math.h>
 
 #include <algorithm>
+#include <climits>
 #include <array>
 #include <cctype>
 #include <limits>
@@ -2983,7 +2984,7 @@ CharacterAttackProfile GameMechanics::buildCharacterAttackProfile(
     // Hesper's item effects: per-cent melee damage, and ranged damage with bows, blasters and guns.
     const auto scale = [](int &damage, int percent)
     {
-        damage = std::max(0, damage + damage * percent / 100);
+        damage = int(std::clamp<int64_t>(damage + int64_t(damage) * percent / 100, 0, INT_MAX));
     };
     if (character.meleeDamagePercent != 0)
     {

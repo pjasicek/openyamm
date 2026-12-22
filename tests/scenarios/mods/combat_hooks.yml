@@ -1,0 +1,51 @@
+id: mods.combat_hooks
+title: Two mods change the same party Fireball indoors and outdoors
+world: mm7
+mode: faithful
+tags: [mods, combat, spells, events]
+mods:
+  fixture: fixtures/combat_hooks
+steps:
+  - new_game_flow:
+      start_map: 7out01.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Amber, class: Sorcerer, level: 30, might: 10, endurance: 100, skills: [], equipment: {}}
+  - console: {line: mods, expect_contains: "ember 1.0.0: on, content mod"}
+  - console: {line: mods, expect_contains: "dampen 1.0.0: on, content mod"}
+  - console: {line: "item give 14001"}
+  - console: {line: "item give 14002"}
+  - equip_item: {item_id: 14001, member_index: 0, slot: ring1}
+  - equip_item: {item_id: 14002, member_index: 0, slot: ring2}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {state_dump_named_global_var: {name: "mod:ember:pieces", value: 2}}
+  - assert: {runtime_event_variable: {id: 39, member_index: 0, value: 16}}
+  - set_pose: {map: 7out01.odm, x: 11155, y: 7300, z: 96, yaw_degrees: 0}
+  # One blast, two targets. The next cast indoors adds one more hit.
+  - spawn_actor: {monster_id: 385, count: 2, x: 11855, y: 7300, z: 96}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 1}
+  - assert: {state_dump_named_global_var: {name: "mod:ember:casts", value: 1}}
+  - assert: {state_dump_named_global_var: {name: "mod:ember:hits", value: 2}}
+  - save_game: {name: first_hit}
+  - load_game: {name: first_hit}
+  - assert: {state_dump_named_global_var: {name: "mod:ember:hits", value: 2}}
+  - assert: {runtime_event_variable: {id: 39, member_index: 0, value: 16}}
+  - load_map: {map: 7d28.blv}
+  - set_pose: {map: 7d28.blv, x: 752, y: 2229, z: 1, yaw_degrees: 180}
+  - console: {line: "actor kill 200000"}
+  - advance_runtime: {seconds: 0.2}
+  - spawn_actor: {monster_id: 385, x: 452, y: 2229, z: 1}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 1}
+  - assert: {state_dump_named_global_var: {name: "mod:ember:casts", value: 2}}
+  - assert: {state_dump_named_global_var: {name: "mod:ember:hits", value: 3}}
+  - save_game: {name: indoor}
+  - load_game: {name: indoor}
+  - console: {line: "item give 14001"}
+  - equip_item: {item_id: 14001, member_index: 0, slot: ring3}
+  - save_game: {name: equipped}
+  - load_game: {name: equipped}
+  - assert: {state_dump_named_global_var: {name: "mod:ember:pieces", value: 3}}

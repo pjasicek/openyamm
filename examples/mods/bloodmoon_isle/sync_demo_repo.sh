@@ -9,7 +9,8 @@
 #   - README.md from demo_repo/README.md;
 #   - studio/ (the Map Studio projects) and mods/ (enabled.yml and the mod), copied whole;
 #   - source/ (the art's makers), without source/portraits/ (the portrait route runs inside the core);
-#   - tests/bloodmoon_isle.yml, the example's scenario with its fixture pointed at ../mods;
+#   - tests/bloodmoon_isle.yml and bloodmoon_isle_hunters.yml, the example's scenarios with their fixture pointed at
+#     ../mods;
 #   - dist/bloodmoon_isle-<version>.zip, the release ZIP, made by `oymap mod zip` as a modder makes it.
 # It commits nothing: review `git -C <repo> status` and commit there.
 #
@@ -63,8 +64,10 @@ rsync -a --delete "$example/mods/" "$demo/mods/"
 # (source/portraits/: Codex briefs and runs, scripts that run inside the core) stays in the OpenYAMM repository; the
 # demo carries its result, the frames in the mod's assets/icons_x2/.
 rsync -a --delete --exclude 'portraits/' "$example/source/" "$demo/source/"
-sed 's|^  fixture: .*examples/mods/bloodmoon_isle/mods$|  fixture: ../mods|' \
-    "$root/tests/scenarios/mods/bloodmoon_isle.yml" > "$demo/tests/bloodmoon_isle.yml"
+for scenario in bloodmoon_isle bloodmoon_isle_hunters; do
+    sed 's|^  fixture: .*examples/mods/bloodmoon_isle/mods$|  fixture: ../mods|' \
+        "$root/tests/scenarios/mods/$scenario.yml" > "$demo/tests/$scenario.yml"
+done
 
 # The release ZIP, as a modder makes it.
 "$oy" mod zip "$demo/mods/bloodmoon_isle" --out "$demo/dist"

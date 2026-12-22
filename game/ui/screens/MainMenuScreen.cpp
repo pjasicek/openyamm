@@ -8,7 +8,7 @@
 #include "game/data/GameDataRepository.h"
 #include "game/gameplay/GameplaySaveLoadUiSupport.h"
 #include "game/ui/MenuSettingsModel.h"
-#include "game/ui/screens/LoadGameScreen.h"
+#include "game/maps/SaveGame.h"
 
 #include <yaml-cpp/yaml.h>
 #include <algorithm>
@@ -193,7 +193,7 @@ MainMenuScreen::MainMenuScreen(const Engine::AssetFileSystem &assets, const Game
     }
     if (!paused)
     {
-        m_latestSave = LoadGameScreen::mostRecentSave(m_latestSaveMap);
+        m_latestSave = mostRecentSave("saves", m_latestSaveMap, m_hasLoadableSave);
     }
 }
 
@@ -682,7 +682,7 @@ void MainMenuScreen::drawHome()
         {
             unlessModsChanged(newGame);
         }
-        if (action("MainMenuLoadGameButton", m_latestSave.has_value()))
+        if (action("MainMenuLoadGameButton", m_hasLoadableSave))
         {
             unlessModsChanged([this]() { m_actions.loadGame(); });
         }
@@ -1054,6 +1054,13 @@ void MainMenuScreen::followUpdate()
 size_t MainMenuScreen::dirtyCount() const
 {
     size_t count = m_currentGame && m_rulesetDraft.doomfall != m_currentGame->selection.options.doomfall ? 1 : 0;
+    if (m_currentGame)
+    {
+        for (const ModOption &option : m_currentGame->modOptions)
+        {
+            count += option.applied != option.draft;
+        }
+    }
     for (const Setting &setting : m_settings)
     {
         // A HUD group that starts or stops following the HUD size may keep its number.
@@ -1139,6 +1146,10 @@ void MainMenuScreen::leaveSettings()
                     if (m_currentGame)
                     {
                         m_rulesetDraft = m_currentGame->selection.options;
+                        for (ModOption &option : m_currentGame->modOptions)
+                        {
+                            option.draft = option.applied;
+                        }
                     }
                     m_page = Page::Home;
                     setTextEditing(false);
@@ -1178,6 +1189,20 @@ void MainMenuScreen::applySettings(bool leaveAfter)
         m_draft.windowMode != m_committed.windowMode || m_draft.resolutionWidth != m_committed.resolutionWidth ||
         m_draft.resolutionHeight != m_committed.resolutionHeight || m_draft.verticalSync != m_committed.verticalSync;
     std::string error;
+    const auto commitModSettings = [this]
+    {
+        if (m_currentGame && m_actions.applyModSetting)
+        {
+            for (ModOption &option : m_currentGame->modOptions)
+            {
+                if (option.applied != option.draft)
+                {
+                    m_actions.applyModSetting(option.key, option.draft);
+                    option.applied = option.draft;
+                }
+            }
+        }
+    };
     if (!m_actions.applySettings(m_draft, !displayChanged, error))
     {
         m_status = error;
@@ -1190,7 +1215,7 @@ void MainMenuScreen::applySettings(bool leaveAfter)
         m_leaveAfterApply = leaveAfter;
         confirm(Engine::tr("Keep Display Settings?"), Engine::tr("Reverting in {seconds} seconds.", {{"seconds", 15}}),
                 {Engine::tr("Revert"), Engine::tr("Keep")},
-                [this](int choice)
+                [this, commitModSettings](int choice)
                 {
                     if (choice != 1)
                     {
@@ -1200,6 +1225,7 @@ void MainMenuScreen::applySettings(bool leaveAfter)
                     std::string message;
                     if (m_actions.applySettings(m_draft, true, message))
                     {
+                        commitModSettings();
                         m_displayPreview = false;
                         m_committed = m_draft;
                         m_status = Engine::tr("Settings saved.");
@@ -1217,6 +1243,7 @@ void MainMenuScreen::applySettings(bool leaveAfter)
     }
     else
     {
+        commitModSettings();
         m_committed = m_draft;
         m_status = Engine::tr("Settings saved.");
         if (leaveAfter)
@@ -1247,6 +1274,10 @@ void MainMenuScreen::restoreDefaults()
                     // What the ruleset lets the player change: its default preferences, difficulty and progression.
                     const RulesetOptions defaults = m_currentGame->definition.defaultOptions();
                     const RulesetOptions &applied = m_currentGame->selection.options;
+                    for (ModOption &option : m_currentGame->modOptions)
+                    {
+                        option.draft = option.initial;
+                    }
                     m_rulesetDraft.preferences = defaults.preferences;
                     if (!applied.difficultyLocked())
                     {
@@ -1576,6 +1607,10 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
         if (m_currentGame)
         {
             m_rulesetDraft = m_currentGame->selection.options;
+            for (ModOption &option : m_currentGame->modOptions)
+            {
+                option.draft = option.applied;
+            }
         }
         m_status.clear();
     }
@@ -1634,8 +1669,36 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
     {
         contentHeight += 55;
     }
+    const float optionsStart = contentHeight;
+    if (m_section == GameSection)
+    {
+        contentHeight += 42 * m_currentGame->modOptions.size();
+    }
     scrollViewport(viewport, contentHeight, m_scroll);
     setDesignClip(viewport);
+    if (m_section == GameSection && !m_currentGame->modOptions.empty())
+    {
+        Rect control = designRect("SettingsGameRulesetFriendlyFireControl");
+        float offset = optionsStart - m_scroll;
+        for (ModOption &option : m_currentGame->modOptions)
+        {
+            control.y = viewport.y + offset * designScale();
+            const Rect title = {viewport.x, control.y, control.x - viewport.x - 8 * designScale(), control.height};
+            textInRect(title, option.label, "menu_lucida", 12, 0xffc6dfeau, false);
+            if (selectBox(option.key, control, option.values[option.draft], true))
+            {
+                confirm(option.label, Engine::tr("Choose a value"), option.values,
+                    [&option](int index)
+                    {
+                        if (index >= 0)
+                        {
+                            option.draft = index;
+                        }
+                    }, true);
+            }
+            offset += 42;
+        }
+    }
     for (int group = 0;; ++group)
     {
         const std::string id = prefix + "Group" + std::to_string(group);

@@ -15,6 +15,7 @@
 #include "tests/TestTempPath.h"
 
 #include <algorithm>
+#include <limits>
 #include <array>
 #include <filesystem>
 #include <optional>
@@ -1276,6 +1277,11 @@ TEST_CASE("party damage queues mmmerge fall and preservation reactions")
     REQUIRE(party.applyDamageToMember(0, 20, "falling"));
     CHECK(hasPendingSpeech(party, 0, OpenYAMM::Game::SpeechId::Falling));
     CHECK(hasPendingSpeech(party, 0, OpenYAMM::Game::SpeechId::CheatedDeath));
+
+    // Repeated large area hits under Preservation cannot wrap HP back into positive numbers.
+    pMember->health = std::numeric_limits<int>::min() + 1;
+    REQUIRE(party.applyDamageToMember(0, 10000000, "", true));
+    CHECK(pMember->health == std::numeric_limits<int>::min());
 }
 
 TEST_CASE("party fall damage uses OE integer health scaling")

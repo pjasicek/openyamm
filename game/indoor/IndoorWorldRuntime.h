@@ -687,7 +687,7 @@ public:
         GameplayActorAttackAbility ability,
         const GameplayWorldPoint &target) override;
     bool debugFireActorProjectileAtParty(size_t actorIndex, GameplayActorAttackAbility ability, int damage) override;
-    bool debugDamageActorUnattributed(size_t actorIndex, int damage) override;
+    bool applyUnattributedPhysicalDamage(size_t actorIndex, int damage) override;
     bool blinkActor(size_t actorIndex) override;
     bool blinkActorTo(size_t actorIndex, float x, float y, float maxHeightChange) override;
     bool suspendActorShield(size_t actorIndex, float seconds) override;
@@ -807,7 +807,8 @@ public:
         bool critical = false,
         bool hitReaction = true,
         const char *pAttackKind = "melee",
-        uint32_t weaponItemId = 0);
+        uint32_t weaponItemId = 0,
+        const PartyDamageSource &attack = {});
     bool applyPartyAttackMeleeDamage(
         size_t actorIndex,
         int damage,
@@ -816,7 +817,8 @@ public:
         const ShieldHitModifiers &shieldModifiers = {},
         bool critical = false,
         bool hitReaction = true,
-        uint32_t weaponItemId = 0) override;
+        uint32_t weaponItemId = 0,
+        const PartyDamageSource &attack = {}) override;
     void applyPartyAttackMeleeEffects(
         size_t actorIndex,
         const CharacterAttackResult &attack,
@@ -1342,7 +1344,8 @@ private:
         CombatDamageType damageType,
         bool byParty,
         const char *pAttackKind = "other",
-        uint32_t weaponItemId = 0);
+        uint32_t weaponItemId = 0,
+        bool cancelledByMod = false);
     void notifyMonsterKilledEventHooks(size_t actorIndex, int16_t monsterId);
     int effectiveIndoorActorArmorClass(
         size_t actorIndex,

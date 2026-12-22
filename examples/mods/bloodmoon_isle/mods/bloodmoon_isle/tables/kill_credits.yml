@@ -1,0 +1,3 @@
+# The horned one before the skull altar (studio/house/objects.yml, monster:horned, group 61): when the party kills it,
+# its journal line shows. No script is needed for a kill that only sets a QBit.
+- {map: bloodmoon.blv, group: 61, set_qbits: [140023]}

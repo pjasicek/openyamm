@@ -18,7 +18,8 @@ The older [format 1](../NAMED_MODS.md#table-rows) uses different rules.
 
 ## What can change
 
-Every table below accepts `append`. Use a new key and declare the appropriate `idRanges` for new numbered records.
+The [spell damage table](COMBAT.md#a-two-piece-set-and-a-spell-patch) accepts only patches to
+`party_damage_percent` on supported existing spells. The tables below also accept `append`. Use a new key and declare the appropriate `idRanges` for new numbered records.
 Some rows refer to an existing number, such as a map's `bolster_maps` row or the stock of a mod's shop.
 
 | Other operations | Tables |
@@ -30,12 +31,11 @@ Some rows refer to an existing number, such as a map's `bolster_maps` row or the
 | Patch voice, object and projectile fields | `character_voices`, `object_list`, `monster_projectiles` |
 | Patch fields or attach a topic | `npcs` |
 | Attach a destination | `boat_routes`, `stable_routes` |
-| Append only | `map_navigation`, `kill_credits`, `item_effects`, `monster_stats`, `monster_descriptors`, `monster_drops`, `sounds`, `decorations`, `music`, `loading_pictures` |
+| Append only | `map_navigation`, `kill_credits`, `item_effects`, `item_sets`, `monster_stats`, `monster_descriptors`, `monster_drops`, `sounds`, `decorations`, `music`, `loading_pictures` |
 | Append only, for a mod's own houses | `weapon_shop_standard`, `weapon_shop_special`, `armor_shop_standard`, `armor_shop_special`, `magic_shop_standard`, `magic_shop_special`, `alchemist_standard`, `alchemist_special`, `spellbook_shops`, `training_halls`, `arcomage_taverns` |
 
-The working build has 54 tables. The v3.27 release has 24. It lacks the four groups above that cover journal
-through projectile fields, `map_navigation` and the eleven shop, training and tavern tables. Its two route
-tables accept only `attach`.
+See [set thresholds and computed bonuses](COMBAT.md) for both effect tables. The working build has 56 tables. The v3.28 release has 43: it lacks
+`item_sets`, `spells` and the eleven shop, training and tavern tables.
 
 ## Changing one field
 

@@ -1323,8 +1323,10 @@ bgfx::TextureHandle MenuScreenBase::ensureDynamicTexture(
 
 std::optional<std::string> MenuScreenBase::resolveTexturePath(const std::string &textureName)
 {
-    // Menu art, and art a package names by its own path (a world's new-game card: "worlds/<id>/ui/...").
-    if (textureName.starts_with("hud_x2/") || textureName.starts_with("worlds/") || textureName.starts_with("engine/"))
+    // Menu art, and art a package names by its own path (a world's new-game card: "worlds/<id>/ui/...", a mod's
+    // ending: "@mods/<id>/assets/endings/...").
+    if (textureName.starts_with("hud_x2/") || textureName.starts_with("worlds/") || textureName.starts_with("engine/")
+        || textureName.starts_with("@mods/"))
     {
         return m_pAssetFileSystem->resolveExistingFilePath(textureName);
     }

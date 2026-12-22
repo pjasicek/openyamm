@@ -1,4 +1,5 @@
 #include "game/scenario/ScenarioRuntimeDriver.h"
+#include "engine/update/Sha256.h"
 
 #include "game/content/ContentManifest.h"
 #include "game/gameplay/HouseInteraction.h"
@@ -457,9 +458,9 @@ struct ScenarioGameApplicationAccess
         return application.quickSaveToPath(path, saveName);
     }
 
-    static bool quickLoadFromPath(GameApplication &application, const std::filesystem::path &path)
+    static bool quickLoadFromPath(GameApplication &application, const std::filesystem::path &path, bool approve)
     {
-        return application.quickLoadFromPath(path, true);
+        return application.quickLoadFromPath(path, true, approve ? Engine::sha256File(path).value_or("") : "");
     }
 
     static bool pressQuickLoad(GameApplication &application)
@@ -1334,7 +1335,8 @@ bool ScenarioRuntimeDriver::saveGameToPath(
     return true;
 }
 
-bool ScenarioRuntimeDriver::loadGameFromPath(const std::filesystem::path &path, std::string &failure)
+bool ScenarioRuntimeDriver::loadGameFromPath(const std::filesystem::path &path, std::string &failure,
+    bool approveUpgrade)
 {
     if (!initialize(failure))
     {
@@ -1348,7 +1350,7 @@ bool ScenarioRuntimeDriver::loadGameFromPath(const std::filesystem::path &path, 
         pState->lastActivationResult.reset();
     }
 
-    if (!ScenarioGameApplicationAccess::quickLoadFromPath(m_application, path))
+    if (!ScenarioGameApplicationAccess::quickLoadFromPath(m_application, path, approveUpgrade))
     {
         const EventRuntimeState *pState = eventRuntimeState();
         const std::string reason =
@@ -3085,7 +3087,7 @@ bool ScenarioRuntimeDriver::damageActor(
 
     const ScenarioPose pose = currentPose();
 
-    if (byMonster ? !pWorldRuntime->debugDamageActorUnattributed(actorIndex, amount)
+    if (byMonster ? !pWorldRuntime->applyUnattributedPhysicalDamage(actorIndex, amount)
                   : !pWorldRuntime->applyPartyAttackMeleeDamage(
                         actorIndex, amount, GameplayWorldPoint{pose.x, pose.y, pose.z}, shieldTier))
     {

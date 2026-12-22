@@ -47,8 +47,22 @@ struct ItemElementalDamage
     int maximum = 0;
 };
 
+struct ItemStatFormula
+{
+    // Primary stats use ImplantStatNames order. An empty skill and no base stat means level.
+    size_t target = 0;
+    size_t source = 0;
+    std::string skill;
+    int base = 0;
+    int scale = 0;
+    int divisor = 1;
+    int minimum = 0;
+    int cap = 1000;
+};
+
 struct ItemContentEffect
 {
+    std::optional<ItemStatFormula> formula;
     int might = 0;
     int intellect = 0;
     int personality = 0;

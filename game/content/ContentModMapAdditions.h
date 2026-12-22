@@ -65,6 +65,12 @@ struct ContentModKillAction
 
 inline constexpr size_t ContentModKillQBitLimit = 16;
 
+struct ContentModManifest;
+struct ContentModMapAdditionSet;
+
+uint64_t contentMapRevision(const std::vector<ContentModManifest> &mods, const std::string &file);
+uint64_t contentMapPlacements(const std::vector<ContentModMapAdditionSet> &sets, uint32_t firstChest);
+
 struct ContentModMapAddition
 {
     std::string id;

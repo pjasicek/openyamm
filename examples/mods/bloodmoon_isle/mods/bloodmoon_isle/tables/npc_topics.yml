@@ -24,3 +24,10 @@
 - number: 61008
   title: The silent bell
   text: 61008
+# Ysolde's shore watch: both speak through their hand-ins.
+- number: 61009
+  title: The south shore
+  text: 0
+- number: 61010
+  title: The shore is clear
+  text: 0

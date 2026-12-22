@@ -156,6 +156,14 @@ void markLegacySmallBarrelDecorVars(GameSaveData &data, uint32_t sourceSaveVersi
 // Saves before version 144 gave Liches (and Lich or vampire mercenaries) Light and Dark immunity in place of the Mind
 // and Body ones the rules now derive: clears it from every member, Adventurer's Inn character and offered recruit.
 void migrateLegacyLichImmunities(GameSaveData &data, uint32_t sourceSaveVersion);
+bool isRecoverySave(const std::filesystem::path &path);
+bool protectSave(const std::filesystem::path &path, const std::string &approvedDigest, std::string &error,
+    const std::filesystem::path &folder = {});
+bool protectRotatingSave(const std::filesystem::path &path, const std::vector<SavedContentMod> &target,
+    std::string &error);
+// A recovery point can enable Load even when no ordinary save is available to Continue.
+std::optional<std::filesystem::path> mostRecentSave(const std::filesystem::path &folder,
+    std::string &mapFileName, bool &hasLoadableSave);
 // Writes a save: checked first (saveDataWriteProblem), written beside the file and renamed over it, so that a save the
 // reader would refuse is never written and a failed write leaves the old file as it was. False with the reason.
 bool saveGameDataToPath(const std::filesystem::path &path, const GameSaveData &data, std::string &error);
@@ -170,7 +178,8 @@ inline constexpr uint64_t SaveFileSizeLimit = 512ull * 1024ull * 1024ull;
 // SavedContentIdAssignmentLimit numbers; the file within SaveFileSizeLimit).
 std::string saveDataWriteProblem(const GameSaveData &data, uint64_t encodedByteCount);
 
-std::optional<GameSaveData> loadGameDataFromPath(const std::filesystem::path &path, std::string &error);
+std::optional<GameSaveData> loadGameDataFromPath(const std::filesystem::path &path, std::string &error,
+    const std::string &approvedDigest = {});
 // Reads only the summary of current saves; older ones keep it behind the game state and are read whole. pWholeSave then
 // receives that save, so that a caller about to load it does not read it twice.
 std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(

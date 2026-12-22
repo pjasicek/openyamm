@@ -397,7 +397,7 @@ ContentModTableDescriptor questsModTable()
     // A row with condition columns shows only while its Required QBits are set (JournalQuestTable), and the game's
     // rows name their own QBit there; an added line therefore carries its own QBit first, so it shows while the QBit
     // is set, as the text field says, and not from the start of the game.
-    descriptor.completeAddedRow = [](ContentModRow &row)
+    descriptor.completeAddedRow = [](ContentModRow &row, const std::string &)
     {
         const std::string own = row.size() > 0 ? row[0] : std::string();
         std::string &required = row[4];
@@ -544,7 +544,10 @@ ContentModTableDescriptor itemsModTable()
         "For a new icon use assets/icons_x2/<mod>_<name>.png and give the stem.");
     picture.required = true;
     picture.clearable = false;
-    return numberedTable({"items", "engine/data_tables/items.txt", "item", 1, 21, "items", 65535,
+    ContentModField set = textField("set_id", 24, "Local set name in item_sets. New items only.");
+    set.patchable = false;
+    ContentModTableDescriptor items = numberedTable({"items", "engine/data_tables/items.txt", "item", 1, 25,
+            "items", 65535,
             "The item's number: fixed, inside the mod's idRanges items."},
         {picture, displayText("name", 2, true, "Its name."),
             integerField("value", 3, 0, 100000000, "Its value in gold."), equipStat,
@@ -562,7 +565,15 @@ ContentModTableDescriptor itemsModTable()
             textField("content_flags", 20, "Flags joined by |, from: QuestItem (a quest item although it has a "
                 "value), NoRandom (never in random loot), NoShop (never in a shop's stock), NoDrop (cannot be "
                 "dropped), EquipWithoutSkill, SkillLearning (a skill book), ExtraProjectileAtGrandmaster, "
-                "ScatterBlaster. Any other flag is refused.")});
+                "ScatterBlaster. Any other flag is refused."), set});
+    items.completeAddedRow = [](ContentModRow &row, const std::string &owner)
+    {
+        if (!row[24].empty())
+        {
+            row[24] = owner + ":set/" + row[24];
+        }
+    };
+    return items;
 }
 
 const std::vector<std::string> &contentModItemContentFlags()
@@ -575,8 +586,8 @@ const std::vector<std::string> &contentModItemContentFlags()
 ContentModTableDescriptor itemEffectsModTable()
 {
     // A world's item_effects.txt (ItemTable::loadContentEffectRows): item id, effect profile, then the bonuses in a
-    // fixed order. The profile and the bonuses past effect_flags (Hesper's and Xeen's) are not published.
-    constexpr size_t ColumnCount = 30;
+    // fixed order. Sets share those columns after their two-part key and profile.
+    constexpr size_t ColumnCount = 49;
     const auto bonus = [](const std::string &name, size_t column, const std::string &description)
     {
         return integerField(name, column, -1000, 1000, description + " Signed: a negative value is a penalty.");
@@ -604,6 +615,23 @@ ContentModTableDescriptor itemEffectsModTable()
     fields.push_back(integerField("weapon_damage", 25, -1000, 1000, "Extra damage of the weapon itself."));
     fields.push_back(integerField("recovery_reduction_ticks", 26, -1000, 1000, "Recovery time it takes off."));
 
+    fields.push_back(bonus("health_regen_per_second", 27, "HP per second."));
+    fields.push_back(bonus("spell_regen_per_second", 28, "SP per second."));
+    fields.push_back(bonus("ranged_damage_pct", 34, "Additional ranged damage in percent."));
+    fields.push_back(bonus("melee_damage_pct", 35, "Additional melee damage in percent."));
+    fields.push_back(bonus("spell_damage_pct", 36, "Additional spell damage in percent."));
+    ContentModField target = textField("formula_stat", 42, "Primary stat receiving the computed bonus.");
+    target.choices = {"might", "intellect", "personality", "endurance", "speed", "accuracy", "luck"};
+    fields.push_back(target);
+    fields.push_back(textField("formula_source", 43, "level, a lowercase base stat or a learned skill name."));
+    fields.push_back(bonus("formula_base", 44, "Fixed part of the computed bonus."));
+    fields.push_back(bonus("formula_scale", 45, "Multiply the source by this before division."));
+    fields.push_back(integerField("formula_divisor", 46, 1, 10000, "Positive divisor, default 1."));
+    fields.back().defaultValue = "1";
+    fields.push_back(integerField("formula_minimum", 47, 0, 100000, "Source needed to activate the bonus."));
+    fields.push_back(integerField("formula_cap", 48, 1, 1000, "Maximum absolute bonus, default 1000."));
+    fields.back().defaultValue = "1000";
+
     // No file and no header: the mods' records are its only rows.
     NumberedTable spec{"item_effects", "", "item_effect", NoHeaderRow, ColumnCount, "", 65535,
         "The item the bonuses belong to: one of the mod's own items (inside its idRanges items), once. Its effect "
@@ -613,6 +641,56 @@ ContentModTableDescriptor itemEffectsModTable()
     descriptor.fields.front().name = "item_id";
     descriptor.idField.clear();
     return descriptor;
+}
+
+static ContentModTableDescriptor itemSetsModTable()
+{
+    ContentModTableDescriptor sets = itemEffectsModTable();
+    sets.table = sets.textKind = "item_sets";
+    sets.keyForm = "<mod>:set/<set_id>/<required_piece_count>";
+    ++sets.columnCount;
+    for (ContentModField &field : sets.fields)
+    {
+        ++field.column;
+    }
+    sets.fields.front() = integerField("required_piece_count", 1, 1, 16, "Intact equipped slots needed.");
+    sets.fields.front().identity = true;
+    ContentModField id = textField("set_id", 0, "Local name shared by this mod's pieces.");
+    id.identity = true;
+    id.clearable = false;
+    sets.fields.insert(sets.fields.begin(), id);
+    sets.completeAddedRow = [](ContentModRow &row, const std::string &owner)
+    {
+        row[0] = owner + ":set/" + row[0];
+        row[2] = row[0] + "/" + row[1];
+    };
+    sets.identify = [](const ContentModRow &row) -> std::optional<ContentModRowIdentity>
+    {
+        return ContentModRowIdentity{cellOf(row, 2), {}};
+    };
+    return sets;
+}
+
+static ContentModTableDescriptor spellsModTable()
+{
+    ContentModField multiplier = integerField("party_damage_percent", 36, 1, 1000,
+        "Party damage per roll for an existing damage spell. 100 leaves it unchanged.");
+    multiplier.defaultValue = "100";
+    ContentModTableDescriptor spells = numberedTable({"spells", "engine/data_tables/spells.txt", "spell",
+        0, 37, "", 65535, "Existing spell number.", {ContentModOperation::Patch}}, {multiplier});
+    spells.idField.clear();
+    spells.identify = [identify = spells.identify](const ContentModRow &row) -> std::optional<ContentModRowIdentity>
+    {
+        // Keep persistent world effects, percent HP spells and scripted damage out of the caster roll.
+        const std::string id = cellOf(row, 0);
+        if (!isWholeNumber(cellOf(row, 23)) || std::stoul(row[23]) == 0
+            || id == "7" || id == "8" || id == "98" || id == "139")
+        {
+            return std::nullopt;
+        }
+        return identify(row);
+    };
+    return spells;
 }
 
 std::string contentModItemEffectProfile(const std::string &modId, uint32_t itemId)
@@ -1931,7 +2009,7 @@ void addEquipmentTables(std::vector<ContentModTableDescriptor> &tables)
             }
         }
         const std::string kind = inventory ? "inventory" : placement ? "placement" : "";
-        d.completeAddedRow = [kind, offsets](ContentModRow &row)
+        d.completeAddedRow = [kind, offsets](ContentModRow &row, const std::string &)
         {
             if (!offsets)
             {
@@ -2087,7 +2165,8 @@ const std::vector<ContentModTableDescriptor> &contentModTables()
             questsModTable(), npcsModTable(), npcTopicsModTable(), npcTextsModTable(), housesModTable(),
             itemsModTable(), transportLocationsModTable(), transportRoutesModTable("boat_routes", "boat"),
             transportRoutesModTable("stable_routes", "stable"), bolsterMapsModTable(), handInsModTable(),
-            itemEffectsModTable(), killCreditsModTable(), monsterStatsModTable(), monsterDescriptorsModTable(),
+            itemEffectsModTable(), itemSetsModTable(), spellsModTable(), killCreditsModTable(),
+            monsterStatsModTable(), monsterDescriptorsModTable(),
             monsterDropsModTable(), soundsModTable(), decorationsModTable(), characterDataModTable(),
             rosterModTable(), musicModTable(), loadingPicturesModTable(), mapNavigationModTable()};
         addJournalAndTravelTables(tables);

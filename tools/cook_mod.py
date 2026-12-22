@@ -51,7 +51,6 @@ Needs python3 with NumPy, Pillow and PyYAML, and the core's model texture cooker
 (cmake --build build --target openyamm_model_texture_cook; --cooker names another).
 """
 import argparse
-import fcntl
 import hashlib
 import io
 import json
@@ -69,6 +68,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from cook_models import read_glb, texture_uses, sampler_uses_mips  # noqa: E402
+from cook_support import FileLock, check_cooker_starts, cook_failure  # noqa: E402
 
 DEFAULT_COOKER = ROOT / ("build/game/openyamm_model_texture_cook" + (".exe" if os.name == "nt" else ""))
 RULES = ROOT / "tools/cook/model_textures.yml"
@@ -149,7 +149,7 @@ class Mod:
         manifest = self.folder / "mod.yml"
         if not manifest.is_file():
             raise SystemExit(f"{self.folder}: not a content mod folder (no mod.yml)")
-        data = yaml.safe_load(manifest.read_text()) or {}
+        data = yaml.safe_load(manifest.read_bytes()) or {}
         self.id = str(data.get("id", self.folder.name))
         self.assets = self.folder / "assets"
         self.android = self.folder / ANDROID / "assets"
@@ -199,7 +199,9 @@ def require_cooker(cooker):
     if not cooker.is_file():
         raise SystemExit(f"{cooker}: the texture cooker is not built (in the OpenYAMM checkout: cmake --build build "
                          "--target openyamm_model_texture_cook; --cooker names another)")
-    return cooker.resolve()
+    cooker = cooker.resolve()
+    check_cooker_starts(cooker)
+    return cooker
 
 
 def cook_models(mod, cooker, force):
@@ -356,7 +358,8 @@ def cook_faces(mod, cooker, force):
                 output.chmod(0o644)
                 receipts[key] = {"settings": settings, "source": source, "output": sha256_file(output)}
         if len(done) != len(pending):
-            raise SystemExit(f"{len(pending) - len(done)} of {len(pending)} face atlases failed to cook")
+            raise SystemExit(cook_failure(f"{len(pending) - len(done)} of {len(pending)} face atlases failed to cook",
+                                          cooker, result.returncode))
     write_atomically(receipts_path, (json.dumps(receipts, indent=1, sort_keys=True) + "\n").encode())
     print(f"faces: {len(sets)} portrait sets, {len(pending)} atlases cooked")
     return len(sets)
@@ -368,13 +371,13 @@ def cook_faces(mod, cooker, force):
 def loading_pictures(mod):
     """{picture: source PNG} of the pictures the mod's loading_pictures table names that have their PNG in
     assets/icons_x2/ (a name without one is `oymap mod check`'s refusal, not this tool's)."""
-    data = yaml.safe_load((mod.folder / "mod.yml").read_text()) or {}
+    data = yaml.safe_load((mod.folder / "mod.yml").read_bytes()) or {}
     pictures = {}
     for entry in data.get("tables") or []:
         if not isinstance(entry, dict) or entry.get("table") != "loading_pictures" or not entry.get("append"):
             continue
         table = mod.folder / str(entry["append"])
-        rows = yaml.safe_load(table.read_text()) if table.is_file() else []
+        rows = yaml.safe_load(table.read_bytes()) if table.is_file() else []
         for row in rows if isinstance(rows, list) else []:
             name = str(row.get("picture", "")).strip().lower() if isinstance(row, dict) else ""
             source = mod.assets / "icons_x2" / f"{name}.png"
@@ -467,7 +470,8 @@ def cook_pictures(mod, cooker, force, *, surfaces):
                 output.chmod(0o644)
                 receipts[key] = {"settings": settings, "source": source, "output": sha256_file(output)}
         if len(done) != len(pending):
-            raise SystemExit(f"{len(pending) - len(done)} of {len(pending)} {kind} failed to cook")
+            raise SystemExit(cook_failure(f"{len(pending) - len(done)} of {len(pending)} {kind} failed to cook", cooker,
+                                          result.returncode))
     write_atomically(receipts_path, (json.dumps(receipts, indent=1, sort_keys=True) + "\n").encode())
     print(f"{kind}: {len(pictures)} pictures, {len(pending)} outputs cooked")
     return len(pictures)
@@ -655,20 +659,10 @@ def main():
         return report(*verify(mod))
 
 
-class locked:
-    """One cook of a mod folder at a time (install_model.py --mod takes the same lock); the lock is on the folder
-    itself, so nothing is written into the mod for it."""
-
-    def __init__(self, mod):
-        self.folder = mod.folder
-
-    def __enter__(self):
-        self.handle = os.open(self.folder, os.O_RDONLY)
-        fcntl.flock(self.handle, fcntl.LOCK_EX)
-        return self
-
-    def __exit__(self, *_):
-        os.close(self.handle)
+def locked(mod):
+    """One cook of a mod folder at a time (install_model.py --mod takes the same lock). The lock file lies beside the
+    receipts, so nothing is written into the mod for it."""
+    return FileLock(mod.receipts / "cook.lock")
 
 
 def install_model(folder, source, name, group, cooker):

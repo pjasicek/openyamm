@@ -36,6 +36,7 @@ class MainMenuScreen : public MenuDesignScreen
         std::function<bool(const RulesetOptions &, std::string &)> applyRuleset;
         // The title menu's Mods screen (ModsScreen).
         Action openMods;
+        std::function<void(const std::string &, int)> applyModSetting;
         // The mods refused at this start, counted on the Mods button.
         size_t refusedModCount = 0;
         // The mods folder changed since this start: the Mods button is marked, and Continue, New Game, Load Game
@@ -46,6 +47,16 @@ class MainMenuScreen : public MenuDesignScreen
         std::function<std::string()> lastLoadRefusal;
     };
     // The ruleset of the game in progress; the pause menu of a game with a ruleset shows it in a Rules tab.
+    struct ModOption
+    {
+        std::string key;
+        std::string label;
+        std::vector<std::string> values;
+        int initial;
+        int applied;
+        int draft;
+    };
+
     struct CurrentGame
     {
         RulesetSelection selection;
@@ -57,6 +68,7 @@ class MainMenuScreen : public MenuDesignScreen
         size_t hirelingCount = 0;
         bool mutatorsLocked = false;
         DoomfallOptions mapDoomfall;
+        std::vector<ModOption> modOptions;
     };
     MainMenuScreen(const Engine::AssetFileSystem &assets, const GameDataRepository &gameData, GameAudioSystem *pAudio,
                    const GameSettings &settings, Actions actions, std::string &settingsSection, bool paused = false,
@@ -160,6 +172,7 @@ class MainMenuScreen : public MenuDesignScreen
     // The credits' height in design units as last drawn, which the scroll box needs before it draws them.
     float m_creditsHeight = 0;
     std::optional<std::filesystem::path> m_latestSave;
+    bool m_hasLoadableSave = false;
     std::string m_latestSaveMap;
     std::string m_latestSaveLocation;
     std::optional<KeyboardAction> m_capture;

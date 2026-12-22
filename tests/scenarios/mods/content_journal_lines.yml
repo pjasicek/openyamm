@@ -20,7 +20,7 @@ steps:
   - new_game_flow:
       start_map: bloodmoonisle.odm
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.2.0: on, content mod"}
   - assert: {qbit_clear: [140001, 140002]}
   - play_lua:
       source: |

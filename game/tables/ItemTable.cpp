@@ -558,6 +558,40 @@ bool parseContentEffect(
 
     effect.physicalDamageTakenPercent = parseInt(getCell(row, startColumn + 39));
 
+    const std::string target = getCell(row, startColumn + 40);
+    const std::string source = getCell(row, startColumn + 41);
+    if (!target.empty() || !source.empty())
+    {
+        const auto stat = [](const std::string &name)
+        {
+            return size_t(std::find(ImplantStatNames.begin(), ImplantStatNames.end(), name) - ImplantStatNames.begin());
+        };
+        ItemStatFormula formula;
+        formula.target = stat(target);
+        formula.source = stat(source);
+        if (formula.source == ImplantStatNames.size() && source != "level")
+        {
+            if (!skillIdForSkillName(source))
+            {
+                errorMessage = "invalid formula_source '" + source + "'";
+                return false;
+            }
+            formula.skill = canonicalSkillName(source);
+        }
+        formula.base = parseInt(getCell(row, startColumn + 42));
+        formula.scale = parseInt(getCell(row, startColumn + 43));
+        formula.divisor = parseInt(getCell(row, startColumn + 44));
+        formula.minimum = parseInt(getCell(row, startColumn + 45));
+        formula.cap = parseInt(getCell(row, startColumn + 46));
+        if (formula.target >= ImplantStatNames.size() || formula.divisor <= 0 || formula.cap <= 0
+            || formula.cap > 1000 || (formula.scale == 0 && formula.base == 0))
+        {
+            errorMessage = "invalid computed item bonus";
+            return false;
+        }
+        effect.formula = std::move(formula);
+    }
+
     for (const std::string &flag : effect.flags)
     {
         if (!isSupportedContentEffectFlag(flag))

@@ -94,6 +94,8 @@ public:
         uint32_t projectileId = 0;
         SourceKind sourceKind = SourceKind::Actor;
         uint32_t sourceId = 0;
+        uint32_t sourceWeaponId = 0;
+        uint32_t castSpellId = 0;
         uint32_t sourcePartyMemberIndex = 0;
         // The player whose party shot it (a party's missile). It lands frames after it was shot, when the host's
         // game no longer acts for that player: the hit, its numbers and its kill are worked out for this player.
@@ -249,6 +251,8 @@ public:
     {
         ProjectileState::SourceKind sourceKind = ProjectileState::SourceKind::Actor;
         uint32_t sourceId = 0;
+        uint32_t sourceWeaponId = 0;
+        uint32_t castSpellId = 0;
         uint32_t sourcePartyMemberIndex = 0;
         int16_t sourceMonsterId = 0;
         bool fromSummonedMonster = false;

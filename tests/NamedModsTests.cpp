@@ -725,7 +725,7 @@ TEST_CASE("content mods: an envelope this build does not read is refused with it
     newer->apiMajor = 2;
     CHECK(textContains(contentModApiProblem(*newer), "2.7"));
     const std::optional<ContentModManifest> unknownTable = parseContentModManifest(
-        contentManifestText("a_mod", "tables:\n  - {table: spells, patch: tables/a.yml}\n"), "a_mod", error);
+        contentManifestText("a_mod", "tables:\n  - {table: spells, append: tables/a.yml}\n"), "a_mod", error);
     REQUIRE_MESSAGE(unknownTable, error);
     CHECK(textContains(contentModTableProblem(*unknownTable), "spells"));
     const std::optional<ContentModManifest> noAttach = parseContentModManifest(
@@ -1093,8 +1093,8 @@ TEST_CASE("content mods: the mods folder reads both formats, and a format 2 fold
     std::filesystem::create_symlink(mods / "replacer" / "tables" / "town.yml", mods / "linked" / "tables" / "town.yml",
         linkError);
     writeTextFile(mods / "spellbook" / "mod.yml", contentManifestText("spellbook",
-        "tables:\n  - {table: spells, patch: tables/spells.yml}\n"));
-    writeTextFile(mods / "spellbook" / "tables" / "spells.yml", "- target: spell.1\n  set: {name: X}\n");
+        "tables:\n  - {table: spells, append: tables/spells.yml}\n"));
+    writeTextFile(mods / "spellbook" / "tables" / "spells.yml", "- {number: 999, name: X}\n");
     writeTextFile(mods / "newer_api" / "mod.yml",
         "format: 2\nid: newer_api\nname: N\nversion: \"1.0\"\napi: \"1.9\"\nsave_schema: 1\n");
     writeTextFile(mods / "future" / "mod.yml", "format: 3\nid: future\nname: F\nversion: \"1.0\"\n");

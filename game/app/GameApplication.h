@@ -299,14 +299,17 @@ private:
         const std::filesystem::path &path,
         const std::string &saveName = "",
         const std::vector<uint8_t> &previewBmp = {});
-    bool quickLoadFromPath(const std::filesystem::path &path, bool initializeView);
+    bool quickLoadFromPath(const std::filesystem::path &path, bool initializeView,
+        const std::string &approvedDigest = {});
     // Puts the game on the state of a save that was read: its ruleset, world, map and party. pPath names the file it
     // came from; null for a world a co-op host sent, which has no file and no playthrough here.
-    bool loadSaveData(GameSaveData &loadedData, bool initializeView, const std::filesystem::path *pPath);
+    bool loadSaveData(GameSaveData &loadedData, bool initializeView, const std::filesystem::path *pPath,
+        const std::string &approvedDigest = {});
     // Why the content mods that are on refuse a save, or empty: other mods than it was made with
     // (contentModSaveMismatch), or a save of another ruleset under which they do not compose. The English detail is
     // for the log; pPlayerText receives the player's sentence (ModsPageText.h). Changes nothing.
-    std::string contentModLoadProblem(const GameSaveData &saveData, std::string *pPlayerText = nullptr) const;
+    std::string contentModLoadProblem(const GameSaveData &saveData, std::string *pPlayerText = nullptr,
+        bool upgrade = false) const;
     // A mod's name for the player, by id (its id when it is not installed).
     std::string contentModName(const std::string &id) const;
     // A co-op session between games (game/coop/CoopSession.h): the frame's part of it, and what the host sends a
@@ -348,6 +351,8 @@ private:
     void restartForMods();
     void resumeMenuGameplay();
     bool applyMenuSettings(const GameSettings &settings, bool persist, std::string &error);
+    bool m_lastMapLayoutReset = false;
+    std::filesystem::path m_pendingUpgradeSave;
     void openLoadGameScreen(bool returnToGameplayMenu = false, const std::string &source = "main_menu");
     void openNewGameScreen(const std::string &source = "main_menu");
     bool processPendingArcomageGame();
@@ -360,7 +365,7 @@ private:
         const std::vector<Character> &characters,
         const NewGameOptions &options,
         bool initializeView);
-    bool loadSessionFromPath(const std::filesystem::path &path);
+    bool loadSessionFromPath(const std::filesystem::path &path, const std::string &approvedDigest = {});
     // mapFileName: the map being loaded, for its continent's loading pages; empty when not known yet.
     void beginLoadingOverlay(
         LoadingOverlayScreen::Presentation presentation = LoadingOverlayScreen::Presentation::Fullscreen,

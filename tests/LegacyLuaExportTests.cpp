@@ -106,6 +106,23 @@ OpenYAMM::Game::ScriptedEventProgram exportPressureTrapProgram(
 }
 }
 
+TEST_CASE("legacy lua exporter names the Dagger Wound cannonball independently of Arcane Mark")
+{
+    using namespace OpenYAMM::Game;
+    EvtProgram program;
+    REQUIRE(program.loadFromBytes(readBinaryFixture(
+        std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/worlds/mm8/_legacy/events/Out01.EVT")));
+    LegacyLuaExportLookups lookups;
+    lookups.spellNames = {{6, "Fireball"}, {136, "Arcane Mark"}};
+    lookups.objectPayloadNames = {{560, "Cannonball"}};
+    const std::string lua = generateLegacyEventLuaChunk(
+        program, StrTable{}, lookups, LegacyLuaExportScope::Map, LegacyEventVersion::Mm8);
+    const std::string cannon = extractLuaEvent(lua, "RegisterEvent(457,");
+    CHECK(cannon.find("-- Fireball") != std::string::npos);
+    CHECK(cannon.find("-- Cannonball") != std::string::npos);
+    CHECK(lua.find("-- Arcane Mark") == std::string::npos);
+}
+
 TEST_CASE("levitate pressure trap export respects each worlds event semantics")
 {
     using namespace OpenYAMM::Game;

@@ -1,0 +1,6 @@
+- set_id: ember
+  required_piece_count: 2
+  formula_stat: might
+  formula_source: level
+  formula_scale: 1
+  formula_divisor: 5

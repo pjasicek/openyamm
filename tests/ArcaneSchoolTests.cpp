@@ -194,7 +194,7 @@ TEST_CASE("the arcane spells, class caps, books and scrolls are in the Standard 
     CHECK_EQ(data.classSkillTable.getClassCap("Knight", "ArcaneMagic"), SkillMastery::None);
 }
 
-TEST_CASE("MAW prices and drops the arcane books as their Dark counterparts; MM9's arcane books drop too")
+TEST_CASE("MAW drops Arcane books like each world's Dark books and prices the merged books accordingly")
 {
     OpenYAMM::Engine::AssetFileSystem assetFileSystem;
     const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
@@ -218,9 +218,12 @@ TEST_CASE("MAW prices and drops the arcane books as their Dark counterparts; MM9
     constexpr std::array<uint32_t, 11> Mm6Dark = {2006, 2007, 2008, 2010, 2012, 2013, 2014, 2015, 2016, 2017, 2018};
     for (uint32_t place = 0; place < 11; ++place)
     {
-        const std::array<std::pair<uint32_t, uint32_t>, 4> pairs = {std::pair(2202 + place, 488 + place),
+        // Party creation requests the first two books by spell and starting world.
+        CHECK_EQ(items.spellbookItemIdForSpell(FirstArcaneSpellId + place, "xeen"),
+            std::optional<uint32_t>(12433 + place));
+        const std::array<std::pair<uint32_t, uint32_t>, 5> pairs = {std::pair(2202 + place, 488 + place),
             std::pair(2213 + place, 1290 + place), std::pair(2224 + place, Mm6Dark[place]),
-            std::pair(10889 + place, 10989 + place)};
+            std::pair(10889 + place, 10989 + place), std::pair(12433 + place, 12989 + place)};
 
         for (const auto &[arcaneId, darkId] : pairs)
         {

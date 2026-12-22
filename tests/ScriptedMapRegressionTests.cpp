@@ -742,7 +742,8 @@ public:
         const OpenYAMM::Game::ShieldHitModifiers &shieldModifiers = {},
         bool critical = false,
         bool hitReaction = true,
-        uint32_t weaponItemId = 0) override
+        uint32_t weaponItemId = 0,
+        const OpenYAMM::Game::PartyDamageSource & = {}) override
     {
         (void)actorIndex;
         (void)damage;

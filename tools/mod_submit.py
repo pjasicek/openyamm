@@ -43,8 +43,8 @@ VERSION_PATTERN = re.compile(r"^[0-9]+(\.[0-9]+){0,2}$")
 # docs/plans/MOD_REGISTRY.md "Translation add-ons"): its manifest, its catalogues and, optionally, its listing.
 LANGUAGE_CATALOGUE = re.compile(r"^languages/[A-Za-z][A-Za-z0-9_-]{0,15}/text/mod\.po$")
 ADDON_LISTING_PICTURE = re.compile(r"^listing/[a-z0-9][a-z0-9_-]{0,63}\.png$")
-ADDON_FORBIDDEN_KEYS = ("save_schema", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",
-                        "writes_qbits", "aliases")
+ADDON_FORBIDDEN_KEYS = ("compatible_from", "map_state_revisions", "save_schema", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",
+                        "writes_qbits", "aliases", "lua_api", "settings", "endings", "replaces_events")
 ADDON_FILE_LIMIT = 512
 
 
@@ -83,6 +83,45 @@ def release_asset_url(slug, version, name):
         if asset.get("name") == name:
             return asset.get("url") or f"https://github.com/{slug}/releases/download/v{version}/{name}", None
     return None, f"the release v{version} of {slug} has no asset {name}: gh release upload v{version} dist/{name} --repo {slug}"
+
+
+class ManifestLoader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        result = super().construct_mapping(node, deep)
+        if len(result) != len(node.value):
+            raise yaml.constructor.ConstructorError(None, None, "duplicate mapping key", node.start_mark)
+        return result
+
+
+def save_compatibility_problems(manifest):
+    if not {"compatible_from", "map_state_revisions"}.intersection(manifest):
+        return []
+    problems = []
+    if not re.fullmatch(r"1\.[0-9]+", str(manifest.get("api"))) or not str(manifest["api"]).split(".")[1].strip("0"):
+        problems.append("mod.yml: save compatibility requires api 1.1")
+    if "compatible_from" in manifest:
+        def parts(value):
+            if isinstance(value, str) and VERSION_PATTERN.fullmatch(value):
+                numbers = [int(n) for n in value.split(".") if len(n) <= 10]
+                if len(numbers) == len(value.split(".")) and max(numbers) <= 4294967295:
+                    return numbers + [0] * (3 - len(numbers))
+            return []
+
+        floor = parts(manifest["compatible_from"])
+        if not floor or floor >= parts(manifest.get("version")):
+            problems.append("mod.yml: compatible_from must be an earlier quoted dotted version")
+    revisions = manifest.get("map_state_revisions", {})
+    targets = set()
+    for section, key in (("maps", "file"), ("scripts", "map")):
+        entries = manifest.get(section)
+        if isinstance(entries, list):
+            targets.update(row[key].lower() for row in entries
+                           if isinstance(row, dict) and isinstance(row.get(key), str) and row[key])
+    if not isinstance(revisions, dict) or any(
+            name not in targets or type(value) is not int or not 1 <= value <= 4294967295
+            for name, value in revisions.items()):
+        problems.append("mod.yml: map_state_revisions needs declared map filenames and positive revisions")
+    return problems
 
 
 def addon_problems(folder, manifest):
@@ -148,7 +187,7 @@ def main():
 
     folder = args.mod.resolve()
     try:
-        manifest = yaml.safe_load((folder / "mod.yml").read_text(encoding="utf-8"))
+        manifest = yaml.load((folder / "mod.yml").read_text(encoding="utf-8"), Loader=ManifestLoader)
     except (OSError, yaml.YAMLError) as error:
         sys.exit(f"mod_submit: cannot read {folder / 'mod.yml'}: {error}")
     mod_id = manifest.get("id") if isinstance(manifest, dict) else None
@@ -159,6 +198,9 @@ def main():
         sys.exit("mod_submit: mod.yml's version must be quoted dotted numbers, as \"1.0.0\"")
     if manifest.get("format") != 2:
         sys.exit("mod_submit: the registry lists content mods only (mod.yml format: 2)")
+    problems = save_compatibility_problems(manifest)
+    if problems:
+        sys.exit("mod_submit: " + "\n".join(problems))
     if "translation_for" in manifest:
         problems = addon_problems(folder, manifest)
         if problems:

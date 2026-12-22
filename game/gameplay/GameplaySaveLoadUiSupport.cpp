@@ -128,6 +128,22 @@ std::string normalizeSaveGameConflictName(const std::string &value)
 
 } // namespace
 
+std::filesystem::path loadMenuSavePath(const std::filesystem::path &requested, const std::filesystem::path &folder)
+{
+    if (requested.empty())
+    {
+        return {};
+    }
+    const auto local = folder / requested.filename();
+    std::error_code ec;
+    return std::filesystem::equivalent(local, requested, ec) ? local : requested;
+}
+
+bool upgradeReturnsToPause(bool playing, bool reloadingDefeat)
+{
+    return playing && !reloadingDefeat;
+}
+
 void clampJournalMapState(GameplayUiController::JournalScreenState &journalScreen)
 {
     journalScreen.mapZoomStep = std::clamp(

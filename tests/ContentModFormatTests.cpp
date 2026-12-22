@@ -31,7 +31,7 @@ ContentModManifest formatMod(
 {
     std::string error;
     std::optional<ContentModManifest> manifest = parseContentModManifest("format: 2\nid: " + id + "\nname: Mod " + id
-        + "\nversion: \"1.0.0\"\napi: \"1.0\"\nsave_schema: 1\n" + extra, id, error);
+        + "\nversion: \"1.0.0\"\napi: \"1.1\"\nsave_schema: 1\n" + extra, id, error);
     REQUIRE_MESSAGE(manifest, error);
 
     for (const auto &[path, text] : texts)
@@ -386,4 +386,32 @@ TEST_CASE("content mod format: one entry per map, bindings and the mod's asset p
     const ContentModField *pTypeIndex = findContentModTable("houses")->findField("type_index");
     REQUIRE(pTypeIndex != nullptr);
     CHECK(textContains(pTypeIndex->description, "house_rules.txt"));
+}
+
+TEST_CASE("content mod player settings are bounded, loot opts in and endings stay private")
+{
+    const auto mod = formatMod("isle",
+        "settings:\n"
+        "  - {id: hint, name: Hint, type: toggle, default: 1}\n"
+        "  - {id: drops, name: Drops, type: loot, types: [Sword, Ring]}\n"
+        "  - {id: allies, name: Allies, type: integer, max: 4}\n"
+        "  - {id: mode, name: Mode, type: choice, choices: [Normal, Hard]}\n"
+        "endings:\n  - {id: dawn, headline: Dawn, video: true}\n");
+    REQUIRE(mod.settings.size() == 4);
+    CHECK(mod.settings.front().checked(-2) == 1);
+    CHECK(mod.settings[1].lootTypes == (1u | (1u << 18)));
+    CHECK(mod.settings[2].checked(5) == 0);
+    CHECK(mod.settings[3].checked(1) == 1);
+    CHECK(declaredContentModFiles(mod)
+        == std::vector<std::string>{"assets/endings/dawn.png", "assets/videos/dawn.ogv"});
+
+    for (const std::string &bad : {"settings: [{id: drops, name: Drops, type: loot, types: [Bow], default: 1}]",
+             "settings: [{id: foo, name: Foo, type: choice, choices: [A, B], default: 2}]",
+             "settings: [{id: foo, name: Foo, type: integer, max: 100000}]",
+             "endings: [{id: ../world, headline: Game}]"})
+    {
+        std::string error;
+        CHECK_FALSE(parseContentModManifest(
+            "format: 2\nid: isle\nname: Isle\nversion: '1'\napi: '1.1'\nsave_schema: 1\n" + bad, "isle", error));
+    }
 }

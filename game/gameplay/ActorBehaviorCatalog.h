@@ -15,12 +15,15 @@ class AssetFileSystem;
 namespace OpenYAMM::Game
 {
 class MonsterModifierTable;
+struct ContentModManifest;
 
 struct ActorBehaviorDefinition
 {
     std::string id;
     std::string sourcePath;
     std::string source;
+    // The content mod it belongs to, which runs it in a sandbox (ContentModBehaviorState); empty for the game's own.
+    std::string owner;
 };
 
 // Actor behaviour scripts and their default attachments. engine/behaviors/behaviors.yml declares the shared library
@@ -34,9 +37,15 @@ public:
     bool load(const Engine::AssetFileSystem &assetFileSystem, const std::string &worldId, std::string &error,
         const std::string &scenarioRoot = {});
 
+    // Adds the content mods' behaviours (mod.yml bindings: behaviors) to a loaded catalogue. A mod whose file or script
+    // does not read is left out and named in `problems` (GameDataLoader refuses it before play).
+    void addContentMods(const Engine::AssetFileSystem &assetFileSystem, const std::vector<ContentModManifest> &mods,
+        std::vector<std::string> &problems);
+
     void clear();
     void setLibrary(const std::string &sourcePath, const std::string &source);
-    void addBehavior(const std::string &id, const std::string &sourcePath, const std::string &source);
+    void addBehavior(const std::string &id, const std::string &sourcePath, const std::string &source,
+        const std::string &owner = {});
     void setMonsterDefault(int16_t monsterId, const std::string &behaviorId);
     void setMonsterTactics(int16_t monsterId, const ActorTacticsFacts &tactics);
     // The monster modifiers that are tactics (kites_party: the ranged band; skirmisher: the skirmish footwork;

@@ -167,6 +167,9 @@ or legacy file shadows a required input, report it and revalidate the effective 
 
 ### IDs and saves
 
+See [Continuing an adventure across mod updates](MOD_SAVE_COMPATIBILITY.md) for the proposed upgrade rules,
+player recovery options, map rebuild and refill examples, and acceptance tests.
+
 **Name every registered definition once.** Use the same key in data, map placements, dialogue, Lua and
 quest markers. The field supplies the kind. In Saltwatch, `item: warden_seal` means
 `saltwatch:item/warden_seal`. A second mod can use that qualified key if Saltwatch exports it and the
@@ -229,8 +232,9 @@ A missing or changed anchor fails with its map and name. Never guess the nearest
 **Monsters.** A new species needs matching stats and descriptor, an existing AI family, faction relations,
 art and animations, sounds, attack/projectile references, optional existing modifiers, drops and a placement
 or encounter pool. Check the encounter generator's family and variant assumptions separately from a single
-placed actor. Reuse [monster modifiers](../MONSTER_MODIFIERS.md) before considering custom AI. Keep the actor
-behavior Lua runtime separate.
+placed actor. Reuse [monster modifiers](../MONSTER_MODIFIERS.md) before considering a script. Since 2026-12-22 a mod's
+[actor behaviours](../modding/MONSTERS.md#behaviours-the-mods-own-actor-scripts) run over the native AI in a Lua
+state of the mod's own.
 
 **Quests and dialogue.** Add a journal entry, owned QBits, NPC or topic, optional greeting, visibility rule,
 hand-in requirements and reward. Treat a topic attached to a stock NPC as an extra child. Never overwrite

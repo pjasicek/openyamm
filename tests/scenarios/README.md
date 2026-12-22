@@ -307,6 +307,11 @@ fixed time (`summoner/pets_standard_party.yml`'s Defend fight, whose length the 
 
 ## Mods (2026-12-20)
 
+A scenario must explicitly approve an author-supported update with
+`load_game: {path: /path/to/save.oysav, approve_mod_upgrade: true}`. Without approval the game refuses the
+load and keeps the current party. Run `python3 tests/scenarios/mods/mod_save_upgrade.py` for repeated launches
+on the same saves, or pass one ruleset such as `maw:solo` to check only that mode.
+
 A scenario plays the game's own content: no mods and no language pack, whatever the user data's `mods/` folder holds.
 
 Run a mod scenario with a fresh user data folder of its own (review S5#8, since 2026-12-20): `--user-data <new empty

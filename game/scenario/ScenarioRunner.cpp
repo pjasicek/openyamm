@@ -11577,6 +11577,8 @@ bool runSaveGame(
 
             std::erase_if(rewritten->contentMods.mods, [&ids](const SavedContentMod &mod)
                 { return std::find(ids.begin(), ids.end(), mod.id) == ids.end(); });
+            std::erase_if(rewritten->contentMods.owners, [&ids](const ContentIdAssignment &owner)
+                { return std::find(ids.begin(), ids.end(), owner.key) == ids.end(); });
         }
 
         if (const YAML::Node changed = step.payload["changed_mod_files"])
@@ -11833,7 +11835,8 @@ bool runLoadGame(
     std::string failure;
     // expect_failure: the load must be refused; the game in progress stays (audit STD3-1).
     const bool expectFailure = step.payload.IsMap() && step.payload["expect_failure"].as<bool>(false);
-    const bool loaded = context.runtimeDriver->loadGameFromPath(path, failure);
+    const bool loaded = context.runtimeDriver->loadGameFromPath(path, failure,
+        step.payload.IsMap() && step.payload["approve_mod_upgrade"].as<bool>(false));
 
     // expect_status: the refusal must give this reason (the status line's text), so a damaged save or another
     // failure cannot pass for the refusal a scenario means.

@@ -531,9 +531,9 @@
 529	Fire Beast	Elemental		Neutral		Strength	Fire	-	x	-	-	-	-			300
 530	Fire Spirit	Elemental		Neutral		Strength	Fire	-	x	-	-	x	-			300
 531	Fire Elemental	Elemental		Neutral		Strength	Fire	-	x	x	-	x	-			300
-532	Water Beast	Elemental		Neutral		Magic	Water	-	x	-	-	-	-			300
-533	Water Spirit	Elemental		Neutral		Magic	Water	-	x	-	-	-	-			300
-534	Water Elemental	Elemental		Neutral		Magic	Water	-	x	x	-	-	-			300
+532	Water Beast	Elemental	Swimmer	Neutral		Magic	Water	-	x	-	-	-	-			300
+533	Water Spirit	Elemental	Swimmer	Neutral		Magic	Water	-	x	-	-	-	-			300
+534	Water Elemental	Elemental	Swimmer	Neutral		Magic	Water	-	x	x	-	-	-			300
 535	Fighter	0	Human	Neutral		Strength	0	-	-	-	-	-	-			300
 536	Soldier	0	Human	Neutral		Strength	0	-	-	-	-	-	-			300
 537	Veteran	0	Human	Neutral		Strength	0	-	-	-	-	-	-			300

@@ -148,6 +148,39 @@ void applyImplantShares(Character &member, const FittedImplants &fitted)
     member.reflectPercent = fitted.percent(ImplantEffect::Reflect);
 }
 
+// Might, Intellect, Personality, Endurance, Accuracy, Speed, Luck (ImplantStatNames' order).
+constexpr std::array<int CharacterStatBonuses::*, 7> PrimaryBonuses = {&CharacterStatBonuses::might,
+    &CharacterStatBonuses::intellect, &CharacterStatBonuses::personality, &CharacterStatBonuses::endurance,
+    &CharacterStatBonuses::accuracy, &CharacterStatBonuses::speed, &CharacterStatBonuses::luck};
+
+std::array<uint32_t, 7> primaryBaseValues(const Character &member)
+{
+    return {member.might, member.intellect, member.personality, member.endurance,
+        member.accuracy, member.speed, member.luck};
+}
+
+void applyItemFormula(const ItemStatFormula &formula, Character &member)
+{
+    int64_t value = member.level;
+    if (formula.source < PrimaryBonuses.size())
+    {
+        value = primaryBaseValues(member)[formula.source]
+            + int64_t(member.permanentBonuses.*PrimaryBonuses[formula.source]);
+    }
+    else if (!formula.skill.empty())
+    {
+        const CharacterSkill *pSkill = member.findSkill(formula.skill);
+        value = pSkill != nullptr ? pSkill->level : 0;
+    }
+
+    if (value >= formula.minimum)
+    {
+        const int64_t bonus = formula.base + formula.scale * value / formula.divisor;
+        member.magicalBonuses.*PrimaryBonuses[formula.target] += int(std::clamp<int64_t>(
+            bonus, -formula.cap, formula.cap));
+    }
+}
+
 // The stat shares, after every other bonus to the primary stats (H-91). Order: Converter first; then every other
 // stat share (Adrenaline Gland's cut, Neural Loom, Hunter's Eye) as per cent of the totals Converter leaves, added
 // together.
@@ -162,12 +195,8 @@ void applyImplantStats(Character &member, const FittedImplants &fitted)
         return;
     }
 
-    // Might, Intellect, Personality, Endurance, Accuracy, Speed, Luck (ImplantStatNames' order).
-    constexpr std::array<int CharacterStatBonuses::*, 7> Stats = {&CharacterStatBonuses::might,
-        &CharacterStatBonuses::intellect, &CharacterStatBonuses::personality, &CharacterStatBonuses::endurance,
-        &CharacterStatBonuses::accuracy, &CharacterStatBonuses::speed, &CharacterStatBonuses::luck};
-    const std::array<uint32_t, 7> base = {member.might, member.intellect, member.personality, member.endurance,
-        member.accuracy, member.speed, member.luck};
+    const auto &Stats = PrimaryBonuses;
+    const auto base = primaryBaseValues(member);
     const auto totals = [&]()
     {
         std::array<int, 7> values = {};
@@ -3196,8 +3225,7 @@ void Party::refreshIncapacitatedConditions()
 {
     for (size_t memberIndex = 0; memberIndex < m_members.size(); ++memberIndex)
     {
-        const bool preservationActive = memberIndex < m_characterBuffs.size()
-            && m_characterBuffs[memberIndex][static_cast<size_t>(CharacterBuffId::Preservation)].active();
+        const bool preservationActive = hasCharacterBuff(memberIndex, CharacterBuffId::Preservation);
         updateMemberIncapacitatedCondition(m_members[memberIndex], preservationActive, m_gameMinutes);
     }
 }
@@ -3872,7 +3900,8 @@ bool Party::applyDamageToMember(
     {
         const bool wasDead = member.conditions.test(static_cast<size_t>(CharacterCondition::Dead));
         const bool wasUnconscious = member.conditions.test(static_cast<size_t>(CharacterCondition::Unconscious));
-        member.health -= damage;
+        member.health = int(std::max<int64_t>(std::numeric_limits<int>::min(),
+            int64_t(member.health) - damage));
         pushSelfTextEvent({SelfTextEvent::Kind::Damage, memberIndex, damage});
 
         if (feel == DamageFeel::Blow)
@@ -3880,8 +3909,7 @@ bool Party::applyDamageToMember(
             m_feltDamageTotal += uint64_t(damage);
         }
 
-        const bool preservationActive =
-            m_characterBuffs[memberIndex][static_cast<size_t>(CharacterBuffId::Preservation)].active();
+        const bool preservationActive = hasCharacterBuff(memberIndex, CharacterBuffId::Preservation);
         updateMemberIncapacitatedCondition(member, preservationActive, m_gameMinutes);
 
         if (m_statistics.pStatistics != nullptr)
@@ -5428,6 +5456,7 @@ bool Party::trainLeader(uint32_t maxLevel, uint32_t &newLevel, uint32_t &skillPo
     leader.level += 1;
     skillPointsEarned = rules().experience.trainingPoints(leader);
     leader.skillPoints += skillPointsEarned;
+    rebuildMagicalBonusesFromBuffs();
     GameMechanics::refreshCharacterBaseResources(leader, true, m_pClassMultiplierTable);
     newLevel = leader.level;
     return true;
@@ -5463,6 +5492,7 @@ bool Party::trainActiveMember(uint32_t maxLevel, uint32_t &newLevel, uint32_t &s
         m_statistics.pStatistics->recordLevelsGained(statsMember(m_activeMemberIndex), 1);
     }
     pMember->skillPoints += skillPointsEarned;
+    rebuildMagicalBonusesFromBuffs();
     GameMechanics::refreshCharacterBaseResources(*pMember, true, m_pClassMultiplierTable);
     newLevel = pMember->level;
     return true;
@@ -7625,6 +7655,31 @@ bool Party::tryPlaceItemInMemberInventoryCell(
     return true;
 }
 
+void Party::observeEquipment(bool enabled)
+{
+    m_observeEquipment = enabled;
+    m_equipmentChanges.clear();
+}
+
+void Party::noteEquipmentChange(size_t memberIndex, EquipmentSlot slot, uint32_t before)
+{
+    if (m_observeEquipment)
+    {
+        const uint32_t after = equippedItemId(memberIndex, slot);
+        if (before != after)
+        {
+            m_equipmentChanges.push_back({uint32_t(memberIndex), slot, before, after});
+        }
+    }
+}
+
+std::vector<Party::EquipmentChange> Party::takeEquipmentChanges()
+{
+    std::vector<EquipmentChange> changes;
+    changes.swap(m_equipmentChanges);
+    return changes;
+}
+
 bool Party::takeEquippedItemFromMember(size_t memberIndex, EquipmentSlot slot, InventoryItem &item)
 {
     Character *pMember = member(memberIndex);
@@ -7646,6 +7701,7 @@ bool Party::takeEquippedItemFromMember(size_t memberIndex, EquipmentSlot slot, I
     ::OpenYAMM::Game::equippedItemId(pMember->equipment, slot) = 0;
     equippedItemRuntimeState(pMember->equipmentRuntime, slot) = {};
     rebuildMagicalBonusesFromBuffs();
+    noteEquipmentChange(memberIndex, slot, itemId);
     m_lastStatus = Engine::trNoop("item unequipped");
     return true;
 }
@@ -7659,9 +7715,11 @@ bool Party::replaceEquippedItem(size_t memberIndex, EquipmentSlot slot, const In
         return false;
     }
 
+    const uint32_t itemId = m_observeEquipment ? equippedItemId(memberIndex, slot) : 0;
     ::OpenYAMM::Game::equippedItemId(pMember->equipment, slot) = item.objectDescriptionId;
     copyItemToEquippedRuntimeState(item, equippedItemRuntimeState(pMember->equipmentRuntime, slot));
     rebuildMagicalBonusesFromBuffs();
+    noteEquipmentChange(memberIndex, slot, itemId);
     return true;
 }
 
@@ -7674,6 +7732,7 @@ bool Party::forceEquippedItem(size_t memberIndex, EquipmentSlot slot, const Inve
         return false;
     }
 
+    const uint32_t itemId = m_observeEquipment ? equippedItemId(memberIndex, slot) : 0;
     ::OpenYAMM::Game::equippedItemId(pMember->equipment, slot) = item.objectDescriptionId;
     equippedItemRuntimeState(pMember->equipmentRuntime, slot) = {};
 
@@ -7683,6 +7742,7 @@ bool Party::forceEquippedItem(size_t memberIndex, EquipmentSlot slot, const Inve
     }
 
     rebuildMagicalBonusesFromBuffs();
+    noteEquipmentChange(memberIndex, slot, itemId);
     return true;
 }
 
@@ -7757,6 +7817,15 @@ bool Party::tryEquipItemOnMember(
     {
         m_lastStatus = Engine::tr("cannot equip");
         return false;
+    }
+
+    std::array<uint32_t, size_t(EquipmentSlot::Ring6) + 1> before;
+    if (m_observeEquipment)
+    {
+        for (size_t i = 0; i < before.size(); ++i)
+        {
+            before[i] = equippedItemId(memberIndex, EquipmentSlot(i));
+        }
     }
 
     // A class with one ranged weapon (the Marksman) puts the other in the packs first: a blaster and a bow exclude
@@ -7843,6 +7912,13 @@ bool Party::tryEquipItemOnMember(
     }
 
     rebuildMagicalBonusesFromBuffs();
+    if (m_observeEquipment)
+    {
+        for (size_t i = 0; i < before.size(); ++i)
+        {
+            noteEquipmentChange(memberIndex, EquipmentSlot(i), before[i]);
+        }
+    }
     markArtifactItemFoundIfRelevant(item);
     recordEverOwnedItemIfRelevant(item);
     return true;
@@ -9838,6 +9914,21 @@ const CharacterBuffState *Party::characterBuff(size_t memberIndex, CharacterBuff
     }
 
     const CharacterBuffState &buff = (*pBuffs)[static_cast<size_t>(buffId)];
+
+    // Keep the ring's effect out of saved buff timers so a spell or potion can expire independently.
+    if (buffId == CharacterBuffId::Preservation && !buff.active() && memberIndex < m_members.size()
+        && m_members[memberIndex].equippedItemEffectFlags.contains("Preservation"))
+    {
+        static constexpr CharacterBuffState ringPreservation = {
+            .remainingSeconds = std::numeric_limits<float>::infinity(),
+            .spellId = spellIdValue(SpellId::Preservation),
+            .skillLevel = 3,
+            .skillMastery = SkillMastery::Master,
+            .power = 3,
+        };
+        return &ringPreservation;
+    }
+
     return buff.active() ? &buff : nullptr;
 }
 
@@ -10042,9 +10133,7 @@ bool Party::healMember(size_t memberIndex, int amount, bool regeneration)
     pMember->health =
         std::min(pMember->health + amount, std::max(previousHealth, reachableMaximumHealth(memberIndex)));
     updateMemberIncapacitatedCondition(
-        *pMember,
-        m_characterBuffs[memberIndex][static_cast<size_t>(CharacterBuffId::Preservation)].active(),
-        m_gameMinutes);
+        *pMember, hasCharacterBuff(memberIndex, CharacterBuffId::Preservation), m_gameMinutes);
 
     // A heal that wakes the member may leave them a recovery (the rules'; regeneration never does).
     if (!regeneration && wasUnconscious
@@ -10084,9 +10173,7 @@ void Party::adjustMemberHealth(size_t memberIndex, int amount)
 
     const bool wasDead = pMember->conditions.test(static_cast<size_t>(CharacterCondition::Dead));
     updateMemberIncapacitatedCondition(
-        *pMember,
-        m_characterBuffs[memberIndex][static_cast<size_t>(CharacterBuffId::Preservation)].active(),
-        m_gameMinutes);
+        *pMember, hasCharacterBuff(memberIndex, CharacterBuffId::Preservation), m_gameMinutes);
 
     if (!wasDead && pMember->conditions.test(static_cast<size_t>(CharacterCondition::Dead)))
     {
@@ -10758,6 +10845,11 @@ void Party::rebuildMagicalBonusesFromBuffs()
                 member,
                 member);
 
+            if (pItemDefinition->contentEffect.formula)
+            {
+                applyItemFormula(*pItemDefinition->contentEffect.formula, member);
+            }
+
             // Its Workshop mod's effect, as the item's own (personal shield to the armour's pool).
             if (const WorkshopModDefinition *pMod = runtimeState.workshopModId != 0
                     ? m_pItemTable->workshopMod(runtimeState.workshopModId) : nullptr)
@@ -10840,6 +10932,10 @@ void Party::rebuildMagicalBonusesFromBuffs()
                     && foundPieceCount->second >= setBonus.requiredPieceCount)
                 {
                     ItemEnchantRuntime::applyContentEffect(setBonus.effect, member);
+                    if (setBonus.effect.formula)
+                    {
+                        applyItemFormula(*setBonus.effect.formula, member);
+                    }
                 }
             }
         }

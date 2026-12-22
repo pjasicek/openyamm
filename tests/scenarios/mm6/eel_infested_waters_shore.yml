@@ -1,0 +1,30 @@
+id: mm6.eel_infested_waters_shore
+title: Sea Serpents and Water Beasts stay in the channel west of the Shrine of Poison
+world: mm6
+mode: faithful
+tags: [mm6, outdoor, monsters, regression]
+steps:
+  - new_game_flow: {start_map: oute1.odm}
+  - damage_actor: {all: true, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  # The shrine blocks the serpent's line of sight from the west, drawing it toward the island.
+  - set_pose: {map: oute1.odm, x: -5376, y: -12800, z: 128, yaw_degrees: 180}
+  - console: {line: "arena trace on"}
+  - spawn_actor: {monster_id: 625, x: -8950, y: -13150, z: 0}
+  - assert: {actor_visible: {actor_index: last, monster_id: 625, over_water: true, report_state: true}}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 8}
+  - assert: {actor_visible: {actor_index: last, report_state: true, over_water: true, combat_targeting_party: true}}
+  # Step out from behind the shrine onto the west beach, in clear view of the serpent.
+  - set_pose: {map: oute1.odm, x: -7880, y: -12800, z: 0, yaw_degrees: 180}
+  - advance_runtime: {seconds: 6}
+  - assert: {ai_trace: {actor_index: last, decision: attack_ranged, target: party, min_count: 1}}
+  - assert: {actor_visible: {actor_index: last, over_water: true}}
+  - damage_actor: {actor_index: last, amount: 100000}
+  # The Water Beast starts at the map's own spawn point in the channel.
+  - set_pose: {map: oute1.odm, x: -5376, y: -12800, z: 128, yaw_degrees: 180}
+  - spawn_actor: {monster_id: 532, x: -9472, y: -13168, z: 0}
+  - assert: {actor_visible: {actor_index: last, monster_id: 532, over_water: true, report_state: true}}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 8}
+  - assert: {actor_visible: {actor_index: last, report_state: true, over_water: true, combat_targeting_party: true}}

@@ -114,6 +114,7 @@ struct ContentModRestoreStep
 // What switching the mods folder to a save's mods does.
 struct ContentModRestorePlan
 {
+    std::string playthroughId;
     // The save's mods, in its order.
     std::vector<ContentModRestoreStep> steps;
     // Gameplay mods on now that the save was made without: switched off.

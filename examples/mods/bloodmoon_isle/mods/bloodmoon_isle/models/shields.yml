@@ -1,0 +1,16 @@
+# The Revenants' blood veil: a red shell that takes damage before the body does and grows back when they are left alone
+# (docs/ENERGY_SHIELDS_AND_RELATIONS.md). Its rates are per kind of attack: spells go through it twice as fast.
+schema: openyamm.shields.v1
+sounds:
+  bloodmoon_veil_hit: {fallback: 15sparks01}
+grades:
+  Blood Veil:
+    rates: {physical: 1.0, classic_blaster: 1.0, kreegan_energy: 1.0, spell: 2.0}
+    color: [1.0, 0.08, 0.1]
+    intensity: 0.8
+    regen_seconds: 6
+    hit_sound: bloodmoon_veil_hit
+    break_sound: bloodmoon_veil_hit
+    regen_sound: bloodmoon_veil_hit
+monsters:
+  20403: {shield: 25, grade: Blood Veil, regen_delay_seconds: 8}

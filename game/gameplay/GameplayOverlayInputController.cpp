@@ -894,7 +894,8 @@ GameplayOverlayInputController::ChestTakeAllResult GameplayOverlayInputControlle
         {
             const GameplayChestItemState &candidate = pChestView->items[itemIndex];
 
-            if (isLeftBehind(candidate) || (goldOnly && !candidate.isGold))
+            if (candidate.item.rulesetFields.lootFiltered || isLeftBehind(candidate)
+                || (goldOnly && !candidate.isGold))
             {
                 continue;
             }
@@ -5498,7 +5499,8 @@ void GameplayOverlayInputController::handleLootOverlayInput(
 
             if (pItems != nullptr && view.interactionState().chestSelectionIndex < pItems->size())
             {
-                const GameplayChestItemState item = (*pItems)[view.interactionState().chestSelectionIndex];
+                GameplayChestItemState item = (*pItems)[view.interactionState().chestSelectionIndex];
+                item.item.rulesetFields.lootFiltered = 0;
                 bool canLoot = true;
                 size_t recipientMemberIndex = 0;
 

@@ -170,7 +170,11 @@ struct ModLuaApi
     std::vector<std::string> library;
     std::vector<ModLuaApiFeature> features;
     std::vector<ModLuaApiEntry> entries;
+    // The functions of `self` in a mod's actor behaviour (`self:summon`), which run in a state of their own
+    // (ContentModBehaviorState) and have none of `entries`.
+    std::vector<ModLuaApiEntry> behavior;
 
+    // Of `entries`, or of `behavior` for a name that starts with "self:".
     const ModLuaApiEntry *find(std::string_view name) const;
 };
 
@@ -221,6 +225,12 @@ struct ModLuaOwner
     // mod.yml `aliases`: "items/seal" to 14002; a required mod's as "items/<mod>:seal".
     std::unordered_map<std::string, uint32_t> aliases;
 
+    // Default and largest allowed index for mod.setting.
+    std::unordered_map<std::string, std::pair<int, int>> settings;
+    std::vector<std::string> endings;
+    // mod.yml `replaces_events`: "7d05.blv/501" to the mod whose replacement it supersedes, or "".
+    std::unordered_map<std::string, std::string> replacedEvents;
+
     bool owns(std::string_view domain, uint32_t id) const;
 };
 
@@ -233,6 +243,8 @@ struct ModLuaChunk
     std::string text;
     // The script of a map the mod itself adds (maps/<stem>.lua): SetMapMetadata is its.
     bool ownMap = false;
+    // The map file a map script runs on, lower case; empty for a global script.
+    std::string map;
 
     // "@mods/<mod>/<path>": errors and tracebacks name the mod and the file.
     std::string chunkName() const;

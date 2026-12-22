@@ -3,6 +3,7 @@
 #include "engine/Localization.h"
 #include "engine/Utf8Text.h"
 #include "game/content/RulesetOptions.h"
+#include "game/gameplay/ActorNameText.h"
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
@@ -156,6 +157,13 @@ std::string worldText(const std::string &worldId)
 std::string recordedText(const std::string &text)
 {
     return text.empty() || text == "unknown" ? Engine::tr("unknown") : Engine::localizeKnown(text);
+}
+
+// A recorded hit's or death's monster, whose name can carry a boss affix or "Resurrected"; a cause that is not a
+// monster (a spell, a condition) reads as in recordedText.
+std::string recordedActorText(const std::string &text)
+{
+    return text.empty() || text == "unknown" ? recordedText(text) : localizedActorName(text);
 }
 
 template<typename Value>
@@ -989,7 +997,7 @@ Breakdown buildBreakdown(const std::string &id, const PlaythroughStatistics &sta
         if (t.largestHitTaken.amount > 0)
         {
             lines.push_back(row(Engine::tr("Largest hit taken"), count(t.largestHitTaken.amount)));
-            lines.push_back(row(t.largestHitTaken.source.empty() ? "-" : recordedText(t.largestHitTaken.source),
+            lines.push_back(row(t.largestHitTaken.source.empty() ? "-" : recordedActorText(t.largestHitTaken.source),
                 t.largestHitTaken.member));
         }
 
@@ -1002,7 +1010,7 @@ Breakdown buildBreakdown(const std::string &id, const PlaythroughStatistics &sta
         for (const PlaythroughHitRecord &hit : t.largestHits)
         {
             lines.push_back(row(count(hit.amount), hit.member + ", " + recordedText(hit.source),
-                recordedText(hit.target)));
+                recordedActorText(hit.target)));
         }
 
         if (t.largestHits.empty())
@@ -1053,7 +1061,7 @@ Breakdown buildBreakdown(const std::string &id, const PlaythroughStatistics &sta
 
             for (const auto &[cause, deaths] : topEntries(l.deathCauses, 3))
             {
-                lines.push_back(row(Engine::Utf8::capitalizedFirst(recordedText(cause)), count(deaths)));
+                lines.push_back(row(Engine::Utf8::capitalizedFirst(recordedActorText(cause)), count(deaths)));
             }
         }
 
@@ -1064,7 +1072,7 @@ Breakdown buildBreakdown(const std::string &id, const PlaythroughStatistics &sta
             for (size_t index = 0; index < std::min<size_t>(3, l.deathLog.size()); ++index)
             {
                 const PlaythroughLogEntry &entry = l.deathLog[l.deathLog.size() - 1 - index];
-                lines.push_back(row(entry.member, Engine::Utf8::capitalizedFirst(recordedText(entry.cause)),
+                lines.push_back(row(entry.member, Engine::Utf8::capitalizedFirst(recordedActorText(entry.cause)),
                     dayText(entry.day)));
             }
         }

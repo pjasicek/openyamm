@@ -1,16 +1,24 @@
 format: 2
 id: bloodmoon_isle
 name: Bloodmoon Isle
-version: "1.1.2"
-api: "1.0"
+version: "1.2.0"
+api: "1.1"
 save_schema: 1
+# A save made with 1.1.2 goes on with this release: no number changed its meaning (docs/modding/README.md, "Updating a
+# mod").
+compatible_from: "1.1.2"
+# This release puts a cache, a letter and ghouls on Evenmorn. An older save's Evenmorn does not have them, so the map is
+# rebuilt once, on the next visit. What the quests already paid is QBits, which a rebuild keeps.
+map_state_revisions:
+  out09.odm: 2
 author: OpenYAMM
 description: >-
   The example content mod (docs/modding/README.md): a new MM7 island south of Evenmorn with the House of the Blood
   Moon under it, Sister Vela and her quest, the Blood Moon Ghouls and their named Revenant, Ysolde the moon hunter
   who joins the party, Wren the acolyte who follows it, the Red Lantern and its Arcomage wager, two shops,
   two new items, a boat route, a signal brazier, an altar and a ruined arch on Evenmorn Island,
-  and an altar on the isle that marks each adventurer once.
+  an altar on the isle that marks each adventurer once, the moon hunters' matched gear and shore watch,
+  options in the game's Settings and an ending.
 worlds: [mm7]
 idRanges:
   maps: {begin: 9673, end: 9674}
@@ -50,6 +58,12 @@ tables:
   # The quest: its journal lines, the items, Sister Vela, her hut, her topics and what they do.
   - {table: quests, append: tables/quests.yml}
   - {table: items, append: tables/items.yml}
+  # The moon hunters' gear: what the ring gives, what two and three pieces worn together give, the abbot's letter, and
+  # a tenth more damage for the party's Destroy Undead (a patch of a shipped spell).
+  - {table: item_effects, append: tables/item_effects.yml}
+  - {table: item_sets, append: tables/item_sets.yml}
+  - {table: scrolls, append: tables/scrolls.yml}
+  - {table: spells, patch: tables/spells.yml}
   - {table: houses, append: tables/houses.yml}
   - {table: arcomage_taverns, append: tables/arcomage_taverns.yml}
   - {table: spellbook_shops, append: tables/spellbook_shops.yml}
@@ -82,11 +96,21 @@ tables:
   - {table: loading_pictures, append: tables/loading_pictures.yml}
   # The Revenant's own name, which it bears while it lives.
   - {table: placed_monster_names, append: tables/placed_monster_names.yml}
+  # The horned one's death sets a QBit without a script.
+  - {table: kill_credits, append: tables/kill_credits.yml}
 maps:
   - {world: mm7, file: bloodmoonisle.odm, kind: new}
   - {world: mm7, file: bloodmoon.blv, kind: new}
   # A second way in: a signal brazier on Evenmorn Island that calls a rowboat.
   - {world: mm7, file: out09.odm, kind: overlay, operations: maps/out09.yml}
+# An event of the game this mod runs its own handler for (scripts/evenmorn.lua, mod.replaceEvent). Another mod that
+# replaces the same event is refused beside this one. `expect` is the shipped event as `oymap mod check` saw it: when a
+# game update changes that event, the check says so.
+replaces_events:
+  - map: out09.odm
+    event: 452
+    reason: "Evenmorn's altar answers a party that broke the Blood Moon's pact"
+    expect: "af670290"
 # Where the game finds the mod's own art (cooked from source/ by source/build.sh).
 bindings:
   - {kind: actor_models, file: models/actors.yml}
@@ -96,6 +120,11 @@ bindings:
   # The isle's sky theme (written by pack.sh from studio/isle/atmosphere.yml) and the blade's MAW base.
   - {kind: sky, file: rendering/sky.yml}
   - {kind: maw_items, file: rulesets/maw/items.yml}
+  # How the ghouls fight, as data: a frenzy, a blood veil and whom they notice. Then Abbot Corvin's own script.
+  - {kind: modifiers, file: models/modifiers.yml}
+  - {kind: shields, file: models/shields.yml}
+  - {kind: relations, file: models/relations.yml}
+  - {kind: behaviors, file: models/behaviors.yml}
 # The mod's own Lua (game/events/ModLuaApi.yml is all it may call): the Revenant's death in the dungeon.
 scripts:
   - {file: scripts/revenant.lua, map: bloodmoon.blv}
@@ -105,14 +134,33 @@ scripts:
   # Wren's topic in Vela's Hut: he follows the party (evt.AddFollower). A topic is a global event, so its script is
   # global (no map).
   - scripts/wren.lua
+  # Evenmorn's: the replaced altar, and a line after the game's own wells.
+  - {file: scripts/evenmorn.lua, map: out09.odm}
+  # The moon hunters' gear in a fight, on every map.
+  - scripts/hunters.lua
+# What the player chooses in Settings, Rules (docs/modding/OPTIONS_AND_ENDINGS.md); scripts read it with mod.setting.
+settings:
+  - {id: guards, name: Ghouls that answer Abbot Corvin, type: integer, max: 3, default: 1}
+  - {id: hunters_edge, name: Moon hunters' gear bites deeper, type: toggle, default: 1}
+  - {id: oarsman, name: The oarsman, type: choice, choices: [Speaks, Keeps silent]}
+  - {id: worn_gear, name: Common leather and clubs, type: loot, types: [Leather, Club]}
+# The certificate after the altar's answer: assets/endings/pact.png behind it, assets/videos/pact.ogv before it
+# (source/make_ending.py).
+endings:
+  - id: pact
+    headline: The pact is broken
+    text: Over Evenmorn and the isle, the moon is only a moon again.
+    video: true
 # The mod Lua API its scripts need (game/events/ModLuaApi.yml `features`): map_enter's cause is observers 2, the
 # altar's question and mark are questions 1 and player_bits 1, mod.qbit and mod.ref are aliases 1, Wren's following
-# is followers 1. The inn reads saved victories with arcomage 1.
+# is followers 1. The inn reads saved victories with arcomage 1. The hunters' gear is equipment 1, combat 1 and
+# observers 3; the options and the ending are settings 1 and endings 1; Corvin's script is behaviors 1 with
+# map_objects 3; the altar is event_replacement 1 and party 1.
 # A game without them refuses the mod before it goes on, instead of a script failing in play.
 lua_api:
-  version: "1.0"
+  version: "1.1"
   features:
-    observers: 2
+    observers: 3
     aliases: 1
     questions: 1
     player_bits: 1
@@ -120,11 +168,21 @@ lua_api:
     arcomage: 1
     npc_dialogue: 1
     map_timers: 1
-    map_objects: 1
+    map_objects: 3
     summons: 1
+    equipment: 1
+    combat: 1
+    settings: 1
+    endings: 1
+    behaviors: 1
+    party: 1
+    event_replacement: 1
 # Names the scripts use instead of numbers (mod.qbit("revenant_destroyed"), mod.ref("player_bits", "moon_mark")).
 aliases:
-  qbits: {revenant_destroyed: 140010, wager_open: 140011, wager_paid: 140012}
+  qbits: {pact_broken: 140002, revenant_destroyed: 140010, wager_open: 140011, wager_paid: 140012,
+    altar_answered: 140024}
+  items: {blade: 14001, letter: 14005}
+  monsters: {ghast: 20401, ghoul: 20402, revenant: 20403}
   houses: {red_lantern: 2002}
   awards: {lantern: 42021, corvin: 42022}
   autonotes: {pier_road: 42021}

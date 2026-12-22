@@ -83,6 +83,32 @@ enum class EventRuntimeHookKind : uint8_t
     InventoryOpen,
     // After an NPC topic's event ran: content mods' dialogue_topic observers (ModLuaApi.yml mod.on).
     DialogueTopic,
+    ModGameplay,
+};
+
+// Scalar snapshots only. No actor, character or Lua references survive the hit.
+struct ModGameplayEvent
+{
+    ModHook hook = ModHook::Damage;
+    uint32_t member = 0;
+    uint32_t spellId = 0;
+    uint32_t weaponItemId = 0;
+    uint32_t actor = 0;
+    uint32_t monster = 0;
+    uint32_t damageType = 0;
+    bool byParty = false;
+    bool ranged = false;
+    std::optional<bool> critical;
+    int originalAmount = 0;
+    int amount = 0;
+    int hpBefore = 0;
+    int hpAfter = 0;
+    bool killed = false;
+    uint16_t event = 0;
+    bool global = false;
+    EquipmentSlot slot = {};
+    uint32_t previousItem = 0;
+    uint32_t item = 0;
 };
 
 struct RuntimeMechanismState
@@ -167,6 +193,7 @@ struct EventRuntimeState
         std::optional<std::string> instanceId;
         std::optional<int32_t> directionDegrees;
         bool useMapStartPosition = false;
+        bool beaconRecall = false;
         // With useMapStartPosition: the start decoration to use ("north start", ...); empty means "party start".
         std::string startPointName;
         bool useFullscreenLoading = false;
@@ -671,6 +698,7 @@ struct EventRuntimeState
     struct ActiveHookContext
     {
         EventRuntimeHookKind kind = EventRuntimeHookKind::NpcEnter;
+        ModGameplayEvent gameplay;
         uint32_t npcId = 0;
         std::optional<uint32_t> actorIndex;
         uint32_t monsterId = 0;
@@ -853,6 +881,7 @@ struct EventRuntimeState
     bool legacySmallBarrelDecorVars = false;
     std::optional<ActiveDecorationContext> activeDecorationContext;
     std::optional<ActiveHookContext> activeHookContext;
+    std::vector<ModGameplayEvent> pendingModEvents;
     std::vector<std::string> messages;
     std::vector<std::string> statusMessages;
     // Seconds each status message stays on the status bar, by its index in statusMessages (evt.StatusText's optional
@@ -899,6 +928,7 @@ struct EventRuntimeState
     std::optional<PendingDialogueContext> pendingDialogueContext;
     std::optional<PendingMapMove> pendingMapMove;
     std::optional<PendingMovie> pendingMovie;
+    bool checkModEndings = true;
     // A content mod's hand-in that recruits (evt._ContentHandIn with `recruit`): the roster adventurer the dialogue
     // brings into the party once the topic's event has run, through the game's recruit (GameplayDialogController).
     // Never saved.

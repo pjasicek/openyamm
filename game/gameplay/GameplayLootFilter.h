@@ -31,5 +31,6 @@ FilteredLoot filterDroppedLoot(
     const ItemDefinition &definition,
     const Party *pParty,
     const StandardItemEnchantTable *pStandardTable,
-    const SpecialItemEnchantTable *pSpecialTable);
+    const SpecialItemEnchantTable *pSpecialTable,
+    bool generated = false);
 }

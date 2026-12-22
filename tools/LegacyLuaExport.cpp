@@ -1,4 +1,5 @@
 #include "tools/LegacyLuaExport.h"
+#include "game/events/EventProjectileSpells.h"
 #include "game/events/EvtEnums.h"
 #include "game/party/SpellIds.h"
 #include "game/tables/PortraitEnums.h"
@@ -601,6 +602,16 @@ std::optional<std::string> lookupText(
     }
 
     return iterator->second;
+}
+
+std::optional<std::string> eventSpellName(const LegacyLuaExportLookups &lookups, uint32_t spellId)
+{
+    if (const EventProjectileSpellDefinition *pProjectile = eventProjectileSpellDefinition(spellId))
+    {
+        return lookupText(lookups.objectPayloadNames, pProjectile->objectId);
+    }
+
+    return lookupText(lookups.spellNames, spellId);
 }
 
 std::string formatNpcReference(const LegacyLuaExportLookups &lookups, uint32_t npcId)
@@ -3893,7 +3904,7 @@ bool emitReadableActionInstruction(
                     + std::to_string(static_cast<int32_t>(instruction.arguments[6])) + ", "
                     + std::to_string(static_cast<int32_t>(instruction.arguments[7])) + ", "
                     + std::to_string(static_cast<int32_t>(instruction.arguments[8])) + ")",
-                    lookupText(lookups.spellNames, instruction.arguments[0]),
+                    eventSpellName(lookups, instruction.arguments[0]),
                     indentLevel);
                 return true;
             }
@@ -8751,7 +8762,7 @@ void emitNormalInstruction(
                     + std::to_string(static_cast<int32_t>(instruction.arguments[6])) + ", "
                     + std::to_string(static_cast<int32_t>(instruction.arguments[7])) + ", "
                     + std::to_string(static_cast<int32_t>(instruction.arguments[8])) + ")",
-                    lookupText(lookups.spellNames, instruction.arguments[0]),
+                    eventSpellName(lookups, instruction.arguments[0]),
                     2);
             }
             break;

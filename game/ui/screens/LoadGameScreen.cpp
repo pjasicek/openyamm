@@ -4,8 +4,11 @@
 #include "engine/Localization.h"
 #include "engine/Utf8Text.h"
 #include "game/content/ContentModArchive.h"
+#include "game/content/ContentModMapAdditions.h"
+#include "engine/update/Sha256.h"
 #include "game/content/RulesetDefinition.h"
 #include "game/maps/SaveGame.h"
+#include "game/gameplay/GameplaySaveLoadUiSupport.h"
 #include "game/mods/ModRegistryClient.h"
 #include "game/party/PlaythroughNames.h"
 #include "game/party/SkillData.h"
@@ -638,64 +641,133 @@ void LoadGameScreen::commitPlaythroughName()
     rebuildGroups();
 }
 
-std::optional<std::filesystem::path> LoadGameScreen::mostRecentSave(std::string &mapFileName)
-{
-    mapFileName.clear();
-    std::error_code error;
-    std::vector<std::filesystem::directory_entry> entries;
-    for (const auto &entry : std::filesystem::directory_iterator("saves", error))
-    {
-        if (entry.is_regular_file(error) && toLowerCopy(entry.path().extension().string()) == ".oysav")
-        {
-            entries.push_back(entry);
-        }
-    }
-    std::sort(entries.begin(), entries.end(),
-              [](const auto &left, const auto &right)
-              {
-                  std::error_code firstError, secondError;
-                  return left.last_write_time(firstError) > right.last_write_time(secondError);
-              });
-    for (const auto &entry : entries)
-    {
-        std::string message;
-        if (const std::optional<GameSaveSummary> summary = loadGameSaveSummaryFromPath(entry.path(), message))
-        {
-            mapFileName = summary->mapFileName;
-            return entry.path();
-        }
-    }
-    return std::nullopt;
-}
-
 void LoadGameScreen::requestLoad()
 {
     if (m_slots.empty())
     {
         return;
     }
-    const auto load = [this]()
+    const auto load = [this](const std::string &digest = {})
     {
-        // A save whose mods are not the ones on now is not tried: the details say why.
-        if (m_selectedIndex < m_slots.size() && contentModsRefuse(m_slots[m_selectedIndex]))
-        {
-            m_error = contentModLoadRefusalText(contentModChecks(m_slots[m_selectedIndex]),
-                [this](const std::string &id)
-                {
-                    const auto name = m_contentMods.names.find(id);
-                    return name != m_contentMods.names.end() ? name->second : id;
-                });
-            return;
-        }
-
-        if (!tryLoadSelectedSlot())
+        if (!tryLoadSelectedSlot(digest))
         {
             const std::string refusal = m_contentMods.lastLoadRefusal ? m_contentMods.lastLoadRefusal() : std::string();
             m_error = !refusal.empty() ? refusal
                                        : Engine::tr("Unable to load this save. Check its required content packages.");
         }
     };
-    if (m_fromGameplay)
+    if (m_selectedIndex < m_slots.size() && contentModsRefuse(m_slots[m_selectedIndex]))
+    {
+        const SaveSlotSummary &slot = m_slots[m_selectedIndex];
+        std::string notes;
+        bool order = false;
+        for (const SavedContentModCheck &check : contentModChecks(slot))
+        {
+            if (check.status == SavedContentModStatus::Same || (order && check.status == SavedContentModStatus::Order))
+            {
+                continue;
+            }
+            if (check.status == SavedContentModStatus::Order)
+            {
+                order = true;
+            }
+            notes += contentModLoadRefusalText({check}, [this](const std::string &id) { return modName(id); }) + "\n";
+        }
+        std::vector<std::string> choices = {Engine::tr("Close")};
+        if (!m_contentMods.modsRoot.empty())
+        {
+            choices.push_back(Engine::tr("Find originals"));
+        }
+        confirm(Engine::tr("This save needs different mods"),
+            Engine::tr("Restore the original releases in the saved order from the title menu. "
+                "If the archive and registry don't have them, you'll need the original files."), choices,
+            [this](int choice)
+            {
+                if (choice == 1 && m_selectedIndex < m_slots.size())
+                {
+                    requestRestore(m_slots[m_selectedIndex]);
+                }
+            });
+        setModalNotes(notes);
+    }
+    else if (m_selectedIndex < m_slots.size() && upgradeAvailable(m_slots[m_selectedIndex]))
+    {
+        const SaveSlotSummary &slot = m_slots[m_selectedIndex];
+        std::string error;
+        const std::string digest = Engine::sha256File(slot.path).value_or("");
+        const std::optional<GameSaveData> data = loadGameDataFromPath(slot.path, error, digest);
+        if (digest.empty() || !data || data->contentMods.mods != slot.contentMods)
+        {
+            m_error = Engine::tr("The save changed or could not be read. Reopen Load Adventure.");
+            return;
+        }
+
+        std::string notes;
+        for (const SavedContentModCheck &check : contentModChecks(slot))
+        {
+            if (check.status != SavedContentModStatus::Same)
+            {
+                notes += Engine::tr("{mod} from {old} to {new}",
+                    {{"mod", modName(check.id)}, {"old", check.version}, {"new", check.currentVersion}}) + "\n";
+            }
+        }
+        const auto checkMap = [&](const std::string &key, uint64_t revision)
+        {
+            const std::string id = toLowerCopy(key.substr(0, key.find('#')));
+            for (const MapStatsEntry &map : m_pGameData->mapEntries())
+            {
+                if (id == toLowerCopy(map.fileName) || id == toLowerCopy(map.canonicalId))
+                {
+                    if (revision != contentMapRevision(*m_contentMods.pMounted, toLowerCopy(map.fileName)))
+                    {
+                        notes += Engine::tr("{map} will reset.",
+                            {{"map", Engine::localizeMapName(map.name, map.fileName)}}) + "\n";
+                    }
+                    break;
+                }
+            }
+        };
+        for (const auto &[key, state] : data->outdoorWorldStates)
+        {
+            checkMap(key, state.modRevision);
+        }
+        for (const auto &[key, state] : data->indoorSceneStates)
+        {
+            checkMap(key, state.modRevision);
+        }
+
+        std::string body = Engine::tr("The authors support this update. We'll keep a backup. Maps are checked on "
+            "entry. Rebuilt maps can lose stored items and beacons. If you're inside, you'll start at the entrance.");
+        if (m_fromGameplay)
+        {
+            body += "\n" + (m_loadWarning.empty()
+                ? Engine::tr("Unsaved progress in the current adventure will be lost.")
+                : Engine::localizeKnown(m_loadWarning));
+        }
+        std::vector<std::string> choices = {Engine::tr("Cancel"), Engine::tr("Back up and load")};
+        if (!m_contentMods.modsRoot.empty())
+        {
+            choices.push_back(Engine::tr("Restore originals"));
+        }
+        confirm(Engine::tr("Continue with updated mods?"), body, choices,
+            [this, load, digest, path = slot.path](int choice)
+            {
+                if (m_selectedIndex >= m_slots.size() || m_slots[m_selectedIndex].path != path)
+                {
+                    return;
+                }
+                if (choice == 1)
+                {
+                    load(digest);
+                }
+                else if (choice == 2)
+                {
+                    requestRestore(m_slots[m_selectedIndex]);
+                }
+            });
+        setModalNotes(notes);
+    }
+    else if (m_fromGameplay)
     {
         confirm(Engine::tr("Load Adventure?"),
                 m_loadWarning.empty() ? Engine::tr("Unsaved progress in the current adventure will be lost.")
@@ -856,7 +928,9 @@ void LoadGameScreen::requestDelete()
     m_commitRequested = false;
     finishTextEdit();
     m_error.clear();
-    confirm(Engine::tr("Delete Save?"), Engine::tr("Permanently delete \"{save}\"?", {{"save", slot.fileLabel}}),
+    confirm(Engine::tr("Delete Save?"), isRecoverySave(path)
+            ? Engine::tr("Delete this recovery point? This may release the last archived copy of its mods.")
+            : Engine::tr("Permanently delete \"{save}\"?", {{"save", slot.fileLabel}}),
             {Engine::tr("Cancel"), Engine::tr("Delete")},
             [this, path](int choice)
             {
@@ -907,8 +981,10 @@ void LoadGameScreen::requestDeletePlaythrough()
     m_commitRequested = false;
     finishTextEdit();
     m_error.clear();
+    const bool recovery = std::ranges::any_of(paths, isRecoverySave);
     confirm(Engine::tr("Delete Playthrough?"),
-            Engine::trn("Permanently delete \"{playthrough}\", its {count} save and its statistics?",
+            (recovery ? Engine::tr("This also deletes its recovery points.") + "\n" : std::string())
+            + Engine::trn("Permanently delete \"{playthrough}\", its {count} save and its statistics?",
                         "Permanently delete \"{playthrough}\", its {count} saves and its statistics?",
                         uint64_t(paths.size()), {{"playthrough", pGroup->name}, {"count", int64_t(paths.size())}}),
             {Engine::tr("Cancel"), Engine::tr("Delete")},
@@ -1171,6 +1247,7 @@ void LoadGameScreen::drawSaveDetails(const std::string &prefix, const SaveSlotSu
 {
     const bool saving = bool(m_saveAction);
     const std::string kind = !pSlot                       ? Engine::tr("New save")
+                             : isRecoverySave(pSlot->path) ? Engine::tr("Recovery")
                              : isAutosavePath(pSlot->path)  ? Engine::tr("Automatic")
                              : isQuickSavePath(pSlot->path) ? Engine::tr("Quick")
                                                             : Engine::tr("Manual");
@@ -1485,7 +1562,8 @@ void LoadGameScreen::drawScreen(float deltaSeconds)
             {
                 const bool missing = std::any_of(checks.begin(), checks.end(),
                     [](const SavedContentModCheck &check) { return check.status == SavedContentModStatus::NotOn; });
-                const std::string badge = !refused ? Engine::trn("{count} mod", "{count} mods",
+                const std::string badge = upgradeAvailable(slot) ? Engine::tr("Update available")
+                    : !refused ? Engine::trn("{count} mod", "{count} mods",
                                                          uint64_t(slot.contentMods.size()),
                                                          {{"count", int64_t(slot.contentMods.size())}})
                     : missing                      ? Engine::tr("Mods missing")
@@ -1549,7 +1627,7 @@ void LoadGameScreen::drawScreen(float deltaSeconds)
             requestDeletePlaythrough();
         }
     }
-    else if (action(prefix + "DeleteButton", pSlot != nullptr))
+    else if (action(prefix + "DeleteButton", pSlot && pSlot->path.parent_path() == "saves"))
     {
         requestDelete();
     }
@@ -1572,9 +1650,11 @@ void LoadGameScreen::drawScreen(float deltaSeconds)
     // Re-read: a deletion confirmed above may have rebuilt the list.
     pGroup = m_selection == Selection::Group ? findGroup(m_selectedGroupId) : nullptr;
     pSlot = m_selection == Selection::Slot && m_selectedIndex < m_slots.size() ? &m_slots[m_selectedIndex] : nullptr;
-    const bool canConfirm = pGroup != nullptr ? !saving && !pGroup->slots.empty()
-        : saving ? !m_saveName.empty() && saveAffordable : pSlot != nullptr && !contentModsRefuse(*pSlot);
-    const std::string confirmText = pGroup != nullptr && !saving ? Engine::tr("Load Newest Save") : std::string();
+    const bool canConfirm = pGroup != nullptr
+        ? !saving && !pGroup->slots.empty() && !isRecoverySave(m_slots[pGroup->newestSlot].path)
+        : saving ? !m_saveName.empty() && saveAffordable : pSlot != nullptr;
+    const std::string confirmText = pGroup != nullptr && !saving ? Engine::tr("Load Newest Save")
+        : pSlot && contentModsRefuse(*pSlot) ? Engine::tr("Review mods") : std::string();
     if (action(prefix + "ConfirmButton", canConfirm, confirmText) || (m_commitRequested && pGroup == nullptr))
     {
         m_commitRequested = false;
@@ -1697,7 +1777,7 @@ void LoadGameScreen::refreshSaveSlots()
     for (const ScannedSave &save : g_saveScan.saves)
     {
         // The game writes these itself; they are not replaced by hand.
-        if (m_saveAction && (isAutosavePath(save.path) || isQuickSavePath(save.path)))
+        if (m_saveAction && (isAutosavePath(save.path) || isQuickSavePath(save.path) || isRecoverySave(save.path)))
         {
             continue;
         }
@@ -1715,6 +1795,11 @@ void LoadGameScreen::refreshSaveSlots()
         SaveSlotSummary slot = {};
         slot.path = save.path;
         slot.fileLabel = !summary.saveName.empty() ? summary.saveName : friendlySaveFileLabel(save.path);
+        if (isRecoverySave(save.path))
+        {
+            slot.fileLabel = Engine::tr("Recovery · {size} KiB · {name}",
+                {{"size", int64_t((save.fileSize + 1023) / 1024)}, {"name", slot.fileLabel}});
+        }
         slot.locationName = summary.mapFileName;
         slot.populated = true;
         slot.rulesetId = summary.ruleset.id;
@@ -1778,9 +1863,46 @@ void LoadGameScreen::refreshSaveSlots()
         m_slots.push_back(std::move(slot));
     }
 
+    // A startup save may live outside the saves directory, even with the same name as a local slot.
+    const auto requested = loadMenuSavePath(std::exchange(m_contentMods.selectPath, {}), "saves");
+    if (!requested.empty() && std::ranges::find(m_slots, requested, &SaveSlotSummary::path) == m_slots.end())
+    {
+        std::string error;
+        if (const auto summary = loadGameSaveSummaryFromPath(requested, error))
+        {
+            SaveSlotSummary &slot = m_slots.emplace_back();
+            slot.path = requested;
+            slot.populated = true;
+            slot.fileLabel = requested.string();
+            slot.locationName = summary->mapFileName;
+            slot.contentMods = summary->contentMods;
+            slot.rulesetId = summary->ruleset.id;
+            slot.rulesetName = rulesetDisplayName(slot.rulesetId);
+            slot.rulesetBadge = describeRulesetSelection(summary->ruleset, slot.rulesetName);
+            slot.playthroughId = summary->playthrough ? summary->playthrough->id : std::string();
+        }
+        else
+        {
+            m_error = Engine::tr("The selected save could not be read.");
+        }
+    }
+
     sortSlots();
     m_selection = m_saveAction ? Selection::NewSave : Selection::None;
     m_selectedIndex = 0;
+    if (!requested.empty())
+    {
+        for (size_t i = 0; i < m_slots.size(); ++i)
+        {
+            if (m_slots[i].path == requested)
+            {
+                m_expandedGroups.insert(m_slots[i].playthroughId);
+                selectRow({RowKind::Slot, i});
+                m_revealSelection = true;
+                break;
+            }
+        }
+    }
     m_scrollOffset = 0;
     m_lastClickedSlotIndex = static_cast<size_t>(-1);
     m_lastClickedSlotTicks = 0;
@@ -1807,7 +1929,7 @@ void LoadGameScreen::rebuildGroups()
         PlaythroughGroup &group = m_groups[found->second];
         group.slots.push_back(slotIndex);
 
-        if (slot.modified > m_slots[group.newestSlot].modified)
+        if (!isRecoverySave(slot.path) && slot.modified > m_slots[group.newestSlot].modified)
         {
             group.newestSlot = slotIndex;
         }
@@ -1983,9 +2105,15 @@ std::vector<SavedContentModCheck> LoadGameScreen::contentModChecks(const SaveSlo
     return checkSavedContentMods(slot.contentMods, m_contentMods.current);
 }
 
+bool LoadGameScreen::upgradeAvailable(const SaveSlotSummary &slot) const
+{
+    return m_contentMods.pMounted && contentModUpgradeAvailable(slot.contentMods, m_contentMods.current,
+        *m_contentMods.pMounted);
+}
+
 bool LoadGameScreen::contentModsRefuse(const SaveSlotSummary &slot) const
 {
-    if (m_saveAction)
+    if (m_saveAction || upgradeAvailable(slot))
     {
         return false;
     }
@@ -2026,7 +2154,7 @@ void LoadGameScreen::drawContentMods(const SaveSlotSummary &slot, float y)
     textInRect(canvasRect(Left, y, Width, 9), Engine::Utf8::upper(Engine::tr("Mods this save needs")), "menu_lucida",
         8.32f, 0xff84b0c2u);
 
-    if (refused && m_contentMods.openMods)
+    if ((refused || upgradeAvailable(slot)) && m_contentMods.openMods)
     {
         const float scale = unit * 9.6f / std::max(1, fontHeight("fondamento"));
         const auto buttonWidth = [&](const std::string &text)
@@ -2046,7 +2174,7 @@ void LoadGameScreen::drawContentMods(const SaveSlotSummary &slot, float y)
         // The save's own mods put back from the releases the mods folder keeps (ContentModArchive.h).
         if (!m_contentMods.modsRoot.empty())
         {
-            const std::string restoreText = Engine::tr("Restore mods");
+            const std::string restoreText = Engine::tr("Find originals");
             const float restoreWidth = buttonWidth(restoreText);
             const Rect restoreRect = canvasRect(Left + Width - width - 4 - restoreWidth, y - 4, restoreWidth, 14);
 
@@ -2104,7 +2232,7 @@ void LoadGameScreen::drawContentMods(const SaveSlotSummary &slot, float y)
     {
         textInRect(canvasRect(Left, line + 1, Width, 10),
             !m_contentMods.modsRoot.empty()
-                ? Engine::tr("Restore mods puts back the versions this save was made with.")
+                ? Engine::tr("Find originals checks this computer and the mod registry.")
                 : m_contentMods.openMods
                 ? Engine::tr("Install or turn on these mods in Mods, then restart.")
                 : Engine::tr("Install or turn on these mods in the main menu's Mods, then restart."),
@@ -2115,6 +2243,7 @@ void LoadGameScreen::drawContentMods(const SaveSlotSummary &slot, float y)
 struct LoadGameScreen::RestoreJob
 {
     std::vector<SavedContentMod> mods;
+    std::filesystem::path save;
     // Written by the planning thread; read once its future is ready.
     ContentModRestorePlan plan;
     std::string error;
@@ -2136,11 +2265,17 @@ void LoadGameScreen::requestRestore(const SaveSlotSummary &slot)
 {
     std::shared_ptr<RestoreJob> pJob = std::make_shared<RestoreJob>();
     pJob->mods = slot.contentMods;
+    pJob->save = slot.path;
     const std::filesystem::path modsRoot = m_contentMods.modsRoot;
     RestoreJob *pRaw = pJob.get();
     // A folder's fingerprint reads all of its files: off the drawing thread.
     pJob->planning = std::async(std::launch::async,
-        [pRaw, modsRoot]() { return planContentModRestore(modsRoot, pRaw->mods, pRaw->plan, pRaw->error); });
+        [pRaw, modsRoot, playthrough = slot.playthroughId]()
+        {
+            const bool ready = planContentModRestore(modsRoot, pRaw->mods, pRaw->plan, pRaw->error);
+            pRaw->plan.playthroughId = playthrough;
+            return ready;
+        });
     m_pRestore = std::move(pJob);
     confirm(Engine::tr("Restore the mods this save needs?"),
         Engine::tr("Checking which versions the mods folder keeps..."), {Engine::tr("Cancel")},
@@ -2244,6 +2379,10 @@ void LoadGameScreen::pollRestore()
         }
         else if (restored)
         {
+            if (m_pRestore->save.parent_path() == "saves")
+            {
+                std::ofstream("saves/.restored") << m_pRestore->save.filename().string();
+            }
             confirm(Engine::tr("The mods this save needs are in place"),
                 Engine::tr("They load at the next start. Restart now to load the save."),
                 {Engine::tr("Later"), Engine::tr("Restart now")},
@@ -2320,8 +2459,8 @@ void LoadGameScreen::showRestorePlan()
         }
         else
         {
-            body = Engine::tr("The missing versions are downloaded from the mod registry, checked against its signed "
-                              "list and against the save.")
+            body = Engine::tr("We'll check the registry for the original versions and verify them against the save. "
+                              "If unavailable, you'll need the original mod files.")
                 + "\n" + body;
             choices = {Engine::tr("Cancel"), Engine::tr("Download and restore")};
         }
@@ -2389,6 +2528,10 @@ void LoadGameScreen::sortSlots()
 {
     std::stable_sort(m_slots.begin(), m_slots.end(), [this](const SaveSlotSummary &left, const SaveSlotSummary &right)
         {
+            if (isRecoverySave(left.path) != isRecoverySave(right.path))
+            {
+                return !isRecoverySave(left.path);
+            }
             if (m_newestFirst && left.modified != right.modified)
             {
                 return left.modified > right.modified;
@@ -2536,14 +2679,14 @@ bool LoadGameScreen::drawSortButtons(const std::string &prefix)
     return true;
 }
 
-bool LoadGameScreen::tryLoadSelectedSlot()
+bool LoadGameScreen::tryLoadSelectedSlot(const std::string &digest)
 {
     if (m_slots.empty() || m_selectedIndex >= m_slots.size() || !m_loadAction)
     {
         return false;
     }
 
-    return m_loadAction(m_slots[m_selectedIndex].path);
+    return m_loadAction(m_slots[m_selectedIndex].path, digest);
 }
 
 void LoadGameScreen::cancel()

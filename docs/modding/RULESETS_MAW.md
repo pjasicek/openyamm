@@ -21,13 +21,13 @@ has the formulas; [GAME_MODES.md](../GAME_MODES.md) where rulesets sit.
 | Other items (quest items, gems, scrolls) | Plays its Standard row | Never |
 | Artifact or relic (`material: artifact` / `relic`) | A MAW artifact: a top-rung weapon of its kind (or its armour), a budget of 3 units split over its item_effects bonuses, scaling with the party's level; a relic's drawbacks scale too | It needs an on-hit effect, a spell bonus, an attack delay, or other shares |
 | New map | The band of the map it is reached from (boat, stable, entrance, a `MoveToMap` in your new map's own Lua or in a script of `scripts:`; the lowest if several); with no way in, the world's start map's band and a warning | The map is a harder or easier step than its way in, or needs natives, story bands, density |
+| Monster | Levelled by the map's band like the game's (families A/B/C) | It is a boss (health multiplier) or must stay out of Beyond Madness's map level |
 
 How a `MoveToMap` in the mod's `scripts:` counts (the game and `oymap mod check` read it the same way): a script bound
 to a map (`{file, map}`) leads from that map; a global script leads from the map of each house where an NPC stands whose
 topics include one of the mod's own `npc_topics` (an NPC with house 0 leads from nowhere). A map reached only some other
 way, say by a teleport a predicate decides, gets the start map's band: give it one yourself in `balance.yml` (below),
 which the check's warning names when the mod already has its `maw_balance` binding.
-| Monster | Levelled by the map's band like the game's (families A/B/C) | It is a boss (health multiplier) or must stay out of Beyond Madness's map level |
 
 Refused, at the check and at the game's start whatever ruleset is on: an artifact with Spirit resistance (MAW has
 none) or with drawbacks and no bonus, an id or map in your MAW files that is not your own, and keys that change MAW's
@@ -99,5 +99,5 @@ Per-map keys: `band` (required), `madness_level`, `natives`, `story_bands`, `sto
 - The engine's own cases: `tests/ContentModMawTests.cpp`.
 
 The example mod gives the Moonsilver Blade an explicit entry: `examples/mods/bloodmoon_isle/mods/bloodmoon_isle/`
-`rulesets/maw/items.yml` (once present). Ruleset package and its data: `assets_dev/engine/rulesets/maw/ruleset.yml`,
+`rulesets/maw/items.yml`. Ruleset package and its data: `assets_dev/engine/rulesets/maw/ruleset.yml`,
 `data/`.

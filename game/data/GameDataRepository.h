@@ -58,6 +58,7 @@ class MawDimensionData;
 class MawTextData;
 class MawMapLevels;
 struct ContentModSaveRecord;
+struct GameSaveData;
 struct ContentModManifest;
 
 class GameDataRepository
@@ -69,6 +70,8 @@ public:
     // the save's record and fingerprint; a manifest that is no add-on is ignored here.
     void setContentModTranslations(const std::vector<ContentModManifest> &translations);
     void bind(const GameDataLoader &loader);
+    // Disposable validation must not publish the candidate’s translations to the live game.
+    void bindTables(const GameDataLoader &loader);
     bool isBound() const;
 
     const MapStats &mapStats() const;
@@ -151,7 +154,7 @@ public:
     const MergedTeacherAutonoteTable &mergedTeacherAutonoteTable() const;
     const TrainerDirectory &trainerDirectory() const;
     // What a save made with these tables records of the content mods (GameDataLoader::contentModSaveRecord).
-    const ContentModSaveRecord &contentModSaveRecord() const;
+    ContentModSaveRecord contentModSaveRecord(const GameSaveData &save) const;
 
 private:
     // Hands the loader's gameplay mods, the translation add-ons and the owner of each text the mods' tables supplied to
@@ -233,6 +236,6 @@ private:
     const MergedRaceSkillTable *m_pMergedRaceSkillTable = nullptr;
     const MergedTeacherAutonoteTable *m_pMergedTeacherAutonoteTable = nullptr;
     const TrainerDirectory *m_pTrainerDirectory = nullptr;
-    const ContentModSaveRecord *m_pContentModSaveRecord = nullptr;
+    const GameDataLoader *m_pLoader = nullptr;
 };
 } // namespace OpenYAMM::Game

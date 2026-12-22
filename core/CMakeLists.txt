@@ -24,6 +24,7 @@ add_library(openyamm_core STATIC
     ../engine/TextCatalog.cpp
     # Table composition and content mods (mod.yml format 2): manifests, table descriptors, merge operations.
     ../game/content/ContentTableComposer.cpp
+    ../game/content/ContentModBehaviors.cpp
     ../game/content/ContentModManifest.cpp
     ../game/content/ContentModCharacters.cpp
     ../game/content/ContentModHandIns.cpp
@@ -33,6 +34,7 @@ add_library(openyamm_core STATIC
     ../game/content/ContentModMaw.cpp
     ../game/content/ContentModMedia.cpp
     ../game/content/ContentModSelection.cpp
+    ../game/party/SkillData.cpp
     ../game/content/ContentModTables.cpp
     ../game/content/ContentModTableCatalog.cpp
     # Map event scripts.

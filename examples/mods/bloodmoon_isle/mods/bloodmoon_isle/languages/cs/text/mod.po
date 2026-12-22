@@ -3,6 +3,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: cs\n"
 
+#: mod.yml
+msgctxt "setting:guards"
+msgid "Ghouls that answer Abbot Corvin"
+msgstr "Ghúlové, kteří přijdou na Corvinovo volání"
+
+#: mod.yml
+msgctxt "setting:hunters_edge"
+msgid "Moon hunters' gear bites deeper"
+msgstr "Výstroj lovců měsíce zraňuje víc"
+
+#: mod.yml
+msgctxt "setting:oarsman"
+msgid "The oarsman"
+msgstr "Veslař"
+
+#: mod.yml
+msgctxt "setting:oarsman"
+msgid "Speaks"
+msgstr "Mluví"
+
+#: mod.yml
+msgctxt "setting:oarsman"
+msgid "Keeps silent"
+msgstr "Mlčí"
+
+#: mod.yml
+msgctxt "setting:worn_gear"
+msgid "Common leather and clubs"
+msgstr "Obyčejné kožené zbroje a kyje"
+
+#: mod.yml
+msgctxt "ending:pact"
+msgid "The pact is broken"
+msgstr "Smlouva je zlomena"
+
+#: mod.yml
+msgctxt "ending:pact"
+msgid "Over Evenmorn and the isle, the moon is only a moon again."
+msgstr "Nad Evenmornem i ostrovem je měsíc zase jen měsícem."
+
 #: tables/maps.yml:5
 msgctxt "map:bloodmoonisle.name"
 msgid "Bloodmoon Isle"
@@ -47,39 +87,119 @@ msgid "You won the Red Lantern wager and collected the moon hunters' purse."
 msgstr ""
 "Vyhráli jste sázku U Červené lucerny a vyzvedli jste si měšec měsíčních lovců."
 
+#: tables/quests.yml:19
+msgctxt "qbit:140020.text"
+msgid ""
+"Clear the ghouls from Evenmorn's south shore for Ysolde, who waits in The Laughing Monk."
+msgstr ""
+"Vyčisti jižní pobřeží Evenmornu od ghúlů. Ysolde čeká v hospodě The Laughing Monk."
+
+#: tables/quests.yml:22
+msgctxt "qbit:140022.text"
+msgid "You cleared Evenmorn's south shore, and Ysolde gave you her talisman."
+msgstr "Jižní pobřeží Evenmornu je čisté a Ysolde ti dala svůj talisman."
+
+#: tables/quests.yml:25
+msgctxt "qbit:140023.text"
+msgid "You killed the horned one that guarded the skull altar."
+msgstr "Rohatý, který střežil oltář s lebkou, je mrtev."
+
+#: tables/quests.yml:28
+msgctxt "qbit:140024.text"
+msgid ""
+"The altar on Evenmorn answered you. The Blood Moon's pact is broken for good."
+msgstr ""
+"Oltář na Evenmornu ti odpověděl. Smlouva Krvavého měsíce je zlomena navždy."
+
 #: tables/items.yml:8
 msgctxt "item:14001.name"
 msgid "Moonsilver Blade"
 msgstr "Čepel z měsíčního stříbra"
 
-#: tables/items.yml:15
+#: tables/items.yml:16
 msgctxt "item:14001.unidentified_name"
 msgid "Silvered Sword"
 msgstr "Postříbřený meč"
 
-#: tables/items.yml:19
+#: tables/items.yml:20
 msgctxt "item:14001.description"
 msgid ""
 "Forged from the silver of a fallen moon idol, this blade is light in the hand and cold to the touch. Sister Vela gave it to those who broke the pact of the Blood Moon."
 msgstr ""
 "Tato čepel, ukovaná ze stříbra padlé měsíční modly, je lehká v ruce a studená na dotek. Sestra Vela ji darovala těm, kdo zlomili smlouvu krvavého měsíce."
 
-#: tables/items.yml:24
+#: tables/items.yml:25
 msgctxt "item:14002.name"
 msgid "Blood Moon Seal"
 msgstr "Pečeť krvavého měsíce"
 
-#: tables/items.yml:28
+#: tables/items.yml:29
 msgctxt "item:14002.unidentified_name"
 msgid "Seal"
 msgstr "Pečeť"
 
-#: tables/items.yml:30
+#: tables/items.yml:31
 msgctxt "item:14002.description"
 msgid ""
 "Quest Item: A disc of red glass stamped with a weeping moon. It is warm, and it beats like a heart."
 msgstr ""
 "Úkolový předmět: Kotouč z rudého skla s vyraženým plačícím měsícem. Je teplý a tluče jako srdce."
+
+#: tables/items.yml:37
+msgctxt "item:14003.name"
+msgid "Moon Hunter's Ring"
+msgstr "Prsten lovce měsíce"
+
+#: tables/items.yml:42
+msgctxt "item:14003.unidentified_name"
+msgid "Ring"
+msgstr "Prsten"
+
+#: tables/items.yml:45
+msgctxt "item:14003.description"
+msgid "A plain silver band. A bowstring has worn a groove in it."
+msgstr "Prostý stříbrný kroužek. Tětiva do něj vydřela rýhu."
+
+#: tables/items.yml:49
+msgctxt "item:14004.name"
+msgid "Moon Hunter's Talisman"
+msgstr "Talisman lovce měsíce"
+
+#: tables/items.yml:54
+msgctxt "item:14004.unidentified_name"
+msgid "Amulet"
+msgstr "Amulet"
+
+#: tables/items.yml:57
+msgctxt "item:14004.description"
+msgid ""
+"Ysolde wore this through four red moons. It is warm when a ghoul is near."
+msgstr ""
+"Ysolde ho nosila po čtyři rudé měsíce. Když je poblízku ghúl, zahřeje se."
+
+#: tables/items.yml:61
+msgctxt "item:14005.name"
+msgid "Letter with a Red Seal"
+msgstr "Dopis s rudou pečetí"
+
+#: tables/items.yml:65
+msgctxt "item:14005.unidentified_name"
+msgid "Letter"
+msgstr "Dopis"
+
+#: tables/items.yml:67
+msgctxt "item:14005.description"
+msgid ""
+"A message scroll.  (To read this message, pick the scroll up and right-click on a character's portrait.)"
+msgstr ""
+"Svitek se zprávou.  (Zprávu si přečteš tak, že svitek vezmeš a klikneš pravým tlačítkem na portrét postavy.)"
+
+#: tables/scrolls.yml:2
+msgctxt "scroll:14005.text"
+msgid ""
+"Brother, the boat leaves on the red tide. Bring the silver and no questions. The altar on Evenmorn has been watching us, so carry nothing of ours to it. When the bell rings, do not come down to me. C."
+msgstr ""
+"Bratře, loď odplouvá s rudým přílivem. Přines stříbro a na nic se neptej. Oltář na Evenmornu nás pozoruje, tak k němu nenos nic našeho. Až zazní zvon, nechoď za mnou dolů. C."
 
 #: tables/houses.yml:11
 msgctxt "house:2001.name"
@@ -237,7 +357,8 @@ msgstr ""
 msgctxt "npc_text:61008.text"
 msgid ""
 "The abbot kept his silver at the bottom of the well. He bound the lock to the toll of his bell. You can open the burial chest safely now."
-msgstr "Opat ukryl své stříbro na dně studny. Zámek očaroval tak, aby jej střežilo zvonění jeho zvonu. Teď už můžete pohřební truhlu bezpečně otevřít."
+msgstr ""
+"Opat ukryl své stříbro na dně studny. Zámek očaroval tak, aby jej střežilo zvonění jeho zvonu. Teď už můžete pohřební truhlu bezpečně otevřít."
 
 #: tables/npc_topics.yml:4
 msgctxt "npc_topic:61001.title"
@@ -274,6 +395,16 @@ msgctxt "npc_topic:61008.title"
 msgid "The silent bell"
 msgstr "Ztichlý zvon"
 
+#: tables/npc_topics.yml:29
+msgctxt "npc_topic:61009.title"
+msgid "The south shore"
+msgstr "Jižní pobřeží"
+
+#: tables/npc_topics.yml:32
+msgctxt "npc_topic:61010.title"
+msgid "The shore is clear"
+msgstr "Pobřeží je čisté"
+
 #: tables/hand_ins.yml:8
 msgctxt "hand_in:61002.text"
 msgid ""
@@ -298,16 +429,33 @@ msgid ""
 "The seal lies in the treasury under the House of the Blood Moon. Bring it to me."
 msgstr "Pečeť leží v pokladnici pod Domem krvavého měsíce. Přineste mi ji."
 
-#: tables/hand_ins.yml:34
+#: tables/hand_ins.yml:35
 msgctxt "hand_in:61005.text"
 msgid "The moon is only a moon again. My bow is yours."
 msgstr "Měsíc je zase jen měsícem. Můj luk je váš."
 
-#: tables/hand_ins.yml:35
+#: tables/hand_ins.yml:36
 msgctxt "hand_in:61005.not_ready_text"
 msgid ""
-"Not while the moon is red. Break the cult's pact, and I will follow you anywhere."
-msgstr "Ne, dokud je měsíc rudý. Zlomte smlouvu kultu a půjdu s vámi kamkoli."
+"Not while the moon is red and ghouls walk our shore. End both, and I will follow you anywhere."
+msgstr ""
+"Ne, dokud je měsíc rudý a po našem břehu chodí ghúlové. Skoncujte s obojím a půjdu s vámi kamkoli."
+
+#: tables/hand_ins.yml:44
+msgctxt "hand_in:61009.text"
+msgid ""
+"Three of them swam. They are on the south shore, round an altar nobody here built.\n"
+"Put them down before the fishermen find them. I left a ring and a few things in a sack by the beach fire, take them."
+msgstr ""
+"Tři z nich připlavali. Jsou na jižním pobřeží, u oltáře, který tu nikdo nepostavil.\n"
+"Zab je, než je najdou rybáři. V pytli u ohně na pláži jsem nechala prsten a pár věcí, vezmi si je."
+
+#: tables/hand_ins.yml:55
+msgctxt "hand_in:61010.text"
+msgid ""
+"I heard them stop howling. Wear this. Moonsilver works better in company."
+msgstr ""
+"Slyšela jsem, jak přestali výt. Nos tohle. Měsíční stříbro funguje lépe ve společnosti."
 
 #: tables/roster.yml:4
 msgctxt "roster:7001.name"
@@ -361,14 +509,23 @@ msgctxt "map_addition:out09/signal_brazier.hint"
 msgid "Light the signal brazier: a rowboat to Bloodmoon Isle"
 msgstr "Zapalte signální oheň: loďka na Ostrov krvavého měsíce"
 
-#: scripts/revenant.lua:44
+#: maps/out09.yml:39
+msgctxt "map_addition:out09/hunters_cache.hint"
+msgid "Moon hunters' cache"
+msgstr "Skrýš lovců měsíce"
+
+#: scripts/revenant.lua:70
 msgid "Abbot Corvin falls, and the red light in the ossuary fades."
 msgstr "Opat Corvin padl a rudé světlo v kostnici pohasíná."
 
-#: scripts/isle.lua:14
+#: scripts/isle.lua:18
 msgid ""
 "The keel grinds onto the shingle. The oarsman will not look up at the red moon."
 msgstr "Kýl zaskřípe o oblázky. Veslař se na rudý měsíc nepodívá."
+
+#: scripts/isle.lua:24
+msgid "The red moon stands straight over the shrine."
+msgstr "Rudý měsíc stojí přímo nad svatyní."
 
 #: scripts/wren.lua:14
 msgid "Come with us"
@@ -381,6 +538,37 @@ msgstr "Wren si hodí batoh na záda a vydá se s vámi."
 #: scripts/wren.lua:18
 msgid "Wren looks at your company: there is no room for him."
 msgstr "Wren si vás prohlédne. Ve vaší družině už pro něj není místo."
+
+#: scripts/evenmorn.lua:14
+msgid ""
+"The altar is cold while you carry the abbot's letter. Burn it here (Yes/No)?"
+msgstr ""
+"Dokud u sebe máš opatův dopis, oltář je studený. Spálit ho tady (Ano/Ne)?"
+
+#: scripts/evenmorn.lua:18
+msgid "You keep the letter. The altar stays cold."
+msgstr "Dopis si necháváš. Oltář zůstává studený."
+
+#: scripts/evenmorn.lua:43
+msgid "The altar knows the light you carry."
+msgstr "Oltář zná světlo, které neseš."
+
+#: scripts/evenmorn.lua:55
+msgid ""
+"Something hums under the well. It is the note of the bell on the isle."
+msgstr "Pod studnou něco hučí. Je to tón zvonu z ostrova."
+
+#: scripts/hunters.lua:26
+msgid "Ten ghouls. The moon hunters have sung about less."
+msgstr "Deset ghúlů. Lovci měsíce zpívali i o menších činech."
+
+#: scripts/hunters.lua:36
+msgid "The moonsilver hums. These pieces were made to hunt together."
+msgstr "Měsíční stříbro zní. Tyhle kusy byly vyrobeny, aby lovily spolu."
+
+#: scripts/hunters.lua:42
+msgid "For a heartbeat the red light in the house turns white."
+msgstr "Na jeden úder srdce rudé světlo v domě zbělá."
 
 #: maps/bloodmoonisle.lua:12 maps/bloodmoonisle.lua:7
 msgid "The House of the Blood Moon"
@@ -610,6 +798,10 @@ msgstr "Průduch je zavřený."
 #: maps/bloodmoon.lua:212
 msgid "The grate in the passage falls cold."
 msgstr "Mříž v chodbě vychladla."
+
+#: assets/behaviors/corvin.lua:19
+msgid "Abbot Corvin calls on the red moon!"
+msgstr "Opat Corvin volá rudý měsíc!"
 
 #~ msgid "North to the pier"
 #~ msgstr "Na sever k molu"

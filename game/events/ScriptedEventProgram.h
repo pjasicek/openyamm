@@ -14,6 +14,10 @@ struct lua_State;
 
 namespace OpenYAMM::Game
 {
+enum class ModHook : uint8_t { Damage, DamageApplied, EquipmentChanged, SpellCast, EventCompleted };
+inline constexpr std::array<const char *, 5> ModHookNames = {
+    "damage", "damage_applied", "equipment_changed", "spell_cast", "event_completed"};
+
 class ScriptedEventProgram
 {
 public:
@@ -87,6 +91,8 @@ public:
     const std::vector<ModLuaChunk> &modChunks() const;
     // The mod that registered the event, or empty for the game's.
     std::string eventOwner(uint16_t eventId) const;
+    // The shipped events mods replace (mod.replaceEvent), each with the last mod that does.
+    const std::unordered_map<uint16_t, std::string> &replacedEvents() const;
     uint64_t cacheId() const;
     ScriptedEventScope scope() const;
     const std::vector<uint16_t> &eventIds() const;
@@ -95,6 +101,10 @@ public:
     const std::vector<uint16_t> &onLeaveEventIds() const;
     const std::vector<uint16_t> &monsterKilledHookEventIds() const;
     const std::vector<uint16_t> &monsterDamageHookEventIds() const;
+    bool observes(ModHook hook) const
+    {
+        return m_observes[size_t(hook)];
+    }
     const std::vector<std::string> &textureNames() const;
     const std::vector<std::string> &spriteNames() const;
     const std::vector<uint32_t> &castSpellIds() const;
@@ -129,6 +139,7 @@ private:
     std::optional<std::string> m_luaSourceName;
     std::vector<ModLuaChunk> m_modChunks;
     std::unordered_map<uint16_t, std::string> m_eventOwners;
+    std::unordered_map<uint16_t, std::string> m_replacedEvents;
     // The translation contexts of a mod's event's title and hint (meta.textContexts[event] = {title, hint}).
     std::unordered_map<uint16_t, std::string> m_titleContexts;
     std::unordered_map<uint16_t, std::string> m_hintContexts;
@@ -140,6 +151,7 @@ private:
     std::vector<uint16_t> m_onLeaveEventIds;
     std::vector<uint16_t> m_monsterKilledHookEventIds;
     std::vector<uint16_t> m_monsterDamageHookEventIds;
+    std::array<bool, ModHookNames.size()> m_observes = {};
     std::unordered_map<uint16_t, std::string> m_hints;
     std::unordered_map<uint16_t, std::string> m_summaries;
     std::unordered_map<uint16_t, LearnedEffect> m_learnedEffects;

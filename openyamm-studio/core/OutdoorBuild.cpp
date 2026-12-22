@@ -2885,7 +2885,7 @@ YAML::Node outdoorSceneActorNode(const OutdoorActorPlan &actor, int actorIndex)
 {
     YAML::Node node(YAML::NodeType::Map);
     node["actor_index"] = actorIndex;
-    node["name"] = textNode("");
+    node["name"] = textNode(actor.displayName);
     node["npc_id"] = actor.npc;
     // The game's Aggressor bit: hostile whatever the monster table says of its kind.
     node["attributes"] = (actor.hostile ? ActorAggressor : 0) | (actor.hidden ? ActorInvisible : 0);
@@ -2905,7 +2905,7 @@ YAML::Node outdoorSceneActorNode(const OutdoorActorPlan &actor, int actorIndex)
     node["carried_item_id"] = actor.carriedItem;
     node["group"] = actor.group;
     node["ally"] = 0;
-    node["unique_name_index"] = 0;
+    node["unique_name_index"] = actor.uniqueNameIndex;
     if (actor.leash > 0)
     {
         node["leash_radius"] = actor.leash;

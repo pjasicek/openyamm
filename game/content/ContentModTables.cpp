@@ -889,7 +889,7 @@ static bool composeRows(
 
             if (descriptor.completeAddedRow)
             {
-                descriptor.completeAddedRow(row);
+                descriptor.completeAddedRow(row, record.source.mod);
             }
 
             std::optional<ContentModRowIdentity> identity = descriptor.identify(row);
@@ -1074,7 +1074,9 @@ static bool composeRows(
 
                 const std::string writerKey = record.target + '\n' + value.field;
                 const auto writer = writers.find(writerKey);
-                const std::string actual = comparableCell(*pField, cellOf(working[targetRecord.rowIndex], pField->column));
+                const ContentModRow &current = working[targetRecord.rowIndex];
+                const std::string actual = descriptor.table == "spells" && cellOf(current, pField->column).empty()
+                    ? pField->defaultValue : comparableCell(*pField, cellOf(current, pField->column));
 
                 if (writer != writers.end())
                 {

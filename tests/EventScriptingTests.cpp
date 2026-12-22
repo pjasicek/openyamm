@@ -1630,3 +1630,63 @@ TEST_CASE("evt.AskChoiceWithAnswerSteps' fifth argument heads an event's box wit
     CHECK(plain.participantVisual == EventDialogParticipantVisual::Portrait);
     CHECK(plain.participantTextureName.empty());
 }
+
+TEST_CASE("a refused chest never completes its event for mods")
+{
+    struct ChestScene : MissileScene
+    {
+        bool opens = false;
+        bool scriptedChestOpens(uint32_t) const override { return opens; }
+    } scene;
+    auto owner = std::make_shared<ModLuaOwner>();
+    owner->modId = "isle";
+    const ModLuaChunk chunk{owner, "events/chest.lua",
+        "mod.on('event_completed', {event=41}, function() mod.set('done', 1) end)"};
+    std::string error;
+    std::vector<std::string> errors;
+    const auto program = ScriptedEventProgram::loadFromLuaText(
+        eventSupportText() + "\nRegisterEvent(41, 'Chest', function() evt.OpenChest(0) end)\n",
+        "@maps/chest.lua", ScriptedEventScope::Map, {chunk}, error, errors);
+    REQUIRE_MESSAGE(program.has_value(), error);
+    REQUIRE(errors.empty());
+    EventRuntime runtime;
+    EventRuntimeState state;
+    Party party;
+    REQUIRE(runtime.executeEventById(program, std::nullopt, 41, state, &party, &scene));
+    CHECK_FALSE(state.namedGlobalVars.contains("mod:isle:done"));
+    scene.opens = true;
+    REQUIRE(runtime.executeEventById(program, std::nullopt, 41, state, &party, &scene));
+    CHECK(state.namedGlobalVars["mod:isle:done"] == 1);
+}
+
+TEST_CASE("an error after a caught chest refusal still turns the mod's handler off")
+{
+    struct ShutScene : MissileScene
+    {
+        bool scriptedChestOpens(uint32_t) const override { return false; }
+    } scene;
+    auto owner = std::make_shared<ModLuaOwner>();
+    owner->modId = "isle";
+    owner->replacedEvents.emplace("7d20.blv/41", "");
+    ModLuaChunk chunk{owner, "events/chest.lua",
+        "mod.replaceEvent(41, nil, function()\n    mod.set('runs', mod.get('runs') + 1)\n"
+        "    pcall(mod.original)\n    local missing = nil\n    missing.field = 1\nend)"};
+    chunk.map = "7d20.blv";
+    std::string error;
+    std::vector<std::string> errors;
+    const auto program = ScriptedEventProgram::loadFromLuaText(
+        eventSupportText() + "\nRegisterEvent(41, 'Chest', function() evt.OpenChest(0) end)\n",
+        "@maps/chest.lua", ScriptedEventScope::Map, {chunk}, error, errors);
+    REQUIRE_MESSAGE(program.has_value(), error);
+    REQUIRE_MESSAGE(errors.empty(), errors.front());
+    EventRuntime runtime;
+    EventRuntimeState state;
+    Party party;
+
+    for (int use = 0; use < 3; ++use)
+    {
+        runtime.executeEventById(program, std::nullopt, 41, state, &party, &scene);
+    }
+
+    CHECK(state.namedGlobalVars["mod:isle:runs"] == 1);
+}

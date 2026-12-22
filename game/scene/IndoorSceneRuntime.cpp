@@ -382,6 +382,7 @@ IndoorSceneRuntime::IndoorSceneRuntime(
         pItemSourceData
     );
     m_worldRuntime.bindEventExecution(&m_eventRuntime, &m_localEventProgram, &m_globalEventProgram);
+    m_worldRuntime.configureModHooks(m_localEventProgram, m_globalEventProgram, m_partyRuntime.party(), m_eventRuntime);
 
     initializeIndoorPartyStart(m_partyRuntime, indoorMapData);
     if (pMm9MapTransitionTable != nullptr)
@@ -469,6 +470,7 @@ IndoorSceneRuntime::IndoorSceneRuntime(
         pItemSourceData
     );
     m_worldRuntime.bindEventExecution(&m_eventRuntime, &m_localEventProgram, &m_globalEventProgram);
+    m_worldRuntime.configureModHooks(m_localEventProgram, m_globalEventProgram, m_partyRuntime.party(), m_eventRuntime);
 
     initializeIndoorPartyStart(m_partyRuntime, indoorMapData);
     if (pMm9MapTransitionTable != nullptr)
@@ -642,6 +644,7 @@ void IndoorSceneRuntime::restoreSnapshot(const Snapshot &snapshot)
     m_worldRuntime.restoreSnapshot(snapshot.worldRuntime);
     m_partyRuntime.restoreSnapshot(snapshot.partyRuntime);
     m_partyRuntime.setParty(*m_pSessionParty);
+    m_partyRuntime.party().observeEquipment(m_worldRuntime.observes(ModHook::EquipmentChanged));
     m_partyRuntime.party().setStatistics(m_pSessionParty->statistics());
     if (m_eventRuntimeState)
     {
@@ -1583,21 +1586,22 @@ bool IndoorSceneRuntime::activateEvent(
     m_eventRuntimeState->activeDecorationContext = activeDecorationContext;
 
     const bool allowGlobalFallback = activeDecorationContext.has_value();
-    const std::optional<ScriptedEventProgram> emptyLocalProgram;
-    const std::optional<ScriptedEventProgram> &effectiveLocalEventProgram =
-        allowGlobalFallback ? emptyLocalProgram : m_localEventProgram;
+    // Restrict lookup without replacing the session's programs and discarding mod callback state.
+    const std::optional<ScriptedEventScope> requiredScope =
+        allowGlobalFallback ? std::optional(ScriptedEventScope::Global) : std::nullopt;
     const std::vector<int64_t> statsBefore =
         activeDecorationContext ? partyBaseStatSnapshot(eventParty) : std::vector<int64_t>{};
 
     const bool executed = m_eventRuntime.executeEventById(
-        effectiveLocalEventProgram,
+        m_localEventProgram,
         m_globalEventProgram,
         eventId,
         *m_eventRuntimeState,
         &eventParty,
         &m_worldRuntime,
         std::nullopt,
-        allowGlobalFallback
+        allowGlobalFallback,
+        requiredScope
     );
     m_eventRuntimeState->activeDecorationContext.reset();
 

@@ -280,7 +280,7 @@ public:
     bool speakNpc(uint32_t npcId, std::string &failure);
     // Saves under the name the Load screen shows.
     bool saveGameToPath(const std::filesystem::path &path, const std::string &saveName, std::string &failure);
-    bool loadGameFromPath(const std::filesystem::path &path, std::string &failure);
+    bool loadGameFromPath(const std::filesystem::path &path, std::string &failure, bool approveUpgrade = false);
     // One press of the quick load key (F10), loading `savePath` as the quicksave: the game's quicksave path is
     // relative, so the press runs with `workDirectory` (a scenario folder) as the working directory. `loaded` says
     // whether the press loaded; `status` is the status bar text afterwards.
@@ -420,7 +420,7 @@ public:
     ScenarioInteractionResult activateActor(size_t actorIndex, std::string &failure);
     // A party melee hit on a living actor through the normal damage path (it turns on the party, alerts its kin);
     // shieldTier: what the hit is to an energy shield. byMonster: a physical blow from no one instead
-    // (IGameplayWorldRuntime::debugDamageActorUnattributed), as on a Summoner's pet the party never hurts.
+    // (IGameplayWorldRuntime::applyUnattributedPhysicalDamage), as on a Summoner's pet the party never hurts.
     bool damageActor(
         size_t actorIndex, int amount, ShieldAttackTier shieldTier, std::string &failure, bool byMonster = false);
     bool partyAttack(

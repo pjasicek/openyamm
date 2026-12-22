@@ -1,5 +1,6 @@
 #include "engine/AssetFileSystem.h"
 #include "engine/ModFileRules.h"
+#include "engine/update/Sha256.h"
 #include "game/content/ContentModArchive.h"
 #include "game/content/ContentModInstaller.h"
 #include "game/content/NamedMods.h"
@@ -123,6 +124,64 @@ void writeSave(const std::filesystem::path &saves, const std::string &name, cons
     std::string error;
     std::filesystem::create_directories(saves);
     REQUIRE_MESSAGE(saveGameDataToPath(saves / (name + ".oysav"), save, error), error);
+}
+
+TEST_CASE("content mod saves: recovery is verified, deduplicated and survives slot rotation")
+{
+    const auto root = temporaryRoot("recovery");
+    const SavedContentMod old{"zz", "1.0", 1, 0, 1, std::string(64, 'a')};
+    writeSave(root, "quicksave", {old});
+    const auto slot = root / "quicksave.oysav";
+    const std::string bytes = readText(slot);
+    const std::string digest = Engine::sha256File(slot).value();
+    const auto recovery = root / ("preupgrade_" + digest + ".oysav");
+    std::string error;
+    CHECK_FALSE(protectSave(slot, "stale", error));
+    CHECK_FALSE(loadGameDataFromPath(slot, error, "stale"));
+    CHECK_FALSE(std::filesystem::exists(recovery));
+    std::filesystem::create_directory(recovery);
+    GameSaveData next;
+    next.mapFileName = "out09.odm";
+    next.contentMods.mods = {{"zz", "1.1", 1, 1, 1, std::string(64, 'b')}};
+    CHECK_FALSE(saveQuickSaveToPath(slot, next, 1, error));
+    CHECK(readText(slot) == bytes);
+    std::filesystem::remove(recovery);
+    writeText(recovery.string() + ".writing", "partial");
+    REQUIRE_MESSAGE(saveQuickSaveToPath(slot, next, 1, error), error);
+    CHECK(readText(recovery) == bytes);
+    CHECK_FALSE(saveGameDataToPath(recovery, next, error));
+    CHECK(protectSave(recovery, digest, error));
+    CHECK(scanSaveContentMods(root).fileCount == 2);
+    CHECK(readText(recovery) == bytes);
+    std::string map;
+    bool available = false;
+    CHECK(mostRecentSave(root, map, available) == slot);
+    CHECK(available);
+    std::filesystem::remove(slot);
+    CHECK_FALSE(mostRecentSave(root, map, available));
+    CHECK(available);
+    std::filesystem::remove(recovery);
+    CHECK_FALSE(mostRecentSave(root, map, available));
+    CHECK_FALSE(available);
+    std::filesystem::remove_all(root);
+}
+
+TEST_CASE("content mod saves: corrupt rotating slots are preserved and do not block later saves")
+{
+    const auto root = temporaryRoot("corrupt_slots");
+    GameSaveData save;
+    save.mapFileName = "out09.odm";
+    std::string error;
+    for (const auto &name : {"autosave.oysav", "quicksave.oysav"})
+    {
+        const auto slot = root / name;
+        writeText(slot, name);
+        const auto backup = root / ("preupgrade_" + Engine::sha256File(slot).value() + ".oysav");
+        REQUIRE_MESSAGE(saveQuickSaveToPath(slot, save, 1, error), error);
+        CHECK(readText(backup) == name);
+        CHECK(loadGameDataFromPath(slot, error));
+    }
+    std::filesystem::remove_all(root);
 }
 
 void install(const std::filesystem::path &source, const std::filesystem::path &mods,
@@ -277,7 +336,22 @@ TEST_CASE("content mod archive: A, then B, then C installed, then a save made on
     CHECK_FALSE(plan.needsRegistry());
     CHECK_FALSE(plan.nothingToDo());
 
+    plan.playthroughId = "current";
+    writeSave(fixture.saves, "autosave_current", {fixture.c});
+    writeSave(fixture.saves, "quicksave2_current", {fixture.c});
+    const auto second = fixture.saves / "quicksave2_current.oysav";
+    writeSave(fixture.saves, "quicksave_other", {fixture.c});
+    const auto other = fixture.saves / "quicksave_other.oysav";
+    const auto progress = fixture.saves / "autosave_current.oysav";
+    const auto recovery = fixture.saves / ("preupgrade_" + Engine::sha256File(progress).value() + ".oysav");
     REQUIRE_MESSAGE(restoreContentMods(fixture.mods, fixture.saves, plan, nullptr, error), error);
+    CHECK(readText(recovery) == readText(progress));
+    const auto backup = [&](const auto &path)
+    {
+        return fixture.saves / ("preupgrade_" + Engine::sha256File(path).value() + ".oysav");
+    };
+    CHECK_FALSE(std::filesystem::exists(backup(other)));
+    CHECK(readText(backup(second)) == readText(second));
     CHECK(releaseIn(fixture.mods / "zz") == fixture.a);
     CHECK(readText(fixture.mods / "enabled.yml") == formatEnabledModList({"zz"}));
     // C is the rollback slot now; B, pushed out of it, stays kept for its save.

@@ -42,7 +42,6 @@ in <mod folder>/cooked/android/assets/models/textures/. Afterwards the mod's coo
 names present in both profiles, no half cook), and textures none of its models uses any more are removed.
 """
 import argparse
-import fcntl
 import fnmatch
 import os
 from pathlib import Path
@@ -50,6 +49,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+
+from cook_support import FileLock
 
 ROOT = Path(__file__).resolve().parent.parent
 # Models whose runtime copy is cooked: every model since the switch (2026-10-14). Each install cooks its model for
@@ -128,9 +129,7 @@ def main():
     if model in (source, runtime):
         raise SystemExit("Install from the project's export, not from an installed copy")
     lock_path = ROOT / "assets_source" / ".cook-cache" / "install.lock"
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    with lock_path.open("w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with FileLock(lock_path):
         return install(model, source, runtime, relative, output_root, args.cooker)
 
 

@@ -69,6 +69,8 @@ struct OutdoorActorPlan
     // The monster's name in the monster table and the row's number.
     std::string monster;
     int monsterId = 0;
+    std::string displayName;
+    int uniqueNameIndex = 0;
     int x = 0;
     int y = 0;
     int z = 0;

@@ -439,6 +439,7 @@ support.damage = support.damage or {
     Light = 9,
     Dark = 10,
     Energy = 12,
+    Arcane = 13, -- combat hook snapshots
     Electric = 1,
     Cold = 2,
     Poison = 8,

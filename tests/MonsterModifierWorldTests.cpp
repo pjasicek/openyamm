@@ -967,12 +967,12 @@ TEST_CASE("outdoors a push stops at the shore and at a ledge's edge, as indoors;
     const auto water = [&map](float x, float y) { return isOutdoorTerrainWater(map, x, y); };
 
     // Keep the monster close enough to run its movement step, with the party off the push's path.
-    const auto push = [&](const bx::Vec3 &spot) -> bx::Vec3
+    const auto push = [&](const bx::Vec3 &spot, int16_t id, float directionX = 1.0f) -> bx::Vec3
     {
         fixture.start();
         OutdoorWorldRuntime &world = *fixture.world;
         const size_t actorIndex = world.mapActorCount();
-        REQUIRE(world.summonHostileMonsterById(monsterId, 1, spot.x, spot.y, spot.z, 0));
+        REQUIRE(world.summonHostileMonsterById(id, 1, spot.x, spot.y, spot.z, 0));
         const OutdoorWorldRuntime::MapActorState &actor = *world.mapActorState(actorIndex);
         // Let it settle on its feet.
         for (int step = 0; step < 32; ++step)
@@ -981,14 +981,14 @@ TEST_CASE("outdoors a push stops at the shore and at a ledge's edge, as indoors;
         }
 
         REQUIRE(actor.preciseZ == doctest::Approx(spot.z));
-        REQUIRE(world.pushActor(actorIndex, 1.0f, 0.0f, 400.0f, ActorPushStagger::Force));
+        REQUIRE(world.pushActor(actorIndex, directionX, 0.0f, 400.0f, ActorPushStagger::Force));
 
         for (int step = 0; step < 64; ++step)
         {
             world.updateMapActors(Step, spot.x, spot.y + 2000.0f, spot.z);
         }
 
-        CHECK_GT(actor.preciseX, spot.x);
+        CHECK_GT((actor.preciseX - spot.x) * directionX, 0.0f);
         return {actor.preciseX, actor.preciseY, actor.preciseZ};
     };
 
@@ -997,9 +997,17 @@ TEST_CASE("outdoors a push stops at the shore and at a ledge's edge, as indoors;
         const bx::Vec3 shore = {-16480.0f, -20000.0f, 0.0f};
         REQUIRE_FALSE(water(shore.x, shore.y));
         REQUIRE(water(shore.x + 96.0f, shore.y));
-        const bx::Vec3 end = push(shore);
+        const bx::Vec3 end = push(shore, monsterId);
         CHECK_FALSE(water(end.x, end.y));
         CHECK_LT(end.x, shore.x + 96.0f);
+    }
+
+    SUBCASE("a Sea Serpent pushed toward the same shore from the water")
+    {
+        const bx::Vec3 sea = {-16288.0f, -20000.0f, 0.0f};
+        REQUIRE(water(sea.x, sea.y));
+        const bx::Vec3 end = push(sea, 625, -1.0f);
+        CHECK(water(end.x, end.y));
     }
 
     SUBCASE("the ledge")
@@ -1007,7 +1015,7 @@ TEST_CASE("outdoors a push stops at the shore and at a ledge's edge, as indoors;
         // The terrain slopes gradually. A roof edge drops more than a walker's step in one tick.
         const bx::Vec3 ledge = {-19008.0f, -15648.0f, 1984.0f};
         REQUIRE(sampleOutdoorSupportFloorHeight(map, ledge.x + 96.0f, ledge.y, ledge.z) < ledge.z - 300.0f);
-        const bx::Vec3 end = push(ledge);
+        const bx::Vec3 end = push(ledge, monsterId);
         CHECK_GT(end.z, ledge.z - 100.0f);
         CHECK_LT(end.x, ledge.x + 96.0f);
     }
@@ -1015,7 +1023,7 @@ TEST_CASE("outdoors a push stops at the shore and at a ledge's edge, as indoors;
     SUBCASE("open ground: the whole push")
     {
         const bx::Vec3 open = {-9728.0f, -11319.0f, fixture.ground(-9728.0f, -11319.0f)};
-        const bx::Vec3 end = push(open);
+        const bx::Vec3 end = push(open, monsterId);
         CHECK_GT(end.x, open.x + 250.0f);
     }
 }

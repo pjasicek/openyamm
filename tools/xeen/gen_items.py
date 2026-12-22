@@ -13,8 +13,8 @@ with its own random_items weights; every other new item still wears an engine it
 random_items.txt holds the spellbooks' weights (MM8's) and the armour ladder's.
 Spellbooks: every world has its own book of each spell (docs/LOOT_POOL.md; a book is World:-flagged, and a guild sells
 and random loot drops only its own world's, ItemTable::spellbookItemIdForSpell). Xeen had none, so every Xeen guild's
-shelf was empty (feedback F7, 2026-11-21). `spellbooks` copies MM8's 99 books (the books Xeen's maps place, D-2.2)
-under id_base + spell id: name, price, picture, ground object, description and random-treasure weights; no new art
+shelf was empty (feedback F7, 2026-11-21). Xeen copies MM8's original and Arcane books under id_base + spell id:
+name, price, picture, ground object, description and random-treasure weights; no new art
 (U-1).
 Readable items (`readable: a3`) get their text from A3: gen_quests writes their readable_items rows, and
 ctx.shared['readable_items'] (id -> key) lists them. Publishes ctx.shared['items'] (key -> id) for the quest and town
@@ -192,15 +192,12 @@ class Items:
         return [effects.get(column, '') for column in EFFECT_COLUMNS]
 
 
-SPELL_COUNT = 99
-
-
-def add_spellbooks(items, spec):
-    """Xeen's own book of each spell: a World:xeen copy of the MM8 book (`like_first` + spell id - 1) at id_base + spell
-    id, and its random_items row (MM8's weights)."""
+def add_spellbooks(items, source, section, spells):
+    """Copy the matching run of MM8 books and their random treasure weights."""
+    spec = source.get(section)
     if not spec:
-        raise BuildError(f'{SOURCE}: no `spellbooks`: Xeen\'s guilds would sell nothing (feedback F7)')
-    where = f'{SOURCE} spellbooks'
+        raise BuildError(f'{SOURCE}: missing {section}')
+    where = f'{SOURCE} {section}'
     base, like_first = spec.get('id_base'), spec.get('like_first')
     if not isinstance(base, int) or not isinstance(like_first, int):
         raise BuildError(f'{where}: id_base and like_first are numbers')
@@ -209,8 +206,7 @@ def add_spellbooks(items, spec):
         item_id = xeenlib.parse_int(xeenlib.cell(row, 0))
         if item_id is not None:
             weights[item_id] = row
-    for spell in range(1, SPELL_COUNT + 1):
-        like = like_first + spell - 1
+    for like, spell in enumerate(spells, start=like_first):
         row = items.like_row(like, where)
         if row[4] != 'Book' or row[6] != f'S{spell}':
             raise BuildError(f'{where}: engine item {like} is not the book of spell {spell} ({row[4]} {row[6]})')
@@ -352,7 +348,8 @@ def build(ctx):
         if profile:
             items.effects.add([spec['id'], profile] + items.effect_cells(spec['effects'], where), origin=key)
 
-    add_spellbooks(items, source.get('spellbooks'))
+    add_spellbooks(items, source, 'spellbooks', range(1, 100))
+    add_spellbooks(items, source, 'arcane_spellbooks', range(133, 144))
 
     sets = source.get('sets') or {}
     doll_points = load_doll_points()

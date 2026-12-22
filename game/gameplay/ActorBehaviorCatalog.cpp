@@ -1,6 +1,8 @@
 #include "game/gameplay/ActorBehaviorCatalog.h"
 
 #include "engine/AssetFileSystem.h"
+#include "game/content/ContentModBehaviors.h"
+#include "game/content/ContentModManifest.h"
 #include "game/tables/MonsterModifiers.h"
 
 #include <yaml-cpp/yaml.h>
@@ -369,9 +371,60 @@ void ActorBehaviorCatalog::setLibrary(const std::string &sourcePath, const std::
     m_librarySource = source;
 }
 
-void ActorBehaviorCatalog::addBehavior(const std::string &id, const std::string &sourcePath, const std::string &source)
+void ActorBehaviorCatalog::addBehavior(const std::string &id, const std::string &sourcePath, const std::string &source,
+    const std::string &owner)
 {
-    m_behaviors[id] = ActorBehaviorDefinition{id, sourcePath, source};
+    m_behaviors[id] = ActorBehaviorDefinition{id, sourcePath, source, owner};
+}
+
+void ActorBehaviorCatalog::addContentMods(const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<ContentModManifest> &mods, std::vector<std::string> &problems)
+{
+    for (const ContentModManifest &mod : mods)
+    {
+        const ContentModBinding *pBinding = mod.findBinding("behaviors");
+
+        if (pBinding == nullptr)
+        {
+            continue;
+        }
+
+        const auto readFile = [&assetFileSystem, &mod](const std::string &path)
+        {
+            return assetFileSystem.readTextFile(Engine::AssetFileSystem::privateModPath(mod.id, path));
+        };
+        std::string error = "could not be read";
+        const std::optional<std::string> text = readFile(pBinding->path);
+        const std::optional<ContentModBehaviors> behaviors =
+            text ? parseContentModBehaviors(*text, mod, error) : std::nullopt;
+
+        if (!behaviors)
+        {
+            problems.push_back(mod.id + ": " + pBinding->path + ": " + error);
+            continue;
+        }
+
+        for (const ContentModBehaviors::Script &script : behaviors->scripts)
+        {
+            const std::optional<std::string> source = readFile(script.path);
+
+            if (!source)
+            {
+                problems.push_back(mod.id + ": " + script.path + ": could not be read");
+                continue;
+            }
+
+            addBehavior(script.id, script.path, *source, mod.id);
+        }
+
+        for (const auto &[monsterId, behaviorId] : behaviors->monsters)
+        {
+            if (m_behaviors.contains(behaviorId))
+            {
+                setMonsterDefault(monsterId, behaviorId);
+            }
+        }
+    }
 }
 
 void ActorBehaviorCatalog::setMonsterDefault(int16_t monsterId, const std::string &behaviorId)

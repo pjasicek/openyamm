@@ -27,6 +27,7 @@ steps:
   - console: {line: mods, expect_contains: "fc_warden 1.0.0: on, content mod (First change, the warden"}
   - assert: {gold: 1000, inventory_any_member: [{item_id: 101, count: 0}]}
   - save_game: {name: with_mods}
+  - save_game: {name: bad_schema, required_package_schema: {package: fc_cellar, schema: 99}}
   - save_game: {name: maw_with_mods, as_ruleset: maw}
   - save_game: {name: without_warden, content_mods: [fc_cellar]}
   # The game in progress moves on after the saves: a refused load must leave it so, not as any save holds it.
@@ -84,6 +85,8 @@ steps:
   - advance_runtime: {seconds: 0.5}
   - console: {line: map, expect_contains: "name=\"New Sorpigal and Saltwatch\""}
   # The save made with these mods loads, as it was saved.
+  - load_game: {name: bad_schema, expect_failure: true}
+  - assert: {gold: 1500, inventory_any_member: [{item_id: 101, count: 1}]}
   - load_game: {name: with_mods}
   - advance_runtime: {seconds: 0.5}
   - assert:

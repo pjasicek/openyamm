@@ -34,7 +34,7 @@ struct SaveFoodCost
 class LoadGameScreen : public MenuDesignScreen
 {
   public:
-    using LoadAction = std::function<bool(const std::filesystem::path &)>;
+    using LoadAction = std::function<bool(const std::filesystem::path &, const std::string &)>;
     using CancelAction = std::function<void()>;
     using SaveAction = std::function<bool(const std::filesystem::path &, const std::string &)>;
     using SortOrderAction = std::function<void(bool newestFirst)>;
@@ -52,7 +52,6 @@ class LoadGameScreen : public MenuDesignScreen
     static void startSaveScan();
     // Ends a scan still running at its current save, and forgets the saves read.
     static void stopSaveScan();
-    static std::optional<std::filesystem::path> mostRecentSave(std::string &mapFileName);
     void configureSave(SaveAction action, const std::string &location, float gameMinutes,
                        const std::vector<uint8_t> &previewBmp, SaveFoodCost foodCost = {});
     // The playthrough being played (screens opened from play), its real time played in all (reloaded stretches too)
@@ -71,6 +70,8 @@ class LoadGameScreen : public MenuDesignScreen
     struct ContentMods
     {
         std::vector<SavedContentMod> current;
+        const std::vector<ContentModManifest> *pMounted = nullptr;
+        std::filesystem::path selectPath;
         std::unordered_map<std::string, std::string> names;
         std::unordered_map<std::string, InstalledModState> installed;
         std::function<std::string()> lastLoadRefusal;
@@ -207,7 +208,8 @@ class LoadGameScreen : public MenuDesignScreen
     void commitPlaythroughName();
     // The list from the saves read so far, reading only those that are new or changed.
     void refreshSaveSlots();
-    bool tryLoadSelectedSlot();
+    bool upgradeAvailable(const SaveSlotSummary &slot) const;
+    bool tryLoadSelectedSlot(const std::string &digest);
     void cancel();
 
     const GameDataRepository *m_pGameData = nullptr;

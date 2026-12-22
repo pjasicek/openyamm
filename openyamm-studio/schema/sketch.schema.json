@@ -5449,6 +5449,11 @@
             "description": "The monster: its name in engine/data_tables/monster_data.txt (Peasant, Guard), its picture's name there, or its row's number.",
             "type": "string"
           },
+          "name": {
+            "description": "A placed monster's name from english/place_mon.txt. For a mod, stage its placed_monster_names table first. Every actor in this entry gets the name. An unknown name warns and leaves the living actor's usual name.",
+            "type": "string",
+            "minLength": 1
+          },
           "at": {
             "description": "Where they stand, [x, y] in cells; fractions allowed.",
             "$ref": "#/$defs/point"
@@ -5531,6 +5536,7 @@
             [
               "id",
               "monster",
+              "name",
               "npc",
               "group",
               "hostile",

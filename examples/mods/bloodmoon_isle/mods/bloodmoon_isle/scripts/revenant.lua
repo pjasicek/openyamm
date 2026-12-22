@@ -5,8 +5,11 @@
 -- Bound to bloodmoon.blv in mod.yml `scripts:`, so it runs only there.
 -- The bell calls one last guard into the well on the first visit. A reload must not call another.
 local Bell = 5101
+-- His place among the map's actors (oymap export, or the scene file), and his script (models/behaviors.yml).
+local Corvin = 10
 RegisterMapTimerEvent(Bell, 60, function()
     evt.StopTimer(Bell)
+    evt.TriggerActor(Corvin, "toll")
     if mod.get("bell_guard", 0) ~= 0 or evt.HasQuestBit(mod.qbit("revenant_destroyed")) then
         return
     end
@@ -21,8 +24,31 @@ RegisterMapTimerEvent(Bell, 60, function()
 end)
 
 RegisterMapOnLoadEvent(5102, nil, function()
+    -- Safe on every load: after a save his script goes on where it was.
+    evt.SetActorBehavior(Corvin, "bloodmoon_isle/corvin")
     if mod.get("bell_guard", 0) == 0 and not evt.HasQuestBit(mod.qbit("revenant_destroyed")) then
         evt.StartTimer(Bell, 1)
+    end
+end)
+
+-- Two things Corvin's script asks for (assets/behaviors/corvin.lua, self:runEvent). The player chooses how many ghouls
+-- answer him (mod.yml settings). MAW already fills the house with packs, so there one is enough.
+RegisterEvent(5103, nil, function()
+    local x, y, z = evt.GetMapActorPosition(Corvin)
+    local count = mod.setting("guards")
+    if evt.RulesetInfo().id == "maw" then
+        count = math.min(count, 1)
+    end
+    if x ~= nil and count > 0 then
+        evt.SummonMonstersById{
+            monster = mod.ref("monsters", "ghast"), x = x, y = y, z = z, count = count, radius = 160, loot = false
+        }
+    end
+end)
+
+RegisterEvent(5104, nil, function()
+    if evt.IsMapActorHostile(Corvin) then
+        evt.SetMapActorPosition(Corvin, 320, 192, -512)
     end
 end)
 

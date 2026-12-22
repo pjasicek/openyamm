@@ -406,6 +406,9 @@ TEST_CASE("mod registry: a release's fit for this game")
     // The snapshot's example fits this game where MM7 is mounted.
     const ModRegistryIndex index = snapshotIndex();
     CHECK(classifyModRegistryRelease(index.mods[0].releases[0], ContentModApiMajor, ContentModApiMinor, mounted)
+        == ModRegistryFit::UntestedNewer);
+    CHECK(classifyModRegistryRelease(release("1.1"), 1, 0, mounted) == ModRegistryFit::NeedsNewerGame);
+    CHECK(classifyModRegistryRelease(release("1.1"), ContentModApiMajor, ContentModApiMinor, mounted)
         == ModRegistryFit::Compatible);
 }
 

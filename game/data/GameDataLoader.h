@@ -81,6 +81,8 @@
 
 namespace OpenYAMM::Game
 {
+struct GameSaveData;
+class MonsterRules;
 struct KeyedTableContributionRows;
 struct SkyLibraryModText;
 
@@ -160,7 +162,7 @@ public:
         const Engine::AssetFileSystem &assetFileSystem,
         const RulesetDefinition &ruleset,
         AdventureScenario scenario,
-        std::vector<std::string> &problems) const;
+        std::vector<std::string> &problems, const GameSaveData *pSave = nullptr) const;
     // Puts the mods of `catalog` on as the game's start does, for the game and a scenario's own loader alike: the
     // named and content mods set, the content mods' preflight under the loader's ruleset, then their sky files
     // (readContentModSkyTexts). A selection that fails is put aside whole: refused in the catalog with its first
@@ -325,7 +327,8 @@ public:
         const Engine::AssetFileSystem &assetFileSystem, const std::string &mapFileName);
 
 private:
-    bool loadInternal(const Engine::AssetFileSystem &assetFileSystem, MapLoadPurpose mapLoadPurpose, bool loadInitialMap);
+    bool loadInternal(const Engine::AssetFileSystem &assetFileSystem, MapLoadPurpose mapLoadPurpose, bool loadInitialMap,
+        const std::string &world = {});
     bool loadTable(
         const Engine::AssetFileSystem &assetFileSystem,
         const std::string &virtualPath,
@@ -339,7 +342,8 @@ private:
         int mapId,
         MapLoadPurpose mapLoadPurpose,
         const MapLoadProgressPump &progressPump = {},
-        uint8_t doomfallDensity = 0);
+        uint8_t doomfallDensity = 0,
+        const MonsterRules *pMonsterRules = nullptr);
     void applyMergedContinentSettingsToSelectedMap(const Engine::AssetFileSystem &assetFileSystem);
     // An indoor map open to the sky with scene `sky: {weather}` (MM9's outdoor regions as BLVs): its weather profile
     // (weather.yml rules and this map's chances), as an outdoor map's; nothing for every other indoor map.
@@ -551,7 +555,7 @@ private:
         std::vector<std::string> &problems) const;
     bool contentModsTouch(const std::string &table) const;
     // Loads the tables the content mods contribute to, and only those (preflightContentMods).
-    bool loadContentModTables(const Engine::AssetFileSystem &assetFileSystem);
+    bool loadContentModTables(const Engine::AssetFileSystem &assetFileSystem, bool full = false);
     bool loadPlacedMonsterNames(const Engine::AssetFileSystem &assetFileSystem);
 
     // The decoration rows of the map loads (m_mapAssetLoadSharedCache), with the active ruleset's and the named mods'

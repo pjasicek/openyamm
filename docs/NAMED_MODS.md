@@ -96,7 +96,7 @@ Where they mount:
   active world, every world's `maps`, `events` and `textures`), in front of the root and **behind `--extra-mount`** (a
   map build played from its folder wins). Named mods work on development roots so that they can be tested
   headless; the loose layout still does not.
-- Android has no mods folder.
+- Android has no folder for format 1 mods.
 
 The choice is made once per start and kept: a world switch mounts the same mods again; a new game or a load keeps the
 mods of this start. Mounting at another time would change files under a running game and its loaded tables.
@@ -182,7 +182,9 @@ Scenarios play no mods unless they say so with a root key `mods`:
 The scenario runner mounts the mods first, for its own table loader, and the game's start then reads the same folder
 and keeps the same mounts; so a scenario's log names the mods twice.
 
-## Not built yet
+## Not built yet (format 1)
+
+Format 2 content mods, below, have `requires` and run on Android.
 
 - Switching mods without a restart.
 - `requires` (dependencies between mods) and mod versions compared with what a save was made with.
@@ -311,9 +313,11 @@ one is on.
 - **Saves** (save version 236; since 237 the mods are in the save's summary, so the Load screen reads them without
   the whole save, and the record at the save's end keeps the numbers). Each save records the gameplay content mods in their order, with version, API,
   save schema and a SHA-256 fingerprint of `mod.yml` and the files the mod's private folder serves (its PO
-  catalogues left out), and the numbers bound to their symbolic records (`ContentModSaveRecord`). A save loads only
-  with the same gameplay mods, at the same versions and bytes, in the same order (`contentModSaveMismatch`); the
-  refusal says what to install, switch on or off, or reorder, and the file is left as it is. Adding or removing a
+  catalogues left out), and the numbers bound to their symbolic records (`ContentModSaveRecord`). Version 238 adds
+  the owners of fixed records and active script flags, including player bits at the inn. It also stores each
+  visited map's local revisions and placement bindings. Gameplay mods must stay in
+  the same order. By default their versions and bytes must match. See [updating a mod](modding/README.md#updating-a-mod)
+  for author-approved upgrades. Adding or removing a
   content mod needs a new game until a migration exists. A translation add-on is no part of the record. The writer
   holds a save to the reader's limits before it writes (`saveDataWriteProblem`: the record as
   `contentModSaveRecordProblem` reads it, at most 256 mods, the file within 512 MiB) and writes beside the old file,
@@ -327,6 +331,15 @@ one is on.
   before content mods load as before while none is on. A save of another ruleset is refused when the mods that are
   on do not compose under it (`GameApplication::contentModLoadProblem`); a co-op guest's load is checked before it
   leaves its session.
+- **Continuing an older save.** Load Adventure shows the release changes and known map resets. Choose **Back up
+  and load** to keep an exact recovery copy under the same playthrough. Quickload and Continue send you to this
+  screen for approval. The next ordinary save uses the new versions. Maps are checked when entered. Rebuilt maps
+  may lose stored items and beacons. A release update alone never forces a refill. Recovery saves are listed last,
+  count towards archived mod retention, and stay until deleted. They cannot be overwritten. Load Adventure stays
+  available even when only recovery points remain. Restoring a release protects that playthrough's autosave and
+  newest remaining quicksave if they belong to different releases. Use **Find originals**
+  from the title menu to restore the saved releases and restart. You may need the original files if neither the
+  local archive nor the registry has them.
 - **Co-op** is refused while a gameplay content mod is on (`CoopSession::contentModsAllowCoop`): hosting and joining
   say which mod to switch off. A translation add-on does not count.
 - **A new map** (`maps: [{world, file, kind: new}]`): the mod ships `maps/<file>` and may ship its companions beside
@@ -353,7 +366,10 @@ one is on.
   until the map loads again. Caps: 100 million instructions per call, 32 MiB of growth and 64 queued effects per
   handler call. A mod writes only QBits, awards and autonotes it owns (its ranges, a required mod's, or
   `writes_qbits: [{qbit, reason}]`). The preflight (`checkContentModScripts`) and `oymap mod check` refuse a
-  literal write of another QBit. `aliases: {items: {seal: 14002}}` names numbers of the mod's own ranges for
+  literal write of another QBit. `replaces_events: [{map, event, reason, supersedes?, expect?}]` (`api` 1.1) lets
+  `mod.replaceEvent` take the place of an interaction event of a shipped map (feature `event_replacement: 1`,
+  [LUA.md](modding/LUA.md#replacing-an-event-of-a-shipped-map)). Two enabled mods that replace one event conflict
+  (`event_clash`) unless the later requires the earlier and names it in `supersedes`. `aliases: {items: {seal: 14002}}` names numbers of the mod's own ranges for
   `mod.item("seal")`, `mod.qbit`, `mod.npc` and `mod.ref`. Observers (`mod.on`): `map_enter` (its payload's
   `cause` is `new_game`, `travel` or `load`, feature `observers: 2`), `map_leave`, `monster_killed`,
   `dialogue_topic` and `time_of_day`. Typed questions `evt.AskQuestion` (feature `questions: 1`) and player bits
@@ -369,6 +385,9 @@ one is on.
   [Stock Lua calls](modding/LUA.md#stock-event-functions-in-a-mod) are available at revision 1 of
   `npc_dialogue` (owned NPCs and topic slots), `map_timers` (map load, registration and timer controls),
   `map_objects` (actor and chest flags on maps this mod adds) and `summons` (spawn by monster ID).
+  Revision 2 of `map_objects` adds `evt.DamageMonstersInBox` for traps on the mod's own maps, revision 3 an actor's
+  position and hostility. `party` 1 adds spell, ruleset, face and quest feedback calls, and `behaviors` 1 the
+  mod's own [actor behaviours](modding/MONSTERS.md#behaviours-the-mods-own-actor-scripts).
   Not built: an `item_picked` observer. `lua_api: {version: "1.0", features: {observers: 1}}` in `mod.yml` names
   the mod Lua API its scripts need (`version` of `game/events/ModLuaApi.yml`: same major, its minor or a later one;
   each feature at its revision or a later one); a game without it refuses the mod before it goes on. Without
@@ -397,7 +416,8 @@ one is on.
   entities, actors, chests (loot containers after the map's own chests, `MapAssetInfo::contentModFirstChest`, which
   the chest handlers' `evt.OpenChest` numbers follow) and ground items (taken once, by the key `mod:<mod>/<id>`)
   after every shipped overlay, so the map's own numbers do not move; its layout identity includes them, which
-  changes nothing for saves, since a save loads only with the same mods. A mod has one `maps` entry per file name, so
+  can change the event and actor bindings of other mods. Raise the local revision for incompatible changes.
+  A mod has one `maps` entry per file name, so
   all it adds to a map is in one operations file. `facing` is in degrees and takes negative ones (-90 is 270): a
   decoration, chest or entrance keeps it as the map's own decorations keep theirs, an actor turns to it. Additions
   are records of the map's scene file: a mod's new map without `<stem>.scene.yml` takes none, and a mod that adds to
@@ -462,7 +482,7 @@ one is on.
   file that does not parse is left out whole. The add-ons that are on reach the catalogues through
   `GameDataRepository::setContentModTranslations`, never the loader: they compose nothing and stay out of the save's
   content-mod record and fingerprint. Not yet: placed monster
-  names and boat destinations (their display sites no longer know the record), and a mod map's own script texts.
+  names and boat destinations (their display sites no longer know the record).
 - **Kill hooks**: `evt.GetHookContext()` of a monster-killed hook has `group`, the actor's group, indoors and
   outdoors, beside `actorIndex`, `monsterId` and `byParty`.
 - **Travel** (step 5): `transport_locations` appends destinations (map, days, arrival, weekdays, label), and
@@ -506,11 +526,13 @@ one is on.
   type takes its service from `house_rules.txt` (shops, guilds, training halls, boats, stables; a tavern when its
   `type_index` is not 0) must name a row of that type's section (`checkContentModHouses`).
 - **Bindings** (`bindings: [{kind, file}]`, kinds `actor_models`, `actor_sounds`, `relations`, `modifiers`, `shields`,
-  `decoration_models`, `indoor_decoration_models`, `item_models`, `sky`; one file per kind): the files are declared,
+  `behaviors`, `decoration_models`, `indoor_decoration_models`, `item_models`, `sky`; one file per kind): the files are declared,
   so the private folder serves them. A path inside one is resolved by `resolveContentModAssetPath`: `assets/...` is
   the mod's own file (`@mods/<id>/assets/...`), `engine/...` and `worlds/...` reuse a file of the game, anything else
   is refused. The sky reader takes `sky`, the monster readers take `actor_models`, `actor_sounds`, `relations`,
-  `modifiers` and `shields`, and the decoration models take `decoration_models` and `indoor_decoration_models`
+  `modifiers` and `shields`, the actor behaviour catalogue takes `behaviors`
+  (`ActorBehaviorCatalog::addContentMods`; checked by `contentModBehaviorProblems` in the preflight and `oymap mod
+  check`), and the decoration models take `decoration_models` and `indoor_decoration_models`
   (below), and the item table takes `item_models` ("Item art" below). `maw_items` and `maw_balance` are MAW's
   ("Rulesets (MAW)" below).
 - **Item art** (step 8): a mod's icons are its `assets/icons/<name>.png` (logical size = pixels) and
@@ -628,10 +650,10 @@ one is on.
   a mod that is on (save, go to the main menu, do it there): its files are read again as the party travels. An install, rollback or removal the game was closed in the middle of is told
   once when the page opens. A refusal is shown
   as the player's sentence from its code (`ContentModRefusal::code` and `args`, `ContentModProblemCode`, through
-  `tr()` in `game/ui/ModsPageText.cpp`); the log keeps the English `reason`. The Load screen lists a save's mods and
-  greys a save whose mods differ from those on, with the reason, and Restore mods beside Open Mods (below, "Releases
-  older saves need"). An update or a removal names the saves made with the installed version in its confirmation
-  first. A button at the header's right (under "No mods yet"
+  `tr()` in `game/ui/ModsPageText.cpp`). The log keeps the English `reason`. Load Adventure lists each save's mods
+  and offers **Review mods** for blocked saves. **Find originals** checks the archive and registry (below,
+  "Releases older saves need"). Before an update or removal, the confirmation lists saves made with the
+  installed version. A button at the header's right (under "No mods yet"
   when the folder is empty) opens the registry's website, https://mods.jasicek.net/; where the browser does not open,
   it shows the address.
 - **Browse** (the Mods page's second tab; `game/mods/ModRegistry*.cpp`, design and rules in

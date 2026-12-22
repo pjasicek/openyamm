@@ -3258,6 +3258,23 @@ TEST_CASE("world item pickup decision always accepts gold")
     CHECK(decision.goldAmount == 1);
 }
 
+TEST_CASE("corpse auto loot skips filtered items and leaves them for manual pickup")
+{
+    using namespace OpenYAMM::Game;
+    Party party;
+    party.seed(createRegressionPartySeed());
+    CorpseLootTestWorldRuntime world;
+    world.corpseView.items.push_back(makeTestCorpseItem(2000, 1, 1));
+    world.corpseView.items.back().item.rulesetFields.lootFiltered = 1;
+    world.corpseView.items.push_back(makeTestCorpseItem(2001, 1, 1));
+    CHECK(autoLootActiveCorpseView(world, party, nullptr, nullptr).lootedAny);
+    REQUIRE(world.corpseView.items.size() == 1);
+    CHECK(world.corpseView.items.front().item.objectDescriptionId == 2000);
+    world.activeCorpse = true;
+    CHECK_FALSE(autoLootActiveCorpseView(world, party, nullptr, nullptr).lootedAny);
+    CHECK(world.activeCorpse);
+}
+
 TEST_CASE("corpse auto loot tries members from active member before using cursor")
 {
     OpenYAMM::Game::Party party = {};

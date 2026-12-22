@@ -570,6 +570,8 @@ GameplayProjectileService::ProjectileSpawnResult GameplayProjectileService::spaw
         projectile.sourceKind = request.sourceKind;
         projectile.sourceId = request.sourceId;
         projectile.sourcePartyMemberIndex = request.sourcePartyMemberIndex;
+        projectile.sourceWeaponId = request.sourceWeaponId;
+        projectile.castSpellId = request.castSpellId;
     projectile.sourcePlayer =
         projectile.sourceKind == ProjectileState::SourceKind::Party ? m_spawningPlayer : LocalPlayer;
         projectile.sourcePlayer =
@@ -642,6 +644,8 @@ GameplayProjectileService::ProjectileSpawnResult GameplayProjectileService::spaw
     projectile.sourceKind = request.sourceKind;
     projectile.sourceId = request.sourceId;
     projectile.sourcePartyMemberIndex = request.sourcePartyMemberIndex;
+    projectile.sourceWeaponId = request.sourceWeaponId;
+    projectile.castSpellId = request.castSpellId;
     projectile.sourcePlayer =
         projectile.sourceKind == ProjectileState::SourceKind::Party ? m_spawningPlayer : LocalPlayer;
     projectile.sourceMonsterId = request.sourceMonsterId;
@@ -1292,6 +1296,8 @@ std::optional<GameplayProjectileService::ProjectileSpawnRequest> GameplayProject
     request.sourceKind = projectile.sourceKind;
     request.sourceId = projectile.sourceId;
     request.sourcePartyMemberIndex = projectile.sourcePartyMemberIndex;
+    request.sourceWeaponId = projectile.sourceWeaponId;
+    request.castSpellId = projectile.castSpellId;
     request.definition.objectDescriptionId = projectile.objectDescriptionId;
     request.definition.objectSpriteId = projectile.objectSpriteId;
     request.definition.objectSpriteFrameIndex = projectile.objectSpriteFrameIndex;
@@ -1393,6 +1399,8 @@ GameplayProjectileService::buildFalloutSpawnRequests(
         request.sourceKind = projectile.sourceKind;
         request.sourceId = projectile.sourceId;
         request.sourcePartyMemberIndex = projectile.sourcePartyMemberIndex;
+        request.sourceWeaponId = projectile.sourceWeaponId;
+        request.castSpellId = projectile.castSpellId;
         request.sourceMonsterId = projectile.sourceMonsterId;
         request.fromSummonedMonster = projectile.fromSummonedMonster;
         request.ability = projectile.ability;

@@ -47,6 +47,25 @@ std::optional<int> cellNumber(const std::vector<std::string> &row, size_t column
     return number;
 }
 
+int resolvePlacedMonsterName(const std::vector<std::vector<std::string>> &rows, std::string &displayName)
+{
+    const std::string wanted = lowerText(displayName);
+
+    for (const std::vector<std::string> &row : rows)
+    {
+        if (row.size() >= 2 && lowerText(row[1]) == wanted)
+        {
+            if (const std::optional<int> number = cellNumber(row, 0))
+            {
+                displayName = row[1];
+                return *number;
+            }
+        }
+    }
+
+    return 0;
+}
+
 const std::vector<std::string> *namedTableRow(
     const std::vector<std::vector<std::string>> &rows,
     const YAML::Node &value,

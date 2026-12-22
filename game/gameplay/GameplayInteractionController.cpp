@@ -804,12 +804,14 @@ bool giveTakenWorldItem(
         return true;
     }
 
+    InventoryItem pickedUp = removedItemState.item;
+    pickedUp.rulesetFields.lootFiltered = 0;
     const std::string itemName = worldItemDisplayName(removedItemState, runtime.itemTable());
 
     if (pickupDecision.destination == GameplayWorldItemPickupDestination::Inventory)
     {
         const std::optional<StoredPickup> stored =
-            storePickedUpItem(*pParty, removedItemState.item, runtime.itemTable());
+            storePickedUpItem(*pParty, pickedUp, runtime.itemTable());
 
         if (!stored)
         {
@@ -828,8 +830,8 @@ bool giveTakenWorldItem(
         return true;
     }
 
-    GameplayHeldItemController::setHeldInventoryItem(heldItem, removedItemState.item);
-    pParty->setHeldItemForQueries(removedItemState.item);
+    GameplayHeldItemController::setHeldInventoryItem(heldItem, pickedUp);
+    pParty->setHeldItemForQueries(pickedUp);
     GAMEPLAY_DEBUG_TRACE(
         "item_received destination=held source=world_item item_id="
         + std::to_string(removedItemState.item.objectDescriptionId)

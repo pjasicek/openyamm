@@ -4878,6 +4878,95 @@ constexpr char LuaScopeGlobal[] = "global";
 constexpr char LuaScopeCanShowTopic[] = "CanShowTopic";
 int LuaSessionRegistryKey = 0;
 
+// A single definition keeps native filter matching and the Lua snapshot in agreement.
+void gameplayFields(const ModGameplayEvent &hit, const std::string &map, int amount,
+    const auto &number, const auto &text, const auto &boolean)
+{
+    text("map", map.c_str());
+    if (hit.hook == ModHook::EventCompleted)
+    {
+        number("event", hit.event);
+        text("scope", hit.global ? "global" : "map");
+    }
+    else if (hit.hook == ModHook::EquipmentChanged)
+    {
+        number("member", hit.member);
+        number("slot", uint8_t(hit.slot));
+        number("previousItem", hit.previousItem);
+        number("item", hit.item);
+    }
+    else if (hit.hook == ModHook::SpellCast)
+    {
+        number("member", hit.member);
+        number("spellId", hit.spellId);
+    }
+    else
+    {
+        text("sourceKind", hit.byParty ? "member" : "monster");
+        text("targetKind", hit.byParty ? "monster" : "member");
+        number(hit.byParty ? "sourceMember" : "targetMember", hit.member);
+        number(hit.byParty ? "targetActor" : "sourceActor", hit.actor);
+        number(hit.byParty ? "targetMonster" : "sourceMonster", hit.monster);
+        text("attack", hit.spellId != 0 ? "spell" : hit.ranged ? "ranged" : "melee");
+        number("damageType", hit.damageType);
+        number("originalAmount", hit.originalAmount);
+        number("amount", amount);
+        if (hit.spellId)
+        {
+            number("spellId", hit.spellId);
+        }
+        if (hit.weaponItemId)
+        {
+            number("weaponItemId", hit.weaponItemId);
+        }
+        if (hit.critical)
+        {
+            boolean("critical", *hit.critical);
+        }
+        if (hit.hook == ModHook::DamageApplied)
+        {
+            number("hpBefore", hit.hpBefore);
+            number("hpAfter", hit.hpAfter);
+            number("hpLost", std::max<int64_t>(0, int64_t(hit.hpBefore) - hit.hpAfter));
+            boolean("killed", hit.killed);
+        }
+    }
+}
+
+struct GameplayFilter
+{
+    mutable bool disabled = false;
+    std::unordered_map<std::string, int64_t> numbers;
+    std::unordered_map<std::string, std::string> strings;
+
+    bool matches(const ModGameplayEvent &hit, const std::string &map) const
+    {
+        size_t remaining = numbers.size() + strings.size();
+        if (remaining == 0)
+        {
+            return true;
+        }
+        const auto number = [&](const char *pKey, int64_t value)
+        {
+            const auto it = numbers.find(pKey);
+            if (it != numbers.end() && it->second == value)
+            {
+                --remaining;
+            }
+        };
+        const auto text = [&](const char *pKey, const char *pValue)
+        {
+            const auto it = strings.find(pKey);
+            if (it != strings.end() && it->second == pValue)
+            {
+                --remaining;
+            }
+        };
+        gameplayFields(hit, map, hit.amount, number, text, number);
+        return remaining == 0;
+    }
+};
+
 struct LuaScopeProgram
 {
     std::unordered_map<uint16_t, int> handlers;
@@ -4897,6 +4986,8 @@ struct LuaScopeProgram
     std::vector<uint16_t> chestOpenHookEventIds;
     std::vector<uint16_t> inventoryOpenHookEventIds;
     std::vector<uint16_t> dialogueTopicHookEventIds;
+    std::array<std::vector<uint16_t>, ModHookNames.size()> modHooks;
+    std::unordered_map<uint16_t, GameplayFilter> filters;
 };
 
 struct LuaExecutionContext
@@ -4920,6 +5011,11 @@ struct LuaExecutionContext
     bool executingGlobalHandler = false;
     // evt.OpenChest of a chest that stays shut ended the handler, as the original's interpreter does: not an error.
     bool handlerEndedByScript = false;
+    // The error that ended it, so that another one after a mod's pcall is not taken for it.
+    std::string handlerEndError;
+    bool modHandlerFailed = false;
+    // The questions this handler asked so far.
+    uint32_t promptCount = 0;
 };
 
 }
@@ -5185,6 +5281,64 @@ int luaBeginEvent(lua_State *pLuaState)
     }
 
     return 0;
+}
+
+// evt._RunReplacedEvent(handler, step?): runs the handler a content mod's replacement took the place of
+// (__modapi.original) as the game's own code. What the mod queued before it stays, and the mod's ForPlayer choice is
+// back after it. Returns whether it asked the player something.
+int luaRunReplacedEvent(lua_State *pLuaState)
+{
+    LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
+    ModLuaSandbox *pSandbox = ModLuaSandbox::fromState(pLuaState);
+    luaL_checktype(pLuaState, 1, LUA_TFUNCTION);
+    lua_settop(pLuaState, 2);
+
+    if (pExecutionContext == nullptr || pSandbox == nullptr)
+    {
+        return 0;
+    }
+
+    bool failed = false;
+    bool asked = false;
+
+    // lua_error does not return: nothing with a destructor may live past this block.
+    {
+        const PartySelector selector = pExecutionContext->selector;
+        const bool preserveRuntimeOutputs = std::exchange(pExecutionContext->preserveRuntimeOutputsOnBegin, true);
+        const uint32_t promptCount = pExecutionContext->promptCount;
+        std::optional<std::string> pendingMessageText = pExecutionContext->pendingMessageText;
+        const EventRuntimeState *pState = pExecutionContext->pRuntimeState;
+        // The mod's messages are not the event's: its question still shows its text, and the other way round.
+        const size_t modMessageCount = pState != nullptr ? pState->messages.size() : 0u;
+        const size_t outerMessageCount = std::exchange(pExecutionContext->initialMessageCount, modMessageCount);
+        pSandbox->enterGameCode();
+        failed = lua_pcall(pLuaState, 1, 0, 0) != LUA_OK;
+        pSandbox->leaveGameCode();
+        pExecutionContext->pendingMessageText = std::move(pendingMessageText);
+        pExecutionContext->initialMessageCount = pState != nullptr && pState->messages.size() > modMessageCount
+            ? pState->messages.size() : outerMessageCount;
+        pExecutionContext->selector = selector;
+        pExecutionContext->preserveRuntimeOutputsOnBegin = preserveRuntimeOutputs;
+        const EventRuntimeState *pRuntimeState = pExecutionContext->pRuntimeState;
+        asked = pExecutionContext->promptCount != promptCount && pRuntimeState != nullptr
+            && pRuntimeState->pendingInputPrompt
+            && pRuntimeState->pendingInputPrompt->eventId == pExecutionContext->currentEventId;
+    }
+
+    if (failed)
+    {
+        return lua_error(pLuaState);
+    }
+
+    lua_pushboolean(pLuaState, asked);
+    return 1;
+}
+
+int luaPromptCount(lua_State *pLuaState)
+{
+    const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
+    lua_pushinteger(pLuaState, pExecutionContext != nullptr ? pExecutionContext->promptCount : 0);
+    return 1;
 }
 
 int luaBeginCanShowTopic(lua_State *pLuaState)
@@ -5892,6 +6046,51 @@ int luaWakeGroup(lua_State *pLuaState)
     return wakeMapActorsFromLua(pLuaState, true);
 }
 
+// One trap impact. Sample feet at impact time and leave any new spawns from death events out of this hit.
+int luaDamageMonstersInBox(lua_State *pLuaState)
+{
+    const lua_Integer group = luaL_checkinteger(pLuaState, 1);
+    luaL_argcheck(pLuaState, group >= 0 && group <= std::numeric_limits<uint32_t>::max(), 1, "invalid group");
+    const lua_Integer minX = luaL_checkinteger(pLuaState, 2);
+    const lua_Integer minY = luaL_checkinteger(pLuaState, 3);
+    const lua_Integer minZ = luaL_checkinteger(pLuaState, 4);
+    const lua_Integer maxX = luaL_checkinteger(pLuaState, 5);
+    const lua_Integer maxY = luaL_checkinteger(pLuaState, 6);
+    const lua_Integer maxZ = luaL_checkinteger(pLuaState, 7);
+    luaL_argcheck(pLuaState, maxX >= minX, 5, "maxX below minX");
+    luaL_argcheck(pLuaState, maxY >= minY, 6, "maxY below minY");
+    luaL_argcheck(pLuaState, maxZ >= minZ, 7, "maxZ below minZ");
+    const lua_Integer damage = luaL_checkinteger(pLuaState, 8);
+    luaL_argcheck(pLuaState, damage > 0 && damage <= 65535, 8, "damage must be 1 to 65535");
+
+    const LuaExecutionContext *pContext = executionContextFromLua(pLuaState);
+    // A hit can run damage and death hooks itself. Never replace a hook's live context or recurse through it.
+    if (pContext != nullptr && pContext->pRuntimeState != nullptr && pContext->pRuntimeState->activeHookContext)
+    {
+        return luaL_error(pLuaState, "DamageMonstersInBox cannot run inside a hook");
+    }
+
+    IGameplayWorldRuntime *pWorld = pContext != nullptr
+        ? dynamic_cast<IGameplayWorldRuntime *>(pContext->pSceneEventContext) : nullptr;
+    const size_t count = pWorld != nullptr ? pWorld->mapActorCount() : 0;
+    lua_Integer hits = 0;
+    for (size_t index = 0; index < count; ++index)
+    {
+        GameplayRuntimeActorState state = {};
+        if (pWorld->actorRuntimeState(index, state) && state.group == group && !state.isDead && !state.isInvisible
+            && state.preciseX >= minX && state.preciseX <= maxX
+            && state.preciseY >= minY && state.preciseY <= maxY
+            && state.preciseZ >= minZ && state.preciseZ <= maxZ
+            && pWorld->applyUnattributedPhysicalDamage(index, int(damage)))
+        {
+            ++hits;
+        }
+    }
+
+    lua_pushinteger(pLuaState, hits);
+    return 1;
+}
+
 int luaTurnActor(lua_State *pLuaState)
 {
     return turnMapActorsFromLua(pLuaState, false);
@@ -6376,6 +6575,10 @@ int luaSetGlobalVar(lua_State *pLuaState)
         const int32_t previousValue =
             previousIterator != pRuntimeState->namedGlobalVars.end() ? previousIterator->second : 0;
         pRuntimeState->namedGlobalVars[name] = value;
+        if (name.starts_with("mod_ending:"))
+        {
+            pRuntimeState->checkModEndings = true;
+        }
         traceNamedRuntimeValueChange(
             *pRuntimeState,
             "named_global_var_changed",
@@ -6489,6 +6692,52 @@ int luaClearHeldItem(lua_State *pLuaState)
     }
 
     return 0;
+}
+
+int luaGetGold(lua_State *pLuaState)
+{
+    const Party *pParty = readableParty(pLuaState);
+    lua_pushinteger(pLuaState, pParty != nullptr ? pParty->gold() : 0);
+    return 1;
+}
+
+int luaGetPlayerStat(lua_State *pLuaState)
+{
+    const Party *pParty = readableParty(pLuaState);
+    const lua_Integer slot = luaL_checkinteger(pLuaState, 1);
+    const std::string_view stat = luaL_checkstring(pLuaState, 2);
+    const std::string_view mode = luaL_checkstring(pLuaState, 3);
+    constexpr std::array<std::string_view, 7> Names = {
+        "might", "intellect", "personality", "endurance", "speed", "accuracy", "luck"};
+    const auto found = std::find(Names.begin(), Names.end(), stat);
+    if (pParty == nullptr || slot < 0 || size_t(slot) >= pParty->members().size() || found == Names.end()
+        || (mode != "base" && mode != "actual"))
+    {
+        return luaL_error(pLuaState, "GetPlayerStat requires a member slot, primary stat and base or actual");
+    }
+    const Character &member = pParty->members()[slot];
+    const uint32_t raw = uint32_t(EvtVariable::ActualMight) + uint32_t(found - Names.begin());
+    const int value = mode == "actual" ? readCharacterActualStatValue(member, raw, pParty)
+        : GameMechanics::resolveCharacterDisplayedBasePrimaryStat(member, raw, pParty->itemTable(),
+            pParty->standardItemEnchantTable(), pParty->specialItemEnchantTable());
+    lua_pushinteger(pLuaState, value);
+    return 1;
+}
+
+int luaEquippedSetCount(lua_State *pLuaState)
+{
+    const Party *pParty = readableParty(pLuaState);
+    const char *pOwner = luaL_checkstring(pLuaState, 1);
+    const lua_Integer slot = luaL_checkinteger(pLuaState, 2);
+    const std::string_view set = luaL_checkstring(pLuaState, 3);
+    if (pParty == nullptr || slot < 0 || size_t(slot) >= pParty->members().size() || set.empty()
+        || set.find_first_not_of("abcdefghijklmnopqrstuvwxyz_0123456789") != std::string_view::npos)
+    {
+        return luaL_error(pLuaState, "equippedSetCount requires a member slot and a local set_id");
+    }
+    const std::string id = std::string(pOwner) + ":set/" + std::string(set);
+    lua_pushinteger(pLuaState, pParty->equippedItemSetPieceCount(slot, id));
+    return 1;
 }
 
 int luaGetPartyMemberCount(lua_State *pLuaState)
@@ -6906,13 +7155,38 @@ int luaGetHookContext(lua_State *pLuaState)
             ? &*pRuntimeState->activeHookContext
             : nullptr;
 
-    lua_newtable(pLuaState);
-
     if (pContext == nullptr)
     {
+        lua_newtable(pLuaState);
         return 1;
     }
 
+    if (pContext->kind == EventRuntimeHookKind::ModGameplay)
+    {
+        const ModGameplayEvent &hit = pContext->gameplay;
+        const bool damage = hit.hook == ModHook::Damage || hit.hook == ModHook::DamageApplied;
+        lua_createtable(pLuaState, 0, damage ? 18 : 5);
+        const auto number = [pLuaState](const char *pName, int64_t value)
+        {
+            lua_pushinteger(pLuaState, value);
+            lua_setfield(pLuaState, -2, pName);
+        };
+        const auto text = [pLuaState](const char *pName, const char *pValue)
+        {
+            lua_pushstring(pLuaState, pValue);
+            lua_setfield(pLuaState, -2, pName);
+        };
+        const auto boolean = [pLuaState](const char *pName, bool value)
+        {
+            lua_pushboolean(pLuaState, value);
+            lua_setfield(pLuaState, -2, pName);
+        };
+        gameplayFields(hit, pRuntimeState->mapFileName, pContext->damageOverride.value_or(hit.amount),
+            number, text, boolean);
+        return 1;
+    }
+
+    lua_newtable(pLuaState);
     lua_pushinteger(pLuaState, static_cast<int>(pContext->kind));
     lua_setfield(pLuaState, -2, "kind");
     lua_pushinteger(pLuaState, pContext->npcId);
@@ -9558,6 +9832,17 @@ void tracePendingInputPromptCreated(
         + " message_count=" + std::to_string(runtimeState.messages.size()));
 }
 
+void setPendingInputPrompt(lua_State *pLuaState, EventRuntimeState &runtimeState,
+    EventRuntimeState::PendingInputPrompt prompt)
+{
+    runtimeState.pendingInputPrompt = std::move(prompt);
+
+    if (LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState))
+    {
+        ++pExecutionContext->promptCount;
+    }
+}
+
 int luaAskQuestion(lua_State *pLuaState)
 {
     EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
@@ -9628,7 +9913,7 @@ int luaAskQuestion(lua_State *pLuaState)
     }
 
     tracePendingInputPromptCreated(*pRuntimeState, prompt, "AskQuestion");
-    pRuntimeState->pendingInputPrompt = std::move(prompt);
+    setPendingInputPrompt(pLuaState, *pRuntimeState, std::move(prompt));
     return 0;
 }
 
@@ -9722,7 +10007,7 @@ int pushAnswerStepsPrompt(lua_State *pLuaState, EventRuntimeState::PendingInputP
     }
 
     tracePendingInputPromptCreated(*pRuntimeState, prompt, pName);
-    pRuntimeState->pendingInputPrompt = std::move(prompt);
+    setPendingInputPrompt(pLuaState, *pRuntimeState, std::move(prompt));
     return 0;
 }
 
@@ -9748,7 +10033,7 @@ int luaPressAnyKey(lua_State *pLuaState)
     prompt.eventId = static_cast<uint16_t>(luaL_checkinteger(pLuaState, 1));
     prompt.continueStep = static_cast<uint8_t>(luaL_checkinteger(pLuaState, 2));
     appendPendingMessageText(pLuaState, *pRuntimeState);
-    pRuntimeState->pendingInputPrompt = std::move(prompt);
+    setPendingInputPrompt(pLuaState, *pRuntimeState, std::move(prompt));
     return 0;
 }
 
@@ -10489,7 +10774,8 @@ int luaOpenChest(lua_State *pLuaState)
         && !pExecutionContext->pSceneEventContext->scriptedChestOpens(chestId))
     {
         pExecutionContext->handlerEndedByScript = true;
-        return luaL_error(pLuaState, "chest %d stays shut", static_cast<int>(chestId));
+        pExecutionContext->handlerEndError = "chest " + std::to_string(chestId) + " stays shut";
+        return luaL_error(pLuaState, "%s", pExecutionContext->handlerEndError.c_str());
     }
 
     return 0;
@@ -11654,7 +11940,7 @@ int luaQuestion(lua_State *pLuaState)
         : 0;
     prompt.continueStep = 0;
     prompt.text = localizedEventText(pLuaState, luaL_checkstring(pLuaState, 1));
-    pRuntimeState->pendingInputPrompt = std::move(prompt);
+    setPendingInputPrompt(pLuaState, *pRuntimeState, std::move(prompt));
     return 0;
 }
 
@@ -11732,6 +12018,8 @@ void registerEventBindings(LuaSessionCache &session)
 
     registerLuaFunction(pLuaState, "_BeginEvent", luaBeginEvent);
     registerLuaFunction(pLuaState, "_BeginCanShowTopic", luaBeginCanShowTopic);
+    registerLuaFunction(pLuaState, "_RunReplacedEvent", luaRunReplacedEvent);
+    registerLuaFunction(pLuaState, "_PromptCount", luaPromptCount);
     registerLuaFunction(pLuaState, "Debug", luaDebugPrint);
     registerLuaFunction(pLuaState, "_RandomJump", luaRandomJump);
     registerLuaFunction(pLuaState, "RandomBetween", luaRandomBetween);
@@ -11782,6 +12070,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "TurnGroup", luaTurnGroup);
     registerLuaFunction(pLuaState, "WakeActor", luaWakeActor);
     registerLuaFunction(pLuaState, "WakeGroup", luaWakeGroup);
+    registerLuaFunction(pLuaState, "DamageMonstersInBox", luaDamageMonstersInBox);
     registerLuaFunction(pLuaState, "LineOfSight", luaLineOfSight);
     registerLuaFunction(pLuaState, "ActorSeesParty", luaActorSeesParty);
     registerLuaFunction(pLuaState, "SetActorBehavior", luaSetActorBehavior);
@@ -11805,6 +12094,9 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "GetHeldItemId", luaGetHeldItemId);
     registerLuaFunction(pLuaState, "SetHeldItem", luaSetHeldItem);
     registerLuaFunction(pLuaState, "ClearHeldItem", luaClearHeldItem);
+    registerLuaFunction(pLuaState, "GetGold", luaGetGold);
+    registerLuaFunction(pLuaState, "GetPlayerStat", luaGetPlayerStat);
+    registerLuaFunction(pLuaState, "EquippedSetCount", luaEquippedSetCount);
     registerLuaFunction(pLuaState, "GetPartyMemberCount", luaGetPartyMemberCount);
     registerLuaFunction(pLuaState, "GetCurrentPlayerIndex", luaGetCurrentPlayerIndex);
     registerLuaFunction(pLuaState, "GetPartyMemberPortraitId", luaGetPartyMemberPortraitId);
@@ -12185,9 +12477,11 @@ LuaScopeProgram buildScopeProgram(
             session.pModSandbox = std::make_unique<ModLuaSandbox>(session.lua);
             LuaSessionCache *pSession = &session;
             session.pModSandbox->setHandlerEndedCheck(
-                [pSession]()
+                [pSession](std::string_view message)
                 {
-                    return pSession->pExecutionContext != nullptr && pSession->pExecutionContext->handlerEndedByScript;
+                    const LuaExecutionContext *pContext = pSession->pExecutionContext;
+                    return pContext != nullptr && pContext->handlerEndedByScript
+                        && message.ends_with(pContext->handlerEndError);
                 });
         }
 
@@ -12222,6 +12516,41 @@ LuaScopeProgram buildScopeProgram(
     scopeProgram.monsterDamageHookEventIds = readMetaEventIdArray(session.lua, scopeName, "monsterDamageHooks");
     scopeProgram.chestOpenHookEventIds = readMetaEventIdArray(session.lua, scopeName, "chestOpenHooks");
     scopeProgram.inventoryOpenHookEventIds = readMetaEventIdArray(session.lua, scopeName, "inventoryOpenHooks");
+    for (size_t i = 0; i < ModHookNames.size(); ++i)
+    {
+        if (!program.observes(ModHook(i)))
+        {
+            continue;
+        }
+        scopeProgram.modHooks[i] = readMetaEventIdArray(session.lua, scopeName, ModHookNames[i]);
+        lua_State *pState = session.lua.state();
+        lua_getglobal(pState, "evt");
+        lua_getfield(pState, -1, "meta");
+        lua_getfield(pState, -1, scopeName == LuaScopeGlobal ? LuaScopeGlobal : LuaScopeMap);
+        lua_getfield(pState, -1, "gameplayFilters");
+        for (uint16_t id : scopeProgram.modHooks[i])
+        {
+            lua_geti(pState, -1, id);
+            GameplayFilter &filter = scopeProgram.filters[id];
+            lua_pushnil(pState);
+            while (lua_next(pState, -2))
+            {
+                const char *pName = lua_tostring(pState, -2);
+                if (lua_type(pState, -1) == LUA_TSTRING)
+                {
+                    filter.strings[pName] = lua_tostring(pState, -1);
+                }
+                else
+                {
+                    filter.numbers[pName] = lua_isboolean(pState, -1)
+                        ? lua_toboolean(pState, -1) : lua_tointeger(pState, -1);
+                }
+                lua_pop(pState, 1);
+            }
+            lua_pop(pState, 1);
+        }
+        lua_pop(pState, 4);
+    }
     scopeProgram.dialogueTopicHookEventIds = readMetaEventIdArray(session.lua, scopeName, "dialogueTopicHooks");
 
     return scopeProgram;
@@ -12355,11 +12684,22 @@ bool invokeLuaHandler(
         session.pModSandbox->enterGameCode();
     }
 
+    // A volley may invoke many handlers. Never reset a nested call's shared instruction count.
+    const bool gameplayCallback = !pOuterExecutionContext && pAwardState && pAwardState->activeHookContext
+        && pAwardState->activeHookContext->kind == EventRuntimeHookKind::ModGameplay;
+    if (gameplayCallback)
+    {
+        session.lua.setInstructionBudget(20000);
+    }
     const bool ok = session.lua.call(continueStep ? 1 : 0, pBooleanResult != nullptr ? 1 : 0, errorMessage);
+    if (gameplayCallback)
+    {
+        session.lua.setInstructionBudget(Engine::LuaStateOwner::EventInstructionBudget);
+    }
 
     if (session.pModSandbox != nullptr)
     {
-        session.pModSandbox->leaveGameCode();
+        executionContext.modHandlerFailed = !session.pModSandbox->leaveGameCode();
     }
 
     session.pExecutionContext = pOuterExecutionContext;
@@ -12367,7 +12707,7 @@ bool invokeLuaHandler(
 
     if (!ok && executionContext.handlerEndedByScript)
     {
-        executionContext.handlerEndedByScript = false;
+        // Preserve the chest refusal for the world without signalling completion to observers.
         return true;
     }
 
@@ -12398,6 +12738,21 @@ bool invokeLuaHandler(
 
     return true;
 }
+}
+
+void IGameplayWorldRuntime::configureModHooks(const std::optional<ScriptedEventProgram> &local,
+    const std::optional<ScriptedEventProgram> &global, Party &party, EventRuntime &runtime)
+{
+    for (size_t i = 0; i < m_modHooks.size(); ++i)
+    {
+        m_modHooks[i] = (local && local->observes(ModHook(i))) || (global && global->observes(ModHook(i)));
+    }
+    // Build the scene's Lua session during loading, before the first hit or burst of projectiles.
+    if (observesDamage())
+    {
+        ensureLuaSession(runtime, local, global);
+    }
+    party.observeEquipment(observes(ModHook::EquipmentChanged));
 }
 
 bool EventRuntimeState::hasFacetInvisibleOverride(uint32_t faceId) const
@@ -12445,6 +12800,7 @@ bool EventRuntimeState::hasFacetInvisibleOverride(uint32_t faceId) const
 void clearTransientEventRuntimeState(EventRuntimeState &runtimeState)
 {
     runtimeState.actorHostilityRequests.clear();
+    runtimeState.pendingModEvents.clear();
     runtimeState.actorGroupHostilityRequests.clear();
     runtimeState.dialogueState = {};
     runtimeState.activeDecorationContext.reset();
@@ -12485,6 +12841,7 @@ void keepTransientEventRuntimeState(EventRuntimeState &runtimeState, const Event
 {
     // The fields clearTransientEventRuntimeState clears, one for one.
     runtimeState.actorHostilityRequests = source.actorHostilityRequests;
+    runtimeState.pendingModEvents = source.pendingModEvents;
     runtimeState.actorGroupHostilityRequests = source.actorGroupHostilityRequests;
     runtimeState.dialogueState = source.dialogueState;
     runtimeState.activeDecorationContext = source.activeDecorationContext;
@@ -12525,6 +12882,7 @@ void swapTransientEventRuntimeState(EventRuntimeState &first, EventRuntimeState 
 {
     // The fields clearTransientEventRuntimeState clears, one for one.
     std::swap(first.actorHostilityRequests, second.actorHostilityRequests);
+    std::swap(first.pendingModEvents, second.pendingModEvents);
     std::swap(first.actorGroupHostilityRequests, second.actorGroupHostilityRequests);
     std::swap(first.dialogueState, second.dialogueState);
     std::swap(first.activeDecorationContext, second.activeDecorationContext);
@@ -12996,6 +13354,29 @@ void executeOpenedChestHooks(
     runtimeState.activeHookContext = previousHookContext;
 }
 
+void notifyEventCompleted(const EventRuntime &runtime, const std::optional<ScriptedEventProgram> &local,
+    const std::optional<ScriptedEventProgram> &global, uint16_t id, bool globalScope, LuaExecutionContext &execution)
+{
+    if (!(local && local->observes(ModHook::EventCompleted)) && !(global && global->observes(ModHook::EventCompleted)))
+    {
+        return;
+    }
+    EventRuntimeState &state = *execution.pRuntimeState;
+    if (execution.modHandlerFailed || execution.handlerEndedByScript || state.pendingInputPrompt
+        || (id >= ModLuaObserverEventFirst && id <= ModLuaObserverEventLast))
+    {
+        return;
+    }
+    auto outer = std::move(state.activeHookContext);
+    auto &context = state.activeHookContext.emplace();
+    context.kind = EventRuntimeHookKind::ModGameplay;
+    context.gameplay.hook = ModHook::EventCompleted;
+    context.gameplay.event = id;
+    context.gameplay.global = globalScope;
+    runtime.executeHooks(local, global, context.kind, state, execution.pParty, execution.pSceneEventContext);
+    state.activeHookContext = std::move(outer);
+}
+
 bool EventRuntime::executeEventById(
     const std::optional<ScriptedEventProgram> &localProgram,
     const std::optional<ScriptedEventProgram> &globalProgram,
@@ -13044,6 +13425,8 @@ bool EventRuntime::executeEventById(
 
         if (invoked)
         {
+            notifyEventCompleted(*this, localProgram, globalProgram, eventId,
+                executionContext.executingGlobalHandler, executionContext);
             executeOpenedChestHooks(
                 *this,
                 localProgram,
@@ -13083,6 +13466,8 @@ bool EventRuntime::executeEventById(
 
         if (invoked)
         {
+            notifyEventCompleted(*this, localProgram, globalProgram, eventId,
+                executionContext.executingGlobalHandler, executionContext);
             executeOpenedChestHooks(
                 *this,
                 localProgram,
@@ -13148,7 +13533,12 @@ bool EventRuntime::executeNpcTopicEventById(
 
         if (localIterator != m_luaSessionCache->localScope.handlers.end())
         {
-            return invokeLuaHandler(*this, localIterator->second, executionContext, continueStep);
+            const bool invoked = invokeLuaHandler(*this, localIterator->second, executionContext, continueStep);
+            if (invoked)
+            {
+                notifyEventCompleted(*this, localProgram, globalProgram, eventId, false, executionContext);
+            }
+            return invoked;
         }
 
         if (localProgram && localProgram->isHintOnlyEvent(eventId))
@@ -13193,6 +13583,8 @@ bool EventRuntime::executeNpcTopicEventById(
 
         if (executed)
         {
+            notifyEventCompleted(*this, localProgram, globalProgram, eventId,
+                executionContext.executingGlobalHandler, executionContext);
             runTopicObservers();
         }
 
@@ -13207,6 +13599,8 @@ bool EventRuntime::executeNpcTopicEventById(
 
         if (executed)
         {
+            notifyEventCompleted(*this, localProgram, globalProgram, eventId,
+                executionContext.executingGlobalHandler, executionContext);
             runTopicObservers();
         }
 
@@ -13270,10 +13664,13 @@ bool EventRuntime::canShowTopic(
 
 const std::vector<uint16_t> &hookEventIdsForKind(
     const LuaScopeProgram &scopeProgram,
-    EventRuntimeHookKind kind)
+    EventRuntimeHookKind kind,
+    const EventRuntimeState *pState)
 {
     switch (kind)
     {
+        case EventRuntimeHookKind::ModGameplay:
+            return scopeProgram.modHooks[size_t(pState->activeHookContext->gameplay.hook)];
         case EventRuntimeHookKind::NpcEnter:
             return scopeProgram.npcEnterHookEventIds;
         case EventRuntimeHookKind::NpcExit:
@@ -13313,8 +13710,22 @@ bool executeHookScope(
 {
     bool executedAny = false;
 
-    for (uint16_t eventId : hookEventIdsForKind(scopeProgram, kind))
+    EventRuntimeState *pState = executionContext.pRuntimeState;
+    for (uint16_t eventId : hookEventIdsForKind(scopeProgram, kind, pState))
     {
+        if (kind == EventRuntimeHookKind::ModGameplay)
+        {
+            const auto &context = *pState->activeHookContext;
+            if (context.damageOverride == 0)
+            {
+                break;
+            }
+            const GameplayFilter &filter = scopeProgram.filters.at(eventId);
+            if (filter.disabled || !filter.matches(context.gameplay, pState->mapFileName))
+            {
+                continue;
+            }
+        }
         const auto iterator = scopeProgram.handlers.find(eventId);
 
         if (iterator == scopeProgram.handlers.end())
@@ -13324,10 +13735,12 @@ bool executeHookScope(
 
         executionContext.currentEventId = eventId;
 
-        if (invokeLuaHandler(eventRuntime, iterator->second, executionContext))
+        const bool ok = invokeLuaHandler(eventRuntime, iterator->second, executionContext);
+        if (kind == EventRuntimeHookKind::ModGameplay && (!ok || executionContext.modHandlerFailed))
         {
-            executedAny = true;
+            scopeProgram.filters.at(eventId).disabled = true;
         }
+        executedAny |= ok;
     }
 
     return executedAny;
@@ -13366,6 +13779,15 @@ bool EventRuntime::executeHooks(
     if (!runtimeState.activeHookContext)
     {
         return false;
+    }
+
+    if (kind == EventRuntimeHookKind::ModGameplay)
+    {
+        const ModHook hook = runtimeState.activeHookContext->gameplay.hook;
+        if (!(localProgram && localProgram->observes(hook)) && !(globalProgram && globalProgram->observes(hook)))
+        {
+            return false;
+        }
     }
 
     if (!scriptedProgramHasHook(localProgram, kind) && !scriptedProgramHasHook(globalProgram, kind))

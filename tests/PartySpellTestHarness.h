@@ -999,7 +999,8 @@ public:
 
     bool applyPartyAttackMeleeDamage(size_t actorIndex, int damage, const Game::GameplayWorldPoint &source,
         Game::ShieldAttackTier shieldTier, const Game::ShieldHitModifiers &shieldModifiers = {},
-        bool critical = false, bool hitReaction = true, uint32_t weaponItemId = 0) override
+        bool critical = false, bool hitReaction = true, uint32_t weaponItemId = 0,
+        const OpenYAMM::Game::PartyDamageSource & = {}) override
     {
         (void)weaponItemId;
         (void)actorIndex;

@@ -12511,10 +12511,13 @@ TEST_CASE("Xeen round 10: a named arrival inside a model's shell is warned of at
     CHECK(warned("[41, 41]", "oymap_round10_arrival_in") == 1);
 }
 
-TEST_CASE("W-10 (Kore): outdoor actors rest (`dormant`), stand `height` over the ground and walk a `patrol`")
+TEST_CASE("outdoor actors take a staged name, rest (`dormant`), stand `height` over the ground and walk a `patrol`")
 {
     const std::filesystem::path root = std::filesystem::temp_directory_path() / "oymap_outdoor_actor_words";
     std::filesystem::create_directories(root / "engine" / "data_tables");
+    const std::filesystem::path mount = root / "mount";
+    std::filesystem::create_directories(mount / "engine" / "data_tables" / "english");
+    std::ofstream(mount / "engine" / "data_tables" / "english" / "place_mon.txt") << "#\tName\n2001\tAbbot Corvin\n";
     std::vector<std::string> monster(20, "0");
     monster[0] = "7";
     monster[1] = "Robber";
@@ -12530,6 +12533,7 @@ TEST_CASE("W-10 (Kore): outdoor actors rest (`dormant`), stand `height` over the
     std::ofstream(root / "engine" / "data_tables" / "monster_data.txt") << "#\tName\n" << monsterLine << "\n";
     std::ofstream(root / "engine" / "data_tables" / "monster_descriptors.txt") << "#\tName\n7\tRobber\t160\t40\n";
 
+    std::vector<std::string> warnings;
     const auto raised = [&](const std::string &actor, std::vector<ProjectIssue> &issues, LoweredOutdoorMap &lowered)
     {
         const Project project = buildingProject("      - {building: building:home, at: [40, 40], facing: s}\n",
@@ -12537,17 +12541,17 @@ TEST_CASE("W-10 (Kore): outdoor actors rest (`dormant`), stand `height` over the
         std::vector<ProjectIssue> lowering;
         REQUIRE(lowerOutdoorProject(project, lowered, lowering));
         OutdoorThings things;
-        std::vector<std::string> warnings;
         IdsLock ids;
         OutdoorEventWords words(project, {}, ids, issues);
-        raiseOutdoorThings(project, lowered, root, ids, words, things, issues, warnings);
+        raiseOutdoorThings(project, lowered, root, ids, words, things, issues, warnings, mount);
         return things;
     };
 
     std::vector<ProjectIssue> issues;
     LoweredOutdoorMap lowered;
-    const OutdoorThings things = raised("  - {monster: Robber, at: [50, 50], group: 4, dormant: true}\n"
-        "  - {monster: Robber, at: [60, 50], height: 300}\n"
+    const OutdoorThings things = raised(
+        "  - {monster: Robber, name: abbot corvin, at: [50, 50], group: 4, dormant: true}\n"
+        "  - {monster: Robber, name: Missing Name, at: [60, 50], height: 300}\n"
         "  - {monster: Robber, at: [70, 50], height: 100, patrol: [[70, 50], [80, 50], [80, 60]]}\n",
         issues, lowered);
     INFO(issues.size());
@@ -12562,7 +12566,15 @@ TEST_CASE("W-10 (Kore): outdoor actors rest (`dormant`), stand `height` over the
 
     // The scene holds them as the game reads them: dormant, patrol waypoints [x, y, z], the raised z.
     const YAML::Node resting = outdoorSceneActorNode(things.actors[0], 0);
+    const YAML::Node raisedActor = outdoorSceneActorNode(things.actors[1], 1);
     const YAML::Node walking = outdoorSceneActorNode(things.actors[2], 2);
+    CHECK_EQ(resting["name"].Scalar(), "Abbot Corvin");
+    CHECK_EQ(resting["unique_name_index"].as<int>(), 2001);
+    CHECK_EQ(raisedActor["name"].Scalar(), "Missing Name");
+    CHECK_EQ(raisedActor["unique_name_index"].as<int>(), 0);
+    CHECK(anyWarning(warnings, "actors[1].name: \"Missing Name\""));
+    CHECK(walking["name"].Scalar().empty());
+    CHECK_EQ(walking["unique_name_index"].as<int>(), 0);
     CHECK(resting["dormant"].as<bool>(false));
     CHECK_FALSE(resting["patrol"].IsDefined());
     CHECK_EQ(resting["group"].as<int>(), 4);

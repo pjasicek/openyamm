@@ -7188,6 +7188,7 @@ private:
 
         const std::vector<std::vector<std::string>> monsterRows = tableRows(monsterText);
         const std::vector<std::vector<std::string>> descriptorRows = tableRows(descriptorText);
+        std::optional<std::vector<std::vector<std::string>>> uniqueNameRows;
 
         for (size_t index = 0; index < actors.size(); ++index)
         {
@@ -7255,6 +7256,26 @@ private:
                 add(m_path + ".monster", "the monster tables give " + actor.monster + " no hit points, height or "
                     "radius (monster_data.txt, monster_descriptors.txt row " + std::to_string(actor.monsterId) + ")");
                 continue;
+            }
+
+            if (const YAML::Node name = childOf(node, "name"); name.IsDefined())
+            {
+                if (!uniqueNameRows)
+                {
+                    std::string text;
+                    readWorldTable(m_assetRoot, m_lowered.world, "english/place_mon.txt", "place_mon", text,
+                        m_mountRoot);
+                    uniqueNameRows = parseTableRows(text);
+                }
+
+                actor.displayName = name.Scalar();
+                actor.uniqueNameIndex = resolvePlacedMonsterName(*uniqueNameRows, actor.displayName);
+                if (actor.uniqueNameIndex == 0)
+                {
+                    m_warnings.push_back(m_path + ".name: \"" + actor.displayName + "\" has no row in "
+                        "english/place_mon.txt. The living actor keeps its usual name. For a mod, add a "
+                        "placed_monster_names row and build with the staged --mount.");
+                }
             }
 
             if (const YAML::Node carries = childOf(node, "carries"); carries.IsDefined())

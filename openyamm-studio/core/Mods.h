@@ -136,6 +136,7 @@ struct ModCheckRequest
     // network); empty: not compared. Its ranges and map numbers of other mods that the mod's own overlap are warnings;
     // a missing or unreadable list is a note, never a problem.
     std::filesystem::path allocations;
+    std::filesystem::path against;
 };
 
 // The registry's allocation list (https://mods.jasicek.net/allocations.json, format 1, written by the registry's

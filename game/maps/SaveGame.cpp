@@ -1,4 +1,6 @@
 #include "game/maps/SaveGame.h"
+#include "game/SpriteObjectDefs.h"
+#include "engine/update/Sha256.h"
 
 #include "game/events/EventRuntime.h"
 #include "game/events/EvtEnums.h"
@@ -13,6 +15,7 @@
 #include <array>
 #include <bitset>
 #include <cctype>
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -31,7 +34,9 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 237;
+constexpr uint32_t SaveVersion = 239;
+constexpr uint32_t SaveVersionProjectileAttribution = 239;
+constexpr uint32_t SaveVersionModState = 238;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -5502,6 +5507,8 @@ void writeValue(BinaryWriter &writer, const GameplayProjectileService::Projectil
     writeValue(writer, value.sourceKind);
     writeValue(writer, value.sourceId);
     writeValue(writer, value.sourcePartyMemberIndex);
+    writeValue(writer, value.sourceWeaponId);
+    writeValue(writer, value.castSpellId);
     writeValue(writer, value.sourceMonsterId);
     writeValue(writer, value.fromSummonedMonster);
     writeValue(writer, value.ability);
@@ -5616,6 +5623,8 @@ bool readValue(BinaryReader &reader, GameplayProjectileService::ProjectileState 
         && readValue(reader, value.sourceKind)
         && readValue(reader, value.sourceId)
         && readValue(reader, value.sourcePartyMemberIndex)
+        && (reader.version() < SaveVersionProjectileAttribution
+            || (readValue(reader, value.sourceWeaponId) && readValue(reader, value.castSpellId)))
         && readValue(reader, value.sourceMonsterId)
         && readValue(reader, value.fromSummonedMonster)
         && readValue(reader, value.ability)
@@ -6223,42 +6232,76 @@ bool readSummaryFields(BinaryReader &reader, GameSaveSummary &value)
     return reader.version() < SaveVersionSummaryContentMods || readSavedContentMods(reader, value.contentMods);
 }
 
-// The content mods a save was made with (ContentModSaveRecord); read back only when it is one this game writes. From
-// version 237 the mods are in the summary and only the bound numbers are here.
-void writeContentModRecord(BinaryWriter &writer, const ContentModSaveRecord &record)
+void writeBindings(BinaryWriter &writer, const std::vector<ContentIdAssignment> &entries)
 {
-    writeValue(writer, static_cast<uint32_t>(record.assignments.size()));
-
-    for (const ContentIdAssignment &assignment : record.assignments)
+    writeValue(writer, uint32_t(entries.size()));
+    for (const ContentIdAssignment &entry : entries)
     {
-        writeValue(writer, assignment.domain);
-        writeValue(writer, assignment.key);
-        writeValue(writer, assignment.id);
+        writeValue(writer, entry.domain);
+        writeValue(writer, entry.key);
+        writeValue(writer, entry.id);
     }
 }
 
-// `record.mods` holds the summary's mods already in saves from version 237; older ones keep them here.
-bool readContentModRecord(BinaryReader &reader, ContentModSaveRecord &record)
+bool readBindings(BinaryReader &reader, std::vector<ContentIdAssignment> &entries)
 {
-    if (reader.version() < SaveVersionSummaryContentMods && !readSavedContentMods(reader, record.mods))
+    uint32_t count = 0;
+    if (!readValue(reader, count) || count > SavedContentIdAssignmentLimit
+        || count > reader.remainingBytes() / (3 * sizeof(uint32_t)))
     {
         return false;
     }
+    entries.resize(count);
+    for (ContentIdAssignment &entry : entries)
+    {
+        if (!readValue(reader, entry.domain) || !readValue(reader, entry.key) || !readValue(reader, entry.id))
+        {
+            return false;
+        }
+    }
+    return true;
+}
 
-    uint32_t assignmentCount = 0;
+// The mod-only tail follows the snapshots in sorted key order, including each instance independently.
+// The keys and counts are already in the save. Co-op's standalone snapshot sections stay unchanged.
+template<typename Save, typename Visit>
+bool visitModMapStates(Save &save, Visit visit)
+{
+    const auto visitMaps = [&](auto &states)
+    {
+        std::vector<std::string> keys;
+        for (const auto &[key, state] : states)
+        {
+            keys.push_back(key);
+        }
+        std::ranges::sort(keys);
+        for (const std::string &key : keys)
+        {
+            if (!visit(states.at(key)))
+            {
+                return false;
+            }
+        }
+        return true;
+    };
+    return visit(save.outdoorWorld) && visitMaps(save.outdoorWorldStates)
+        && visit(save.indoorScene) && visitMaps(save.indoorSceneStates);
+}
 
-    if (!readValue(reader, assignmentCount) || assignmentCount > SavedContentIdAssignmentLimit
-        || !canReadSerializedElementCount(reader, assignmentCount))
+bool readContentModRecord(BinaryReader &reader, GameSaveData &save)
+{
+    ContentModSaveRecord &record = save.contentMods;
+    if ((reader.version() < SaveVersionSummaryContentMods && !readSavedContentMods(reader, record.mods))
+        || !readBindings(reader, record.assignments))
     {
         return false;
     }
-
-    record.assignments.resize(assignmentCount);
-
-    for (ContentIdAssignment &assignment : record.assignments)
+    if (reader.version() >= SaveVersionModState && !record.mods.empty())
     {
-        if (!readValue(reader, assignment.domain) || !readValue(reader, assignment.key)
-            || !readValue(reader, assignment.id))
+        if (!readBindings(reader, record.owners) || !visitModMapStates(save, [&](auto &state)
+            {
+                return readValue(reader, state.modRevision) && readValue(reader, state.modPlacements);
+            }))
         {
             return false;
         }
@@ -6319,7 +6362,17 @@ void writeValue(BinaryWriter &writer, const GameSaveData &value)
 
     writeValue(writer, value.playthroughTimeline);
     writeValue(writer, value.mapInstanceId);
-    writeContentModRecord(writer, value.contentMods);
+    writeBindings(writer, value.contentMods.assignments);
+    if (!value.contentMods.mods.empty())
+    {
+        writeBindings(writer, value.contentMods.owners);
+        visitModMapStates(value, [&](const auto &state)
+            {
+                writeValue(writer, state.modRevision);
+                writeValue(writer, state.modPlacements);
+                return true;
+            });
+    }
 }
 
 // A MAW game's state; the party's part of it goes to the party.
@@ -6408,7 +6461,7 @@ bool readValue(BinaryReader &reader, GameSaveData &value)
         && (summaryFirst || readValue(reader, value.saveName))
         && (summaryFirst || readValue(reader, value.previewBmp))
         && (reader.version() < SaveVersionMapInstances || readValue(reader, value.mapInstanceId))
-        && (reader.version() < SaveVersionContentMods || readContentModRecord(reader, value.contentMods));
+        && (reader.version() < SaveVersionContentMods || readContentModRecord(reader, value));
     if (read && reader.version() < SaveVersionMapDoomfall)
     {
         // Before in-game changes, every map used the settings in the save summary.
@@ -6477,7 +6530,7 @@ void migrateLegacyOutdoorCorpseMarkers(OutdoorWorldRuntime::Snapshot &snapshot)
     }
 }
 
-std::vector<uint32_t> persistentSaveItemIds(const GameSaveData &data)
+std::vector<uint32_t> persistentSaveItemIds(const GameSaveData &data, bool legacyCoverage = false)
 {
     std::vector<uint32_t> itemIds;
     const auto appendInventoryItem = [&itemIds](const InventoryItem &item)
@@ -6593,8 +6646,42 @@ std::vector<uint32_t> persistentSaveItemIds(const GameSaveData &data)
         itemIds.push_back(data.heldInventoryItem.objectDescriptionId);
     }
 
+    const auto appendActorLoot = [&](const auto &world, const std::optional<EventRuntimeState> &events)
+    {
+        for (const auto &view : world.mapActorRevealedLoot)
+        {
+            if (view)
+            {
+                appendCorpseView(*view);
+            }
+        }
+        if (events)
+        {
+            for (const auto &[actor, items] : events->actorExtraItemOverrides)
+            {
+                for (uint32_t item : items)
+                {
+                    if (item)
+                    {
+                        itemIds.push_back(item);
+                    }
+                }
+            }
+        }
+    };
     const auto appendOutdoorWorld = [&](const OutdoorWorldRuntime::Snapshot &snapshot)
     {
+        if (!legacyCoverage)
+        {
+            appendActorLoot(snapshot, snapshot.eventRuntimeState);
+            for (const auto &actor : snapshot.mapActors)
+            {
+                if (actor.specialItemId)
+                {
+                    itemIds.push_back(actor.specialItemId);
+                }
+            }
+        }
         for (const std::optional<GameplayChestViewState> &view : snapshot.materializedChestViews)
         {
             if (view)
@@ -6647,6 +6734,58 @@ std::vector<uint32_t> persistentSaveItemIds(const GameSaveData &data)
             appendCorpseView(*snapshot.activeCorpseView);
         }
     };
+
+    if (!legacyCoverage)
+    {
+        for (const auto &[npc, item] : data.party.campaign.npcItemOverrides)
+        {
+            if (item)
+            {
+                itemIds.push_back(item);
+            }
+        }
+        for (const InventoryItem &item : data.party.waitingGivenItems)
+        {
+            appendInventoryItem(item);
+        }
+        const auto appendDrops = [&](const IndoorSceneRuntime::Snapshot &scene)
+        {
+            appendActorLoot(scene.worldRuntime, scene.eventRuntimeState);
+            if (scene.mapDeltaData)
+            {
+                for (const MapDeltaActor &actor : scene.mapDeltaData->actors)
+                {
+                    if (actor.carriedItemId)
+                    {
+                        itemIds.push_back(actor.carriedItemId);
+                    }
+                }
+                for (const MapDeltaSpriteObject &object : scene.mapDeltaData->spriteObjects)
+                {
+                    if (object.semanticLootContainer || (object.attributes & (SpriteAttrRemoved | SpriteAttrMissile)))
+                    {
+                        continue;
+                    }
+                    if (object.heldItem)
+                    {
+                        appendInventoryItem(*object.heldItem);
+                    }
+                    else if (const uint32_t id = spriteObjectContainedItemId(object.rawContainingItem))
+                    {
+                        itemIds.push_back(id);
+                    }
+                }
+            }
+        };
+        if (data.hasIndoorSceneState)
+        {
+            appendDrops(data.indoorScene);
+        }
+        for (const auto &[key, scene] : data.indoorSceneStates)
+        {
+            appendDrops(scene);
+        }
+    }
 
     if (data.hasOutdoorRuntimeState)
     {
@@ -7181,6 +7320,9 @@ bool validateRequiredContentPackages(
         return false;
     }
 
+    const bool legacy = data.sourceSaveVersion && data.sourceSaveVersion < SaveVersionModState;
+    const std::vector<uint32_t> previouslyRecorded = legacy ? persistentSaveItemIds(data, true)
+                                                           : std::vector<uint32_t>();
     for (uint32_t itemId : persistentSaveItemIds(data))
     {
         const ItemDefinition *pDefinition = itemTable.get(itemId);
@@ -7192,6 +7334,7 @@ bool validateRequiredContentPackages(
         }
 
         if (pDefinition->packageId != "engine"
+            && (!legacy || std::ranges::binary_search(previouslyRecorded, itemId))
             && !data.requiredContentPackages.contains(pDefinition->packageId))
         {
             error = "save item " + std::to_string(itemId) + " is missing required package metadata for '"
@@ -7551,8 +7694,121 @@ std::string saveDataWriteProblem(const GameSaveData &data, uint64_t encodedByteC
     return {};
 }
 
+bool isRecoverySave(const std::filesystem::path &path)
+{
+    std::string name = path.filename().string();
+    std::ranges::transform(name, name.begin(), [](unsigned char c) { return char(std::tolower(c)); });
+    return name.starts_with("preupgrade_") && name.ends_with(".oysav");
+}
+
+std::optional<std::filesystem::path> mostRecentSave(const std::filesystem::path &folder,
+    std::string &mapFileName, bool &hasLoadableSave)
+{
+    mapFileName.clear();
+    hasLoadableSave = false;
+    std::error_code error;
+    std::vector<std::filesystem::directory_entry> entries;
+    for (const auto &entry : std::filesystem::directory_iterator(folder, error))
+    {
+        if (entry.is_regular_file(error) && toLowerCopy(entry.path().extension().string()) == ".oysav")
+        {
+            entries.push_back(entry);
+        }
+    }
+    std::sort(entries.begin(), entries.end(), [](const auto &left, const auto &right)
+        {
+            std::error_code firstError, secondError;
+            return left.last_write_time(firstError) > right.last_write_time(secondError);
+        });
+    for (const auto &entry : entries)
+    {
+        const bool recovery = isRecoverySave(entry.path());
+        if (recovery && hasLoadableSave)
+        {
+            continue;
+        }
+        std::string message;
+        if (const auto summary = loadGameSaveSummaryFromPath(entry.path(), message))
+        {
+            hasLoadableSave = true;
+            if (!recovery)
+            {
+                mapFileName = summary->mapFileName;
+                return entry.path();
+            }
+        }
+    }
+    return std::nullopt;
+}
+
+bool protectSave(const std::filesystem::path &path, const std::string &approvedDigest, std::string &error,
+    const std::filesystem::path &folder)
+{
+    const std::optional<std::string> digest = Engine::sha256File(path);
+    if (!digest || (!approvedDigest.empty() && *digest != approvedDigest))
+    {
+        error = "the save changed or could not be read";
+        return false;
+    }
+
+    const std::filesystem::path copy = (folder.empty() ? path.parent_path() : folder)
+        / ("preupgrade_" + *digest + ".oysav");
+    if (Engine::sha256File(copy) == digest)
+    {
+        return true;
+    }
+
+    std::error_code ec;
+    std::filesystem::path temp = copy;
+    temp += ".writing-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
+    if (!std::filesystem::copy_file(path, temp, ec))
+    {
+        if (ec != std::errc::file_exists)
+        {
+            std::filesystem::remove(temp, ec);
+        }
+        error = "could not create the recovery save";
+        return false;
+    }
+    if (Engine::sha256File(temp) == digest && !std::filesystem::exists(copy, ec) && !ec)
+    {
+        std::filesystem::rename(temp, copy, ec);
+        if (!ec)
+        {
+            return true;
+        }
+    }
+    std::filesystem::remove(temp, ec);
+    error = "could not keep a verified recovery save";
+    return false;
+}
+
+bool protectRotatingSave(const std::filesystem::path &path, const std::vector<SavedContentMod> &target,
+    std::string &error)
+{
+    std::error_code ec;
+    if (!std::filesystem::exists(path, ec) && !ec)
+    {
+        return true;
+    }
+    // Preserve unrecognized bytes too. A bad header must not permanently disable this rotating slot.
+    std::string readError;
+    const auto old = loadSaveContentModsFromPath(path, readError);
+    return (old && old->contentMods == target) || protectSave(path, {}, error);
+}
+
 bool saveGameDataToPath(const std::filesystem::path &path, const GameSaveData &data, std::string &error)
 {
+    if (isRecoverySave(path))
+    {
+        error = "recovery saves cannot be overwritten";
+        return false;
+    }
+    if ((isAutosavePath(path) || isQuickSavePath(path))
+        && !protectRotatingSave(path, data.contentMods.mods, error))
+    {
+        return false;
+    }
     const std::vector<uint8_t> bytes = encodeGameSaveData(data);
 
     // The reader's limits first: a save it would refuse is not written, and the file it would replace stays.
@@ -7600,7 +7856,8 @@ bool saveGameDataToPath(const std::filesystem::path &path, const GameSaveData &d
     return true;
 }
 
-std::optional<GameSaveData> loadGameDataFromPath(const std::filesystem::path &path, std::string &error)
+std::optional<GameSaveData> loadGameDataFromPath(const std::filesystem::path &path, std::string &error,
+    const std::string &approvedDigest)
 {
     std::ifstream input(path, std::ios::binary);
 
@@ -7635,6 +7892,11 @@ std::optional<GameSaveData> loadGameDataFromPath(const std::filesystem::path &pa
         return std::nullopt;
     }
 
+    if (!approvedDigest.empty() && Engine::sha256Hex(bytes.data(), bytes.size()) != approvedDigest)
+    {
+        error = "the save changed after confirmation";
+        return std::nullopt;
+    }
     return decodeGameSaveData(bytes, error);
 }
 
@@ -7755,9 +8017,24 @@ bool saveQuickSaveToPath(
         ++last;
     }
 
+    for (int slot = last; slot <= MaxQuickSaveSlotCount; ++slot)
+    {
+        if ((slot == last || slot > slotCount) && !protectRotatingSave(slotPath(slot), data.contentMods.mods, error))
+        {
+            std::filesystem::remove(written, fileError);
+            return false;
+        }
+    }
+
     for (int slot = last; slot > 1; --slot)
     {
         std::filesystem::rename(slotPath(slot - 1), slotPath(slot), fileError);
+        if (fileError)
+        {
+            error = "could not rotate quicksaves";
+            std::filesystem::remove(written, fileError);
+            return false;
+        }
     }
 
     for (int slot = slotCount + 1; slot <= MaxQuickSaveSlotCount; ++slot)

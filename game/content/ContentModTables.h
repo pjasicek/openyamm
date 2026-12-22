@@ -167,7 +167,7 @@ struct ContentModTableDescriptor
     std::function<std::string(const ContentModRowIdentity &added, const ContentModRowIdentity &existing)> clash;
     // Optional: writes the cells an appended row needs beyond its fields' values, after defaults are filled (a
     // journal line's own QBit in its required list).
-    std::function<void(ContentModRow &row)> completeAddedRow;
+    std::function<void(ContentModRow &row, const std::string &owner)> completeAddedRow;
 
     const ContentModField *findField(const std::string &name) const;
     const ContentModSlotGroup *findSlotGroup(const std::string &name) const;

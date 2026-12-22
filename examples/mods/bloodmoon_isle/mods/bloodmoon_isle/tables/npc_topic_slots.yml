@@ -7,3 +7,6 @@
 - {target: engine:npc/7002, topics: 61005}
 # Wren's one.
 - {target: engine:npc/7003, topics: 61006}
+# Her shore watch: the topic that gives it, then the one that pays.
+- {target: engine:npc/7002, topics: 61009}
+- {target: engine:npc/7002, topics: 61010}

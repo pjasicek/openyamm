@@ -175,7 +175,7 @@ TEST_CASE("content mod selection: requirements, order, versions, cycles and worl
 
     // A refused mod takes the mods that require it along, with its own reason in theirs.
     const ContentModManifest frozen = contentMod("saltwatch", "worlds: [mm6]\ntables:\n"
-        "  - {table: spells, patch: tables/spells.yml}\n", {}, "1.2.0");
+        "  - {table: spells, append: tables/spells.yml}\n", {}, "1.2.0");
     selection = resolveContentModSelection({frozen, compat}, context);
     CHECK(selection.gameplay.empty());
     CHECK(textContains(reasonOf(selection, "saltwatch"), "spells"));
@@ -907,6 +907,86 @@ SavedContentMod savedMod(const std::string &id, const std::string &version, cons
 }
 }
 
+TEST_CASE("content mod saves: a direct author-approved upgrade needs the same order, schema and ownership")
+{
+    const std::string base = "format: 2\nid: isle\nname: Isle\nversion: '0.2.10'\napi: '1.1'\nsave_schema: 1\n"
+        "scripts: [{file: maps/castle.lua, map: castle.blv}]\n";
+    std::string error;
+    const auto mod = parseContentModManifest(base + "compatible_from: '0.2.2'\nmap_state_revisions: {castle.blv: 2}",
+        "isle", error);
+    REQUIRE_MESSAGE(mod, error);
+    CHECK(parseContentModManifest(base + "map_state_revisions: {castle.blv: 4294967295}", "isle", error));
+    CHECK_FALSE(parseContentModManifest(base + "map_state_revisions: {castle.blv: 4294967296}", "isle", error));
+    CHECK(parseContentModVersion("1.0.4294967295"));
+    CHECK_FALSE(parseContentModVersion("1.0.4294967296"));
+    for (const char *bad : {"compatible_from: '0.2.10'", "compatible_from: broken", "compatible_from: '0.3'",
+            "map_state_revisions: {unknown.blv: 2}", "map_state_revisions: {castle.blv: 0}",
+            "map_state_revisions: {castle.blv: 2, castle.blv: 3}", "map_state_revisions: {Castle.blv: 1}"})
+    {
+        CHECK_FALSE(parseContentModManifest(base + bad, "isle", error));
+    }
+    std::string older = base;
+    older.replace(older.find("1.1"), 3, "1.0");
+    CHECK_FALSE(parseContentModManifest(older + "compatible_from: '0.2.2'", "isle", error));
+
+    ContentModSaveRecord saved;
+    saved.mods = {savedMod("isle", "0.2.2", "a"), savedMod("lamp", "1.2", "b")};
+    saved.owners = {{"items", "isle", 14502}};
+    ContentModSaveRecord now = saved;
+    now.mods[0] = {"isle", "0.2.10", 1, 1, 1, "c"};
+    CHECK_FALSE(contentModUpgradeAvailable(saved.mods, now.mods, {}));
+    CHECK_FALSE(contentModUpgradeAvailable(now.mods, now.mods, {*mod}));
+    CHECK(contentModSaveMismatch(saved, now, {*mod}).empty());
+    now.owners[0].key = "lamp";
+    CHECK_FALSE(contentModSaveMismatch(saved, now, {*mod}).empty());
+    now.owners.push_back(saved.owners[0]);
+    CHECK_FALSE(contentModSaveRecordProblem(now).empty());
+    saved.mods[0].version = "0.2.9";
+    CHECK(contentModUpgradeAvailable(saved.mods, now.mods, {*mod}));
+    saved.mods[1].fingerprint = "edited";
+    CHECK_FALSE(contentModUpgradeAvailable(saved.mods, now.mods, {*mod}));
+    saved.mods[1].fingerprint = "b";
+    std::swap(saved.mods[0], saved.mods[1]);
+    CHECK_FALSE(contentModUpgradeAvailable(saved.mods, now.mods, {*mod}));
+    CHECK(textContains(contentModSaveMismatch(saved, now), "order"));
+    std::swap(saved.mods[0], saved.mods[1]);
+    saved.mods[0].saveSchema = 2;
+    CHECK_FALSE(contentModUpgradeAvailable(saved.mods, now.mods, {*mod}));
+    saved.mods[0].saveSchema = 1;
+    for (const char *version : {"0.2.1", "0.2.10", "0.2.11"})
+    {
+        saved.mods[0].version = version;
+        CHECK_FALSE(contentModUpgradeAvailable(saved.mods, now.mods, {*mod}));
+    }
+}
+
+TEST_CASE("content mod saves: map revisions compose and placement order matters independently of balance")
+{
+    ContentModManifest a;
+    a.id = "isle";
+    ContentModManifest b;
+    b.id = "lamp";
+    CHECK(contentMapRevision({a, b}, "castle.blv") == 0);
+    b.mapStateRevisions["castle.blv"] = 5;
+    const uint64_t before = contentMapRevision({a, b}, "castle.blv");
+    a.mapStateRevisions["castle.blv"] = 2;
+    CHECK(contentMapRevision({a, b}, "castle.blv") != before);
+    CHECK(contentMapRevision({a, b}, "town.odm") == 0);
+
+    std::vector<ContentModMapAdditionSet> sets(1);
+    sets[0].mod = "isle";
+    sets[0].additions = {{.id = "one", .kind = "actor"}, {.id = "two", .kind = "actor"},
+        {.id = "loot", .kind = "chest"}};
+    sets[0].actorMonsterIds = {{42}, {42}, {}};
+    REQUIRE(numberContentModMapAdditions(sets).empty());
+    const uint64_t signature = contentMapPlacements(sets, 3);
+    sets[0].additions.back().items = {100};
+    CHECK(contentMapPlacements(sets, 3) == signature);
+    CHECK(contentMapPlacements(sets, 4) != signature);
+    std::swap(sets[0].additions[0], sets[0].additions[1]);
+    CHECK(contentMapPlacements(sets, 3) != signature);
+}
+
 TEST_CASE("content mod saves: a save continues only with the mods it was made with, and says what to change")
 {
     const ContentModSaveRecord none;
@@ -954,6 +1034,10 @@ TEST_CASE("content mod saves: the record round-trips with a hidden QBit and a bo
     party.campaign().setQuestBit(200001, true);
     save.party = party.snapshot();
     save.contentMods.mods = {savedMod("saltwatch", "1.0.0", std::string(64, 'a'))};
+    save.contentMods.owners = {{"items", "saltwatch", 13501}};
+    save.indoorSceneStates["castle.blv"].modRevision = 12;
+    save.indoorSceneStates["castle.blv#rift"].modRevision = 23;
+    save.outdoorWorldStates["out09.odm"].modPlacements = 42;
     save.contentMods.assignments = {
         {"qbits", "saltwatch:qbit/paid", 200001}, {"items", "saltwatch:item/tide_ring", 13500}};
 
@@ -965,6 +1049,9 @@ TEST_CASE("content mod saves: the record round-trips with a hidden QBit and a bo
     std::optional<GameSaveData> loaded = loadGameDataFromPath(path, error);
     REQUIRE_MESSAGE(loaded.has_value(), error);
     CHECK(loaded->contentMods == save.contentMods);
+    CHECK(loaded->indoorSceneStates.at("castle.blv").modRevision == 12);
+    CHECK(loaded->indoorSceneStates.at("castle.blv#rift").modRevision == 23);
+    CHECK(loaded->outdoorWorldStates.at("out09.odm").modPlacements == 42);
     Party loadedParty;
     loadedParty.restoreSnapshot(loaded->party);
     CHECK(loadedParty.campaign().hasQuestBit(200001));

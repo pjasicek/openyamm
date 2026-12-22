@@ -100,6 +100,17 @@ Random Item Generation By Treasure Level 1 - 6
 12997	item210	0	0	0	0	0	3	Dragon Breath
 12998	item210	0	0	0	0	0	3	Armageddon
 12999	item209	0	0	0	0	0	1	Souldrinker
+12433	item207	0	0	0	3	0	0	Magic Arrow
+12434	item207	0	0	0	3	0	0	Force Wave
+12435	item207	0	0	0	0	4	0	Silence
+12436	item207	0	0	0	0	4	0	Arcane Mark
+12437	item208	0	0	0	0	3	0	Spell Reaver
+12438	item208	0	0	0	0	3	0	Arcane Missiles
+12439	item208	0	0	0	0	0	3	Warding Rune
+12440	item210	0	0	0	0	0	3	Power Draw
+12441	item210	0	0	0	0	0	3	Arcane Cage
+12442	item210	0	0	0	0	0	3	Mana Storm
+12443	item209	0	0	0	0	0	1	Time Stop
 12600	xeen_item_12600	14	13	0	0	0	0	Wooden Armor
 12601	xeen_item_12601	3	1	0	0	0	0	Wooden Helmet
 12602	xeen_item_12602	2	3	2	1	0	0	Wooden Boots

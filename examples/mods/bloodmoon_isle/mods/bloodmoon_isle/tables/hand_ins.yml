@@ -26,10 +26,32 @@
   not_ready_text: The seal lies in the treasury under the House of the Blood Moon. Bring it to me.
   show: quest_state
 
-# Ysolde joins once the pact is broken (roster.yml 7001): into the party, or to the Adventurer's Inn when it is full,
-# as the game's recruits do. The topic waits while she is with the party or at the inn.
+# Ysolde joins once the pact is broken and her shore watch is done (roster.yml 7001): into the party, or to the
+# Adventurer's Inn when it is full, as the game's recruits do. The topic waits while she is with the party or at the
+# inn. A recruit leaves the house, and her quest with her: so a recruit's own quest has to come first.
 - topic: 61005
-  requires_qbits: [140002]
+  requires_qbits: [140002, 140022]
   recruit: 7001
   text: The moon is only a moon again. My bow is yours.
-  not_ready_text: Not while the moon is red. Break the cult's pact, and I will follow you anywhere.
+  not_ready_text: Not while the moon is red and ghouls walk our shore. End both, and I will follow you anywhere.
+
+# Ysolde's shore watch: a quest on a shipped map. QBit 140021 is set when the party kills the last of the ghouls the
+# mod adds to Evenmorn (maps/out09.yml shore_ghouls, on_killed), also when that happens before she asks. The paying
+# topic requires both QBits, so she offers it only once the shore is clear.
+- topic: 61009
+  forbids_qbits: [140020, 140022]
+  set_qbits: [140020]
+  text: |-
+    Three of them swam. They are on the south shore, round an altar nobody here built.
+    Put them down before the fishermen find them. I left a ring and a few things in a sack by the beach fire, take them.
+  show: quest_state
+- topic: 61010
+  requires_qbits: [140020, 140021]
+  forbids_qbits: [140022]
+  reward_item: 14004
+  reward_experience: 1500
+  set_qbits: [140022]
+  clear_qbits: [140020]
+  text: |-
+    I heard them stop howling. Wear this. Moonsilver works better in company.
+  show: quest_state

@@ -71,10 +71,15 @@ prints it in full.
 - **Text.** `tr()`, every `text` argument (`evt.StatusText`, `SimpleMessage`, `SetMessage`, answers) and event
   titles and hints of the mod's events go through the mod's own catalogue (`localizeOwned`), never the game's.
   `oymap mod pot <mod folder> --assets assets_dev` extracts those literals.
+- [Combat and equipment](../modding/COMBAT.md) documents `combat` 1, `equipment` 1 and `observers` 3
+  (damage applied, equipment changes, casts and completed events).
+  [Options and endings](../modding/OPTIONS_AND_ENDINGS.md) documents `settings` 1 and `endings` 1.
 - **Feature revisions**: `mod.supports("observers"[, revision])` (2: `map_enter`'s cause), `aliases` 1,
   `questions` 1, `player_bits` 1, `followers` 1 `arcomage` 1, `npc_dialogue` 1, `map_timers` 1,
-  `map_objects` 1 and `summons` 1. Keep existing stable forms callable throughout 1.x. Add a feature or
-  raise its revision for additions a mod can depend on. See the [examples](../modding/LUA.md#stock-event-functions-in-a-mod).
+  `map_objects` 3 (2: group damage in a box; 3: an actor's position and hostility), `summons` 1, `party` 1 and
+  `behaviors` 1. Keep existing stable forms callable throughout 1.x.
+  Add a feature or raise its revision for additions a mod can depend on. See the
+  [examples](../modding/LUA.md#stock-event-functions-in-a-mod).
 - **Typed questions** (`questions` 1, package DF): `evt.AskQuestion(event, wrongStep, 0, rightStep, question,
   {answer, ...})`, as Studio's `question` writes it. The same risk as `evt.AskChoiceWithAnswerSteps`: one pending
   prompt, the handler resumed at a step. The question goes through the mod's catalogue; typed answers do not.
@@ -85,8 +90,13 @@ prints it in full.
   a bit that is not the mod's (`modLuaOwnedWriteProblems`).
 - **Map Studio** writes only contract names. QBit wiring is now `evt.HasQuestBit` / `SetQuestBit` /
   `ClearQuestBit`, not `IsQBitSet(QBit(n))`. `oymap mod check` reports an `evt.*` call outside the contract.
-  Studio output outside the contract that a mod cannot use yet: `RegisterMonsterDamageHook` and
-  `evt.SetHookDamage` (they wait for the actor-scripting contract).
+  Studio output outside the contract that a mod cannot use: `RegisterMonsterDamageHook` and `evt.SetHookDamage`
+  (use `mod.modify("damage")`).
+- **Actor behaviours** (`behaviors` 1, 2026-12-22): a mod's own behaviour scripts for its own monsters, in a Lua state
+  per mod (`ContentModBehaviorState`). The contract's `behavior` list is the whole of their `self`; the MM9 loop
+  functions (`setMm9`, `target`, `attack`, `push`, ...) stay private. `evt.SetActorBehavior` and `evt.TriggerActor`
+  work on maps the mod adds. Guide: [Behaviours](../modding/MONSTERS.md#behaviours-the-mods-own-actor-scripts).
+- Not offered: `evt.SetHookBlocked` and the NPC exit veto. A mod cannot cancel shared behaviour.
 
 - **Signatures** (MODDER_REPORT_20261221 item L, 2026-12-21). Every function of the contract has explicit call
   forms (`signatures` in the yml: each parameter named and typed, optional ones with their defaults, the result),
@@ -162,12 +172,32 @@ SetMapMetadata(metadata: {onLoad?: {integer}, onLeave?: {integer}, openedChestId
 - `metadata`: onLoad, onLeave and levitateTrapEvents list event numbers; openedChestIds maps an event number to its {chest, ...}; contextActions an event number to {kind, source?, houseId?, targetMap?, targetName?, chestIds?, hidden?}; timers lists {eventId, ...} schedules
 
 ```lua
+mod.replaceEvent(event: integer, title: string?, handler: function, hint?: string)
+```
+
+*register, map scripts, stable-ish.* event_replacement 1. Replaces an interaction event of a shipped map that mod.yml replaces_events names. The handler runs in its place and reaches it through mod.original(). An event that runs on map load, on leaving, on a timer or as a hook, and another mod's own event, cannot be replaced. What the event is (its chest, its action symbol) stays. If the handler fails, the shipped event runs again from its next use on.
+
+- `event`: the shipped event's number, 1-61999
+- `title`: the new hover name; nil keeps the shipped title and hint
+- `handler`: run with the step of an answer to the handler's own question
+- `hint`: only with a title
+
+```lua
+mod.modify(event: string, filter: table, handler: function)
+```
+
+*register, stable-ish.* combat 1. Modify damage after resistance, before final absorption. A query-only handler receives a hit and returns one integer from 0 to 10000000 or nil. Zero stops the chain. Global then map handlers run in enabled order. See docs/modding/COMBAT.md for fields and coverage.
+
+- `event`: damage
+- `filter`: exact matches on hit identity fields
+
+```lua
 mod.on(event: string, filter: table, handler: function)
 ```
 
-*register, stable.* An observer. event: map_enter, map_leave, monster_killed, dialogue_topic or time_of_day. filter: a table whose every field must equal the payload's ({} for all); time_of_day takes {hour = 0-23[, minute = 0-59]}. Observers run after the game's own handlers, global scripts' before map scripts', and within each in the order of the enabled mods and of registration. Payloads: map_enter {map, cause}, cause new_game (a new game's first map), travel (any other arrival: a map move, a spell, a defeat's waking) or load (a saved game loaded), from feature observers 2; map_leave {map}; monster_killed {map, monster, actor, group, byParty}; dialogue_topic {map, topic}; time_of_day {map, hour, minute}.
+*register, stable.* An observer. Also accepts equipment_changed, spell_cast, event_completed and damage_applied (observers 3, docs/modding/COMBAT.md). filter: a table whose every field must equal the payload's ({} for all); time_of_day takes {hour = 0-23[, minute = 0-59]}. Observers run after the game's own handlers, global scripts' before map scripts', and within each in the order of the enabled mods and of registration. Payloads: map_enter {map, cause}, cause new_game (a new game's first map), travel (any other arrival: a map move, a spell, a defeat's waking) or load (a saved game loaded), from feature observers 2; map_leave {map}; monster_killed {map, monster, actor, group, byParty}; dialogue_topic {map, topic}; time_of_day {map, hour, minute}.
 
-- `event`: map_enter, map_leave, monster_killed, dialogue_topic or time_of_day
+- `event`: map_enter, map_leave, monster_killed, dialogue_topic, time_of_day, equipment_changed, spell_cast, event_completed or damage_applied
 - `filter`: payload fields that must match ({} for every one); time_of_day needs hour (integer 0-23), minute 0-59 defaults to 0
 - `handler`: called with the payload table
 
@@ -219,7 +249,7 @@ evt.AskChoiceWithAnswerSteps(event: integer, fallbackStep: integer, question: st
 
 *action, stable-ish.* Answer buttons; a click runs the handler again with that answer's step as its argument.
 
-- `event`: the event to run again, normally the handler's own
+- `event`: the event to run again: the handler's own, or another of the mod's
 - `fallbackStep`: the step when the box is closed without an answer
 - `choices`: each {text, step}, {Answer = text, Step = step}, or a bare text (step 0)
 - `heading`: the box's title and picture texture, for a box the event opens itself (not a conversation's)
@@ -230,9 +260,15 @@ evt.AskQuestion(event: integer, wrongStep: integer, textId: integer, rightStep: 
 
 *action, stable-ish.* A typed answer (feature questions 1): the handler runs again with rightStep as its argument when the answer is one of the answers (as written, without regard to case), else with wrongStep. The question goes through the mod's catalogue; the answers do not.
 
-- `event`: the event to run again, normally the handler's own
+- `event`: the event to run again: the handler's own, or another of the mod's
 - `textId`: 0; the original's question text number, kept but not shown
 - `answers`: the accepted answers; non-string items are skipped
+
+```lua
+mod.original() -> boolean
+```
+
+*action, map scripts, stable-ish.* event_replacement 1. In a handler of mod.replaceEvent: runs the event it replaced from the beginning, with the game's own rights. When that event asks the player something, the call returns false at the question and the answer goes straight to that event, not to the handler. True when the event ran to its end. Once each time the handler runs.
 
 ```lua
 evt.SetDoorState(door: integer, action: DoorAction)
@@ -404,6 +440,15 @@ evt.StopTimer(event: integer)
 *action, map scripts, stable.* Stop until restarted. Only this mod's map timers (map_timers 1).
 
 ```lua
+evt.DamageMonstersInBox(group: integer, minX: integer, minY: integer, minZ: integer, maxX: integer, maxY: integer, maxZ: integer, damage: integer) -> integer
+```
+
+*action, map scripts, stable.* On a map this mod adds, deal physical trap damage to living, visible members of one group whose feet are inside the closed box. Shields apply. No party kill credit. Returns the number that lost HP. Use outside hooks (map_objects 2).
+
+- `group`: exact map group, 0 also matches only group 0
+- `damage`: 1 to 65535
+
+```lua
 evt.SetMonsterBit(actor: integer, bit: MonsterBits, on: boolean|integer)
 ```
 
@@ -411,6 +456,48 @@ evt.SetMonsterBit(actor: integer, bit: MonsterBits, on: boolean|integer)
 
 - `actor`: zero-based map index
 - `on`: zero is off
+
+```lua
+evt.GetMapActorPosition(actor: integer) -> x: number?, y: number?, z: number?
+```
+
+*query, stable.* Where a map actor stands (its feet); nil without such an actor (map_objects 3).
+
+- `actor`: zero-based map index
+
+```lua
+evt.IsMapActorHostile(actor: integer) -> boolean
+```
+
+*query, stable.* Whether a map actor is hostile to the party (map_objects 3).
+
+- `actor`: zero-based map index
+
+```lua
+evt.SetMapActorPosition(actor: integer, x: number, y: number, z: number) -> boolean
+```
+
+*action, map scripts, stable.* Put a map actor somewhere else on a map this mod adds; the point becomes its home. False without such an actor (map_objects 3).
+
+- `actor`: zero-based map index
+- `z`: the actor's feet
+
+```lua
+evt.SetActorBehavior(actor: integer, behavior: string) -> boolean
+```
+
+*action, map scripts, stable.* Give a map actor one of the mod's own behaviours (mod.yml bindings: behaviors) on a map this mod adds. Safe on every map load: a running behaviour of that name goes on. False when it could not be attached (behaviors 1).
+
+- `actor`: zero-based map index
+- `behavior`: <mod id>/<name>, as the behaviors file names it
+
+```lua
+evt.TriggerActor(actor: integer, message: string) -> boolean
+```
+
+*action, map scripts, stable.* Send a message to a map actor's behaviour, whose onTrigger runs at the next step, on a map this mod adds. False without a behaviour, or with 64 messages waiting (behaviors 1).
+
+- `actor`: zero-based map index
 
 ```lua
 evt.SetChestBit(chest: integer, bit: ChestFlag, on: boolean|integer)
@@ -575,6 +662,34 @@ evt.CheckItemsCount(minItem: integer, maxItem: integer, count: integer) -> boole
 - Form 2: Items numbered minItem-maxItem, in the whole party.
 
 ```lua
+evt.GetGold() -> integer
+```
+
+*query, stable.* The party's exact carried gold, excluding bank deposits (equipment 1).
+
+```lua
+evt.GetPlayerStat(slot: integer, stat: string, mode: string) -> integer
+```
+
+*query, stable.* The member's displayed primary stat (equipment 1).
+
+- `slot`: zero-based party slot
+- `stat`: might, intellect, personality, endurance, speed, accuracy or luck
+- `mode`: base or actual
+
+```lua
+evt.PartyMemberHasEquippedItem(slot: integer, item: integer) -> boolean
+```
+
+*query, stable.* Whether a member wears an item, even a broken one (equipment 1).
+
+```lua
+mod.equippedSetCount(slot: integer, set: string) -> integer
+```
+
+*query, stable.* Intact equipped pieces of the calling mod's local set on this member (equipment 1).
+
+```lua
 evt.GetPartyMemberCount() -> integer
 ```
 
@@ -636,6 +751,32 @@ evt.IsTurnBased() -> boolean
 ```
 
 *query, stable.* Turn-based combat on.
+
+```lua
+evt.QuestCompleteFeedback()
+```
+
+*action, stable.* The quest sound and the sparkle on every portrait; changes no quest state (party 1).
+
+```lua
+evt.FaceAnimation(animation: FaceAnimation)
+```
+
+*action, stable-ish.* The selected members' face and voice line for a moment of the game (FaceAnimation.DoorLocked, ...); evt.ForPlayer picks the members, and DoorLocked is always the active one (party 1).
+
+```lua
+evt.PartyMemberKnowsSpell(slot: integer, spell: integer) -> boolean
+```
+
+*query, stable.* Whether a member has a spell in their book (party 1).
+
+- `slot`: 0 is the first member
+
+```lua
+evt.RulesetInfo() -> {id: string, soloRun: boolean, difficulty: integer, bolsterLevel: integer, dimensionRun: boolean, challengeMode: string, encounterDensity: number}
+```
+
+*query, stable-ish.* The rules this party plays: prefer id (standard, maw) and soloRun; the other fields belong to one ruleset and may change (party 1).
 
 ```lua
 evt.AddFollower(npc: integer) -> boolean
@@ -780,6 +921,22 @@ evt.SetMapVar(name: string, value: integer)
 *action, stable.* Stores a named integer of this map.
 
 ```lua
+mod.setting(key: string) -> integer
+```
+
+*query, stable-ish.* settings 1. Read the player's saved selection for an option in this mod's settings list. Toggle values are 0 or 1. Choices start at 0. An absent or invalid saved value uses the declared default.
+
+- `key`: the setting id
+
+```lua
+mod.ending(key: string)
+```
+
+*action, stable-ish.* endings 1. Queue a declared ending once per save. Its still follows the optional movie even on skip.
+
+- `key`: the ending id
+
+```lua
 mod.get(key: string, default?: integer = 0) -> integer
 ```
 
@@ -881,7 +1038,281 @@ mod.supports(feature: string, revision?: integer = 1) -> boolean
 
 *pure, stable.* Whether this game has an optional feature (the contract's `features`) at that revision or a later one.
 
-Values (read-only constants): `DoorAction`, `Players`, `ActorKillCheck`, `FacetBits`, `FaceAttribute`, `ChestFlag`, `MonsterBits`, `const`, `Variables`.
+Values (read-only constants): `DoorAction`, `Players`, `FaceAnimation`, `ActorKillCheck`, `FacetBits`, `FaceAttribute`, `ChestFlag`, `MonsterBits`, `const`, `Variables`.
+
+#### Actor behaviours: the functions of `self`
+
+A mod's behaviour script (mod.yml `bindings: {kind: behaviors}`) has the Lua library, `Behavior` and these, and none of the functions above.
+
+```lua
+self:hp() -> integer
+```
+
+*query, stable.* Its health.
+
+```lua
+self:maxHp() -> integer
+```
+
+*query, stable.* Its full health.
+
+```lua
+self:hpFraction() -> number
+```
+
+*query, stable.* Its health from 0 to 1.
+
+```lua
+self:position() -> x: number, y: number, z: number
+```
+
+*query, stable.* Where it stands (its feet).
+
+```lua
+self:distanceToParty() -> number
+```
+
+*query, stable.* Distance to the party it fights.
+
+```lua
+self:bearingToParty() -> number
+```
+
+*query, stable.* Degrees from its facing to the party, -180 to 180; above 0 the party is to its left.
+
+```lua
+self:isHostile() -> boolean
+```
+
+*query, stable.* Whether it is hostile to the party.
+
+```lua
+self:monsterId() -> integer
+```
+
+*query, stable.* Its monster row.
+
+```lua
+self:age() -> number
+```
+
+*query, stable.* Seconds this behaviour has run on it.
+
+```lua
+self:qbit(qbit: integer) -> boolean
+```
+
+*query, stable.* Whether the party has a QBit, of any owner.
+
+```lua
+self:random() -> number
+self:random(high: integer) -> integer
+self:random(low: integer, high: integer) -> integer
+```
+
+*query, stable.* The only random numbers a behaviour has: saved with the map, so that a fight replays.
+
+```lua
+self:say(text: string)
+```
+
+*action, stable.* A status line, translated by the mod's own catalogue.
+
+```lua
+self:playSound(sound: string)
+```
+
+*action, stable.* A sound at it.
+
+- `sound`: the sound's name in the sounds table
+
+```lua
+self:effect(id: string, scale?: number = 1, height?: number = 0.5, forward?: number = 0)
+```
+
+*action, stable.* A world effect at it.
+
+- `height`: 0 its feet, 1 its head
+- `forward`: this far along its facing
+
+```lua
+self:effectAt(id: string, x: number, y: number, z: number, scale?: number = 1)
+```
+
+*action, stable.* A world effect at a point.
+
+```lua
+self:perform(options: {clip?: string, seconds?: number, fallback?: string, sound?: string, effect?: string})
+```
+
+*action, stable.* Plays a clip while its own AI waits; onPerformDone follows.
+
+- `options`: 1.5 seconds when left out; fallback is the state shown without the clip: standing, walking, attack_melee, attack_ranged, hit or fidget
+
+```lua
+self:isPerforming() -> boolean
+```
+
+*query, stable.* Whether a perform is under way.
+
+```lua
+self:addWard(options: {id: string, radius: number, seconds?: number, effect?: string, effectScale?: number, effectInterval?: number, visual?: boolean|{color?: {integer}, intensity?: number, rim?: number, noise?: number}})
+```
+
+*action, stable.* A ward around it that stops projectiles; the same id replaces the old one. At most 8 at once.
+
+- `options`: no seconds: until removed; visual false draws no dome
+
+```lua
+self:removeWard(id: string)
+```
+
+*action, stable.* Ends a ward.
+
+```lua
+self:hasWard(id: string) -> boolean
+```
+
+*query, stable.* Whether a ward is up.
+
+```lua
+self:startTimer(name: string, seconds: number)
+```
+
+*action, stable.* Runs onTimer once after the seconds; the same name starts over. At most 32 at once.
+
+```lua
+self:stopTimer(name: string)
+```
+
+*action, stable.* Stops a timer.
+
+```lua
+self:hasTimer(name: string) -> boolean
+```
+
+*query, stable.* Whether a timer runs.
+
+```lua
+self:castNext(spell: {spell: string|integer, skill?: number, mastery?: string})
+```
+
+*action, stable.* Its next spell attack casts this spell.
+
+- `spell`: a monster projectile spell by name or number; mastery normal, expert (the default), master or grandmaster
+
+```lua
+self:setSpell(spell: {spell: string|integer, skill?: number, mastery?: string, chance?: number})
+```
+
+*action, stable.* Replaces its first spell until clearSpell.
+
+- `spell`: as castNext; chance is 0 to 100
+
+```lua
+self:clearSpell()
+```
+
+*action, stable.* Its own first spell again.
+
+```lua
+self:setAiType(type?: string?)
+```
+
+*action, stable.* Its temper: suicide, wimp, normal or aggressive; nil its own again.
+
+```lua
+self:setNoFlee(on: boolean)
+```
+
+*action, stable.* It never flees while on.
+
+```lua
+self:setSpeed(multiplier: number)
+```
+
+*action, stable.* It moves and attacks this much faster; 1 is its own speed, 10 the most.
+
+```lua
+self:setInvulnerable(on: boolean)
+```
+
+*action, stable.* No damage reaches it while on.
+
+```lua
+self:setArmoredFront()
+self:setArmoredFront(degrees: number, share: number)
+```
+
+*action, stable.* Hits from within the degrees either side of its facing deal this share of their damage; no arguments: no armoured front.
+
+- `share`: 0 to 1
+
+```lua
+self:setLeash(radius?: number = 0)
+```
+
+*action, stable.* It stays within the radius of its home and walks back without a target; no argument or 0: no leash.
+
+```lua
+self:setRangedBand()
+self:setRangedBand(nearest: number, farthest: number)
+```
+
+*action, stable.* It keeps this distance to its target between shots; no arguments: its own way again.
+
+```lua
+self:moveTo()
+self:moveTo(x: number, y: number, z: number)
+```
+
+*action, stable.* It walks to the point and holds it while it has no target; no arguments: its home again.
+
+```lua
+self:summon(monster: integer, count?: integer = 1, radius?: number = 256) -> boolean
+```
+
+*action, stable.* Hostile monsters around it. False when the map is too full for them.
+
+- `count`: 1 to 16
+
+```lua
+self:summonAt(monster: integer, x: number, y: number, z: number, count?: integer = 1, spread?: number = 0) -> boolean
+```
+
+*action, stable.* Hostile monsters around a point. False when the map is too full for them.
+
+- `count`: 1 to 16
+
+```lua
+self:blink()
+```
+
+*action, stable.* Blinks away, as the blink modifier does.
+
+```lua
+self:suspendShield(seconds?: number)
+```
+
+*action, stable.* Its energy shield drops and stays down for the seconds; none: until restoreShield.
+
+```lua
+self:restoreShield()
+```
+
+*action, stable.* Its energy shield comes back.
+
+```lua
+self:leave(effect?: string)
+```
+
+*action, stable.* It leaves the map for good, with the effect at it.
+
+```lua
+self:runEvent(event: integer)
+```
+
+*action, stable.* Runs a map event the mod's own script registered on this map.
 
 <!-- mod-lua-api:end -->
 
@@ -1277,7 +1708,7 @@ display values or language-independent data.
 | Stable-ish | `evt.MoveActorTo(actor, x, y, z[, arrivalEvent, run]) -> bool` | Starts a move. Arrival callback can be interrupted. |
 | Stable-ish | `evt.StopActorMove(actor) -> bool` | Stops scripted movement without its arrival event. |
 | Stable-ish | `evt.IsActorMoving(actor) -> bool` | Tracks scripted moves only. |
-| Stable-ish | `evt.SetMapActorPosition(actor, x, y, z[, inAir]) -> bool` | Direct relocation. Floor and air handling vary by scene. |
+| Stable | `evt.SetMapActorPosition(actor, x, y, z) -> bool` | Built (`map_objects` 3), own maps only and without `inAir`, whose handling varies by scene. |
 | Stable-ish | `evt.SetMapActorHp(actor, hp) -> bool` | Living actor only, clamped to 1 through maximum. |
 | Stable-ish | `evt.KillMapActor(actor) -> bool` | Real death with corpse and loot. No normal party kill XP. |
 | Stable-ish | `evt.AddMonsterLoot(actor, item[, options]) -> bool` | Dead or dying target. Optional identified flag. Check success. |
@@ -1288,8 +1719,8 @@ display values or language-independent data.
 | Stable-ish | `evt.WakeGroup(group) -> bool` | Whether any dormant actor woke. |
 | Stable-ish | `evt.SetActorTarget(actor, target) -> bool` | Another actor or the string "party". AI can retarget. |
 | Stable-ish | `evt.SetActorImmobile(actor, on) -> bool` | Placement restriction. Saved on the map. |
-| Stable-ish | `evt.SetActorBehavior(actor, behaviorId) -> bool` | Bind an approved behavior. Its separate scripting API stays private. |
-| Stable-ish | `evt.TriggerActor(actor, message) -> bool` | Named message to that behavior. Only documented messages. |
+| Stable | `evt.SetActorBehavior(actor, behaviorId) -> bool` | Built (`behaviors` 1): the mod's own behaviours on its own maps. |
+| Stable | `evt.TriggerActor(actor, message) -> bool` | Built (`behaviors` 1): a message to that behaviour, on the mod's own maps. |
 | Stable-ish | `evt.SetMonsterGroup(actorId, group)` | Actor group override. Legacy actor IDs require resolution. |
 | Stable-ish | `evt.ChangeGroupToGroup(from, to)` | Remap a whole owned group. |
 | Stable-ish | `evt.ChangeGroupAlly(group, ally)` | Group allegiance override. Avoid competing faction writes. |
@@ -1485,7 +1916,7 @@ direct quest bindings take a QBit ID and avoid that ambiguity.
 | Internal | `eventSupport.removeScopeEvent(scopeName, tableName, eventId)` | Shared handler tables or replacement. Never remove another owner’s event. |
 | Internal | `RemoveMapEvent(eventId)` | Shared handler tables or replacement. Never remove another owner’s event. |
 | Internal | `RemoveGlobalEvent(eventId)` | Shared handler tables or replacement. Never remove another owner’s event. |
-| Internal | `ReplaceMapEvent(eventId, title, handler, hint)` | Shared handler tables or replacement. Never remove another owner’s event. |
+| Internal | `ReplaceMapEvent(eventId, title, handler, hint)` | Shared handler tables or replacement. A mod calls `mod.replaceEvent` for an event its `mod.yml` declares. |
 | Internal | `ReplaceGlobalEvent(eventId, title, handler, hint)` | Shared handler tables or replacement. Never remove another owner’s event. |
 | Internal | `eventSupport.appendScopeEvent(scopeName, tableName, eventId, handler)` | Shared handler tables or replacement. Never remove another owner’s event. |
 | Stable-ish | `AppendMapEvent(eventId, handler)` | Append after a handler. Only on declared extension points. |

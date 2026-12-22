@@ -36,6 +36,7 @@ struct SpellEntry
     int effectSoundId = 0;
     int displayObjectId = 0;
     int impactDisplayObjectId = 0;
+    int partyDamagePercent = 100;
     int damageBase = 0;
     // Damage per skill point is a roll from damageDiceMin to damageDiceSides; equal values are a fixed amount.
     int damageDiceSides = 0;

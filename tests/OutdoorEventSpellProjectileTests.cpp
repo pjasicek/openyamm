@@ -2,6 +2,7 @@
 
 #include "engine/AssetFileSystem.h"
 #include "game/data/GameDataLoader.h"
+#include "game/indoor/IndoorWorldRuntime.h"
 #include "game/outdoor/OutdoorWorldRuntime.h"
 #include "game/party/SkillData.h"
 #include "game/party/SpellIds.h"
@@ -13,6 +14,35 @@
 #include <limits>
 
 using namespace OpenYAMM::Game;
+
+TEST_CASE("event cannonballs keep physical damage indoors and outdoors despite sharing Arcane Mark's id")
+{
+    OpenYAMM::Engine::AssetFileSystem assets;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1, "mm8"));
+    GameDataLoader data;
+    REQUIRE(data.loadForHeadlessGameplay(assets));
+    GameplayProjectileService projectiles;
+    IndoorWorldRuntime indoor;
+    indoor.initialize({}, data.getMonsterTable(), data.getMonsterProjectileTable(), data.getObjectTable(),
+        data.getSpellTable(), data.getItemTable(), data.getChestTable(), nullptr, nullptr, nullptr, nullptr, nullptr,
+        &projectiles);
+    OutdoorWorldRuntime outdoor;
+    outdoor.initialize({}, data.getMonsterTable(), data.getMonsterProjectileTable(), data.getObjectTable(),
+        data.getSpellTable(), data.getItemTable(), nullptr, nullptr, data.getStandardItemEnchantTable(),
+        data.getSpecialItemEnchantTable(), &data.getChestTable(),
+        std::nullopt, std::nullopt, std::nullopt, std::nullopt);
+
+    IGameplayWorldRuntime *worlds[] = {&indoor, &outdoor};
+    for (IGameplayWorldRuntime *pWorld : worlds)
+    {
+        REQUIRE(pWorld->castEventSpell(136, 1, 2, 8704, 1950, 686, 8704, -2592, 686));
+        const GameplayProjectileService::ProjectileState *pShot = pWorld->projectileServiceView()->projectileState(0);
+        REQUIRE(pShot);
+        CHECK(pShot->objectName == "Cannonball");
+        CHECK(pShot->damageType == CombatDamageType::Physical);
+    }
+}
 
 TEST_CASE("emerald island cannon death blossom leaves its collision box and bursts out at sea")
 {

@@ -2368,10 +2368,10 @@ TEST_CASE("limits say what they hold: a hole 16 from a wall, a stairwell of twel
     // Four corners, two points for each of the eleven risers' ends... and the doorway's two sides.
     CHECK(largest == 28);
 
-    std::string near = rooms;
-    near.replace(near.find("[[80, 560], [208, 560], [208, 688], [80, 688]]"), 46,
+    std::string nearer = rooms;
+    nearer.replace(nearer.find("[[80, 560], [208, 560], [208, 688], [80, 688]]"), 46,
         "[[79, 560], [208, 560], [208, 688], [79, 688]]");
-    CHECK(issueText(buildRooms(near, "format: 0\nstart: {room: room:a, at: [800, 400]}\n"))
+    CHECK(issueText(buildRooms(nearer, "format: 0\nstart: {room: room:a, at: [800, 400]}\n"))
         .find("at least 16 units from its walls") != std::string::npos);
 
     // A ceiling may rise twice its run, and no more.
@@ -4468,11 +4468,11 @@ TEST_CASE("a plate may lie exactly 16 from a wall and under a hanging platform; 
     REQUIRE(exact.floorsOver(1, 20, 1000).size() == 1);
     CHECK(exact.floorsOver(1, 20, 1000)[0]->cogTriggered == 1);
     // One unit nearer it is refused, once: the event that names it adds nothing.
-    const BuiltTriggers near = buildTriggers(rooms, objects("at: [200, 1000], size: [370, 200]"), wiring);
-    CHECK_FALSE(near.rooms.built);
-    CHECK(near.rooms.issues.size() == 1);
-    CHECK(issueText(near.rooms).find("at least 16 from its walls") != std::string::npos);
-    CHECK(issueText(near.rooms).find("which is clicked") == std::string::npos);
+    const BuiltTriggers nearer = buildTriggers(rooms, objects("at: [200, 1000], size: [370, 200]"), wiring);
+    CHECK_FALSE(nearer.rooms.built);
+    CHECK(nearer.rooms.issues.size() == 1);
+    CHECK(issueText(nearer.rooms).find("at least 16 from its walls") != std::string::npos);
+    CHECK(issueText(nearer.rooms).find("which is clicked") == std::string::npos);
     // Under the block that hangs 308 above the floor a plate is cut; under the one standing on the floor it is not.
     const BuiltTriggers under = buildTriggers(rooms, objects("at: [200, 400], size: [100, 100]"), wiring);
     INFO(issueText(under.rooms));
@@ -11346,21 +11346,21 @@ TEST_CASE("a question's answer must be given before it, by a thing with a name; 
         });
     };
     // In the same room: given in time, by a thing with a name.
-    const std::vector<OpenYAMM::Studio::AuditFinding> near = audit(false);
+    const std::vector<OpenYAMM::Studio::AuditFinding> nearer = audit(false);
     std::string said;
 
-    for (const OpenYAMM::Studio::AuditFinding &finding : near)
+    for (const OpenYAMM::Studio::AuditFinding &finding : nearer)
     {
         said += finding.code + " " + finding.severity + " " + finding.message + "\n";
     }
 
     INFO(said);
-    CHECK(has(near, "question.answer", "info", "asks for \"rosebud\": given by event"));
+    CHECK(has(nearer, "question.answer", "info", "asks for \"rosebud\": given by event"));
     // Behind the door the answer opens: given too late.
-    const std::vector<OpenYAMM::Studio::AuditFinding> far = audit(true);
-    CHECK(has(far, "question.answer", "warning", "asks for \"rosebud\": given only by"));
+    const std::vector<OpenYAMM::Studio::AuditFinding> farther = audit(true);
+    CHECK(has(farther, "question.answer", "warning", "asks for \"rosebud\": given only by"));
     // The lever changes only a variable: a click on it shows nothing.
-    CHECK(has(near, "click.silent", "info", "(\"Lever\"): always, a click shows nothing"));
+    CHECK(has(nearer, "click.silent", "info", "(\"Lever\"): always, a click shows nothing"));
 }
 
 TEST_CASE("secret regions of a ceiling and secret plates; an effect that sets or clears the secret flag")

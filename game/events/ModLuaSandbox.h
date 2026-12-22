@@ -48,10 +48,11 @@ public:
     // The game's own handler, run from inside a mod's (a kill hook a mod's evt call set off), is the game's: its texts
     // translate as the game's. Pair each enter with a leave.
     void enterGameCode();
-    void leaveGameCode();
+    // False when a sandboxed handler failed or had already been disabled.
+    bool leaveGameCode();
     // Asked when a mod's handler fails: true when the game ended the handler on purpose (evt.OpenChest of a chest that
     // stays shut), which is no error and passes on to the game.
-    void setHandlerEndedCheck(std::function<bool()> check);
+    void setHandlerEndedCheck(std::function<bool(std::string_view message)> check);
     // The mod errors logged so far, each "Mod <mod>: <file>:<line>: <message>" (also written to std::cerr).
     const std::vector<std::string> &loggedErrors() const;
 
@@ -80,8 +81,14 @@ private:
         FrameKind kind = FrameKind::Handler;
         ScriptedEventScope scope = ScriptedEventScope::Map;
         bool ownMap = false;
+        // The map a map script runs on ("7d05.blv").
+        std::string map;
+        // The shipped event a handler of mod.replaceEvent took the place of, for mod.original; 0 for any other.
+        uint16_t replacedEvent = 0;
         // Where the function is defined (mods/<mod>/<path>:<line>), for an error Lua gives no place for.
         std::string where;
+        bool damageModifier = false;
+        bool gameplayObserver = false;
         bool disabled = false;
     };
 
@@ -90,6 +97,9 @@ private:
         FrameKind kind = FrameKind::Game;
         size_t record = 0;
         size_t queued = 0;
+        // Whether mod.original() ran the event already: once each time the handler runs.
+        bool ranOriginal = false;
+        bool failed = false;
         int64_t allocationLimit = 0;
     };
 
@@ -97,6 +107,8 @@ private:
     size_t ownerIndex(const std::shared_ptr<const ModLuaOwner> &owner);
     // Pushes a C closure that runs the function at `functionIndex` as a call record.
     void pushOwnedCall(lua_State *pLuaState, int functionIndex, size_t record);
+    // Whether a mod may ask a question whose answer runs the event: one it registered or replaced, or its topic's.
+    bool asksOwnEvent(lua_State *pLuaState, const CallRecord &caller, lua_Integer eventId) const;
     // Checks a call of the entry from the running mod and prepares its arguments; the problem, or empty.
     std::string checkCall(lua_State *pLuaState, const ModLuaApiEntry &entry);
     void pushFrame(FrameKind kind, size_t record);
@@ -107,6 +119,8 @@ private:
     static int ownedCall(lua_State *pLuaState);
     static int messageHandler(lua_State *pLuaState);
     static int currentScope(lua_State *pLuaState);
+    static int currentMap(lua_State *pLuaState);
+    static int handlerIsOff(lua_State *pLuaState);
     static void *allocate(void *pUserData, void *pBlock, size_t oldSize, size_t newSize);
 
     Engine::LuaStateOwner &m_lua;
@@ -122,7 +136,7 @@ private:
     std::vector<Frame> m_frames;
     // The variable selectors' tags a mod's SetValue, AddValue and SubtractValue may change (__modapi.variables).
     std::unordered_set<uint32_t> m_variableTags;
-    std::function<bool()> m_handlerEndedCheck;
+    std::function<bool(std::string_view message)> m_handlerEndedCheck;
     std::vector<std::string> m_loggedErrors;
 };
 }

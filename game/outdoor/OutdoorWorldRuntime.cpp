@@ -7888,7 +7888,7 @@ bool OutdoorWorldRuntime::steerOutdoorHomingProjectile(
         projectile, target ? &*target : nullptr, deltaSeconds);
 }
 
-bool OutdoorWorldRuntime::debugDamageActorUnattributed(size_t actorIndex, int damage)
+bool OutdoorWorldRuntime::applyUnattributedPhysicalDamage(size_t actorIndex, int damage)
 {
     if (actorIndex >= m_mapActors.size() || damage <= 0 || isActorUnavailableForCombat(m_mapActors[actorIndex]))
     {
@@ -9549,6 +9549,8 @@ void OutdoorWorldRuntime::updateWorld(float deltaSeconds)
 
     updateWorldItemSpotting(deltaSeconds);
     updateLandShade();
+    // Deliver hits on maps without model mechanisms too.
+    drainModEvents();
 
     if (!m_eventRuntimeState || m_eventRuntimeState->outdoorModelMechanisms.empty())
     {
@@ -13159,7 +13161,7 @@ bool OutdoorWorldRuntime::applyOutdoorActorPhysicsStep(
     const float collisionRadius = actorCollisionRadius(actor, &stats);
     bx::Vec3 resolvedVelocity = {actor.velocityX, actor.velocityY, actor.velocityZ};
     // A push's step for a living walker on the ground is refused where an indoor one would be (preventGroundActorLedge
-    // Drop): over a drop, into water or lava (a swimmer aside) or the void. Its own walk is never guarded here.
+    // Drop): over a drop, into water or lava (a swimmer aside) or the void.
     const bool guardPush = actor.pushed && !terminalCorpse && !actorCanFly && !airborne && m_pOutdoorMapData != nullptr
         && actor.currentHp > 0 && !actor.isDead;
     const OutdoorMoveState pushStartState = actor.movementState;
@@ -13175,9 +13177,14 @@ bool OutdoorWorldRuntime::applyOutdoorActorPhysicsStep(
         OutdoorIgnoredActorCollider{OutdoorActorCollisionSource::MapDelta, actorIndex},
         &resolvedVelocity);
 
-    if (guardPush
+    // Inertia and knockback bypass movement intent. Keep living surface swimmers in their water here too.
+    const bool leftWater = !terminalCorpse && !actorCanFly && canMonsterWalkOnWater(&stats)
+        && outdoorActorInWater(actor) && !isOutdoorMonsterWaterTile(
+            *m_pOutdoorMapData, m_outdoorLandMask, actor.movementState.x, actor.movementState.y);
+    const bool pushRefused = guardPush
         && outdoorPushStepRefused(*m_pOutdoorMapData, m_outdoorLandMask, &*m_outdoorMovementController, stats,
-            actor, pushStartState, collisionRadius))
+            actor, pushStartState, collisionRadius);
+    if (leftWater || pushRefused)
     {
         actor.movementState = pushStartState;
         resolvedVelocity = {0.0f, 0.0f, 0.0f};
@@ -13640,16 +13647,16 @@ void OutdoorWorldRuntime::applyOutdoorActorMovementIntegration(
                 candidateAfterWaterY);
     }
 
-    // D-36: a swimmer in its water stays there: a step whose centre would leave the water tiles, or its placement's
-    // home radius, slides along the shore or the radius, else stops; it keeps to the surface.
+    // Classic surface swimmers share the shoreline slide, but keep their own targeting and flight rules.
     const bool outdoorSwimmer = isOutdoorSwimmer(actor);
+    const bool swimming = (outdoorSwimmer || (!pStats->canFly && canMonsterWalkOnWater(pStats)))
+        && outdoorActorInWater(actor);
 
-    if (outdoorSwimmer && outdoorActorInWater(actor)
-        && (std::abs(desiredMoveX) > 0.001f || std::abs(desiredMoveY) > 0.001f))
+    if (swimming && (std::abs(desiredMoveX) > 0.001f || std::abs(desiredMoveY) > 0.001f))
     {
         float leashRadius = 0.0f;
 
-        if (!actor.spawnedAtRuntime && m_pOutdoorMapDeltaData != nullptr
+        if (outdoorSwimmer && !actor.spawnedAtRuntime && m_pOutdoorMapDeltaData != nullptr
             && actorIndex < m_pOutdoorMapDeltaData->actors.size())
         {
             leashRadius = float(m_pOutdoorMapDeltaData->actors[actorIndex].leashRadius);
@@ -13776,6 +13783,13 @@ void OutdoorWorldRuntime::applyOutdoorActorMovementIntegration(
             OutdoorIgnoredActorCollider{OutdoorActorCollisionSource::MapDelta, actorIndex},
             &resolvedVelocity,
             &resolvedVelocityUpdatesYaw);
+        // A collision slide can carry an otherwise legal step across the shoreline.
+        if (swimming && !isOutdoorMonsterWaterTile(
+                *m_pOutdoorMapData, m_outdoorLandMask, actor.movementState.x, actor.movementState.y))
+        {
+            actor.movementState = movementStartState;
+            resolvedVelocity = {0.0f, 0.0f, 0.0f};
+        }
         syncActorFromMovementState(actor);
         applyResolvedActorHorizontalVelocity(actor, resolvedVelocity, resolvedVelocityUpdatesYaw);
         actor.velocityZ = actor.movementState.verticalVelocity;
@@ -15457,6 +15471,7 @@ bool OutdoorWorldRuntime::spawnSpellProjectile(
     spawnRequest.sourceKind = projectileSourceKindFromSpellSource(request.sourceKind);
     spawnRequest.sourceId = request.sourceId;
     spawnRequest.sourcePartyMemberIndex = request.sourcePartyMemberIndex;
+    spawnRequest.castSpellId = spellLookFor(request.spellId, request.lookSpellId);
 
     // Hesper's Kinetic Coil: the wearer's spells fly faster.
     if (spawnRequest.sourceKind == ProjectileState::SourceKind::Party && m_pParty != nullptr)
@@ -17697,7 +17712,12 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                     GameplayProjectileService::partyShieldModifiers(projectile, m_pParty),
                     projectile.critical,
                     // An arrow's Chaining Arrows leap (it struck a monster before) makes no flinch.
-                    projectile.chainStruckActorIds.empty()))
+                    projectile.chainStruckActorIds.empty(),
+                    false,
+                    {projectile.sourcePartyMemberIndex,
+                        projectile.castSpellId ? projectile.castSpellId
+                            : uint32_t(std::max(0, projectile.spellId)),
+                        projectile.sourceWeaponId, projectile.damageType, &appliedDamage, true}))
             {
                 appliedDamage = 0;
             }
@@ -17970,7 +17990,12 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                         GameplayProjectileService::projectileShieldTier(projectile),
                         GameplayProjectileService::partyShieldModifiers(projectile, m_pParty),
                         projectile.critical,
-                        projectile.chainStruckActorIds.empty() && !projectile.quietBlast))
+                        projectile.chainStruckActorIds.empty() && !projectile.quietBlast,
+                        false,
+                        {projectile.sourcePartyMemberIndex,
+                            projectile.castSpellId ? projectile.castSpellId
+                                : uint32_t(std::max(0, projectile.spellId)),
+                            projectile.sourceWeaponId, projectile.damageType, &appliedDamage, true}))
                 {
                     appliedDamage = 0;
                 }
@@ -18861,6 +18886,7 @@ bool OutdoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeAc
     }
 
     state.actorId = pActor->actorId;
+    state.group = pActor->group;
     state.yawRadians = pActor->yawRadians;
     state.placementYawRadians = !pActor->spawnedAtRuntime && m_pOutdoorMapDeltaData != nullptr
         && actorIndex < m_pOutdoorMapDeltaData->actors.size()
@@ -19843,6 +19869,8 @@ std::optional<GameplayCombatActorInfo> OutdoorWorldRuntime::combatActorInfoById(
 
         GameplayCombatActorInfo info = {};
         info.actorId = actor.actorId;
+        info.actorIndex = uint32_t(&actor - m_mapActors.data());
+        info.pet = actor.petKind != SummonedPetKind::None;
         info.monsterId = actor.monsterId;
         info.currentHp = actor.currentHp;
         info.maxHp = actor.maxHp;
@@ -21879,7 +21907,8 @@ bool OutdoorWorldRuntime::applyPartyAttackToMapActor(
     const ShieldHitModifiers &shieldModifiers,
     bool critical,
     bool hitReaction,
-    bool melee)
+    bool melee,
+    const PartyDamageSource &attack)
 {
     if (actorIndex >= m_mapActors.size() || damage <= 0)
     {
@@ -21938,6 +21967,21 @@ bool OutdoorWorldRuntime::applyPartyAttackToMapActor(
         return false;
     }
 
+    // Whether it fought for the party before the hit breaks its control (MAW reads Ally 9999 at the kill).
+    const bool partyAlly = outdoorActorFightsForParty(actor);
+    std::optional<ModGameplayEvent> modHit;
+    if (observesDamage() && actor.hostileToParty && !partyAlly)
+    {
+        modifyPartyHit(modHit.emplace(), attack, actorIndex, actor.monsterId, critical,
+            actor.currentHp, damage);
+        if (damage == 0)
+        {
+            finishDamage(*modHit, modHit->hpBefore, false);
+            // Keep melee on-hit effects and direct spell costs. Projectiles were already paid for.
+            return !attack.ranged;
+        }
+    }
+
     if (m_pGameplayActorService != nullptr
         && m_pGameplayActorService->hasPainReflection(buildGameplayActorSpellEffectState(actor))
         && m_pParty != nullptr)
@@ -21957,8 +22001,6 @@ bool OutdoorWorldRuntime::applyPartyAttackToMapActor(
     GameplayActorService fallbackActorService = {};
     const GameplayActorService *pActorService =
         m_pGameplayActorService != nullptr ? m_pGameplayActorService : &fallbackActorService;
-    // Whether it fought for the party before the hit breaks its control (MAW reads Ally 9999 at the kill).
-    const bool partyAlly = outdoorActorFightsForParty(actor);
     GameplayActorSpellEffectState effectState = buildGameplayActorSpellEffectState(actor);
     pActorService->breakFearAndControlOnPartyDamage(effectState);
     applyGameplayActorSpellEffectState(effectState, actor);
@@ -21985,6 +22027,10 @@ bool OutdoorWorldRuntime::applyPartyAttackToMapActor(
     const int shieldDamage = damage > 0 ? 0 : static_cast<int>(std::lround(shieldHit.shieldDamage));
     const int previousHp = actor.currentHp;
     actor.currentHp = std::max(0, actor.currentHp - damage);
+    if (modHit && modHit->originalAmount > 0)
+    {
+        finishDamage(*modHit, actor.currentHp, actor.currentHp <= 0);
+    }
     noteMm9ActorHit(actorIndex, ActorAiTargetKind::Party, static_cast<size_t>(-1), previousHp - actor.currentHp);
     int experienceReward = 0;
     faceMapActorReaction(actor, partyX - actor.preciseX, partyY - actor.preciseY);
@@ -22103,9 +22149,10 @@ bool OutdoorWorldRuntime::applyPartyAttackMeleeDamage(
     const ShieldHitModifiers &shieldModifiers,
     bool critical,
     bool hitReaction,
-    uint32_t weaponItemId)
+    uint32_t weaponItemId,
+    const PartyDamageSource &attack)
 {
-    // Outdoor maps have no MonsterDamage hook yet (E11's outdoor half).
+
     (void)weaponItemId;
 
     // A replica does not change its map: its host does this for the player (ReplicaWorldCalls.h).
@@ -22118,7 +22165,8 @@ bool OutdoorWorldRuntime::applyPartyAttackMeleeDamage(
     }
 
     return applyPartyAttackToMapActor(
-        actorIndex, damage, source.x, source.y, source.z, shieldTier, shieldModifiers, critical, hitReaction, true);
+        actorIndex, damage, source.x, source.y, source.z, shieldTier, shieldModifiers, critical, hitReaction, true,
+        attack);
 }
 
 bool OutdoorWorldRuntime::applyPartyAttackMeleeBModelDamage(size_t bModelIndex, int damage)
@@ -22367,6 +22415,7 @@ bool OutdoorWorldRuntime::spawnPartyAttackProjectile(const GameplayPartyAttackPr
     }
 
     PartyProjectileRequest worldRequest = {};
+    worldRequest.sourceWeaponId = request.sourceWeaponId;
     worldRequest.sourcePartyMemberIndex = static_cast<uint32_t>(request.sourcePartyMemberIndex);
     worldRequest.objectId = request.objectId;
     worldRequest.impactObjectId = request.impactObjectId;
@@ -22666,7 +22715,9 @@ bool OutdoorWorldRuntime::applyDirectSpellImpactToMapActor(
     }
 
     const bool applied = applyPartyAttackToMapActor(actorIndex, appliedDamage, partyX, partyY, partyZ,
-        ShieldAttackTier::Spell, shieldModifiers, critical);
+        ShieldAttackTier::Spell, shieldModifiers, critical, true, false,
+        {sourcePartyMemberIndex, spellLookFor(spellId, m_castLookSpellId), 0, damageType,
+            execution ? nullptr : &appliedDamage});
 
     if (applied && m_pGameplayCombatController != nullptr)
     {
@@ -24058,6 +24109,7 @@ bool OutdoorWorldRuntime::takeActiveCorpseItem(size_t itemIndex, ChestItemState 
     }
 
     item = m_activeCorpseView->items[itemIndex];
+    item.item.rulesetFields.lootFiltered = 0;
     m_activeCorpseView->items.erase(m_activeCorpseView->items.begin() + static_cast<ptrdiff_t>(itemIndex));
 
     if (m_activeCorpseView->items.empty())
@@ -26852,6 +26904,7 @@ bool OutdoorWorldRuntime::spawnPartyProjectile(const PartyProjectileRequest &req
     spawnRequest.sourceKind = ProjectileState::SourceKind::Party;
     spawnRequest.sourceId = request.sourcePartyMemberIndex + 1;
     spawnRequest.sourcePartyMemberIndex = request.sourcePartyMemberIndex;
+    spawnRequest.sourceWeaponId = request.sourceWeaponId;
 
     // Hesper's Kinetic Coil: the wearer's missiles and spells fly faster.
     spawnRequest.speedMultiplier = implantProjectileSpeedMultiplier(

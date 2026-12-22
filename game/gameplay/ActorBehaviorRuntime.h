@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <memory>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -19,8 +20,10 @@
 namespace OpenYAMM::Game
 {
 class ActorBehaviorCatalog;
+class ContentModBehaviorState;
 class IGameplayWorldRuntime;
 class Party;
+class ScriptedEventProgram;
 class SpellTable;
 
 struct ActorBehaviorSpell
@@ -224,6 +227,8 @@ struct ActorBehaviorFrameFacts
     float deltaSeconds = 0.0f;
     // For self:qbit (null in tests without a party).
     const Party *pParty = nullptr;
+    // The map's events, for a mod's self:runEvent, which runs only the mod's own.
+    const ScriptedEventProgram *pMapEvents = nullptr;
     GameplayWorldPoint partyPosition;
     uint32_t actorCount = 0;
     // Scripted actors, plus actors appended since the last frame (candidates for a monster's default behaviour).
@@ -297,7 +302,8 @@ public:
         uint32_t scannedActorCount = 0;
     };
 
-    ActorBehaviorRuntime() = default;
+    ActorBehaviorRuntime();
+    ~ActorBehaviorRuntime();
     ActorBehaviorRuntime(const ActorBehaviorRuntime &) = delete;
     ActorBehaviorRuntime &operator=(const ActorBehaviorRuntime &) = delete;
 
@@ -374,9 +380,30 @@ public:
     const SpellTable *spellTable() const;
 
 private:
+    // A Lua state and the behaviours loaded in it: one for the game's scripts and one for each content mod's.
+    struct LuaHost
+    {
+        LuaHost();
+        ~LuaHost();
+        LuaHost(const LuaHost &) = delete;
+        LuaHost &operator=(const LuaHost &) = delete;
+
+        const Engine::LuaStateOwner &lua() const;
+        bool call(int argumentCount, int resultCount, std::optional<std::string> &error) const;
+
+        // The game's own state, or a mod's sandbox.
+        std::optional<Engine::LuaStateOwner> game;
+        std::unique_ptr<ContentModBehaviorState> pMod;
+        std::unordered_map<std::string, int> moduleReferences;
+        bool failed = false;
+    };
+
     struct InstanceRecord
     {
         ActorBehaviorInstanceState state;
+        // The state its script runs in, and its behaviour table there; null before the script loaded.
+        LuaHost *pHost = nullptr;
+        int moduleReference = LUA_NOREF;
         int selfReference = LUA_NOREF;
         int stateReference = LUA_NOREF;
         bool needsLoadCallback = false;
@@ -394,9 +421,9 @@ private:
         ActorBehaviorMm9Script mm9;
     };
 
-    bool ensureLua();
+    LuaHost *ensureHost(const std::string &owner);
     void destroyLua();
-    int moduleReference(const std::string &behaviorId);
+    int moduleReference(LuaHost &host, const std::string &behaviorId);
     bool ensureInstanceLua(InstanceRecord &record);
     bool pushHandler(InstanceRecord &record, const char *pHandlerName, const char *pTableKey);
     bool callPushedHandler(
@@ -477,9 +504,8 @@ private:
     GameplayWorldPoint m_aiPartyPosition;
     float m_aiPartyRadius = 0.0f;
 
-    std::optional<Engine::LuaStateOwner> m_lua;
-    bool m_luaFailed = false;
-    std::unordered_map<std::string, int> m_moduleReferences;
+    // By owner: the empty id is the game's own.
+    std::unordered_map<std::string, LuaHost> m_hosts;
     LuaCallContext *m_pActiveCall = nullptr;
 };
 }

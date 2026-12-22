@@ -339,3 +339,20 @@ TEST_CASE("content mod media: a cooked loading page replaces its PNG in the save
     CHECK(contentModFolderFingerprint(author, error).value_or("") != contentModFolderFingerprint(release, error));
     std::filesystem::remove_all(root);
 }
+
+TEST_CASE("content mod video reader accepts a bounded Theora stream and rejects truncated pages")
+{
+    using namespace OpenYAMM::Engine;
+    CHECK(isAllowedModFile("assets/videos/dawn.ogv"));
+    CHECK_FALSE(isAllowedModFile("assets/videos/other/dawn.ogv"));
+    CHECK_FALSE(isAllowedModFile("dawn.ogv"));
+    CHECK(modFileSizeLimit("assets/videos/dawn.OGV") == 64 * 1024 * 1024);
+    std::ifstream input(std::filesystem::path(OPENYAMM_SOURCE_DIR) / "tests/fuzz/corpus/ogv/black.ogv",
+        std::ios::binary);
+    REQUIRE(input.good());
+    std::vector<uint8_t> bytes(std::istreambuf_iterator<char>(input), {});
+    REQUIRE(validModVideo(bytes));
+    CHECK_FALSE(validModVideo(std::span(bytes).first(bytes.size() - 1)));
+    bytes[0] = 0;
+    CHECK_FALSE(validModVideo(bytes));
+}

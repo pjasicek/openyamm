@@ -109,7 +109,7 @@ target_include_directories(oymap_core
         ${OYMAP_CGLTF_INCLUDE_DIR}
 )
 target_link_libraries(oymap_core PUBLIC openyamm_core_compile openyamm_core yaml-cpp::yaml-cpp oymap_bx oymap_lua physfs-static oymap_musl_math
-    oymap_zstd)
+    oymap_zstd PRIVATE oymap_png)
 # The engine's development asset root (engine/AssetPaths); the studio is always told its root, this is the default.
 target_compile_definitions(oymap_core PUBLIC OPENYAMM_DEV_ASSETS_DIR="${OPENYAMM_ROOT}/assets_dev")
 

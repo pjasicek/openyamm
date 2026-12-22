@@ -27,6 +27,8 @@ constexpr float SteepFloorSlideDownSpeed = 20.0f;
 constexpr float GravityPerSecond = 960.0f;
 constexpr float GroundSnapSlack = 8.0f;
 constexpr float SquatBodyLeadingProbeDistance = 64.0f;
+// How far a flyer's back may stand in a ceiling: contact rounding, not a way in.
+constexpr float FlyerCeilingSlack = 1.0f;
 constexpr float CoplanarFloorHeightTolerance = 1.0f;
 constexpr float FlatTreadNormalZ = 0.999f;
 // A walkable slope's edge this far above the feet is stepped onto (a flat tread only from GroundSnapSlack up).
@@ -2273,7 +2275,55 @@ IndoorMoveState IndoorMovementController::resolveFlyingActorMove(
         *pVerticalDebugInfo = {};
     }
 
-    const auto constrainToFlyingFloor = [this, &body](const IndoorMoveState &candidate) -> IndoorMoveState
+    // How far a flyer's back passes the lowest ceiling over its feet in the sectors its body may be in (a cave's roof
+    // slopes down to its walls, and at a room's edge the floor and the roof can belong to different rooms).
+    struct CeilingOverlap
+    {
+        float depth = 0.0f;
+        size_t faceIndex = static_cast<size_t>(-1);
+    };
+    const auto ceilingOverlap =
+        [this, &body](float x, float y, float footZ, const std::array<int16_t, 5> &sectorIds) -> CeilingOverlap
+    {
+        const RuntimeGeometryCache &runtimeCache = runtimeGeometryCache();
+        CeilingOverlap overlap = {};
+
+        for (size_t index = 0; index < sectorIds.size(); ++index)
+        {
+            const int16_t sectorId = sectorIds[index];
+
+            if (sectorId < 0 || std::find(sectorIds.begin(), sectorIds.begin() + index, sectorId)
+                != sectorIds.begin() + index)
+            {
+                continue;
+            }
+
+            const IndoorCeilingSample ceiling = sampleIndoorCeiling(
+                *m_pIndoorMapData,
+                runtimeCache.vertices,
+                x,
+                y,
+                footZ,
+                sectorId,
+                &runtimeCache.nonBlockingMechanismFaceMask,
+                &m_runtimeGeometryCache.geometryCache);
+
+            if (ceiling.hasCeiling && footZ + body.height - ceiling.height > overlap.depth)
+            {
+                overlap = {footZ + body.height - ceiling.height, ceiling.faceIndex};
+            }
+        }
+
+        return overlap;
+    };
+
+    // Lifts a flyer that moved into a rising floor onto it. Where its body would pass the ceiling there is no way on:
+    // nothing is returned, with the slope to slide along in blockingFaceIndex. A Blood Sucker pressed into the foot of
+    // a cave wall in Goblinwatch rose along it through the sloped roof and flew on in the rock.
+    size_t blockingFaceIndex = static_cast<size_t>(-1);
+    const auto constrainToFlyingFloor =
+        [this, &body, &state, &ceilingOverlap, &blockingFaceIndex](const IndoorMoveState &candidate)
+        -> std::optional<IndoorMoveState>
     {
         if (m_pIndoorMapData == nullptr)
         {
@@ -2305,7 +2355,23 @@ IndoorMoveState IndoorMovementController::resolveFlyingActorMove(
                 preferredSectorId,
                 &runtimeCache.nonBlockingMechanismFaceMask);
 
-        if (!floor.hasFloor || candidate.footZ >= floor.height || floor.height > probeZ + GroundSnapSlack)
+        const bool lifted =
+            floor.hasFloor && candidate.footZ < floor.height && floor.height <= probeZ + GroundSnapSlack;
+        const std::array<int16_t, 5> sectorIds =
+            {floor.sectorId, candidate.sectorId, candidate.eyeSectorId, state.sectorId, state.eyeSectorId};
+        const CeilingOverlap overlap =
+            ceilingOverlap(candidate.x, candidate.y, lifted ? floor.height : candidate.footZ, sectorIds);
+
+        // A body too tall for the place it already stands in may still move, but no deeper into the ceiling: a slack
+        // per step would let it creep through.
+        if (overlap.depth > FlyerCeilingSlack
+            && overlap.depth > ceilingOverlap(state.x, state.y, state.footZ, sectorIds).depth)
+        {
+            blockingFaceIndex = lifted ? floor.faceIndex : overlap.faceIndex;
+            return std::nullopt;
+        }
+
+        if (!lifted)
         {
             return candidate;
         }
@@ -2334,12 +2400,13 @@ IndoorMoveState IndoorMovementController::resolveFlyingActorMove(
     const float savedVerticalVelocity = state.verticalVelocity;
     horizontalState.verticalVelocity = 0.0f;
 
-    IndoorMoveState resolvedState =
-        resolveMove(
+    const auto moveHorizontally = [&](float velocityX, float velocityY) -> std::optional<IndoorMoveState>
+    {
+        return constrainToFlyingFloor(resolveMove(
             horizontalState,
             body,
-            desiredVelocityX,
-            desiredVelocityY,
+            velocityX,
+            velocityY,
             false,
             deltaSeconds,
             pContactedActorIndices,
@@ -2350,8 +2417,24 @@ IndoorMoveState IndoorMovementController::resolveFlyingActorMove(
             ignoreActorCollisions,
             420.0f,
             1.0f,
-            true);
-    resolvedState = constrainToFlyingFloor(resolvedState);
+            true));
+    };
+
+    std::optional<IndoorMoveState> horizontalMove = moveHorizontally(desiredVelocityX, desiredVelocityY);
+
+    if (!horizontalMove)
+    {
+        // Slide along the slope that left no room.
+        const IndoorFaceGeometryData *pSlope = m_runtimeGeometryCache.geometryCache.geometryForFace(
+            *m_pIndoorMapData, runtimeGeometryCache().vertices, blockingFaceIndex);
+        const bx::Vec3 away = pSlope != nullptr
+            ? normalizeVec({pSlope->normal.x, pSlope->normal.y, 0.0f}) : bx::Vec3{0.0f, 0.0f, 0.0f};
+        const float into = std::min(0.0f, desiredVelocityX * away.x + desiredVelocityY * away.y);
+        horizontalMove = into < 0.0f
+            ? moveHorizontally(desiredVelocityX - away.x * into, desiredVelocityY - away.y * into) : std::nullopt;
+    }
+
+    IndoorMoveState resolvedState = horizontalMove.value_or(state);
 
     if (resolvedState.footZ > state.footZ)
     {
@@ -2373,7 +2456,7 @@ IndoorMoveState IndoorMovementController::resolveFlyingActorMove(
             pVerticalDebugInfo,
             true,
             ignoreActorCollisions);
-    return constrainToFlyingFloor(verticalState);
+    return constrainToFlyingFloor(verticalState).value_or(resolvedState);
 }
 
 IndoorMoveState IndoorMovementController::resolveMoveSingleStep(

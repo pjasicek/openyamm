@@ -24,7 +24,7 @@ is ignored. It is part of the MM9 balance plan ([BALANCE_PLAN.md](mm9_rework/BAL
   (MM9) still rolls none at level 6, items with `NoRandom` never roll, and a found artifact does not roll again. The
   unique "Special" items (Mace of the Sun, Clanker's Amulet and the like) are not artifacts and stay in the pool.
 - **Spellbooks** are world-flagged the same way: every world has its own book of each spell (MM6, MM7 and MM8 in the
-  merged table, MM9's from `tools/mm9_import_discovery/mm9_spellbooks.py`, Xeen's 12901-12999 from
+  merged table, MM9's from `tools/mm9_import_discovery/mm9_spellbooks.py`, Xeen's 12901-12999 and 12433-12443 from
   `tools/xeen/gen_items.py`, copies of MM8's), so a book drops only in its world. A guild sells only its world's books
   (`ItemTable::spellbookItemIdForSpell`): a world without books of its own has empty guild shelves (Xeen until
   2026-11-21, feedback F7).

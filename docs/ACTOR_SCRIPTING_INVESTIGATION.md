@@ -324,6 +324,8 @@ Scenarios run a map script's code with `lua_event: {source}` (tests/scenarios/RE
 
 ### Sandbox and errors
 
+- A content mod's behaviours run in a state of their own with fewer functions and tighter limits
+  ([Mod security](modding/SECURITY.md)). This section is about the game's own.
 - Available libraries: base, table, string, math and coroutine. `load`, `loadfile`, `dofile`, `require`,
   `math.random` and `math.randomseed` are removed.
 - Each behaviour module gets its own globals table that falls back to the shared one.

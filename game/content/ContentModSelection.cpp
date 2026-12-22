@@ -4,6 +4,7 @@
 #include "game/content/ContentModMapAdditions.h"
 #include "game/content/ContentModTableCatalog.h"
 #include "game/events/ModLuaApi.h"
+#include "game/party/SkillData.h"
 
 #include <algorithm>
 #include <cctype>
@@ -587,6 +588,8 @@ std::vector<std::string> contentModOwnedRecordProblems(
     const std::vector<const ContentModManifest *> &requiredMods)
 {
     std::vector<std::string> problems;
+    std::map<std::string, std::set<std::string>> pieces;
+    std::map<std::string, uint32_t> sets;
     const auto owns = [](const ContentModManifest &owner, const std::string &domain, uint32_t id)
     {
         const ContentModIdRange *pRange = owner.findIdRange(domain);
@@ -638,7 +641,8 @@ std::vector<std::string> contentModOwnedRecordProblems(
         std::string error;
 
         if (pDescriptor == nullptr
-            || (entry.table != "item_effects" && entry.table != "kill_credits" && entry.table != "hand_ins"
+            || (entry.table != "item_effects" && entry.table != "items" && entry.table != "item_sets"
+                && entry.table != "kill_credits" && entry.table != "hand_ins"
                 && entry.table != "roster")
             || !parseContentModRecords(entry.text, entry.operation, mod.id, entry.path, records, error))
         {
@@ -647,6 +651,39 @@ std::vector<std::string> contentModOwnedRecordProblems(
 
         for (const ContentModRecord &record : records)
         {
+            if (entry.table == "item_effects" || entry.table == "item_sets")
+            {
+                bool formula = false;
+                bool target = false;
+                bool source = false;
+                bool amount = false;
+                for (const ContentModFieldValue &value : record.values)
+                {
+                    formula |= value.field.starts_with("formula_");
+                    target |= value.field == "formula_stat" && !value.value.empty();
+                    if (value.field == "formula_source")
+                    {
+                        source = !value.value.empty();
+                        if (source && value.value != "level"
+                            && !contains(pDescriptor->findField("formula_stat")->choices, value.value)
+                            && !skillIdForSkillName(value.value))
+                        {
+                            problems.push_back(record.source.text() + ": invalid formula_source '" + value.value + "'");
+                        }
+                    }
+                    if (value.field == "formula_base" || value.field == "formula_scale")
+                    {
+                        std::string number;
+                        amount |= checkContentModFieldValue(*pDescriptor->findField(value.field), value.value, number)
+                            .empty() && !number.empty() && number != "0";
+                    }
+                }
+                if (formula && !(target && source && amount))
+                {
+                    problems.push_back(record.source.text() + ": supply formula_stat, formula_source and a nonzero "
+                        "formula_base or formula_scale");
+                }
+            }
             for (const ContentModFieldValue &value : record.values)
             {
                 const std::string where = entry.table + " " + entry.path + ":" + std::to_string(value.line) + ": ";
@@ -657,7 +694,28 @@ std::vector<std::string> contentModOwnedRecordProblems(
                     continue;
                 }
 
-                if (value.field == "item_id")
+                if (value.field == "set_id")
+                {
+                    if (!isValidContentModId(value.value))
+                    {
+                        problems.push_back(where + "set_id needs a local lowercase identifier");
+                    }
+                    for (const ContentModFieldValue &other : record.values)
+                    {
+                        if (entry.table == "items" && other.field == "equip_stat")
+                        {
+                            pieces[value.value].insert(other.value);
+                        }
+                        if (entry.table == "item_sets" && other.field == "required_piece_count")
+                        {
+                            for (uint32_t count : numbersOf(*pDescriptor->findField(other.field), other.value))
+                            {
+                                sets[value.value] = std::max(sets[value.value], count);
+                            }
+                        }
+                    }
+                }
+                else if (value.field == "item_id")
                 {
                     for (const uint32_t item : numbersOf(*pField, value.value))
                     {
@@ -711,6 +769,37 @@ std::vector<std::string> contentModOwnedRecordProblems(
                     }
                 }
             }
+        }
+    }
+
+    for (const auto &[id, kinds] : pieces)
+    {
+        if (!sets.contains(id))
+        {
+            problems.push_back("set_id " + id + " has no item_sets thresholds");
+        }
+    }
+    for (const auto &[id, required] : sets)
+    {
+        if (!pieces.contains(id))
+        {
+            problems.push_back("item_sets " + id + " has no items");
+            continue;
+        }
+        const auto &kinds = pieces.at(id);
+        uint32_t slots = kinds.contains("Ring") ? 6 : 0;
+        for (const char *kind : {"Missile", "Armor", "Helm", "Belt", "Cloak", "Gauntlets", "Boots", "Amulet"})
+        {
+            slots += kinds.contains(kind);
+        }
+        // Class and ruleset exceptions can let even two-handed weapons go in either hand.
+        const bool weapon = kinds.contains("Weapon") || kinds.contains("Weapon1or2")
+            || kinds.contains("WeaponW") || kinds.contains("Weapon2");
+        slots += weapon ? 2 : kinds.count("Shield");
+        if (required > slots)
+        {
+            problems.push_back("item_sets " + id + ": required_piece_count " + std::to_string(required)
+                + " exceeds the " + std::to_string(slots) + " available equipment slots");
         }
     }
 
@@ -1122,6 +1211,8 @@ ContentModSelection resolveContentModSelection(
     std::map<std::string, size_t> positions;
     // The reservations, growing by the ranges of each mod that goes on.
     std::vector<ContentIdReservation> reservations = context.reservations;
+    // The mod that replaces an event (map, number) last, of those that went on.
+    std::map<std::pair<std::string, uint16_t>, std::string> eventReplacers;
 
     for (size_t index = 0; index < enabled.size(); ++index)
     {
@@ -1341,6 +1432,21 @@ ContentModSelection resolveContentModSelection(
             }
         }
 
+        for (size_t index = 0; !problem && index < mod.replacesEvents.size(); ++index)
+        {
+            const ContentModEventReplacement &replacement = mod.replacesEvents[index];
+            const auto replacer = eventReplacers.find({replacement.map, replacement.event});
+
+            if (replacer != eventReplacers.end() && replacer->second != replacement.supersedes)
+            {
+                const std::string &other = replacer->second;
+                problem = refusal("it replaces event " + std::to_string(replacement.event) + " of "
+                    + replacement.map + ", which " + other + " replaces too: only one of them can be on, unless "
+                    + mod.id + " requires " + other + " and names it in that entry's supersedes",
+                    ContentModProblemCode::EventClash, {{"mod", other}});
+            }
+        }
+
         if (!problem && selection.gameplay.size() >= SavedContentModLimit)
         {
             // A save records at most this many and its reader refuses more: with one more on, the game would write
@@ -1355,6 +1461,11 @@ ContentModSelection resolveContentModSelection(
             problem->id = mod.id;
             selection.refused.push_back(std::move(*problem));
             continue;
+        }
+
+        for (const ContentModEventReplacement &replacement : mod.replacesEvents)
+        {
+            eventReplacers[{replacement.map, replacement.event}] = mod.id;
         }
 
         selection.gameplay.push_back(mod.id);
@@ -1484,7 +1595,8 @@ std::optional<std::string> qualifyContentModReference(
 
 std::string contentModSaveRecordProblem(const ContentModSaveRecord &record)
 {
-    if (record.mods.size() > SavedContentModLimit || record.assignments.size() > SavedContentIdAssignmentLimit)
+    if (record.mods.size() > SavedContentModLimit || record.assignments.size() > SavedContentIdAssignmentLimit
+        || record.owners.size() > SavedContentIdAssignmentLimit)
     {
         return "the save records more content mods or numbers than a game can have";
     }
@@ -1501,6 +1613,15 @@ std::string contentModSaveRecordProblem(const ContentModSaveRecord &record)
 
     std::set<std::pair<std::string, std::string>> symbols;
     std::set<std::pair<std::string, uint32_t>> numbers;
+
+    for (const ContentIdAssignment &owner : record.owners)
+    {
+        if (canonicalContentIdDomain(owner.domain) != owner.domain || !ids.contains(owner.key) || !owner.id
+            || !numbers.emplace(owner.domain, owner.id).second)
+        {
+            return "invalid or duplicate fixed mod record " + owner.domain + " " + std::to_string(owner.id);
+        }
+    }
 
     for (const ContentIdAssignment &assignment : record.assignments)
     {
@@ -1543,7 +1664,7 @@ std::vector<SavedContentModCheck> checkSavedContentMods(
         {
             check.status = SavedContentModStatus::OtherVersion;
         }
-        else if (pNow->fingerprint != mod.fingerprint || pNow->saveSchema != mod.saveSchema)
+        else if (*pNow != mod)
         {
             check.status = SavedContentModStatus::OtherFiles;
         }
@@ -1561,12 +1682,23 @@ std::vector<SavedContentModCheck> checkSavedContentMods(
         }
     }
 
-    // The same mods, in another order.
-    if (!differs && saved != current)
+    // A changed release can also be in the wrong position. Keep both reasons visible.
+    if (checks.size() == saved.size() && saved.size() == current.size()
+        && !std::ranges::equal(saved, current, {}, &SavedContentMod::id, &SavedContentMod::id))
     {
-        for (SavedContentModCheck &check : checks)
+        if (differs)
         {
-            check.status = SavedContentModStatus::Order;
+            for (const SavedContentMod &mod : saved)
+            {
+                checks.push_back({mod.id, mod.version, mod.version, SavedContentModStatus::Order});
+            }
+        }
+        else
+        {
+            for (SavedContentModCheck &check : checks)
+            {
+                check.status = SavedContentModStatus::Order;
+            }
         }
     }
 
@@ -1585,7 +1717,7 @@ std::vector<std::string> savedContentModsWithChangedFiles(
             [&mod](const SavedContentMod &entry) { return entry.id == mod.id; });
 
         if (now != current.end() && now->version == mod.version && now->saveSchema == mod.saveSchema
-            && now->fingerprint != mod.fingerprint)
+            && now->apiMajor == mod.apiMajor && now->apiMinor == mod.apiMinor && now->fingerprint != mod.fingerprint)
         {
             changed.push_back(mod.id);
         }
@@ -1613,10 +1745,52 @@ std::vector<SavedContentMod> savedContentModsAcceptingChangedFiles(
     return accepted;
 }
 
-std::string contentModSaveMismatch(const ContentModSaveRecord &saved, const ContentModSaveRecord &current)
+bool contentModUpgradeAvailable(const std::vector<SavedContentMod> &saved,
+    const std::vector<SavedContentMod> &current, const std::vector<ContentModManifest> &mounted)
 {
-    if (saved.mods == current.mods)
+    if (saved.size() != current.size() || saved == current)
     {
+        return false;
+    }
+
+    for (size_t i = 0; i < saved.size(); ++i)
+    {
+        const SavedContentMod &old = saved[i];
+        const SavedContentMod &now = current[i];
+        if (old == now)
+        {
+            continue;
+        }
+
+        const auto mod = std::ranges::find(mounted, now.id, &ContentModManifest::id);
+        const std::optional<ContentModVersion> version = parseContentModVersion(old.version);
+        if (old.id != now.id || !old.saveSchema || old.saveSchema != now.saveSchema || mod == mounted.end()
+            || !mod->compatibleFrom || !version || *version < *mod->compatibleFrom || *version >= mod->version
+            || mod->versionText != now.version || mod->saveSchema != now.saveSchema)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+std::string contentModSaveMismatch(const ContentModSaveRecord &saved, const ContentModSaveRecord &current,
+    const std::vector<ContentModManifest> &approved)
+{
+    if (saved.mods == current.mods || contentModUpgradeAvailable(saved.mods, current.mods, approved))
+    {
+        if (!saved.owners.empty())
+        {
+            const std::set<ContentIdAssignment> owners(current.owners.begin(), current.owners.end());
+            for (const ContentIdAssignment &owner : saved.owners)
+            {
+                if (!owners.contains(owner))
+                {
+                    return "restore " + owner.key + " which supplied " + owner.domain + " " + std::to_string(owner.id);
+                }
+            }
+        }
+
         // Numbers bound to symbolic records are part of what the save was made with. No game assigns any yet, so a
         // save that carries some this game does not is no save of this selection.
         if (saved.assignments != current.assignments)

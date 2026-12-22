@@ -268,10 +268,11 @@ TEST_CASE("mod path sp3: the audit runs a mod's map with the mod's global and ma
     LoadedMap map;
     std::vector<std::string> problems = sp3ScriptProblems(mount, "bloodmoonisle.odm", {}, map);
     CHECK_MESSAGE(!sp3Any(problems, "attempt to call"), sp3Joined(problems));
-    // (The example's own global script, Wren's topic, after it.)
-    REQUIRE(map.modGlobalChunks.size() == 2);
+    // (The example's own global scripts, Wren's topic and the hunters' gear, after it.)
+    REQUIRE(map.modGlobalChunks.size() == 3);
     CHECK(map.modGlobalChunks[0].path == "scripts/sp3_global.lua");
     CHECK(map.modGlobalChunks[1].path == "scripts/wren.lua");
+    CHECK(map.modGlobalChunks[2].path == "scripts/hunters.lua");
     REQUIRE(map.modMapChunks.size() == 2);
     CHECK(map.modMapChunks[0].path == "maps/bloodmoonisle.lua");
     CHECK(map.modMapChunks[0].ownMap);

@@ -1,0 +1,4 @@
+format: 0
+events:
+  evt:hint:thing:gate: 2
+  evt:thing:gate: 1

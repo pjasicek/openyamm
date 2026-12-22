@@ -48,13 +48,24 @@
 #   owner      the game's function receives the calling mod's id first
 #   own_map    only in the script of a map the mod itself adds
 #   spread     a value table whose every key is a name of its own (the party variables)
-api: "1.0"
+#
+# `behavior` lists, in the same fields, the functions of `self` in a mod's actor behaviour (mod.yml bindings:
+# behaviors; game/content/ContentModBehaviors.h): name `self:<function>`, kind action or query, without the self
+# argument in its forms. A behaviour script has `library`, Behavior and these, and none of `entries`.
+api: "1.1"
 # Optional features a script can test with mod.supports(feature, revision): the highest revision this game has.
 # A change a script may depend on raises its feature's revision, or adds a feature at revision 1; `since` stays the
 # API version. Revisions: observers 2 adds map_enter's `cause`; questions 1 is evt.AskQuestion; player_bits 1 is
-# PlayerBit, IsPlayerBitSet, SetPlayerBit and ClearPlayerBit.
+# PlayerBit, IsPlayerBitSet, SetPlayerBit and ClearPlayerBit; party 1 is evt.QuestCompleteFeedback,
+# evt.FaceAnimation, evt.PartyMemberKnowsSpell and evt.RulesetInfo; map_objects 3 is evt.GetMapActorPosition,
+# evt.IsMapActorHostile and evt.SetMapActorPosition; behaviors 1 is a mod's own actor behaviours, with
+# evt.SetActorBehavior and evt.TriggerActor; event_replacement 1 is mod.replaceEvent and mod.original.
 features:
-  - {name: observers, revision: 2}
+  - {name: observers, revision: 3}
+  - {name: settings, revision: 1}
+  - {name: endings, revision: 1}
+  - {name: equipment, revision: 1}
+  - {name: combat, revision: 1}
   - {name: aliases, revision: 1}
   - {name: questions, revision: 1}
   - {name: player_bits, revision: 1}
@@ -62,7 +73,10 @@ features:
   - {name: arcomage, revision: 1}
   - {name: npc_dialogue, revision: 1}
   - {name: map_timers, revision: 1}
-  - {name: map_objects, revision: 1}
+  - {name: map_objects, revision: 3}
+  - {name: behaviors, revision: 1}
+  - {name: party, revision: 1}
+  - {name: event_replacement, revision: 1}
   - {name: summons, revision: 1}
 library: [assert, error, ipairs, next, pairs, pcall, select, tonumber, tostring, type, xpcall, string, table, math]
 entries:
@@ -172,6 +186,42 @@ entries:
             doc: "onLoad, onLeave and levitateTrapEvents list event numbers; openedChestIds maps an event number to
               its {chest, ...}; contextActions an event number to {kind, source?, houseId?, targetMap?, targetName?,
               chestIds?, hidden?}; timers lists {eventId, ...} schedules"
+  - name: mod.replaceEvent
+    kind: register
+    scope: map
+    since: "1.1"
+    stability: stable-ish
+    event: 1
+    events: map
+    handler: 3
+    owner: true
+    impl: __modapi.replaceEvent
+    doc: "event_replacement 1. Replaces an interaction event of a shipped map that mod.yml replaces_events names. The
+      handler runs in its place and reaches it through mod.original(). An event that runs on map load, on leaving, on a
+      timer or as a hook, and another mod's own event, cannot be replaced. What the event is (its chest, its action
+      symbol) stays. If the handler fails, the shipped event runs again from its next use on."
+    signatures:
+      - params:
+          - {name: event, type: integer, doc: "the shipped event's number, 1-61999"}
+          - {name: title, type: "string?", doc: "the new hover name; nil keeps the shipped title and hint"}
+          - {name: handler, type: function, doc: "run with the step of an answer to the handler's own question"}
+          - {name: hint, type: string, optional: true, doc: "only with a title"}
+  - name: mod.modify
+    kind: register
+    since: "1.1"
+    stability: stable-ish
+    handler: 3
+    predicate: true
+    owner: true
+    impl: __modapi.modify
+    doc: "combat 1. Modify damage after resistance, before final absorption. A query-only handler receives a hit
+      and returns one integer from 0 to 10000000 or nil. Zero stops the chain. Global then map handlers run
+      in enabled order. See docs/modding/COMBAT.md for fields and coverage."
+    signatures:
+      - params:
+          - {name: event, type: string, doc: "damage"}
+          - {name: filter, type: table, doc: "exact matches on hit identity fields"}
+          - {name: handler, type: function}
   - name: mod.on
     kind: register
     since: "1.0"
@@ -179,7 +229,8 @@ entries:
     handler: 3
     owner: true
     impl: __modapi.on
-    doc: "An observer. event: map_enter, map_leave, monster_killed, dialogue_topic or time_of_day. filter: a table
+    doc: "An observer. Also accepts equipment_changed, spell_cast, event_completed and damage_applied
+      (observers 3, docs/modding/COMBAT.md). filter: a table
       whose every field must equal the payload's ({} for all); time_of_day takes {hour = 0-23[, minute = 0-59]}.
       Observers run after the game's own handlers, global scripts' before map scripts', and within each in the order
       of the enabled mods and of registration. Payloads: map_enter {map, cause}, cause new_game (a new game's first
@@ -188,7 +239,8 @@ entries:
       topic}; time_of_day {map, hour, minute}."
     signatures:
       - params:
-          - {name: event, type: string, doc: "map_enter, map_leave, monster_killed, dialogue_topic or time_of_day"}
+          - {name: event, type: string, doc: "map_enter, map_leave, monster_killed, dialogue_topic, time_of_day,
+              equipment_changed, spell_cast, event_completed or damage_applied"}
           - {name: filter, type: table, doc: "payload fields that must match ({} for every one); time_of_day needs
               hour (integer 0-23), minute 0-59 defaults to 0"}
           - {name: handler, type: function, doc: "called with the payload table"}
@@ -263,7 +315,7 @@ entries:
     doc: "Answer buttons; a click runs the handler again with that answer's step as its argument."
     signatures:
       - params:
-          - {name: event, type: integer, doc: "the event to run again, normally the handler's own"}
+          - {name: event, type: integer, doc: "the event to run again: the handler's own, or another of the mod's"}
           - {name: fallbackStep, type: integer, doc: "the step when the box is closed without an answer"}
           - {name: question, type: string}
           - name: choices
@@ -282,12 +334,26 @@ entries:
       mod's catalogue; the answers do not."
     signatures:
       - params:
-          - {name: event, type: integer, doc: "the event to run again, normally the handler's own"}
+          - {name: event, type: integer, doc: "the event to run again: the handler's own, or another of the mod's"}
           - {name: wrongStep, type: integer}
           - {name: textId, type: integer, doc: "0; the original's question text number, kept but not shown"}
           - {name: rightStep, type: integer}
           - {name: question, type: string}
           - {name: answers, type: "{string}|string", doc: "the accepted answers; non-string items are skipped"}
+  - name: mod.original
+    kind: action
+    scope: map
+    since: "1.1"
+    stability: stable-ish
+    owner: true
+    impl: __modapi.original
+    doc: "event_replacement 1. In a handler of mod.replaceEvent: runs the event it replaced from the beginning, with the
+      game's own rights. When that event asks the player something, the call returns false at the question and the
+      answer goes straight to that event, not to the handler. True when the event ran to its end. Once each time
+      the handler runs."
+    signatures:
+      - params: []
+        result: boolean
   # Map-local actions on the script's own map.
   - name: evt.SetDoorState
     kind: action
@@ -526,6 +592,27 @@ entries:
     signatures:
       - params:
           - {name: event, type: integer}
+  - name: evt.DamageMonstersInBox
+    kind: action
+    since: "1.1"
+    stability: stable
+    scope: map
+    own_map: true
+    queued: true
+    doc: "On a map this mod adds, deal physical trap damage to living, visible members of one group whose feet
+      are inside the closed box. Shields apply. No party kill credit. Returns the number that lost HP.
+      Use outside hooks (map_objects 2)."
+    signatures:
+      - params:
+          - {name: group, type: integer, doc: "exact map group, 0 also matches only group 0"}
+          - {name: minX, type: integer}
+          - {name: minY, type: integer}
+          - {name: minZ, type: integer}
+          - {name: maxX, type: integer}
+          - {name: maxY, type: integer}
+          - {name: maxZ, type: integer}
+          - {name: damage, type: integer, doc: "1 to 65535"}
+        result: integer
   - name: evt.SetMonsterBit
     kind: action
     since: "1.0"
@@ -540,6 +627,69 @@ entries:
           - {name: actor, type: integer, doc: "zero-based map index"}
           - {name: bit, type: MonsterBits}
           - {name: "on", type: boolean|integer, doc: "zero is off"}
+  - name: evt.GetMapActorPosition
+    kind: query
+    since: "1.1"
+    stability: stable
+    impl: __modapi.mapActorPosition
+    doc: "Where a map actor stands (its feet); nil without such an actor (map_objects 3)."
+    signatures:
+      - params:
+          - {name: actor, type: integer, doc: "zero-based map index"}
+        result: [{name: x, type: "number?"}, {name: y, type: "number?"}, {name: z, type: "number?"}]
+  - name: evt.IsMapActorHostile
+    kind: query
+    since: "1.1"
+    stability: stable
+    impl: __modapi.isMapActorHostile
+    doc: "Whether a map actor is hostile to the party (map_objects 3)."
+    signatures:
+      - params:
+          - {name: actor, type: integer, doc: "zero-based map index"}
+        result: boolean
+  - name: evt.SetMapActorPosition
+    kind: action
+    since: "1.1"
+    stability: stable
+    scope: map
+    own_map: true
+    impl: __modapi.setMapActorPosition
+    doc: "Put a map actor somewhere else on a map this mod adds; the point becomes its home. False without such an actor (map_objects 3)."
+    signatures:
+      - params:
+          - {name: actor, type: integer, doc: "zero-based map index"}
+          - {name: x, type: number}
+          - {name: y, type: number}
+          - {name: z, type: number, doc: "the actor's feet"}
+        result: boolean
+  - name: evt.SetActorBehavior
+    kind: action
+    since: "1.1"
+    stability: stable
+    scope: map
+    own_map: true
+    owner: true
+    impl: __modapi.setActorBehavior
+    doc: "Give a map actor one of the mod's own behaviours (mod.yml bindings: behaviors) on a map this mod adds. Safe on every map load: a running behaviour of that name goes on. False when it could not be attached (behaviors 1)."
+    signatures:
+      - params:
+          - {name: actor, type: integer, doc: "zero-based map index"}
+          - {name: behavior, type: string, doc: "<mod id>/<name>, as the behaviors file names it"}
+        result: boolean
+  - name: evt.TriggerActor
+    kind: action
+    since: "1.1"
+    stability: stable
+    scope: map
+    own_map: true
+    queued: true
+    impl: __modapi.triggerActor
+    doc: "Send a message to a map actor's behaviour, whose onTrigger runs at the next step, on a map this mod adds. False without a behaviour, or with 64 messages waiting (behaviors 1)."
+    signatures:
+      - params:
+          - {name: actor, type: integer, doc: "zero-based map index"}
+          - {name: message, type: string}
+        result: boolean
   - name: evt.SetChestBit
     kind: action
     since: "1.0"
@@ -786,6 +936,48 @@ entries:
           - {name: maxItem, type: integer}
           - {name: count, type: integer}
         result: boolean
+  - name: evt.GetGold
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "The party's exact carried gold, excluding bank deposits (equipment 1)."
+    signatures:
+      - params: []
+        result: integer
+  - name: evt.GetPlayerStat
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "The member's displayed primary stat (equipment 1)."
+    signatures:
+      - params:
+          - {name: slot, type: integer, doc: "zero-based party slot"}
+          - {name: stat, type: string, doc: "might, intellect, personality, endurance, speed, accuracy or luck"}
+          - {name: mode, type: string, doc: "base or actual"}
+        result: integer
+  - name: evt.PartyMemberHasEquippedItem
+    kind: query
+    since: "1.1"
+    stability: stable
+    impl: __modapi.equipped
+    doc: "Whether a member wears an item, even a broken one (equipment 1)."
+    signatures:
+      - params:
+          - {name: slot, type: integer}
+          - {name: item, type: integer}
+        result: boolean
+  - name: mod.equippedSetCount
+    kind: query
+    since: "1.1"
+    stability: stable
+    owner: true
+    impl: evt.EquippedSetCount
+    doc: "Intact equipped pieces of the calling mod's local set on this member (equipment 1)."
+    signatures:
+      - params:
+          - {name: slot, type: integer}
+          - {name: set, type: string}
+        result: integer
   - name: evt.GetPartyMemberCount
     kind: query
     since: "1.0"
@@ -865,6 +1057,41 @@ entries:
     signatures:
       - params: []
         result: boolean
+  - name: evt.QuestCompleteFeedback
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "The quest sound and the sparkle on every portrait; changes no quest state (party 1)."
+    signatures:
+      - params: []
+  - name: evt.FaceAnimation
+    kind: action
+    since: "1.1"
+    stability: stable-ish
+    queued: true
+    doc: "The selected members' face and voice line for a moment of the game (FaceAnimation.DoorLocked, ...); evt.ForPlayer picks the members, and DoorLocked is always the active one (party 1)."
+    signatures:
+      - params:
+          - {name: animation, type: FaceAnimation}
+  - name: evt.PartyMemberKnowsSpell
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Whether a member has a spell in their book (party 1)."
+    signatures:
+      - params:
+          - {name: slot, type: integer, doc: "0 is the first member"}
+          - {name: spell, type: integer}
+        result: boolean
+  - name: evt.RulesetInfo
+    kind: query
+    since: "1.1"
+    stability: stable-ish
+    doc: "The rules this party plays: prefer id (standard, maw) and soloRun; the other fields belong to one ruleset and may change (party 1)."
+    signatures:
+      - params: []
+        result: "{id: string, soloRun: boolean, difficulty: integer, bolsterLevel: integer, dimensionRun: boolean, challengeMode: string, encounterDensity: number}"
   # NPC followers: the mod's own npcs (idRanges npcs) or a required mod's, feature followers 1.
   - name: evt.AddFollower
     kind: action
@@ -1090,6 +1317,28 @@ entries:
       - params:
           - {name: name, type: string}
           - {name: value, type: integer}
+  - name: mod.setting
+    kind: query
+    since: "1.1"
+    stability: stable-ish
+    owner: true
+    impl: __modapi.setting
+    doc: "settings 1. Read the player's saved selection for an option in this mod's settings list.
+      Toggle values are 0 or 1. Choices start at 0. An absent or invalid saved value uses the declared default."
+    signatures:
+      - params:
+          - {name: key, type: string, doc: "the setting id"}
+        result: integer
+  - name: mod.ending
+    kind: action
+    since: "1.1"
+    stability: stable-ish
+    owner: true
+    impl: __modapi.ending
+    doc: "endings 1. Queue a declared ending once per save. Its still follows the optional movie even on skip."
+    signatures:
+      - params:
+          - {name: key, type: string, doc: "the ending id"}
   - name: mod.get
     kind: query
     since: "1.0"
@@ -1258,6 +1507,7 @@ entries:
   # Constants.
   - {name: DoorAction, kind: value, since: "1.0", stability: stable, doc: "Open, Close, Trigger."}
   - {name: Players, kind: value, since: "1.0", stability: stable-ish, doc: "Member0-Member5, Current, All."}
+  - {name: FaceAnimation, kind: value, since: "1.1", stability: stable-ish, doc: "The moments evt.FaceAnimation shows: DoorLocked, FoundItem, ShakeHeadNo, ShakeHeadYes, Tired, ... (party 1)."}
   - {name: ActorKillCheck, kind: value, since: "1.0", stability: stable-ish, doc: "Any, Group, MonsterId, ActorIdOe, UniqueNameId, Hostile."}
   - {name: FacetBits, kind: value, since: "1.0", stability: stable-ish, doc: "Face flags for evt.SetFacetBit."}
   - {name: FaceAttribute, kind: value, since: "1.0", stability: stable-ish, doc: "Face attributes for evt.SetFacetBit."}
@@ -1265,3 +1515,378 @@ entries:
   - {name: MonsterBits, kind: value, since: "1.0", stability: stable-ish, doc: "Invisible and Hostile for evt.SetMonsterBit and evt.SetMonGroupBit."}
   - {name: const, kind: value, since: "1.0", stability: stable-ish, doc: "const.Damage and the game scripts' other constant tables."}
   - {name: Variables, kind: value, spread: true, since: "1.0", stability: stable-ish, impl: __modapi.variables, doc: "Not a name of its own: each party variable (Gold, Food, HP, SP, Experience, the stats, skills and conditions) is a global, one selector each, for IsAtLeast, SetValue, AddValue and SubtractValue. QBits, awards, autonotes, inventory and the journal's other selectors are not among them."}
+# `self` in a mod's actor behaviour. Every number is finite and at most 10000000, every text at most 1024 bytes, and a
+# table has only the fields its type names.
+behavior:
+  - name: self:hp
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Its health."
+    signatures:
+      - params: []
+        result: integer
+  - name: self:maxHp
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Its full health."
+    signatures:
+      - params: []
+        result: integer
+  - name: self:hpFraction
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Its health from 0 to 1."
+    signatures:
+      - params: []
+        result: number
+  - name: self:position
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Where it stands (its feet)."
+    signatures:
+      - params: []
+        result: [{name: x, type: number}, {name: y, type: number}, {name: z, type: number}]
+  - name: self:distanceToParty
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Distance to the party it fights."
+    signatures:
+      - params: []
+        result: number
+  - name: self:bearingToParty
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Degrees from its facing to the party, -180 to 180; above 0 the party is to its left."
+    signatures:
+      - params: []
+        result: number
+  - name: self:isHostile
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Whether it is hostile to the party."
+    signatures:
+      - params: []
+        result: boolean
+  - name: self:monsterId
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Its monster row."
+    signatures:
+      - params: []
+        result: integer
+  - name: self:age
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Seconds this behaviour has run on it."
+    signatures:
+      - params: []
+        result: number
+  - name: self:qbit
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Whether the party has a QBit, of any owner."
+    signatures:
+      - params:
+          - {name: qbit, type: integer}
+        result: boolean
+  - name: self:random
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "The only random numbers a behaviour has: saved with the map, so that a fight replays."
+    signatures:
+      - params: []
+        result: number
+      - params:
+          - {name: high, type: integer}
+        result: integer
+      - params:
+          - {name: low, type: integer}
+          - {name: high, type: integer}
+        result: integer
+  - name: self:say
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    text: 1
+    doc: "A status line, translated by the mod's own catalogue."
+    signatures:
+      - params:
+          - {name: text, type: string}
+  - name: self:playSound
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "A sound at it."
+    signatures:
+      - params:
+          - {name: sound, type: string, doc: "the sound's name in the sounds table"}
+  - name: self:effect
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "A world effect at it."
+    signatures:
+      - params:
+          - {name: id, type: string}
+          - {name: scale, type: number, optional: true, default: "1"}
+          - {name: height, type: number, optional: true, default: "0.5", doc: "0 its feet, 1 its head"}
+          - {name: forward, type: number, optional: true, default: "0", doc: "this far along its facing"}
+  - name: self:effectAt
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "A world effect at a point."
+    signatures:
+      - params:
+          - {name: id, type: string}
+          - {name: x, type: number}
+          - {name: y, type: number}
+          - {name: z, type: number}
+          - {name: scale, type: number, optional: true, default: "1"}
+  - name: self:perform
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "Plays a clip while its own AI waits; onPerformDone follows."
+    signatures:
+      - params:
+          - {name: options, type: "{clip?: string, seconds?: number, fallback?: string, sound?: string, effect?: string}", doc: "1.5 seconds when left out; fallback is the state shown without the clip: standing, walking, attack_melee, attack_ranged, hit or fidget"}
+  - name: self:isPerforming
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Whether a perform is under way."
+    signatures:
+      - params: []
+        result: boolean
+  - name: self:addWard
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "A ward around it that stops projectiles; the same id replaces the old one. At most 8 at once."
+    signatures:
+      - params:
+          - {name: options, type: "{id: string, radius: number, seconds?: number, effect?: string, effectScale?: number, effectInterval?: number, visual?: boolean|{color?: {integer}, intensity?: number, rim?: number, noise?: number}}", doc: "no seconds: until removed; visual false draws no dome"}
+  - name: self:removeWard
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "Ends a ward."
+    signatures:
+      - params:
+          - {name: id, type: string}
+  - name: self:hasWard
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Whether a ward is up."
+    signatures:
+      - params:
+          - {name: id, type: string}
+        result: boolean
+  - name: self:startTimer
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "Runs onTimer once after the seconds; the same name starts over. At most 32 at once."
+    signatures:
+      - params:
+          - {name: name, type: string}
+          - {name: seconds, type: number}
+  - name: self:stopTimer
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "Stops a timer."
+    signatures:
+      - params:
+          - {name: name, type: string}
+  - name: self:hasTimer
+    kind: query
+    since: "1.1"
+    stability: stable
+    doc: "Whether a timer runs."
+    signatures:
+      - params:
+          - {name: name, type: string}
+        result: boolean
+  - name: self:castNext
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "Its next spell attack casts this spell."
+    signatures:
+      - params:
+          - {name: spell, type: "{spell: string|integer, skill?: number, mastery?: string}", doc: "a monster projectile spell by name or number; mastery normal, expert (the default), master or grandmaster"}
+  - name: self:setSpell
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "Replaces its first spell until clearSpell."
+    signatures:
+      - params:
+          - {name: spell, type: "{spell: string|integer, skill?: number, mastery?: string, chance?: number}", doc: "as castNext; chance is 0 to 100"}
+  - name: self:clearSpell
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "Its own first spell again."
+    signatures:
+      - params: []
+  - name: self:setAiType
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "Its temper: suicide, wimp, normal or aggressive; nil its own again."
+    signatures:
+      - params:
+          - {name: type, type: "string?", optional: true}
+  - name: self:setNoFlee
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "It never flees while on."
+    signatures:
+      - params:
+          - {name: "on", type: boolean}
+  - name: self:setSpeed
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "It moves and attacks this much faster; 1 is its own speed, 10 the most."
+    signatures:
+      - params:
+          - {name: multiplier, type: number}
+  - name: self:setInvulnerable
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "No damage reaches it while on."
+    signatures:
+      - params:
+          - {name: "on", type: boolean}
+  - name: self:setArmoredFront
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "Hits from within the degrees either side of its facing deal this share of their damage; no arguments: no armoured front."
+    signatures:
+      - params: []
+      - params:
+          - {name: degrees, type: number}
+          - {name: share, type: number, doc: "0 to 1"}
+  - name: self:setLeash
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "It stays within the radius of its home and walks back without a target; no argument or 0: no leash."
+    signatures:
+      - params:
+          - {name: radius, type: number, optional: true, default: "0"}
+  - name: self:setRangedBand
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "It keeps this distance to its target between shots; no arguments: its own way again."
+    signatures:
+      - params: []
+      - params:
+          - {name: nearest, type: number}
+          - {name: farthest, type: number}
+  - name: self:moveTo
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: "It walks to the point and holds it while it has no target; no arguments: its home again."
+    signatures:
+      - params: []
+      - params:
+          - {name: x, type: number}
+          - {name: y, type: number}
+          - {name: z, type: number}
+  - name: self:summon
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "Hostile monsters around it. False when the map is too full for them."
+    signatures:
+      - params:
+          - {name: monster, type: integer}
+          - {name: count, type: integer, optional: true, default: "1", doc: "1 to 16"}
+          - {name: radius, type: number, optional: true, default: "256"}
+        result: boolean
+  - name: self:summonAt
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "Hostile monsters around a point. False when the map is too full for them."
+    signatures:
+      - params:
+          - {name: monster, type: integer}
+          - {name: x, type: number}
+          - {name: y, type: number}
+          - {name: z, type: number}
+          - {name: count, type: integer, optional: true, default: "1", doc: "1 to 16"}
+          - {name: spread, type: number, optional: true, default: "0"}
+        result: boolean
+  - name: self:blink
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "Blinks away, as the blink modifier does."
+    signatures:
+      - params: []
+  - name: self:suspendShield
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "Its energy shield drops and stays down for the seconds; none: until restoreShield."
+    signatures:
+      - params:
+          - {name: seconds, type: number, optional: true}
+  - name: self:restoreShield
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "Its energy shield comes back."
+    signatures:
+      - params: []
+  - name: self:leave
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "It leaves the map for good, with the effect at it."
+    signatures:
+      - params:
+          - {name: effect, type: string, optional: true}
+  - name: self:runEvent
+    kind: action
+    since: "1.1"
+    stability: stable
+    queued: true
+    doc: "Runs a map event the mod's own script registered on this map."
+    signatures:
+      - params:
+          - {name: event, type: integer}

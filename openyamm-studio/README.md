@@ -155,7 +155,9 @@ there). `oymap build` makes a classic ODM with its scene and script:
   autonote, qbit, clear_qbit, give_item, teleport, lua), `once`, `lua`. `actors` place townsfolk and guards by
   their monster row (`monster`, `at`, `count`, `spread`, `group`, `hostile`; Kore W-10: `dormant` rests them in view
   until hurt or `evt.WakeGroup(<group>)`, `height` raises them over the ground, `patrol` gives 2 to 16 waypoints
-  [x, y] in cells, each at `height` over the ground, written as the scene's `patrol`). Any structure may say
+  [x, y] in cells, each at `height` over the ground, written as the scene's `patrol`). An actor's `name` looks up
+  a placed monster in `english/place_mon.txt`, including a [mod's staged names](../docs/modding/MONSTERS.md).
+  Any structure may say
   `translucent: true` (Xeen merge point 23, D5's Barrier curtain): its faces draw see-through, blended by their
   texture's own alpha and sorted back to front, and stay solid; the build lists them in the scene's
   `bmodel_faces.translucent_faces` (docs/INDOOR_TRANSLUCENT_FACES.md, "Outdoor BModel faces"). No opacity number

@@ -5,6 +5,7 @@
 #include "game/gameplay/ArmageddonSpell.h"
 #include "game/gameplay/GameplayProjectileService.h"
 #include "game/maps/MapRuntimeRestrictions.h"
+#include "game/maps/SaveSections.h"
 #include "game/fx/FxSharedTypes.h"
 #include "game/fx/ParticleRecipes.h"
 #include "game/fx/ParticleSystem.h"
@@ -1830,4 +1831,18 @@ TEST_CASE("the party's hit reach makes real-time party shots vanish beyond it")
     GameplayProjectileService::ProjectileState monsterShot = projectile;
     monsterShot.sourceKind = GameplayProjectileService::ProjectileState::SourceKind::Actor;
     CHECK_FALSE(service.updateProjectileFrame(monsterShot, facts).expireProjectile);
+}
+
+TEST_CASE("projectile save retains the original weapon and spell for damage hooks")
+{
+    using namespace OpenYAMM::Game;
+    GameplayProjectileService::ProjectileState projectile;
+    projectile.sourcePartyMemberIndex = 2;
+    projectile.sourceWeaponId = 14001;
+    projectile.castSpellId = 6;
+    GameplayProjectileService::ProjectileState saved;
+    REQUIRE(SaveSections::decode(SaveSections::encode(projectile), saved));
+    CHECK(saved.sourcePartyMemberIndex == 2);
+    CHECK(saved.sourceWeaponId == 14001);
+    CHECK(saved.castSpellId == 6);
 }

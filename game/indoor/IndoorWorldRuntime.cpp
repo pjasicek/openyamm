@@ -847,26 +847,6 @@ int monsterHourOfPowerResistanceBonus(
     return std::max(0, spellEffects.hourOfPowerPower);
 }
 
-uint32_t evtDamageTypeFromCombatDamageType(CombatDamageType damageType)
-{
-    switch (damageType)
-    {
-        case CombatDamageType::Fire: return 0;
-        case CombatDamageType::Air: return 1;
-        case CombatDamageType::Water: return 2;
-        case CombatDamageType::Earth: return 3;
-        case CombatDamageType::Physical: return 4;
-        case CombatDamageType::Irresistible: return 5;
-        case CombatDamageType::Spirit: return 6;
-        case CombatDamageType::Mind: return 7;
-        case CombatDamageType::Body: return 8;
-        case CombatDamageType::Light: return 9;
-        case CombatDamageType::Dark: return 10;
-        case CombatDamageType::Energy: return 12;
-        default: return 4;
-    }
-}
-
 uint32_t monsterActorAttackSeed(
     uint32_t sourceActorId,
     uint32_t targetActorId,
@@ -9688,7 +9668,12 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                     GameplayProjectileService::partyShieldModifiers(projectile, m_pParty),
                     projectile.critical,
                     // An arrow's Chaining Arrows leap (it struck a monster before) makes no flinch.
-                    projectile.chainStruckActorIds.empty()))
+                    projectile.chainStruckActorIds.empty(),
+                    "melee", 0,
+                    {projectile.sourcePartyMemberIndex,
+                        projectile.castSpellId ? projectile.castSpellId
+                            : uint32_t(std::max(0, projectile.spellId)),
+                        projectile.sourceWeaponId, projectile.damageType, &appliedDamage, true}))
             {
                 appliedDamage = 0;
             }
@@ -10026,7 +10011,11 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                                 projectile.spellId == 0 && m_pParty != nullptr
                                         && m_pParty->member(projectile.sourcePartyMemberIndex) != nullptr
                                     ? m_pParty->member(projectile.sourcePartyMemberIndex)->equipment.bow
-                                    : 0))
+                                    : 0,
+                                {projectile.sourcePartyMemberIndex,
+                                    projectile.castSpellId ? projectile.castSpellId
+                                        : uint32_t(std::max(0, projectile.spellId)),
+                                    projectile.sourceWeaponId, projectile.damageType, &appliedDamage, true}))
                         {
                             appliedDamage = 0;
                         }
@@ -14753,6 +14742,7 @@ void IndoorWorldRuntime::updateWorld(float deltaSeconds)
     runPendingScriptedActorArrivals();
     updateMm9FoundPlayerEvents(deltaSeconds);
     updateWorldItemSpotting(deltaSeconds);
+    drainModEvents();
 }
 
 void IndoorWorldRuntime::updateImmolation(float deltaSeconds)
@@ -15320,7 +15310,7 @@ bool IndoorWorldRuntime::steerIndoorHomingProjectile(
         projectile, target ? &*target : nullptr, deltaSeconds);
 }
 
-bool IndoorWorldRuntime::debugDamageActorUnattributed(size_t actorIndex, int damage)
+bool IndoorWorldRuntime::applyUnattributedPhysicalDamage(size_t actorIndex, int damage)
 {
     const MapDeltaData *pMapDeltaData = mapDeltaData();
 
@@ -17189,6 +17179,11 @@ bool IndoorWorldRuntime::executeEventHooks(EventRuntimeHookKind kind)
         return false;
     }
 
+    if (kind == EventRuntimeHookKind::ModGameplay)
+    {
+        return true;
+    }
+
     applyEventRuntimeState();
 
     if (m_pParty != nullptr)
@@ -17206,11 +17201,12 @@ int IndoorWorldRuntime::applyMonsterDamageEventHooks(
     CombatDamageType damageType,
     bool byParty,
     const char *pAttackKind,
-    uint32_t weaponItemId)
+    uint32_t weaponItemId,
+    bool cancelledByMod)
 {
     EventRuntimeState *pEventRuntimeState = eventRuntimeState();
 
-    if (pEventRuntimeState == nullptr || damage <= 0 || monsterId <= 0)
+    if (pEventRuntimeState == nullptr || (damage <= 0 && !cancelledByMod) || monsterId <= 0)
     {
         return damage;
     }
@@ -17220,7 +17216,8 @@ int IndoorWorldRuntime::applyMonsterDamageEventHooks(
     hookContext.actorIndex = static_cast<uint32_t>(actorIndex);
     hookContext.monsterId = static_cast<uint32_t>(monsterId);
     hookContext.damage = damage;
-    hookContext.damageType = evtDamageTypeFromCombatDamageType(damageType);
+    // Legacy OnDamage scripts have always seen Arcane as Physical.
+    hookContext.damageType = damageType == CombatDamageType::Arcane ? 4 : evtDamageTypeFromCombatDamageType(damageType);
     hookContext.byParty = byParty;
     hookContext.attackKind = pAttackKind != nullptr ? pAttackKind : "other";
     hookContext.weaponItemId = weaponItemId;
@@ -17571,6 +17568,7 @@ bool IndoorWorldRuntime::castEventSpell(
         return false;
     }
 
+    GameplayProjectileService::ProjectileSpawnRequest spawnRequest = {};
     IndoorResolvedProjectileDefinition definition = {};
 
     if (const EventProjectileSpellDefinition *pEventProjectile = eventProjectileSpellDefinition(spellId))
@@ -17604,20 +17602,20 @@ bool IndoorWorldRuntime::castEventSpell(
         {
             return false;
         }
+
+        spawnRequest.damageType = GameMechanics::spellCombatDamageType(spellId, m_pSpellTable);
     }
 
     const uint16_t objectSpriteFrameIndex = resolveRuntimeProjectileSpriteFrameIndex(
         m_pProjectileSpriteFrameTable,
         definition.objectSpriteId,
         definition.objectSpriteName);
-    GameplayProjectileService::ProjectileSpawnRequest spawnRequest = {};
     spawnRequest.sourceKind = GameplayProjectileService::ProjectileState::SourceKind::Event;
     spawnRequest.sourceId = EventSpellSourceId;
     spawnRequest.ability = GameplayProjectileService::MonsterAttackAbility::Spell1;
     spawnRequest.definition = buildIndoorGameplayProjectileDefinition(definition, objectSpriteFrameIndex);
     spawnRequest.skillLevel = skillLevel;
     spawnRequest.skillMastery = static_cast<uint32_t>(normalizeIndoorEventSkillMastery(skillMastery));
-    spawnRequest.damageType = GameMechanics::spellCombatDamageType(spellId, m_pSpellTable);
     spawnRequest.sourceX = static_cast<float>(fromX);
     spawnRequest.sourceY = static_cast<float>(fromY);
     spawnRequest.sourceZ = static_cast<float>(fromZ);
@@ -17964,6 +17962,7 @@ bool IndoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeAct
         pAiState != nullptr ? &pAiState->spellEffects : nullptr;
 
     state.actorId = pAiState != nullptr ? pAiState->actorId : uint32_t(actorIndex);
+    state.group = actor.group;
     state.yawRadians = pAiState != nullptr ? pAiState->yawRadians : 0.0f;
     state.placementYawRadians = static_cast<float>(actor.initialYawUnits % 2048u) * (Pi * 2.0f / 2048.0f);
     state.animationState = pAiState != nullptr ? pAiState->animationState : ActorAiAnimationState::Standing;
@@ -18717,6 +18716,8 @@ std::optional<GameplayCombatActorInfo> IndoorWorldRuntime::combatActorInfoById(u
 
     GameplayCombatActorInfo info = {};
     info.actorId = actorId;
+    info.actorIndex = actorId;
+    info.pet = pMapDeltaData->actors[actorIndex].petKind != SummonedPetKind::None;
     info.monsterId = inspectState.monsterId;
     info.currentHp = inspectState.currentHp;
     info.maxHp = inspectState.maxHp;
@@ -18906,6 +18907,7 @@ bool IndoorWorldRuntime::castPartySpellProjectile(const GameplayPartySpellProjec
     spawnRequest.sourceKind = GameplayProjectileService::ProjectileState::SourceKind::Party;
     spawnRequest.sourceId = request.casterMemberIndex + 1;
     spawnRequest.sourcePartyMemberIndex = request.casterMemberIndex;
+    spawnRequest.castSpellId = spellLookFor(request.spellId, request.lookSpellId);
     // Hesper's Kinetic Coil: the wearer's spells fly faster.
     spawnRequest.speedMultiplier =
         implantProjectileSpeedMultiplier(m_pParty != nullptr ? m_pParty->member(request.casterMemberIndex) : nullptr);
@@ -19233,7 +19235,9 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
                 {partyX, partyY, partyZ},
                 ShieldAttackTier::Spell,
                 shieldModifiers,
-                critical);
+                critical, true, "melee", 0,
+                {sourcePartyMemberIndex, spellLookFor(spellId, m_castLookSpellId), 0, damageType,
+                    execution ? nullptr : &appliedDamage});
 
             // The hit's status line and combat log entry, as outdoors.
             if (applied && m_pGameplayCombatController != nullptr)
@@ -23896,7 +23900,8 @@ bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(
     bool critical,
     bool hitReaction,
     const char *pAttackKind,
-    uint32_t weaponItemId)
+    uint32_t weaponItemId,
+    const PartyDamageSource &attack)
 {
     MapDeltaData *pMapDeltaData = mapDeltaData();
 
@@ -23962,15 +23967,31 @@ bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(
         return false;
     }
 
+    const int16_t resolvedMonsterId = resolveIndoorActorStatsId(actor);
     // Whether it fought for the party before the hit breaks its control (MAW reads Ally 9999 at the kill).
     const bool partyAlly =
         actorIndex < m_mapActorAiStates.size() && actorFightsForParty(actor, m_mapActorAiStates[actorIndex]);
-    const int16_t resolvedMonsterId = resolveIndoorActorStatsId(actor);
+    std::optional<ModGameplayEvent> modHit;
+    if (observesDamage() && actorIndex < m_mapActorAiStates.size()
+        && m_mapActorAiStates[actorIndex].hostileToParty && !partyAlly)
+    {
+        modifyPartyHit(modHit.emplace(), attack, actorIndex, resolvedMonsterId, critical, actor.hp, damage);
+    }
+
+    // Story scripts can force a result even when a modifier cancelled the ordinary hit.
+    const int scriptedDamage = applyMonsterDamageEventHooks(
+        actorIndex, resolvedMonsterId, damage, damageType, true, pAttackKind, weaponItemId, damage == 0);
+    if (modHit && damage == 0 && scriptedDamage == 0)
+    {
+        finishDamage(*modHit, actor.hp, false);
+        // Keep melee on-hit effects and direct spell costs. Projectiles were already paid for.
+        return !attack.ranged;
+    }
+
     // A raised shield takes the hit (no hit reaction); an exposed body takes energy at the exposed multiplier.
     const GameplayActorShieldHit shieldHit = applyActorShieldHit(
         actorIndex,
-        applyMonsterDamageEventHooks(actorIndex, resolvedMonsterId, damage, damageType, true, pAttackKind,
-            weaponItemId),
+        scriptedDamage,
         shieldTier,
         source,
         shieldModifiers);
@@ -23979,6 +24000,10 @@ bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(
     const int nextHp = std::max(0, previousHp - appliedDamage);
     int experienceReward = 0;
     actor.hp = nextHp;
+    if (modHit && modHit->originalAmount > 0)
+    {
+        finishDamage(*modHit, actor.hp, actor.hp <= 0);
+    }
     noteMm9ActorHit(actorIndex, ActorAiTargetKind::Party, static_cast<size_t>(-1), previousHp - nextHp);
     // MM9 townsfolk and guards decide their attitude themselves (MM9_MONSTER_AI_PLAN.md phase 4b): a townsperson runs
     // (NPCBase.inc), a guard turns on the party at its third hit (PoliceMan.inc); neither rouses its kind.
@@ -24148,7 +24173,8 @@ bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(
     const ShieldHitModifiers &shieldModifiers,
     bool critical,
     bool hitReaction,
-    uint32_t weaponItemId)
+    uint32_t weaponItemId,
+    const PartyDamageSource &attack)
 {
     // A replica does not change its map: its host does this for the player (ReplicaWorldCalls.h; the host's hook
     // sees no weapon for a guest's blow).
@@ -24161,7 +24187,7 @@ bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(
     }
 
     return applyPartyAttackMeleeDamage(actorIndex, damage, CombatDamageType::Physical, source, shieldTier,
-        shieldModifiers, critical, hitReaction, "melee", weaponItemId);
+        shieldModifiers, critical, hitReaction, "melee", weaponItemId, attack);
 }
 
 std::vector<GameplayCombatFeedbackEvent> IndoorWorldRuntime::drainCombatFeedbackEvents()
@@ -24461,6 +24487,7 @@ bool IndoorWorldRuntime::spawnPartyAttackProjectile(const GameplayPartyAttackPro
     spawnRequest.sourceKind = GameplayProjectileService::ProjectileState::SourceKind::Party;
     spawnRequest.sourceId = static_cast<uint32_t>(request.sourcePartyMemberIndex + 1);
     spawnRequest.sourcePartyMemberIndex = static_cast<uint32_t>(request.sourcePartyMemberIndex);
+    spawnRequest.sourceWeaponId = request.sourceWeaponId;
     // Hesper's Kinetic Coil: the wearer's missiles fly faster.
     spawnRequest.speedMultiplier = implantProjectileSpeedMultiplier(
         m_pParty != nullptr ? m_pParty->member(request.sourcePartyMemberIndex) : nullptr);
@@ -26013,6 +26040,7 @@ bool IndoorWorldRuntime::takeActiveCorpseItem(size_t itemIndex, ChestItemState &
     }
 
     item = m_activeCorpseView->items[itemIndex];
+    item.item.rulesetFields.lootFiltered = 0;
     m_activeCorpseView->items.erase(m_activeCorpseView->items.begin() + itemIndex);
 
     if (m_activeCorpseView->items.empty())

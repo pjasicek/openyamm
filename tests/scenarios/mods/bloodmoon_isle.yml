@@ -24,7 +24,7 @@ steps:
       start_map: out09.odm
   - setup_shortcut: {kind: immortal}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.2.0: on, content mod"}
   # The mod counts landings on the isle (scripts/isle.lua, a map_enter observer with cause travel): none yet.
   - assert:
       state_dump_named_global_var: {name: "mod:bloodmoon_isle:landings", value: 0}
@@ -344,7 +344,8 @@ steps:
           assert(experience(member) == recall("xp_after" .. member), "member " .. member .. " experience changed")
         end
 
-  # With the pact broken, Ysolde the moon hunter in Evenmorn's tavern (house 247) joins the party (hand-in 61005,
+  # With the pact broken and her shore watch done, Ysolde the moon hunter in Evenmorn's tavern (house 247) joins the
+  # party (hand-in 61005,
   # `recruit: 7001`), with the mod's portrait and class.
   - load_map: {map: out09.odm}
   - advance_runtime: {seconds: 0.5}
@@ -352,6 +353,11 @@ steps:
   - advance_runtime: {seconds: 1, present_dialogs: true}
   - select_topic: {match_label: "Ysolde"}
   - assert: {dialog: {active: true, action_label_present: "Join us"}}
+  # Her own quest comes first: she would take it with her (bloodmoon_isle_hunters.yml plays it).
+  - select_topic: {match_label: "Join us"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: 'assert(not string.find(party(), "Ysolde"), "Ysolde left her quest behind")'}
+  - lua_event: {source: "evt.SetQuestBit(140022)"}
   - select_topic: {match_label: "Join us"}
   - advance_runtime: {seconds: 0.5}
   - play_lua:

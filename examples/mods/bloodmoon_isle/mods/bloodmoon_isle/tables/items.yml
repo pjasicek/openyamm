@@ -11,6 +11,7 @@
   skill_group: Sword
   mod1: 3d3
   mod2: 4
+  set_id: moon_hunter
   identify_difficulty: 5
   unidentified_name: Silvered Sword
   sprite: 1
@@ -28,4 +29,40 @@
   unidentified_name: Seal
   sprite: 137
   description: "Quest Item: A disc of red glass stamped with a weeping moon. It is warm, and it beats like a heart."
+  content_flags: QuestItem
+# The moon hunters' gear (set_id: tables/item_sets.yml), on the game's Pearl Ring and Blood Talisman icons, and the
+# abbot's letter, read from the pack (tables/scrolls.yml). NoRandom and NoShop keep the gear where the mod puts it.
+- number: 14003
+  picture: item139
+  name: Moon Hunter's Ring
+  value: 900
+  equip_stat: Ring
+  skill_group: Misc
+  identify_difficulty: 5
+  unidentified_name: Ring
+  sprite: 32
+  set_id: moon_hunter
+  description: A plain silver band. A bowstring has worn a groove in it.
+  content_flags: NoRandom|NoShop
+- number: 14004
+  picture: item149
+  name: Moon Hunter's Talisman
+  value: 1200
+  equip_stat: Amulet
+  skill_group: Misc
+  identify_difficulty: 5
+  unidentified_name: Amulet
+  sprite: 33
+  set_id: moon_hunter
+  description: Ysolde wore this through four red moons. It is warm when a ghoul is near.
+  content_flags: NoRandom|NoShop
+- number: 14005
+  picture: item199
+  name: Letter with a Red Seal
+  value: 0
+  equip_stat: Mscroll
+  skill_group: Misc
+  unidentified_name: Letter
+  sprite: 77
+  description: "A message scroll.  (To read this message, pick the scroll up and right-click on a character's portrait.)"
   content_flags: QuestItem

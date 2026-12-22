@@ -66,7 +66,11 @@ scripts change its faces' hint bits after the identity is computed (`normalizeMa
 When a map is entered, by loading a save or by travelling, its saved state is judged before the map is built
 (`judgeSavedMapState`):
 
-- same identity: kept, exactly as before;
+- Same identity keeps the snapshot when the local mod state also fits. Save version 238 records the non-default
+  map revisions and the ordered placement bindings of all contributing gameplay mods on each live snapshot.
+  Missing legacy bindings are unknown. A known mismatch also disallows the outdoor extension below. Rebuilds
+  use the same progress carry and refill decision. A changed layout invalidates beacons into the rebuilt map,
+  including a recall in flight. A local revision alone preserves beacon coordinates.
 - outdoors, another identity that the new map's first BModels give (`outdoorMapOnlyGainedBModels`): kept, see
   below. One log line (`... only gained buildings since the save; its state was kept`), no notice;
 - another identity otherwise: the whole map state is dropped and the map starts from its initial state, as on a first

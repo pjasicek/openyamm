@@ -76,11 +76,15 @@ std::string generatedActorKey(
         + "#" + std::to_string(actorGroup) + "#" + actorName;
 }
 
+}
+
 bool isGeneratedNpcSlot(uint32_t npcId)
 {
     return npcId >= FirstGeneratedNpcId && npcId <= LastGeneratedNpcId;
 }
 
+namespace
+{
 uint32_t chooseGeneratedNpcId(const EventRuntimeState &runtimeState, const std::string &actorKey)
 {
     const std::unordered_map<std::string, uint32_t>::const_iterator existingIt =

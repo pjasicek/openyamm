@@ -1,8 +1,11 @@
 #include "core/Mods.h"
 
 #include "core/CanonicalYaml.h"
+#include "core/EventFlow.h"
+#include "core/Ops.h"
 #include "core/IndoorBuild.h"
 #include "core/MapExport.h"
+#include "core/MapLoad.h"
 #include "core/OutdoorBuild.h"
 #include "core/OutdoorGrid.h"
 #include "core/OutdoorModelCopies.h"
@@ -20,6 +23,7 @@
 #include "game/content/ContentModCharacters.h"
 #include "game/content/ContentModHandIns.h"
 #include "game/content/ContentModInstaller.h"
+#include "game/content/ContentModBehaviors.h"
 #include "game/content/ContentModManifest.h"
 #include "game/content/ContentModMapAdditions.h"
 #include "game/content/ContentModMaw.h"
@@ -27,12 +31,15 @@
 #include "game/content/ContentModSelection.h"
 #include "game/content/ContentModSurfaces.h"
 #include "game/content/ContentModTableCatalog.h"
+#include "game/data/MapScriptSources.h"
 #include "game/events/ModLuaApi.h"
+#include "game/events/ScriptedEventProgram.h"
 #include "game/indoor/IndoorMapData.h"
 #include "game/outdoor/OutdoorDecorationMeshCollision.h"
 #include "game/outdoor/OutdoorMapData.h"
 
 #include <cgltf/cgltf.h>
+#include <lodepng.h>
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
@@ -947,9 +954,10 @@ bool terrainMaterialCopies(const std::vector<std::filesystem::path> &folders, co
 // "<path>:<line>: <name>".
 void luaDeclaredNames(const std::string &text, std::set<std::string> &names);
 std::vector<std::string> luaCallsOutsideApi(const std::string &path, const std::string &text,
-    const std::set<std::string> &declared);
+    const std::set<std::string> &declared, bool behavior = false);
 
 // The project word that writes a call the mod Lua API lacks, for the pack's refusal.
+std::vector<std::string> behaviorScriptFiles(const std::filesystem::path &folder, const Game::ContentModManifest &mod);
 std::string outsideApiHint(const std::string &name)
 {
     if (name == "RegisterMonsterDamageHook" || name == "evt.SetHookDamage" || name == "evt.GetHookContext")
@@ -3253,8 +3261,9 @@ void luaDeclaredNames(const std::string &text, std::set<std::string> &names)
     }
 }
 
+// `behavior`: an actor behaviour's script, which has the library, Behavior and `self` alone.
 std::vector<std::string> luaCallsOutsideApi(const std::string &path, const std::string &text,
-    const std::set<std::string> &declared)
+    const std::set<std::string> &declared, bool behavior)
 {
     std::vector<std::string> calls;
     const std::vector<LuaToken> tokens = lexLua(text);
@@ -3284,8 +3293,9 @@ std::vector<std::string> luaCallsOutsideApi(const std::string &path, const std::
         const bool defined = index > 0 && tokens[index - 1].kind == 'n' && tokens[index - 1].text == "function";
 
         if (token.kind != 'n' || !(called || indexed) || member || defined || isLuaKeyword(token.text)
-            || declared.contains(token.text) || token.text == "self" || (called && api.find(token.text) != nullptr)
-            || (indexed && apiTable(token.text))
+            || declared.contains(token.text) || token.text == "self"
+            || (behavior ? token.text == "Behavior"
+                         : (called && api.find(token.text) != nullptr) || (indexed && apiTable(token.text)))
             || std::find(api.library.begin(), api.library.end(), token.text) != api.library.end())
         {
             continue;
@@ -3387,13 +3397,106 @@ bool luaArguments(const std::vector<LuaToken> &tokens, size_t at, std::vector<st
     return true;
 }
 
+// The kinds of a call's arguments as far as their text tells; nothing when the last may be several values.
+std::optional<std::vector<Game::ModLuaValueKind>> luaArgumentKinds(const std::vector<std::vector<LuaToken>> &arguments)
+{
+    // The last argument may be several values: a call or `...`.
+    if (!arguments.empty() && !arguments.back().empty())
+    {
+        const std::vector<LuaToken> &last = arguments.back();
+        const bool vararg = last.size() >= 3 && last[last.size() - 1].kind == 'p' && last[last.size() - 1].text == "."
+            && last[last.size() - 2].text == "." && last[last.size() - 3].text == ".";
+        const bool call = last.back().kind == 'p' && last.back().text == ")";
+
+        if (vararg || call)
+        {
+            return std::nullopt;
+        }
+    }
+
+    std::vector<Game::ModLuaValueKind> kinds;
+
+    for (const std::vector<LuaToken> &argument : arguments)
+    {
+        Game::ModLuaValueKind kind = Game::ModLuaValueKind::Unknown;
+        const bool negative = argument.size() == 2 && argument[0].kind == 'p' && argument[0].text == "-";
+        const LuaToken *pOnly = argument.size() == 1 ? &argument[0] : negative ? &argument[1] : nullptr;
+
+        if (pOnly != nullptr && pOnly->kind == '0')
+        {
+            const std::string &number = pOnly->text;
+            const bool hex = number.size() > 1 && (number[1] == 'x' || number[1] == 'X');
+            const double value = std::strtod(number.c_str(), nullptr);
+            kind = hex || value == std::floor(value) ? Game::ModLuaValueKind::Integer
+                                                     : Game::ModLuaValueKind::Number;
+        }
+        else if (argument.size() == 1 && pOnly->kind == 's')
+        {
+            kind = Game::ModLuaValueKind::String;
+        }
+        else if (argument.size() == 1 && pOnly->kind == 'n' && (pOnly->text == "true" || pOnly->text == "false"))
+        {
+            kind = Game::ModLuaValueKind::Boolean;
+        }
+        else if (argument.size() == 1 && pOnly->kind == 'n' && pOnly->text == "nil")
+        {
+            kind = Game::ModLuaValueKind::Nil;
+        }
+        else if (!argument.empty() && argument.front().kind == 'n' && argument.front().text == "function"
+            && argument.back().kind == 'n' && argument.back().text == "end")
+        {
+            kind = Game::ModLuaValueKind::Function;
+        }
+        else if (argument.size() >= 2 && argument.front().kind == 'p' && argument.front().text == "{"
+            && argument.back().kind == 'p' && argument.back().text == "}")
+        {
+            // A table constructor as the whole argument (not `{...}[1]` or `{} .. x`).
+            int depth = 0;
+            bool whole = true;
+
+            for (size_t part = 0; part < argument.size(); ++part)
+            {
+                const bool open = argument[part].kind == 'p'
+                    && (argument[part].text == "{" || argument[part].text == "(" || argument[part].text == "[");
+                const bool close = argument[part].kind == 'p'
+                    && (argument[part].text == "}" || argument[part].text == ")" || argument[part].text == "]");
+                depth += open ? 1 : close ? -1 : 0;
+                whole = whole && (depth > 0 || part + 1 == argument.size());
+            }
+
+            kind = whole ? Game::ModLuaValueKind::Table : Game::ModLuaValueKind::Unknown;
+        }
+
+        kinds.push_back(kind);
+    }
+
+    return kinds;
+}
+
+// A call of a mod Lua API function in a script.
+struct LuaApiCall
+{
+    int line = 0;
+    const Game::ModLuaApiEntry *pEntry = nullptr;
+    std::vector<std::vector<LuaToken>> arguments;
+
+    // The argument when it is one string literal.
+    const std::string *literal(size_t index) const
+    {
+        return index < arguments.size() && arguments[index].size() == 1 && arguments[index][0].kind == 's'
+            ? &arguments[index][0].text : nullptr;
+    }
+};
+
 // The calls of the mod Lua API's functions whose arguments fit none of the function's call forms (the L item of the
 // modder's report): their count, and the kind of each argument that is a literal (a number, a string, true or false,
 // nil, a table constructor, a function); any other expression fits every type. The game checks the same with the
 // same rule (Game::modLuaApiCallProblem) when the call runs; this finds it before. A call whose last argument may be
 // several values (another call, `...`) is left out. As "<path>:<line>: <the game's message>".
+// In an actor behaviour's script (`behavior`) the calls are self:<function>, and one the contract lacks is named too.
+// `pCalls` receives every call of the API found.
 std::vector<std::string> luaCallSignatureProblems(const std::string &path, const std::string &text,
-    const std::set<std::string> &declared)
+    const std::set<std::string> &declared, bool behavior = false, std::vector<LuaApiCall> *pCalls = nullptr)
 {
     std::vector<std::string> problems;
     const std::vector<LuaToken> tokens = lexLua(text);
@@ -3423,7 +3526,24 @@ std::vector<std::string> luaCallSignatureProblems(const std::string &path, const
             continue;
         }
 
-        if (isSymbol(at, ".") && at + 1 < tokens.size() && tokens[at + 1].kind == 'n')
+        if (behavior)
+        {
+            if (name != "self" || !isSymbol(at, ":") || at + 1 >= tokens.size() || tokens[at + 1].kind != 'n')
+            {
+                continue;
+            }
+
+            name += ":" + tokens[at + 1].text;
+            at += 2;
+
+            if (api.find(name) == nullptr)
+            {
+                problems.push_back(path + ":" + std::to_string(token.line) + ": " + name
+                    + " is no function of a mod's actor behaviour (oymap event-functions --mod)");
+                continue;
+            }
+        }
+        else if (isSymbol(at, ".") && at + 1 < tokens.size() && tokens[at + 1].kind == 'n')
         {
             name += "." + tokens[at + 1].text;
             at += 2;
@@ -3447,79 +3567,112 @@ std::vector<std::string> luaCallSignatureProblems(const std::string &path, const
             continue;
         }
 
-        // The last argument may be several values: a call or `...`.
-        if (!arguments.empty() && !arguments.back().empty())
-        {
-            const std::vector<LuaToken> &last = arguments.back();
-            const bool vararg = last.size() >= 3 && last[last.size() - 1].kind == 'p' && last[last.size() - 1].text == "."
-                && last[last.size() - 2].text == "." && last[last.size() - 3].text == ".";
-            const bool call = last.back().kind == 'p' && last.back().text == ")";
+        const std::optional<std::vector<Game::ModLuaValueKind>> kinds = luaArgumentKinds(arguments);
 
-            if (vararg || call)
-            {
-                continue;
-            }
+        if (pCalls != nullptr)
+        {
+            pCalls->push_back({token.line, pEntry, std::move(arguments)});
         }
 
-        std::vector<Game::ModLuaValueKind> kinds;
-
-        for (const std::vector<LuaToken> &argument : arguments)
+        if (!kinds)
         {
-            Game::ModLuaValueKind kind = Game::ModLuaValueKind::Unknown;
-            const bool negative = argument.size() == 2 && argument[0].kind == 'p' && argument[0].text == "-";
-            const LuaToken *pOnly = argument.size() == 1 ? &argument[0] : negative ? &argument[1] : nullptr;
-
-            if (pOnly != nullptr && pOnly->kind == '0')
-            {
-                const std::string &number = pOnly->text;
-                const bool hex = number.size() > 1 && (number[1] == 'x' || number[1] == 'X');
-                const double value = std::strtod(number.c_str(), nullptr);
-                kind = hex || value == std::floor(value) ? Game::ModLuaValueKind::Integer
-                                                         : Game::ModLuaValueKind::Number;
-            }
-            else if (argument.size() == 1 && pOnly->kind == 's')
-            {
-                kind = Game::ModLuaValueKind::String;
-            }
-            else if (argument.size() == 1 && pOnly->kind == 'n' && (pOnly->text == "true" || pOnly->text == "false"))
-            {
-                kind = Game::ModLuaValueKind::Boolean;
-            }
-            else if (argument.size() == 1 && pOnly->kind == 'n' && pOnly->text == "nil")
-            {
-                kind = Game::ModLuaValueKind::Nil;
-            }
-            else if (!argument.empty() && argument.front().kind == 'n' && argument.front().text == "function"
-                && argument.back().kind == 'n' && argument.back().text == "end")
-            {
-                kind = Game::ModLuaValueKind::Function;
-            }
-            else if (argument.size() >= 2 && argument.front().kind == 'p' && argument.front().text == "{"
-                && argument.back().kind == 'p' && argument.back().text == "}")
-            {
-                // A table constructor as the whole argument (not `{...}[1]` or `{} .. x`).
-                int depth = 0;
-                bool whole = true;
-
-                for (size_t part = 0; part < argument.size(); ++part)
-                {
-                    const bool open = argument[part].kind == 'p'
-                        && (argument[part].text == "{" || argument[part].text == "(" || argument[part].text == "[");
-                    const bool close = argument[part].kind == 'p'
-                        && (argument[part].text == "}" || argument[part].text == ")" || argument[part].text == "]");
-                    depth += open ? 1 : close ? -1 : 0;
-                    whole = whole && (depth > 0 || part + 1 == argument.size());
-                }
-
-                kind = whole ? Game::ModLuaValueKind::Table : Game::ModLuaValueKind::Unknown;
-            }
-
-            kinds.push_back(kind);
+            continue;
         }
 
-        if (const std::string problem = Game::modLuaApiCallProblem(*pEntry, kinds); !problem.empty())
+        if (const std::string problem = Game::modLuaApiCallProblem(*pEntry, *kinds); !problem.empty())
         {
             problems.push_back(path + ":" + std::to_string(token.line) + ": " + problem);
+        }
+    }
+
+    return problems;
+}
+
+// What a call names that mod.yml does not have, and what the mod's `api` is too old for: the game finds the first only
+// when the handler runs, and a game that has just that `api` lacks the second. As "<path>:<line>: ...".
+std::vector<std::string> luaCallManifestProblems(
+    const std::string &path, const std::vector<LuaApiCall> &calls, const Game::ContentModManifest &mod)
+{
+    static const std::map<std::string, std::string> AliasDomains = {
+        {"mod.item", "items"}, {"mod.qbit", "qbits"}, {"mod.npc", "npcs"}};
+    // The payload fields a filter can match (`api.on`); the gameplay observers refuse an unknown one themselves.
+    static const std::map<std::string, std::set<std::string>> ObserverFields = {
+        {"map_enter", {"map", "cause"}}, {"map_leave", {"map"}},
+        {"monster_killed", {"map", "monster", "actor", "group", "byParty"}}, {"dialogue_topic", {"map", "topic"}},
+        {"time_of_day", {"map", "hour", "minute"}}};
+    static const std::set<std::string> NewObservers = {
+        "equipment_changed", "spell_cast", "event_completed", "damage_applied"};
+    std::vector<std::string> problems;
+    std::set<std::string> tooNew;
+
+    for (const LuaApiCall &call : calls)
+    {
+        const std::string &name = call.pEntry->name;
+        const std::string where = path + ":" + std::to_string(call.line) + ": ";
+        const std::string *pFirst = call.literal(0);
+        const bool newObserver = name == "mod.on" && pFirst != nullptr && NewObservers.contains(*pFirst);
+        const std::string used = newObserver ? "mod.on(\"" + *pFirst + "\")" : name;
+
+        if (mod.apiMajor == 1 && mod.apiMinor < 1 && (newObserver || call.pEntry->since == "1.1")
+            && tooNew.insert(used).second)
+        {
+            problems.push_back(where + used + " needs api: \"1.1\" in mod.yml, which says "
+                + std::to_string(mod.apiMajor) + "." + std::to_string(mod.apiMinor));
+        }
+
+        const auto aliasDomain = AliasDomains.find(name);
+        const std::string *pName = name == "mod.ref" ? call.literal(1) : pFirst;
+        const std::string domain = aliasDomain != AliasDomains.end() ? aliasDomain->second
+            : name == "mod.ref" && pFirst != nullptr ? *pFirst : std::string();
+
+        // "<mod>:<name>" reads a required mod's, which the game checks.
+        if (!domain.empty() && pName != nullptr && pName->find(':') == std::string::npos
+            && std::ranges::none_of(mod.aliases, [&domain, pName](const Game::ContentModAlias &alias)
+                { return alias.domain == domain && alias.name == *pName; }))
+        {
+            problems.push_back(where + "mod.yml aliases has no " + domain + " named '" + *pName + "'");
+        }
+
+        if (name == "mod.setting" && pFirst != nullptr
+            && std::ranges::find(mod.settings, *pFirst, &Game::ContentModSetting::id) == mod.settings.end())
+        {
+            problems.push_back(where + "mod.yml settings has no '" + *pFirst + "'");
+        }
+
+        if (name == "mod.ending" && pFirst != nullptr
+            && std::ranges::find(mod.endings, *pFirst, &Game::ContentModEnding::id) == mod.endings.end())
+        {
+            problems.push_back(where + "mod.yml endings has no '" + *pFirst + "'");
+        }
+
+        const auto fields = name == "mod.on" && pFirst != nullptr ? ObserverFields.find(*pFirst)
+                                                                  : ObserverFields.end();
+
+        if (fields == ObserverFields.end() || call.arguments.size() < 2)
+        {
+            continue;
+        }
+
+        // The keys of the filter's table constructor: a name before a single `=` in its outer braces.
+        const std::vector<LuaToken> &filter = call.arguments[1];
+        int depth = 0;
+
+        for (size_t index = 0; index + 2 < filter.size(); ++index)
+        {
+            const LuaToken &token = filter[index];
+            const auto symbol = [&filter](size_t at, const char *pText)
+            {
+                return filter[at].kind == 'p' && filter[at].text == pText;
+            };
+            depth += symbol(index, "{") || symbol(index, "(") ? 1 : symbol(index, "}") || symbol(index, ")") ? -1 : 0;
+
+            if (depth == 1 && token.kind == 'n' && index > 0
+                && (symbol(index - 1, "{") || symbol(index - 1, ",") || symbol(index - 1, ";"))
+                && symbol(index + 1, "=") && !symbol(index + 2, "=") && !fields->second.contains(token.text))
+            {
+                problems.push_back(where + "mod.on: " + *pFirst + " has no field '" + token.text
+                    + "', so the handler never runs");
+            }
         }
     }
 
@@ -3546,9 +3699,14 @@ void luaTexts(const std::string &file, const std::string &source, std::vector<Mo
         // evt.StatusText: a name of a table of the API (no deeper path).
         const bool qualified = method && index > 1 && isPunctuation(index - 1, ".") && tokens[index - 2].kind == 'n'
             && (index < 3 || !(isPunctuation(index - 3, ".") || isPunctuation(index - 3, ":")));
-        const std::string callName = qualified ? tokens[index - 2].text + "." + name.text : name.text;
-        const Game::ModLuaApiEntry *pEntry = method && !qualified ? nullptr : Game::modLuaApi().find(callName);
-        const bool registers = !method && pEntry != nullptr && pEntry->eventArgument != 0;
+        // self:say in an actor behaviour.
+        const bool selfCall = method && index > 1 && isPunctuation(index - 1, ":") && tokens[index - 2].kind == 'n'
+            && tokens[index - 2].text == "self";
+        const std::string callName = qualified ? tokens[index - 2].text + "." + name.text
+            : selfCall ? "self:" + name.text : name.text;
+        const Game::ModLuaApiEntry *pEntry =
+            method && !qualified && !selfCall ? nullptr : Game::modLuaApi().find(callName);
+        const bool registers = (!method || qualified) && pEntry != nullptr && pEntry->eventArgument != 0;
         const bool shown = pEntry != nullptr && pEntry->textArgument != 0 && callName != "tr";
 
         if (name.kind != 'n' || index + 1 >= tokens.size()
@@ -3608,10 +3766,48 @@ void luaTexts(const std::string &file, const std::string &source, std::vector<Mo
     }
 }
 
+// The Lua files of the mod's actor behaviours; none when its behaviors file does not read (the check says why).
+std::vector<std::string> behaviorScriptFiles(const std::filesystem::path &folder, const Game::ContentModManifest &mod)
+{
+    const Game::ContentModBinding *pBinding = mod.findBinding("behaviors");
+    std::vector<std::string> files;
+    std::string text;
+    std::string error;
+
+    if (pBinding != nullptr && readText(folder / pBinding->path, text))
+    {
+        const std::optional<Game::ContentModBehaviors> behaviors = Game::parseContentModBehaviors(text, mod, error);
+
+        for (const Game::ContentModBehaviors::Script &script :
+             behaviors ? behaviors->scripts : std::vector<Game::ContentModBehaviors::Script>())
+        {
+            if (std::ranges::find(files, script.path) == files.end())
+            {
+                files.push_back(script.path);
+            }
+        }
+    }
+
+    return files;
+}
+
 // Every text of a content mod to translate, in the order of its files.
 void collectModTexts(const std::filesystem::path &folder, const Game::ContentModManifest &mod,
     const ComposedTables &composed, std::vector<ModText> &texts, std::vector<std::string> &warnings)
 {
+    for (const Game::ContentModSetting &setting : mod.settings)
+    {
+        addModText(texts, "setting:" + setting.id, setting.name, "mod.yml");
+        for (const std::string &choice : setting.choices)
+        {
+            addModText(texts, "setting:" + setting.id, choice, "mod.yml");
+        }
+    }
+    for (const Game::ContentModEnding &ending : mod.endings)
+    {
+        addModText(texts, "ending:" + ending.id, ending.headline, "mod.yml");
+        addModText(texts, "ending:" + ending.id, ending.text, "mod.yml");
+    }
     for (const Game::ContentModTableEntry &entry : mod.tables)
     {
         const auto provenance = composed.provenance.find(entry.table);
@@ -3659,6 +3855,9 @@ void collectModTexts(const std::filesystem::path &folder, const Game::ContentMod
             }
         }
     }
+
+    const std::vector<std::string> behaviorScripts = behaviorScriptFiles(folder, mod);
+    scripts.insert(scripts.end(), behaviorScripts.begin(), behaviorScripts.end());
 
     for (const std::string &script : scripts)
     {
@@ -5247,6 +5446,650 @@ bool ModCheckReport::clean() const
     return problems.empty() && conflicts.empty();
 }
 
+namespace
+{
+void checkSaveCompatibility(const ModCheckRequest &request, const Game::ContentModManifest &mod,
+    const std::vector<Game::ContentModManifest> &others, ModCheckReport &report)
+{
+    std::string error;
+    const auto old = readContentModAt(request.against, error);
+    if (!old || old->id != mod.id || old->saveSchema != mod.saveSchema || !mod.compatibleFrom
+        || old->version < *mod.compatibleFrom || old->version >= mod.version)
+    {
+        report.problems.push_back(old ? "--against needs an earlier release covered by compatible_from and save_schema"
+                                      : "--against: " + error);
+        return;
+    }
+
+    // A source checkout keeps the projects alongside mods/. Release ZIPs have no Studio locks.
+    const auto modsRoot = [](std::filesystem::path folder)
+    {
+        folder = folder.lexically_normal();
+        return folder.has_filename() ? folder.parent_path() : folder.parent_path().parent_path();
+    };
+    const auto oldRoot = modsRoot(request.against);
+    const auto newRoot = modsRoot(request.modFolder);
+    if (oldRoot.filename() == "mods" && newRoot.filename() == "mods")
+    {
+        const auto previous = oldRoot.parent_path() / "studio";
+        const auto current = newRoot.parent_path() / "studio";
+        std::error_code ec;
+        for (std::filesystem::directory_iterator project(previous, ec), end; !ec && project != end;
+             project.increment(ec))
+        {
+            const auto file = project->path().filename() / "ids.lock.yml";
+            std::string before;
+            std::string after;
+            if (readText(previous / file, before))
+            {
+                readText(current / file, after);
+                for (const std::string &change : lockDifferences(before, after))
+                {
+                    if (!change.ends_with(" added"))
+                    {
+                        report.problems.push_back(file.generic_string() + ": " + change);
+                    }
+                }
+            }
+        }
+    }
+
+    for (const Game::ContentModIdRange &range : old->idRanges)
+    {
+        const auto *pNow = mod.findIdRange(range.domain);
+        if (!pNow || pNow->begin > range.begin || pNow->end < range.end)
+        {
+            report.problems.push_back("keep the reserved " + range.domain + " range from " + old->versionText);
+        }
+    }
+    std::set<std::pair<std::string, uint32_t>> claims;
+    for (const Game::ContentIdClaim &claim : Game::contentModFixedClaims(mod))
+    {
+        claims.emplace(claim.domain, claim.id);
+    }
+    for (const Game::ContentIdClaim &claim : Game::contentModFixedClaims(*old))
+    {
+        if (!claims.contains({claim.domain, claim.id}))
+        {
+            report.problems.push_back("restore " + claim.domain + " " + std::to_string(claim.id)
+                + " owned by " + old->id);
+        }
+    }
+
+    const auto mapIds = [&](const Game::ContentModManifest &release)
+    {
+        std::map<std::string, std::string> ids;
+        for (const Game::ContentModTableEntry &table : release.tables)
+        {
+            if (table.table != "map_stats" || table.operation != Game::ContentModOperation::Append)
+            {
+                continue;
+            }
+            std::vector<Game::ContentModRecord> records;
+            if (!Game::parseContentModRecords(table.text, table.operation, release.id, table.path, records, error))
+            {
+                report.problems.push_back(error);
+            }
+            for (const Game::ContentModRecord &record : records)
+            {
+                std::map<std::string, std::string> fields;
+                for (const auto &field : record.values)
+                {
+                    fields[field.field] = field.value;
+                }
+                ids[fields["file"]] = fields["world"] + "/" + fields["number"];
+            }
+        }
+        return ids;
+    };
+    const auto current = mapIds(mod);
+    for (const auto &[file, id] : mapIds(*old))
+    {
+        if (!current.contains(file) || current.at(file) != id)
+        {
+            report.problems.push_back("keep map " + file + " at " + id);
+        }
+    }
+
+    const auto revision = [](const Game::ContentModManifest &release, const std::string &map)
+    {
+        const auto it = release.mapStateRevisions.find(map);
+        return it == release.mapStateRevisions.end() ? 1u : it->second;
+    };
+    for (const auto &[map, value] : old->mapStateRevisions)
+    {
+        if (revision(mod, map) < value)
+        {
+            report.problems.push_back(map + ": dropped map_state_revisions value " + std::to_string(value));
+        }
+    }
+
+    const auto changed = [&](const std::string &file)
+    {
+        std::string before;
+        std::string after;
+        return !readText(request.against / file, before) || !readText(request.modFolder / file, after)
+            || before != after;
+    };
+    if (mod.scripts != old->scripts || mod.scriptMaps != old->scriptMaps || std::ranges::any_of(mod.scripts, changed))
+    {
+        report.warnings.push_back("review changed Lua, observer registration order, saved timers and quest rewards");
+    }
+    const std::vector<std::string> behaviors = behaviorScriptFiles(request.modFolder, mod);
+    if (behaviors != behaviorScriptFiles(request.against, *old) || std::ranges::any_of(behaviors, changed))
+    {
+        report.warnings.push_back("review changed actor behaviours: saved maps keep their state (s), timers and wards");
+    }
+    for (const auto &alias : old->aliases)
+    {
+        if (std::ranges::none_of(mod.aliases, [&](const auto &now)
+            { return alias.domain == now.domain && alias.name == now.name && alias.value == now.value; }))
+        {
+            report.warnings.push_back("review changed alias " + alias.domain + "/" + alias.name);
+        }
+    }
+
+    for (const auto &[map, value] : mod.mapStateRevisions)
+    {
+        if (value > revision(*old, map)
+            && std::ranges::find(old->maps, map, &Game::ContentModMapEntry::file) == old->maps.end())
+        {
+            report.warnings.push_back(map + ": local state resets. Check saved scripts and one-time rewards");
+        }
+    }
+    const auto placements = [&](const Game::ContentModMapEntry &map)
+    {
+        std::vector<Game::ContentModMapAddition> result;
+        if (!map.operationsPath.empty())
+        {
+            auto operations = Game::parseContentModMapAdditions(map.operationsText, error);
+            if (!operations)
+            {
+                report.problems.push_back(error);
+                return result;
+            }
+            result = std::move(*operations);
+            std::erase_if(result, [](const auto &op) { return op.kind == Game::ContentModMapAdditionAmbientSound; });
+        }
+        return result;
+    };
+    const auto warnReset = [&](const std::string &file)
+    {
+        std::string warning = file + " can reset. Review layout, ids.lock.yml and one-time rewards";
+        for (const auto &other : others)
+        {
+            if (std::ranges::find(other.maps, file, &Game::ContentModMapEntry::file) != other.maps.end()
+                || std::ranges::find(other.scriptMaps, file) != other.scriptMaps.end())
+            {
+                warning += ", shared with " + other.id;
+            }
+        }
+        report.warnings.push_back(warning);
+    };
+    for (const auto &map : mod.maps)
+    {
+        if (map.kind == Game::ContentModMapKindOverlay
+            && std::ranges::find(old->maps, map.file, &Game::ContentModMapEntry::file) == old->maps.end()
+            && !placements(map).empty())
+        {
+            warnReset(map.file);
+        }
+    }
+    for (const auto &map : old->maps)
+    {
+        const auto now = std::ranges::find(mod.maps, map.file, &Game::ContentModMapEntry::file);
+        if (now == mod.maps.end() || now->world != map.world || now->kind != map.kind)
+        {
+            report.problems.push_back("missing or reassigned map " + map.file);
+            continue;
+        }
+        const auto before = placements(map);
+        const auto after = placements(*now);
+        const bool bindings = !std::ranges::equal(before, after, [](const auto &a, const auto &b)
+            {
+                return a.id == b.id && a.kind == b.kind && a.monster == b.monster && a.count == b.count
+                    && a.onKilled.has_value() == b.onKilled.has_value();
+            });
+        const bool layout = !std::ranges::equal(before, after, [](const auto &a, const auto &b)
+            {
+                return a.decoration == b.decoration && a.x == b.x && a.y == b.y && a.z == b.z && a.hasZ == b.hasZ
+                    && a.radius == b.radius && a.facingDegrees == b.facingDegrees;
+            });
+        for (const auto &op : before)
+        {
+            const auto match = std::ranges::find(after, op.id, &Game::ContentModMapAddition::id);
+            if (op.onKilled && match != after.end() && match->onKilled
+                && (op.onKilled->setQBits != match->onKilled->setQBits
+                    || op.onKilled->clearQBits != match->onKilled->clearQBits))
+            {
+                report.warnings.push_back(map.file + ": review changed quest credit for " + op.id);
+            }
+        }
+        const bool reset = revision(mod, map.file) > revision(*old, map.file);
+        if (bindings && !reset)
+        {
+            report.problems.push_back(map.file + ": placements changed. Raise map_state_revisions for older saves");
+        }
+        if (bindings || layout || reset || map.files != now->files || std::ranges::any_of(map.files, changed))
+        {
+            warnReset(map.file);
+        }
+    }
+}
+
+// The mod's replaces_events on one map: what the player loses where the script leaves mod.original() out, an event the
+// map no longer has or that changed since, and an entry no script uses. Warnings: the game plays the mod regardless.
+// `scripted`: a script runs on the map. Its program is null when the scripts do not load, a problem of its own.
+void checkEventReplacements(const std::vector<Game::ContentModManifest> &manifests, const std::string &map,
+    const std::string &shippedScript, bool scripted, const std::optional<Game::ScriptedEventProgram> &program,
+    ModCheckReport &report)
+{
+    const Game::ContentModManifest &mod = manifests.back();
+    std::string flowJson;
+
+    for (const Game::ContentModEventReplacement &replacement : mod.replacesEvents)
+    {
+        if (replacement.map != map)
+        {
+            continue;
+        }
+
+        const std::string name = "replaces_events: event " + std::to_string(replacement.event) + " of " + map;
+
+        const bool unused = !scripted || (program && !program->replacedEvents().contains(replacement.event));
+
+        if (unused)
+        {
+            report.warnings.push_back(name + " is replaced by no script (mod.replaceEvent in one bound to the map)");
+        }
+
+        if (!replacement.supersedes.empty())
+        {
+            const auto superseded =
+                std::ranges::find(manifests, replacement.supersedes, &Game::ContentModManifest::id);
+
+            if (superseded != manifests.end() && std::ranges::none_of(superseded->replacesEvents,
+                    [&replacement](const Game::ContentModEventReplacement &other)
+                    { return other.map == replacement.map && other.event == replacement.event; }))
+            {
+                report.warnings.push_back(name + " supersedes " + replacement.supersedes
+                    + ", which does not replace that event");
+            }
+        }
+
+        std::string error;
+
+        if (flowJson.empty())
+        {
+            LoadedMap shipped;
+            shipped.fullScriptSource = shippedScript;
+
+            if (!exploreEventHandlers(shipped, flowJson, error))
+            {
+                report.warnings.push_back(name + " could not be compared with the game's: " + error);
+                return;
+            }
+        }
+
+        const std::optional<EventFlowSummary> summary = summarizeEventFlow(flowJson, replacement.event);
+
+        if (!summary)
+        {
+            report.warnings.push_back(name + " is no event the map has: nothing is replaced");
+            continue;
+        }
+
+        const std::string title = summary->title.empty() ? std::string() : " (\"" + summary->title + "\")";
+
+        if (!unused && !summary->lasting.empty())
+        {
+            constexpr size_t ShownEffects = 12;
+            std::string effects;
+
+            for (size_t index = 0; index < std::min(summary->lasting.size(), ShownEffects); ++index)
+            {
+                effects += (index != 0 ? ", " : "") + summary->lasting[index];
+            }
+
+            if (summary->lasting.size() > ShownEffects)
+            {
+                effects += " and " + std::to_string(summary->lasting.size() - ShownEffects) + " more";
+            }
+
+            report.warnings.push_back(name + title + " does this in the game: " + effects
+                + "; it happens only where the script calls mod.original() or does it itself");
+        }
+
+        if (replacement.expect.empty())
+        {
+            report.notes.push_back(name + title + ": add expect: \"" + summary->fingerprint
+                + "\" to its entry, and this check says when a game update changes the event");
+        }
+        else if (replacement.expect != summary->fingerprint)
+        {
+            report.warnings.push_back(name + title + " is not the event the mod was written for (expect "
+                + replacement.expect + ", now " + summary->fingerprint + "): check the script against `oymap flow "
+                + map + " --event " + std::to_string(replacement.event) + "`, then write the new value");
+        }
+    }
+}
+
+// The events the game itself generates for the mods' topics and hand-ins (Game::contentModTopicsLua).
+std::string generatedTopicsLua(ComposedTables &composed)
+{
+    const Game::ContentModTableDescriptor *pTopics = Game::findContentModTable("npc_topics");
+    std::vector<Game::ContentModHandIn> handIns;
+    std::string error;
+
+    if (composed.own.contains("hand_ins") && composed.provenance.contains("hand_ins"))
+    {
+        // A row that does not read is reported by the check of the hand-ins.
+        Game::readContentModHandIns(composed.own["hand_ins"], composed.provenance["hand_ins"], handIns, error);
+    }
+
+    if (pTopics == nullptr || !composed.provenance.contains("npc_topics"))
+    {
+        return {};
+    }
+
+    const Game::ContentModField *pText = pTopics->findField("text");
+    std::map<std::string, const Game::ContentModRow *> rows;
+
+    for (const Game::ContentModRow &row : composed.files[pTopics->sourcePath])
+    {
+        if (const std::optional<Game::ContentModRowIdentity> identity = pTopics->identify(row))
+        {
+            rows.emplace(identity->key, &row);
+        }
+    }
+
+    std::vector<Game::ContentModTopicLine> lines;
+
+    for (const Game::ContentModRecordOrigin &record : composed.provenance["npc_topics"].records)
+    {
+        const auto row = rows.find(record.key);
+        Game::ContentModTopicLine line;
+        line.mod = record.source.mod;
+        line.topic = static_cast<uint32_t>(std::strtoul(record.key.c_str() + record.key.rfind('/') + 1, nullptr, 10));
+        const std::string answer = row != rows.end() && pText != nullptr && pText->column < row->second->size()
+            ? (*row->second)[pText->column] : std::string();
+        // The answer's number stands for its text: only whether the topic speaks matters here.
+        line.text = std::strtoul(answer.c_str(), nullptr, 10) != 0 ? answer : std::string();
+        lines.push_back(std::move(line));
+    }
+
+    return Game::contentModTopicsLua(lines, handIns);
+}
+
+// The events the game itself generates on a map for the mods' additions and kill credits
+// (GameDataLoader::contentModMapLua).
+std::string generatedMapLua(
+    const std::vector<Game::ContentModManifest> &manifests, ComposedTables &composed, const std::string &map)
+{
+    std::vector<Game::ContentModMapAdditionSet> sets;
+    std::string error;
+
+    for (const Game::ContentModManifest &manifest : manifests)
+    {
+        for (const Game::ContentModMapEntry &entry : manifest.maps)
+        {
+            if (entry.kind == Game::ContentModMapKindNew || lowerCopy(entry.file) != map)
+            {
+                continue;
+            }
+
+            if (const std::optional<std::vector<Game::ContentModMapAddition>> additions =
+                    Game::parseContentModMapAdditions(entry.operationsText, error))
+            {
+                Game::ContentModMapAdditionSet &set = sets.emplace_back();
+                set.mod = manifest.id;
+                set.map = map;
+                set.additions = *additions;
+                set.decorationIds.assign(additions->size(), 0);
+                set.monsterIds.assign(additions->size(), 0);
+            }
+        }
+    }
+
+    Game::numberContentModMapAdditions(sets);
+    uint32_t nextEvent = Game::ContentModMapEventFirst;
+
+    for (const Game::ContentModMapAdditionSet &set : sets)
+    {
+        for (const uint16_t eventId : set.eventIds)
+        {
+            nextEvent = std::max<uint32_t>(nextEvent, eventId + 1u);
+        }
+    }
+
+    std::vector<Game::ContentModKillCredit> credits;
+
+    for (const Game::ContentModRow &row : composed.own["kill_credits"])
+    {
+        if (row.size() > Game::ContentModKillCreditGroupColumn
+            && lowerCopy(row[Game::ContentModKillCreditMapColumn]) == map && nextEvent <= Game::ContentModMapEventLast)
+        {
+            Game::ContentModKillCredit &credit = credits.emplace_back();
+            credit.mod = manifests.back().id;
+            credit.label = map;
+            credit.group = static_cast<uint32_t>(
+                std::strtoul(row[Game::ContentModKillCreditGroupColumn].c_str(), nullptr, 10));
+            credit.eventId = static_cast<uint16_t>(nextEvent++);
+        }
+    }
+
+    return Game::contentModMapAdditionsLua(sets) + Game::contentModKillCreditsLua(credits);
+}
+
+// The scripts of the mod and of the mods it requires (`mods`, the checked mod last) run beside the game's own and the
+// events it generates for the mods, as the game builds a map's and the global program before play
+// (GameDataLoader::checkContentModPrograms), under Standard and under each ruleset with scripts of its own there: an
+// event number the map or another script already has, or a script that fails as it registers, refuses the mod.
+void checkModScriptPrograms(const std::filesystem::path &assetRoot, const std::vector<StagedContentMod> &mods,
+    ComposedTables &composed, ModCheckReport &report)
+{
+    const std::string &modId = mods.back().manifest.id;
+    const std::vector<Game::ContentModManifest> manifests = manifestsOf(mods);
+    const Game::ContentModFileReader reader = contentModFolderReader(mods);
+    // The mod's maps and those its scripts are bound to, by the world each is in: a mod's `maps` entry says it, a
+    // shipped map is in one of the worlds' folders.
+    std::map<std::string, std::string> worldOfMap;
+
+    for (const Game::ContentModManifest &manifest : manifests)
+    {
+        for (const Game::ContentModMapEntry &map : manifest.maps)
+        {
+            worldOfMap.emplace(map.file, map.world);
+        }
+    }
+
+    const std::vector<std::string> &scriptMaps = mods.back().manifest.scriptMaps;
+    std::set<std::string> maps(scriptMaps.begin(), scriptMaps.end());
+    const bool globalScript = maps.erase("") != 0;
+
+    for (const Game::ContentModMapEntry &map : mods.back().manifest.maps)
+    {
+        maps.insert(map.file);
+    }
+
+    for (const Game::ContentModEventReplacement &replacement : mods.back().manifest.replacesEvents)
+    {
+        maps.insert(replacement.map);
+    }
+
+    std::map<std::string, std::vector<std::string>> mapsByWorld;
+
+    for (const std::string &map : maps)
+    {
+        std::string world = worldOfMap.contains(map) ? worldOfMap[map] : std::string();
+        std::error_code error;
+
+        for (std::filesystem::directory_iterator folder(assetRoot / "worlds", error), end;
+             world.empty() && !error && folder != end; folder.increment(error))
+        {
+            std::error_code fileError;
+
+            if (std::filesystem::is_regular_file(folder->path() / "maps" / map, fileError))
+            {
+                world = folder->path().filename().string();
+            }
+        }
+
+        if (!world.empty())
+        {
+            mapsByWorld[world].push_back(map);
+        }
+        else if (std::ranges::find(scriptMaps, map) != scriptMaps.end())
+        {
+            report.problems.push_back("a script runs on " + map + ", which is no map of the game, of the mod or of a "
+                "mod it requires");
+        }
+        else if (std::ranges::any_of(mods.back().manifest.replacesEvents,
+                     [&map](const Game::ContentModEventReplacement &replacement) { return replacement.map == map; }))
+        {
+            report.warnings.push_back("replaces_events names " + map + ", a map no world of the game has");
+        }
+    }
+
+    const auto addErrors = [&](const std::vector<std::string> &modErrors, const std::string &place)
+    {
+        for (const std::string &modError : modErrors)
+        {
+            // "Mod <id>: mods/<id>/<file>:<line>: ..." as the game logs it; the report names the file in the mod.
+            const std::string prefix = "Mod " + modId + ": ";
+            std::string problem = modError.starts_with(prefix) ? modError.substr(prefix.size()) : modError;
+            const std::string folder = "mods/" + modId + "/";
+            problem = problem.starts_with(folder) ? problem.substr(folder.size()) : problem;
+            // The line the check of the text named already.
+            const size_t line = problem.find(".lua:");
+            const size_t lineEnd = line != std::string::npos ? problem.find(": ", line) : line;
+            const std::string where = lineEnd != std::string::npos ? problem.substr(0, lineEnd + 1) : problem;
+
+            if (std::none_of(report.problems.begin(), report.problems.end(),
+                    [&where](const std::string &known) { return known.starts_with(where); }))
+            {
+                report.problems.push_back(problem + " (" + place + ")");
+            }
+        }
+    };
+
+    if (globalScript && mapsByWorld.empty())
+    {
+        mapsByWorld[manifests.back().worlds.empty() ? "mm8" : manifests.back().worlds.front()];
+    }
+
+    // The rulesets' packages, as rulesetPackageRoot gives them: "" is Standard, which has none.
+    std::vector<std::string> rulesetRoots = {""};
+    std::error_code rulesetError;
+
+    for (std::filesystem::directory_iterator folder(assetRoot / "engine/rulesets", rulesetError), end;
+         !rulesetError && folder != end; folder.increment(rulesetError))
+    {
+        rulesetRoots.push_back("engine/rulesets/" + folder->path().filename().string() + "/");
+    }
+
+    const std::string topicsLua = generatedTopicsLua(composed);
+    bool globalChecked = !globalScript;
+
+    for (const auto &[world, files] : mapsByWorld)
+    {
+        AssetSession session;
+        std::string error;
+
+        if (!session.open(assetRoot, world, error))
+        {
+            continue;
+        }
+
+        std::string path;
+        const std::optional<std::string> support =
+            Game::readFirstExistingText(session.files(), Game::buildLuaSupportPathCandidates(), path);
+        const std::optional<std::string> worldCommon = Game::readExistingTexts(session.files(),
+            Game::buildLuaWorldCommonPathCandidates(session.files(), world), path);
+        // `script` with its overlays when the game has one, then the mods' scripts.
+        const auto check = [&](const std::string &script, Game::ScriptedEventScope scope,
+            const std::vector<Game::ModLuaChunk> &chunks, const std::string &place)
+            -> std::optional<Game::ScriptedEventProgram>
+        {
+            if (chunks.empty())
+            {
+                return std::nullopt;
+            }
+
+            std::string scriptError;
+            std::vector<std::string> modErrors;
+            std::optional<Game::ScriptedEventProgram> program = Game::ScriptedEventProgram::loadFromLuaText(
+                Game::prependLuaSupport(support, worldCommon, script), "@" + place, scope, chunks, scriptError,
+                modErrors);
+            addErrors(modErrors, place);
+            return program;
+        };
+        const auto rulesetName = [](const std::string &root)
+        {
+            return root.empty() ? std::string() : " under the ruleset " + std::filesystem::path(root).parent_path().filename().string();
+        };
+        // A script that cannot be read is named by the check of the mod's files.
+        std::vector<std::string> readProblems;
+
+        if (!globalChecked)
+        {
+            const std::optional<std::string> script = Game::readFirstExistingText(
+                session.files(), Game::buildLuaScriptPathCandidates("Global", true), path);
+            const std::vector<Game::ModLuaChunk> chunks =
+                Game::contentModGlobalScriptChunks(reader, manifests, readProblems);
+            std::set<std::string> checkedScripts;
+
+            for (const std::string &root : rulesetRoots)
+            {
+                const std::string text =
+                    script ? Game::appendLuaGlobalScriptOverlays(session.files(), root, *script, path) : std::string();
+
+                if (checkedScripts.insert(text).second)
+                {
+                    check(text + topicsLua, Game::ScriptedEventScope::Global, chunks,
+                        "beside the game's global events" + rulesetName(root));
+                }
+            }
+
+            globalChecked = true;
+        }
+
+        for (const std::string &map : files)
+        {
+            const std::string owner = contentOwnerOfMap(mods, world, map);
+            const std::string stem = Game::mapScriptBaseName(map);
+            const std::optional<std::string> script = !owner.empty() ? std::nullopt
+                : Game::readFirstExistingText(
+                      session.files(), Game::buildLuaScriptPathCandidates(stem, false), path);
+            const std::string generated = generatedMapLua(manifests, composed, map);
+            const std::vector<Game::ModLuaChunk> chunks =
+                Game::contentModMapScriptChunks(reader, manifests, map, owner, readProblems);
+            std::set<std::string> checkedScripts;
+
+            for (const std::string &root : rulesetRoots)
+            {
+                const std::string mapScript =
+                    script ? Game::appendLuaScriptOverlays(session.files(), stem, root, *script, path) : std::string();
+
+                if (!checkedScripts.insert(mapScript).second)
+                {
+                    continue;
+                }
+
+                const std::optional<Game::ScriptedEventProgram> program = check(mapScript + generated,
+                    Game::ScriptedEventScope::Map, chunks, "beside the events of " + map + rulesetName(root));
+
+                if (root.empty())
+                {
+                    checkEventReplacements(manifests, map, Game::prependLuaSupport(support, worldCommon, mapScript),
+                        !chunks.empty(), program, report);
+                }
+            }
+        }
+    }
+}
+}
+
 bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std::string &errorMessage)
 {
     report = ModCheckReport();
@@ -5276,6 +6119,30 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
     // A file the game does not serve: neither declared nor in assets/ or a translation's folder (the listing and
     // read-me files are the registry's).
     const std::vector<std::string> declared = Game::declaredContentModFiles(mod);
+    for (const Game::ContentModEnding &ending : mod.endings)
+    {
+        const std::string picture = "assets/endings/" + ending.id + ".png";
+        std::string png;
+        const auto size = readBytes(folder / picture, png) ? pngSize(png) : std::nullopt;
+        std::vector<uint8_t> pixels;
+        unsigned width = 0;
+        unsigned height = 0;
+        if (!size || (*size)[0] > Engine::CookedTextureSizeLimit || (*size)[1] > Engine::CookedTextureSizeLimit
+            || lodepng::decode(pixels, width, height, reinterpret_cast<const uint8_t *>(png.data()), png.size()))
+        {
+            report.problems.push_back(picture + " needs a valid PNG ending picture");
+        }
+        if (ending.video)
+        {
+            const std::string file = "assets/videos/" + ending.id + ".ogv";
+            std::string bytes;
+            if (!readBytes(folder / file, bytes)
+                || !Engine::validModVideo({reinterpret_cast<const uint8_t *>(bytes.data()), bytes.size()}))
+            {
+                report.problems.push_back(file + " needs a single Ogg Theora video with optional Vorbis audio");
+            }
+        }
+    }
     // Studio's own file beside a new map, for the audit of the installed map (core/OutdoorModelCopies.h).
     std::set<std::string> studioFiles;
 
@@ -5347,8 +6214,8 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
     checkModCook(folder, report);
 
     // Its Lua against the mod Lua API (game/events/ModLuaApi.yml): QBits written by number that are not the mod's,
-    // which the game refuses, and evt functions outside the contract, which fail when the handler runs. Whether a
-    // script loads is the game's check, which runs it (the game's log names the file and line).
+    // which the game refuses, and evt functions outside the contract, which fail when the handler runs.
+    // Whether the scripts register beside the game's own is checkModScriptPrograms, below.
     {
         std::vector<std::pair<std::string, bool>> scripts;
 
@@ -5424,7 +6291,55 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
             }
 
             // Calls whose arguments fit none of the function's forms: the game raises the same error when they run.
-            for (const std::string &problem : luaCallSignatureProblems(script, chunk.text, declared))
+            std::vector<LuaApiCall> calls;
+
+            for (const std::string &problem : luaCallSignatureProblems(script, chunk.text, declared, false, &calls))
+            {
+                report.problems.push_back(problem);
+            }
+
+            for (const std::string &problem : luaCallManifestProblems(script, calls, mod))
+            {
+                report.problems.push_back(problem);
+            }
+        }
+    }
+
+    // Its actor behaviours, loaded as the game loads them, then the calls in their handlers.
+    if (mod.findBinding("behaviors") != nullptr)
+    {
+        const auto readFile = [](const std::filesystem::path &file) -> std::optional<std::string>
+        {
+            std::string text;
+            return readText(file, text) ? std::optional<std::string>(text) : std::nullopt;
+        };
+        const std::optional<std::string> library = readFile(request.assetRoot / "engine/behaviors/behavior.lua");
+
+        if (!library)
+        {
+            errorMessage = "the asset root has no engine/behaviors/behavior.lua";
+            return false;
+        }
+
+        for (const std::string &problem : Game::contentModBehaviorProblems(mod,
+                 [&readFile, &folder](const std::string &path) { return readFile(folder / path); }, *library))
+        {
+            report.problems.push_back(problem);
+        }
+
+        for (const std::string &script : behaviorScriptFiles(folder, mod))
+        {
+            const std::string text = readFile(folder / script).value_or(std::string());
+            std::set<std::string> declared;
+            luaDeclaredNames(text, declared);
+
+            for (const std::string &call : luaCallsOutsideApi(script, text, declared, true))
+            {
+                report.problems.push_back(call + " is not there for an actor behaviour, which has the Lua library, "
+                    "Behavior and self (oymap event-functions --mod)");
+            }
+
+            for (const std::string &problem : luaCallSignatureProblems(script, text, declared, true))
             {
                 report.problems.push_back(problem);
             }
@@ -5433,6 +6348,10 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
 
     // The mods it requires, from the mods folder, in the order they go on before it.
     const std::vector<Game::ContentModManifest> others = contentModsIn(request.modsRoot, mod.id, report.warnings);
+    if (!request.against.empty())
+    {
+        checkSaveCompatibility(request, mod, others, report);
+    }
     std::vector<std::string> missing;
     const std::vector<Game::ContentModManifest> required = requiredModsOf(mod, others, missing);
 
@@ -5479,6 +6398,14 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
                                                              + refusal.reason);
     }
 
+    std::vector<StagedContentMod> scripted;
+
+    for (const Game::ContentModManifest &requiredMod : required)
+    {
+        scripted.push_back({requiredMod, request.modsRoot / requiredMod.id});
+    }
+
+    scripted.push_back({mod, folder});
     std::map<std::string, std::string> claimed;
 
     for (const Game::ContentIdClaim &claim : selection.claims)
@@ -5632,6 +6559,8 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
     {
         return false;
     }
+
+    checkModScriptPrograms(request.assetRoot, scripted, composed, report);
 
     for (const std::string &problem : composed.problems)
     {

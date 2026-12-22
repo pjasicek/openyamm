@@ -350,7 +350,8 @@ GameplayCorpseViewState rollMonsterCarriedLoot(
             droppedItem && pItemTable != nullptr ? pItemTable->get(droppedItem->objectDescriptionId) : nullptr;
         const FilteredLoot filtered = pGeneratedDefinition != nullptr
             ? filterDroppedLoot(
-                  *droppedItem, *pGeneratedDefinition, pParty, pStandardItemEnchantTable, pSpecialItemEnchantTable)
+                  *droppedItem, *pGeneratedDefinition, pParty, pStandardItemEnchantTable,
+                  pSpecialItemEnchantTable, true)
             : FilteredLoot{};
 
         if (filtered.verdict == LootFilterVerdict::Gold)
@@ -552,20 +553,26 @@ GameplayCorpseAutoLootResult autoLootActiveCorpseView(
 {
     GameplayCorpseAutoLootResult result = {};
 
+    size_t itemIndex = 0;
     while (const GameplayCorpseViewState *pCorpseView = worldRuntime.activeCorpseView())
     {
-        if (pCorpseView->items.empty())
+        if (itemIndex >= pCorpseView->items.size())
         {
             break;
         }
 
-        const GameplayChestItemState &item = pCorpseView->items.front();
+        const GameplayChestItemState &item = pCorpseView->items[itemIndex];
+        if (item.item.rulesetFields.lootFiltered)
+        {
+            ++itemIndex;
+            continue;
+        }
 
         if (item.isGold)
         {
             GameplayChestItemState removedItem = {};
 
-            if (!worldRuntime.takeActiveCorpseItem(0, removedItem))
+            if (!worldRuntime.takeActiveCorpseItem(itemIndex, removedItem))
             {
                 break;
             }
@@ -593,7 +600,7 @@ GameplayCorpseAutoLootResult autoLootActiveCorpseView(
         {
             GameplayChestItemState removedItem = {};
 
-            if (!worldRuntime.takeActiveCorpseItem(0, removedItem))
+            if (!worldRuntime.takeActiveCorpseItem(itemIndex, removedItem))
             {
                 break;
             }
@@ -603,7 +610,7 @@ GameplayCorpseAutoLootResult autoLootActiveCorpseView(
                 + std::to_string(inventoryItem.objectDescriptionId)
                 + gameplayDebugTraceItemSummary(inventoryItem.objectDescriptionId, pItemTable)
                 + " corpse_index=" + std::to_string(pCorpseView->sourceIndex)
-                + " loot_item_index=0"
+                + " loot_item_index=" + std::to_string(itemIndex)
                 + " member_index=" + std::to_string(stored->memberIndex));
 
             if (result.firstItemName.empty())
@@ -620,7 +627,7 @@ GameplayCorpseAutoLootResult autoLootActiveCorpseView(
         {
             GameplayChestItemState removedItem = {};
 
-            if (!worldRuntime.takeActiveCorpseItem(0, removedItem))
+            if (!worldRuntime.takeActiveCorpseItem(itemIndex, removedItem))
             {
                 break;
             }
@@ -632,7 +639,7 @@ GameplayCorpseAutoLootResult autoLootActiveCorpseView(
                 + std::to_string(pHeldInventoryItem->item.objectDescriptionId)
                 + gameplayDebugTraceItemSummary(pHeldInventoryItem->item.objectDescriptionId, pItemTable)
                 + " corpse_index=" + std::to_string(pCorpseView->sourceIndex)
-                + " loot_item_index=0");
+                + " loot_item_index=" + std::to_string(itemIndex));
 
             if (result.firstItemName.empty())
             {
@@ -676,7 +683,11 @@ GameplayCorpseAutoLootResult autoLootActiveCorpseView(
         result.empty = true;
     }
 
-    worldRuntime.closeActiveCorpseView();
+    // A deliberate click on a corpse with only filtered items lets the player take one by hand.
+    if (!result.empty || itemIndex == 0)
+    {
+        worldRuntime.closeActiveCorpseView();
+    }
     return result;
 }
 
@@ -756,6 +767,11 @@ GameplayUiController::LootSummaryOverlayState lootAllCorpses(IGameplayWorldRunti
              pView = worldRuntime.activeCorpseView())
         {
             const GameplayChestItemState &item = pView->items[itemIndex];
+            if (item.item.rulesetFields.lootFiltered)
+            {
+                ++itemIndex;
+                continue;
+            }
             GameplayChestItemState taken = {};
 
             if (item.isGold)

@@ -700,6 +700,8 @@ public:
         // The map's layout this state belongs to (MapAssetInfo::layoutIdentity), stamped by GameSession when it is
         // captured; 0 in saves before version 160. Entering a map of another layout resets its state.
         uint64_t mapLayoutIdentity = 0;
+        uint64_t modRevision = 0;
+        uint64_t modPlacements = 0;
         DoomfallOptions doomfall;
         // The number of players the monsters are sized for (MonsterRules::playerHealthFactor).
         uint8_t monsterHealthPlayerCount = 1;
@@ -957,7 +959,8 @@ public:
     // hitReaction false: no flinch and no knockback (IGameplayWorldRuntime::applyPartyAttackMeleeDamage).
     bool applyPartyAttackToMapActor(size_t actorIndex, int damage, float partyX, float partyY, float partyZ,
         ShieldAttackTier shieldTier = ShieldAttackTier::Physical, const ShieldHitModifiers &shieldModifiers = {},
-        bool critical = false, bool hitReaction = true, bool melee = false);
+        bool critical = false, bool hitReaction = true, bool melee = false,
+        const PartyDamageSource &attack = {});
     bool applyPartyAttackMeleeDamage(
         size_t actorIndex,
         int damage,
@@ -966,7 +969,8 @@ public:
         const ShieldHitModifiers &shieldModifiers = {},
         bool critical = false,
         bool hitReaction = true,
-        uint32_t weaponItemId = 0) override;
+        uint32_t weaponItemId = 0,
+        const PartyDamageSource &attack = {}) override;
     void applyPartyAttackMeleeEffects(
         size_t actorIndex,
         const CharacterAttackResult &attack,
@@ -1405,7 +1409,7 @@ public:
         GameplayActorAttackAbility ability,
         const GameplayWorldPoint &target) override;
     bool debugFireActorProjectileAtParty(size_t actorIndex, GameplayActorAttackAbility ability, int damage) override;
-    bool debugDamageActorUnattributed(size_t actorIndex, int damage) override;
+    bool applyUnattributedPhysicalDamage(size_t actorIndex, int damage) override;
     bool blinkActor(size_t actorIndex) override;
     bool blinkActorTo(size_t actorIndex, float x, float y, float maxHeightChange) override;
     bool suspendActorShield(size_t actorIndex, float seconds) override;
@@ -1536,6 +1540,7 @@ public:
 
     struct PartyProjectileRequest
     {
+        uint32_t sourceWeaponId = 0;
         uint32_t sourcePartyMemberIndex = 0;
         uint32_t objectId = 0;
         uint32_t impactObjectId = 0;

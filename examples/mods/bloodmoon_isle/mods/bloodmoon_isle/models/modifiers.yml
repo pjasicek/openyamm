@@ -1,0 +1,6 @@
+# How the ghouls fight, without a script (docs/MONSTER_MODIFIERS.md lists every modifier). A wounded Blood Moon Ghoul
+# roars and comes on faster for a while; blows do not stagger a Revenant.
+schema: openyamm.monsterModifiers.v1
+monsters:
+  20402: [{frenzy: {health_below: 0.4, seconds: 5, speed_multiplier: 1.3, attack_rate_multiplier: 1.3}}]
+  20403: [never_staggers]

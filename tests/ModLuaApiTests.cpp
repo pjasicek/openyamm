@@ -5,11 +5,13 @@
 #include "engine/ModTextCatalogs.h"
 #include "engine/scripting/LuaStateOwner.h"
 #include "game/content/ContentModManifest.h"
+#include "game/content/ContentModSelection.h"
 #include "game/data/MapScriptSources.h"
 #include "game/events/EventRuntime.h"
 #include "game/events/ModLuaApi.h"
 #include "game/events/ScriptedEventProgram.h"
 #include "game/party/Party.h"
+#include "tests/PartySpellTestHarness.h"
 
 #include <algorithm>
 #include <chrono>
@@ -408,7 +410,7 @@ TEST_CASE("mod lua manifest scripts, writes_qbits and aliases")
             "RegisterEvent(1, 'Names', function()\n"
             "    if seal == 14002 and mod.ref('qbits', 'quest_taken') == 140001 and mod.id() == 'isle'\n"
             "        and mod.supports('observers') and mod.supports('observers', 2)\n"
-            "        and not mod.supports('observers', 3) and not mod.supports('teleporters') then\n"
+            "        and not mod.supports('observers', 4) and not mod.supports('teleporters') then\n"
             "        mod.mapSet('names', 1)\n"
             "    end\n"
             "end)\n"),
@@ -750,6 +752,12 @@ TEST_CASE("mod lua flag writes require the map owner and explicit summons charge
         {chunkOf(ownerOf("isle"), "maps/isle.lua", R"lua(
 RegisterEvent(1, nil, function()
     assert(not pcall(evt.SetChestBit, -1, ChestFlag.Opened, true))
+    assert(mod.supports("map_objects", 2))
+    assert(not pcall(evt.DamageMonstersInBox, -1, 0, 0, 0, 1, 1, 1, 10))
+    assert(not pcall(evt.DamageMonstersInBox, 1, 0, 0, 2, 1, 1, 1, 10))
+    assert(not pcall(evt.DamageMonstersInBox, 1, 0, 0, 0, 1, 1, 1, 0))
+    assert(not pcall(evt.DamageMonstersInBox, 1, 0, 0, 0, 1, 1, 1, 65536))
+    assert(evt.DamageMonstersInBox(1, 0, 0, 0, 1, 1, 1, 10) == 0)
     assert(not pcall(evt.SetMonsterBit, 1, 0xffffffff, true))
     evt.SetMonsterBit(2, MonsterBits.Invisible, true)
     evt.SetChestBit(0, ChestFlag.Trapped, 0)
@@ -758,6 +766,7 @@ end)
             chunkOf(ownerOf("cove"), "events/other.lua", R"lua(
 RegisterEvent(2, nil, function()
     assert(not pcall(evt.SetMonsterBit, 2, MonsterBits.Hostile, true))
+    assert(not pcall(evt.DamageMonstersInBox, 1, 0, 0, 0, 1, 1, 1, 10))
     assert(not pcall(evt.SetChestBit, 0, ChestFlag.Opened, true))
     assert(not pcall(evt.SummonMonstersById, {monster=65537}))
     assert(not pcall(evt.SummonMonstersById, {monster=1, count=-1}))
@@ -775,4 +784,401 @@ end)
     CHECK(fixture.runtimeState.actorSetMasks.at(2) == 0x10000);
     CHECK(fixture.runtimeState.chestClearMasks.at(0) == 1);
     CHECK(fixture.runtimeState.namedMapVars.contains("mod:cove:checked"));
+}
+
+TEST_CASE("mod lua unsubscribed combat never creates a runtime Lua session")
+{
+    PartyFixture fixture;
+    std::vector<std::string> errors;
+    const auto unrelated = programOf(ScriptedEventScope::Map, "",
+        {chunkOf(ownerOf("isle"), "watch.lua", "mod.on('map_enter', {}, function() end)")}, errors);
+    REQUIRE(errors.empty());
+    auto &context = fixture.runtimeState.activeHookContext.emplace();
+    context.kind = EventRuntimeHookKind::ModGameplay;
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    CHECK_FALSE(unrelated->observes(ModHook::Damage));
+    for (const auto &program : {std::optional<ScriptedEventProgram>(), unrelated})
+    {
+        world.configureModHooks(program, std::nullopt, fixture.party, fixture.eventRuntime);
+        CHECK_FALSE(world.observesDamage());
+        CHECK_FALSE(fixture.eventRuntime.executeHooks(program, std::nullopt, context.kind,
+            fixture.runtimeState, &fixture.party));
+        CHECK_FALSE(bool(fixture.eventRuntime.m_luaSessionCache));
+        CHECK(fixture.runtimeState.pendingModEvents.empty());
+    }
+}
+
+TEST_CASE("mod lua damage filters, isolated modifiers, observers and instruction limit")
+{
+    PartyFixture fixture;
+    std::vector<std::string> errors;
+    const auto global = programOf(ScriptedEventScope::Global, "",
+        {chunkOf(ownerOf("isle"), "events/modify.lua", R"(
+mod.modify("damage", {spellId=6, sourceMember=0, targetMonster=42, critical=false}, function(hit)
+    hit.targetMonster = 0
+    return hit.amount + hit.amount // 4
+end)
+mod.modify("damage", {spellId=6}, function() mod.set("unsafe", 1) end)
+local draw, seed = math.random, math.randomseed
+mod.modify("damage", {spellId=6}, function() return draw(1, 3) end)
+mod.modify("damage", {spellId=6}, function() seed(1) end)
+mod.modify("damage", {spellId=6}, function() return -1 end)
+mod.modify("damage", {spellId=6}, function() while true do end end)
+)")}, errors);
+    REQUIRE_MESSAGE(errors.empty(), (errors.empty() ? "" : errors.front()));
+    const auto local = programOf(ScriptedEventScope::Map, "",
+        {chunkOf(ownerOf("cove"), "events/observe.lua", R"(
+mod.modify("damage", {spellId=6, map="modlua.odm"}, function(hit)
+    if hit.originalAmount == 80 and hit.targetMonster == 42 then return hit.amount - 10 end
+end)
+mod.modify("damage", {spellId=9}, function() return 0 end)
+mod.modify("damage", {spellId=9}, function() return 55 end)
+mod.on("damage_applied", {attack="spell"}, function(hit)
+    mod.set("lost", hit.hpLost)
+end)
+)")}, errors);
+    REQUIRE_MESSAGE(errors.empty(), (errors.empty() ? "" : errors.front()));
+    REQUIRE(global->observes(ModHook::Damage));
+    REQUIRE(local->observes(ModHook::DamageApplied));
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.configureModHooks(local, global, fixture.party, fixture.eventRuntime);
+    REQUIRE(world.observesDamage());
+    REQUIRE(bool(fixture.eventRuntime.m_luaSessionCache));
+    auto &context = fixture.runtimeState.activeHookContext.emplace();
+    context.kind = EventRuntimeHookKind::ModGameplay;
+    ModGameplayEvent &hit = context.gameplay;
+    hit.amount = hit.originalAmount = 80;
+    hit.byParty = true;
+    hit.critical = false;
+    hit.monster = 42;
+    const auto dispatch = [&]()
+    {
+        return fixture.eventRuntime.executeHooks(local, global, context.kind, fixture.runtimeState, &fixture.party);
+    };
+    CerrCapture logged;
+    hit.spellId = 3;
+    CHECK_FALSE(dispatch());
+    CHECK_FALSE(context.damageOverride);
+    hit.spellId = 6;
+    REQUIRE(dispatch());
+    CHECK(context.damageOverride == 90);
+    CHECK_FALSE(fixture.runtimeState.namedGlobalVars.contains("mod:isle:unsafe"));
+    CHECK(logged.text.str().find("damage modifier") != std::string::npos);
+    CHECK(logged.text.str().find("random draws") != std::string::npos);
+    CHECK(logged.text.str().find("20000") != std::string::npos);
+    const auto firstErrors = logged.text.str();
+    context.damageOverride.reset();
+    REQUIRE(dispatch());
+    CHECK(context.damageOverride == 90);
+    CHECK(logged.text.str() == firstErrors);
+    hit.spellId = 9;
+    REQUIRE(dispatch());
+    CHECK(context.damageOverride == 0);
+    context.damageOverride.reset();
+    hit.hook = ModHook::DamageApplied;
+    hit.hpBefore = 17;
+    hit.hpAfter = 0;
+    REQUIRE(dispatch());
+    CHECK(fixture.runtimeState.namedGlobalVars["mod:cove:lost"] == 17);
+}
+
+TEST_CASE("mod lua event completion preserves the event, reads settings and requests an owned ending once")
+{
+    PartyFixture fixture;
+    auto owner = std::make_shared<ModLuaOwner>();
+    owner->modId = "isle";
+    owner->settings["difficulty"] = {1, 2};
+    owner->endings = {"victory"};
+    std::vector<std::string> errors;
+    const auto program = programOf(ScriptedEventScope::Map,
+        "RegisterEvent(41, 'Game', function() evt.SetMapVar('done', 1) end)\n",
+        {chunkOf(owner, "events/extend.lua", R"(
+mod.on("event_completed", {event=41, scope="map"}, function(e)
+    mod.set("observed", mod.get("observed") + mod.setting("difficulty"))
+    mod.set("gold", evt.GetGold())
+    mod.set("might", evt.GetPlayerStat(0, "might", "base"))
+end)
+RegisterEvent(42, "End", function() mod.ending("victory") end)
+)", true)}, errors);
+    REQUIRE_MESSAGE(errors.empty(), (errors.empty() ? "" : errors.front()));
+    auto &vars = fixture.runtimeState.namedGlobalVars;
+    for (int setting : {9, 2})
+    {
+        vars["mod_setting:isle:difficulty"] = setting;
+        REQUIRE(fixture.eventRuntime.executeEventById(program, std::nullopt, 41, fixture.runtimeState, &fixture.party));
+    }
+    CHECK(fixture.runtimeState.namedMapVars["done"] == 1);
+    CHECK(vars["mod:isle:observed"] == 3);
+    CHECK(vars.contains("mod:isle:might"));
+    REQUIRE(fixture.eventRuntime.executeEventById(program, std::nullopt, 42, fixture.runtimeState, &fixture.party));
+    CHECK(vars["mod_ending:isle:victory"] == 1);
+    vars["mod_ending:isle:victory"] = 3;
+    REQUIRE(fixture.eventRuntime.executeEventById(program, std::nullopt, 42, fixture.runtimeState, &fixture.party));
+    CHECK(vars["mod_ending:isle:victory"] == 3);
+    CHECK(vars["mod:isle:observed"] == 3);
+}
+
+namespace
+{
+// A mod whose mod.yml replaces event 7 of modlua.odm.
+ModLuaChunk replacementChunk(const std::string &modId, const std::string &text, const std::string &supersedes = "")
+{
+    std::shared_ptr<ModLuaOwner> owner = std::make_shared<ModLuaOwner>(*ownerOf(modId));
+    owner->replacedEvents.emplace("modlua.odm/7", supersedes);
+    owner->replacedEvents.emplace("modlua.odm/8", supersedes);
+    ModLuaChunk chunk = chunkOf(owner, "events/" + modId + ".lua", text);
+    chunk.map = "modlua.odm";
+    return chunk;
+}
+
+// The game's own events: a chest whose handler asks before it gives its map variable, a load event and a timer.
+const char *const ShippedEvents =
+    "RegisterEvent(7, 'Old Chest', function(step)\n"
+    "    if step == 2 then evt.SetMapVar('opened', evt.GetMapVar('opened', 0) + 1) return end\n"
+    "    evt.SetMapVar('clicked', evt.GetMapVar('clicked', 0) + 1)\n"
+    "    evt.AskQuestion(7, 1, 0, 2, 'Open it?', {'yes'})\n"
+    "end, 'Old Chest')\n"
+    "RegisterEvent(8, 'Lever', function() evt.SetMapVar('pulled', evt.GetMapVar('pulled', 0) + 1) end, 'Lever')\n"
+    "RegisterEvent(9, 'Load', function() end)\n"
+    "SetMapMetadata({onLoad = {9}, openedChestIds = {[7] = {3}}})\n";
+}
+
+TEST_CASE("mod lua replaces a declared event: before, after, instead and the shipped event's question")
+{
+    PartyFixture fixture;
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, ShippedEvents,
+        {replacementChunk("isle",
+            "mod.replaceEvent(7, 'Sealed Chest', function(step)\n"
+            "    mod.mapSet('ran', mod.mapGet('ran') + 1)\n"
+            "    if mod.mapGet('key') == 0 then return end\n"
+            "    evt.PlaySound(1, 0, 0)\n"
+            "    if not mod.original() then mod.mapSet('waits', 1) end\n"
+            "end, 'A sealed chest')\n"
+            "mod.replaceEvent(8, nil, function(step)\n"
+            "    if step == 5 then mod.original() return end\n"
+            "    evt.AskQuestion(8, 4, 0, 5, 'Pull it?', {'yes'})\n"
+            "end)\n"
+            "RegisterEvent(50, 'Key', function() mod.mapSet('key', 1) end)\n")},
+        modErrors);
+    REQUIRE_MESSAGE(modErrors.empty(), modErrors.front());
+    CHECK(program->replacedEvents().at(7) == "isle");
+    // The new texts are the mod's; the chest stays one. Without a title the shipped texts stay the game's.
+    CHECK(program->getHint(7) == std::optional<std::string>("A sealed chest"));
+    CHECK(program->eventOwner(7) == "isle");
+    CHECK(program->getOpenedChestIds(7) == std::vector<uint32_t>{3});
+    CHECK(program->getHint(8) == std::optional<std::string>("Lever"));
+    CHECK(program->eventOwner(8).empty());
+
+    const auto run = [&](uint16_t eventId, std::optional<uint8_t> step = std::nullopt)
+    {
+        fixture.runtimeState.pendingInputPrompt.reset();
+        REQUIRE(fixture.eventRuntime.executeEventById(
+            program, std::nullopt, eventId, fixture.runtimeState, &fixture.party, nullptr, step));
+    };
+    const auto value = [&fixture](const std::string &name)
+    {
+        const auto found = fixture.runtimeState.namedMapVars.find(name);
+        return found != fixture.runtimeState.namedMapVars.end() ? found->second : 0;
+    };
+
+    // Instead: without the key the shipped event does not run.
+    run(7);
+    CHECK(value("mod:isle:ran") == 1);
+    CHECK(value("clicked") == 0);
+
+    // Before: what the mod queued stays. The shipped event's question is its own to answer.
+    run(50);
+    run(7);
+    CHECK(value("mod:isle:ran") == 2);
+    CHECK(value("clicked") == 1);
+    CHECK(value("mod:isle:waits") == 1);
+    CHECK(fixture.runtimeState.pendingSounds.size() == 1);
+    REQUIRE(fixture.runtimeState.pendingInputPrompt.has_value());
+    run(7, 2);
+    CHECK(value("opened") == 1);
+    CHECK(value("mod:isle:ran") == 2);
+
+    // The mod's own question first, then the shipped event from its beginning.
+    run(8);
+    REQUIRE(fixture.runtimeState.pendingInputPrompt.has_value());
+    CHECK(value("pulled") == 0);
+    run(8, 5);
+    CHECK(value("pulled") == 1);
+    run(8, 4);
+    CHECK(value("pulled") == 1);
+}
+
+TEST_CASE("mod lua replacement that fails gives the shipped event back")
+{
+    PartyFixture fixture;
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, ShippedEvents,
+        {replacementChunk("isle", "mod.replaceEvent(8, nil, function() local x = nil; x.y = 1 end)\n")}, modErrors);
+    REQUIRE_MESSAGE(modErrors.empty(), modErrors.front());
+    CerrCapture capture;
+    fixture.eventRuntime.executeEventById(program, std::nullopt, 8, fixture.runtimeState, &fixture.party);
+    CHECK_FALSE(fixture.runtimeState.namedMapVars.contains("pulled"));
+    fixture.eventRuntime.executeEventById(program, std::nullopt, 8, fixture.runtimeState, &fixture.party);
+    CHECK(fixture.runtimeState.namedMapVars.contains("pulled"));
+    CHECK(capture.text.str().find("mods/isle/events/isle.lua:1: ") != std::string::npos);
+}
+
+TEST_CASE("mod lua replacement around the shipped event: its question keeps its text, the mod its message, once")
+{
+    PartyFixture fixture;
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, ShippedEvents,
+        {replacementChunk("isle",
+            "mod.replaceEvent(7, nil, function()\n"
+            "    evt.SimpleMessage('A cold wind blows.')\n"
+            "    mod.original()\n"
+            "end)\n"
+            "mod.replaceEvent(8, nil, function()\n"
+            "    evt.SetMessage('Later')\n"
+            "    mod.original()\n"
+            "    evt.SimpleMessage()\n"
+            "    local again, problem = pcall(mod.original)\n"
+            "    mod.mapSet('refused', not again and string.find(problem, 'once', 1, true) and 1 or 0)\n"
+            "end)\n")},
+        modErrors);
+    REQUIRE_MESSAGE(modErrors.empty(), modErrors.front());
+    REQUIRE(fixture.eventRuntime.executeEventById(
+        program, std::nullopt, 7, fixture.runtimeState, &fixture.party));
+    CHECK(fixture.runtimeState.messages == std::vector<std::string>{"A cold wind blows.", "Open it?"});
+    fixture.runtimeState.pendingInputPrompt.reset();
+    fixture.runtimeState.messages.clear();
+    REQUIRE(fixture.eventRuntime.executeEventById(
+        program, std::nullopt, 8, fixture.runtimeState, &fixture.party));
+    CHECK(fixture.runtimeState.messages == std::vector<std::string>{"Later"});
+    CHECK(fixture.runtimeState.namedMapVars["pulled"] == 1);
+    CHECK(fixture.runtimeState.namedMapVars["mod:isle:refused"] == 1);
+}
+
+TEST_CASE("mod lua questions run only the mod's own events with their answers")
+{
+    PartyFixture fixture;
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, ShippedEvents,
+        {replacementChunk("isle",
+            "RegisterEvent(50, 'Steal', function() evt.AskQuestion(9, 1, 0, 2, 'Mine?', {'yes'}) end)\n"
+            "RegisterEvent(51, 'Choose', function()\n"
+            "    evt.AskChoiceWithAnswerSteps(9, 1, 'Mine?', {{'Yes', 2}})\nend)\n"
+            "RegisterEvent(52, 'Other', function() evt.AskQuestion(50, 1, 0, 2, 'Mine?', {'yes'}) end)\n")},
+        modErrors);
+    REQUIRE_MESSAGE(modErrors.empty(), modErrors.front());
+    CerrCapture capture;
+
+    for (const uint16_t eventId : {uint16_t(50), uint16_t(51)})
+    {
+        fixture.eventRuntime.executeEventById(program, std::nullopt, eventId, fixture.runtimeState, &fixture.party);
+        CHECK_FALSE(fixture.runtimeState.pendingInputPrompt.has_value());
+    }
+
+    CHECK(capture.text.str().find("event 9 is not the mod's") != std::string::npos);
+    fixture.eventRuntime.executeEventById(program, std::nullopt, 52, fixture.runtimeState, &fixture.party);
+    CHECK(fixture.runtimeState.pendingInputPrompt.has_value());
+}
+
+TEST_CASE("mod lua replacements that are refused")
+{
+    const auto errorOf = [](const std::vector<ModLuaChunk> &chunks)
+    {
+        std::vector<std::string> modErrors;
+        programOf(ScriptedEventScope::Map, ShippedEvents, chunks, modErrors);
+        return modErrors;
+    };
+    const std::string plain = "mod.replaceEvent(7, nil, function() end)\n";
+
+    ModLuaChunk undeclared = chunkOf(ownerOf("isle"), "events/isle.lua", plain);
+    undeclared.map = "modlua.odm";
+    CHECK(contains(errorOf({undeclared}), "event 7 of modlua.odm is not in mod.yml replaces_events"));
+
+    std::shared_ptr<ModLuaOwner> loads = std::make_shared<ModLuaOwner>(*ownerOf("isle"));
+    loads->replacedEvents.emplace("modlua.odm/9", "");
+    ModLuaChunk onLoad = chunkOf(loads, "events/isle.lua", "mod.replaceEvent(9, nil, function() end)\n");
+    onLoad.map = "modlua.odm";
+    CHECK(contains(errorOf({onLoad}), "event 9 runs when the map loads"));
+
+    CHECK(contains(errorOf({replacementChunk("isle", plain + plain)}), "event 7 is replaced already"));
+    CHECK(contains(errorOf({replacementChunk("isle", plain), replacementChunk("cove", plain)}),
+        "isle replaces event 7"));
+    CHECK(contains(errorOf({replacementChunk("isle", "RegisterEvent(7, 'Mine', function() end)\n")}),
+        "or mod.replaceEvent for one of the game's"));
+
+    // mod.original outside a replacement.
+    PartyFixture fixture;
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, ShippedEvents,
+        {replacementChunk("isle", "RegisterEvent(50, 'Try', function() mod.original() end)\n")}, modErrors);
+    REQUIRE(modErrors.empty());
+    CerrCapture capture;
+    fixture.eventRuntime.executeEventById(program, std::nullopt, 50, fixture.runtimeState, &fixture.party);
+    CHECK(capture.text.str().find("mod.original is for a handler mod.replaceEvent registered") != std::string::npos);
+}
+
+TEST_CASE("mod lua replacement superseding another mod's runs through it")
+{
+    PartyFixture fixture;
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, ShippedEvents,
+        {replacementChunk("isle", "mod.replaceEvent(7, nil, function()\n"
+                                  "    mod.mapSet('ran', mod.mapGet('ran') + 1)\n    mod.original()\nend)\n"),
+            replacementChunk("cove", "mod.replaceEvent(7, 'Cove', function()\n"
+                                     "    mod.mapSet('ran', mod.mapGet('ran') + 1)\n    mod.original()\nend)\n",
+                "isle")},
+        modErrors);
+    REQUIRE_MESSAGE(modErrors.empty(), modErrors.front());
+    CHECK(program->replacedEvents().at(7) == "cove");
+    REQUIRE(fixture.eventRuntime.executeEventById(program, std::nullopt, 7, fixture.runtimeState, &fixture.party));
+    REQUIRE(fixture.eventRuntime.executeEventById(
+        program, std::nullopt, 7, fixture.runtimeState, &fixture.party, nullptr, uint8_t(2)));
+    CHECK(fixture.runtimeState.namedMapVars.at("mod:isle:ran") == 1);
+    CHECK(fixture.runtimeState.namedMapVars.at("mod:cove:ran") == 1);
+    CHECK(fixture.runtimeState.namedMapVars.at("opened") == 1);
+}
+
+TEST_CASE("replaces_events in mod.yml: what it takes and which mods go together")
+{
+    std::string error;
+    const auto manifest = [&error](const std::string &id, const std::string &text, const std::string &api = "1.1")
+    {
+        return parseContentModManifest("format: 2\nid: " + id + "\nname: " + id + "\nversion: \"1.0.0\"\napi: \""
+            + api + "\"\nsave_schema: 1\nworlds: [mm7]\n" + text, id, error);
+    };
+    const std::string entry = "replaces_events:\n  - {map: 7D05.blv, event: 501, reason: The exit asks for a key";
+    const std::optional<ContentModManifest> first = manifest("first", entry + "}\n");
+    REQUIRE_MESSAGE(first.has_value(), error);
+    REQUIRE(first->replacesEvents.size() == 1);
+    CHECK(first->replacesEvents.front().map == "7d05.blv");
+    CHECK(first->replacesEvents.front().event == 501);
+
+    CHECK_FALSE(manifest("first", entry + "}\n", "1.0"));
+    CHECK(error == "replaces_events requires api 1.1");
+
+    for (const std::string &bad : {std::string("replaces_events: 501\n"),
+             std::string("replaces_events:\n  - {map: 7d05.blv, event: 501}\n"),
+             std::string("replaces_events:\n  - {map: 7d05, event: 501, reason: x}\n"),
+             std::string("replaces_events:\n  - {map: 7d05.blv, event: 62000, reason: x}\n"),
+             std::string("replaces_events:\n  - {map: 7d05.blv, event: 5, reason: x}\n"
+                         "  - {map: 7d05.blv, event: 5, reason: y}\n"),
+             entry + ", supersedes: other}\n"})
+    {
+        CAPTURE(bad);
+        CHECK_FALSE(manifest("first", bad));
+    }
+
+    const std::optional<ContentModManifest> second = manifest("second", entry + "}\n");
+    const std::optional<ContentModManifest> built = manifest("built",
+        "requires:\n  - {mod: first, version: \"1.0.0\"}\n" + entry + ", supersedes: first}\n");
+    REQUIRE_MESSAGE(built.has_value(), error);
+    ContentModSelectionContext context;
+    context.worlds = {"mm7"};
+    ContentModSelection selection = resolveContentModSelection({*first, *second}, context);
+    REQUIRE(selection.findRefusal("second") != nullptr);
+    CHECK(std::string(selection.findRefusal("second")->code) == ContentModProblemCode::EventClash);
+    CHECK(selection.findRefusal("second")->reason.find("event 501 of 7d05.blv, which first replaces too")
+        != std::string::npos);
+    selection = resolveContentModSelection({*first, *built}, context);
+    CHECK(selection.gameplay == std::vector<std::string>{"first", "built"});
 }

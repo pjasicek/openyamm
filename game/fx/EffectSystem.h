@@ -222,6 +222,8 @@ private:
         float distanceSinceEmission = 0.0f;
         std::array<float, 3> rotation = {};
         std::vector<EmissionSample> cachedSamples;
+        // Its living particles in m_particles.
+        size_t particleCount = 0;
     };
 
     struct SoundState
@@ -246,6 +248,12 @@ private:
         // Unit direction of the effect's last movement (setTransform); velocity-aligned fixed sprites follow it.
         std::array<float, 3> travelDirection = {1.0f, 0.0f, 0.0f};
         std::vector<bool> ribbonsStarted;
+        // The effect's own entries of m_fixedSprites (one block; begin is a hint, see findFixedSprites) and m_ribbons,
+        // so that an effect never searches those of all the others: with thousands of effects at once (a volcano's
+        // eruptions) that took seconds a frame.
+        size_t fixedSpriteBegin = 0;
+        size_t fixedSpriteCount = 0;
+        std::vector<size_t> ribbonIndices;
         std::array<float, 3> beamTarget = {};
         bool hasBeamTarget = false;
         std::shared_ptr<const EffectDefinition> definition;
@@ -279,9 +287,14 @@ private:
     bool createModels(Slot &slot);
     void updateModels(Slot &slot);
     void updateFixedSprites(uint32_t slotIndex, Slot &slot);
+    size_t findFixedSprites(EffectHandle owner, const Slot &slot) const;
+    void eraseFixedSprites(EffectHandle owner, Slot &slot);
     void updateRibbons(uint32_t slotIndex, Slot &slot, float stepSeconds);
     void updateBeam(EffectRibbon &ribbon, const Slot &slot, const std::array<float, 3> &start) const;
-    bool hasRibbons(EffectHandle owner) const;
+    bool hasRibbons(const Slot &slot) const;
+    // Drops the ribbons that have run out, and those of owner when given.
+    void eraseRibbons(const EffectHandle *pOwner = nullptr);
+    void eraseParticles(EffectHandle owner, Slot &slot);
     std::optional<std::array<float, 3>> linkedPosition(
         const Slot &slot,
         const EffectComponentLink &link) const;
@@ -307,7 +320,9 @@ private:
     size_t m_activeCount = 0;
     std::vector<EffectParticle> m_particles;
     std::vector<EffectFixedSprite> m_fixedSprites;
+    std::vector<EffectFixedSprite> m_fixedSpriteScratch;
     std::vector<EffectRibbon> m_ribbons;
+    bool m_ribbonsRanOut = false;
     std::vector<EffectSoundEvent> m_soundEvents;
     Engine::ModelInstanceSystem *m_pModelInstances = nullptr;
     std::function<std::shared_ptr<const Engine::ModelAsset>(const std::string &)> m_modelResolver;

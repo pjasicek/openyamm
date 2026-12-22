@@ -616,9 +616,10 @@ bool EffectSystem::setTransform(
     updateModels(*pSlot);
     updateFixedSprites(handle.index, *pSlot);
     // Ribbon heads follow at once too, so a fast trail stays attached to its head between reference ticks.
-    for (EffectRibbon &ribbon : m_ribbons)
+    for (const size_t ribbonIndex : pSlot->ribbonIndices)
     {
-        if (ribbon.owner != handle || !ribbon.emitting || ribbon.points.size() < 2)
+        EffectRibbon &ribbon = m_ribbons[ribbonIndex];
+        if (!ribbon.emitting || ribbon.points.size() < 2)
         {
             continue;
         }
@@ -701,24 +702,8 @@ bool EffectSystem::restart(EffectHandle handle)
             });
         }
     }
-    m_particles.erase(
-        std::remove_if(
-            m_particles.begin(),
-            m_particles.end(),
-            [&](const EffectParticle &particle)
-            {
-                return particle.owner == handle;
-            }),
-        m_particles.end());
-    m_ribbons.erase(
-        std::remove_if(
-            m_ribbons.begin(),
-            m_ribbons.end(),
-            [&](const EffectRibbon &ribbon)
-            {
-                return ribbon.owner == handle;
-            }),
-        m_ribbons.end());
+    eraseParticles(handle, *pSlot);
+    eraseRibbons(&handle);
     pSlot->ribbonsStarted.assign(pSlot->definition->ribbons.size(), false);
     pSlot->paused = false;
     pSlot->draining = false;
@@ -744,6 +729,7 @@ bool EffectSystem::seek(EffectHandle handle, float timeSeconds)
         Slot *pSlot = find(handle);
         updateParticles(stepSeconds, &handle);
         tickInstance(handle.index, *pSlot, stepSeconds);
+        eraseRibbons();
     }
     return contains(handle);
 }
@@ -783,16 +769,23 @@ void EffectSystem::update(float deltaSeconds, bool worldPaused)
 
 void EffectSystem::clear()
 {
+    m_particles.clear();
+    m_fixedSprites.clear();
+    m_ribbons.clear();
+    m_ribbonsRanOut = false;
     for (uint32_t slotIndex = 0; slotIndex < m_slots.size(); ++slotIndex)
     {
+        m_slots[slotIndex].fixedSpriteCount = 0;
+        m_slots[slotIndex].ribbonIndices.clear();
+        for (EmitterState &emitter : m_slots[slotIndex].emitters)
+        {
+            emitter.particleCount = 0;
+        }
         if (m_slots[slotIndex].active)
         {
             finishSlot(slotIndex, m_slots[slotIndex], true);
         }
     }
-    m_particles.clear();
-    m_fixedSprites.clear();
-    m_ribbons.clear();
     m_freeIndices.clear();
     for (uint32_t index = 0; index < m_slots.size(); ++index)
     {
@@ -830,6 +823,7 @@ size_t EffectSystem::estimatedTransientBytes() const
     {
         bytes += slot.emitters.capacity() * sizeof(EmitterState)
             + slot.sounds.capacity() * sizeof(SoundState)
+            + slot.ribbonIndices.capacity() * sizeof(size_t)
             + slot.models.capacity() * sizeof(ModelState);
         for (const EmitterState &emitter : slot.emitters)
         {
@@ -899,6 +893,24 @@ const EffectSystem::Slot *EffectSystem::find(EffectHandle handle) const
 void EffectSystem::tick(float stepSeconds)
 {
     updateParticles(stepSeconds);
+    // Every running effect lays its fixed sprites anew: the old ones go in one pass.
+    m_fixedSprites.erase(
+        std::remove_if(
+            m_fixedSprites.begin(),
+            m_fixedSprites.end(),
+            [&](const EffectFixedSprite &sprite)
+            {
+                const Slot *pOwner = find(sprite.owner);
+                return pOwner == nullptr || !pOwner->paused;
+            }),
+        m_fixedSprites.end());
+    for (Slot &slot : m_slots)
+    {
+        if (!slot.paused)
+        {
+            slot.fixedSpriteCount = 0;
+        }
+    }
     for (uint32_t slotIndex = 0; slotIndex < m_slots.size(); ++slotIndex)
     {
         Slot &slot = m_slots[slotIndex];
@@ -907,6 +919,7 @@ void EffectSystem::tick(float stepSeconds)
             tickInstance(slotIndex, slot, stepSeconds);
         }
     }
+    eraseRibbons();
 }
 
 void EffectSystem::tickInstance(uint32_t slotIndex, Slot &slot, float stepSeconds)
@@ -940,14 +953,7 @@ void EffectSystem::tickInstance(uint32_t slotIndex, Slot &slot, float stepSecond
         state.rotation = add(state.rotation, definition.rotationPerTick);
         if (!emitting)
         {
-            const EffectHandle owner = {slotIndex, slot.generation};
-            state.finished = std::none_of(
-                m_particles.begin(),
-                m_particles.end(),
-                [&](const EffectParticle &particle)
-                {
-                    return particle.owner == owner && particle.componentId == definition.componentId;
-                });
+            state.finished = state.particleCount == 0;
         }
     }
 
@@ -967,7 +973,7 @@ void EffectSystem::tickInstance(uint32_t slotIndex, Slot &slot, float stepSecond
             return !state.started || state.stopped;
         });
     if ((slot.draining || slot.elapsedSeconds >= slot.definition->durationSeconds) &&
-        emittersFinished && soundsFinished && !hasRibbons({slotIndex, slot.generation}))
+        emittersFinished && soundsFinished && !hasRibbons(slot))
     {
         finishSlot(slotIndex, slot, false);
     }
@@ -1174,6 +1180,7 @@ void EffectSystem::spawnParticle(
         particle.planeRight = normalized(particle.velocity, slot.travelDirection);
     }
     m_particles.push_back(std::move(particle));
+    ++slot.emitters[static_cast<size_t>(&definition - slot.definition->spriteEmitters.data())].particleCount;
 }
 
 void EffectSystem::emitParticles(uint32_t slotIndex, Slot &slot, size_t emitterIndex)
@@ -1320,15 +1327,26 @@ void EffectSystem::updateParticles(float stepSeconds, const EffectHandle *pOwner
                 {
                     return false;
                 }
-                const Slot *pOwner = find(particle.owner);
+                Slot *pOwner = find(particle.owner);
                 if (pOwner == nullptr)
                 {
                     return true;
                 }
                 const float earlyExpiry = pOwner->definition->timingProfile == EffectTimingProfile::Mm9Native
                     ? 0.1f : 0.0f;
-                return particle.ageSeconds + 1.0e-6f >=
-                    std::max(0.0f, particle.lifetimeSeconds - earlyExpiry);
+                if (particle.ageSeconds + 1.0e-6f < std::max(0.0f, particle.lifetimeSeconds - earlyExpiry))
+                {
+                    return false;
+                }
+                const std::vector<EffectSpriteEmitterDefinition> &emitters = pOwner->definition->spriteEmitters;
+                for (size_t emitterIndex = 0; emitterIndex < emitters.size(); ++emitterIndex)
+                {
+                    if (emitters[emitterIndex].componentId == particle.componentId)
+                    {
+                        --pOwner->emitters[emitterIndex].particleCount;
+                    }
+                }
+                return true;
             }),
         m_particles.end());
 }
@@ -1452,19 +1470,12 @@ void EffectSystem::updateModels(Slot &slot)
 void EffectSystem::updateFixedSprites(uint32_t slotIndex, Slot &slot)
 {
     const EffectHandle owner = {slotIndex, slot.generation};
-    m_fixedSprites.erase(
-        std::remove_if(
-            m_fixedSprites.begin(),
-            m_fixedSprites.end(),
-            [&](const EffectFixedSprite &sprite)
-            {
-                return sprite.owner == owner;
-            }),
-        m_fixedSprites.end());
     if (slot.draining)
     {
+        eraseFixedSprites(owner, slot);
         return;
     }
+    m_fixedSpriteScratch.clear();
     for (const EffectSpriteDefinition &definition : slot.definition->sprites)
     {
         if (slot.elapsedSeconds < definition.startSeconds || slot.elapsedSeconds >= definition.endSeconds)
@@ -1503,8 +1514,50 @@ void EffectSystem::updateFixedSprites(uint32_t slotIndex, Slot &slot)
             ? slot.travelDirection
             : rotateByQuaternion(definition.planeRight, slot.transform.rotation);
         sprite.planeUp = rotateByQuaternion(definition.planeUp, slot.transform.rotation);
-        m_fixedSprites.push_back(std::move(sprite));
+        m_fixedSpriteScratch.push_back(std::move(sprite));
     }
+    if (m_fixedSpriteScratch.size() != slot.fixedSpriteCount)
+    {
+        eraseFixedSprites(owner, slot);
+        slot.fixedSpriteBegin = m_fixedSprites.size();
+        slot.fixedSpriteCount = m_fixedSpriteScratch.size();
+        m_fixedSprites.insert(m_fixedSprites.end(), m_fixedSpriteScratch.begin(), m_fixedSpriteScratch.end());
+    }
+    else if (slot.fixedSpriteCount > 0)
+    {
+        slot.fixedSpriteBegin = findFixedSprites(owner, slot);
+        std::copy(m_fixedSpriteScratch.begin(), m_fixedSpriteScratch.end(),
+            m_fixedSprites.begin() + static_cast<std::ptrdiff_t>(slot.fixedSpriteBegin));
+    }
+}
+
+size_t EffectSystem::findFixedSprites(EffectHandle owner, const Slot &slot) const
+{
+    if (slot.fixedSpriteBegin < m_fixedSprites.size() && m_fixedSprites[slot.fixedSpriteBegin].owner == owner
+        && (slot.fixedSpriteBegin == 0 || m_fixedSprites[slot.fixedSpriteBegin - 1].owner != owner))
+    {
+        return slot.fixedSpriteBegin;
+    }
+    // Another effect's sprites before them were erased.
+    return static_cast<size_t>(std::find_if(
+        m_fixedSprites.begin(),
+        m_fixedSprites.end(),
+        [&](const EffectFixedSprite &sprite)
+        {
+            return sprite.owner == owner;
+        }) - m_fixedSprites.begin());
+}
+
+void EffectSystem::eraseFixedSprites(EffectHandle owner, Slot &slot)
+{
+    if (slot.fixedSpriteCount == 0)
+    {
+        return;
+    }
+    const std::vector<EffectFixedSprite>::iterator begin =
+        m_fixedSprites.begin() + static_cast<std::ptrdiff_t>(findFixedSprites(owner, slot));
+    m_fixedSprites.erase(begin, begin + static_cast<std::ptrdiff_t>(slot.fixedSpriteCount));
+    slot.fixedSpriteCount = 0;
 }
 
 void EffectSystem::updateBeam(EffectRibbon &ribbon, const Slot &slot, const std::array<float, 3> &start) const
@@ -1586,14 +1639,12 @@ void EffectSystem::updateRibbons(uint32_t slotIndex, Slot &slot, float stepSecon
         const std::array<float, 3> head = headPosition(definitions[index]);
         ribbon.points.push_back({head, 0.0f, 0.0f, ribbon.nextSerial++});
         ribbon.points.push_back({head, 0.0f, 0.0f, ribbon.nextSerial++});
+        slot.ribbonIndices.push_back(m_ribbons.size());
         m_ribbons.push_back(std::move(ribbon));
     }
-    for (EffectRibbon &ribbon : m_ribbons)
+    for (const size_t ribbonIndex : slot.ribbonIndices)
     {
-        if (ribbon.owner != owner)
-        {
-            continue;
-        }
+        EffectRibbon &ribbon = m_ribbons[ribbonIndex];
         const EffectRibbonDefinition &definition = ribbon.settings();
         ribbon.elapsedSeconds += stepSeconds;
         ribbon.scale = slot.transform.scale;
@@ -1601,6 +1652,7 @@ void EffectSystem::updateRibbons(uint32_t slotIndex, Slot &slot, float stepSecon
         if (definition.beam)
         {
             updateBeam(ribbon, slot, headPosition(definition));
+            m_ribbonsRanOut = m_ribbonsRanOut || !ribbon.emitting;
             continue;
         }
         for (EffectRibbonPoint &point : ribbon.points)
@@ -1656,6 +1708,7 @@ void EffectSystem::updateRibbons(uint32_t slotIndex, Slot &slot, float stepSecon
             ++expired;
         }
         ribbon.points.erase(ribbon.points.begin(), ribbon.points.begin() + static_cast<std::ptrdiff_t>(expired));
+        m_ribbonsRanOut = m_ribbonsRanOut || (!ribbon.emitting && ribbon.points.empty());
         const uint32_t jitterStep = static_cast<uint32_t>(ribbon.elapsedSeconds * definition.jitterRate);
         for (EffectRibbonPoint &point : ribbon.points)
         {
@@ -1678,26 +1731,75 @@ void EffectSystem::updateRibbons(uint32_t slotIndex, Slot &slot, float stepSecon
             }
         }
     }
+}
+
+bool EffectSystem::hasRibbons(const Slot &slot) const
+{
+    return std::any_of(
+        slot.ribbonIndices.begin(),
+        slot.ribbonIndices.end(),
+        [&](size_t ribbonIndex)
+        {
+            return m_ribbons[ribbonIndex].emitting || !m_ribbons[ribbonIndex].points.empty();
+        });
+}
+
+void EffectSystem::eraseRibbons(const EffectHandle *pOwner)
+{
+    const Slot *pSlot = pOwner != nullptr ? find(*pOwner) : nullptr;
+    if (!m_ribbonsRanOut && (pSlot == nullptr || pSlot->ribbonIndices.empty()))
+    {
+        return;
+    }
+    m_ribbonsRanOut = false;
     m_ribbons.erase(
         std::remove_if(
             m_ribbons.begin(),
             m_ribbons.end(),
             [&](const EffectRibbon &ribbon)
             {
-                return ribbon.owner == owner && !ribbon.emitting && ribbon.points.empty();
+                return (pOwner != nullptr && ribbon.owner == *pOwner) || (!ribbon.emitting && ribbon.points.empty());
             }),
         m_ribbons.end());
+    for (Slot &slot : m_slots)
+    {
+        slot.ribbonIndices.clear();
+    }
+    for (size_t ribbonIndex = 0; ribbonIndex < m_ribbons.size(); ++ribbonIndex)
+    {
+        if (Slot *pOwnerSlot = find(m_ribbons[ribbonIndex].owner))
+        {
+            pOwnerSlot->ribbonIndices.push_back(ribbonIndex);
+        }
+    }
 }
 
-bool EffectSystem::hasRibbons(EffectHandle owner) const
+void EffectSystem::eraseParticles(EffectHandle owner, Slot &slot)
 {
-    return std::any_of(
-        m_ribbons.begin(),
-        m_ribbons.end(),
-        [&](const EffectRibbon &ribbon)
+    const bool hasParticles = std::any_of(
+        slot.emitters.begin(),
+        slot.emitters.end(),
+        [](const EmitterState &emitter)
         {
-            return ribbon.owner == owner;
+            return emitter.particleCount > 0;
         });
+    if (!hasParticles)
+    {
+        return;
+    }
+    m_particles.erase(
+        std::remove_if(
+            m_particles.begin(),
+            m_particles.end(),
+            [&](const EffectParticle &particle)
+            {
+                return particle.owner == owner;
+            }),
+        m_particles.end());
+    for (EmitterState &emitter : slot.emitters)
+    {
+        emitter.particleCount = 0;
+    }
 }
 
 std::optional<std::array<float, 3>> EffectSystem::linkedPosition(
@@ -1745,34 +1847,11 @@ void EffectSystem::finishSlot(uint32_t slotIndex, Slot &slot, bool immediate)
     }
     if (immediate)
     {
-        m_particles.erase(
-            std::remove_if(
-                m_particles.begin(),
-                m_particles.end(),
-                [&](const EffectParticle &particle)
-                {
-                    return particle.owner == owner;
-                }),
-            m_particles.end());
+        // An effect that ends by itself has no particles left, and its ribbons have run out: the tick drops them.
+        eraseParticles(owner, slot);
+        eraseRibbons(&owner);
     }
-    m_fixedSprites.erase(
-        std::remove_if(
-            m_fixedSprites.begin(),
-            m_fixedSprites.end(),
-            [&](const EffectFixedSprite &sprite)
-            {
-                return sprite.owner == owner;
-            }),
-        m_fixedSprites.end());
-    m_ribbons.erase(
-        std::remove_if(
-            m_ribbons.begin(),
-            m_ribbons.end(),
-            [&](const EffectRibbon &ribbon)
-            {
-                return ribbon.owner == owner;
-            }),
-        m_ribbons.end());
+    eraseFixedSprites(owner, slot);
     if (m_pModelInstances != nullptr)
     {
         for (const ModelState &model : slot.models)
@@ -1786,6 +1865,7 @@ void EffectSystem::finishSlot(uint32_t slotIndex, Slot &slot, bool immediate)
     slot.sounds.clear();
     slot.models.clear();
     slot.ribbonsStarted.clear();
+    slot.ribbonIndices.clear();
     ++slot.generation;
     if (slot.generation == 0)
     {

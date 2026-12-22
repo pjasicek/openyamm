@@ -748,3 +748,107 @@ TEST_CASE("EffectSystem spawn with a body anchor keeps only that anchor's emitte
     CHECK(std::all_of(split.particles().begin(), split.particles().end(),
         [](const EffectParticle &particle) { return particle.componentId == 7u; }));
 }
+
+TEST_CASE("an effect among many others lives as it does alone")
+{
+    using namespace OpenYAMM::Game;
+    // The effects share the lists of particles, fixed sprites and ribbons and keep their place in them; effects that
+    // end, restart or stop beside one must not take its parts or leave it another's.
+    std::shared_ptr<EffectDefinition> definition = makeDefinition();
+    EffectSpriteDefinition sprite;
+    sprite.componentId = 20;
+    sprite.spriteResource = "test:sprite/core";
+    sprite.endSeconds = 0.3f;
+    definition->sprites.push_back(sprite);
+    EffectRibbonDefinition ribbon;
+    ribbon.componentId = 40;
+    ribbon.spriteResource = "test:sprite/trail";
+    ribbon.endSeconds = 0.3f;
+    ribbon.lifetimeSeconds = 0.1f;
+    ribbon.width = 3.0f;
+    ribbon.sampleDistance = 5.0f;
+    definition->ribbons.push_back(ribbon);
+    EffectLibrary library;
+    std::string error;
+    REQUIRE_MESSAGE(library.add(definition, error), error);
+
+    EffectSystem alone(&library);
+    EffectSystem crowded(&library);
+    std::vector<EffectHandle> others;
+    const auto spawnOthers = [&]()
+    {
+        for (uint32_t index = 0; index < 20; ++index)
+        {
+            others.push_back(crowded.spawn("test:fire", {.position = {float(index), 500.0f, 0.0f}, .seed = index}));
+        }
+    };
+    spawnOthers();
+    const EffectSpawnParams params = {.position = {10.0f, 0.0f, 0.0f}, .seed = 77};
+    const EffectHandle single = alone.spawn("test:fire", params);
+    const EffectHandle watched = crowded.spawn("test:fire", params);
+    spawnOthers();
+    CHECK(crowded.fixedSprites().size() == 41);
+
+    for (int step = 0; step < 60; ++step)
+    {
+        const std::array<float, 3> position = {10.0f + float(step) * 8.0f, 0.0f, 0.0f};
+        CHECK(alone.setTransform(single, position, {0.0f, 0.0f, 0.0f, 1.0f}, 1.0f)
+            == crowded.setTransform(watched, position, {0.0f, 0.0f, 0.0f, 1.0f}, 1.0f));
+        const EffectHandle other = others[size_t(step * 7) % others.size()];
+        if (step % 3 == 0)
+        {
+            crowded.stop(other, step % 2 == 0 ? EffectStopMode::Immediate : EffectStopMode::Drain);
+        }
+        else if (step % 3 == 1)
+        {
+            crowded.restart(other);
+        }
+        else
+        {
+            crowded.pause(other, step % 2 == 0);
+        }
+        alone.update(1.0f / 60.0f);
+        crowded.update(1.0f / 60.0f);
+
+        CHECK(alone.contains(single) == crowded.contains(watched));
+        std::vector<std::array<float, 3>> expected;
+        std::vector<std::array<float, 3>> found;
+        const auto collect = [](const EffectSystem &effects, EffectHandle owner, std::vector<std::array<float, 3>> &out)
+        {
+            for (const EffectParticle &particle : effects.particles())
+            {
+                if (particle.owner == owner)
+                {
+                    out.push_back(particle.position);
+                }
+            }
+            for (const EffectFixedSprite &fixed : effects.fixedSprites())
+            {
+                if (fixed.owner == owner)
+                {
+                    out.push_back(fixed.position);
+                }
+            }
+            for (const EffectRibbon &trail : effects.ribbons())
+            {
+                if (trail.owner == owner)
+                {
+                    for (const EffectRibbonPoint &point : trail.points)
+                    {
+                        out.push_back(point.position);
+                    }
+                }
+            }
+        };
+        collect(alone, single, expected);
+        collect(crowded, watched, found);
+        CHECK(expected == found);
+    }
+
+    CHECK_FALSE(alone.contains(single));
+    crowded.clear();
+    CHECK(crowded.size() == 0);
+    CHECK(crowded.particles().empty());
+    CHECK(crowded.fixedSprites().empty());
+    CHECK(crowded.ribbons().empty());
+}

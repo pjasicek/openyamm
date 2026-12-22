@@ -28,7 +28,7 @@ steps:
             equipment: {}
   - grant_item: {item_id: 5, equip: mainhand}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.2.0: on, content mod"}
   - set_pose: {map: out09.odm, x: 8650, y: -3500, z: 32, yaw_degrees: 0}
   - clear_hostiles: {radius: 20000}
   # Close enough for its claws and the party's sword; it stays where it stands (immobile), so the fight is the turns'.

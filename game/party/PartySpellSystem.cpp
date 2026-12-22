@@ -28,6 +28,7 @@
 #include "game/tables/SpellTable.h"
 
 #include <algorithm>
+#include <climits>
 #include <array>
 #include <cmath>
 #include <limits>
@@ -1061,13 +1062,20 @@ int standardHealAmount(SkillMastery mastery, uint32_t skillLevel)
 // its Berserker's Seed while a hostile is in melee reach (DECISIONS H-91), the world's Hum
 // (Party::spellDamagePercentFor, 100 without one) and the map's (IGameplayWorldRuntime::spellDamagePercent: a solo
 // run in Darzog's Tower deals half). Every cast's roll comes here: spells, scrolls and wands.
-int casterSpellDamage(const Party &party, const Character &caster, int damage, int mapPercent)
+int casterSpellDamage(const Party &party, const Character &caster, int damage, int mapPercent, int spellPercent)
 {
+    if (spellPercent != 100)
+    {
+        damage = int(std::min<int64_t>(INT_MAX, int64_t(damage) * spellPercent / 100));
+    }
     const int percent = caster.spellDamagePercent
         + (caster.implantBerserkActive ? int(std::lround(caster.implantBerserkDamagePercent)) : 0);
-    damage = percent != 0 ? std::max(0, damage + damage * percent / 100) : damage;
+    if (percent != 0)
+    {
+        damage = int(std::clamp<int64_t>(damage + int64_t(damage) * percent / 100, 0, INT_MAX));
+    }
     const int humPercent = party.spellDamagePercentFor(caster);
-    damage = humPercent < 100 ? damage * humPercent / 100 : damage;
+    damage = humPercent < 100 ? int(int64_t(damage) * humPercent / 100) : damage;
     return MapRuntimeRestrictions::scaledSpellDamage(damage, mapPercent);
 }
 
@@ -1750,13 +1758,12 @@ PartySpellCastResult PartySpellSystem::castSpell(
     };
     // `critical` learns whether the roll was a critical hit.
     const int mapSpellDamagePercent = worldRuntime.spellDamagePercent();
-    const auto rollSpellDamage = [&party, &castAtLevel, mapSpellDamagePercent](
+    const auto rollSpellDamage = [&party, &castAtLevel, mapSpellDamagePercent, pOwnEntry](
                                      const SpellEntry &spellEntry, SkillMastery mastery, uint32_t level, bool &critical)
     {
         const CharacterSpellCast cast = castAtLevel(spellEntry, mastery, level);
         const int damage = party.rules().combat.rollSpellDamage(cast, &critical);
-        return cast.pCaster != nullptr ? casterSpellDamage(party, *cast.pCaster, damage, mapSpellDamagePercent)
-                                       : MapRuntimeRestrictions::scaledSpellDamage(damage, mapSpellDamagePercent);
+        return casterSpellDamage(party, *cast.pCaster, damage, mapSpellDamagePercent, pOwnEntry->partyDamagePercent);
     };
 
     const bool deferInvisibility = isSpellId(request.spellId, SpellId::CreateFood) || isSpellId(request.spellId, SpellId::FingerOfDeath)
@@ -1927,6 +1934,19 @@ PartySpellCastResult PartySpellSystem::castSpell(
             return failure;
         };
 
+    const auto spellCommitted = [&worldRuntime, &party, &request, ownSpellId]()
+    {
+        if (worldRuntime.observes(ModHook::SpellCast) && !party.isHirelingCombatant(request.casterMemberIndex)
+            && worldRuntime.eventRuntimeState() != nullptr)
+        {
+            ModGameplayEvent event = {};
+            event.hook = ModHook::SpellCast;
+            event.member = uint32_t(request.casterMemberIndex);
+            event.spellId = ownSpellId;
+            worldRuntime.eventRuntimeState()->pendingModEvents.push_back(event);
+        }
+    };
+
     // A scroll's buff the rules hold as an aura of the place (MAW).
     if (request.fromScroll && spellRules.castSourceBuff(party, request.spellId, BuffSource::Scroll))
     {
@@ -1939,6 +1959,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
             party.applyRecoveryToMember(request.casterMemberIndex, result.recoverySeconds);
         }
 
+        spellCommitted();
         return result;
     }
 
@@ -1996,6 +2017,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
                 party.applyRecoveryToMember(request.casterMemberIndex, result.recoverySeconds);
             }
 
+            spellCommitted();
             return result;
         }
     }
@@ -3208,6 +3230,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     move.y = static_cast<int32_t>(std::lround(beacon->y));
                     move.z = static_cast<int32_t>(std::lround(beacon->z));
                     move.mapName = beacon->mapName;
+                    move.beaconRecall = true;
                     move.directionDegrees = static_cast<int32_t>(std::lround(beacon->directionDegrees));
                     move.useMapStartPosition = false;
                     pEventRuntimeState->pendingMapMove = move;
@@ -3339,7 +3362,8 @@ PartySpellCastResult PartySpellSystem::castSpell(
                 missileCast.withoutWeaponEnchantments = shotIndex > 0;
                 PartyMissileVolley::Shot shot = {};
                 const int rolled = party.rules().combat.rollSpellDamage(missileCast, &shot.critical);
-                shot.damage = casterSpellDamage(party, *pCaster, rolled, mapSpellDamagePercent);
+                shot.damage = casterSpellDamage(
+                    party, *pCaster, rolled, mapSpellDamagePercent, pOwnEntry->partyDamagePercent);
                 shots.push_back(shot);
             }
 
@@ -4310,6 +4334,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
         }
     }
 
+    spellCommitted();
     result.status = PartySpellCastStatus::Succeeded;
     return result;
 }
@@ -4499,9 +4524,11 @@ std::optional<PartySpellSystem::DamagePreview> PartySpellSystem::damagePreview(
 
     DamagePreview preview;
     preview.hit = *hit;
-    preview.hit.minimum = casterSpellDamage(party, caster, hit->minimum, mapSpellDamagePercent);
-    preview.hit.average = casterSpellDamage(party, caster, hit->average, mapSpellDamagePercent);
-    preview.hit.maximum = casterSpellDamage(party, caster, hit->maximum, mapSpellDamagePercent);
+    const SpellEntry *pOwnEntry = spellTable.findById(int(spellId));
+    const int percent = pOwnEntry != nullptr ? pOwnEntry->partyDamagePercent : 100;
+    preview.hit.minimum = casterSpellDamage(party, caster, hit->minimum, mapSpellDamagePercent, percent);
+    preview.hit.average = casterSpellDamage(party, caster, hit->average, mapSpellDamagePercent, percent);
+    preview.hit.maximum = casterSpellDamage(party, caster, hit->maximum, mapSpellDamagePercent, percent);
     // Ice Blast's ball strikes as its shards.
     preview.hits = rule->effectKind == PartySpellCastEffectKind::MultiProjectile
             || isSpellId(castsAsSpellId(spellId), SpellId::IceBlast)

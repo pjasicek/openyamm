@@ -139,6 +139,11 @@ std::string contentModProblemText(
         text = Engine::tr("Its numbers clash with {mod}.", {{"mod", mod}});
         way = Engine::tr("Turn one of them off, or ask the author for a fix.");
     }
+    else if (is(code, Code::EventClash))
+    {
+        text = Engine::tr("It changes the same place as {mod}.", {{"mod", mod}});
+        way = Engine::tr("Turn one of them off, or ask the author for a fix.");
+    }
     else if (is(code, Code::IdReserved))
     {
         text = Engine::tr("Its numbers clash with the game's own ({owner}).", {{"owner", argument(args, "owner")}});

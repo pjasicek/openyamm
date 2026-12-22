@@ -1169,6 +1169,57 @@ TEST_CASE("artifact ring of planes applies resistance bonuses")
     CHECK(party.campaign().hasFoundArtifactItem(519));
 }
 
+TEST_CASE("Ghost Ring grants Preservation and Spirit Magic, Faerie Ring grants Air Magic (#205)")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    Party party = makeRegressionParty(gameData);
+    Character &wearer = *party.member(2);
+    wearer.skills["SpiritMagic"] = {"SpiritMagic", 8, SkillMastery::Expert};
+    wearer.skills["AirMagic"] = {"AirMagic", 6, SkillMastery::Expert};
+    InventoryItem ghost = ItemGenerator::makeInventoryItem(1347, gameData.itemTable, ItemGenerationMode::Generic);
+    const InventoryItem faerie = ItemGenerator::makeInventoryItem(1348, gameData.itemTable, ItemGenerationMode::Generic);
+    std::optional<InventoryItem> replaced;
+    REQUIRE(party.tryEquipItemOnMember(2, EquipmentSlot::Ring1, faerie, std::nullopt, false, replaced));
+    CHECK(wearer.skillBonus("AirMagic") == 3);
+    CHECK_FALSE(party.hasCharacterBuff(2, CharacterBuffId::Preservation));
+
+    REQUIRE(party.tryEquipItemOnMember(2, EquipmentSlot::Ring2, ghost, std::nullopt, false, replaced));
+    CHECK(wearer.skillBonus("SpiritMagic") == 4);
+    CHECK(wearer.skillBonus("AirMagic") == 3);
+    CHECK(party.hasCharacterBuff(2, CharacterBuffId::Preservation));
+    CHECK_FALSE(party.hasCharacterBuff(1, CharacterBuffId::Preservation));
+
+    SUBCASE("the wearer survives otherwise lethal damage")
+    {
+        party.advanceTimedStates(600.0f);
+        party.applyDamageToMember(2, wearer.health + wearer.endurance + 10, "");
+        REQUIRE(party.healMember(2, 1));
+        party.adjustMemberHealth(2, -1);
+        party.refreshIncapacitatedConditions();
+        CHECK(wearer.conditions.test(size_t(CharacterCondition::Unconscious)));
+        CHECK_FALSE(wearer.conditions.test(size_t(CharacterCondition::Dead)));
+    }
+
+    SUBCASE("a broken ring loses its powers")
+    {
+        ghost.broken = true;
+        REQUIRE(party.replaceEquippedItem(2, EquipmentSlot::Ring2, ghost));
+        CHECK(wearer.skillBonus("SpiritMagic") == 0);
+        CHECK_FALSE(party.hasCharacterBuff(2, CharacterBuffId::Preservation));
+    }
+
+    SUBCASE("removing the ring leaves an independent spell until it expires")
+    {
+        party.applyCharacterBuff(2, CharacterBuffId::Preservation, 60.0f, 5,
+            spellIdValue(SpellId::Preservation), 5, SkillMastery::Expert, 1);
+        REQUIRE(party.takeEquippedItemFromMember(2, EquipmentSlot::Ring2, ghost));
+        CHECK(party.hasCharacterBuff(2, CharacterBuffId::Preservation));
+        party.advanceTimedStates(61.0f);
+        CHECK_FALSE(party.hasCharacterBuff(2, CharacterBuffId::Preservation));
+    }
+}
+
 TEST_CASE("artifact shield blocks condition application")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();

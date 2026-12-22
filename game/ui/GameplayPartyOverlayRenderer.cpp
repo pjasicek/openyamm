@@ -6657,24 +6657,28 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
 
     if (!showBrokenOnly && !showUnidentifiedOnly && !pItemDefinition->setId.empty())
     {
-        const auto foundSet = std::find_if(
-            context.itemTable()->setBonuses().begin(),
-            context.itemTable()->setBonuses().end(),
-            [pItemDefinition](const ItemSetBonusDefinition &setBonus)
-            {
-                return setBonus.setId == pItemDefinition->setId;
-            });
-
-        if (foundSet != context.itemTable()->setBonuses().end())
+        const std::string &setId = pItemDefinition->setId;
+        const Party *pParty = context.partyReadOnly();
+        const size_t equippedPieces = pParty ? pParty->equippedItemSetPieceCount(overlay.sourceMemberIndex, setId) : 0;
+        const std::string setName = Engine::localize(itemSetDisplayName(setId));
+        std::vector<size_t> thresholds;
+        for (const ItemSetBonusDefinition &bonus : context.itemTable()->setBonuses())
         {
-            const Party *pParty = context.partyReadOnly();
-            const size_t equippedPieces = pParty != nullptr
-                ? pParty->equippedItemSetPieceCount(overlay.sourceMemberIndex, foundSet->setId)
-                : 0;
-            const std::string setName = Engine::localize(itemSetDisplayName(foundSet->setId));
+            if (bonus.setId == setId)
+            {
+                thresholds.push_back(bonus.requiredPieceCount);
+            }
+        }
+        std::sort(thresholds.begin(), thresholds.end());
+        for (size_t required : thresholds)
+        {
+            if (!itemSpecialDetail.empty())
+            {
+                itemSpecialDetail += '\n';
+            }
             const std::initializer_list<Engine::TextArgument> setArguments = {
-                {"set", setName}, {"equipped", equippedPieces}, {"required", foundSet->requiredPieceCount}};
-            itemSpecialDetail = equippedPieces >= foundSet->requiredPieceCount
+                {"set", setName}, {"equipped", equippedPieces}, {"required", required}};
+            itemSpecialDetail += equippedPieces >= required
                 ? Engine::tr("Set: {set} ({equipped}/{required}, active)", setArguments)
                 : Engine::tr("Set: {set} ({equipped}/{required}, inactive)", setArguments);
         }
@@ -12042,12 +12046,13 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
         // A map object (a Ward Heart): its name, its text and its hit points as a bar.
         GameplayUiController::BuffInspectOverlayState popup;
         popup.active = true;
-        popup.title = actorInspect.objectTitle;
+        popup.title = Engine::localizeKnown(actorInspect.objectTitle);
         popup.body = actorInspect.objectDescription.empty()
             ? Engine::tr("Hit points: {hp} / {max}", {{"hp", std::to_string(actorInspect.objectHp)},
                 {"max", std::to_string(actorInspect.objectMaxHp)}})
-            : Engine::tr("{text}\nHit points: {hp} / {max}", {{"text", actorInspect.objectDescription},
-                {"hp", std::to_string(actorInspect.objectHp)}, {"max", std::to_string(actorInspect.objectMaxHp)}});
+            : Engine::tr("{text}\nHit points: {hp} / {max}",
+                {{"text", Engine::localizeKnown(actorInspect.objectDescription)},
+                 {"hp", std::to_string(actorInspect.objectHp)}, {"max", std::to_string(actorInspect.objectMaxHp)}});
         popup.sourceX = actorInspect.sourceX;
         popup.sourceY = actorInspect.sourceY;
         popup.sourceWidth = actorInspect.sourceWidth;

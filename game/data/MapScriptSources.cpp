@@ -410,6 +410,14 @@ std::shared_ptr<const ModLuaOwner> contentModLuaOwner(
         }
     };
     addRanges(mod);
+    for (const ContentModSetting &setting : mod.settings)
+    {
+        owner->settings.emplace(setting.id, std::pair{setting.initial, setting.maximum});
+    }
+    for (const ContentModEnding &ending : mod.endings)
+    {
+        owner->endings.push_back(ending.id);
+    }
 
     for (const ContentModAlias &alias : mod.aliases)
     {
@@ -437,6 +445,12 @@ std::shared_ptr<const ModLuaOwner> contentModLuaOwner(
     for (const ContentModQBitWrite &write : mod.writesQBits)
     {
         owner->ownedRanges["qbits"].emplace_back(write.qbit, write.qbit);
+    }
+
+    for (const ContentModEventReplacement &replacement : mod.replacesEvents)
+    {
+        owner->replacedEvents.emplace(replacement.map + "/" + std::to_string(replacement.event),
+            replacement.supersedes);
     }
 
     return owner;
@@ -511,6 +525,7 @@ std::vector<ModLuaChunk> contentModMapScriptChunks(
             if (std::optional<std::string> text = readModFile(mod.id, path))
             {
                 chunks.insert(chunks.begin(), modChunkOf(owner, path, std::move(*text), true));
+                chunks.front().map = map;
             }
         }
 
@@ -523,6 +538,7 @@ std::vector<ModLuaChunk> contentModMapScriptChunks(
                 if (std::optional<ModLuaChunk> chunk =
                         readModChunk(readModFile, owner, mod.scripts[index], mod.id == contentOwner, problems))
                 {
+                    chunk->map = map;
                     chunks.push_back(std::move(*chunk));
                 }
             }
@@ -596,6 +612,7 @@ std::vector<std::string> checkContentModScripts(
             std::string path;
             ScriptedEventScope scope = ScriptedEventScope::Global;
             bool ownMap = false;
+            std::string map;
         };
 
         std::vector<Script> scripts;
@@ -607,7 +624,7 @@ std::vector<std::string> checkContentModScripts(
             if (map.kind == ContentModMapKindNew
                 && assetFileSystem.exists(Engine::AssetFileSystem::privateModPath(mod.id, path)))
             {
-                scripts.push_back({path, ScriptedEventScope::Map, true});
+                scripts.push_back({path, ScriptedEventScope::Map, true, map.file});
             }
         }
 
@@ -620,7 +637,7 @@ std::vector<std::string> checkContentModScripts(
                     return map.kind == ContentModMapKindNew && map.file == mod.scriptMaps[index];
                 });
             scripts.push_back({mod.scripts[index], mapBound ? ScriptedEventScope::Map : ScriptedEventScope::Global,
-                ownMap});
+                ownMap, mapBound ? mod.scriptMaps[index] : std::string()});
         }
 
         if (scripts.empty())
@@ -639,6 +656,8 @@ std::vector<std::string> checkContentModScripts(
             {
                 continue;
             }
+
+            chunk->map = script.map;
 
             for (const std::string &problem : modLuaOwnedWriteProblems(*chunk))
             {

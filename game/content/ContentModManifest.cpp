@@ -2,12 +2,15 @@
 
 #include "engine/AssetFileSystem.h"
 #include "engine/ModFileRules.h"
+#include "game/content/ContentModMapAdditions.h"
+#include "game/content/LootItemTypeNames.h"
 
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <charconv>
 #include <exception>
 #include <limits>
 #include <set>
@@ -72,14 +75,9 @@ std::string lowerAscii(std::string text)
 
 bool parseWholeNumber(const std::string &text, uint32_t &value)
 {
-    if (text.empty() || text.size() > 9 || !std::all_of(text.begin(), text.end(),
-            [](unsigned char character) { return std::isdigit(character) != 0; }))
-    {
-        return false;
-    }
-
-    value = static_cast<uint32_t>(std::stoul(text));
-    return true;
+    const char *pEnd = text.data() + text.size();
+    const auto parsed = std::from_chars(text.data(), pEnd, value);
+    return text.size() <= 10 && parsed.ec == std::errc{} && parsed.ptr == pEnd;
 }
 
 // The optional text of `pKey`; false when the key holds something other than text.
@@ -379,7 +377,8 @@ std::optional<ContentModManifest> parseContentModManifest(
 
         static const std::set<std::string> KnownKeys = {"format", "id", "name", "version", "api", "save_schema",
             "author", "description", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",
-            "translation_for", "writes_qbits", "aliases", "lua_api"};
+            "translation_for", "writes_qbits", "aliases", "lua_api", "compatible_from", "map_state_revisions",
+            "settings", "endings", "replaces_events"};
 
         if (!checkKeys(root, KnownKeys, "mod.yml", errorMessage))
         {
@@ -461,7 +460,8 @@ std::optional<ContentModManifest> parseContentModManifest(
             // A translation add-on is its manifest and PO files: it declares nothing the game plays or saves.
             for (const char *pKey :
                 {"save_schema", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",
-                    "writes_qbits", "aliases", "lua_api"})
+                    "writes_qbits", "aliases", "lua_api", "compatible_from", "map_state_revisions",
+                    "settings", "endings", "replaces_events"})
             {
                 if (root[pKey])
                 {
@@ -474,6 +474,35 @@ std::optional<ContentModManifest> parseContentModManifest(
         {
             errorMessage = "mod.yml needs save_schema: a whole number from 1";
             return std::nullopt;
+        }
+
+        if ((root["compatible_from"] || root["map_state_revisions"])
+            && (manifest.apiMajor != 1 || manifest.apiMinor < 1))
+        {
+            errorMessage = "compatible_from and map_state_revisions require api 1.1";
+            return std::nullopt;
+        }
+
+        if (root["replaces_events"] && (manifest.apiMajor != 1 || manifest.apiMinor < 1))
+        {
+            errorMessage = "replaces_events requires api 1.1";
+            return std::nullopt;
+        }
+
+        if ((root["settings"] || root["endings"]) && (manifest.apiMajor != 1 || manifest.apiMinor < 1))
+        {
+            errorMessage = "settings and endings require api 1.1";
+            return std::nullopt;
+        }
+
+        if (const YAML::Node floor = root["compatible_from"])
+        {
+            manifest.compatibleFrom = parseContentModVersion(floor.IsScalar() ? floor.Scalar() : "");
+            if (!manifest.compatibleFrom || *manifest.compatibleFrom >= manifest.version)
+            {
+                errorMessage = "compatible_from must be a dotted version older than this release";
+                return std::nullopt;
+            }
         }
 
         if (const YAML::Node worlds = root["worlds"])
@@ -777,6 +806,30 @@ std::optional<ContentModManifest> parseContentModManifest(
             }
         }
 
+        if (const YAML::Node revisions = root["map_state_revisions"])
+        {
+            if (!revisions.IsMap())
+            {
+                errorMessage = "map_state_revisions must be a map of filenames to positive revisions";
+                return std::nullopt;
+            }
+            for (const auto &entry : revisions)
+            {
+                const std::string file = entry.first.IsScalar() ? entry.first.Scalar() : "";
+                uint32_t revision = 0;
+                if (file.empty() || (std::ranges::find(manifest.maps, file, &ContentModMapEntry::file)
+                        == manifest.maps.end()
+                        && std::ranges::find(manifest.scriptMaps, file) == manifest.scriptMaps.end())
+                    || !entry.second.IsScalar() || !parseWholeNumber(entry.second.Scalar(), revision) || revision == 0
+                    || !manifest.mapStateRevisions.emplace(file, revision).second)
+                {
+                    errorMessage = "map_state_revisions needs a unique map from maps or scripts and a positive "
+                        "revision for '" + file + "'";
+                    return std::nullopt;
+                }
+            }
+        }
+
         if (const YAML::Node ranges = root["idRanges"])
         {
             if (!ranges.IsMap())
@@ -914,6 +967,192 @@ std::optional<ContentModManifest> parseContentModManifest(
             }
         }
 
+        if (const YAML::Node replacements = root["replaces_events"])
+        {
+            if (!replacements.IsSequence())
+            {
+                errorMessage = "'replaces_events' must be a list of {map, event, reason}";
+                return std::nullopt;
+            }
+
+            for (const YAML::Node &node : replacements)
+            {
+                ContentModEventReplacement replacement;
+                std::string event;
+                uint32_t eventId = 0;
+
+                if (!node.IsMap()
+                    || !checkKeys(node, {"map", "event", "reason", "supersedes", "expect"},
+                        "each of 'replaces_events'", errorMessage)
+                    || !scalarText(node, "map", replacement.map, errorMessage)
+                    || !scalarText(node, "event", event, errorMessage)
+                    || !scalarText(node, "reason", replacement.reason, errorMessage)
+                    || !scalarText(node, "supersedes", replacement.supersedes, errorMessage)
+                    || !scalarText(node, "expect", replacement.expect, errorMessage)
+                    || !hasExtension(replacement.map, {".odm", ".blv"}) || !parseWholeNumber(event, eventId)
+                    || eventId == 0 || eventId >= ContentModMapEventFirst || replacement.reason.empty())
+                {
+                    errorMessage = !errorMessage.empty() ? errorMessage
+                        : "each of 'replaces_events' needs a map (its .odm or .blv file), an event (1-"
+                            + std::to_string(ContentModMapEventFirst - 1) + ") and the reason it is replaced";
+                    return std::nullopt;
+                }
+
+                if (!replacement.expect.empty() && (replacement.expect.size() != 8
+                        || replacement.expect.find_first_not_of("0123456789abcdef") != std::string::npos))
+                {
+                    errorMessage = "replaces_events: expect is the event's fingerprint from oymap mod check, eight of "
+                        "0-9 and a-f in quotes";
+                    return std::nullopt;
+                }
+
+                replacement.map = lowerAscii(replacement.map);
+                replacement.event = static_cast<uint16_t>(eventId);
+                const std::string name = "replaces_events: event " + event + " of " + replacement.map;
+
+                if (std::ranges::any_of(manifest.maps, [&replacement](const ContentModMapEntry &map)
+                        { return map.kind == ContentModMapKindNew && map.file == replacement.map; }))
+                {
+                    errorMessage = name + " is on a map the mod adds: change its own script";
+                    return std::nullopt;
+                }
+
+                if (std::ranges::any_of(manifest.replacesEvents,
+                        [&replacement](const ContentModEventReplacement &other)
+                        { return other.map == replacement.map && other.event == replacement.event; }))
+                {
+                    errorMessage = name + " is listed twice";
+                    return std::nullopt;
+                }
+
+                if (!replacement.supersedes.empty() && !manifest.requiresMod(replacement.supersedes))
+                {
+                    errorMessage = name + " supersedes " + replacement.supersedes
+                        + ", which 'requires' does not name";
+                    return std::nullopt;
+                }
+
+                manifest.replacesEvents.push_back(std::move(replacement));
+            }
+        }
+
+        for (const std::string section : {"settings", "endings"})
+        {
+            const YAML::Node entries = root[section];
+            if (!entries)
+            {
+                continue;
+            }
+            if (!entries.IsSequence() || entries.size() > 32)
+            {
+                errorMessage = section + " needs a list of at most 32 entries";
+                return std::nullopt;
+            }
+            std::set<std::string> ids;
+            for (const YAML::Node &entry : entries)
+            {
+                std::string id;
+                if (!entry.IsMap() || !scalarText(entry, "id", id, errorMessage) || !isValidContentModId(id)
+                    || !ids.insert(id).second)
+                {
+                    errorMessage = section + " needs distinct ids in the same form as a mod id";
+                    return std::nullopt;
+                }
+                if (section == "endings")
+                {
+                    ContentModEnding ending;
+                    ending.id = id;
+                    std::string video = "false";
+                    if (!checkKeys(entry, {"id", "headline", "text", "video"}, section, errorMessage)
+                        || !scalarText(entry, "headline", ending.headline, errorMessage)
+                        || !scalarText(entry, "text", ending.text, errorMessage)
+                        || !scalarText(entry, "video", video, errorMessage) || (video != "true" && video != "false")
+                        || ending.headline.empty() || ending.headline.size() > 120 || ending.text.size() > 2048)
+                    {
+                        errorMessage = "invalid ending " + id + " (headline, optional text and video flag)";
+                        return std::nullopt;
+                    }
+                    ending.video = video == "true";
+                    manifest.endings.push_back(std::move(ending));
+                    continue;
+                }
+
+                ContentModSetting setting;
+                setting.id = id;
+                std::string type;
+                std::string initial = "0";
+                uint32_t value = 0;
+                if (!checkKeys(entry, {"id", "name", "type", "default", "max", "choices", "types"}, section,
+                        errorMessage)
+                    || !scalarText(entry, "name", setting.name, errorMessage) || setting.name.empty()
+                    || setting.name.size() > 80 || !scalarText(entry, "type", type, errorMessage)
+                    || !scalarText(entry, "default", initial, errorMessage) || !parseWholeNumber(initial, value)
+                    || bool(entry["max"]) != (type == "integer") || bool(entry["choices"]) != (type == "choice")
+                    || bool(entry["types"]) != (type == "loot"))
+                {
+                    errorMessage = "invalid setting " + id + " (name, type, optional default and type-specific fields)";
+                    return std::nullopt;
+                }
+                if (type == "integer")
+                {
+                    uint32_t maximum = 0;
+                    if (!entry["max"].IsScalar() || !parseWholeNumber(entry["max"].Scalar(), maximum)
+                        || maximum < 1 || maximum > 100)
+                    {
+                        errorMessage = "integer setting " + id + " needs max from 1 to 100";
+                        return std::nullopt;
+                    }
+                    setting.maximum = int(maximum);
+                }
+                else if (type == "choice" || type == "loot")
+                {
+                    const YAML::Node options = entry[type == "choice" ? "choices" : "types"];
+                    if (!options.IsSequence() || options.size() < (type == "choice" ? 2u : 1u) || options.size() > 32)
+                    {
+                        errorMessage = "invalid option list for " + id;
+                        return std::nullopt;
+                    }
+                    for (const YAML::Node &option : options)
+                    {
+                        if (!option.IsScalar() || option.Scalar().empty() || option.Scalar().size() > 64)
+                        {
+                            errorMessage = "invalid option for " + id;
+                            return std::nullopt;
+                        }
+                        if (type == "choice")
+                        {
+                            setting.choices.push_back(option.Scalar());
+                            continue;
+                        }
+                        const auto it = std::ranges::find(LootItemTypeNames, option.Scalar());
+                        if (it == LootItemTypeNames.end() || value != 0)
+                        {
+                            errorMessage = "unknown loot type or non-zero loot default for " + id;
+                            return std::nullopt;
+                        }
+                        setting.lootTypes |= 1u << (it - LootItemTypeNames.begin());
+                    }
+                    setting.maximum = type == "choice" ? int(setting.choices.size()) - 1 : 2;
+                }
+                else if (type != "toggle")
+                {
+                    errorMessage = "unknown setting type for " + id;
+                    return std::nullopt;
+                }
+                if (value > uint32_t(setting.maximum))
+                {
+                    errorMessage = "setting default out of range for " + id;
+                    return std::nullopt;
+                }
+                setting.initial = int(value);
+                if (type == "integer" && setting.maximum == 1)
+                {
+                    setting.choices = {"0", "1"};
+                }
+                manifest.settings.push_back(std::move(setting));
+            }
+        }
+
         if (const YAML::Node aliases = root["aliases"])
         {
             if (!aliases.IsMap())
@@ -1046,6 +1285,14 @@ std::vector<std::string> declaredContentModFiles(const ContentModManifest &manif
     }
 
     files.insert(files.end(), manifest.scripts.begin(), manifest.scripts.end());
+    for (const ContentModEnding &ending : manifest.endings)
+    {
+        files.push_back("assets/endings/" + ending.id + ".png");
+        if (ending.video)
+        {
+            files.push_back("assets/videos/" + ending.id + ".ogv");
+        }
+    }
 
     for (const ContentModBinding &binding : manifest.bindings)
     {

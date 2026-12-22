@@ -179,6 +179,7 @@ bool SpellTable::loadFromRows(const std::vector<std::vector<std::string>> &rows)
 
         entry.cooldownSeconds = float(std::max(0, intCell(row, 34, 0)));
         entry.castsAsSpellId = std::max(0, intCell(row, 35, 0));
+        entry.partyDamagePercent = intCell(row, 36, 100);
         const auto emptyCells = [&row](size_t first)
         {
             for (size_t column = first; column < first + 4; ++column)

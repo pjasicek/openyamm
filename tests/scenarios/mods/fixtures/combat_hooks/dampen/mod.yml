@@ -1,0 +1,9 @@
+format: 2
+id: dampen
+name: Dampen
+version: "1.0.0"
+api: "1.1"
+save_schema: 1
+worlds: [mm7]
+lua_api: {version: "1.1", features: {combat: 1}}
+scripts: [events/dampen.lua]

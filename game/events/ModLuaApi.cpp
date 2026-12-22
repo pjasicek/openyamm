@@ -434,9 +434,10 @@ std::vector<std::string> codeLines(const std::string &text)
 
 const ModLuaApiEntry *ModLuaApi::find(std::string_view name) const
 {
-    const auto iterator = std::find_if(entries.begin(), entries.end(),
+    const std::vector<ModLuaApiEntry> &list = name.starts_with("self:") ? behavior : entries;
+    const auto iterator = std::find_if(list.begin(), list.end(),
         [name](const ModLuaApiEntry &entry) { return entry.name == name; });
-    return iterator != entries.end() ? &*iterator : nullptr;
+    return iterator != list.end() ? &*iterator : nullptr;
 }
 
 bool readModLuaApi(const std::string &yamlText, ModLuaApi &api, std::string &errorMessage)
@@ -479,10 +480,8 @@ bool readModLuaApi(const std::string &yamlText, ModLuaApi &api, std::string &err
     }
 
     std::set<std::string> names;
-
-    for (const YAML::Node &node : root["entries"])
+    const auto readEntry = [&names, &errorMessage](const YAML::Node &node, ModLuaApiEntry &entry)
     {
-        ModLuaApiEntry entry;
         entry.name = scalarOr(node, "name");
         entry.implementation = scalarOr(node, "impl", entry.name);
         entry.since = scalarOr(node, "since");
@@ -580,10 +579,42 @@ bool readModLuaApi(const std::string &yamlText, ModLuaApi &api, std::string &err
             }
         }
 
+        return true;
+    };
+
+    for (const YAML::Node &node : root["entries"])
+    {
+        ModLuaApiEntry entry;
+
+        if (!readEntry(node, entry))
+        {
+            return false;
+        }
+
         api.entries.push_back(std::move(entry));
     }
 
-    for (const ModLuaApiEntry &entry : api.entries)
+    for (const YAML::Node &node : root["behavior"])
+    {
+        ModLuaApiEntry entry;
+
+        if (!readEntry(node, entry))
+        {
+            return false;
+        }
+
+        if (!entry.name.starts_with("self:")
+            || (entry.kind != ModLuaApiKind::Action && entry.kind != ModLuaApiKind::Query))
+        {
+            errorMessage = "behavior entry '" + entry.name + "' needs a name self:<function> and the kind action or "
+                "query";
+            return false;
+        }
+
+        api.behavior.push_back(std::move(entry));
+    }
+
+    const auto knownTypes = [&api, &errorMessage](const ModLuaApiEntry &entry)
     {
         for (const ModLuaApiSignature &signature : entry.signatures)
         {
@@ -602,9 +633,12 @@ bool readModLuaApi(const std::string &yamlText, ModLuaApi &api, std::string &err
                 }
             }
         }
-    }
 
-    return true;
+        return true;
+    };
+
+    return std::all_of(api.entries.begin(), api.entries.end(), knownTypes)
+        && std::all_of(api.behavior.begin(), api.behavior.end(), knownTypes);
 }
 
 size_t ModLuaApiSignature::requiredCount() const
@@ -845,7 +879,7 @@ std::string modLuaApiReference()
             "set (Players, DoorAction, const.Damage): one of its integers; {T} a list; {a: T, b?: T} a table with "
             "those fields; T? T or nil; A|B either. name?: an optional argument (= its default).\n";
 
-    for (const ModLuaApiEntry &entry : api.entries)
+    const auto describe = [&text](const ModLuaApiEntry &entry)
     {
         text << "\n";
 
@@ -882,6 +916,19 @@ std::string modLuaApiReference()
                 }
             }
         }
+    };
+
+    for (const ModLuaApiEntry &entry : api.entries)
+    {
+        describe(entry);
+    }
+
+    text << "\nActor behaviours (mod.yml bindings: behaviors): the functions of `self` in a handler. A behaviour script "
+            "has the Lua library above, Behavior and these, and none of the functions above.\n";
+
+    for (const ModLuaApiEntry &entry : api.behavior)
+    {
+        describe(entry);
     }
 
     return text.str();

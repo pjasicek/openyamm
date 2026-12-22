@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <iostream>
 #include <optional>
+#include <utility>
 
 namespace OpenYAMM::Game
 {
@@ -19,6 +20,10 @@ constexpr char PreludeText[] = R"lua(
 local api = {}
 __modapi = api
 api.aliases = {}
+api.settings = {}
+api.endings = {}
+-- [mod]["7d05.blv/501"]: the shipped events its mod.yml replaces_events names, each with the mod it supersedes or "".
+api.replaces = {}
 
 local support = eventSupport
 
@@ -45,6 +50,100 @@ local function hasTimer(meta, eventId)
         end
     end
     return false
+end
+
+-- What but an interaction runs the event, or nil: replacing it would change what the map does by itself.
+local function runsByItself(meta, eventId)
+    for field, values in pairs(meta) do
+        if field == "onLoad" or field == "onLeave" or field:find("Hooks$") then
+            for _, id in ipairs(values) do
+                if id == eventId then
+                    return field == "onLoad" and "runs when the map loads"
+                        or field == "onLeave" and "runs when the party leaves the map" or "is one of the game's hooks"
+                end
+            end
+        end
+    end
+    return hasTimer(meta, eventId) and "runs on a timer" or nil
+end
+
+-- Per mod and event: `previous`, the handler replaced (the game's, or a superseded mod's), and `resumes`, whether it
+-- asked the question that waits, so that the answer is its own. One flag an event: co-op, which refuses content mods
+-- today, needs one a player.
+local replacements = {}
+
+-- Runs what the entry replaced, from its beginning or at the step an answer continues it at.
+local function runPrevious(entry, step)
+    entry.resumes = false
+    if entry.previous ~= nil then
+        entry.resumes = evt._RunReplacedEvent(entry.previous, step) == true
+        entry.prompts = evt._PromptCount()
+    end
+end
+
+function api.replaceEvent(owner, eventId, title, handler, hint)
+    local map = api.map()
+    local superseded = api.replaces[owner][map .. "/" .. eventId]
+    if superseded == nil then
+        error("mod.replaceEvent: event " .. eventId .. " of " .. map .. " is not in mod.yml replaces_events "
+            .. "({map, event, reason})", 0)
+    end
+
+    local meta = metaScope("map")
+    meta.replaced = meta.replaced or {}
+    local by = meta.replaced[eventId]
+    if by == owner then
+        error("mod.replaceEvent: event " .. eventId .. " is replaced already", 0)
+    elseif by ~= nil and by ~= superseded then
+        error("mod.replaceEvent: " .. by .. " replaces event " .. eventId .. "; require it and name it in "
+            .. "replaces_events supersedes", 0)
+    elseif by == nil and evt.map[eventId] ~= nil and meta.owners[eventId] ~= nil then
+        error("mod.replaceEvent: event " .. eventId .. " is " .. meta.owners[eventId]
+            .. "'s, not the game's", 0)
+    end
+
+    local use = runsByItself(meta, eventId)
+    if use ~= nil then
+        error("mod.replaceEvent: event " .. eventId .. " " .. use .. "; only an interaction can be replaced", 0)
+    end
+    if title == nil and hint ~= nil then
+        error("mod.replaceEvent: a hint needs a title (both nil keep the shipped ones)", 0)
+    end
+
+    local entry = {previous = evt.map[eventId], resumes = false}
+    replacements[owner] = replacements[owner] or {}
+    replacements[owner][eventId] = entry
+    meta.replaced[eventId] = owner
+
+    if title ~= nil then
+        meta.title[eventId] = nil
+        meta.hint[eventId] = nil
+        if meta.textContexts ~= nil then meta.textContexts[eventId] = nil end
+        meta.owners[eventId] = owner
+    end
+
+    -- The rest of the shipped event's metadata (its chest, context action and quest hand-ins) stays.
+    support.registerEvent(eventId, title, function(step)
+        if step ~= nil and entry.resumes then
+            runPrevious(entry, step)
+            return
+        end
+        entry.resumes = false
+        if api.isOff(handler) then
+            -- The mod's handler failed: the shipped event is back.
+            if step == nil then runPrevious(entry) end
+            return
+        end
+        handler(step)
+        -- A question of the mod's own after the shipped event's is the one that waits.
+        if entry.resumes and entry.prompts ~= evt._PromptCount() then entry.resumes = false end
+    end, hint)
+end
+
+function api.original(owner, eventId)
+    local entry = replacements[owner][eventId]
+    runPrevious(entry)
+    return not entry.resumes
 end
 
 local function freeMapEvent(eventId)
@@ -113,6 +212,43 @@ function api.setMonsterBit(actor, bit, on)
     evt.SetMonsterBit(actor, bit, on)
 end
 
+local function checkActor(name, actor)
+    if actor < 0 or actor > 65535 then error(name .. " requires an actor index 0-65535", 0) end
+end
+
+function api.mapActorPosition(actor)
+    checkActor("evt.GetMapActorPosition", actor)
+    return evt.GetMapActorPosition(actor)
+end
+
+function api.isMapActorHostile(actor)
+    checkActor("evt.IsMapActorHostile", actor)
+    return evt.IsMapActorHostile(actor)
+end
+
+function api.setMapActorPosition(actor, x, y, z)
+    checkActor("evt.SetMapActorPosition", actor)
+    for _, value in ipairs({x, y, z}) do
+        if not (value >= -100000 and value <= 100000) then
+            error("evt.SetMapActorPosition requires a point on the map", 0)
+        end
+    end
+    return evt.SetMapActorPosition(actor, x, y, z)
+end
+
+function api.setActorBehavior(owner, actor, behavior)
+    checkActor("evt.SetActorBehavior", actor)
+    if behavior:sub(1, #owner + 1) ~= owner .. "/" then
+        error("evt.SetActorBehavior names a behaviour of the mod itself: " .. owner .. "/<name>", 0)
+    end
+    return evt.SetActorBehavior(actor, behavior)
+end
+
+function api.triggerActor(actor, message)
+    checkActor("evt.TriggerActor", actor)
+    return evt.TriggerActor(actor, message)
+end
+
 function api.setChestBit(chest, bit, on)
     if chest < 0 or chest > 65535 or
         (bit ~= ChestFlag.Trapped and bit ~= ChestFlag.ItemsPlaced and bit ~= ChestFlag.Opened) then
@@ -161,6 +297,27 @@ local function savedKey(owner, key)
     end
 
     return "mod:" .. owner .. ":" .. key
+end
+
+function api.equipped(slot, item)
+    if slot < 0 or slot >= evt.GetPartyMemberCount() or item < 1 or item > 65535 then
+        error("PartyMemberHasEquippedItem requires a member slot and an item number", 0)
+    end
+    return evt.PartyMemberHasEquippedItem(slot, item)
+end
+
+function api.setting(owner, key)
+    local option = api.settings[owner][key]
+    if not option then error("undeclared mod setting " .. key, 0) end
+    local value = evt.GetGlobalVar("mod_setting:" .. owner .. ":" .. key, option.initial)
+    if value < 0 or value > option.maximum then return option.initial end
+    return value
+end
+
+function api.ending(owner, key)
+    if not api.endings[owner][key] then error("undeclared ending " .. key, 0) end
+    local name = "mod_ending:" .. owner .. ":" .. key
+    if evt.GetGlobalVar(name, 0) == 0 then evt.SetGlobalVar(name, 1) end
 end
 
 function api.get(owner, key, default)
@@ -257,7 +414,51 @@ local function appendList(meta, field, eventId)
     table.insert(meta[field], eventId)
 end
 
+local damageFields = {sourceKind="string", targetKind="string", sourceMember="integer", targetMember="integer",
+    sourceActor="integer", targetActor="integer", sourceMonster="integer", targetMonster="integer",
+    attack="string", spellId="integer", weaponItemId="integer", damageType="integer", critical="boolean"}
+local gameplayFields = {damage=damageFields, damage_applied=damageFields,
+    equipment_changed={member="integer", slot="integer", previousItem="integer", item="integer"},
+    spell_cast={member="integer", spellId="integer"}, event_completed={event="integer", scope="string"}}
+
+local function gameplay(owner, kind, filter, handler)
+    local wanted = {}
+    for key, value in pairs(filter) do
+        local expected = key == "map" and "string" or gameplayFields[kind][key]
+        if not expected or (math.type(value) or type(value)) ~= expected then
+            error(kind .. ": invalid filter " .. tostring(key), 0)
+        end
+        wanted[key] = value
+    end
+    local scope = api.scope()
+    local meta = metaScope(scope)
+    local id = freeObserverId(scope)
+    local function run()
+        local hit = evt.GetHookContext()
+        if kind == "damage" then
+            local amount = handler(hit)
+            if amount ~= nil then evt.SetHookDamage(amount) end
+        else
+            handler(hit)
+        end
+    end
+    meta.gameplayFilters = meta.gameplayFilters or {}
+    meta.gameplayFilters[id] = wanted
+    appendList(meta, kind, id)
+    support.registerScopeEvent(scope, scope, id, "mod:" .. owner .. ":" .. kind, run)
+    meta.owners[id] = owner
+end
+
+function api.modify(owner, kind, filter, handler)
+    if kind ~= "damage" then error("mod.modify expects damage", 0) end
+    gameplay(owner, kind, filter, handler)
+end
+
 function api.on(owner, kind, filter, handler)
+    if kind ~= "damage" and gameplayFields[kind] then
+        gameplay(owner, kind, filter, handler)
+        return
+    end
     if not observerKinds[kind] then
         error("mod.on: no observer '" .. tostring(kind) .. "' (map_enter, map_leave, monster_killed, "
             .. "dialogue_topic, time_of_day)", 0)
@@ -634,6 +835,7 @@ std::string signatureProblem(lua_State *pLuaState, const ModLuaApiEntry &entry)
     return {};
 }
 
+constexpr size_t TriggerMessageCap = 1024;
 constexpr uint32_t QBitsTag = 0x10;
 constexpr uint32_t AwardsTag = 0x0C;
 constexpr uint32_t AutonotesTag = 0xDF;
@@ -803,6 +1005,12 @@ bool ModLuaSandbox::install(std::string &errorMessage)
     lua_pushlightuserdata(pLuaState, this);
     lua_pushcclosure(pLuaState, currentScope, 1);
     lua_setfield(pLuaState, -2, "scope");
+    lua_pushlightuserdata(pLuaState, this);
+    lua_pushcclosure(pLuaState, currentMap, 1);
+    lua_setfield(pLuaState, -2, "map");
+    lua_pushlightuserdata(pLuaState, this);
+    lua_pushcclosure(pLuaState, handlerIsOff, 1);
+    lua_setfield(pLuaState, -2, "isOff");
     lua_getfield(pLuaState, -1, "features");
 
     for (const ModLuaApiFeature &feature : api.features)
@@ -830,6 +1038,41 @@ bool ModLuaSandbox::install(std::string &errorMessage)
     for (const std::string &name : api.library)
     {
         lua_getglobal(pLuaState, name.c_str());
+
+        if (name == "math")
+        {
+            // Gate the function itself so a local alias cached at registration cannot bypass the check.
+            lua_newtable(pLuaState);
+            lua_newtable(pLuaState);
+            lua_pushvalue(pLuaState, -3);
+            lua_setfield(pLuaState, -2, "__index");
+            lua_setmetatable(pLuaState, -2);
+            for (const char *function : {"random", "randomseed"})
+            {
+                lua_pushlightuserdata(pLuaState, this);
+                lua_getfield(pLuaState, -3, function);
+                lua_pushcclosure(pLuaState, [](lua_State *pState)
+                {
+                    const auto *pSandbox = static_cast<ModLuaSandbox *>(lua_touserdata(pState, lua_upvalueindex(1)));
+                    if (!pSandbox->m_frames.empty())
+                    {
+                        const Frame &frame = pSandbox->m_frames.back();
+                        if (frame.kind == FrameKind::Predicate || (frame.kind == FrameKind::Handler
+                            && pSandbox->m_records[frame.record].gameplayObserver))
+                        {
+                            return luaL_error(pState, "random draws are unavailable in this callback");
+                        }
+                    }
+                    const int count = lua_gettop(pState);
+                    lua_pushvalue(pState, lua_upvalueindex(2));
+                    lua_insert(pState, 1);
+                    lua_call(pState, count, LUA_MULTRET);
+                    return lua_gettop(pState);
+                }, 2);
+                lua_setfield(pLuaState, -2, function);
+            }
+            lua_remove(pLuaState, -2);
+        }
 
         if (lua_istable(pLuaState, -1))
         {
@@ -952,6 +1195,37 @@ size_t ModLuaSandbox::ownerIndex(const std::shared_ptr<const ModLuaOwner> &owner
     }
 
     lua_setfield(pLuaState, -2, owner->modId.c_str());
+    lua_pop(pLuaState, 1);
+    lua_getfield(pLuaState, -1, "settings");
+    lua_newtable(pLuaState);
+    for (const auto &[id, bounds] : owner->settings)
+    {
+        lua_newtable(pLuaState);
+        lua_pushinteger(pLuaState, bounds.first);
+        lua_setfield(pLuaState, -2, "initial");
+        lua_pushinteger(pLuaState, bounds.second);
+        lua_setfield(pLuaState, -2, "maximum");
+        lua_setfield(pLuaState, -2, id.c_str());
+    }
+    lua_setfield(pLuaState, -2, owner->modId.c_str());
+    lua_pop(pLuaState, 1);
+    lua_getfield(pLuaState, -1, "endings");
+    lua_newtable(pLuaState);
+    for (const std::string &id : owner->endings)
+    {
+        lua_pushboolean(pLuaState, true);
+        lua_setfield(pLuaState, -2, id.c_str());
+    }
+    lua_setfield(pLuaState, -2, owner->modId.c_str());
+    lua_pop(pLuaState, 1);
+    lua_getfield(pLuaState, -1, "replaces");
+    lua_newtable(pLuaState);
+    for (const auto &[event, superseded] : owner->replacedEvents)
+    {
+        lua_pushstring(pLuaState, superseded.c_str());
+        lua_setfield(pLuaState, -2, event.c_str());
+    }
+    lua_setfield(pLuaState, -2, owner->modId.c_str());
     lua_pop(pLuaState, 2);
     m_owners.push_back(std::move(record));
     return m_owners.size() - 1;
@@ -996,6 +1270,7 @@ bool ModLuaSandbox::runChunk(const ModLuaChunk &chunk, ScriptedEventScope scope,
     record.kind = FrameKind::TopLevel;
     record.scope = scope;
     record.ownMap = chunk.ownMap;
+    record.map = chunk.map;
     record.where = chunkName.substr(1);
     m_records.push_back(std::move(record));
     pushOwnedCall(pLuaState, -1, m_records.size() - 1);
@@ -1036,12 +1311,14 @@ void ModLuaSandbox::enterGameCode()
     pushFrame(FrameKind::Game, 0);
 }
 
-void ModLuaSandbox::leaveGameCode()
+bool ModLuaSandbox::leaveGameCode()
 {
+    const bool success = !m_frames.back().failed;
     popFrame();
+    return success;
 }
 
-void ModLuaSandbox::setHandlerEndedCheck(std::function<bool()> check)
+void ModLuaSandbox::setHandlerEndedCheck(std::function<bool(std::string_view message)> check)
 {
     m_handlerEndedCheck = std::move(check);
 }
@@ -1091,6 +1368,29 @@ int ModLuaSandbox::currentScope(lua_State *pLuaState)
     return 1;
 }
 
+int ModLuaSandbox::currentMap(lua_State *pLuaState)
+{
+    const ModLuaSandbox &sandbox = *static_cast<const ModLuaSandbox *>(lua_touserdata(pLuaState, lua_upvalueindex(1)));
+    const bool inMod = !sandbox.m_frames.empty() && sandbox.m_frames.back().kind != FrameKind::Game;
+    lua_pushstring(pLuaState, inMod ? sandbox.m_records[sandbox.m_frames.back().record].map.c_str() : "");
+    return 1;
+}
+
+int ModLuaSandbox::handlerIsOff(lua_State *pLuaState)
+{
+    const ModLuaSandbox &sandbox = *static_cast<const ModLuaSandbox *>(lua_touserdata(pLuaState, lua_upvalueindex(1)));
+    bool off = false;
+
+    // The record of pushOwnedCall's closure.
+    if (lua_tocfunction(pLuaState, 1) == ownedCall && lua_getupvalue(pLuaState, 1, 2) != nullptr)
+    {
+        off = sandbox.m_records[static_cast<size_t>(lua_tointeger(pLuaState, -1))].disabled;
+    }
+
+    lua_pushboolean(pLuaState, off);
+    return 1;
+}
+
 int ModLuaSandbox::messageHandler(lua_State *pLuaState)
 {
     const char *pMessage = lua_tostring(pLuaState, 1);
@@ -1132,6 +1432,10 @@ int ModLuaSandbox::ownedCall(lua_State *pLuaState)
 
     if (sandbox.m_records[record].disabled)
     {
+        if (!sandbox.m_frames.empty())
+        {
+            sandbox.m_frames.back().failed = true;
+        }
         return 0;
     }
 
@@ -1144,7 +1448,20 @@ int ModLuaSandbox::ownedCall(lua_State *pLuaState)
     const int status = lua_pcall(pLuaState, argumentCount, LUA_MULTRET, 1);
     sandbox.popFrame();
 
-    if (status == LUA_OK)
+    bool invalidAmount = false;
+    if (status == LUA_OK && sandbox.m_records[record].damageModifier)
+    {
+        const int count = lua_gettop(pLuaState) - 1;
+        invalidAmount = count > 1 || (count == 1 && !lua_isnil(pLuaState, -1)
+            && (!lua_isinteger(pLuaState, -1) || lua_tointeger(pLuaState, -1) < 0
+                || lua_tointeger(pLuaState, -1) > 10000000));
+        if (invalidAmount)
+        {
+            lua_pushliteral(pLuaState, "damage modifier must return nil or one integer from 0 to 10000000");
+        }
+    }
+
+    if (status == LUA_OK && !invalidAmount)
     {
         lua_remove(pLuaState, 1);
         return lua_gettop(pLuaState);
@@ -1158,8 +1475,10 @@ int ModLuaSandbox::ownedCall(lua_State *pLuaState)
     }
 
     // The top level fails its chunk; a shut chest ends the event as the game means it to.
+    const char *pError = lua_tostring(pLuaState, -1);
+
     if (sandbox.m_records[record].kind == FrameKind::TopLevel
-        || (sandbox.m_handlerEndedCheck && sandbox.m_handlerEndedCheck()))
+        || (sandbox.m_handlerEndedCheck && sandbox.m_handlerEndedCheck(pError != nullptr ? pError : "")))
     {
         return lua_error(pLuaState);
     }
@@ -1171,8 +1490,46 @@ int ModLuaSandbox::ownedCall(lua_State *pLuaState)
     }
 
     sandbox.m_records[record].disabled = true;
+    if (!sandbox.m_frames.empty())
+    {
+        sandbox.m_frames.back().failed = true;
+    }
     lua_settop(pLuaState, 0);
     return 0;
+}
+
+bool ModLuaSandbox::asksOwnEvent(lua_State *pLuaState, const CallRecord &caller, lua_Integer eventId) const
+{
+    const ModLuaOwner &owner = *m_owners[caller.owner].owner;
+
+    if (eventId <= 0 || eventId > 0xFFFF)
+    {
+        return false;
+    }
+
+    if (eventId == caller.replacedEvent || owner.owns("npc_topics", static_cast<uint32_t>(eventId)))
+    {
+        return true;
+    }
+
+    const int top = lua_gettop(pLuaState);
+    const std::string meta = caller.scope == ScriptedEventScope::Map ? "evt.meta.map." : "evt.meta.global.";
+    bool owned = false;
+
+    for (const char *pField : {"owners", "replaced"})
+    {
+        pushGlobalPath(pLuaState, meta + pField);
+
+        if (lua_istable(pLuaState, -1))
+        {
+            lua_rawgeti(pLuaState, -1, eventId);
+            owned = owned || (lua_type(pLuaState, -1) == LUA_TSTRING && owner.modId == lua_tostring(pLuaState, -1));
+        }
+
+        lua_settop(pLuaState, top);
+    }
+
+    return owned;
 }
 
 std::string ModLuaSandbox::checkCall(lua_State *pLuaState, const ModLuaApiEntry &entry)
@@ -1196,6 +1553,14 @@ std::string ModLuaSandbox::checkCall(lua_State *pLuaState, const ModLuaApiEntry 
             default: return true;
         }
     }();
+
+    if (caller.gameplayObserver && (entry.kind == ModLuaApiKind::Draw
+        || (entry.kind == ModLuaApiKind::Action && entry.name != "mod.set" && entry.name != "mod.mapSet"
+            && entry.name != "evt.SetQuestBit" && entry.name != "evt.ClearQuestBit"
+            && entry.name != "evt.StatusText" && entry.name != "evt.PlaySound")))
+    {
+        return entry.name + " is unavailable in a gameplay observer";
+    }
 
     if (!allowed)
     {
@@ -1251,6 +1616,23 @@ std::string ModLuaSandbox::checkCall(lua_State *pLuaState, const ModLuaApiEntry 
                     ? " (its own range, a required mod's, or one mod.yml writes_qbits names)"
                     : " (its own range or a required mod's)");
         }
+    }
+
+    // The answer runs that event at that step with its owner's rights.
+    if (entry.name == "evt.AskQuestion" || entry.name == "evt.AskChoiceWithAnswerSteps")
+    {
+        const lua_Integer eventId = lua_tointeger(pLuaState, 1);
+
+        if (!asksOwnEvent(pLuaState, caller, eventId))
+        {
+            return entry.name + ": event " + std::to_string(eventId) + " is not the mod's: the answer runs the "
+                "handler's own event again";
+        }
+    }
+
+    if (entry.name == "evt.TriggerActor" && lua_rawlen(pLuaState, 2) > TriggerMessageCap)
+    {
+        return entry.name + ": a message has at most " + std::to_string(TriggerMessageCap) + " bytes";
     }
 
     if (entry.name == "evt.MoveNPC" || entry.name == "evt.SetNPCGreeting")
@@ -1309,7 +1691,8 @@ std::string ModLuaSandbox::checkCall(lua_State *pLuaState, const ModLuaApiEntry 
         bool taken = false;
         const int top = lua_gettop(pLuaState);
 
-        if (lua_getglobal(pLuaState, "evt") == LUA_TTABLE
+        // __modapi.replaceEvent checks whose the event is.
+        if (entry.name != "mod.replaceEvent" && lua_getglobal(pLuaState, "evt") == LUA_TTABLE
             && lua_getfield(pLuaState, -1, entry.eventTable.c_str()) == LUA_TTABLE)
         {
             taken = lua_rawgeti(pLuaState, -1, eventId) != LUA_TNIL;
@@ -1320,7 +1703,8 @@ std::string ModLuaSandbox::checkCall(lua_State *pLuaState, const ModLuaApiEntry 
         if (taken)
         {
             return entry.name + ": event " + std::to_string(eventId) + " is already registered on this "
-                + (entry.eventTable == "map" ? "map" : "game") + "; use a free number";
+                + (entry.eventTable == "map" ? "map" : "game") + "; use a free number"
+                + (entry.name == "RegisterEvent" ? ", or mod.replaceEvent for one of the game's" : "");
         }
     }
 
@@ -1330,12 +1714,40 @@ std::string ModLuaSandbox::checkCall(lua_State *pLuaState, const ModLuaApiEntry 
         CallRecord record;
         record.owner = caller.owner;
         record.kind = entry.predicate ? FrameKind::Predicate : FrameKind::Handler;
+        record.damageModifier = entry.name == "mod.modify";
+        if (entry.name == "mod.on")
+        {
+            const std::string_view kind = lua_tostring(pLuaState, 1);
+            record.gameplayObserver = kind == "equipment_changed" || kind == "spell_cast"
+                || kind == "damage_applied" || kind == "event_completed";
+        }
         record.scope = caller.scope;
         record.ownMap = caller.ownMap;
+        record.map = caller.map;
+        record.replacedEvent = entry.name == "mod.replaceEvent"
+            ? static_cast<uint16_t>(lua_tointeger(pLuaState, entry.eventArgument)) : 0;
         record.where = definitionPlace(pLuaState, entry.handlerArgument);
         m_records.push_back(std::move(record));
         pushOwnedCall(pLuaState, entry.handlerArgument, m_records.size() - 1);
         lua_replace(pLuaState, entry.handlerArgument);
+    }
+
+    if (entry.name == "mod.original")
+    {
+        const uint16_t replacedEvent = m_records[frame.record].replacedEvent;
+
+        if (replacedEvent == 0)
+        {
+            return entry.name + " is for a handler mod.replaceEvent registered";
+        }
+
+        if (std::exchange(frame.ranOriginal, true))
+        {
+            return entry.name + " ran the event already: once each time the handler runs";
+        }
+
+        lua_settop(pLuaState, 0);
+        lua_pushinteger(pLuaState, replacedEvent);
     }
 
     if (entry.passesOwner)

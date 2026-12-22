@@ -18752,16 +18752,7 @@ private:
         if (const YAML::Node ownName = node["name"])
         {
             monster.displayName = ownName.Scalar();
-
-            for (const std::vector<std::string> &row : tables().uniqueNameRows)
-            {
-                if (row.size() >= 2 && cellNumber(row, 0) && lowerText(row[1]) == lowerText(monster.displayName))
-                {
-                    monster.uniqueNameIndex = *cellNumber(row, 0);
-                    monster.displayName = row[1];
-                    break;
-                }
-            }
+            monster.uniqueNameIndex = resolvePlacedMonsterName(tables().uniqueNameRows, monster.displayName);
 
             if (monster.uniqueNameIndex == 0)
             {

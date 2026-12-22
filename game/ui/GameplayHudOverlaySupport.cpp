@@ -416,7 +416,8 @@ void fillHirelingDetailOverlay(
         }
 
         GameplayUiController::CharacterDetailOverlayState::ActiveSpellLine line = {};
-        line.name = personalBuffName(context.spellTable(), party, hireling, buffIndex, *pBuff);
+        line.name =
+            Engine::localize(personalBuffName(context.spellTable(), party, hireling, buffIndex, *pBuff), "spell");
         line.duration =
             formatBuffDuration(party, pBuff->spellId, pBuff->remainingSeconds, formatCharacterDetailDuration);
         overlay.activeSpells.push_back(std::move(line));
