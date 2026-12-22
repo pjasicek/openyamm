@@ -240,3 +240,33 @@ in B/C, and outline stairs (shoulders to elbows and all arm layers). Limits are 
 girlb; exit code 1 when one is over. The sheet zooms into the biggest flagged places. A doll is shown to the user
 only after it passes and after zooming into the in-game capture of all five setups.
 Generic fixes, no boxes: `elbow_seam.py <row> <dir>` (from the table geometry), `fill_holes.py <dir>`.
+
+## girla in MM6's own style (accepted 2026-12-22)
+
+The user wanted MM6's original clothing on the dolls (`work/mm6_orig/`: the GOG `icons.lod` dolls, magenta backdrop),
+while outline, position and gaze stay the MMerge doll's (masks and armour art fit those). Portraits do not change.
+girla's scripts are in `girla_mm6/`, work in `work/girla_mm6/` (row 39).
+
+1. Outfit: `prompts/girla_mm6_v2.txt` on pose A with the MM6 doll and arm as images 2 and 3, seed 2, then
+   `prompts/backdrop_magenta.txt` and `fit_warp.py --rigid` onto the pose masks (`girla_mm6/masks.py`). Red velvet
+   skirt panels with studded leather strips, close-fitting forearms with leather strips, puffed upper arms. The hem
+   is straight: `girla_mm6/hem_cut.py` at pose-A row 925 (the legs' gap in the mask starts at 940), then
+   `prompts/hem_straight_girla.txt` 0.75 seed 2. Poses B and C from one Qwen pose (seeds that dropped the raised fist
+   were rejected); `poses.py cut ... --suffix _<v> --head-rows 0`.
+2. Head: the portrait's face pixel for pixel, the hair from the MM6 doll's own head (Qwen invented every face and hair
+   it was asked to draw). `girla_mm6/mm6_head_on.py work/mm6_orig/grlabod.png <in_poseA> <mask_A> <out> --eyes 404,128
+   --xknots 315,404,499.5` lays the MM6 head on pose A (scaled at the eyes, the hair stretched to fill the outline on
+   both sides), `prompts/mm6head_girla.txt` denoise 0.6 seed 1 repaints it, rows above 330 are blended into pose A and
+   cut again. Then `girla_mm6/portrait_head.py <cut body> girla01.png <out> --scale 0.575 --drop 9.3 --shift-x 4.67
+   --face-only --over <installed body>`: 0.575 is about 7.5 head heights; the MMerge eye middle is 4.7 px left of the
+   outline's head middle (its head is turned), the frontal face sits over the neck.
+3. Hands: where a repaint shrank or smeared a hand, `girla_mm6/hand_from.py <layer> <earlier layer> <out> --from-row Y
+   --alpha` takes the hand below the cuff from the doll of `c0a6debb37` (same outline), colour-matched (lho row 100,
+   rhd 84, lhd and lhu 88). The hip ghost in B/C: `prompts/hip_girla_mm6.txt` through `girla_mm6/hip_in.py` and
+   `pose_repaint.py 39 <dir> B <qwen> --box 160,290,300,470 --write 200,370,270,440 --only bod`.
+4. The standing leg read as too thin ("normally drawn from the front"): its outer half was nearly backdrop-dark.
+   `girla_mm6/leg_lift.py` lights it across its silhouette, `prompts/leg_front_girla.txt` 0.55 seed 4 repaints it
+   (`pose_repaint.py ... A --box 120,360,270,710 --write 186,414,264,664 --only bod`), `girla_mm6/kneecap.py --at
+   221.5,510 --size 6.5 --gain 1.0` models a front-facing kneecap (Qwen always drew the knee in profile). Slimming the
+   other leg instead was rejected.
+5. `underlap.py`, `fill_holes.py --row 39`, `soft_edge.py`, `check_doll.py` green, `all_poses.sh 39 <out.png>`.
