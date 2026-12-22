@@ -205,7 +205,10 @@ tipping away from under one, stops nothing:
 - `hold` (levers): a step that would put a face into a body is withheld (the mechanism's `timeSinceTriggeredMs` and
   distance go back to the previous step; it stays opening or closing) and retried next step.
 - `reverse` (MM9 `ReopenOnContact`: the doors and hatches): a closing door that meets a body opens again (and its
-  auto-close starts over); an opening door holds. A door never passes through the party or a monster. A sliding
+  auto-close starts over); an opening door holds. A door never passes through the party. Monsters stop it too, but not
+  a swinging door they can open (`ai_open`) while it opens: a one-way leaf swinging toward the monster that opened it
+  waited for the monster and the monster for the leaf, for good (Drangheim Prison's patrol, 2026-12-22;
+  `indoorOpeningLeafPassesActors`; MM9's opening doors test no bodies). A sliding
   leaf's face that moves within 60° of its own plane (a gate rising from its floor slot or falling from the ceiling)
   leads with its edge, so it counts on either side: a body standing on the leaf's line, between its two faces, stops
   it too (`indoorMoverFaceBlocksBody` with the slide direction; rotating movers keep the side test alone).

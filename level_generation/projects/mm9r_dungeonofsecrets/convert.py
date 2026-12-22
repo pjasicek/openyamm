@@ -57,7 +57,13 @@ CHADWICK_ROW = 367                  # Peasant Human2 MaleA A: MM9's CommonerHuma
 # 246 rewarded (RUDE), 247 the reward's experience given (:OnRude).
 # Deviation (the user, 2026-11-22): the trial is passed by reaching the exit gate, which opens from the course's side,
 # whatever traps went off on the way (MM9 asks for a clean run; its head-height triggers are dodged by crouching, which
-# the engine does not have). The gate's "done" gives 245 and clears the trap mark (244), so Chadwick pays out.
+# the engine does not have). "done" gives 245 and clears the trap mark (244), so Chadwick pays out.
+# MM9 sends "done" when the exit gate has finished opening, 1.4 s after the party came up to it. A fast party (Fleet
+# Foot) is out before that, its exit shuts the gate and "done" never went; a gate that already stood open sent nothing
+# either. So the line before the gate sends it, for a party that has been in the octagon since it took the trial
+# (COURSE_ROOM_LT: the room between axe doors 4 and 5, x0, x1, z0, z1). Every way to the exit leads through it; from the
+# exit gate it lies behind the whole gauntlet, so walking in through an open gate and out again passes nobody. A
+# room, not the axe doors' clicks: a door left open or opened by somebody else says nothing about where the party went.
 KEY_TRIAL, KEY_TRAPPED, KEY_CLEAN, KEY_REWARDED, KEY_PAID = 243, 244, 245, 246, 247
 REWARD_EXPERIENCE = 10000
 
@@ -66,6 +72,13 @@ REWARD_EXPERIENCE = 10000
 CLICKABLE = ([f"axe_door_{k}" for k in ("01", "02", "03", "04", "05", "06", "08", "09", "10")]
              + [f"timer_lever_{k}" for k in ("01", "02", "03", "03a", "04", "05", "06", "08", "09", "10")]
              + [f"fake_lever_{k}" for k in range(1, 22)] + ["entrance_button", "water_grate"])
+COURSE_ROOM_LT = (-1000, -380, -515, 350)
+EXIT_TRIGGER, EXIT_GATE = "exit gate open trigger", "exit gate"
+EXIT_REACH = 1600                   # native: the longest step of the party's path the exit line is tested against (below)
+# MM9's strip across the hub before the entrance gate shuts the gate and lifts the button at every touch. The button can
+# be clicked from the hub over the railing here, and the strip then shut the gate in front of whoever had just opened
+# it: it works on the way out only (its touch is polled as the way from the gate's side of the box to the hub's).
+WAY_OUT_TRIGGER = "entrance gate close trigger1"
 # Perception hints in front of what they mark take its click (Training Hall lesson).
 HINT_TARGET = {"PerceptionBrush0": "timer_lever_10", "PerceptionBrush1": "timer_lever_09",
                "PerceptionBrush2": "timer_lever_08", "PerceptionBrush3": "timer_lever_01",
@@ -446,8 +459,8 @@ class DungeonOfSecrets(dungeon.Hooks):
         script = lua.Script(build, "Dungeon of Secrets")
         script.door = {name.replace(" ", "_"): door for name, door in script.door.items()}
         script.lines[4] = "local DOORS = {" + ", ".join(f"{k} = {v}" for k, v in sorted(script.door.items())) + "}"
-        source = build.source
-        rules = build.project.overrides["models"]
+        source, project = build.source, build.project
+        rules = project.overrides["models"]
         groups = {g: ids for g, ids in script.groups.items()}
         # Door groups: DAT model -> group, and each group's MM9 door data (from its first model).
         model_group, door_lines = {}, []
@@ -471,6 +484,8 @@ class DungeonOfSecrets(dungeon.Hooks):
             closing = float(p.get("ClosingSpeed", speed) or speed)
             on_open = messages(p, "OpenTriggerTarget", "OpenTrigger", 0, 3)
             on_close = messages(p, "CloseTriggerTarget", "CloseTrigger", 0, 3)
+            if model == EXIT_GATE:      # sent by the line before the gate (KEY_* comment)
+                on_open.remove((CHADWICK, "done"))
             double = model_group.get(str(p.get("DoubleDoorName") or ""))
             door_lines.append(
                 f"    {group} = {{ids = {{{', '.join(map(str, groups[group]))}}}, open = {travel / speed:.3f}, "
@@ -489,10 +504,20 @@ class DungeonOfSecrets(dungeon.Hooks):
                 box = self.boxes.get(name)
                 count = int(round(as_float(p.get("ActivationCount"))))
                 msgs = messages(p, "TargetName", "MessageName", 1, 10)
+                if name == EXIT_TRIGGER:
+                    # It tells Chadwick, never switches itself off (an open gate ignores "open"), and reaches up to the
+                    # gate: in turn-based mode the poll sees the party once a turn, beyond MM9's 4 LT line.
+                    msgs.remove((EXIT_TRIGGER, "off"))
+                    msgs.append((CHADWICK, "done"))
+                    gate = np.array([project.native(np.asarray(q, float)) for q in source.models[EXIT_GATE].points])
+                    box = [box[0], [int(round(gate[:, 0].min())), *box[1][1:]]]
+                way_out = ", wayOut = true" if name == WAY_OUT_TRIGGER else ""
+                # A fast party's turn (one poll) can carry it from the gauntlet through an open gate into the hub.
+                way_out += f", reach = {EXIT_REACH}" if name == EXIT_TRIGGER else ""
                 trigger_lines.append(
                     f"    [{lua_str(name)}] = {{box = {lua_box(box) if box else 'nil'}, "
                     f"on = {'true' if p.get('StartOn', 1) else 'false'}, "
-                    f"touch = {'true' if p.get('PlayerTriggerable', 1) and box else 'false'}, "
+                    f"touch = {'true' if p.get('PlayerTriggerable', 1) and box else 'false'}{way_out}, "
                     f"delay = {float(p.get('SendDelay', 0) or 0):.2f}, count = {count}, "
                     f"msgs = {{{', '.join('{' + lua_str(t) + ', ' + lua_str(m) + '}' for t, m in msgs)}}}}},")
             elif o["class"] == "Shooter":
@@ -526,6 +551,7 @@ class DungeonOfSecrets(dungeon.Hooks):
         hint_lines = [f"    {{cog = {cog}, need = {self.hint_difficulty[cog]}}},"
                       for cog in sorted(self.hint_difficulty)]
 
+        x0, x1, z0, z1 = COURSE_ROOM_LT
         lines = [
             "local function key(n) return (string.gsub(n, \"[^%w]\", \"_\")) end   -- a DAT name as a map variable name",
             "local function hurt(amount) evt.DamagePlayer(Players.All, const.Damage.Physical, amount) end",
@@ -541,6 +567,8 @@ class DungeonOfSecrets(dungeon.Hooks):
             "local TOUCH = {", *touch_lines, "}",
             "local HINTS = {", *hint_lines, "}",
             f"local TUNNEL = {lua_box(self.tunnel)}",
+            "local COURSE_ROOM = " + lua_box(native_box(project, [x0, -100, z0], [x1, 700, z1]))
+            + "   -- the octagon, between axe doors 4 and 5",
             f"local SURFACE_WEST, SURFACE_EAST = {lua.point(self.surface['west'])}, {lua.point(self.surface['east'])}",
             "",
             "-- A scheduler on the poll (MM9's delays): after(seconds, fn). The poll re-arms itself every 0.1 s and",
@@ -621,13 +649,19 @@ class DungeonOfSecrets(dungeon.Hooks):
             "",
             "-- Chadwick (NPC417.scr): DoTrap (key " + str(KEY_TRAPPED) + " while the trial runs, key " + str(KEY_TRIAL)
             + "), RemoveTrap (the entrance button:",
-            "-- the trap mark goes), done (the exit gate: key " + str(KEY_CLEAN) + " and the quest sound, the trap mark cleared:",
-            "-- reaching the end passes the trial whatever went off on the way; the user's decision, 2026-11-22).",
+            "-- the trap mark goes), done (the line before the exit gate, the course run: key " + str(KEY_CLEAN) + " and the",
+            "-- quest sound, the trap mark cleared: reaching the end passes the trial whatever went off on the way, the user's",
+            "-- decision, 2026-11-22; a trap after that marks nothing).",
             "local function chadwick(msg)",
             f"    if MM9.hasKey({KEY_TRIAL}) == 0 then return end",
-            f"    if msg == \"dotrap\" then set(\"Trap\", 1) set(\"Traps\", var(\"Traps\") + 1) MM9.giveKey({KEY_TRAPPED})",
+            "    if msg == \"dotrap\" then",
+            "        set(\"Trap\", 1)",
+            "        set(\"Traps\", var(\"Traps\") + 1)",
+            f"        if MM9.hasKey({KEY_CLEAN}) == 0 then MM9.giveKey({KEY_TRAPPED}) end",
             f"    elseif msg == \"removetrap\" then set(\"Trap\", 0) MM9.takeKey({KEY_TRAPPED})",
-            f"    elseif msg == \"done\" then set(\"Trap\", 0) MM9.takeKey({KEY_TRAPPED}) MM9.giveKey({KEY_CLEAN})",
+            f"    elseif msg == \"done\" and var(\"CourseRun\") == 1 then",
+            "        set(\"CourseRun\", 0)",
+            f"        set(\"Trap\", 0) MM9.takeKey({KEY_TRAPPED}) MM9.giveKey({KEY_CLEAN})",
             "        MM9.playSound(\"sounds/events/quest.wav\")",
             "    end",
             "end",
@@ -737,6 +771,16 @@ class DungeonOfSecrets(dungeon.Hooks):
             "end",
             "local sunk = false",
             "local last, inside = nil, {}   -- a touch fires when the party comes into a box (MM9 touches while it moves)",
+            "-- A wayOut trigger (the strip across the hub before the entrance gate) fires when the party has come from the",
+            "-- gate's side of its box out to the hub's: on the way in it would shut the gate a click over the railing opened.",
+            "local cameFromGate = {}",
+            "local function wentOut(name, b, x, y)",
+            f"    if x < b[1][1] - {PARTY_RADIUS} or x > b[2][1] + {PARTY_RADIUS} then return false end",
+            f"    if y > b[2][2] + {PARTY_RADIUS} then cameFromGate[name] = true end",
+            f"    if y > b[1][2] - {PARTY_RADIUS} or not cameFromGate[name] then return false end",
+            "    cameFromGate[name] = nil",
+            "    return true",
+            "end",
             f"handlers[{T_POLL}] = function()",
             f"    evt.StartTimer({T_POLL}, seconds(0.1))",
             "    tick = tick + 1",
@@ -744,13 +788,20 @@ class DungeonOfSecrets(dungeon.Hooks):
             "    set(\"Clock10\", math.floor(clock * 10))",
             "    local x, y, z = evt.GetPartyPosition()",
             "    local px, py, pz = x, y, z",
-            "    if last ~= nil and math.abs(last[1] - x) + math.abs(last[2] - y) + math.abs(last[3] - z) < 600 then",
-            "        px, py, pz = last[1], last[2], last[3]",
-            "    end",
+            "    local from = last or {x, y, z}",
+            "    local step = math.abs(from[1] - x) + math.abs(from[2] - y) + math.abs(from[3] - z)",
+            "    if step < 600 then px, py, pz = from[1], from[2], from[3] end   -- longer: the party was moved",
             "    last = {x, y, z}",
+            "    if x > COURSE_ROOM[1][1] and x < COURSE_ROOM[2][1] and y > COURSE_ROOM[1][2] and y < COURSE_ROOM[2][2]",
+            f"            and MM9.hasKey({KEY_TRIAL}) == 1 then set(\"CourseRun\", 1) end",
             "    for name, t in pairs(TRIGGER) do",
-            "        if t.touch then",
+            "        if t.wayOut then",
+            "            if wentOut(name, t.box, x, y) then fireTrigger(name, true) end",
+            "        elseif t.touch then",
             "            local now = crosses(t.box, px, py, pz, x, y, z)",
+            "            if t.reach ~= nil and step < t.reach then",
+            "                now = crosses(t.box, from[1], from[2], from[3], x, y, z)",
+            "            end",
             "            if now and not inside[name] then fireTrigger(name, true) end",
             "            inside[name] = now",
             "        end",
@@ -791,17 +842,26 @@ class DungeonOfSecrets(dungeon.Hooks):
             "    if clock >= nextHints then nextHints = clock + 3 showHints() end",
             "end",
             "",
-            "-- Map load: the doors' DAT locks once; doors caught moving by a save end where they were going; NPC417.scr :Init",
-            f"-- (a fresh trial on every visit: keys {KEY_TRIAL} and {KEY_TRAPPED} go); the hints; the poll.",
+            "-- Map load: a fresh course and a fresh trial on every visit (NPC417.scr :Init: keys "
+            f"{KEY_TRIAL} and {KEY_TRAPPED} go).",
+            "-- Every door, lock and trigger goes back to the DAT's start, whatever moved or waited when the party left (a",
+            "-- message still to be sent went with the map: a button down before its shut gate, a trap left on); then the",
+            "-- hints and the poll.",
             f"handlers[{EV_LOAD}] = function()",
-            "    if var(\"Loaded\") == 0 then",
-            "        set(\"Loaded\", 1)",
-            "        for g, d in pairs(DOOR) do if d.locked then set(\"L\" .. g, 1) end end",
+            "    set(\"Loaded\", 1)",
+            "    for g, d in pairs(DOOR) do",
+            "        if state(g) ~= 0 then",
+            "            for _, id in ipairs(d.ids) do evt.SetDoorState(id, DoorAction.Close) end",
+            "            set(\"S\" .. g, 0)",
+            "        end",
+            "        set(\"L\" .. g, d.locked and 1 or 0)",
             "    end",
-            "    for g, _ in pairs(DOOR) do",
-            "        if state(g) == 1 then set(\"S\" .. g, 2) elseif state(g) == 3 then set(\"S\" .. g, 0) end",
-            "        if state(g) == 2 and not DOOR[g].sticky and not locked(g) then doorClose(g) end",
+            "    for name, _ in pairs(TRIGGER) do set(\"T\" .. key(name), 0) end",
+            "    for name, _ in pairs(DAMAGE) do if var(\"D\" .. key(name)) == 1 then set(\"D\" .. key(name), 2) end end",
+            "    for name, kind in pairs(KIND) do",
+            "        if kind == \"saw\" and var(\"Saw\" .. key(name)) == 1 then send(name, \"off\") end",
             "    end",
+            "    set(\"CourseRun\", 0)",
             f"    MM9.takeKey({KEY_TRIAL})",
             f"    MM9.takeKey({KEY_TRAPPED})",
             "    set(\"Trap\", 0)",

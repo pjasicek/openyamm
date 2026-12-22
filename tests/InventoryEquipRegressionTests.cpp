@@ -320,26 +320,56 @@ TEST_CASE("inventory item use learns composite skills atomically")
     CHECK(pTargetMember->hasSkill("Dagger"));
 }
 
-TEST_CASE("inventory item use rejects an ineligible composite skill without partial mutation")
+// Before OY-1095 a book was refused whole when the reader knew one of its skills or his class cannot learn one, so
+// he could never read it for the others.
+TEST_CASE("a book of several skills teaches the ones the reader lacks and may learn")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
     OpenYAMM::Game::Party party = makeRegressionParty(gameData);
-    OpenYAMM::Game::ItemTable itemTable = makeSkillLearningItemTable("Sword|DarkMagic");
-    party.setItemTable(&itemTable);
     OpenYAMM::Game::Character *pTargetMember = party.member(0);
     REQUIRE(pTargetMember != nullptr);
-    pTargetMember->skills.erase("Sword");
-    pTargetMember->skills.erase("DarkMagic");
-
     OpenYAMM::Game::InventoryItem skillBook = {};
     skillBook.objectDescriptionId = 10000;
-    const OpenYAMM::Game::InventoryItemUseResult result =
-        OpenYAMM::Game::InventoryItemUseRuntime::useItemOnMember(party, 0, skillBook, itemTable, nullptr);
 
-    REQUIRE(result.handled);
-    CHECK_FALSE(result.consumed);
-    CHECK_FALSE(pTargetMember->hasSkill("Sword"));
+    const auto read =
+        [&](const std::string &skills)
+        {
+            const OpenYAMM::Game::ItemTable itemTable = makeSkillLearningItemTable(skills);
+            return OpenYAMM::Game::InventoryItemUseRuntime::useItemOnMember(party, 0, skillBook, itemTable, nullptr);
+        };
+
+    // A known skill keeps its level and mastery; the other is learned.
+    pTargetMember->skills.erase("Sword");
+    pTargetMember->skills["Dagger"] = {"Dagger", 7, OpenYAMM::Game::SkillMastery::Expert};
+    const OpenYAMM::Game::InventoryItemUseResult partlyKnown = read("Sword|Dagger");
+    REQUIRE(partlyKnown.handled);
+    CHECK(partlyKnown.consumed);
+    CHECK_FALSE(partlyKnown.alreadyKnown);
+    CHECK((partlyKnown.learnedSkills == std::vector<std::string>{"Sword"}));
+    CHECK(pTargetMember->hasSkill("Sword"));
+    CHECK_EQ(pTargetMember->skills["Dagger"].level, 7);
+    CHECK(pTargetMember->skills["Dagger"].mastery == OpenYAMM::Game::SkillMastery::Expert);
+
+    // Nothing left to learn: refused, and the book stays.
+    const OpenYAMM::Game::InventoryItemUseResult allKnown = read("Sword|Dagger");
+    CHECK(allKnown.handled);
+    CHECK_FALSE(allKnown.consumed);
+    CHECK(allKnown.alreadyKnown);
+
+    // A skill the class cannot learn is left out, not a reason to refuse the others.
+    pTargetMember->skills.erase("Sword");
+    pTargetMember->skills.erase("DarkMagic");
+    REQUIRE_FALSE(party.canMemberLearnSkill(0, "DarkMagic"));
+    const OpenYAMM::Game::InventoryItemUseResult partlyBarred = read("Sword|DarkMagic");
+    CHECK(partlyBarred.consumed);
+    CHECK((partlyBarred.learnedSkills == std::vector<std::string>{"Sword"}));
     CHECK_FALSE(pTargetMember->hasSkill("DarkMagic"));
+
+    // The rest is known or barred, or all of it is barred: refused.
+    CHECK_FALSE(read("Sword|DarkMagic").consumed);
+    const OpenYAMM::Game::InventoryItemUseResult barred = read("DarkMagic");
+    CHECK_FALSE(barred.consumed);
+    CHECK_FALSE(barred.alreadyKnown);
 }
 
 TEST_CASE("inventory item use spellbook fails when the spell is already known")

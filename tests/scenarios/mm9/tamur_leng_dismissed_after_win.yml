@@ -1,0 +1,33 @@
+# OY-952 (2026-12-22): once Njam is imprisoned (key 109, the last quest) Tamur Leng can be sent off from his own talk, as
+# a paid hireling can; MM9's NPC309.rude had no such row, and he stayed for good. Not before: the quest needs him. His
+# key 190 is Frosgard City's "reward given" and stays, so the map neither pays nor brings him again. The row is read from
+# the dialogue file, so it is there in saves made after the last quest too.
+id: mm9.tamur_leng_dismissed_after_win
+title: "MM9: Tamur Leng can be dismissed after the last quest, not before, and does not come back"
+world: mm9
+mode: faithful
+tags: [mm9]
+steps:
+  - load_map: {map: frosgardcity.blv}
+  - setup_shortcut: {kind: immortal}
+  - setup_shortcut: {kind: set_qbit, id: 90377, value: true}
+  - setup_shortcut: {kind: set_qbit, id: 90106, value: true}
+  - setup_shortcut: {kind: set_qbit, id: 90107, value: true}
+  - setup_shortcut: {kind: set_qbit, id: 90108, value: true}
+  - console: {line: hireling add 309}
+  - assert: {qbit_set: [90190]}
+
+  # Before the last quest: no dismissal.
+  - console: {line: hireling talk 309}
+  - assert: {dialog: {active: true, source_id: 309, action_label_present: "Sorry to bother you.", action_label_absent: "We no longer need your services."}}
+  - select_topic: {match_label: "Sorry to bother you."}
+  - select_topic: {match_label: "Goodbye."}
+  - advance_runtime: {seconds: 0.5}
+
+  # After it: he leaves, his quest key stays.
+  - setup_shortcut: {kind: set_qbit, id: 90109, value: true}
+  - console: {line: hireling talk 309}
+  - select_topic: {match_label: "We no longer need your services."}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}, qbit_set: [90109, 90190]}
+  - console: {line: hireling list, expect_contains: "With the party: Table:"}

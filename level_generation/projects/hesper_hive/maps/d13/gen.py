@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import plan as P  # noqa: E402  (the plan's numbers: rooms, links)
+import pools  # noqa: E402
 from common import hive_button, button_light  # noqa: E402
 from common import ROOM_AMBIENT, opening_finishes, exit_frame, ngon, rect, surf, dump, q  # noqa: E402
 from kit import (CHITIN, GIRDER, CALM, FLESH, SKIN, BONE, HORN, BASALT, DRESSED, FLOOR, OBSIDIAN, CRUST,  # noqa
@@ -38,10 +39,7 @@ THRONE = (-300, 0)                     # the Hierarch's throne on the dais, faci
 ORB = (256, 0)                         # the reactor
 CAGE_R = 320
 BALCONY_SILL, BALCONY_HEIGHT, BALCONY_HALF = 128, 320, 256   # the eight balconies over the atrium (512 wide)
-# Liquid floors (absolute z) the burn timer checks the party's feet against, per liquid.
-ICHOR_FLOORS = (-1568, -800, -32)
-BILE_FLOORS = (-800,)
-TAR_FLOORS = (-1568,)
+ICHOR_FLOOR = -1568                    # the atrium's ichor pits (absolute z)
 
 
 def descriptor_id(name):
@@ -243,7 +241,7 @@ def room_extras(by):
     # The dais is a platform (a raised level with blocks on it failed the Studio's region cut beside the pits).
     at['platforms'] = [{'id': 'platform:dais', 'outline': [list(p) for p in P.DAIS], 'rise': 64, 'surface': CHITIN,
                         'top_surface': OBSIDIAN}]
-    at['levels'] = [{'id': f'level:pit_{k + 1}', 'outline': o, 'floor': ICHOR_FLOORS[0], 'surface': ICHOR,
+    at['levels'] = [{'id': f'level:pit_{k + 1}', 'outline': o, 'floor': ICHOR_FLOOR, 'surface': ICHOR,
                       'edge': DRESSED} for k, o in enumerate(pit_quadrants())]
     at['ceiling_levels'] = [{'outline': ngon((420, 420), 384, 8), 'ceiling': 1664, 'surface': SKY,
                              'notes': 'The tear in the shell: the eclipsed sky.'}]
@@ -1074,12 +1072,9 @@ def objects(rs):
 
 # ---------------------------------------------------------------------------------------------------------- wiring
 
-def liquid_timer(var, floors, kind, amount):
-    checks = ' or '.join(f'math.abs(z - ({f})) <= 12' for f in floors)
-    return {'id': f'evt:{var}', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'condition': {'map_var': var},
-            'effects': [{'lua': 'local _, _, z = evt.GetPartyPosition()\n'
-                                f'if not ({checks}) then SetValue(MapVar("{var}"), 0) return end\n'
-                                f'evt.DamagePlayer(Players.All, const.Damage.{kind}, {amount})'}]}
+def liquid_timer(var, levels, kind, amount, text):
+    return {'id': f'evt:{var}', 'preset': 'script', 'trigger': 'timer', 'every': 2,
+            'effects': [pools.guard(rooms()['rooms'], levels, var, text), {'damage': {'amount': amount, 'kind': kind}}]}
 
 
 def wiring(casks, chests, conduit_lights):
@@ -1175,17 +1170,17 @@ def wiring(casks, chests, conduit_lights):
         {'id': 'evt:hammer', 'preset': 'script', 'trigger': 'timer', 'every': 5, 'opens': ['mover:hammer'],
          'effects': [{'set': {'var': {'map_var': 'hammer'}, 'value': 1}}],
          'notes': 'The Bio-forge hammer\'s idle stroke (it returns by itself).'},
-        # Liquids: on stepping into one the burn starts; the timer ends it once the party's feet leave its level.
+        # Liquids burn while the party's feet are on their floor (pools.py); the step events only say the line at once.
         {'id': 'evt:ichor_on', 'preset': 'script', 'trigger': 'step', 'source': ichor_levels[0],
          'sources': ichor_levels[1:], 'effects': [{'set': {'var': {'map_var': 'in_ichor'}, 'value': 1}},
                                                   {'text': 'The ichor burns!'}]},
-        liquid_timer('in_ichor', ICHOR_FLOORS, 'Fire', 10),
+        liquid_timer('in_ichor', ichor_levels, 'fire', 10, 'The ichor burns!'),
         {'id': 'evt:bile_on', 'preset': 'script', 'trigger': 'step', 'source': 'level:bile',
          'effects': [{'set': {'var': {'map_var': 'in_bile'}, 'value': 1}}, {'text': 'The bile eats at you!'}]},
-        liquid_timer('in_bile', BILE_FLOORS, 'Body', 10),
+        liquid_timer('in_bile', ['level:bile'], 'body', 10, 'The bile eats at you!'),
         {'id': 'evt:tar_on', 'preset': 'script', 'trigger': 'step', 'source': 'level:tar',
          'effects': [{'set': {'var': {'map_var': 'in_tar'}, 'value': 1}}, {'text': 'The tar drags at you and burns!'}]},
-        liquid_timer('in_tar', TAR_FLOORS, 'Body', 12),
+        liquid_timer('in_tar', ['level:tar'], 'body', 12, 'The tar drags at you and burns!'),
         {'id': 'evt:black_pool', 'preset': 'script', 'source': 'deco:x_pool_black',
          'effects': [{'lua': f"Hesper.drinkFont('black_pool', {cog('deco:x_pool_black')}, 2, {BROOD_GROUP})"}],
          'notes': 'K10 hook: Hive Sight for 2 hours and a brood wave of 6-8 (slot 2), once a day.'},

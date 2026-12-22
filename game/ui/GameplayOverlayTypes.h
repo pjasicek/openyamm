@@ -341,7 +341,9 @@ enum class GameplayDialoguePointerTargetType
     // Cancel of the popup that offers to reset a cleared dungeon (transitionResetPopupOpen).
     ResetPopupCancel,
     // A scroll button of the MM9 conversation bar: index 0 up, 1 down.
-    Mm9TalkScroll
+    Mm9TalkScroll,
+    // The "Next" row of a topic list longer than the panel: index is the action it selects, whose page then shows.
+    NextTopicPage
 };
 
 struct GameplayDialoguePointerTarget

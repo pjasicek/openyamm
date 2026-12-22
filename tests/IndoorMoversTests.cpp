@@ -1,6 +1,7 @@
 #include "doctest/doctest.h"
 
 #include "game/FaceEnums.h"
+#include "game/events/EvtEnums.h"
 #include "game/indoor/IndoorBakedLighting.h"
 #include "game/indoor/IndoorGeometryUtils.h"
 #include "game/indoor/IndoorMovementController.h"
@@ -360,6 +361,30 @@ TEST_CASE("mover bodies: a thin sliding leaf stops on a body standing on its lin
     CHECK_FALSE(indoorMoverFaceBlocksBody(
         beside, reversed(wallPolygon(20.0f)), reversed(wallPolygon(0.0f)), {0.0f, -1.0f, 0.0f}));
     CHECK(indoorMoverFaceBlocksBody(beside, wallPolygon(20.0f), wallPolygon(0.0f), {0.0f, -1.0f, 0.0f}));
+}
+
+TEST_CASE("mover bodies: a leaf monsters open does not wait for them while it opens")
+{
+    // Door 7 opens door 7 and its partner 8 (scene `ai_open`); door 9 is opened by the party alone.
+    IndoorMapData map;
+    map.aiDoors = {IndoorAiDoor{7, {7, 8}, 1.0f}};
+    IndoorMoverDefinition leaf = leafMover();
+    const uint16_t opening = static_cast<uint16_t>(EvtMechanismState::Opening);
+    const uint16_t closing = static_cast<uint16_t>(EvtMechanismState::Closing);
+
+    CHECK(indoorOpeningLeafPassesActors(map, leaf, opening));
+    CHECK_FALSE(indoorOpeningLeafPassesActors(map, leaf, closing));
+
+    leaf.doorId = 8;
+    CHECK(indoorOpeningLeafPassesActors(map, leaf, opening));
+
+    leaf.doorId = 9;
+    CHECK_FALSE(indoorOpeningLeafPassesActors(map, leaf, opening));
+
+    // A sliding door never swings at its opener.
+    leaf.doorId = 7;
+    leaf.rotation.reset();
+    CHECK_FALSE(indoorOpeningLeafPassesActors(map, leaf, opening));
 }
 
 TEST_CASE("rotating mover: its faces sample the stored pose's lightmap in any pose")

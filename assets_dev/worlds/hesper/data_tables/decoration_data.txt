@@ -20,8 +20,8 @@ Decoration Data			Descriptor							Comments	Map aliases
 3017	hh_ward_cage	Ward Heart rib cage	0	0	560	0	0	0	0	0	0	25017	level_generation/props/hh_kit_claude/binding.yml	
 3018	hh_ward_heart	Ward Heart	0	36	128	0	0	0	0	0	0	25018	level_generation/props/hh_kit_claude/binding.yml	
 3019	hh_weapon_locker	Ancient weapon locker	0	0	280	0	0	0	0	0	0	25019	level_generation/props/hh_kit_claude/binding.yml	
-3020	hh_hot_scoria	Hot scoria	0	0	176	970	255	90	24	0	EmitFire	25020	level_generation/props/hh_kit_claude/binding.yml	
-3021	hh_basalt_talus	Fractured basalt	0	0	304	0	0	0	0	0	0	25021	level_generation/props/hh_kit_claude/binding.yml	
+3020	hh_hot_scoria	Hot scoria	0	115	176	970	255	90	24	0	EmitFire	25020	level_generation/props/hh_kit_claude/binding.yml	
+3021	hh_basalt_talus	Fractured basalt	0	220	304	0	0	0	0	0	0	25021	level_generation/props/hh_kit_claude/binding.yml	
 3022	hh_glassfall_scoria	Glassfall fissure	0	0	176	2500	255	90	24	0	EmitFire	25022	level_generation/props/hh_kit_claude/binding.yml	
 3023	hh_breach_cache	Breach Cache	0	50	96	0	0	0	0	0	0	25023	level_generation/props/hh_kit_claude/binding.yml	
 3024	hh_brood_tent	Brood tent	0	0	480	260	255	120	40	0	0	25024	level_generation/props/hh_kit2_claude/binding.yml	
@@ -109,7 +109,7 @@ Decoration Data			Descriptor							Comments	Map aliases
 3107	hh_vdl_tusk_176	Ivory tusk	0	0	176	0	0	0	0	0	0	25107	level_generation/props/hh_dungeon_vdl/binding.yml	
 3108	hh_vdl_tusk_256	Ivory tusk	0	0	256	0	0	0	0	0	0	25108	level_generation/props/hh_dungeon_vdl/binding.yml	
 3112	hh_vdl_glow_sac	Glowing egg sac	0	0	120	0	0	0	0	0	0	25112	level_generation/props/hh_dungeon_vdl/binding.yml	
-3113	hh_vdl_horn_720	Bone	0	0	720	0	0	0	0	0	0	25113	level_generation/props/hh_dungeon_vdl/binding.yml	
+3113	hh_vdl_horn_720	Bone	0	54	720	0	0	0	0	0	0	25113	level_generation/props/hh_dungeon_vdl/binding.yml	
 3114	hh_vdl_rib40_296	Bone rib	0	0	296	0	0	0	0	0	0	25114	level_generation/props/hh_dungeon_vdl/binding.yml	
 3115	hh_vdl_rib40_472	Bone rib	0	0	472	0	0	0	0	0	0	25115	level_generation/props/hh_dungeon_vdl/binding.yml	
 3116	hh_vdl_rib40_536	Bone rib	0	0	536	0	0	0	0	0	0	25116	level_generation/props/hh_dungeon_vdl/binding.yml	
@@ -117,8 +117,8 @@ Decoration Data			Descriptor							Comments	Map aliases
 3118	hh_vdl_tusk_184	Ivory tusk	0	0	184	0	0	0	0	0	0	25118	level_generation/props/hh_dungeon_vdl/binding.yml	
 3119	hh_vdl_tusk_200	Ivory tusk	0	0	200	0	0	0	0	0	0	25119	level_generation/props/hh_dungeon_vdl/binding.yml	
 3120	hh_vdl_tusk_360	Ivory tusk	0	0	360	0	0	0	0	0	0	25120	level_generation/props/hh_dungeon_vdl/binding.yml	
-3121	hh_vdl_horn_624	Bone	0	0	624	0	0	0	0	0	0	25121	level_generation/props/hh_dungeon_vdl/binding.yml	
-3122	hh_vdl_horn_800	Bone	0	0	800	0	0	0	0	0	0	25122	level_generation/props/hh_dungeon_vdl/binding.yml	
+3121	hh_vdl_horn_624	Bone	0	47	624	0	0	0	0	0	0	25121	level_generation/props/hh_dungeon_vdl/binding.yml	
+3122	hh_vdl_horn_800	Bone	0	60	800	0	0	0	0	0	0	25122	level_generation/props/hh_dungeon_vdl/binding.yml	
 3123	hh_vdl_rib10_256	Bone rib	0	0	256	0	0	0	0	0	0	25123	level_generation/props/hh_dungeon_vdl/binding.yml	
 3124	hh_vdl_rib20_128	Bone rib	0	0	128	0	0	0	0	0	0	25124	level_generation/props/hh_dungeon_vdl/binding.yml	
 3125	hh_vdl_rib20_160	Bone rib	0	0	160	0	0	0	0	0	0	25125	level_generation/props/hh_dungeon_vdl/binding.yml	
@@ -131,13 +131,13 @@ Decoration Data			Descriptor							Comments	Map aliases
 3133	hh_vdl_crucible_224	Horned crucible	0	0	224	0	0	0	0	0	0	25133	level_generation/props/hh_dungeon_vdl/binding.yml	
 3134	hh_vdl_crucible_tip_296	Horned crucible	0	0	296	0	0	0	0	0	0	25134	level_generation/props/hh_dungeon_vdl/binding.yml	
 3135	hh_vdl_rib28_560	Bone rib	0	0	560	0	0	0	0	0	0	25135	level_generation/props/hh_dungeon_vdl/binding.yml	
-3136	hh_vdl_root_1312	Bone	0	0	1312	0	0	0	0	0	0	25136	level_generation/props/hh_dungeon_vdl/binding.yml	
+3136	hh_vdl_root_1312	Bone	0	208	1312	0	0	0	0	0	0	25136	level_generation/props/hh_dungeon_vdl/binding.yml	
 3137	hh_vdl_tusk_152	Ivory tusk	0	0	152	0	0	0	0	0	0	25137	level_generation/props/hh_dungeon_vdl/binding.yml	
 3138	hh_vdl_ward_cage	Ward Heart rib cage	0	0	560	0	0	0	0	0	0	25138	level_generation/props/hh_dungeon_vdl/binding.yml	
-3139	hh_vdl_horn_1104	Bone	0	0	1104	0	0	0	0	0	0	25139	level_generation/props/hh_dungeon_vdl/binding.yml	
+3139	hh_vdl_horn_1104	Bone	0	83	1104	0	0	0	0	0	0	25139	level_generation/props/hh_dungeon_vdl/binding.yml	
 3140	hh_vdl_spawn_cradle	Bone	0	0	200	300	160	210	70	0	0	25140	level_generation/props/hh_dungeon_vdl/binding.yml	
 3141	hh_vdl_tusk_280	Ivory tusk	0	0	280	0	0	0	0	0	0	25141	level_generation/props/hh_dungeon_vdl/binding.yml	
-3142	hh_vdl_horn_640	Bone	0	0	640	0	0	0	0	0	0	25142	level_generation/props/hh_dungeon_vdl/binding.yml	
-3143	hh_vdl_horn_960	Bone	0	0	960	0	0	0	0	0	0	25143	level_generation/props/hh_dungeon_vdl/binding.yml	
+3142	hh_vdl_horn_640	Bone	0	48	640	0	0	0	0	0	0	25142	level_generation/props/hh_dungeon_vdl/binding.yml	
+3143	hh_vdl_horn_960	Bone	0	72	960	0	0	0	0	0	0	25143	level_generation/props/hh_dungeon_vdl/binding.yml	
 3144	hh_vdl_tusk_160	Ivory tusk	0	0	160	0	0	0	0	0	0	25144	level_generation/props/hh_dungeon_vdl/binding.yml	
 3145	hh_vdl_tusk_168	Ivory tusk	0	0	168	0	0	0	0	0	0	25145	level_generation/props/hh_dungeon_vdl/binding.yml	

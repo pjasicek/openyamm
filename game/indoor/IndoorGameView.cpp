@@ -1919,8 +1919,15 @@ void IndoorGameView::updateFootstepAudio(float deltaSeconds)
     // sound for every other floor and map.
     uint32_t desiredSoundId = static_cast<uint32_t>(SoundId::WalkStoneHall);
     const IndoorMapData *pMapData = m_pIndoorSceneRuntime->indoorMapData();
-    if (const IndoorFootstepSound *pFootstep =
-            pMapData != nullptr ? findIndoorFootstepSound(*pMapData, moveState.supportFaceIndex) : nullptr)
+
+    if (m_pIndoorSceneRuntime->partyRuntime().swimState() == IndoorSwimState::WaterWalk)
+    {
+        // Water Walk carries the party on the water, which is no floor face.
+        desiredSoundId = static_cast<uint32_t>(
+            m_pIndoorSceneRuntime->partyRuntime().runningMovement() ? SoundId::RunWater : SoundId::WalkWater);
+    }
+    else if (const IndoorFootstepSound *pFootstep =
+                 pMapData != nullptr ? findIndoorFootstepSound(*pMapData, moveState.supportFaceIndex) : nullptr)
     {
         desiredSoundId = m_pIndoorSceneRuntime->partyRuntime().runningMovement()
             ? pFootstep->runSoundId

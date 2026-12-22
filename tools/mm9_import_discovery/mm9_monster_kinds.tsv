@@ -1,0 +1,12 @@
+# Monster kinds of the MM9 rows (OY-860), written by generate_mm9_monster_tables.py into the world's
+# bolster_monsters.txt, where the engine reads them (undead spells, slaying enchants and artifacts, Finger of Death).
+# MM9's MONSTERS.txt has no kind column. undead: its Hostility Group 6, the undead faction, and only that group
+# (UNDEAD BEHAVIOR and INFO.txt name the same families). titan: the giants of titan.scr, and Yanmir, the giants' third
+# body. dragon, demon: by name and script (dragon.scr, lesserdemon.scr, greaterdemon.scr).
+# No row: the Imps (vermin in MM9), Eyes, Trellborgs, Lizard-Orcs and Colloidals, which MM9 calls none of the kinds.
+# No Peasant (it would change reputation, theft and the guards' anger), Swimmer (the Fly column decides) or Immobile.
+kind	rows
+Undead	135-140 144-146 162-164 174-176 180-185 192 195-197 207-209
+Dragon	212
+Demon	241-242
+Titan	204-206

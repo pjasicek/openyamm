@@ -44,6 +44,9 @@ GATE_FIRE_SCALE = 12.0              # Anskram's ImpGateFire (FireScale 12) is th
 BURNING_PROP_REACH_LT = 48.0        # a Fire this near a decoration with flame cards burns on it (the log piles)
 FIRE_SOUND_INNER = 0.25             # inner radius / SoundRadius (MM9's AmbientSounds: 250 / 1000)
 SCRIPTS = ROOT / "mm9/extracted/SCRIPTS/SCRIPTS"
+# Props that are a monster's missiles (PropLauncher.inc): PropLauncherInit clears FLAG_VISIBLE at load, a throw sets it,
+# Reset clears it again. They wait in the air beside the thrower's post (the Isle of Ashes' TheBone0/1).
+MISSILE_SCRIPTS = {"isle_skull.scr"}
 
 
 def _number(value, default: float = 0.0) -> float:
@@ -396,6 +399,39 @@ def _point(p) -> str:
     return "{" + ", ".join(str(int(round(v))) for v in p) + "}"
 
 
+def _placed_decorations(build) -> list[tuple[str, int]]:
+    """The map's decorations (id, event) in the BLV's order. A Lua-only run (`convert.py --lua`) has no package: it
+    reads the installed map its Lua is for, whose decorations carry the same ids and order. Without that map it stops:
+    a Lua without the hidden props would show them again."""
+    package = getattr(build, "package", None)
+    if package is not None:
+        return [(str(e["id"]), int(e.get("event_id_primary") or 0)) for e in package.metadata["entities"]
+                if e["kind"] == "decoration"]
+    import review_root
+    from tools.mm_export.map_export import parse_blv_file
+    path = review_root.mirror_path(f"worlds/mm9/maps/{build.project.map}")
+    if not path.is_file():
+        raise SystemExit(f"{build.project.stem}: no installed map {path}, so the decorations MM9 hides cannot be numbered; "
+                         "run a full conversion instead of --lua")
+    return [(e["name"], e["event_id_primary"]) for e in parse_blv_file(path)["payload"]["entities"]]
+
+
+def starts_hidden(build) -> list[tuple[int, str]]:
+    """The decorations MM9 itself never shows at rest (index in the BLV, DAT name): a prop with DAT Visible 0, and a
+    missile prop, whose script takes its visible flag at load (MISSILE_SCRIPTS). One with a SetSprite key of its own is
+    the map script's to show and hide. Without a key a decoration's key is its index (`spriteOverrideKey`)."""
+    found = []
+    for index, (name, event) in enumerate(_placed_decorations(build)):
+        by_name = build.source.by_name
+        o = by_name.get(name.lower()) or (by_name.get(name[4:].lower()) if name.startswith("obj_") else None)
+        if o is None or event:
+            continue
+        script = str(o["properties"].get("ScriptName") or "").replace("\\", "/").rsplit("/", 1)[-1].lower()
+        if o["properties"].get("Visible", 1) == 0 or script in MISSILE_SCRIPTS:
+            found.append((index, o["name"]))
+    return found
+
+
 def shared_lines(build, taken: set = frozenset(), written: str = "") -> tuple[list[str], list[tuple], list[int]]:
     """The shared objects' Lua (lines, registrations (event, title, hint, kind), map-load events). `taken`: the events
     the map's own Lua already has, `written` its text (a greeting voice goes first in such a click unless it plays
@@ -559,9 +595,11 @@ def shared_lines(build, taken: set = frozenset(), written: str = "") -> tuple[li
             "end",
         ]
         registrations.append((AMBIENT_POLL_EVENT, "Ambient triggers", None, "timer"))
-    if hints or triggers or lights or weather:
+    hidden = starts_hidden(build)
+    if hints or triggers or lights or weather or hidden:
         from .perception import HINT_POLL_EVENT
-        body = []
+        body = [f"    evt.SetSprite({index}, false)   -- {name}: MM9 hides it (dungeon/objects.py starts_hidden)"
+                for index, name in hidden]
         if hints:
             body += ["    for cog, _ in pairs(HINTS) do set(\"Hint\" .. cog, 0) end",
                      f"    handlers[{HINT_POLL_EVENT}]()"]

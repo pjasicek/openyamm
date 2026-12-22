@@ -262,7 +262,9 @@ rules.
   OpenYAMM runs the wait, drawing `pod_cooldown_min/max` at each launch, and stops a Lobber after `pod_total` pods (10;
   0 is no limit). In turn-based combat, where the loops do not run, a Lobber's granted action is a pod while CanLob,
   its wait (run by the world time of completed turns) and the total allow. A pod's launcher and a Lobber's launch count
-  are saved (save version 232).
+  are saved (save version 232). The profile's `pod_alive` lowers the five: 3 for the Lobber (OY-586: new parties meet it
+  in Beethoven; fewer pods, but a level 5 party falls as soon as with five, to the Lobber's own 2D7+10 shots), MM9's
+  five for the Ice Lobber.
 - BaseSwim's land rule runs before BaseCrawl's 30 s hold and asks only whether the target is in water: a dry swimmer
   (Bathhouse's three spores stand in rooms) runs from any dry target it notices.
 - A swimmer in water targets only what is in water (`AISwimFly` CanTarget `0x1001c950`); a target it already holds is
@@ -1157,6 +1159,11 @@ Now (`IndoorWorldRuntime::openMm9Door`): a door a monster opens from shut swings
 monster's side is left to shut; the monster's next try (after its 1.8 s door wait) opens it away from it. Guberland City
 over 150 s: every walker gets through (at most two tries more than before at a door used from both sides) and reaches
 its markers. Arenas `door`, `flee`, the four `reposition_*`, `give_up`, `patrol`, `dormant`, `provoke` pass.
+
+A one-way leaf (`openaway` 0) has no other side to take: until 2026-12-22 one swinging toward the monster that opened
+it stopped at that monster for good (Drangheim Prison's patrol at `guardstation1door`, with the party near enough for
+the bodies to be tested). A swinging `ai_open` door now opens through monsters, as MM9's do
+(`indoorOpeningLeafPassesActors`); shutting, it still opens again on them.
 
 The other symptom of that check, walkers that never start or stop half way, is the indoor activation range: no MM9
 actor thinks beyond 10 240 units of the party (`ActiveActorUpdateRange`; MM9 also deactivates far actors). Guberland

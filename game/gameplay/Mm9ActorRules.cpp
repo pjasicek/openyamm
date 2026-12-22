@@ -362,9 +362,10 @@ float mm9TurretScanTurnRadians(float angleUnit, float sideUnit)
     return sign * degrees * DegreesToRadians;
 }
 
-bool mm9TurretCanLob(bool attackReady, int livePods, int launchedPods, int podTotal, float cooldownSeconds)
+bool mm9TurretCanLob(
+    bool attackReady, int livePods, int podAlive, int launchedPods, int podTotal, float cooldownSeconds)
 {
-    return attackReady && cooldownSeconds <= 0.0f && livePods < Mm9TurretMaxPods
+    return attackReady && cooldownSeconds <= 0.0f && livePods < podAlive
         && (podTotal <= 0 || launchedPods < podTotal);
 }
 

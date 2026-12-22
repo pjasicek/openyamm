@@ -99,7 +99,8 @@ decorations:
     yaw: facing
     collision: model
     collision_model: worlds/hesper/models/collision/hh_hot_scoria.gltf
-    row: {hint: Hot scoria, radius: 0, height: 176, flags: EmitFire, light: {radius: 970, color: [255, 90, 24]}}
+    # The radius makes the scattered ones solid, which raise no collision model (OY-864).
+    row: {hint: Hot scoria, radius: 115, height: 176, flags: EmitFire, light: {radius: 970, color: [255, 90, 24]}}
   - &glassfall_scoria
     <<: *hot_scoria
     name: hh_glassfall_scoria
@@ -113,7 +114,8 @@ decorations:
     yaw: facing
     collision: model
     collision_model: worlds/hesper/models/collision/hh_basalt_talus.gltf
-    row: {hint: Fractured basalt, radius: 0, height: 304}
+    # Solid where it is scattered, as hot_scoria.
+    row: {hint: Fractured basalt, radius: 220, height: 304}
   - &imp_vent
     name: hh_imp_vent
     model: worlds/hesper/models/hh_imp_vent.glb

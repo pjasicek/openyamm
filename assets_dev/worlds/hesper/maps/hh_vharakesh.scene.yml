@@ -352578,9 +352578,9 @@ initial_state:
       height: 230
       move_speed: 250
       position:
-        x: -12235
-        y: 11869
-        z: 1538
+        x: -12259
+        y: 11827
+        z: 1523
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
@@ -352908,8 +352908,8 @@ initial_state:
       height: 175
       move_speed: 200
       position:
-        x: -14683
-        y: 14018
+        x: -15069
+        y: 14212
         z: 1952
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
@@ -352952,8 +352952,8 @@ initial_state:
       height: 175
       move_speed: 200
       position:
-        x: -13899
-        y: 13766
+        x: -13617
+        y: 14154
         z: 1952
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
@@ -353502,9 +353502,9 @@ initial_state:
       height: 210
       move_speed: 250
       position:
-        x: -10150
-        y: -22044
-        z: 1222
+        x: -10200
+        y: -22328
+        z: 1272
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
@@ -353920,8 +353920,8 @@ initial_state:
       height: 198
       move_speed: 200
       position:
-        x: -24931
-        y: 10198
+        x: -24646
+        y: 10902
         z: 2240
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
@@ -353942,8 +353942,8 @@ initial_state:
       height: 198
       move_speed: 200
       position:
-        x: -25319
-        y: 10028
+        x: -26091
+        y: 10416
         z: 2240
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
@@ -353964,8 +353964,8 @@ initial_state:
       height: 198
       move_speed: 200
       position:
-        x: -25053
-        y: 10643
+        x: -24610
+        y: 11040
         z: 2240
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
@@ -353986,7 +353986,7 @@ initial_state:
       height: 198
       move_speed: 200
       position:
-        x: -24845
+        x: -24269
         y: 9943
         z: 2240
       sprite_ids: [0, 0, 0, 0]
@@ -354316,9 +354316,9 @@ initial_state:
       height: 240
       move_speed: 240
       position:
-        x: -12032
-        y: 22528
-        z: 1792
+        x: -11748
+        y: 22478
+        z: 1808
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
@@ -354338,9 +354338,9 @@ initial_state:
       height: 240
       move_speed: 240
       position:
-        x: -12698
-        y: 22180
-        z: 1792
+        x: -13675
+        y: 22429
+        z: 1818
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
@@ -354360,9 +354360,9 @@ initial_state:
       height: 240
       move_speed: 240
       position:
-        x: -21840
-        y: 23552
-        z: 1792
+        x: -21911
+        y: 23315
+        z: 1813
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
@@ -355174,8 +355174,8 @@ initial_state:
       height: 210
       move_speed: 250
       position:
-        x: -10471
-        y: -8148
+        x: -10388
+        y: -8100
         z: 1440
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0

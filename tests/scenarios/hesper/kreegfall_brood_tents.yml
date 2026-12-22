@@ -1,0 +1,36 @@
+# OY-864: the party walked straight through the walls of Ashgate's brood tents (and through the loose basalt and scoria
+# of both outdoor maps). A tent stops the party at its sides, stays open from arch to arch, burns by a click from the
+# outside and is as solid burnt; a scattered basalt stops the party too, and the road beside it stays free.
+id: hesper.kreegfall_brood_tents
+title: "Hesper: Kreegfall's brood tents are solid, with both arches open"
+world: hesper
+mode: faithful
+tags: [collision, regression]
+steps:
+  - new_game_flow: {start_map: hh_kreegfall.odm}
+  - setup_shortcut: {kind: immortal}
+  - clear_hostiles: {radius: 90000, height: 9000}
+  # The closed west and east sides of the tent at (-768, -9984).
+  - set_pose: {map: hh_kreegfall.odm, x: -1500, y: -9984, z: 1172, yaw_degrees: 0, pitch: 0}
+  - press_action: {action: forward, seconds: 2.5}
+  - assert: {party_position: {x: -1083, y: -9984, radius: 48}}
+  - set_pose: {map: hh_kreegfall.odm, x: -36, y: -9984, z: 1172, yaw_degrees: 180, pitch: 0}
+  - press_action: {action: forward, seconds: 2.5}
+  - assert: {party_position: {x: -453, y: -9984, radius: 48}}
+  # Through the tent at (0, -4352), in at one arch and out at the other, both ways.
+  - set_pose: {map: hh_kreegfall.odm, x: 0, y: -5150, z: 1172, yaw_degrees: 90, pitch: 0}
+  - press_action: {action: forward, seconds: 2.5}
+  - assert: {party_position: {x: 0, y: -3230, radius: 64}}
+  - set_pose: {map: hh_kreegfall.odm, x: 0, y: -3550, z: 1172, yaw_degrees: 270, pitch: 0}
+  - press_action: {action: forward, seconds: 2.5}
+  - assert: {party_position: {x: 0, y: -5470, radius: 64}}
+  # Burnt from outside its wall, and as solid afterwards.
+  - set_pose: {map: hh_kreegfall.odm, x: 440, y: -4352, z: 1172, yaw_degrees: 180, pitch: 0}
+  - play_lua: {source: "click(113); wait(1)", max_seconds: 20}
+  - lua_event: {source: "if evt.GetMapVar('tent2_razed', 0) ~= 1 then error('the tent did not burn by a click from outside') end"}
+  - press_action: {action: forward, seconds: 2}
+  - assert: {party_position: {x: 316, y: -4352, radius: 48}}
+  # A scattered basalt.
+  - set_pose: {map: hh_kreegfall.odm, x: -14154, y: 7552, z: 1220, yaw_degrees: 0, pitch: 0}
+  - press_action: {action: forward, seconds: 2.5}
+  - assert: {party_position: {x: -13762, y: 7552, radius: 48}}

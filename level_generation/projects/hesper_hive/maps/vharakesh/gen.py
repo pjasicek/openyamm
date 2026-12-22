@@ -671,6 +671,16 @@ PLACED = [
     ('vreth_hunters', 'harrower_c', (89.5, 67.6), 2, 0.8, None, 'Vreth\'s hunters'),
 ]
 
+# Groups whose spread ends under a scattered great skull (OY-863): the build steps a monster aside from a solid's walls
+# and from inside it, but not from under its low overhang, so these stand one by one, in world units: the nearest free
+# places round the skulls (tests/actor_prop_overlap.py reports the others as `roof`). Same order, same actor numbers.
+STAND = {
+    'terr_magogs_3': [(-14064, 14336), (-15069, 14212), (-14283, 14941), (-13617, 14154)],
+    'ruin_harrowers_1': [(-10023, -22528), (-10517, -22782), (-10200, -22328), (-9890, -22984)],
+    'forge_troopers_3': [(-24646, 10902), (-26091, 10416), (-24610, 11040), (-24269, 9943)],
+    'wyrm_whelps_3': [(-11748, 22478), (-13675, 22429)],
+}
+
 
 _FOOTPRINTS = None
 
@@ -714,6 +724,10 @@ def actors():
             entry['group'] = group
         if aid in CARRIES:
             entry['carries'] = CARRIES[aid]
+        if aid in STAND:
+            out += [{**entry, 'id': f'{aid}_{k}', 'at': [x / 512 + 80, 80 - y / 512], 'count': 1, 'spread': 0}
+                    for k, (x, y) in enumerate(STAND[aid], 1)]
+            continue
         out.append(entry)
     for i, at in enumerate(TURRETS):
         at = clear_spot(at)

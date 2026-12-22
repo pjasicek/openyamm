@@ -9704,37 +9704,53 @@ TEST_CASE("an actor with an NPC id is named as its NPC's talk title names it, af
     CHECK_EQ(OpenYAMM::Game::resolveMapDeltaActorName(monsters, actor, {}), "Peasant");
 }
 
-TEST_CASE("an event's choice box shows up to eight buttons, every other dialog five (Kore S-3)")
+// Before GH-219 a dialog showed its first five buttons (an event's choice box eight) and dropped the rest, so three of
+// the eight skills a weaponsmith teaches could not be reached.
+TEST_CASE("a dialog shows all its buttons, by pages when they do not fit the panel")
 {
-    using OpenYAMM::Game::EventDialogAction;
-    using OpenYAMM::Game::EventDialogActionKind;
-    using OpenYAMM::Game::EventDialogContent;
-    const auto dialogWith =
-        [](size_t count, EventDialogActionKind kind)
+    using OpenYAMM::Game::EventDialogTopicPage;
+    using OpenYAMM::Game::eventDialogTopicPage;
+
+    CHECK_EQ(eventDialogTopicPage({}, 4.0f, 20.0f, 200.0f, 0).actionCount, 0);
+    CHECK_FALSE(eventDialogTopicPage({}, 4.0f, 20.0f, 200.0f, 0).hasNextRow);
+
+    // Eight rows of 20 with gaps of 4 take 188: they fit a height of 188 whole, and need no Next.
+    const std::vector<float> eight(8, 20.0f);
+    const EventDialogTopicPage whole = eventDialogTopicPage(eight, 4.0f, 20.0f, 188.0f, 7);
+    CHECK_EQ(whole.firstAction, 0);
+    CHECK_EQ(whole.actionCount, 8);
+    CHECK_FALSE(whole.hasNextRow);
+
+    // Twelve rows of 34 in 200: a page keeps 24 for Next, so it holds four; three pages, then the first again.
+    const std::vector<float> twelve(12, 34.0f);
+
+    for (size_t selected = 0; selected < twelve.size(); ++selected)
+    {
+        const EventDialogTopicPage page = eventDialogTopicPage(twelve, 4.0f, 20.0f, 200.0f, selected);
+        CHECK_EQ(page.firstAction, selected / 4 * 4);
+        CHECK_EQ(page.actionCount, 4);
+        CHECK(page.hasNextRow);
+        CHECK_EQ(page.nextFirstAction, (selected / 4 + 1) * 4 % 12);
+    }
+
+    // Rows of any height: following Next from the first page shows every action once, also one taller than the panel.
+    const std::vector<float> uneven = {20.0f, 90.0f, 20.0f, 20.0f, 300.0f, 34.0f, 34.0f, 20.0f, 34.0f, 34.0f, 20.0f};
+    size_t selected = 0;
+    size_t shown = 0;
+
+    for (size_t step = 0; step < uneven.size(); ++step)
+    {
+        const EventDialogTopicPage page = eventDialogTopicPage(uneven, 4.0f, 20.0f, 150.0f, selected);
+        CHECK_EQ(page.firstAction, shown);
+        CHECK(page.actionCount > 0);
+        shown += page.actionCount;
+        selected = page.nextFirstAction;
+
+        if (selected == 0)
         {
-            EventDialogContent dialog = {};
+            break;
+        }
+    }
 
-            for (size_t index = 0; index < count; ++index)
-            {
-                EventDialogAction action = {};
-                action.kind = kind;
-                action.id = uint32_t(index);
-                action.label = "Row " + std::to_string(index + 1);
-                dialog.actions.push_back(action);
-            }
-
-            return dialog;
-        };
-
-    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(EventDialogContent{}), 0);
-    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(dialogWith(3, EventDialogActionKind::EventChoice)), 3);
-    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(dialogWith(8, EventDialogActionKind::EventChoice)), 8);
-    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(dialogWith(11, EventDialogActionKind::EventChoice)), 8);
-    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(dialogWith(7, EventDialogActionKind::NpcTopic)), 5);
-    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(dialogWith(7, EventDialogActionKind::HouseService)), 5);
-
-    // A box that mixes a choice with anything else stays at five.
-    EventDialogContent mixed = dialogWith(7, EventDialogActionKind::EventChoice);
-    mixed.actions.back().kind = EventDialogActionKind::NpcTopic;
-    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(mixed), 5);
+    CHECK_EQ(shown, uneven.size());
 }

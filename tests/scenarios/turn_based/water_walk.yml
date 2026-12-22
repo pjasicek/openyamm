@@ -1,0 +1,40 @@
+# OY-661: on Thjorgard's lake (the surface at 3143.7) the party walks on the water in the movement stage. The spell
+# (ten game minutes) ends after a dozen turns while the party stands still: it falls in then, not at its next step.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/turn_based/water_walk.yml --scenario-no-color
+id: turn_based.water_walk
+title: "Turn-based: Water Walk carries the party on MM9 water, and it falls in when the spell ends on a turn"
+world: mm9
+mode: faithful
+tags: [turn_based, mm9, water, spells, regression]
+steps:
+  - new_game_flow:
+      start_map: thjorgard.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ilsa, class: Lich, level: 60, skills: [{name: WaterMagic, level: 10, mastery: 4}, {name: AirMagic, level: 10, mastery: 4}], equipment: {}}
+          - {name: Kari, class: Knight, level: 5, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - clear_hostiles: {radius: 20000}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: thjorgard.blv, x: 12700, y: -880, z: 3190, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - cast_spell: {member_index: 0, spell_id: 27, skill: 1, mastery: 2}
+  - press_action: {action: forward, seconds: 1.6}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 3143.2, foot_z_max: 3144.2}}
+  - spawn_actor: {monster_id: 9131, x: 12400, y: -880, z: 3500}
+  - console: {line: "actor immobile last on"}
+  - press_action: combat
+  - advance_runtime: {seconds: 1}
+  - assert: {turn_based: {active: true, report: true}}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 3143.2, foot_z_max: 3144.2}}
+  - turn_based_turns: {count: 1}
+  - assert: {turn_based: {active: true, stage: movement}}
+  - press_action: {action: forward, seconds: 0.4}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 3143.2, foot_z_max: 3144.2}}
+  - turn_based_turns: {count: 14}
+  - advance_runtime: {seconds: 3}
+  - assert: {turn_based: {active: true, report: true}}
+  - assert: {buff: {spell_id: 27, present: false}}
+  - assert: {water: {eye_under: true, foot_z_max: 3009.7}}

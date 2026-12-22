@@ -1,0 +1,89 @@
+# OY-959: Verhoffin's Ruins, the trap room (MM9's TriggerWaterLock and TriggerWaterUnlock). A valve shuts and locks the
+# room's double door while the water rises; the drain button always unlocks it, also after a save and a load in the
+# filling room. A room the party has left while it is full (its defeat, a teleport) drains by itself a minute after the
+# valve, so nobody finds it locked for good. Doors 45 and 46 are the two leaves, 210 a valve, 214 the drain button.
+id: mm9.verhoffin_trap_room_locked
+title: "Verhoffin's Ruins: the trap room stays locked while it fills and always opens again"
+world: mm9
+mode: faithful
+tags: [mm9, verhoffinruins, OY-959]
+steps:
+  - load_map: {map: verhoffinruins.blv}
+  - setup_shortcut: {kind: immortal}
+  - play_lua: {source: "clear_hostiles(60000)"}
+  - note: {text: "Control: with the room dry the door opens and shuts on a click."}
+  - set_pose: &door_inside {map: verhoffinruins.blv, x: 60, y: -1250, z: -327, yaw: 3.1416, pitch: -0.1}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {}
+  - advance_runtime: {seconds: 2.5}
+  - assert: {mechanism: {id: 45, state: open}}
+  - assert: {mechanism: {id: 46, state: open}}
+  - note: {text: "A valve: the open door shuts, and a click on it no longer opens it."}
+  - set_pose: &valve {map: verhoffinruins.blv, x: 368, y: -2007, z: -327, yaw: 1.5708, pitch: -0.6511}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {}
+  - advance_runtime: {seconds: 4}
+  - assert: {state_dump_named_map_var: {name: WaterState, value: 1}}
+  - assert: {mechanism: {id: 45, state: closed}}
+  - assert: {mechanism: {id: 46, state: closed}}
+  - set_pose: *door_inside
+  - advance_runtime: {seconds: 0.3}
+  - play_lua: {source: 'status(); if hover() ~= "Door" then error("the door is not under the crosshair: " .. hover()) end'}
+  - press_interact: {}
+  - play_lua: {source: 'local text = status(); log(text); if not text:find("locked", 1, true) then error("status: " .. text) end'}
+  - advance_runtime: {seconds: 2.5}
+  - assert: {mechanism: {id: 45, state: closed}}
+  - assert: {mechanism: {id: 46, state: closed}}
+  - note: {text: "Saved and loaded in the filling room: still locked, the drain button frees the party."}
+  - save_game: {name: verhoffin_trap_room}
+  - load_game: {name: verhoffin_trap_room}
+  - setup_shortcut: {kind: immortal}
+  - set_pose: *door_inside
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {}
+  - advance_runtime: {seconds: 2.5}
+  - assert: {state_dump_named_map_var: {name: WaterState, value: 1}}
+  - assert: {mechanism: {id: 45, state: closed}}
+  - note: {text: "The party stays in the full room for more than a minute: it does not drain by itself."}
+  - advance_runtime: {seconds: 65}
+  - assert: {state_dump_named_map_var: {name: WaterState, value: 1}}
+  - assert: {water: {eye_under: true}}
+  - set_pose: &button {map: verhoffinruins.blv, x: 369, y: -1686, z: -327, yaw: -1.5708, pitch: -0.4101}
+  - advance_runtime: {seconds: 0.2}
+  - press_interact: {}
+  - advance_runtime: {seconds: 1}
+  - assert: {state_dump_named_map_var: {name: WaterState, value: 0}}
+  - set_pose: *door_inside
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {}
+  - advance_runtime: {seconds: 2.5}
+  - assert: {mechanism: {id: 45, state: open}}
+  - assert: {mechanism: {id: 46, state: open}}
+  - walk_to: {x: -447, y: -1190, z: -327, plan: false, timeout_seconds: 10}
+  - note: {text: "Filled again and left without the button (a teleport, a defeat): the door outside is locked at first."}
+  - set_pose: *valve
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {}
+  - advance_runtime: {seconds: 4}
+  - assert: {state_dump_named_map_var: {name: WaterState, value: 1}}
+  - set_pose: &door_outside {map: verhoffinruins.blv, x: -330, y: -1250, z: -327, yaw: 0, pitch: -0.1}
+  - advance_runtime: {seconds: 0.3}
+  - play_lua: {source: 'if hover() ~= "Door" then error("the door is not under the crosshair: " .. hover()) end'}
+  - press_interact: {}
+  - advance_runtime: {seconds: 2.5}
+  - assert: {state_dump_named_map_var: {name: WaterState, value: 1}}
+  - assert: {mechanism: {id: 45, state: closed}}
+  - note: {text: "The map left and entered again: the empty room drains, and the door opens from outside."}
+  - load_map: {map: isleofashes.blv}
+  - load_map: {map: verhoffinruins.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 65}
+  - assert: {state_dump_named_map_var: {name: WaterState, value: 0}}
+  - advance_runtime: {seconds: 45}
+  - assert: {mechanism: {id: 75, state: open}}
+  - set_pose: *door_outside
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {}
+  - advance_runtime: {seconds: 2.5}
+  - assert: {mechanism: {id: 45, state: open}}
+  - assert: {mechanism: {id: 46, state: open}}

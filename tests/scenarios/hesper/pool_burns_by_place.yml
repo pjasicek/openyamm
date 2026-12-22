@@ -1,0 +1,185 @@
+# OY-917: Hesper's acid, tar and lava burn by where the party is. The burn once hung on a flag that only step plates set
+# and cleared: it went on after a jump, a flight or a teleport out of the pool, stopped when the party hopped in it, and
+# never began beside a plate; the Brood Throne's tar also burned the dry Bone Court below the fens.
+# 20 HP or more in 4.5 s is burning (10 or 12 every 2 s), 0 is dry. Every wrong place is listed at the end.
+id: hesper.pool_burns_by_place
+title: "Hesper: a pool burns the party while it stands in it, and only then"
+world: hesper
+mode: faithful
+tags: [hazard, regression]
+steps:
+  - new_game_flow: {start_map: out01.odm, party: {gold: 0, food: 10, members: [{name: Ann, class: Knight, level: 200, skills: [{name: Bodybuilding, level: 10, mastery: 1}], equipment: {}}, {name: Bob, class: Knight, level: 200, skills: [], equipment: {}}]}}
+  # Spawning Pits: the channel under the Bone Bridge; the Lesser Pit lies below it.
+  - load_map: {map: hh_d04.blv}
+  - set_pose: {map: hh_d04.blv, x: -220, y: 4900, z: -480, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D04 channel after hops: lost " .. lost) if lost < 20 then remember("bad", (recall("bad") or "") .. " [D04 channel after hops: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d04.blv, x: 0, y: 3560, z: -768, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D04 out, in the Lesser Pit: lost " .. lost) if lost > 0 then remember("bad", (recall("bad") or "") .. " [D04 out, in the Lesser Pit: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d04.blv, x: -380, y: 4900, z: -480, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D04 channel beside the plates: lost " .. lost) if lost < 20 then remember("bad", (recall("bad") or "") .. " [D04 channel beside the plates: lost " .. lost .. "]") end'}
+  # Hall of Sins: the Bone Pit and its stair.
+  - load_map: {map: hh_d05.blv}
+  - set_pose: {map: hh_d05.blv, x: -3100, y: 4060, z: -1152, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D05 tar beside the plates: lost " .. lost) if lost < 20 then remember("bad", (recall("bad") or "") .. " [D05 tar beside the plates: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d05.blv, x: -2960, y: 4500, z: -1152, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - set_pose: {map: hh_d05.blv, x: -2944, y: 4040, z: -928, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D05 out, on the stair: lost " .. lost) if lost > 0 then remember("bad", (recall("bad") or "") .. " [D05 out, on the stair: lost " .. lost .. "]") end'}
+  # The Gullet: the Stomach (with a save made in the bile) and the Gland.
+  - load_map: {map: hh_d06.blv}
+  - set_pose: {map: hh_d06.blv, x: -512, y: 6600, z: -1184, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1}
+  - save_game: {name: bile}
+  - set_pose: {map: hh_d06.blv, x: -960, y: 6300, z: -1152, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D06 out of the bile: lost " .. lost) if lost > 0 then remember("bad", (recall("bad") or "") .. " [D06 out of the bile: lost " .. lost .. "]") end'}
+  - load_game: {name: bile}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D06 bile after the load: lost " .. lost) if lost < 20 then remember("bad", (recall("bad") or "") .. " [D06 bile after the load: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d06.blv, x: -960, y: 6300, z: -1152, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D06 out after the load: lost " .. lost) if lost > 0 then remember("bad", (recall("bad") or "") .. " [D06 out after the load: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d06.blv, x: 2500, y: 2600, z: -448, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D06 gland: lost " .. lost) if lost < 20 then remember("bad", (recall("bad") or "") .. " [D06 gland: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d06.blv, x: 1760, y: 2600, z: -384, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D06 out of the gland: lost " .. lost) if lost > 0 then remember("bad", (recall("bad") or "") .. " [D06 out of the gland: lost " .. lost .. "]") end'}
+  # Ossuary of the Eaten: the Atlas lake.
+  - load_map: {map: hh_d07.blv}
+  - set_pose: {map: hh_d07.blv, x: -4480, y: -2900, z: -768, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D07 tar: lost " .. lost) if lost < 20 then remember("bad", (recall("bad") or "") .. " [D07 tar: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d07.blv, x: -4700, y: -3000, z: -704, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D07 out of the tar: lost " .. lost) if lost > 0 then remember("bad", (recall("bad") or "") .. " [D07 out of the tar: lost " .. lost .. "]") end'}
+  # The Hive-Ship: ichor and tar.
+  - load_map: {map: hh_d13.blv}
+  - set_pose: {map: hh_d13.blv, x: 700, y: 400, z: -1568, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D13 ichor after hops: lost " .. lost) if lost < 20 then remember("bad", (recall("bad") or "") .. " [D13 ichor after hops: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d13.blv, x: 800, y: 0, z: -1536, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D13 out of the ichor: lost " .. lost) if lost > 0 then remember("bad", (recall("bad") or "") .. " [D13 out of the ichor: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d13.blv, x: -4200, y: 300, z: -1568, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - press_action: {action: jump, seconds: 0.1}
+  - advance_runtime: {seconds: 0.35}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D13 tar after hops: lost " .. lost) if lost < 20 then remember("bad", (recall("bad") or "") .. " [D13 tar after hops: lost " .. lost .. "]") end'}
+  # The Brood Throne: the Tar Fens and the Bone Court below them.
+  - load_map: {map: hh_d14.blv}
+  - set_pose: {map: hh_d14.blv, x: -4400, y: 4500, z: -1568, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D14 tar: lost " .. lost) if lost < 20 then remember("bad", (recall("bad") or "") .. " [D14 tar: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d14.blv, x: -3968, y: 3904, z: -1504, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D14 out, on the island: lost " .. lost) if lost > 0 then remember("bad", (recall("bad") or "") .. " [D14 out, on the island: lost " .. lost .. "]") end'}
+  - set_pose: {map: hh_d14.blv, x: -3500, y: 4400, z: -3840, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 3500, height: 1500}
+  - advance_runtime: {seconds: 1.1}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) remember("hp", hp)'}
+  - advance_runtime: {seconds: 4.5}
+  - play_lua: {source: 'local hp = tonumber(party():match("hp (%-?%d+)/")) local lost = recall("hp") - hp log("D14 Bone Court under the fens: lost " .. lost) if lost > 0 then remember("bad", (recall("bad") or "") .. " [D14 Bone Court under the fens: lost " .. lost .. "]") end'}
+  - play_lua: {source: 'if recall("bad") then error("wrong places:" .. recall("bad")) end'}

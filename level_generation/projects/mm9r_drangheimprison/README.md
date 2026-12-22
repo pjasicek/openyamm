@@ -79,7 +79,7 @@ distant geometry, which is our renderer, not MM9 (Drangheim Prison has no MM9 fo
 | **Gate guards**: `GuardRude.scr` (dialogues 425, 426, ScriptParams) | `OnRude` (events 51033-51035): the alarm given in the talk goes off; Guard2 hands over item 446; Guard0/1 stand at PassMarker1/2. 1 in 20 sleeps from the map's start (`LoopAnim sleep`) until clicked or the alarm (2026-11-11) |
 | **The cook**: `NPC419.scr` (419) | `OnRude` (51039): with key 5004 gives 5005, which lets `Celldoor29` open on a click; any other end of the talk raises the alarm. Quest markers: MM9 keeps the deal in keys only (no journal entry), so the cook and Antoni carry authored key-state markers (`mm9_quest_interaction_overrides.yml` `key_interactions`) |
 | **His brother**: `NPC427.scr` (427) | `OnRude` (51044): key 369 gives 370, 4000 experience, the quest sound; he is gone, also on later loads |
-| **Ivsar Forktooth**: `NPC90.scr` (90) | `OnRude` (50068): takes key 194, reopens the dialogue when 194 stands without 242, else raises the alarm (`:FollowPlayer`); with key 17 he is gone and meets the party outside |
+| **Ivsar Forktooth**: `NPC90.scr` (90) | `OnRude` (50068): takes key 194, reopens the dialogue when 194 stands without 242, else, with his cell (Celldoor6) open, raises the alarm (`:FollowPlayer`); with key 17 he is gone and meets the party outside. Talked to through the shut cell's bars he stays: "The door is locked.", key 17 is taken back, no alarm (2026-12-22) |
 | **Prisoners**: `DrangheimPrisoner.scr` (431) | Use events (54067-54069): without the pass, 500 experience once each, then dialogue 431 |
 | **Cell levers**: the levers' Open/CloseTriggers | each lever (events 200-222) toggles itself and its cell (lever17: Celldoor18, which starts open); locked cells say so (event 230) |
 | **Interrogation**: `DrangheimInterrogator.scr`, `DrangheimWarden.scr`, `DrangheimDoorman.scr`, `TriggerBeatings0/1` | either pad, once: for each of three prisoners the interrogator walks to the cell's MarkerBeating, the warden (`aware`) works the lever, the prisoner comes out and cowers, follows him along MarkerBeating to 9 (`evt.MoveActorTo`), the doorman's `RightDoor0/LeftDoor0` open and shut, `beatdownmix8bit.wav` plays, and they walk back and he is sent into his cell (2026-11-11; it teleported them before). It stops when one of the three is dead or the alarm is up |
@@ -210,7 +210,8 @@ had dropped its pen-side face, so a one-sided face was left, facing the corridor
 
 - **lever17 toggles `Celldoor18`** like the other levers (a Trigger each pull): MM9's lever sends `unlock`+`use` on open
   (the open cell shuts) and `close`+`lock` on close, so MM9 keeps it shut on the way back; here the second pull reopens it.
-- **No walking NPCs.** Native actors have no marker paths: the patrols stand, the cook does not run up to the party (he
+- **Few walking NPCs.** PatrolGuard0 walks MM9's marker route in a loop; PatrolGuard1 and Guard6 stand, as in MM9
+  (their DAT `ExecuteScript` is 0, so their patrol script never runs). The cook does not run up to the party (he
   answers a click), Guard0/1 are placed at their markers, Antoni and Ivsar vanish (the smith does walk his round), the interrogator and prisoner are moved
   while the room's door is shut, and the barracks guards do not run to the Nagate.
 - **Ivsar does not follow.** MM9 has him walk with the party; he goes ahead, as his dialogue allows.

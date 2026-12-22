@@ -16,8 +16,15 @@ SetMapMetadata({onLoad = {5}, onLeave = {}, openedChestIds = {[13] = {0}, [14] =
 
 -- evt:acid
 RegisterEvent(1, nil, function()
-    if not (IsAtLeast(MapVar(0), 1)) then
-        return
+    local x, y, z = evt.GetPartyPosition()
+    local inside = false
+    for _, p in ipairs({{1888, 2176, 3136, 3968, -448}, {-816, 6116, -208, 6984, -1184}, {208, 6116, 816, 6984, -1184}, {-1392, 5508, -608, 5956, -1184}, {608, 5508, 1392, 5956, -1184}}) do
+        if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
+    end
+    if not inside then SetValue(MapVar(0), 0) return end
+    if not IsAtLeast(MapVar(0), 1) then
+        SetValue(MapVar(0), 1)
+        evt.StatusText("The bile burns!")
     end
     evt.DamagePlayer(Players.All, const.Damage.Body, 10)
 end, nil)

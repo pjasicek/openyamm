@@ -1,0 +1,43 @@
+# OY-661: Water Walk did nothing on MM9's water volumes. The Training Hall's pool: the surface at 512, a ramp down to its
+# bed. Fly Down dives; looking down does not.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/water_walk_indoor_pool.yml --scenario-no-color
+id: mm9.water_walk_indoor_pool
+title: "MM9 indoors: Water Walk on the Training Hall's pool, a dive through it and up onto it again"
+world: mm9
+mode: faithful
+tags: [mm9, water, spells, regression]
+steps:
+  - new_game_flow:
+      start_map: traininghall.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ilsa, class: Lich, level: 60, skills: [{name: WaterMagic, level: 10, mastery: 4}, {name: AirMagic, level: 10, mastery: 4}], equipment: {}}
+          - {name: Kari, class: Knight, level: 5, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - clear_hostiles: {radius: 20000}
+  # The control, without the buff: down the ramp to the bed.
+  - set_pose: {map: traininghall.blv, x: -100, y: 1900, z: 534, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: forward, seconds: 1.5}
+  - assert: {water: {eye_under: true, foot_z_max: 400.0}}
+  # With it: onto the water.
+  - cast_spell: {member_index: 0, spell_id: 27, skill: 10, mastery: 4}
+  - assert: {buff: {spell_id: 27, present: true}}
+  - set_pose: {map: traininghall.blv, x: -100, y: 1900, z: 534, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: forward, seconds: 1.2}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 511.5, foot_z_max: 512.5}}
+  # Fly Down dives, and the party comes up onto the water again.
+  - press_action: {action: fly_down, seconds: 0.6}
+  - assert: {water: {eye_under: true, foot_z_max: 400.0}}
+  - press_action: {action: fly_up, seconds: 1.0}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 511.5, foot_z_max: 512.5}}
+  # A jump comes down on the water.
+  - press_action: {action: jump, seconds: 0.05}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {water: {state: dry, eye_under: false, foot_z_min: 562.0}}
+  - advance_runtime: {seconds: 1}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 511.5, foot_z_max: 512.5}}

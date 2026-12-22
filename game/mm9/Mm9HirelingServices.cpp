@@ -89,7 +89,12 @@ bool dismissMm9Hireling(Party &party, const Mm9Hireling &row)
         return false;
     }
 
-    setHireKey(party, row, false);
+    // A story companion's key is his own quest's (Tamur Leng's 190: his reward was given), not a contract.
+    if (row.kind == Mm9HirelingKind::Paid)
+    {
+        setHireKey(party, row, false);
+    }
+
     return true;
 }
 

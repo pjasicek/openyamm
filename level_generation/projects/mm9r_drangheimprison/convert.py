@@ -113,6 +113,7 @@ ANIMAL_ROWS = {"Cat": 9294, "Cow": 9267, "Rooster": 9270}          # MM9's own r
 # The animal rows (monster_data.txt: Move Med, AI Wimp, Hst 0) wander in their pens; other civilians stay put.
 ANIMAL_RANGE = {*range(9267, 9274), 9293, 9294, 9295, 9297, 9299}
 PASS_MARKERS = {"Guard0": "PassMarker2", "Guard1": "PassMarker1"}
+IVSAR_CELL = "Celldoor6"              # lever5 opens it
 PRISONERS = {"InterrPrisoner0": "blever0", "InterrPrisoner1": "blever2", "InterrPrisoner2": "blever1"}
 
 
@@ -406,10 +407,20 @@ class DrangheimPrison(dungeon.Hooks):
             f"-- Ivsar Forktooth (NPC90.scr :Onrude, :FollowPlayer): key {KEY_MET_OUTSIDE} is taken, and unless he is home "
             f"(key {KEY_IVSAR_HOME}) walking out with him is the alarm. MM9 has him follow;",
             f"-- here, sent by Bjarni (key {KEY_SENT_BY_BJARNI}), he goes ahead (\"If we get separated I'll meet you outside\").",
+            "-- Both only through his open cell: talked to between the bars he stays, his key is taken back (the journal, his",
+            "-- place outside and the map load read it as \"free\") and he can be asked again.",
             f"handlers[{rude_exit_event(ivsar)}] = function()",
             f"    if MM9.hasKey({KEY_MET_OUTSIDE}) == 1 and MM9.hasKey({KEY_GOT_OUT}) == 0 then MM9.openRude(90) return end",
             f"    MM9.takeKey({KEY_MET_OUTSIDE})",
             f"    if MM9.hasKey({KEY_IVSAR_HOME}) == 1 then return end",
+            f"    local cell = evt.GetDoorState(DOORS.{IVSAR_CELL})",
+            "    if cell == MechanismState.Closed or cell == MechanismState.Closing then",
+            f"        if MM9.hasKey({KEY_SENT_BY_BJARNI}) == 1 then",
+            f"            MM9.takeKey({KEY_SENT_BY_BJARNI})",
+            "            evt.StatusText(\"The door is locked.\")",
+            "        end",
+            "        return",
+            "    end",
             "    alarm()",
             f"    if MM9.hasKey({KEY_SENT_BY_BJARNI}) == 1 then MM9.removeActor({actor['Ivsar']}) end",
             "end",

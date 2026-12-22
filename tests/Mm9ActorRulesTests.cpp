@@ -725,14 +725,16 @@ TEST_CASE("MM9 turret rules follow lobber.scr, the native CanLob and the pod cap
     CHECK(OpenYAMM::Game::mm9TurretScanTurnRadians(0.0f, 0.9f) == doctest::Approx(20.0f * Degree));
     CHECK(OpenYAMM::Game::mm9TurretScanTurnRadians(1.0f, 0.1f) == doctest::Approx(-120.0f * Degree));
     // CanLob: its attack ready and fewer than five pods; ruling Q1 (pin archive p11) adds the script's own 5-10 s wait
-    // and a lifetime total (pod_total, 0: no limit).
-    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 4, 0, 10, 0.0f));
-    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 5, 0, 10, 0.0f));
-    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(false, 0, 0, 10, 0.0f));
-    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 0, 0, 10, 0.5f));
-    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 0, 10, 10, 0.0f));
-    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 0, 9, 10, 0.0f));
-    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 0, 500, 0, 0.0f));
+    // and a lifetime total (pod_total, 0: no limit), OY-586 a lower number alive (pod_alive) for the Lobber.
+    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 4, 5, 0, 10, 0.0f));
+    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 5, 5, 0, 10, 0.0f));
+    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 2, 3, 0, 10, 0.0f));
+    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 3, 3, 0, 10, 0.0f));
+    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(false, 0, 5, 0, 10, 0.0f));
+    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 0, 5, 0, 10, 0.5f));
+    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 0, 5, 10, 10, 0.0f));
+    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 0, 5, 9, 10, 0.0f));
+    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 0, 5, 500, 0, 0.0f));
     CHECK(OpenYAMM::Game::mm9TurretPodCooldownSeconds(5.0f, 10.0f, 0.0f) == doctest::Approx(5.0f));
     CHECK(OpenYAMM::Game::mm9TurretPodCooldownSeconds(5.0f, 10.0f, 0.5f) == doctest::Approx(7.5f));
     CHECK(OpenYAMM::Game::mm9TurretPodCooldownSeconds(5.0f, 10.0f, 1.0f) == doctest::Approx(10.0f));

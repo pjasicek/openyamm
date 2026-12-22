@@ -1,0 +1,39 @@
+# OY-661: Water Walk did nothing on MM9's water volumes. Frosgard City's harbour: the surface at -366.1, the boardwalk 38
+# over it, the bed at -1352.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/water_walk_city_canal.yml --scenario-no-color
+id: mm9.water_walk_city_canal
+title: "MM9 city: Water Walk off Frosgard's boardwalk, and back up onto it"
+world: mm9
+mode: faithful
+tags: [mm9, water, spells, regression]
+steps:
+  - new_game_flow:
+      start_map: frosgardcity.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ilsa, class: Lich, level: 60, skills: [{name: WaterMagic, level: 10, mastery: 4}, {name: AirMagic, level: 10, mastery: 4}], equipment: {}}
+          - {name: Kari, class: Knight, level: 5, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - clear_hostiles: {radius: 20000}
+  # The control, without the buff: into the water.
+  - set_pose: {map: frosgardcity.blv, x: -10720, y: -6600, z: -326, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: forward, seconds: 1}
+  - advance_runtime: {seconds: 1}
+  - assert: {water: {eye_under: true, foot_z_max: -480.0}}
+  # With it: off the boardwalk onto the water, and up again.
+  - cast_spell: {member_index: 0, spell_id: 27, skill: 10, mastery: 4}
+  - assert: {buff: {spell_id: 27, present: true}}
+  - set_pose: {map: frosgardcity.blv, x: -10720, y: -6600, z: -326, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: forward, seconds: 1}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: -366.6, foot_z_max: -365.6}}
+  - advance_runtime: {seconds: 1}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: -366.6, foot_z_max: -365.6}}
+  - set_pose: {map: frosgardcity.blv, x: -10400, y: -6600, z: -366.1, yaw_degrees: 180, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: -366.6, foot_z_max: -365.6}}
+  - press_action: {action: forward, seconds: 0.7}
+  - assert: {water: {state: dry, eye_under: false, foot_z_min: -336.1}}

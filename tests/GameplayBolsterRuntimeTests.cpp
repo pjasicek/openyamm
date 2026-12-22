@@ -1,14 +1,37 @@
 #include "doctest/doctest.h"
 
+#include "engine/TextTable.h"
 #include "game/gameplay/GameplayBolsterRuntime.h"
 #include "game/party/Party.h"
 #include "game/tables/MapStats.h"
 #include "game/tables/MergedBaseTables.h"
 
+#include <filesystem>
+#include <fstream>
+#include <sstream>
+
 using namespace OpenYAMM::Game;
 
 namespace
 {
+std::vector<std::vector<std::string>> mm9TableRows(const char *pName)
+{
+    std::ifstream file(std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/worlds/mm9/data_tables" / pName);
+    REQUIRE(file.good());
+    std::ostringstream stream;
+    stream << file.rdbuf();
+    const auto table = OpenYAMM::Engine::TextTable::parseTabSeparated(stream.str());
+    REQUIRE(table.has_value());
+    std::vector<std::vector<std::string>> rows;
+
+    for (size_t index = 0; index < table->getRowCount(); ++index)
+    {
+        rows.push_back(table->getRow(index));
+    }
+
+    return rows;
+}
+
 std::vector<std::string> monsterStatsRow(
     int id,
     const std::string &name,
@@ -980,4 +1003,73 @@ TEST_CASE("runtime bolster scales experience and corpse loot rewards")
     CHECK_EQ(scaledLoot.itemChance, 75);
     CHECK_EQ(scaledLoot.itemLevel, 5);
     CHECK_EQ(scaledLoot.itemKind, MonsterTable::LootItemKind::Weapon);
+}
+
+TEST_CASE("the kinds of MM9's monsters change none of their numbers")
+{
+    // OY-860: worlds/mm9 contributes bolster_monsters rows for the kinds alone (undead, dragon, demon, titan).
+    MonsterTable monsterTable;
+    REQUIRE(monsterTable.loadStatsFromRows(mm9TableRows("monster_data.txt")));
+    MergedBolsterMonsterTable kinds;
+    REQUIRE(kinds.loadFromRows(mm9TableRows("bolster_monsters.txt")));
+    REQUIRE(monsterTable.applyKindFlagsFromBolsterMonsterTable(kinds));
+
+    CHECK(monsterTable.findStatsById(9135)->hasKind(MonsterKind::Undead));   // Skeleton
+    CHECK(monsterTable.findStatsById(9209)->hasKind(MonsterKind::Undead));   // Lich King
+    CHECK(monsterTable.findStatsById(9212)->hasKind(MonsterKind::Dragon));   // Dragon King
+    CHECK(monsterTable.findStatsById(9242)->hasKind(MonsterKind::Demon));    // Greater Demon
+    CHECK(monsterTable.findStatsById(9204)->hasKind(MonsterKind::Titan));    // Plain Giant
+    CHECK_EQ(monsterTable.findStatsById(9001)->kindFlags, 0);                // Commoner
+    CHECK_EQ(monsterTable.findStatsById(9099)->kindFlags, 0);                // Cutpurse
+
+    const MergedBolsterMonsterTable noRows;
+    const MergedBolsterMapTable mapTable = makeBolsterMapTable(true);
+    MapStatsEntry map = {};
+    map.id = 65;
+    MonsterEntry monsterEntry = {};
+    monsterEntry.height = 256;
+
+    for (const uint32_t partyLevel : {5u, 60u, 200u})
+    {
+        const Party party = makeParty(partyLevel);
+        GameplayBolsterRuntimeContext with = {
+            .pMap = &map,
+            .pMonsterTable = &monsterTable,
+            .pBolsterMapTable = &mapTable,
+            .pBolsterMonsterTable = &kinds,
+            .pParty = &party,
+            .bolsterMonstersEnabled = true,
+        };
+        GameplayBolsterRuntimeContext without = with;
+        without.pBolsterMonsterTable = &noRows;
+
+        for (const MergedBolsterMonsterEntry &entry : kinds.entries())
+        {
+            const MonsterTable::MonsterStatsEntry *pStats = monsterTable.findStatsById(static_cast<int16_t>(entry.id));
+            CAPTURE(entry.id);
+            CAPTURE(partyLevel);
+            REQUIRE(pStats != nullptr);
+            CHECK_FALSE(entry.noBountyHunt);
+            const GameplayMonsterBolsterResult left = resolveGameplayMonsterBolster(with, *pStats, &monsterEntry);
+            const GameplayMonsterBolsterResult right = resolveGameplayMonsterBolster(without, *pStats, &monsterEntry);
+            CHECK_EQ(left.maxHp, right.maxHp);
+            CHECK_EQ(left.armorClass, right.armorClass);
+            CHECK_EQ(left.moveSpeed, right.moveSpeed);
+            CHECK_EQ(left.immobile, right.immobile);
+            CHECK_EQ(left.monsterFamilyLevel, right.monsterFamilyLevel);
+            CHECK_EQ(left.rewardMultiplier, right.rewardMultiplier);
+            CHECK_EQ(left.attack1DamageDiceRolls, right.attack1DamageDiceRolls);
+            CHECK_EQ(left.attack1DamageDiceSides, right.attack1DamageDiceSides);
+            CHECK_EQ(left.attack1DamageBonus, right.attack1DamageBonus);
+            CHECK_EQ(left.attack2DamageDiceRolls, right.attack2DamageDiceRolls);
+            CHECK_EQ(left.attack2DamageDiceSides, right.attack2DamageDiceSides);
+            CHECK_EQ(left.attack2DamageBonus, right.attack2DamageBonus);
+            CHECK_EQ(left.spell1SkillLevel, right.spell1SkillLevel);
+            CHECK_EQ(left.spell2SkillLevel, right.spell2SkillLevel);
+            CHECK_EQ(left.generatedAttack2, right.generatedAttack2);
+            CHECK_EQ(left.generatedSpell1Id, right.generatedSpell1Id);
+            CHECK_EQ(left.monsterAllowsSummons, right.monsterAllowsSummons);
+            CHECK_EQ(left.monsterAllowsReplicate, right.monsterAllowsReplicate);
+        }
+    }
 }

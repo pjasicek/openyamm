@@ -23,6 +23,7 @@ from common import ROOM_AMBIENT, opening_finishes, exit_frame, ngon, rect, surf,
 from kit import (CHITIN, GIRDER, CALM, FLESH, SKIN, BONE, HORN, BASALT, DRESSED, FLOOR, OBSIDIAN, CRUST,  # noqa
                  FLESH_FLOOR, IRIS, JAW, ICHOR, BILE, TAR, LAVA, door_spans, hive_bays, rib_vault, dome_ribs,
                  ngon_piers, ngon_side_index, horn, IVORY, VEINED, EMBER)
+import pools  # noqa: E402
 import vdl  # noqa: E402
 from map2_rows import row, standins_used  # noqa: E402
 import plan  # noqa: E402
@@ -1026,7 +1027,7 @@ def objects():
 
 # ---- wiring ------------------------------------------------------------------------------------------------------
 
-def wiring(casks, chests, nexus_sacs, arena_lights, throat_lights):
+def wiring(room_list, casks, chests, nexus_sacs, arena_lights, throat_lights):
     dead = lambda g: {'kills': {'group': g}}          # noqa: E731
     alive = lambda g: {'not': {'kills': {'group': g}}}  # noqa: E731
     ev = [
@@ -1044,13 +1045,14 @@ def wiring(casks, chests, nexus_sacs, arena_lights, throat_lights):
                               'one in the east.'}]},
         {'id': 'evt:court_text', 'preset': 'script', 'trigger': 'step', 'source': 'plate:court', 'once': True,
          'effects': [{'text': 'The floor beats. Ahead, down the stair, the Queen of the hive is waiting.'}]},
-        # Hazards (KD's tar rule, the plan's lava): a ticker reads the party's height over each pool every second
-        # and sets in_tar / in_lava; the pools are 32 deep, so a party walks out of them anywhere.
-        {'id': 'evt:hazards', 'preset': 'script', 'trigger': 'timer', 'every': 1, 'effects': [{'lua': HAZARD_LUA}]},
-        {'id': 'evt:tar', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'condition': {'map_var': 'in_tar'},
-         'effects': [{'damage': {'amount': 12, 'kind': 'body'}}, {'text': 'The tar drags at you and burns!'}]},
-        {'id': 'evt:lava', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'condition': {'map_var': 'in_lava'},
-         'effects': [{'damage': {'amount': 30, 'kind': 'fire'}}, {'text': 'The lava sears you!'}]},
+        # Hazards (KD's tar rule, the plan's lava): each burns while the party's feet are on its floor (../pools.py); the
+        # pools are 32 deep, so a party walks out of them anywhere.
+        {'id': 'evt:tar', 'preset': 'script', 'trigger': 'timer', 'every': 2,
+         'effects': [pools.guard(room_list, TAR_POOLS, 'in_tar', 'The tar drags at you and burns!'),
+                     {'damage': {'amount': 12, 'kind': 'body'}}]},
+        {'id': 'evt:lava', 'preset': 'script', 'trigger': 'timer', 'every': 2,
+         'effects': [pools.guard(room_list, LAVA_POOLS, 'in_lava', 'The lava sears you!'),
+                     {'damage': {'amount': 30, 'kind': 'fire'}}]},
     ]
     # Gloamers rise from the tar on each bridge (once each).
     ix, iy = FEN_ISLAND
@@ -1232,34 +1234,10 @@ WAVE_LUA = ('local w = IsAtLeast(MapVar("wave"), 1) and 1 or 0\n'
             'SetValue(MapVar("wave"), 1 - w)')
 VENT_LUA = ('local vents = {' + ', '.join(f'{{{x}, {y}}}' for x, y in VENTS) + '}\n'
             'for i = 1, 4 do evt.SummonMonsters(1, TIER, COUNT, vents[i][1], vents[i][2], -4608, 115, 0) end')
-def _zones():
-    """(x0, y0, x1, y1, z under which the party stands in it, kind) of every pool that burns."""
-    fx0, fy0, fx1, fy1 = bbox(plan.FENS)
-    cx0, cy0, cx1, cy1 = bbox(plan.CHANNEL)
-    sx0, sy0, sx1, sy1 = bbox(plan.SPAWN_POOL)
-    dx0, dy0, dx1, dy1 = bbox(plan.DROWNED)
-    lx0, ly0, lx1, ly1 = bbox(plan.LANDING2)
-    return [(fx0 + 256, fy0 + 256, fx1 - 256, fy1 - 256, -1552, 'tar'), (-4768, cy0, -4576, cy1, -1552, 'tar'),
-            (sx0, sy0, sx1, sy1, -1552, 'tar'), (dx0, dy0, dx1, dy1, -1552, 'tar'),
-            (-1408, -2080, 1408, -1824, -400, 'lava'), (-2976, -2784, -2592, -1120, -400, 'lava'),
-            (1504, -5216, 2528, -4576, -16, 'lava'), (lx0, ly0, lx1, ly1, -3088, 'lava'),
-            (-704, 2686, 2752, 6210, -4624, 'lava'), (2784, 3808, 4064, 5088, -4624, 'lava')]
-
-
-HAZARD_LUA = ('local x, y, z = evt.GetPartyPosition()\n'
-              'local tar, lava = 0, 0\n'
-              'local zones = {' + ', '.join('{%d, %d, %d, %d, %d, %d}' % (z[0], z[1], z[2], z[3], z[4],
-                                                                         1 if z[5] == 'tar' else 2) for z in _zones())
-              + '}\n'
-              'if x ~= nil then\n'
-              '    for _, p in ipairs(zones) do\n'
-              '        if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and z <= p[5] then\n'
-              '            if p[6] == 1 then tar = 1 else lava = 1 end\n'
-              '        end\n'
-              '    end\n'
-              'end\n'
-              'SetValue(MapVar("in_tar"), tar)\n'
-              'SetValue(MapVar("in_lava"), lava)')
+# The pools that burn (../pools.py), by level or room id.
+TAR_POOLS = [f'level:fen_tar{k}' for k in range(1, 5)] + ['level:channel_tar', 'level:drowned_tar', 'level:spawn_tar']
+LAVA_POOLS = [f'level:seam_lava{k}' for k in range(1, 4)] + [
+    'level:river_s', 'level:river_n', 'level:magma', 'level:deep_seam', 'room:arena', 'level:core']
 # The phase arrives in the named variable hh_hook_queen_phase (Hesper.callMapHook); the map's own queen_phase is a
 # declared variable, MapVar("queen_phase") in Lua (the build numbers it), not a named one (V-W, 2026-11-26).
 PHASE_LUA = ('local phase = evt.GetMapVar("hh_hook_queen_phase", 0)\n'
@@ -1329,7 +1307,8 @@ if __name__ == '__main__':
     objs['decorations'] += [d for d in RIB_DECOS if d]
     dump(os.path.join(HERE, 'rooms.yml'), rooms_data)
     dump(os.path.join(HERE, 'objects.yml'), objs)
-    dump(os.path.join(HERE, 'wiring.yml'), wiring(casks, chests, nexus_sacs, arena_lights, throat_lights))
+    dump(os.path.join(HERE, 'wiring.yml'), wiring(rooms_data['rooms'], casks, chests, nexus_sacs, arena_lights,
+                                                 throat_lights))
     vdl.save('d14')
     used = standins_used()
     print('wrote rooms.yml objects.yml wiring.yml; stand-ins:', ', '.join(f'{k} = {v}' for k, v in used.items()))

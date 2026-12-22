@@ -97,6 +97,9 @@ MM9's own (per-polygon mapping, flat light) and are gone with the terrain path. 
   surface collides, and `party_movement: {steep_slopes: block}` (headless: the party stops at the cliff's foot).
 - **Footsteps**: grass, rough ground, wood, stone, water, dirt by floor texture (`footstep_sounds`).
 - Slope limit of MM9's player (RE) and the sea: left as they are (user).
+- **The two skulls in the air** (`TheBone0`, `TheBone1`, OY-869): the Skull Thrower's parked missiles, which MM9 hides at
+  load (`ISLE_SKULL.scr`, `PROPLAUNCHER.inc :PropLauncherInit`). The map-load event 902 hides them
+  (`mm9r_common/dungeon/objects.py starts_hidden`); they stay where MM9 has them.
 
 ## The finished map (2026-11-02)
 

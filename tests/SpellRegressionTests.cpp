@@ -3538,15 +3538,19 @@ TEST_CASE("MM9 Fleet Foot shows its own name and texts in Fly's slot")
     CHECK(gameData.spellTable.findByName("Fly") == pFly);
 }
 
-TEST_CASE("MM9 Fleet Foot runs a quarter better in the green state and ends outside MM9")
+TEST_CASE("MM9 Fleet Foot runs a quarter better in the green state, half as well in a fight, and ends outside MM9")
 {
     using namespace OpenYAMM::Game;
     CHECK(fleetFootSpeedPercent(SkillMastery::Expert) == 125);
-    CHECK(fleetFootSpeedMultiplier(125, false) == doctest::Approx(1.25f));
-    CHECK(fleetFootSpeedMultiplier(125, true) == doctest::Approx(1.3125f));
-    CHECK(fleetFootSpeedMultiplier(150, true) == doctest::Approx(1.625f));
-    CHECK(fleetFootSpeedMultiplier(175, false) == doctest::Approx(1.75f));
-    CHECK(fleetFootSpeedMultiplier(175, true) == doctest::Approx(1.9375f));
+    CHECK(fleetFootSpeedMultiplier(125, FleetFootThreat::HostileNear) == doctest::Approx(1.25f));
+    CHECK(fleetFootSpeedMultiplier(125, FleetFootThreat::None) == doctest::Approx(1.3125f));
+    CHECK(fleetFootSpeedMultiplier(150, FleetFootThreat::None) == doctest::Approx(1.625f));
+    CHECK(fleetFootSpeedMultiplier(175, FleetFootThreat::HostileNear) == doctest::Approx(1.75f));
+    CHECK(fleetFootSpeedMultiplier(175, FleetFootThreat::None) == doctest::Approx(1.9375f));
+    // OY-691: the full bonus let the party outrun every fight.
+    CHECK(fleetFootSpeedMultiplier(125, FleetFootThreat::Alerted) == doctest::Approx(1.125f));
+    CHECK(fleetFootSpeedMultiplier(150, FleetFootThreat::Alerted) == doctest::Approx(1.25f));
+    CHECK(fleetFootSpeedMultiplier(175, FleetFootThreat::Alerted) == doctest::Approx(1.375f));
 
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
     Party party = OpenYAMM::Tests::makeSpellRegressionParty(gameData);
@@ -3562,8 +3566,15 @@ TEST_CASE("MM9 Fleet Foot runs a quarter better in the green state and ends outs
     worldRuntime.addActor(actor);
     CHECK(partyHasGreenAlert(worldRuntime));
     actor.preciseX = 3000.0f;
-    worldRuntime.addActor(actor);
+    const size_t nearActor = worldRuntime.addActor(actor);
     CHECK_FALSE(partyHasGreenAlert(worldRuntime));
+
+    // Only one that has noticed the party is a fight, and only from within the range the green state goes by.
+    CHECK_FALSE(partyHasAlertedHostileNear(worldRuntime));
+    worldRuntime.actor(nearActor).hasDetectedParty = true;
+    CHECK(partyHasAlertedHostileNear(worldRuntime));
+    worldRuntime.actor(nearActor).preciseX = 9000.0f;
+    CHECK_FALSE(partyHasAlertedHostileNear(worldRuntime));
 
     party.setSpellMovementMultiplier(1.5f);
     party.setRulesMovementMultiplier(0.5f);
@@ -3575,6 +3586,26 @@ TEST_CASE("MM9 Fleet Foot runs a quarter better in the green state and ends outs
     party.setFleetFootWorld(false);
     CHECK_FALSE(party.hasPartyBuff(PartyBuffId::FleetFoot));
     CHECK(party.movementMultiplier() == doctest::Approx(0.5f));
+}
+
+TEST_CASE("MM9 Fleet Foot slows at once and speeds up only when the threat has been over for a while")
+{
+    using namespace OpenYAMM::Game;
+    FleetFootPace pace;
+    CHECK(pace.update(FleetFootThreat::None, 0.1f) == FleetFootThreat::None);
+    CHECK(pace.update(FleetFootThreat::Alerted, 0.1f) == FleetFootThreat::Alerted);
+
+    // A hostile that steps over the edge of the range and back every second keeps the party slow.
+    for (int second = 0; second < 10; ++second)
+    {
+        CHECK(pace.update(FleetFootThreat::None, 1.0f) == FleetFootThreat::Alerted);
+        CHECK(pace.update(FleetFootThreat::Alerted, 1.0f) == FleetFootThreat::Alerted);
+    }
+
+    // Gone for good: the full speed is back after three seconds.
+    CHECK(pace.update(FleetFootThreat::HostileNear, 2.0f) == FleetFootThreat::Alerted);
+    CHECK(pace.update(FleetFootThreat::None, 0.9f) == FleetFootThreat::Alerted);
+    CHECK(pace.update(FleetFootThreat::None, 0.2f) == FleetFootThreat::None);
 }
 
 TEST_CASE("area spells reach no farther than the party's hit reach")

@@ -10,8 +10,8 @@ as framed infill, basalt at the foot. Generated files: change this script, then 
 
 Floors over tar (DECISIONS H-53): the walkways are each room's own floor and the black tar lies in sunken levels
 (256 deep in the Cathedral, the Vertebra Run and the Pelvis, 64 in the Atlas), so the bridges are floor strips
-between tar pools (the Atlas's vertebra bridge floats over its lake). Flights lead out of every pool; a plate at the
-top of each clears the tar's burn.
+between tar pools (the Atlas's vertebra bridge floats over its lake). Flights lead out of every pool; the tar burns by
+the party's place (../pools.py).
 """
 import math
 import os
@@ -19,6 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
+import pools  # noqa: E402
 from common import hive_button, button_light  # noqa: E402
 from common import ROOM_AMBIENT, opening_finishes, exit_frame, ngon, rect, surf, dump, q, wall_line  # noqa: E402
 from kit import _grid_up as kit_grid_up, _grid_down as kit_grid_down  # noqa: E402
@@ -811,7 +812,7 @@ def objects():
         {'id': 'plate:spine', 'room': 'room:cathedral', 'outline': rect(-2240, -4560, -2080, -4300)},
         {'id': 'plate:run', 'room': 'room:run', 'outline': rect(3457, -4100, 3713, -3980)},
         {'id': 'plate:ledge', 'room': 'room:pelvis', 'outline': rect(3457, -1780, 3713, -1660)},
-        # The tops of the flights out of the tar (their plates clear the burn).
+        # The tops of the flights out of the tar (evt:tar_off).
         {'id': 'plate:atlas_w', 'room': 'room:atlas', 'outline': rect(-4660, -2314, -4547, -2186)},
         {'id': 'plate:atlas_e', 'room': 'room:atlas', 'outline': rect(-3515, -2314, -3402, -2186)},
         {'id': 'plate:run_w', 'room': 'room:run', 'outline': rect(3257, -4230, 3385, -4147)},
@@ -893,13 +894,15 @@ def wiring(casks, chests):
         {'id': 'evt:run_rise', 'preset': 'script', 'trigger': 'step', 'source': 'plate:run', 'once': True,
          'effects': [{'summon': {'slot': 1, 'at': [3321, -3000, -1152], 'count': 2, 'group': 72}},
                      {'summon': {'slot': 1, 'at': [3849, -2600, -1152], 'count': 1, 'group': 72}}]},
-        # The tar burns: 12 Body damage every 2 s while in it; the plates at the top of each flight out clear it.
+        # The tar burns: 12 Body damage every 2 s while the party's feet are on its floor (pools.py; the step events only
+        # say the line at once).
         {'id': 'evt:tar_on', 'preset': 'script', 'trigger': 'step', 'source': tar_levels[0], 'sources': tar_levels[1:],
          'effects': [{'set': {'var': {'map_var': 'in_tar'}, 'value': 1}}, {'text': 'The tar drags at you and burns!'}]},
         {'id': 'evt:tar_off', 'preset': 'script', 'trigger': 'step', 'source': tar_plates[0], 'sources': tar_plates[1:],
          'effects': [{'set': {'var': {'map_var': 'in_tar'}, 'value': 0}}]},
-        {'id': 'evt:tar', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'condition': {'map_var': 'in_tar'},
-         'effects': [{'damage': {'amount': 12, 'kind': 'body'}}]},
+        {'id': 'evt:tar', 'preset': 'script', 'trigger': 'timer', 'every': 2,
+         'effects': [pools.guard(rooms()['rooms'], tar_levels, 'in_tar', 'The tar drags at you and burns!'),
+                     {'damage': {'amount': 12, 'kind': 'body'}}]},
         {'id': 'evt:ledge', 'preset': 'script', 'trigger': 'step', 'source': 'plate:ledge', 'once': True,
          'effects': [{'set': {'var': {'map_var': 'in_pelvis'}, 'value': 1}},
                      {'text': 'The Ossuary Tyrant rises from a throne of ribs. Between you, on a bone island, the '

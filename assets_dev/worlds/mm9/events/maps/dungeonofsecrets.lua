@@ -49,7 +49,7 @@ local DOOR = {
     elevator = {ids = {29}, open = 9.143, close = 16.000, wait = 0.00, sticky = true, locked = false, double = nil, onOpen = {{"elevator", "lock"}}, onClose = {}},   -- elevator
     entrance_button = {ids = {30}, open = 1.200, close = 1.200, wait = 0.00, sticky = true, locked = false, double = nil, onOpen = {{"entrance gate", "open"}, {"entrance button", "lock"}, {"axe door 10", "unlock"}, {"CHADWICK", "removetrap"}}, onClose = {}},   -- entrance button
     entrance_gate = {ids = {31}, open = 3.600, close = 1.200, wait = 0.00, sticky = true, locked = false, double = nil, onOpen = {{"entrance gate", "lock"}}, onClose = {}},   -- entrance gate
-    exit_gate = {ids = {32}, open = 1.385, close = 0.900, wait = 0.00, sticky = true, locked = false, double = nil, onOpen = {{"exit gate", "lock"}, {"CHADWICK", "done"}}, onClose = {{"exit gate", "lock"}}},   -- exit gate
+    exit_gate = {ids = {32}, open = 1.385, close = 0.900, wait = 0.00, sticky = true, locked = false, double = nil, onOpen = {{"exit gate", "lock"}}, onClose = {{"exit gate", "lock"}}},   -- exit gate
     fake_lever_1 = {ids = {33}, open = 0.900, close = 2.118, wait = 0.00, sticky = false, locked = false, double = nil, onOpen = {}, onClose = {}},   -- fake lever 1
     fake_lever_10 = {ids = {34}, open = 0.900, close = 2.118, wait = 0.00, sticky = false, locked = false, double = nil, onOpen = {}, onClose = {}},   -- fake lever 10
     fake_lever_11 = {ids = {35}, open = 0.900, close = 2.118, wait = 0.00, sticky = false, locked = false, double = nil, onOpen = {}, onClose = {}},   -- fake lever 11
@@ -276,7 +276,7 @@ local TRIGGER = {
     ["knockback off0"] = {box = {{4403, -143, 113}, {4444, -102, 154}}, on = true, touch = true, delay = 0.00, count = 1, msgs = {{"knockback11", "off"}, {"knockback12", "off"}, {"knockback13", "off"}, {"knockback14", "off"}, {"knockback15", "off"}, {"knockback16", "off"}, {"knockback17", "off"}, {"knockback18", "off"}, {"knockback19", "off"}, {"knockback off1", "trigger"}}},
     ["knockback off1"] = {box = {{4485, -143, 113}, {4526, -102, 154}}, on = true, touch = true, delay = 0.00, count = 1, msgs = {{"knockback21", "off"}, {"knockback22", "off"}, {"knockback23", "off"}, {"knockback24", "off"}, {"knockback25", "off"}, {"knockback26", "off"}, {"knockback27", "off"}, {"knockback28", "off"}, {"knockback29", "off"}, {"knockback20", "off"}}},
     ["exit gate close trigger"] = {box = {{4280, -1940, -46}, {4403, -1172, 210}}, on = true, touch = true, delay = 0.00, count = 0, msgs = {{"exit gate", "unlock"}, {"exit gate", "close"}, {"elevator", "unlock"}, {"elevator", "close"}, {"exit gate open trigger", "on"}}},
-    ["exit gate open trigger"] = {box = {{2944, -1848, -46}, {2954, -1592, 210}}, on = true, touch = true, delay = 0.00, count = 0, msgs = {{"exit gate", "unlock"}, {"exit gate", "open"}, {"axe door 10", "unlock"}, {"exit gate open trigger", "off"}}},
+    ["exit gate open trigger"] = {box = {{2944, -1848, -46}, {3686, -1592, 210}}, on = true, touch = true, reach = 1600, delay = 0.00, count = 0, msgs = {{"exit gate", "unlock"}, {"exit gate", "open"}, {"axe door 10", "unlock"}, {"CHADWICK", "done"}}},
     ["entrance gate close trigger"] = {box = {{2739, -1111, 15}, {2995, -855, 271}}, on = true, touch = true, delay = 0.00, count = 0, msgs = {{"entrance button", "unlock"}, {"entrance button", "close"}, {"axe door 10", "close"}, {"axe door 10", "lock"}}},
     ["entrance gate close trigger0"] = {box = {{3395, -538, 15}, {3651, -282, 271}}, on = true, touch = true, delay = 0.00, count = 0, msgs = {{"entrance gate", "unlock"}, {"entrance gate", "close"}}},
     ["water grate close trigger"] = {box = {{-1398, 1080, -82}, {-1347, 1336, 573}}, on = true, touch = true, delay = 0.00, count = 0, msgs = {{"water grate", "unlock"}, {"water grate opener", "unlock"}, {"water grate", "close"}, {"water grate opener", "close"}}},
@@ -293,7 +293,7 @@ local TRIGGER = {
     ["shoottrigger08"] = {box = {{-3052, 3338, 61}, {-3011, 3379, 102}}, on = true, touch = false, delay = 0.25, count = 1, msgs = {{"ratshooter08a", "on"}, {"ratshooter08b", "on"}, {"ratshooter08a", "off"}, {"ratshooter08b", "off"}, {"rattrigger03", "trigger"}}},
     ["rattrigger03"] = {box = {{-3052, 3420, 61}, {-3011, 3461, 102}}, on = true, touch = false, delay = 0.75, count = 1, msgs = {{"ratdead", "on"}}},
     ["knockback off"] = {box = {{4275, -456, -36}, {4531, -200, 220}}, on = true, touch = true, delay = 0.00, count = 1, msgs = {{"knockback01", "off"}, {"knockback02", "off"}, {"knockback03", "off"}, {"knockback04", "off"}, {"knockback05", "off"}, {"knockback06", "off"}, {"knockback off0", "trigger"}, {"knockback08", "off"}, {"knockback09", "off"}, {"knockback10", "off"}}},
-    ["entrance gate close trigger1"] = {box = {{3983, -650, -184}, {5294, -599, 471}}, on = true, touch = true, delay = 0.00, count = 0, msgs = {{"entrance gate", "unlock"}, {"entrance gate", "close"}, {"entrance button", "unlock"}, {"entrance button", "close"}}},
+    ["entrance gate close trigger1"] = {box = {{3983, -650, -184}, {5294, -599, 471}}, on = true, touch = true, wayOut = true, delay = 0.00, count = 0, msgs = {{"entrance gate", "unlock"}, {"entrance gate", "close"}, {"entrance button", "unlock"}, {"entrance button", "close"}}},
 }
 local SHOOTER = {
     ["ratshooter01"] = {at = {-2847, 2888, 369}, to = {237, 2176, -1806}, damage = 5, every = 4.00, missile = "Fire", projectile = "FireBolt"},
@@ -427,6 +427,7 @@ local HINTS = {
     {cog = 316, need = 17},
 }
 local TUNNEL = {{-883, 1088, -768}, {883, 1331, -205}}
+local COURSE_ROOM = {{-2560, -1318, -256}, {-973, 896, 1792}}   -- the octagon, between axe doors 4 and 5
 local SURFACE_WEST, SURFACE_EAST = {-768, 1024, -59}, {758, 1434, -59}
 
 -- A scheduler on the poll (MM9's delays): after(seconds, fn). The poll re-arms itself every 0.1 s and
@@ -506,13 +507,19 @@ local hitBy = {}
 local function damageOn(name) return var("D" .. key(name)) == 1 or (var("D" .. key(name)) == 0 and DAMAGE[name].on) end
 
 -- Chadwick (NPC417.scr): DoTrap (key 244 while the trial runs, key 243), RemoveTrap (the entrance button:
--- the trap mark goes), done (the exit gate: key 245 and the quest sound, the trap mark cleared:
--- reaching the end passes the trial whatever went off on the way; the user's decision, 2026-11-22).
+-- the trap mark goes), done (the line before the exit gate, the course run: key 245 and the
+-- quest sound, the trap mark cleared: reaching the end passes the trial whatever went off on the way, the user's
+-- decision, 2026-11-22; a trap after that marks nothing).
 local function chadwick(msg)
     if MM9.hasKey(243) == 0 then return end
-    if msg == "dotrap" then set("Trap", 1) set("Traps", var("Traps") + 1) MM9.giveKey(244)
+    if msg == "dotrap" then
+        set("Trap", 1)
+        set("Traps", var("Traps") + 1)
+        if MM9.hasKey(245) == 0 then MM9.giveKey(244) end
     elseif msg == "removetrap" then set("Trap", 0) MM9.takeKey(244)
-    elseif msg == "done" then set("Trap", 0) MM9.takeKey(244) MM9.giveKey(245)
+    elseif msg == "done" and var("CourseRun") == 1 then
+        set("CourseRun", 0)
+        set("Trap", 0) MM9.takeKey(244) MM9.giveKey(245)
         MM9.playSound("sounds/events/quest.wav")
     end
 end
@@ -661,6 +668,16 @@ local function crosses(b, ax, ay, az, bx, by, bz)
 end
 local sunk = false
 local last, inside = nil, {}   -- a touch fires when the party comes into a box (MM9 touches while it moves)
+-- A wayOut trigger (the strip across the hub before the entrance gate) fires when the party has come from the
+-- gate's side of its box out to the hub's: on the way in it would shut the gate a click over the railing opened.
+local cameFromGate = {}
+local function wentOut(name, b, x, y)
+    if x < b[1][1] - 37 or x > b[2][1] + 37 then return false end
+    if y > b[2][2] + 37 then cameFromGate[name] = true end
+    if y > b[1][2] - 37 or not cameFromGate[name] then return false end
+    cameFromGate[name] = nil
+    return true
+end
 handlers[380] = function()
     evt.StartTimer(380, seconds(0.1))
     tick = tick + 1
@@ -668,13 +685,20 @@ handlers[380] = function()
     set("Clock10", math.floor(clock * 10))
     local x, y, z = evt.GetPartyPosition()
     local px, py, pz = x, y, z
-    if last ~= nil and math.abs(last[1] - x) + math.abs(last[2] - y) + math.abs(last[3] - z) < 600 then
-        px, py, pz = last[1], last[2], last[3]
-    end
+    local from = last or {x, y, z}
+    local step = math.abs(from[1] - x) + math.abs(from[2] - y) + math.abs(from[3] - z)
+    if step < 600 then px, py, pz = from[1], from[2], from[3] end   -- longer: the party was moved
     last = {x, y, z}
+    if x > COURSE_ROOM[1][1] and x < COURSE_ROOM[2][1] and y > COURSE_ROOM[1][2] and y < COURSE_ROOM[2][2]
+            and MM9.hasKey(243) == 1 then set("CourseRun", 1) end
     for name, t in pairs(TRIGGER) do
-        if t.touch then
+        if t.wayOut then
+            if wentOut(name, t.box, x, y) then fireTrigger(name, true) end
+        elseif t.touch then
             local now = crosses(t.box, px, py, pz, x, y, z)
+            if t.reach ~= nil and step < t.reach then
+                now = crosses(t.box, from[1], from[2], from[3], x, y, z)
+            end
             if now and not inside[name] then fireTrigger(name, true) end
             inside[name] = now
         end
@@ -702,17 +726,25 @@ handlers[380] = function()
     if clock >= nextHints then nextHints = clock + 3 showHints() end
 end
 
--- Map load: the doors' DAT locks once; doors caught moving by a save end where they were going; NPC417.scr :Init
--- (a fresh trial on every visit: keys 243 and 244 go); the hints; the poll.
+-- Map load: a fresh course and a fresh trial on every visit (NPC417.scr :Init: keys 243 and 244 go).
+-- Every door, lock and trigger goes back to the DAT's start, whatever moved or waited when the party left (a
+-- message still to be sent went with the map: a button down before its shut gate, a trap left on); then the
+-- hints and the poll.
 handlers[1] = function()
-    if var("Loaded") == 0 then
-        set("Loaded", 1)
-        for g, d in pairs(DOOR) do if d.locked then set("L" .. g, 1) end end
+    set("Loaded", 1)
+    for g, d in pairs(DOOR) do
+        if state(g) ~= 0 then
+            for _, id in ipairs(d.ids) do evt.SetDoorState(id, DoorAction.Close) end
+            set("S" .. g, 0)
+        end
+        set("L" .. g, d.locked and 1 or 0)
     end
-    for g, _ in pairs(DOOR) do
-        if state(g) == 1 then set("S" .. g, 2) elseif state(g) == 3 then set("S" .. g, 0) end
-        if state(g) == 2 and not DOOR[g].sticky and not locked(g) then doorClose(g) end
+    for name, _ in pairs(TRIGGER) do set("T" .. key(name), 0) end
+    for name, _ in pairs(DAMAGE) do if var("D" .. key(name)) == 1 then set("D" .. key(name), 2) end end
+    for name, kind in pairs(KIND) do
+        if kind == "saw" and var("Saw" .. key(name)) == 1 then send(name, "off") end
     end
+    set("CourseRun", 0)
     MM9.takeKey(243)
     MM9.takeKey(244)
     set("Trap", 0)

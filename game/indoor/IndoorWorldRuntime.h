@@ -393,6 +393,7 @@ public:
     bool reputationTurnsGuards() const override;
     bool partyClimbingLadder() const override;
     bool partySwimming() const override;
+    bool partyIsWalkingOnWaterForHud() const override;
     std::optional<float> partyBreathFraction() const override;
     bool allowsLloydsBeacon() const override;
     bool allowsTownPortal() const override;

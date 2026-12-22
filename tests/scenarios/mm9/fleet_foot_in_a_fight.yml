@@ -1,0 +1,45 @@
+# Fleet Foot at Grandmaster (175 %) by the hostile creatures near (OY-691): the forward key held for 1.5 s moves the
+# party 1152 units without it, 2232 (1.9375 times) with no hostile near and 1584 (1.375 times) while one near has
+# noticed the party; before 2026-12-22 that was 2016, the full bonus. It is back three seconds after the last is gone.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/fleet_foot_in_a_fight.yml --scenario-no-color
+id: mm9.fleet_foot_in_a_fight
+title: "Fleet Foot gives half its bonus while a hostile that has noticed the party is near"
+world: mm9
+mode: faithful
+tags: [mm9, spells, movement, regression]
+steps:
+  - new_game_flow:
+      start_map: thearena.blv
+      party:
+        members:
+          - {name: Ilsa, class: Lich, level: 100, skills: [{name: AirMagic, level: 10, mastery: 4}], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - clear_hostiles: {radius: 60000}
+  - set_pose: {map: thearena.blv, x: 0, y: -800, z: 1, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - press_action: {action: forward, seconds: 1.5}
+  - assert: {party_position: {x: 0, y: 352, radius: 40}}
+  - cast_spell: {member_index: 0, spell_id: 21, skill: 10, mastery: 4}
+  - set_pose: {map: thearena.blv, x: 0, y: -800, z: 1, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - press_action: {action: forward, seconds: 1.5}
+  - assert: {party_position: {x: 0, y: 1432, radius: 40}}
+  - spawn_actor: {monster_id: 9135, x: 700, y: -800, z: 1}
+  - console: {line: "actor immobile last on"}
+  - set_pose: {map: thearena.blv, x: 0, y: -800, z: 1, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 4}
+  - assert: {actor_visible: {actor_index: last, has_detected_party: true}}
+  - press_action: {action: forward, seconds: 1.5}
+  - assert: {party_position: {x: 0, y: 784, radius: 40}}
+  # A movement phase of turn-based combat: 774 units without the spell, 1064 with half its bonus (1354 before).
+  - press_action: {action: combat}
+  - set_pose: {map: thearena.blv, x: 0, y: -800, z: 1, yaw_degrees: 90, pitch: 0}
+  - turn_based_turns: {count: 1}
+  - press_action: {action: forward, seconds: 3}
+  - assert: {party_position: {x: 0, y: 264, radius: 40}}
+  - press_action: {action: combat}
+  - clear_hostiles: {radius: 60000}
+  - set_pose: {map: thearena.blv, x: 0, y: -800, z: 1, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 4}
+  - press_action: {action: forward, seconds: 1.5}
+  - assert: {party_position: {x: 0, y: 1432, radius: 40}}

@@ -1,0 +1,114 @@
+# A shop that teaches eight skills lists all eight, each with its own row to click, and one that teaches a Druid ten
+# lists them on two pages with a "Next" row (GH-219; before 2026-12-22 the panel showed the first five skills and the
+# others could not be reached).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/gamepad/shop_teaches_every_skill.yml
+id: gamepad.shop_teaches_every_skill
+title: "Every skill a shop teaches can be reached: the last of eight in a list, the last of ten on its second page"
+world: mm9
+mode: faithful
+tags: [gamepad, dialogue, house, skills, mm9]
+steps:
+  - new_game_flow:
+      start_map: drangheimcity.blv
+      party:
+        gold: 10000
+        members:
+          - {name: Kari, class: Knight, level: 5, skills: [{name: Bodybuilding, level: 1, mastery: 1}], equipment: {}}
+          - {name: Dis, class: Druid, level: 5, skills: [{name: Alchemy, level: 1, mastery: 1}], equipment: {}}
+  - lua_event: {source: "evt.EnterHouse(30097)"} # The Forged Hammer
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - select_topic: {match_label: "Learn Skills"}
+  # Right from the middle of the screen is the list; down it, past its end, to Close; one up is its last row.
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_right]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_up]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [a]}
+  - gamepad: {seconds: 0.1}
+  - assert:
+      member_state: {member_index: 0, skill: Throwing, skill_mastery: 1}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: select_member, member_index: 1}
+  - lua_event: {source: "evt.EnterHouse(30012)"} # Sea of Magic
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - select_topic: {match_label: "Learn Skills"}
+  # The first page's last row is Next; the second page's last skill is the one above its own Next.
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_right]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_up]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [a]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_up]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_up]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [a]}
+  - gamepad: {seconds: 0.1}
+  - assert:
+      member_state: {member_index: 1, skill: WaterMagic, skill_mastery: 1}

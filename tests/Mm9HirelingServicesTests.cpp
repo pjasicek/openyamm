@@ -165,6 +165,18 @@ TEST_CASE("MM9 dismissal always clears the hire key, so the retainer can be hire
     CHECK_EQ(party.gold(), 1000);
 }
 
+TEST_CASE("MM9 dismissing a story companion keeps his quest's key")
+{
+    Party party = makeParty(100);
+    // Tamur Leng's key 190 says his reward was given; without it Frosgard City would give it, and him, again.
+    REQUIRE(OpenYAMM::Game::hireMm9Hireling(party, row(309)) == Mm9HireOutcome::Hired);
+    REQUIRE(party.campaign().hasQuestBit(90190));
+    CHECK(OpenYAMM::Game::dismissMm9Hireling(party, row(309)));
+    CHECK(party.hirelings().empty());
+    CHECK(party.campaign().hasQuestBit(90190));
+    CHECK_FALSE(OpenYAMM::Game::dismissMm9Hireling(party, row(309)));
+}
+
 TEST_CASE("MM9 healer service heals every member and hireling once per 24 game hours")
 {
     Party party = makeParty(5000);

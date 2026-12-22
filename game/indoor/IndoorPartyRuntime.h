@@ -81,6 +81,8 @@ public:
     }
     // In deep water, on the bed or at the surface: Fly Up and Fly Down swim (the flight arrows show).
     bool swimming() const;
+    // Water Walk was carrying the party on the water and has ended: turn-based combat lets it fall in at once.
+    bool waterStoppedCarrying() const;
     // The volume the eye point is in after the last update, or null.
     const IndoorWaterVolume *eyeWaterVolume() const;
     bool eyeUnderWater() const
@@ -148,6 +150,31 @@ private:
         float speedMultiplier,
         const IndoorBodyDimensions &body,
         std::vector<size_t> &contactedActorIndices);
+    // Moves the body one step at the swimming velocity of `state` (gravity off, no momentum) plus the current.
+    void swimStep(
+        IndoorSwimState state,
+        float speedMultiplier,
+        float eyePointOverSurface,
+        const std::array<float, 3> &current,
+        const IndoorBodyDimensions &body,
+        std::vector<size_t> &contactedActorIndices);
+    // Water Walk (the party's buff, or every member's own from an item) carries the party on scene water volumes.
+    bool waterWalking() const;
+    std::optional<IndoorWaterSample> waterWalkSurface(
+        const IndoorMoveState &state,
+        const IndoorBodyDimensions &body) const;
+    // One movement step of a water walking party with its eye out of the water: along the surface at the land speed,
+    // up onto it from below, or a dive (Fly Down). False: on a floor, in the air or under water, moved as without it.
+    bool stepOnWater(
+        float velocityX,
+        float velocityY,
+        float swimSpeedMultiplier,
+        const IndoorBodyDimensions &body,
+        std::vector<size_t> &contactedActorIndices,
+        IndoorMoveDebugInfo *pDebugInfo);
+    // After a land step that began over a surface Water Walk carries on and ended under it: stands on it.
+    void landOnWater(float previousFootZ, const IndoorBodyDimensions &body);
+    void standOnWater(float surfaceZ);
     // The breath, drowning and the crossing sounds after an update's steps.
     void updateWaterBreath(float deltaSeconds);
     bool burningHere(const IndoorBodyDimensions &body) const;

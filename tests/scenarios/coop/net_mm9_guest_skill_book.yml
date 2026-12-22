@@ -1,0 +1,37 @@
+id: coop.net_mm9_guest_skill_book
+title: "Co-op - a guest reads an MM9 book of several skills and learns the ones it lacks"
+world: mm9
+mode: faithful
+tags: [coop, regression, mm9, items, skills]
+steps:
+  - note:
+      text: >-
+        OY-1095 in a guest's game: its Knight knows Leather and reads the Armor book. It learns Chain and Plate, keeps
+        them after the host has answered, and the book is gone. The host's Knight learns nothing.
+  - new_game_flow:
+      start_map: sturmfordcity.blv
+      party:
+        members:
+          - {name: H, class: Knight, level: 5, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: sturmfordcity.blv
+      party:
+        members:
+          - {name: G, class: Knight, level: 5, skills: [{name: LeatherArmor, level: 1, mastery: 1}], equipment: {}}
+    game: guest
+  - grant_item: {item_id: 10291, member_index: 0}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - use_item: {item_id: 10291, member_index: 0, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 3}
+  - assert: {member_state: {member_index: 0, skill: ChainArmor, skill_mastery: 1}}
+    game: guest
+  - assert: {member_state: {member_index: 0, skill: PlateArmor, skill_mastery: 1}}
+    game: guest
+  - assert: {held_item: {active: false}}
+    game: guest
+  - console: {line: "skill get ChainArmor", expect_contains: "has no"}

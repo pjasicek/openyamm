@@ -1,0 +1,27 @@
+# OY-869: two skulls (obj_TheBone0, obj_TheBone1) hung in the air before a cliff of the Isle of Ashes. They are the Skull
+# Thrower's parked missiles; MM9 hides them at load (ISLE_SKULL.scr, PROPLAUNCHER.inc :PropLauncherInit). A look at the
+# place where they wait must find nothing: on the first visit, after a save and a load, and on a second visit.
+id: mm9.isle_parked_skulls_hidden
+title: "Isle of Ashes: the Skull Thrower's parked skulls are not seen or named in the air"
+world: mm9
+mode: faithful
+tags: [mm9, isleofashes, OY-869]
+steps:
+  - load_map: {map: isleofashes.blv}
+  - setup_shortcut: {kind: immortal}
+  - set_pose: &bone0 {map: isleofashes.blv, x: -11896, y: -2230, z: 918, yaw: 2.3562, pitch: 0}
+  - play_lua: &hidden {source: 'local name = hover(); log("hover: " .. name); if name:lower():find("skull", 1, true) then error("a parked skull is in the air") end'}
+  - set_pose: &bone1 {map: isleofashes.blv, x: -11932, y: -2184, z: 913, yaw: 2.3562, pitch: 0}
+  - play_lua: *hidden
+  - save_game: {name: isle_parked_skulls}
+  - load_game: {name: isle_parked_skulls}
+  - set_pose: *bone0
+  - play_lua: *hidden
+  - set_pose: *bone1
+  - play_lua: *hidden
+  - load_map: {map: verhoffinruins.blv}
+  - load_map: {map: isleofashes.blv}
+  - set_pose: *bone0
+  - play_lua: *hidden
+  - set_pose: *bone1
+  - play_lua: *hidden

@@ -36,7 +36,7 @@ monsters:
   9085:  # Lobber Pod
     - {mm9_ai: {archetype: crawler, attack_reach: 142, melee_sweep: 307, alert_radius: 6144, walk_speed: 384, run_speed: 576, lunge_velocity: 704, head_turn: false, always_evade: true, evade_min_seconds: 1.8, evade_max_seconds: 2.2}}
   9086:  # Lobber
-    - {mm9_ai: {archetype: turret, attack_reach: 20, melee_sweep: 154, alert_radius: 3072, head_turn: false, pod_launch: 9084, pod_cooldown_min: 5, pod_cooldown_max: 10, pod_total: 10, spell1_recovery: 2.97}}
+    - {mm9_ai: {archetype: turret, attack_reach: 20, melee_sweep: 154, alert_radius: 3072, head_turn: false, pod_launch: 9084, pod_cooldown_min: 5, pod_cooldown_max: 10, pod_total: 10, pod_alive: 3, spell1_recovery: 2.97}}
   9087:  # Airborne Icky
     - {mm9_ai: {archetype: flier, movement: fly, attack_reach: 100, melee_sweep: 64, alert_radius: 1536, walk_speed: 256, run_speed: 768, fly_speed: 768, lunge_velocity: 589, head_turn: false}}
   9088:  # Flying Icky

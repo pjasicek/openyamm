@@ -1,0 +1,133 @@
+# OY-863: nine placed monsters of Vharakesh stood under the great beast skulls with their backs in the bone (the skull's
+# collision hangs 100 to 180 over the ground) and could not get out. With the party near, the whelps, the Harrower and
+# a Trooper leave their place; whelp 97, always in the open, is the control.
+id: hesper.vharakesh_skull_monsters
+title: "Hesper: Vharakesh's monsters by the great skulls come out to fight"
+world: hesper
+mode: faithful
+tags: [encounter, regression]
+steps:
+  - new_game_flow: {start_map: hh_vharakesh.odm}
+  - setup_shortcut: {kind: immortal}
+  - set_pose: {map: hh_vharakesh.odm, x: -22400, y: 24300, z: 1992, yaw_degrees: 0, pitch: 0}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AX97', math.floor(x)); evt.SetMapVar('AY97', math.floor(y)); evt.SetMapVar('AM97', 0)"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(97); evt.SetMapVar('AM97', math.max(evt.GetMapVar('AM97'), math.floor(math.sqrt((x - evt.GetMapVar('AX97')) ^ 2 + (y - evt.GetMapVar('AY97')) ^ 2))))"}
+  - lua_event: {source: "if evt.GetMapVar('AM97') < 150 then error('monster 97 is stuck: it moved ' .. evt.GetMapVar('AM97') .. ' in 6 s') end"}
+  - set_pose: {map: hh_vharakesh.odm, x: -12698, y: 21380, z: 2042, yaw_degrees: 90, pitch: 0}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AX95', math.floor(x)); evt.SetMapVar('AY95', math.floor(y)); evt.SetMapVar('AM95', 0)"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AX96', math.floor(x)); evt.SetMapVar('AY96', math.floor(y)); evt.SetMapVar('AM96', 0)"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(95); evt.SetMapVar('AM95', math.max(evt.GetMapVar('AM95'), math.floor(math.sqrt((x - evt.GetMapVar('AX95')) ^ 2 + (y - evt.GetMapVar('AY95')) ^ 2))))"}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(96); evt.SetMapVar('AM96', math.max(evt.GetMapVar('AM96'), math.floor(math.sqrt((x - evt.GetMapVar('AX96')) ^ 2 + (y - evt.GetMapVar('AY96')) ^ 2))))"}
+  - lua_event: {source: "if evt.GetMapVar('AM95') < 150 then error('monster 95 is stuck: it moved ' .. evt.GetMapVar('AM95') .. ' in 6 s') end"}
+  - lua_event: {source: "if evt.GetMapVar('AM96') < 150 then error('monster 96 is stuck: it moved ' .. evt.GetMapVar('AM96') .. ' in 6 s') end"}
+  - set_pose: {map: hh_vharakesh.odm, x: -10150, y: -22900, z: 1500, yaw_degrees: 90, pitch: 0}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AX58', math.floor(x)); evt.SetMapVar('AY58', math.floor(y)); evt.SetMapVar('AM58', 0)"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(58); evt.SetMapVar('AM58', math.max(evt.GetMapVar('AM58'), math.floor(math.sqrt((x - evt.GetMapVar('AX58')) ^ 2 + (y - evt.GetMapVar('AY58')) ^ 2))))"}
+  - lua_event: {source: "if evt.GetMapVar('AM58') < 150 then error('monster 58 is stuck: it moved ' .. evt.GetMapVar('AM58') .. ' in 6 s') end"}
+  - set_pose: {map: hh_vharakesh.odm, x: -24845, y: 9000, z: 2400, yaw_degrees: 90, pitch: 0}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AX80', math.floor(x)); evt.SetMapVar('AY80', math.floor(y)); evt.SetMapVar('AM80', 0)"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "local x, y = evt.GetMapActorPosition(80); evt.SetMapVar('AM80', math.max(evt.GetMapVar('AM80'), math.floor(math.sqrt((x - evt.GetMapVar('AX80')) ^ 2 + (y - evt.GetMapVar('AY80')) ^ 2))))"}
+  - lua_event: {source: "if evt.GetMapVar('AM80') < 150 then error('monster 80 is stuck: it moved ' .. evt.GetMapVar('AM80') .. ' in 6 s') end"}

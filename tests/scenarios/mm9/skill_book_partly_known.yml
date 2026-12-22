@@ -1,0 +1,33 @@
+# MM9's books of several skills (Armor 10291, Elemental 10294) teach the skills the reader lacks and may learn, and are
+# used up; they are refused, and kept, only when none is left (OY-1095). Before 2026-12-22 one known skill, or one the
+# class cannot learn, refused the whole book.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/skill_book_partly_known.yml --scenario-no-color
+id: mm9.skill_book_partly_known
+title: "A skill book teaches the skills its reader still lacks and may learn"
+world: mm9
+mode: faithful
+tags: [mm9, items, skills, regression]
+steps:
+  - new_game_flow:
+      start_map: sturmfordcity.blv
+      party:
+        members:
+          - {name: Kari, class: Knight, level: 5, skills: [{name: LeatherArmor, level: 4, mastery: 1}], equipment: {}}
+          - {name: Arne, class: Archer, level: 5, skills: [{name: Bow, level: 1, mastery: 1}], equipment: {}}
+          - {name: Dis, class: Druid, level: 5, skills: [{name: FireMagic, level: 1, mastery: 1}], equipment: {}}
+  - grant_item: {item_id: 10291, member_index: 0}
+  - grant_item: {item_id: 10291, member_index: 1}
+  - grant_item: {item_id: 10291, member_index: 1}
+  - grant_item: {item_id: 10294, member_index: 2}
+  # Knows Leather at 4: keeps it, learns Chain and Plate.
+  - use_item: {item_id: 10291, member_index: 0, expect: applied}
+  - assert: {member_state: {member_index: 0, skill: LeatherArmor, skill_level_min: 4, skill_level_max: 4}}
+  - assert: {member_state: {member_index: 0, skill: ChainArmor, skill_mastery: 1}}
+  - assert: {member_state: {member_index: 0, skill: PlateArmor, skill_mastery: 1}}
+  # An Archer has no Plate: learns the other two. Nothing is left for him in the second book: refused and kept.
+  - use_item: {item_id: 10291, member_index: 1, expect: applied}
+  - assert: {member_state: {member_index: 1, skill: ChainArmor, skill_mastery: 1}}
+  - use_item: {item_id: 10291, member_index: 1, expect: refused}
+  - play_lua: {max_seconds: 10, source: 'assert(item_count(10291) == 1, "one Armor book is left")'}
+  - use_item: {item_id: 10294, member_index: 2, expect: applied}
+  - assert: {member_state: {member_index: 2, skill: WaterMagic, skill_mastery: 1}}

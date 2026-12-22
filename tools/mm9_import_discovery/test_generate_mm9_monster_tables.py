@@ -325,6 +325,37 @@ class Mm9MonsterBodyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not write"):
             generator.apply_body_overrides(rows, {9999: {3: "10"}})
 
+    def test_kinds_fill_only_the_note_and_the_type(self) -> None:
+        import tempfile
+        data = [["#", "Name"], ["9135", "Skeleton"], ["9136", "Skeleton Warrior"], ["9212", "Dragon King"]]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "kinds.tsv"
+            path.write_text("# comment\nkind\trows\nDragon\t212\nUndead\t135-136\n", encoding="utf-8")
+            rows = generator.bolster_monster_rows(data, generator.read_monster_kinds(path))
+            self.assertEqual([row[:3] for row in rows[2:]], [
+                ["9135", "Skeleton", "Undead"], ["9136", "Skeleton Warrior", "Undead"],
+                ["9212", "Dragon King", "Dragon"]])
+            for row in rows[2:]:
+                self.assertEqual(len(row), len(rows[1]))
+                self.assertEqual(row[3:], ["", "", "", "", "0", "-", "-", "-", "-", "-", "-", "", "", ""])
+            with self.assertRaisesRegex(ValueError, "does not write"):
+                generator.bolster_monster_rows(data[:2], generator.read_monster_kinds(path))
+            path.write_text("kind\trows\nUndead\t135\nDemon\t135\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "two kinds"):
+                generator.read_monster_kinds(path)
+            path.write_text("kind\trows\nGhost\t135\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unknown kind"):
+                generator.read_monster_kinds(path)
+
+    def test_the_undead_are_mm9s_undead_faction(self) -> None:
+        source = Path(__file__).resolve().parents[2] / "mm9/extracted/DATA/DATA/MONSTERS.txt"
+        if not source.exists():
+            self.skipTest("MM9 extracted data not present")
+        kinds = generator.read_monster_kinds(Path(__file__).resolve().parent / "mm9_monster_kinds.tsv")
+        faction = {number for number, row in generator.source_monsters(source).items()
+                   if generator.source_value(row, "hostility_group") == "6"}
+        self.assertEqual({number for number, kind in kinds.items() if kind == "Undead"}, faction)
+
     def test_mm9_rule_replaces_the_row_scale_with_a_dat_scale(self) -> None:
         import mm9_monster_bodies as bodies
 

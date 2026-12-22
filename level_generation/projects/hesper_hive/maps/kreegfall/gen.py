@@ -199,6 +199,7 @@ CASKS = [((67, 101), 'might', 'ashgate'), ((69, 101), 'intellect', 'ashgate'), (
 # The twelve spawning pods (Burn the Pods): six in the Cinder lowlands, six in the Creepmire.
 PODS = [(52, 92), (94, 100), (60, 116), (108, 96), (40, 80), (64, 72),
         (36, 40), (54, 58), (101, 58.5), (124, 50), (70, 30), (112, 72)]
+# The tents' collision models must stay the last ones of the installed map: tents_last.py after every build (OY-864).
 TENTS = [(73, 88.5), (80, 88.5), (70.5, 97.5), (78.5, 99.5)]
 VENTS = [(58, 102), (48, 96), (62, 88), (44, 90), (88, 108), (60, 80), (52, 84), (84, 112)]
 EGG_CLUSTERS = [(106, 44), (112, 42), (120, 42), (126, 46), (108, 54), (114, 56), (126, 54), (120, 50)]
@@ -212,6 +213,7 @@ G_ASHGATE = 43
 G_CREEP = 44           # the creep round the Creep beacon
 G_EGGS = 50            # 50..57 the hatching clusters, 60..67 their brood
 G_VENTS = 70           # 70..77 the vents' swarms
+VENT_WAVES = 3         # swarms a whole vent spits per visit to the map (OY-1205)
 G_TENTS = 80           # 80..83 the tents' brood
 G_WAVES = 85
 
@@ -1109,6 +1111,13 @@ def clutch_foreground():
     return out
 
 
+# A group whose spread ends under a scattered rock (OY-863; see the same table in maps/vharakesh/gen.py): its monsters
+# stand one by one, in world units. Same order, same actor numbers.
+STAND = {
+    'rib_crawlers_2': [(-15088, 20480), (-15515, 20162), (-15307, 21085), (-14923, 19910)],
+}
+
+
 def actors():
     out = []
     for aid, monster, at, count, spread, group, notes in PLACED + eggs_and_creep():
@@ -1116,6 +1125,10 @@ def actors():
                  'hostile': True, 'notes': notes}
         if group is not None:
             entry['group'] = group
+        if aid in STAND:
+            out += [{**entry, 'id': f'{aid}_{k}', 'at': [x / 512 + 80, 80 - y / 512], 'count': 1, 'spread': 0}
+                    for k, (x, y) in enumerate(STAND[aid], 1)]
+            continue
         out.append(entry)
     for i, at in enumerate(PODS):
         row = 10070 + i if i < 10 else 10150 + (i - 10)
@@ -1272,7 +1285,7 @@ def placed_decorations():
                                 {'text': 'You put the brood tent to the torch. It burns down to its ribs.'},
                                 {'lua': raze_lua()}],
                     'notes': 'Raze Ashgate: burned by a click; hatches brood while it stands (evt:tent_N).'})
-    # Imp vents on the ash plain: smashed by a click; spit Cinderlings while whole.
+    # Imp vents on the ash plain: smashed by a click; spit Cinderlings while whole, VENT_WAVES swarms a visit.
     for i, at in enumerate(VENTS, 1):
         out.append({'id': f'thing:vent_{i}', 'kind': 'decoration', 'at': [R(at[0]), R(at[1])],
                     'decoration': 'hh_imp_vent', 'title': 'Imp vent',
@@ -1491,16 +1504,26 @@ def events():
                                          f'and evt.CheckMonstersKilled(1, {group}, 0, true)'},
                     'effects': [{'summon': {'slot': 1 if c[1] > 62 else 3, 'at': [*cell_to_map(c), ground_z(c) + 32],
                                             'count': 2, 'group': group}}]})
-    # Imp vents spit six Cinderlings (by row) until smashed; brood tents hatch brood until razed.
+    # Imp vents spit six Cinderlings (by row), VENT_WAVES times a visit and never again once smashed; the first swarm
+    # says so once. Leaving the map ends the visit (a save keeps the count). Brood tents hatch brood until razed.
     for i, c in enumerate(VENTS, 1):
         group = G_VENTS + i - 1
         x, y = cell_to_map(c)
         z = ground_z(c) + 48
         out.append({'id': f'evt:vent_{i}', 'trigger': 'timer', 'every': 4,
                     'condition': {'all': [{'not': {'map_var': f'vent{i}_dead'}},
+                                          {'lua': f'evt.GetMapVar("vent{i}_waves", 0) < {VENT_WAVES}'},
                                           {'lua': f'{lua_near(c, 1400)} and evt.CheckMonstersKilled(1, {group}, 0, true)'}]},
-                    'lua': summon_lua(M_CINDERLING, x, y, z, 6, group),
-                    'notes': f'Vent {i}: six Cinderlings while whole.'})
+                    'lua': summon_lua(M_CINDERLING, x, y, z, 6, group)
+                    + f'\nevt.SetMapVar("vent{i}_waves", evt.GetMapVar("vent{i}_waves", 0) + 1)'
+                    + '\nif evt.GetMapVar("vent_hint", 0) == 0 then'
+                    + '\n  evt.SetMapVar("vent_hint", 1)'
+                    + '\n  evt.StatusText("The vent spits out a swarm of imps. Smash the vent, or more will follow.", 6)'
+                    + '\nend',
+                    'notes': f'Vent {i}: {VENT_WAVES} swarms of six Cinderlings a visit while whole.'})
+    out.append({'id': 'evt:vents_rest', 'trigger': 'leave',
+                'lua': f'for i = 1, {len(VENTS)} do evt.SetMapVar("vent" .. i .. "_waves", 0) end',
+                'notes': 'The visit ends: a vent left whole spits again the next time.'})
     for i, c in enumerate(TENTS, 1):
         group = G_TENTS + i - 1
         x, y = cell_to_map(c)

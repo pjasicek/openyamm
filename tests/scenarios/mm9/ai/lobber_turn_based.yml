@@ -7,7 +7,7 @@ steps:
   - note:
       text: >-
         Ruling Q1 of pin archive p11: MM9's loops do not run in turn-based combat, so a Lobber only ever shot there.
-        Now its granted action is a pod while it may lob (fewer than five alive, fewer than pod_total launched, its
+        Now its granted action is a pod while it may lob (fewer than three alive, fewer than pod_total launched, its
         5-10 s wait run by the world time of completed turns).
   - new_game_flow:
       start_map: thearena.blv
@@ -18,5 +18,5 @@ steps:
   - assert: {turn_based: {active: true}}
   - ai_trace_dump: {arena_monster: 0, decisions_only: true}
   - assert:
-      ai_trace: {arena_monster: 0, decision: pod_launch, min_count: 2, max_count: 5}
-  - assert: {actor_count: {monster_id: 9084, min: 2, max: 5}}
+      ai_trace: {arena_monster: 0, decision: pod_launch, min_count: 2, max_count: 3}
+  - assert: {actor_count: {monster_id: 9084, min: 2, max: 3}}

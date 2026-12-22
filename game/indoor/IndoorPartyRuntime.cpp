@@ -547,6 +547,7 @@ void IndoorPartyRuntime::update(
     const float speedMultiplier = m_movementSpeedMultiplier * m_party.movementMultiplier() * wadeSpeed;
     // Scene water volumes (MM9's deep water): their tops where their movers stand now; nothing on any other map.
     const bool inWaterMap = waterActive();
+    const bool waterWalk = inWaterMap && waterWalking();
 
     if (inWaterMap)
     {
@@ -597,11 +598,21 @@ void IndoorPartyRuntime::update(
             continue;
         }
 
-        if (inWaterMap
-            && stepInWater(m_movementSpeedMultiplier * m_party.movementMultiplier(), body, contactedActorIndices))
+        const float swimSpeedMultiplier = m_movementSpeedMultiplier * m_party.movementMultiplier();
+        IndoorMoveDebugInfo waterDebugInfo = {};
+        const bool steppedOnWater = waterWalk
+            && stepOnWater(
+                desiredVelocityX * speedMultiplier + (dashing ? m_dashVelocityX : 0.0f),
+                desiredVelocityY * speedMultiplier + (dashing ? m_dashVelocityY : 0.0f),
+                swimSpeedMultiplier,
+                body,
+                contactedActorIndices,
+                touchFacesRun ? &waterDebugInfo : nullptr);
+
+        if (steppedOnWater || (inWaterMap && stepInWater(swimSpeedMultiplier, body, contactedActorIndices)))
         {
             recordSteppedFloorFace(m_steppedFloorFaces, m_movementState);
-            noteTouchedWall(nullptr);
+            noteTouchedWall(steppedOnWater ? &waterDebugInfo : nullptr);
             m_pendingJumpRequested = false;
             m_pendingJumpVelocity.reset();
             m_pendingJumpLift = DefaultJumpLift;
@@ -650,6 +661,12 @@ void IndoorPartyRuntime::update(
             false,
             false,
             PartyGravityPerSecond);
+        // Walked down a shore, off a quay or fallen from any height onto water that carries the party.
+        if (waterWalk && m_swimInput.vertical >= 0)
+        {
+            landOnWater(previousMovementState.footZ, body);
+        }
+
         // Landing in water does not hurt (MM9 skips its landing path in water).
         // (Nor on a sky face: the party is out of the map and about to be put back.)
         if (m_movementState.landedThisFrame
@@ -1024,38 +1041,7 @@ bool IndoorPartyRuntime::stepInWater(
     if (state == IndoorSwimState::Submerged || state == IndoorSwimState::Surface)
     {
         const float surfaceZ = bodyWater ? bodyWater->surfaceZ : (eyeWater ? eyeWater->surfaceZ : eyePointZ);
-        const IndoorSwimVelocity velocity = indoorSwimVelocity(
-            state, m_swimInput, speedMultiplier, eyePointZ - surfaceZ, IndoorMovementStepSeconds);
-        // Gravity off, no momentum: the step's velocity is the input's (MM9 sets it from zero each frame).
-        IndoorMoveState swimming = m_movementState;
-        swimming.grounded = false;
-        swimming.supportFaceIndex = static_cast<size_t>(-1);
-        swimming.verticalVelocity = velocity.z + current[2];
-        m_movementState = m_movementController.resolveMove(
-            swimming,
-            body,
-            velocity.x + current[0],
-            velocity.y + current[1],
-            false,
-            IndoorMovementStepSeconds,
-            &contactedActorIndices,
-            std::nullopt,
-            true,
-            nullptr,
-            false,
-            false,
-            DefaultJumpVelocity,
-            DefaultJumpLift,
-            false,
-            false,
-            false,
-            false,
-            false,
-            0.0f);
-        m_movementState.verticalVelocity = 0.0f;
-        m_movementState.landedThisFrame = false;
-        m_movementState.fallStartZ = m_movementState.footZ;
-        m_movementState.fallDistance = 0.0f;
+        swimStep(state, speedMultiplier, eyePointZ - surfaceZ, current, body, contactedActorIndices);
         return true;
     }
 
@@ -1091,6 +1077,253 @@ bool IndoorPartyRuntime::stepInWater(
     }
 
     return false;
+}
+
+void IndoorPartyRuntime::swimStep(
+    IndoorSwimState state,
+    float speedMultiplier,
+    float eyePointOverSurface,
+    const std::array<float, 3> &current,
+    const IndoorBodyDimensions &body,
+    std::vector<size_t> &contactedActorIndices)
+{
+    const IndoorSwimVelocity velocity =
+        indoorSwimVelocity(state, m_swimInput, speedMultiplier, eyePointOverSurface, IndoorMovementStepSeconds);
+    // Gravity off, no momentum: the step's velocity is the input's (MM9 sets it from zero each frame).
+    IndoorMoveState swimming = m_movementState;
+    swimming.grounded = false;
+    swimming.supportFaceIndex = static_cast<size_t>(-1);
+    swimming.verticalVelocity = velocity.z + current[2];
+    m_movementState = m_movementController.resolveMove(
+        swimming,
+        body,
+        velocity.x + current[0],
+        velocity.y + current[1],
+        false,
+        IndoorMovementStepSeconds,
+        &contactedActorIndices,
+        std::nullopt,
+        true,
+        nullptr,
+        false,
+        false,
+        DefaultJumpVelocity,
+        DefaultJumpLift,
+        false,
+        false,
+        false,
+        false,
+        false,
+        0.0f);
+    m_movementState.verticalVelocity = 0.0f;
+    m_movementState.landedThisFrame = false;
+    m_movementState.fallStartZ = m_movementState.footZ;
+    m_movementState.fallDistance = 0.0f;
+}
+
+bool IndoorPartyRuntime::waterWalking() const
+{
+    if (m_party.hasPartyBuff(PartyBuffId::WaterWalk))
+    {
+        return true;
+    }
+
+    // An item's water walking is its wearer's own: outdoors the others drown, so here it carries a party whose every
+    // member has it.
+    const std::vector<Character> &members = m_party.members();
+    return !members.empty()
+        && std::all_of(members.begin(), members.end(),
+            [](const Character &member)
+            {
+                return member.waterWalking;
+            });
+}
+
+std::optional<IndoorWaterSample> IndoorPartyRuntime::waterWalkSurface(
+    const IndoorMoveState &state,
+    const IndoorBodyDimensions &body) const
+{
+    const IndoorMapData *pMapData = m_movementController.indoorMapData();
+
+    if (pMapData == nullptr || pMapData->waterVolumes.empty())
+    {
+        return std::nullopt;
+    }
+
+    return indoorWaterWalkSurface(
+        pMapData->waterVolumes, m_waterTopOffsets, state.x, state.y, state.footZ, body.height);
+}
+
+bool IndoorPartyRuntime::waterStoppedCarrying() const
+{
+    return m_swimState == IndoorSwimState::WaterWalk && !waterWalking();
+}
+
+bool IndoorPartyRuntime::stepOnWater(
+    float velocityX,
+    float velocityY,
+    float swimSpeedMultiplier,
+    const IndoorBodyDimensions &body,
+    std::vector<size_t> &contactedActorIndices,
+    IndoorMoveDebugInfo *pDebugInfo)
+{
+    // Rounding of the surface height only.
+    constexpr float SurfaceSlack = 0.01f;
+    constexpr size_t NoFace = static_cast<size_t>(-1);
+    const IndoorMapData &mapData = *m_movementController.indoorMapData();
+    const std::optional<IndoorWaterSample> surface = waterWalkSurface(m_movementState, body);
+    const float eyePointZ = m_movementState.eyeZ() - IndoorSwimEyePointDrop;
+
+    // Under water the party swims as ever, and comes up onto the surface once its eye is out.
+    if (!surface || m_swimMemory.surfaceJump
+        || indoorWaterAt(mapData.waterVolumes, m_waterTopOffsets, m_movementState.x, m_movementState.y, eyePointZ))
+    {
+        return false;
+    }
+
+    const float gap = surface->surfaceZ - m_movementState.footZ;
+    const bool onFloor = m_movementState.grounded && m_movementState.supportFaceIndex != NoFace;
+
+    if (onFloor && (gap <= 0.0f || m_pendingJumpRequested || m_swimInput.vertical < 0))
+    {
+        // On a shore or a quay; jumping off a shallow bed; Fly Down held on it: wading.
+        return false;
+    }
+
+    if (m_movementState.verticalVelocity > 0.0f)
+    {
+        // An event's jump launched the party off the water.
+        m_movementState.grounded = false;
+        m_movementState.supportFaceIndex = NoFace;
+        return false;
+    }
+
+    const std::array<float, 3> &current = mapData.waterVolumes[surface->volumeIndex].current;
+
+    if (m_swimInput.vertical < 0)
+    {
+        if (!m_movementState.grounded && m_movementState.verticalVelocity < 0.0f)
+        {
+            // Falling with Fly Down held: straight in.
+            return false;
+        }
+
+        // The dive: down as from the surface pose, until the eye is under and the party swims.
+        m_swimMemory.wasSubmerged = true;
+        m_swimState = IndoorSwimState::Surface;
+        swimStep(IndoorSwimState::Surface, swimSpeedMultiplier, eyePointZ - surface->surfaceZ, current, body,
+            contactedActorIndices);
+        return true;
+    }
+
+    const bool standing = gap <= SurfaceSlack;
+
+    if (standing && m_movementState.grounded && m_pendingJumpRequested)
+    {
+        // The land jump, off the water: the movement controller launches a jump off a floor only.
+        m_movementState.footZ = surface->surfaceZ + m_pendingJumpLift;
+        m_movementState.verticalVelocity = m_pendingJumpVelocity.value_or(DefaultJumpVelocity);
+        m_movementState.grounded = false;
+        m_movementState.supportFaceIndex = NoFace;
+        m_movementState.fallStartZ = m_movementState.footZ;
+        m_pendingJumpRequested = false;
+        m_pendingJumpVelocity.reset();
+        m_pendingJumpLift = DefaultJumpLift;
+        return false;
+    }
+
+    // Standing the step keeps its height and still climbs a shore or a step as from a floor; from under the surface
+    // (wading, just come up, a higher water's edge) the party rises to it.
+    IndoorMoveState walking = m_movementState;
+    walking.footZ = standing ? surface->surfaceZ : m_movementState.footZ;
+    walking.grounded = standing;
+    walking.supportFaceIndex = NoFace;
+    walking.verticalVelocity = standing ? 0.0f : std::min(IndoorSwimSpeed, gap / IndoorMovementStepSeconds);
+    m_movementState = m_movementController.resolveMove(
+        walking,
+        body,
+        velocityX + current[0],
+        velocityY + current[1],
+        false,
+        IndoorMovementStepSeconds,
+        &contactedActorIndices,
+        std::nullopt,
+        true,
+        pDebugInfo,
+        false,
+        false,
+        DefaultJumpVelocity,
+        DefaultJumpLift,
+        standing,
+        false,
+        false,
+        false,
+        false,
+        0.0f);
+    m_movementState.verticalVelocity = 0.0f;
+    m_movementState.landedThisFrame = false;
+    m_movementState.fallStartZ = m_movementState.footZ;
+    m_movementState.fallDistance = 0.0f;
+    m_jumpCarryVelocityX = 0.0f;
+    m_jumpCarryVelocityY = 0.0f;
+    m_swimMemory = {};
+    m_swimState = IndoorSwimState::WaterWalk;
+
+    const bool nowOnFloor = m_movementState.grounded && m_movementState.supportFaceIndex != NoFace;
+    const std::optional<IndoorWaterSample> surfaceNow = waterWalkSurface(m_movementState, body);
+
+    if (nowOnFloor && (!surfaceNow || m_movementState.footZ >= surfaceNow->surfaceZ))
+    {
+        // Up on the shore.
+        m_swimState = IndoorSwimState::Dry;
+    }
+    else if (surfaceNow && surfaceNow->surfaceZ - m_movementState.footZ <= SurfaceSlack)
+    {
+        standOnWater(surfaceNow->surfaceZ);
+    }
+    else if (standing && nowOnFloor && surfaceNow->surfaceZ <= surface->surfaceZ + SurfaceSlack)
+    {
+        // The step settled onto a bed just under the surface.
+        standOnWater(surfaceNow->surfaceZ);
+    }
+    else if (!nowOnFloor)
+    {
+        // Under the surface still (rising, or stooped under a low ceiling), or past the water's edge: not on a floor.
+        m_movementState.grounded = false;
+    }
+
+    return true;
+}
+
+void IndoorPartyRuntime::landOnWater(float previousFootZ, const IndoorBodyDimensions &body)
+{
+    if (m_movementState.verticalVelocity > 0.0f)
+    {
+        return;
+    }
+
+    const std::optional<IndoorWaterSample> surface = waterWalkSurface(m_movementState, body);
+
+    if (surface && m_movementState.footZ < surface->surfaceZ
+        && previousFootZ >= surface->surfaceZ - IndoorWaterWalkReach)
+    {
+        standOnWater(surface->surfaceZ);
+    }
+}
+
+void IndoorPartyRuntime::standOnWater(float surfaceZ)
+{
+    m_movementState.footZ = surfaceZ;
+    m_movementState.verticalVelocity = 0.0f;
+    m_movementState.grounded = true;
+    m_movementState.supportFaceIndex = static_cast<size_t>(-1);
+    m_movementState.landedThisFrame = false;
+    m_movementState.fallStartZ = surfaceZ;
+    m_movementState.fallDistance = 0.0f;
+    m_jumpCarryVelocityX = 0.0f;
+    m_jumpCarryVelocityY = 0.0f;
+    m_swimMemory = {};
+    m_swimState = IndoorSwimState::WaterWalk;
 }
 
 void IndoorPartyRuntime::updateWaterBreath(float deltaSeconds)
@@ -1135,8 +1368,8 @@ void IndoorPartyRuntime::updateWaterBreath(float deltaSeconds)
 
 void IndoorPartyRuntime::keepPlacementInWater(float requestedFootZ, const IndoorBodyDimensions &body)
 {
-    // A party placed in deep water (a save made swimming, a teleport into a lake) stays where it was put instead of
-    // standing on the bed under it.
+    // A party placed in deep water (a save made swimming, a teleport into a lake), or on water that carries it, stays
+    // where it was put instead of standing on the bed under it.
     if (!waterActive() || requestedFootZ <= m_movementState.footZ + 1.0f)
     {
         return;
@@ -1145,7 +1378,7 @@ void IndoorPartyRuntime::keepPlacementInWater(float requestedFootZ, const Indoor
     IndoorMoveState requested = m_movementState;
     requested.footZ = requestedFootZ;
 
-    if (!bodyWaterSample(requested, body))
+    if (!bodyWaterSample(requested, body) && !(waterWalking() && waterWalkSurface(requested, body)))
     {
         return;
     }

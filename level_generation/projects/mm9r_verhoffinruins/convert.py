@@ -128,6 +128,8 @@ ITEM_CAPSTONE, ITEM_WRIT, EXP_PLACED, EXP_WRIT = 396, 392, 154000, 162000
 KEY_BOOK, KEY_BOOK2, KEY_BOOK_DONE, ITEM_FAKE_BOOK = 281, 290, 282, 242      # fakebook.scr
 ITEM_DOOR5_KEY = 559                                                        # givetake.scr "559", DoorLock.scr "559 1"
 SAW_DAMAGE, PIT_DAMAGE, DROWN_DAMAGE, BOLT_DAMAGE = 40, 5, 10, 20
+TRAP_DOORWAY = 64           # native: the trap room's box reaches from its water into DD5's doorway, up to the leaves
+TRAP_EMPTY_SECONDS = 60     # a full trap room without a party drains by itself after this long (script_water)
 # DamageTriggerTarget/Message of the bust monsters: a hit turns on the dust Fire over the corridor (BreakOutDust0 "On")
 DUST_ON_HIT = {"BustWraith0": "BreakOutDust0", "BustWraith1": "BreakOutDust0", "BustWraith2": "BreakOutDust0",
                "BustWraith3": "BreakOutDust0"}
@@ -500,6 +502,7 @@ class VerhoffinRuins(dungeon.Hooks):
         self.boxes["SawDamage"] = self.model_box(build, "saw damage")
         self.boxes["PitDamage"] = self.model_box(build, "ElectricDamager1")
         self.boxes["TrapRoom"] = self.model_box(build, TRAP_MODEL, top_lt=0.0)
+        self.boxes["TrapRoom"][0][0] -= TRAP_DOORWAY
         self.boxes["TortureChamber"] = self.lt_box(build, (-2900, -128, -1720), (-1850, 64, -1190))
         self.points = {name: self.native_point(build, source.properties(name)["Pos"])
                        for name in (*DOOR_SHOOTERS, *sorted(set(DUST_ON_HIT.values()) | {d for _, d, _ in SLABS.values()}))
@@ -610,7 +613,7 @@ class VerhoffinRuins(dungeon.Hooks):
             f"local BOX = {{{', '.join(f'{k} = {{{lua.point(v[0])}, {lua.point(v[1])}}}' for k, v in sorted(boxes.items()))}}}",
             "",
         ]
-        script.doors()
+        script.doors(skip_groups=("DD5",))      # the trap room's door locks (script_water)
         script.chests()
         lines = [
             "-- Doors MM9 locks with nothing to open them (DoubleDoorL/R10, TortureChamberDoor6/7) and the trap room's dummy",
@@ -818,6 +821,10 @@ class VerhoffinRuins(dungeon.Hooks):
                 "    if var(\"WaterState\") ~= 1 then return end",
                 f"    evt.StartTimer({T_WATER}, seconds(1))",
                 "    set(\"WaterSeconds\", var(\"WaterSeconds\") + 1)",
+                "    -- Not MM9's: a room the party left while it was full (a defeat, a teleport, out as the door shut) drains",
+                f"    -- by itself, {TRAP_EMPTY_SECONDS} s after the valve at the earliest; its only drain button is inside.",
+                "    local x, y, z = evt.GetPartyPosition()",
+                f"    if var(\"WaterSeconds\") >= {TRAP_EMPTY_SECONDS} and not inBox(BOX.TrapRoom, x, y, z) then trapDrain() end",
                 "end",
             ]
         else:
@@ -833,6 +840,8 @@ class VerhoffinRuins(dungeon.Hooks):
                 "    end",
                 "end",
             ]
+        door = next(m["event"] for m in build.movers if m["group"] == "DD5" and m["event"])
+        self._registrations.append((door, "Door", "Door"))
         return [
             "",
             "-- The water trap (DrainWater.scr on WaterTrap): opening any of the four nozzles fills the room (its fill: the",
@@ -840,6 +849,10 @@ class VerhoffinRuins(dungeon.Hooks):
             "-- nozzles' OpenTriggers light the drain button's PerceptionBrush and put out the nozzles' PerceptionLights).",
             "-- The water rises to the ceiling at MM9's 10 LT a second; under it the party drowns. The drain button",
             "-- (WaterRoomButton2) lowers it again and unlocks the door and the nozzles (TriggerWaterUnlock).",
+            f"handlers[{door}] = function()   -- DD5",
+            "    if var(\"WaterState\") == 1 then locked() return end",
+            "    toggleGroup(\"DD5\")",
+            "end",
             "local function trapFill()",
             "    if var(\"WaterState\") ~= 0 then return end",
             "    set(\"WaterState\", 1)",

@@ -1,0 +1,91 @@
+id: mm9.undead_and_slaying_kinds
+title: MM9's undead answer the undead spells, and the slaying enchants know its undead, dragons, demons and giants
+world: mm9
+mode: faithful
+tags: [mm9, monsters, spells, items]
+steps:
+  - note:
+      text: >-
+        OY-860: monster kinds come from bolster_monsters rows and world mm9 contributed none, so Destroy, Turn and
+        Control Undead refused every MM9 undead and no slaying enchant or artifact worked in MM9. The kinds:
+        tools/mm9_import_discovery/mm9_monster_kinds.tsv.
+  - new_game_flow:
+      start_map: thearena.blv
+      party:
+        gold: 100
+        food: 10
+        members:
+          - {name: Ilsa, class: Lich, level: 100, skills: [{name: DarkMagic, level: 10, mastery: 4}], equipment: {}}
+          - {name: Pia, class: PriestLight, level: 100, skills: [{name: SpiritMagic, level: 10, mastery: 4}, {name: LightMagic, level: 10, mastery: 4}], equipment: {}}
+          - {name: Ragnar, class: Knight, level: 100, skills: [{name: Sword, level: 10, mastery: 2}], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - set_pose: {map: thearena.blv, x: 0, y: -400, z: 1, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 60000}
+  # Destroy Undead kills a Skeleton (9135) and refuses the living (Cutpurse 9099). Skill 80, whose 16 + 80d16 is at
+  # least 96, always takes its 87 HP (Light 0: no resistance roll); at skill 10 (26 to 176) one cast in six does not.
+  - spawn_actor: {monster_id: 9135, x: 0, y: 500, z: 1}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.3}
+  - cast_spell: {member_index: 1, spell_id: 79, skill: 80, mastery: 4, actor_index: last, expect: applied}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {actor_count: {monster_id: 9135, min: 0, max: 0}}
+  - spawn_actor: {monster_id: 9099, x: 0, y: 500, z: 1}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.3}
+  - cast_spell: {member_index: 1, spell_id: 79, skill: 10, mastery: 4, actor_index: last, expect: refused}
+  - cast_spell: {member_index: 1, spell_id: 48, skill: 10, mastery: 3}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {turn_based: {actor_index: last, actor_effect: fear, effect_max: 0.0}}
+  - assert: {actor_count: {monster_id: 9099, min: 1, max: 1}}
+  - clear_hostiles: {radius: 60000}
+  # Turn Undead frightens a Zombie (9182).
+  - spawn_actor: {monster_id: 9182, x: 0, y: 500, z: 1}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.3}
+  - cast_spell: {member_index: 1, spell_id: 48, skill: 10, mastery: 3}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {turn_based: {actor_index: last, actor_effect: fear, effect_min: 60}}
+  - clear_hostiles: {radius: 60000}
+  # Control Undead takes a Canopic Mummy (9144, Dark 20); skill 10 at Grandmaster is below a Skeleton's Dark 90.
+  - spawn_actor: {monster_id: 9144, x: 0, y: 500, z: 1}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.3}
+  - cast_spell: {member_index: 0, spell_id: 94, skill: 10, mastery: 4, actor_index: last, expect: applied}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {turn_based: {actor_index: last, actor_effect: control, effect_min: 60}}
+  - clear_hostiles: {radius: 60000}
+  # Undead Slaying (special 64) doubles against a Skeleton.
+  - spawn_actor: {monster_id: 9135, near_party: true}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.2}
+  - grant_item: {item_id: 1, member_index: 2, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 2, count: 300, record: skeleton, report: true}
+  - grant_item: {item_id: 1, special: 64, member_index: 2, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 2, count: 300, ratio_to: skeleton, applied_ratio: [1.7, 2.3], report: true}
+  - clear_hostiles: {radius: 60000}
+  # Dragon Slaying (40) does not.
+  - spawn_actor: {monster_id: 9135, near_party: true}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.2}
+  - grant_item: {item_id: 1, member_index: 2, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 2, count: 300, record: skeleton_dragon, report: true}
+  - grant_item: {item_id: 1, special: 40, member_index: 2, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 2, count: 300, ratio_to: skeleton_dragon, applied_ratio: [0.8, 1.25], report: true}
+  - clear_hostiles: {radius: 60000}
+  # Dragon Slaying doubles against the Dragon King (level 500: few of the blows land).
+  - spawn_actor: {monster_id: 9212, near_party: true}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.2}
+  - grant_item: {item_id: 1, member_index: 2, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 2, count: 3000, record: dragon_king, report: true}
+  - grant_item: {item_id: 1, special: 40, member_index: 2, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 2, count: 3000, ratio_to: dragon_king, applied_ratio: [1.6, 2.6], report: true}
+  - clear_hostiles: {radius: 60000}
+  # Titan slaying (65, of David) doubles against a Plain Giant.
+  - spawn_actor: {monster_id: 9204, near_party: true}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.2}
+  - grant_item: {item_id: 1, member_index: 2, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 2, count: 300, record: giant, report: true}
+  - grant_item: {item_id: 1, special: 65, member_index: 2, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 2, count: 300, ratio_to: giant, applied_ratio: [1.6, 2.6], report: true}

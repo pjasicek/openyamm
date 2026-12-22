@@ -1,0 +1,29 @@
+# OY-661: over Frosgard City's harbour (the surface at -366.1) an Expert Water Walk of skill 1 lasts ten game minutes,
+# twenty seconds in real time: it carries the party for them, then the party sinks into ordinary swimming.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/water_walk_runs_out.yml --scenario-no-color
+id: mm9.water_walk_runs_out
+title: "MM9: Water Walk runs out over deep water: the party sinks and swims"
+world: mm9
+mode: faithful
+tags: [mm9, water, spells, regression]
+steps:
+  - new_game_flow:
+      start_map: frosgardcity.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ilsa, class: Lich, level: 60, skills: [{name: WaterMagic, level: 10, mastery: 4}, {name: AirMagic, level: 10, mastery: 4}], equipment: {}}
+          - {name: Kari, class: Knight, level: 5, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - clear_hostiles: {radius: 20000}
+  - set_pose: {map: frosgardcity.blv, x: -10720, y: -6600, z: -326, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - cast_spell: {member_index: 0, spell_id: 27, skill: 1, mastery: 2}
+  - assert: {buff: {spell_id: 27, present: true}}
+  - press_action: {action: forward, seconds: 1}
+  - advance_runtime: {seconds: 4}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: -366.6, foot_z_max: -365.6}}
+  - advance_runtime: {seconds: 19}
+  - assert: {buff: {spell_id: 27, present: false}}
+  - assert: {water: {eye_under: true, foot_z_max: -500.1}}

@@ -23,6 +23,7 @@
 #include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/maps/SaveGame.h"
 #include "game/party/PlaythroughStatistics.h"
+#include "game/party/WorldSpells.h"
 #include "game/gameplay/QuestHandInMarkers.h"
 #include "game/mm9/Mm9QuestMarkers.h"
 #include "game/rules/LentAura.h"
@@ -740,6 +741,9 @@ private:
     void updateLentAuras(float deltaSeconds);
     // The pets of the local party and of every guest in the map (SummonerPetRuntime).
     void updateSummonerPets(IGameplayWorldRuntime &worldRuntime, float deltaSeconds);
+    // MM9's Fleet Foot: the speed the local party moves at, by the hostile creatures near it.
+    void updateFleetFootSpeed(IGameplayWorldRuntime &worldRuntime, float deltaSeconds);
+    FleetFootPace m_fleetFootPace;
     float m_lentAuraSeconds = 0.0f;
     bool m_aurasLent = false;
 

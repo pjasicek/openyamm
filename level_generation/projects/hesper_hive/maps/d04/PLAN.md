@@ -180,8 +180,8 @@ painting d04_b, so they read as targets from the iris.
 `evt:arrive` (load, once: "The Spawning Pits. Something below breathes in time with the eggs."), `evt:exit`,
 `evt:gallery_hatch`, `evt:pit_hatch_1..3`, `evt:nest_enter`, `evt:clutch_1..6`, `evt:cluster_1..6_dead`,
 `evt:mother_dead`, `evt:hoard_door` (locked text "Living chitin. It will not open while the Brood Mother lives."),
-`evt:acid_on` / `evt:acid_off` / `evt:acid` (the Bone Bridge channel: stepping into it sets `on_acid`, the bridge
-platform clears it, a 2 s timer does 10 Body damage while set), the chest events, and the two casks
+`evt:acid_on` / `evt:acid_off` / `evt:acid` (the Bone Bridge channel: a 2 s timer does 10 Body damage while
+the party's feet are on its floor, `maps/pools.py`; stepping into it says the line), the chest events, and the two casks
 (`Hesper.drinkCask('personality')`, `Hesper.drinkCask('endurance')`: lane W/K10's cask hook; once each).
 
 Doors: `door:hall_iris` (descent to hall) and `door:pit_iris` (rear gallery to pit), irises that open both ways

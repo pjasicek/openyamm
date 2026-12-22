@@ -154,10 +154,20 @@ end
 
 -- Ivsar Forktooth (NPC90.scr :Onrude, :FollowPlayer): key 194 is taken, and unless he is home (key 21) walking out with him is the alarm. MM9 has him follow;
 -- here, sent by Bjarni (key 17), he goes ahead ("If we get separated I'll meet you outside").
+-- Both only through his open cell: talked to between the bars he stays, his key is taken back (the journal, his
+-- place outside and the map load read it as "free") and he can be asked again.
 handlers[50068] = function()
     if MM9.hasKey(194) == 1 and MM9.hasKey(242) == 0 then MM9.openRude(90) return end
     MM9.takeKey(194)
     if MM9.hasKey(21) == 1 then return end
+    local cell = evt.GetDoorState(DOORS.Celldoor6)
+    if cell == MechanismState.Closed or cell == MechanismState.Closing then
+        if MM9.hasKey(17) == 1 then
+            MM9.takeKey(17)
+            evt.StatusText("The door is locked.")
+        end
+        return
+    end
     alarm()
     if MM9.hasKey(17) == 1 then MM9.removeActor(41) end
 end

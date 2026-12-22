@@ -1,0 +1,56 @@
+id: coop.net_mm9_water_walk
+title: "Co-op - Water Walk carries a guest and the host on an MM9 lake, each seen on the water by the other"
+world: mm9
+mode: faithful
+tags: [coop, regression, mm9, water, spells]
+steps:
+  - note:
+      text: >-
+        OY-661. Each game works out its own party's Water Walk; the others draw its body at the feet's height it sends.
+        On Thjorgard's lake (the surface at 3143.7, 3144 in the console's list; the bed at 2761) the guest casts it and
+        walks from the beach onto the water, seen there by the host; then the host does. The guest's spell carries the
+        guest alone: the host without it is in the water until it casts its own.
+  - new_game_flow:
+      start_map: thjorgard.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: H, class: Lich, level: 60, skills: [{name: WaterMagic, level: 10, mastery: 4}], equipment: {}}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: thjorgard.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Lich, level: 60, skills: [{name: WaterMagic, level: 10, mastery: 4}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: thjorgard.blv, x: 12500, y: -1300, z: 3190, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 20000}
+  - advance_runtime: {seconds: 1}
+  - cast_spell: {member_index: 0, spell_id: 27, skill: 10, mastery: 4}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 12700 -880 3190", expect_contains: "player 1 at 12700"}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: forward, seconds: 1.5}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert: {water: {state: water_walk, eye_under: false, foot_z_min: 3143.2, foot_z_max: 3144.2}}
+    game: guest
+  - console: {line: "coop net", expect_contains: " 3144 member"}
+  # The host without the spell: in the water. With its own it walks on it, and the guest sees it there.
+  - set_pose: {map: thjorgard.blv, x: 12700, y: -1300, z: 3190, yaw_degrees: 0, pitch: 0}
+  - press_action: {action: forward, seconds: 1.5}
+  - assert: {water: {eye_under: true}}
+  - cast_spell: {member_index: 0, spell_id: 27, skill: 10, mastery: 4}
+  - set_pose: {map: thjorgard.blv, x: 12700, y: -1300, z: 3190, yaw_degrees: 0, pitch: 0}
+  - press_action: {action: forward, seconds: 1.5}
+  - advance_runtime: {seconds: 1}
+  - assert: {water: {state: water_walk, eye_under: false, foot_z_min: 3143.2, foot_z_max: 3144.2}}
+  - console: {line: "coop net", expect_contains: " 3144 member"}
+    game: guest

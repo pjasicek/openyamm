@@ -20,7 +20,7 @@ shooter), 2 (the corridor and the stair over a hidden spinning blade), 3 (the le
 real, one twin on the far wall, 2.9 s to the door), 4 (the upper corridor over the flooded pool room: a double-axe trap
 under a floor plate; the lower corridor and a submerged tunnel under it), 5 (the octagon and its elevator down), 6 (a
 gauntlet of ten plates springing swinging bars, a crusher, a ram, scythes, spinning wheels and saws); past axe door 6
-the exit gate opens and tells Chadwick "done": key 245 and the reward (10 000 experience), whatever traps went off
+the line before the exit gate opens it and tells Chadwick "done": key 245 and the reward (10 000 experience), whatever traps went off
 on the way (MM9: only with no trap set off; Deviations).
 
 ## Build and review
@@ -174,6 +174,20 @@ about 0.17 s headless).
   hurt and throw the party (`convert.py` chadwick()). No geometry of this map is lower than the party's body on the
   course (a crouch scan of the BLV, 2026-11-22). Check: `tests/scenarios/mm9/dungeon_of_secrets_trial_with_traps.yml`
   (axe door 10 opened late, the course walked on, the gate gives 245, Chadwick pays) and promotions segment 39 (clean).
+
+- **"Done" comes from the line before the exit gate, not from the opened gate** (2026-12-22, OY-1177). MM9's gate sends it
+  1.4 s after the party came up to it, when it has finished opening: a party under Fleet Foot was out before that (its
+  exit shuts the gate: no message), and a gate that already stood open sent nothing, its line having switched itself
+  off. The line now sends it at every touch, never switches off and reaches up to the gate (the poll runs once a turn in
+  turn-based mode). It passes a party that has been in the octagon (between axe doors 4 and 5) since it took the trial
+  (map variable `CourseRun`), so that nobody passes by walking in and out of an open exit gate. Every way to the exit
+  leads through the octagon (axe doors 4 and 5 are its only two portals), whoever opened the doors and however. A trap
+  after the pass gives no trap mark.
+- **The strip before the entrance gate works on the way out only** (`entrance gate close trigger1`, 2026-12-22, OY-965):
+  MM9's shuts gate and button at every touch, and the button can be clicked from the hub over the railing here.
+- **A fresh course on every visit** (2026-12-22): the map load puts every door, lock and trigger back to the DAT's start
+  (a map left while something moved lost the messages still to be sent: a button down before its shut gate).
+  Checks: `tests/scenarios/mm9/dungeon_of_secrets_entrance_gate.yml` and `dungeon_of_secrets_trial_finish.yml`.
 
 ## Baked lighting
 

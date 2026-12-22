@@ -179,6 +179,39 @@ float dialogueTitleLineAdvance(const GameplayScreenRuntime::HudFontHandle &font,
     return static_cast<float>(std::max(1, font.fontHeight - 3)) * fontScale;
 }
 
+struct WrappedDialogueTitle
+{
+    std::vector<std::string> lines;
+    float lineHeight = 0.0f;
+    float lineAdvance = 0.0f;
+    float textHeight = 0.0f;
+};
+
+WrappedDialogueTitle wrapDialogueTitle(
+    const GameplayScreenRuntime &view,
+    const GameplayScreenRuntime::HudFontHandle &font,
+    const GameplayScreenRuntime::HudLayoutElement &layout,
+    float width,
+    float scale,
+    const std::string &label)
+{
+    const float fontScale = snappedHudFontScale(scale * std::max(0.1f, layout.textScale));
+    const float textWidthScaled = std::max(0.0f, width - std::abs(layout.textPadX * scale) * 2.0f);
+    const float textWrapWidth = textWidthScaled / std::max(1.0f, fontScale);
+    WrappedDialogueTitle title = {};
+    title.lines = view.wrapHudTextToWidth(font, label, textWrapWidth);
+
+    if (title.lines.empty())
+    {
+        title.lines.push_back(label);
+    }
+
+    title.lineHeight = static_cast<float>(font.fontHeight) * fontScale;
+    title.lineAdvance = dialogueTitleLineAdvance(font, fontScale);
+    title.textHeight = title.lineHeight + static_cast<float>(title.lines.size() - 1) * title.lineAdvance;
+    return title;
+}
+
 float renderWrappedCenteredDialogueTitle(
     GameplayScreenRuntime &view,
     const GameplayScreenRuntime::HudLayoutElement &layout,
@@ -198,20 +231,12 @@ float renderWrappedCenteredDialogueTitle(
         return resolved.height;
     }
 
-    const float fontScale = snappedHudFontScale(resolved.scale * std::max(0.1f, layout.textScale));
-    const float textWidthScaled =
-        std::max(0.0f, resolved.width - std::abs(layout.textPadX * resolved.scale) * 2.0f);
-    const float textWrapWidth = textWidthScaled / std::max(1.0f, fontScale);
-    std::vector<std::string> wrappedLines = view.wrapHudTextToWidth(*font, label, textWrapWidth);
-
-    if (wrappedLines.empty())
-    {
-        wrappedLines.push_back(label);
-    }
-
-    const float lineHeight = static_cast<float>(font->fontHeight) * fontScale;
-    const float lineAdvance = dialogueTitleLineAdvance(*font, fontScale);
-    const float textHeight = lineHeight + static_cast<float>(wrappedLines.size() - 1) * lineAdvance;
+    const WrappedDialogueTitle title =
+        wrapDialogueTitle(view, *font, layout, resolved.width, resolved.scale, label);
+    const std::vector<std::string> &wrappedLines = title.lines;
+    const float lineHeight = title.lineHeight;
+    const float lineAdvance = title.lineAdvance;
+    const float textHeight = title.textHeight;
     const float startY = resolved.y + std::max(0.0f, (resolved.height - textHeight) * 0.5f);
     GameplayScreenRuntime::HudLayoutElement lineLayout = layout;
     lineLayout.textAlignX = UiLayoutManager::TextAlignX::Center;
@@ -1699,13 +1724,7 @@ void GameplayDialogueRenderer::renderDialogueEventPanel(
 
         if (shouldRenderInCurrentPass(renderAboveHud, hudZThreshold, pEffectiveHouseTitleLayout->zIndex))
         {
-            const std::string houseTitle =
-                isTransitionDialog
-                    ? view.activeEventDialog().title
-                    : (!view.activeEventDialog().houseTitle.empty()
-                        ? view.activeEventDialog().houseTitle
-                        : Engine::localizeRecord(
-                            pHostHouseEntry->name, "house", pHostHouseEntry->id, "name", "house"));
+            const std::string houseTitle = eventPanelHeading(view.activeEventDialog(), pHostHouseEntry);
             const float renderedTitleHeight =
                 renderWrappedCenteredDialogueTitle(
                     view,
@@ -2016,25 +2035,29 @@ void GameplayDialogueRenderer::renderDialogueEventPanel(
             const std::optional<GameplayScreenRuntime::HudFontHandle> topicFont =
                 view.findHudFont(pTopicRowLayout->fontName);
             const bool showHoveredShopTopic = hoveredHouseServiceTopicText.has_value();
-            const size_t visibleActionCount =
-                showHoveredShopTopic
-                ? 1
-                : (suppressServiceTopicsForShopOverlay ? 0 : eventDialogVisibleActionCount(view.activeEventDialog()));
             const float availableTop = contentY;
             const float availableHeight =
                 resolvedEventDialog->y + resolvedEventDialog->height - panelPaddingY - availableTop;
             std::vector<std::string> actionLabels;
-            actionLabels.reserve(visibleActionCount);
 
-            for (size_t actionIndex = 0; actionIndex < visibleActionCount; ++actionIndex)
+            if (showHoveredShopTopic)
             {
-                actionLabels.push_back(showHoveredShopTopic
-                        ? *hoveredHouseServiceTopicText
-                        : view.activeEventDialog().actions[actionIndex].label);
+                actionLabels.push_back(*hoveredHouseServiceTopicText);
+            }
+            else if (!suppressServiceTopicsForShopOverlay)
+            {
+                actionLabels = eventTopicLabels(view.activeEventDialog());
             }
 
             const EventTopicRows topicRows = layoutEventTopicRows(
-                view, width, height, panelScale, panelInnerWidth, actionLabels, availableHeight);
+                view,
+                width,
+                height,
+                panelScale,
+                panelInnerWidth,
+                actionLabels,
+                availableHeight,
+                showHoveredShopTopic ? 0 : view.eventDialogSelectionIndex());
             const float topicLineHeight = topicRows.lineHeight;
             const float rowGap = topicRows.rowGap;
             const float totalHeight = topicRows.totalHeight;
@@ -2045,13 +2068,14 @@ void GameplayDialogueRenderer::renderDialogueEventPanel(
             const float topicListCenterOffsetY = 8.0f * panelScale;
             float rowY = availableTop + std::max(0.0f, (availableHeight - totalHeight) * 0.5f) - topicListCenterOffsetY;
 
-            for (size_t actionIndex = 0; actionIndex < visibleActionCount; ++actionIndex)
+            // The page's actions, and its "Next" row last.
+            for (size_t rowIndex = 0; rowIndex < actionRowHeights.size(); ++rowIndex)
             {
                 GameplayScreenRuntime::ResolvedHudLayoutElement resolvedRow = {};
                 resolvedRow.x = resolvedTopicRowTemplate ? resolvedTopicRowTemplate->x : panelInnerX;
                 resolvedRow.y = rowY;
                 resolvedRow.width = resolvedTopicRowTemplate ? resolvedTopicRowTemplate->width : panelInnerWidth;
-                resolvedRow.height = actionRowHeights[actionIndex];
+                resolvedRow.height = actionRowHeights[rowIndex];
                 resolvedRow.scale = topicRows.scale;
 
                 if (shouldRenderInCurrentPass(renderAboveHud, hudZThreshold, pTopicRowLayout->zIndex))
@@ -2060,7 +2084,7 @@ void GameplayDialogueRenderer::renderDialogueEventPanel(
                     const float pressAreaHeight =
                         std::min(
                             resolvedRow.height,
-                            std::max(topicLineHeight, actionPressHeights[actionIndex]) + pressAreaInsetY * 2.0f);
+                            std::max(topicLineHeight, actionPressHeights[rowIndex]) + pressAreaInsetY * 2.0f);
                     const float pressAreaY = resolvedRow.y + (resolvedRow.height - pressAreaHeight) * 0.5f;
                     const bool isHovered = !showHoveredShopTopic
                         && dialogMouseX >= resolvedRow.x
@@ -2078,7 +2102,7 @@ void GameplayDialogueRenderer::renderDialogueEventPanel(
                             hoveredTopicRowLayout.textColorAbgr = HoveredDialogueTopicTextColorAbgr;
                         }
 
-                        for (const std::string &wrappedLine : wrappedActionLabels[actionIndex])
+                        for (const std::string &wrappedLine : wrappedActionLabels[rowIndex])
                         {
                             GameplayScreenRuntime::ResolvedHudLayoutElement resolvedLine = resolvedRow;
                             resolvedLine.y = lineY;
@@ -2102,16 +2126,60 @@ void GameplayDialogueRenderer::renderDialogueEventPanel(
                         view.renderLayoutLabel(
                             isHovered ? hoveredTopicRowLayout : *pTopicRowLayout,
                             resolvedRow,
-                            showHoveredShopTopic
-                                ? *hoveredHouseServiceTopicText
-                                : view.activeEventDialog().actions[actionIndex].label);
+                            wrappedActionLabels[rowIndex].front());
                     }
                 }
 
-                rowY += actionRowHeights[actionIndex] + rowGap;
+                rowY += actionRowHeights[rowIndex] + rowGap;
             }
         }
     }
+}
+
+std::string GameplayDialogueRenderer::eventPanelHeading(
+    const EventDialogContent &dialog,
+    const HouseEntry *pHostHouseEntry)
+{
+    if (dialog.presentation == EventDialogPresentation::Transition)
+    {
+        return dialog.title;
+    }
+
+    if (!dialog.houseTitle.empty() || pHostHouseEntry == nullptr)
+    {
+        return dialog.houseTitle;
+    }
+
+    return Engine::localizeRecord(pHostHouseEntry->name, "house", pHostHouseEntry->id, "name", "house");
+}
+
+float GameplayDialogueRenderer::eventPanelTitleHeight(
+    const GameplayScreenRuntime &view,
+    const std::string &layoutId,
+    float width,
+    float templateHeight,
+    float scale,
+    const std::string &label)
+{
+    const GameplayScreenRuntime::HudLayoutElement *pLayout = view.findHudLayoutElement(layoutId);
+    const std::optional<GameplayScreenRuntime::HudFontHandle> font =
+        pLayout != nullptr && !label.empty() ? view.findHudFont(pLayout->fontName) : std::nullopt;
+    return font
+        ? std::max(templateHeight, wrapDialogueTitle(view, *font, *pLayout, width, scale, label).textHeight)
+        : templateHeight;
+}
+
+std::vector<std::string> GameplayDialogueRenderer::eventTopicLabels(const EventDialogContent &dialog)
+{
+    std::vector<std::string> labels;
+    labels.reserve(dialog.actions.size());
+
+    for (const EventDialogAction &action : dialog.actions)
+    {
+        labels.push_back(action.label);
+    }
+
+    return labels;
 }
 
 GameplayDialogueRenderer::EventTopicRows GameplayDialogueRenderer::layoutEventTopicRows(
@@ -2121,11 +2189,18 @@ GameplayDialogueRenderer::EventTopicRows GameplayDialogueRenderer::layoutEventTo
     float panelScale,
     float panelInnerWidth,
     const std::vector<std::string> &labels,
-    float availableHeight)
+    float availableHeight,
+    size_t selectedAction)
 {
     constexpr size_t RowsAtTemplateSize = 5;
     constexpr float SmallestFitFactor = 0.7f;
     constexpr float FitFactorStep = 0.05f;
+    // A list that needs pages gains nothing from the smallest size.
+    constexpr float PagedFactor = 0.85f;
+    // Rows of a longer list stand closer than the template's: a line of text with room to click it.
+    constexpr float CompactRowHeight = 20.0f;
+    constexpr float CompactRowPadding = 4.0f;
+    const bool compactRows = labels.size() > RowsAtTemplateSize;
     const GameplayScreenRuntime::HudLayoutElement *pTopicRowLayout = view.findHudLayoutElement("DialogueTopicRow_1");
     EventTopicRows rows;
 
@@ -2150,7 +2225,7 @@ GameplayDialogueRenderer::EventTopicRows GameplayDialogueRenderer::layoutEventTo
     const float rowWidth = resolvedTopicRowTemplate ? resolvedTopicRowTemplate->width : panelInnerWidth;
 
     const auto layoutAt =
-        [&](float factor)
+        [&](float factor, const std::vector<std::string> &texts)
         {
             EventTopicRows laidOut;
             laidOut.scale = templateScale * factor;
@@ -2165,9 +2240,10 @@ GameplayDialogueRenderer::EventTopicRows GameplayDialogueRenderer::layoutEventTo
                     - std::abs(pTopicRowLayout->textPadX * topicFontScale) * 2.0f
                     - 4.0f * topicFontScale);
             const float topicTextWidth = std::max(0.0f, topicTextWidthScaled / std::max(0.01f, topicFontScale));
-            const float minimumRowHeight = templateRowHeight * factor;
+            const float minimumRowHeight = compactRows ? CompactRowHeight * panelScale : templateRowHeight;
+            const float rowPadding = compactRows ? CompactRowPadding * panelScale : 0.0f;
 
-            for (const std::string &label : labels)
+            for (const std::string &label : texts)
             {
                 std::vector<std::string> wrappedLines = topicFont
                     ? view.wrapHudTextToWidth(*topicFont, label, topicTextWidth)
@@ -2180,26 +2256,29 @@ GameplayDialogueRenderer::EventTopicRows GameplayDialogueRenderer::layoutEventTo
 
                 const float wrappedRowHeight = static_cast<float>(wrappedLines.size()) * laidOut.lineHeight;
                 laidOut.lines.push_back(std::move(wrappedLines));
-                laidOut.rowHeights.push_back(std::max(minimumRowHeight, wrappedRowHeight));
+                laidOut.rowHeights.push_back(std::max(minimumRowHeight, wrappedRowHeight + rowPadding));
                 laidOut.textHeights.push_back(wrappedRowHeight);
-            }
-
-            for (size_t rowIndex = 0; rowIndex < laidOut.rowHeights.size(); ++rowIndex)
-            {
-                laidOut.totalHeight += laidOut.rowHeights[rowIndex];
-
-                if (rowIndex + 1 < laidOut.rowHeights.size())
-                {
-                    laidOut.totalHeight += laidOut.rowGap;
-                }
             }
 
             return laidOut;
         };
+    const auto totalRowHeight =
+        [](const EventTopicRows &laidOut)
+        {
+            float total = laidOut.rowGap * float(std::max<size_t>(laidOut.rowHeights.size(), 1) - 1);
 
-    rows = layoutAt(1.0f);
+            for (const float rowHeight : laidOut.rowHeights)
+            {
+                total += rowHeight;
+            }
 
-    if (labels.size() <= RowsAtTemplateSize)
+            return total;
+        };
+
+    rows = layoutAt(1.0f, labels);
+    rows.totalHeight = totalRowHeight(rows);
+
+    if (!compactRows)
     {
         return rows;
     }
@@ -2208,9 +2287,37 @@ GameplayDialogueRenderer::EventTopicRows GameplayDialogueRenderer::layoutEventTo
          rows.totalHeight > availableHeight && factor >= SmallestFitFactor - 0.001f;
          factor -= FitFactorStep)
     {
-        rows = layoutAt(factor);
+        rows = layoutAt(factor, labels);
+        rows.totalHeight = totalRowHeight(rows);
     }
 
+    if (rows.totalHeight <= availableHeight)
+    {
+        return rows;
+    }
+
+    // Too long even so: the page with the selected action, and the row that leads to the next page.
+    const EventTopicRows all = layoutAt(PagedFactor, labels);
+    const EventTopicRows nextRow = layoutAt(PagedFactor, {Engine::tr("Next")});
+    const EventDialogTopicPage page = eventDialogTopicPage(
+        all.rowHeights, all.rowGap, nextRow.rowHeights.front(), availableHeight, selectedAction);
+    rows = nextRow;
+    rows.firstAction = page.firstAction;
+    rows.nextPageAction = page.hasNextRow ? std::optional<size_t>(page.nextFirstAction) : std::nullopt;
+
+    if (!page.hasNextRow)
+    {
+        rows.lines.clear();
+        rows.rowHeights.clear();
+        rows.textHeights.clear();
+    }
+
+    const std::ptrdiff_t first = std::ptrdiff_t(page.firstAction);
+    const std::ptrdiff_t end = std::ptrdiff_t(page.firstAction + page.actionCount);
+    rows.lines.insert(rows.lines.begin(), all.lines.begin() + first, all.lines.begin() + end);
+    rows.rowHeights.insert(rows.rowHeights.begin(), all.rowHeights.begin() + first, all.rowHeights.begin() + end);
+    rows.textHeights.insert(rows.textHeights.begin(), all.textHeights.begin() + first, all.textHeights.begin() + end);
+    rows.totalHeight = totalRowHeight(rows);
     return rows;
 }
 

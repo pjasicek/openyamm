@@ -1185,28 +1185,14 @@ InventoryItemUseResult InventoryItemUseRuntime::useItemOnMember(
                 return makeFailure(result.action, itemCannotBeUsedStatusText(*pItemDefinition));
             }
 
+            // A book of several skills (MM9's Armor, Blade and Elemental books, one skill each in MM9) teaches the ones
+            // the reader lacks and may learn, and is refused only when none of them is left (OY-1095).
             std::vector<std::string> learnableSkills;
             bool hasAlreadyKnownSkill = false;
-            const ClassSkillTable *pClassSkillTable = party.classSkillTable();
 
             for (const std::string &skillName : targetSkills)
             {
-                const bool classCanLearn = pClassSkillTable != nullptr
-                    && pClassSkillTable->getEffectiveCap(
-                        pTargetMember->className,
-                        pTargetMember->raceId,
-                        skillName) != SkillMastery::None;
-
-                if (!classCanLearn)
-                {
-                    continue;
-                }
-
-                if (pTargetMember->hasSkill(skillName))
-                {
-                    hasAlreadyKnownSkill = true;
-                    continue;
-                }
+                hasAlreadyKnownSkill = hasAlreadyKnownSkill || pTargetMember->hasSkill(skillName);
 
                 if (party.canMemberLearnSkill(targetMemberIndex, skillName))
                 {
@@ -1214,7 +1200,7 @@ InventoryItemUseResult InventoryItemUseRuntime::useItemOnMember(
                 }
             }
 
-            if (hasAlreadyKnownSkill)
+            if (learnableSkills.empty() && hasAlreadyKnownSkill)
             {
                 result = makeFailure(
                     result.action,
@@ -1224,7 +1210,7 @@ InventoryItemUseResult InventoryItemUseRuntime::useItemOnMember(
                 return result;
             }
 
-            if (learnableSkills.size() != targetSkills.size())
+            if (learnableSkills.empty())
             {
                 result = makeFailure(
                     result.action,

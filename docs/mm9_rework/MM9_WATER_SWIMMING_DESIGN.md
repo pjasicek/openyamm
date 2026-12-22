@@ -72,8 +72,10 @@ surface; `indoorSegmentBlockedByCombatFace`): a swimmer held at the surface, its
 nothing across it before (the Sea Monster circled a floating party). Project READMEs: `mm9_jelly_claude`,
 `mm9_seamon_claude`, `mm9_fish_claude`; Isle of Ashes BLV README "Swimmers".
 
-**Open**: `damage` volumes and the radial current (phase 5); Water Walk on a volume (MM9's
-WalkingOnWater); the other indoor maps (§8); MM9's field-of-view wobble and model warble (skipped by design).
+**Water Walk on a volume** (OY-661, 2026-12-22): done, as §3 says; the rules are in
+[Indoor open sky](../INDOOR_OPEN_SKY.md#swimming), "Water Walk".
+
+**Open**: `damage` volumes and the radial current (phase 5); the other indoor maps (§8); MM9's field-of-view wobble and model warble (skipped by design).
 
 ## Principles
 

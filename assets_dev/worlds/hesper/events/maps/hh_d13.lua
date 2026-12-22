@@ -589,31 +589,46 @@ end, nil)
 
 -- evt:in_bile
 RegisterEvent(93, nil, function()
-    if not (IsAtLeast(MapVar(1), 1)) then
-        return
+    local x, y, z = evt.GetPartyPosition()
+    local inside = false
+    for _, p in ipairs({{3712, 1248, 4448, 2112, -800}}) do
+        if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
     end
-    local _, _, z = evt.GetPartyPosition()
-    if not (math.abs(z - (-800)) <= 12) then SetValue(MapVar(1), 0) return end
+    if not inside then SetValue(MapVar(1), 0) return end
+    if not IsAtLeast(MapVar(1), 1) then
+        SetValue(MapVar(1), 1)
+        evt.StatusText("The bile eats at you!")
+    end
     evt.DamagePlayer(Players.All, const.Damage.Body, 10)
 end, nil)
 
 -- evt:in_ichor
 RegisterEvent(94, nil, function()
-    if not (IsAtLeast(MapVar(15), 1)) then
-        return
+    local x, y, z = evt.GetPartyPosition()
+    local inside = false
+    for _, p in ipairs({{160, 160, 970, 970, -1568}, {-970, 160, -160, 970, -1568}, {-970, -970, -160, -160, -1568}, {160, -970, 970, -160, -1568}, {-4528, 1172, -4272, 1428, -800}, {-3888, 1172, -3632, 1428, -800}, {-4528, 1872, -4272, 2128, -800}, {-3888, 1872, -3632, 2128, -800}, {-4528, -2178, -4272, -1922, -800}, {-3888, -2178, -3632, -1922, -800}, {-3888, -1438, -3632, -1182, -800}, {1888, 640, 3296, 768, -800}, {1888, 1760, 3296, 1888, -800}, {-1152, 3680, 1152, 3792, -32}, {2240, 1504, 2944, 1568, -800}, {2240, 960, 2944, 1024, -800}, {2240, 1056, 2272, 1472, -800}, {2912, 1056, 2944, 1472, -800}}) do
+        if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
     end
-    local _, _, z = evt.GetPartyPosition()
-    if not (math.abs(z - (-1568)) <= 12 or math.abs(z - (-800)) <= 12 or math.abs(z - (-32)) <= 12) then SetValue(MapVar(15), 0) return end
+    if not inside then SetValue(MapVar(15), 0) return end
+    if not IsAtLeast(MapVar(15), 1) then
+        SetValue(MapVar(15), 1)
+        evt.StatusText("The ichor burns!")
+    end
     evt.DamagePlayer(Players.All, const.Damage.Fire, 10)
 end, nil)
 
 -- evt:in_tar
 RegisterEvent(95, nil, function()
-    if not (IsAtLeast(MapVar(16), 1)) then
-        return
+    local x, y, z = evt.GetPartyPosition()
+    local inside = false
+    for _, p in ipairs({{-4448, -704, -3712, 704, -1568}}) do
+        if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
     end
-    local _, _, z = evt.GetPartyPosition()
-    if not (math.abs(z - (-1568)) <= 12) then SetValue(MapVar(16), 0) return end
+    if not inside then SetValue(MapVar(16), 0) return end
+    if not IsAtLeast(MapVar(16), 1) then
+        SetValue(MapVar(16), 1)
+        evt.StatusText("The tar drags at you and burns!")
+    end
     evt.DamagePlayer(Players.All, const.Damage.Body, 12)
 end, nil)
 

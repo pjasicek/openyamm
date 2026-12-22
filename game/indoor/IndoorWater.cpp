@@ -149,6 +149,27 @@ std::optional<IndoorWaterSample> indoorBodyWaterSample(
     return best;
 }
 
+std::optional<IndoorWaterSample> indoorWaterWalkSurface(
+    std::span<const IndoorWaterVolume> volumes,
+    std::span<const float> topOffsets,
+    float x,
+    float y,
+    float footZ,
+    float height)
+{
+    const std::optional<IndoorWaterSample> water = indoorBodyWaterSample(
+        volumes, topOffsets, x, y, footZ - IndoorWaterWalkReach, height + IndoorWaterWalkReach);
+
+    if (!water)
+    {
+        return std::nullopt;
+    }
+
+    const IndoorWaterVolume &volume = volumes[water->volumeIndex];
+    const bool carries = volume.liquid == IndoorLiquid::Water && !volume.moverDoorId && !volume.moverVertexId;
+    return carries ? water : std::nullopt;
+}
+
 std::optional<IndoorWaterSample> indoorWaterVolumeColumn(
     std::span<const IndoorWaterVolume> volumes,
     std::span<const float> topOffsets,
@@ -192,6 +213,8 @@ const char *indoorSwimStateName(IndoorSwimState state)
             return "surface";
         case IndoorSwimState::SurfaceJump:
             return "surface_jump";
+        case IndoorSwimState::WaterWalk:
+            return "water_walk";
     }
 
     return "unknown";

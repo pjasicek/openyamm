@@ -3,7 +3,6 @@ SetMapMetadata({onLoad = {1, 72}, onLeave = {}, openedChestIds = {[13] = {0}, [1
     { eventId = 33, sourceEventId = 33, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 1 },
     { eventId = 36, sourceEventId = 36, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 10 },
     { eventId = 43, sourceEventId = 43, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 2 },
-    { eventId = 44, sourceEventId = 44, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 1 },
     { eventId = 45, sourceEventId = 45, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 2 },
     { eventId = 46, sourceEventId = 46, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 2 },
     { eventId = 50, sourceEventId = 50, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 2 },
@@ -295,22 +294,6 @@ RegisterEvent(43, nil, function()
     evt.StatusText("The roots of the gate blacken and part. The way down to the Queen is open.", 6)
 end, nil)
 
--- evt:hazards
-RegisterEvent(44, nil, function()
-    local x, y, z = evt.GetPartyPosition()
-    local tar, lava = 0, 0
-    local zones = {{-4736, 3008, -3200, 4800, -1552, 1}, {-4768, 5088, -4576, 6112, -1552, 1}, {-5312, 6144, -4032, 7168, -1552, 1}, {-4992, 2144, -4352, 2720, -1552, 1}, {-1408, -2080, 1408, -1824, -400, 2}, {-2976, -2784, -2592, -1120, -400, 2}, {1504, -5216, 2528, -4576, -16, 2}, {-3840, 7584, -2816, 8608, -3088, 2}, {-704, 2686, 2752, 6210, -4624, 2}, {2784, 3808, 4064, 5088, -4624, 2}}
-    if x ~= nil then
-        for _, p in ipairs(zones) do
-            if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and z <= p[5] then
-                if p[6] == 1 then tar = 1 else lava = 1 end
-            end
-        end
-    end
-    SetValue(MapVar(28), tar)
-    SetValue(MapVar(12), lava)
-end, nil)
-
 -- evt:heart_1_broken
 RegisterEvent(45, nil, function()
     if IsAtLeast(MapVar(31), 1) then
@@ -370,11 +353,17 @@ end, "Basalt leaf")
 
 -- evt:lava
 RegisterEvent(50, nil, function()
-    if not (IsAtLeast(MapVar(12), 1)) then
-        return
+    local x, y, z = evt.GetPartyPosition()
+    local inside = false
+    for _, p in ipairs({{-1392, -2080, -832, -1824, -416}, {-576, -2080, 576, -1824, -416}, {832, -2080, 1392, -1824, -416}, {-2976, -2768, -2592, -2080, -416}, {-2976, -1824, -2592, -1136, -416}, {1504, -5216, 2528, -4576, -32}, {-3680, 8032, -2976, 8128, -3104}, {-704, 2720, 2752, 6176, -4640}, {3128, 4152, 3720, 4744, -4640}}) do
+        if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
+    end
+    if not inside then SetValue(MapVar(12), 0) return end
+    if not IsAtLeast(MapVar(12), 1) then
+        SetValue(MapVar(12), 1)
+        evt.StatusText("The lava sears you!")
     end
     evt.DamagePlayer(Players.All, const.Damage.Fire, 30)
-    evt.StatusText("The lava sears you!")
 end, nil)
 
 -- evt:near_den
@@ -578,11 +567,17 @@ end, nil)
 
 -- evt:tar
 RegisterEvent(69, nil, function()
-    if not (IsAtLeast(MapVar(28), 1)) then
-        return
+    local x, y, z = evt.GetPartyPosition()
+    local inside = false
+    for _, p in ipairs({{-3840, 4032, -3200, 4800, -1568}, {-4736, 4032, -4096, 4800, -1568}, {-4736, 3008, -3984, 3776, -1568}, {-3952, 3008, -3200, 3776, -1568}, {-4768, 5104, -4576, 6096, -1568}, {-4896, 2240, -4448, 2560, -1568}, {-5027, 6301, -4317, 7011, -1568}}) do
+        if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
+    end
+    if not inside then SetValue(MapVar(28), 0) return end
+    if not IsAtLeast(MapVar(28), 1) then
+        SetValue(MapVar(28), 1)
+        evt.StatusText("The tar drags at you and burns!")
     end
     evt.DamagePlayer(Players.All, const.Damage.Body, 12)
-    evt.StatusText("The tar drags at you and burns!", 4)
 end, nil)
 
 -- evt:throne_dims

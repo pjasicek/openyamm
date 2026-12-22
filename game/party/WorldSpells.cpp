@@ -13,8 +13,11 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-// The speed-up's share added while the party is in the green state.
-constexpr float FleetFootGreenBonus = 0.25f;
+// The share of the speed-up the party gets while no hostile is near, and while one near has noticed it.
+constexpr float FleetFootGreenShare = 1.25f;
+constexpr float FleetFootAlertedShare = 0.5f;
+// How long a threat must be over before the party runs faster again.
+constexpr float FleetFootThreatHoldSeconds = 3.0f;
 constexpr char FleetFootName[] = "Fleet Foot";
 }
 
@@ -46,10 +49,30 @@ float fleetFootDurationSeconds(uint32_t skillLevel, SkillMastery mastery)
     return float(skillLevel) * minutesPerPoint * 60.0f;
 }
 
-float fleetFootSpeedMultiplier(int speedPercent, bool greenAlert)
+float fleetFootSpeedMultiplier(int speedPercent, FleetFootThreat threat)
 {
     const float speedUp = float(std::max(speedPercent - 100, 0)) / 100.0f;
-    return 1.0f + speedUp * (greenAlert ? 1.0f + FleetFootGreenBonus : 1.0f);
+    const float share = threat == FleetFootThreat::None ? FleetFootGreenShare
+        : threat == FleetFootThreat::Alerted            ? FleetFootAlertedShare
+                                                        : 1.0f;
+    return 1.0f + speedUp * share;
+}
+
+FleetFootThreat FleetFootPace::update(FleetFootThreat threat, float deltaSeconds)
+{
+    if (threat < m_threat)
+    {
+        m_betterSeconds += deltaSeconds;
+
+        if (m_betterSeconds < FleetFootThreatHoldSeconds)
+        {
+            return m_threat;
+        }
+    }
+
+    m_threat = threat;
+    m_betterSeconds = 0.0f;
+    return m_threat;
 }
 
 std::string partySpellName(const Party *pParty, const Character &caster, const SpellEntry &spell)
@@ -80,6 +103,8 @@ SpellTooltipText partySpellTooltip(const Party &party, const Character &caster, 
     text.description = Engine::tr(
         "Fleet Foot quickens the party's step, so it walks and runs faster. The spell works a quarter better while no "
         "hostile creature is near.");
+    text.description += " " + Engine::tr(
+        "While a hostile creature that has noticed the party is near, it gives only half its speed.");
     text.masteryLines = {spell.normalText, spell.expertText,
         masteryLine(SkillMastery::Master, Engine::tr("30 minutes per point of skill")),
         masteryLine(SkillMastery::Grandmaster, Engine::tr("1 hour per point of skill"))};

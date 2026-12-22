@@ -1,0 +1,45 @@
+# OY-951 (2026-12-22): Ivsar Forktooth (actor 41) can be talked to between the bars of his cell, but leaves it only when
+# its door (Celldoor6, door 35, opened by lever5's event 205) is open. Before, the talk through the shut door freed him
+# and raised the alarm. Until then he can be asked again: his key 17 ("free": the journal, his place outside the prison)
+# is not kept. The player's path: Bjarni's errand (key 12), a visitor's pass (5007), the corridor before the cell.
+id: mm9.ivsar_freed_only_through_open_cell
+title: "MM9 Drangheim Prison: Ivsar stays in his shut cell and leaves the open one"
+world: mm9
+mode: faithful
+tags: [mm9]
+steps:
+  # The pass before the prison loads: the map's load turns the guards on a party without it.
+  - load_map: {map: guberlandcity.blv}
+  - setup_shortcut: {kind: immortal}
+  - setup_shortcut: {kind: set_qbit, id: 90012, value: true}
+  - setup_shortcut: {kind: set_qbit, id: 95007, value: true}
+  - load_map: {map: drangheimprison.blv}
+  - set_pose: {map: drangheimprison.blv, x: -1146, y: -110, z: -81, yaw: -1.5731, pitch: -0.12}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {mechanism: {id: 35, state: closed}}
+
+  # Between the bars: he talks, and stays; no alarm.
+  - press_interact: {expect: {name: "Ivsar Forktooth"}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: "We've come to take you back to Sturmford."}
+  - select_topic: {match_label: "We've been sent by Bjarni Thorvaldssen to rescue you."}
+  - select_topic: {match_label: "Let's go."}
+  - select_topic: {match_label: "Goodbye."}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      mechanism: {id: 35, state: closed}
+      actor_visible: {actor_index: 41, hidden: false}
+      qbit_clear: [90017, 95006]
+
+  # The lever opens the cell; asked again, he goes and the alarm is raised.
+  - execute_event: {id: 205}
+  - advance_runtime: {seconds: 4}
+  - assert: {mechanism: {id: 35, state: open}}
+  - set_pose: {map: drangheimprison.blv, x: -1147, y: -300, z: -81, yaw: -1.5731, pitch: -0.12}
+  - interact_actor: {actor_index: 41}
+  - select_topic: {match_label: "We've come to take you back to Sturmford."}
+  - select_topic: {match_label: "We've been sent by Bjarni Thorvaldssen to rescue you."}
+  - select_topic: {match_label: "Let's go."}
+  - select_topic: {match_label: "Goodbye."}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: 41, hidden: true}, qbit_set: [90017, 95006]}

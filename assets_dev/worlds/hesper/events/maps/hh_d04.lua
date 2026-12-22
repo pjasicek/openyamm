@@ -25,11 +25,16 @@ SetMapMetadata({onLoad = {4}, onLeave = {}, openedChestIds = {[8] = {0}, [9] = {
 
 -- evt:acid
 RegisterEvent(1, nil, function()
-    if not (IsAtLeast(MapVar(0), 1)) then
-        return
+    local x, y, z = evt.GetPartyPosition()
+    local inside = false
+    for _, p in ipairs({{-448, 4542, 448, 5310, -480}}) do
+        if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
     end
-    local _, _, z = evt.GetPartyPosition()
-    if z > -440 then SetValue(MapVar(0), 0) return end
+    if not inside then SetValue(MapVar(0), 0) return end
+    if not IsAtLeast(MapVar(0), 1) then
+        SetValue(MapVar(0), 1)
+        evt.StatusText("The ichor burns!")
+    end
     evt.DamagePlayer(Players.All, const.Damage.Body, 10)
 end, nil)
 

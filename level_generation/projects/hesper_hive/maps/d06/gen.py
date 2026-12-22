@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 from common import ROOM_AMBIENT, opening_finishes, exit_frame, ngon, rect, surf, dump, q  # noqa: E402
 import kit  # noqa: E402
+import pools  # noqa: E402
 from kit import (CHITIN, GIRDER, CALM, FLESH, SKIN, BONE, HORN, BASALT, DRESSED, FLOOR, CRUST, IRIS, BILE,  # noqa
                  ICHOR, TAR, FLESH_FLOOR, door_spans, rib_vault, dome_ribs, ngon_piers, ngon_side_index, horn,
                  arch)
@@ -435,7 +436,7 @@ def objects():
     plates = [{'id': 'plate:cardia', 'room': 'room:cardia', 'outline': rect(-96, 4730, 96, 4840)},
               {'id': 'plate:landing', 'room': 'room:stomach', 'outline': rect(-240, 5520, 240, 5760)},
               {'id': 'plate:spit_vent', 'room': 'room:hoard', 'outline': rect(-1728, 8256, -1472, 8448)}]
-    # The way out of each acid pool ends on a plate that clears the burn.
+    # The way out of each acid pool ends on a plate (evt:acid_off).
     exits = [('sw_out', 'room:stomach', rect(-576, 6036, -448, 6098)),
              ('nw_out', 'room:stomach', rect(-576, 7002, -448, 7064)),
              ('se_out', 'room:stomach', rect(448, 6036, 576, 6098)),
@@ -487,7 +488,8 @@ def wiring(casks):
          'condition': dead(60),
          'effects': [{'text': 'The Gullet heaves and spits you out.'},
                      {'teleport': {'to': [0, 200, 0], 'direction': 270}}]},
-        # The Gland's acid pool and the Stomach's bile burn: 10 Body damage every 2 s while in them.
+        # The Gland's acid pool and the Stomach's bile burn: 10 Body damage every 2 s while the party's feet are on
+        # their floor (pools.py; the step events only say the line at once).
         {'id': 'evt:acid_on', 'preset': 'script', 'trigger': 'step', 'source': 'level:gland_pool',
          'sources': [f'level:bile_{k}' for k in POOLS],
          'effects': [{'set': {'var': {'map_var': 'on_acid'}, 'value': 1}}, {'text': 'The bile burns!'}]},
@@ -495,8 +497,10 @@ def wiring(casks):
          'sources': ['plate:nw_out', 'plate:se_out', 'plate:ne_out', 'plate:gland_s', 'plate:gland_n',
                      'platform:bridge_w', 'platform:bridge_e'],
          'effects': [{'set': {'var': {'map_var': 'on_acid'}, 'value': 0}}]},
-        {'id': 'evt:acid', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'condition': {'map_var': 'on_acid'},
-         'effects': [{'damage': {'amount': 10, 'kind': 'body'}}]},
+        {'id': 'evt:acid', 'preset': 'script', 'trigger': 'timer', 'every': 2,
+         'effects': [pools.guard(rooms()['rooms'], ['level:gland_pool'] + [f'level:bile_{k}' for k in POOLS], 'on_acid',
+                                 'The bile burns!'),
+                     {'damage': {'amount': 10, 'kind': 'body'}}]},
         {'id': 'evt:black_pool', 'preset': 'script', 'source': 'deco:black_pool',
          'effects': [{'lua': f"Hesper.drinkFont('black_pool', {cog('deco:black_pool')}, 1, 66)"}],
          'notes': 'Lane K10 hook: Hive Sight for 2 hours and a brood wave of 6-8, once a day.'},

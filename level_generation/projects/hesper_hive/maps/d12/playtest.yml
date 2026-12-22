@@ -65,8 +65,9 @@ steps:
         local g = gold(); loot_chest(21); loot_chest(9); log("venom+bower " .. (gold() - g))
 
   # Down the Kitchen Stair into the undercroft: the cistern, Lord Mraal's pit and beasts, the oubliette.
-  - walk_to: {x: -2784, y: 3800, z: 0, radius: 96, timeout_seconds: 90}
-  - walk_to: {x: -2700, y: 3600, z: 0, radius: 64, timeout_seconds: 60}
+  # A Court Noble hunting the party from the east hall can meet it on the stair.
+  - walk_to: {x: -2784, y: 3800, z: 0, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: -2700, y: 3600, z: 0, radius: 64, timeout_seconds: 60, clear_hostiles: 1500}
   - play_lua:
       source: |
         click(33); wait(2)

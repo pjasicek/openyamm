@@ -1395,6 +1395,31 @@ MawRules *GameSession::mawRules()
     return m_pMawRules.get();
 }
 
+void GameSession::updateFleetFootSpeed(IGameplayWorldRuntime &worldRuntime, float deltaSeconds)
+{
+    Party *pParty = worldRuntime.party();
+
+    if (pParty == nullptr)
+    {
+        return;
+    }
+
+    const PartyBuffState *pFleetFoot = pParty->partyBuff(PartyBuffId::FleetFoot);
+
+    if (pFleetFoot == nullptr)
+    {
+        m_fleetFootPace = {};
+        pParty->setSpellMovementMultiplier(1.0f);
+        return;
+    }
+
+    const FleetFootThreat threat = partyHasGreenAlert(worldRuntime) ? FleetFootThreat::None
+        : partyHasAlertedHostileNear(worldRuntime)                 ? FleetFootThreat::Alerted
+                                                                    : FleetFootThreat::HostileNear;
+    pParty->setSpellMovementMultiplier(
+        fleetFootSpeedMultiplier(pFleetFoot->power, m_fleetFootPace.update(threat, deltaSeconds)));
+}
+
 void GameSession::updateSummonerPets(IGameplayWorldRuntime &worldRuntime, float deltaSeconds)
 {
     // A co-op guest's pets' bodies carry its player's number in the host's world.
@@ -2396,6 +2421,8 @@ void GameSession::updateGameplay(
         if (!gameplayWorldPaused)
         {
             updateSummonerPets(*pWorldRuntime, deltaSeconds);
+            // Also through the player's phases of turn-based combat, in which the party walks.
+            updateFleetFootSpeed(*pWorldRuntime, deltaSeconds);
         }
 
         if (!gameplayWorldPaused && !turnBasedWorldPaused)
@@ -2419,12 +2446,6 @@ void GameSession::updateGameplay(
 
             if (Party *pParty = pWorldRuntime->party())
             {
-                // MM9's Fleet Foot: its speed, the speed-up a quarter larger while no hostile is near.
-                const PartyBuffState *pFleetFoot = pParty->partyBuff(PartyBuffId::FleetFoot);
-                pParty->setSpellMovementMultiplier(pFleetFoot != nullptr
-                    ? fleetFootSpeedMultiplier(pFleetFoot->power, partyHasGreenAlert(*pWorldRuntime))
-                    : 1.0f);
-
                 // Hesper's Berserker's Seed works while a hostile is in melee reach: tested a few times a second, and
                 // only while a member wears one.
                 if (pParty->implantMeleeReachCheckDue(deltaSeconds))

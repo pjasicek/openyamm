@@ -4706,17 +4706,20 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                     const float nameOffsetY = resolvedNpcNameTemplate && resolvedPortraitTemplate
                         ? (resolvedNpcNameTemplate->y - resolvedPortraitTemplate->y)
                         : portraitAreaHeight + 2.0f * panelScale;
-                    const size_t visibleActionCount = eventDialogVisibleActionCount(view.activeEventDialog());
                     float contentY = panelInnerY;
 
                     if ((pHostHouseEntry != nullptr || isTransitionDialog
                             || !view.activeEventDialog().houseTitle.empty())
                         && pEffectiveHouseTitleLayout != nullptr)
                     {
-                        const float houseTitleHeight = resolvedHouseTitleTemplate
-                            ? resolvedHouseTitleTemplate->height
-                            : 20.0f * panelScale;
-                        contentY += houseTitleHeight + houseTitleToPortraitGap;
+                        contentY += GameplayDialogueRenderer::eventPanelTitleHeight(
+                            view,
+                            pEffectiveHouseTitleLayout->id,
+                            panelInnerWidth,
+                            resolvedHouseTitleTemplate ? resolvedHouseTitleTemplate->height : 20.0f * panelScale,
+                            resolvedHouseTitleTemplate ? resolvedHouseTitleTemplate->scale : panelScale,
+                            GameplayDialogueRenderer::eventPanelHeading(view.activeEventDialog(), pHostHouseEntry))
+                            + houseTitleToPortraitGap;
                     }
 
                     contentY = std::max(contentY, portraitBaseY);
@@ -4728,41 +4731,47 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                         && pNpcNameLayout != nullptr
                         && !view.activeEventDialog().title.empty())
                     {
-                        nextContentY = portraitY + nameOffsetY + nameHeight;
+                        nextContentY = portraitY + nameOffsetY
+                            + GameplayDialogueRenderer::eventPanelTitleHeight(
+                                view,
+                                pNpcNameLayout->id,
+                                panelInnerWidth,
+                                nameHeight,
+                                resolvedNpcNameTemplate ? resolvedNpcNameTemplate->scale : panelScale,
+                                Engine::localizeKnown(view.activeEventDialog().title));
                     }
 
                     contentY = nextContentY + (isTransitionDialog ? 15.0f * panelScale : sectionGap);
                     const float availableHeight =
                         resolvedEventDialog->y + resolvedEventDialog->height - panelPaddingY - contentY;
 
-                    std::vector<std::string> actionLabels;
-                    actionLabels.reserve(visibleActionCount);
-
-                    for (size_t actionIndex = 0; actionIndex < visibleActionCount; ++actionIndex)
-                    {
-                        actionLabels.push_back(view.activeEventDialog().actions[actionIndex].label);
-                    }
-
                     const GameplayDialogueRenderer::EventTopicRows topicRows =
                         GameplayDialogueRenderer::layoutEventTopicRows(
-                            view, screenWidth, screenHeight, panelScale, panelInnerWidth, actionLabels, availableHeight);
+                            view,
+                            screenWidth,
+                            screenHeight,
+                            panelScale,
+                            panelInnerWidth,
+                            GameplayDialogueRenderer::eventTopicLabels(view.activeEventDialog()),
+                            availableHeight,
+                            view.eventDialogSelectionIndex());
                     const float totalHeight = topicRows.totalHeight;
 
                     const float topicListCenterOffsetY = 8.0f * panelScale;
                     float rowY = contentY + std::max(0.0f, (availableHeight - totalHeight) * 0.5f)
                         - topicListCenterOffsetY;
 
-                    for (size_t actionIndex = 0; actionIndex < visibleActionCount; ++actionIndex)
+                    for (size_t rowIndex = 0; rowIndex < topicRows.rowHeights.size(); ++rowIndex)
                     {
                         const float rowX = resolvedTopicRowTemplate ? resolvedTopicRowTemplate->x : panelInnerX;
                         const float rowWidth = resolvedTopicRowTemplate
                             ? resolvedTopicRowTemplate->width
                             : panelInnerWidth;
-                        const float rowHeight = topicRows.rowHeights[actionIndex];
+                        const float rowHeight = topicRows.rowHeights[rowIndex];
                         const float pressAreaInsetY = 2.0f * panelScale;
                         const float pressAreaHeight = std::min(
                             rowHeight,
-                            std::max(topicRows.lineHeight, topicRows.textHeights[actionIndex]) + pressAreaInsetY * 2.0f);
+                            std::max(topicRows.lineHeight, topicRows.textHeights[rowIndex]) + pressAreaInsetY * 2.0f);
                         const float pressAreaY = rowY + (rowHeight - pressAreaHeight) * 0.5f;
 
                         if (listGamepadTargets)
@@ -4775,7 +4784,12 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                             && mouseY >= pressAreaY
                             && mouseY < pressAreaY + pressAreaHeight)
                         {
-                            return {GameplayDialoguePointerTargetType::Action, actionIndex};
+                            if (topicRows.nextPageAction && rowIndex + 1 == topicRows.rowHeights.size())
+                            {
+                                return {GameplayDialoguePointerTargetType::NextTopicPage, *topicRows.nextPageAction};
+                            }
+
+                            return {GameplayDialoguePointerTargetType::Action, topicRows.firstAction + rowIndex};
                         }
 
                         rowY += rowHeight + topicRows.rowGap;
@@ -4840,6 +4854,10 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
             {
                 view.eventDialogSelectionIndex() = target.index;
                 view.executeActiveDialogAction();
+            }
+            else if (target.type == GameplayDialoguePointerTargetType::NextTopicPage)
+            {
+                view.eventDialogSelectionIndex() = target.index;
             }
             else if (target.type == GameplayDialoguePointerTargetType::Mm9TalkScroll)
             {

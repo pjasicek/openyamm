@@ -172,8 +172,18 @@ events:
     preset: script
     trigger: timer
     every: 2
-    condition: {map_var: in_tar}
     effects:
+      - lua: |-
+          local x, y, z = evt.GetPartyPosition()
+          local inside = false
+          for _, p in ipairs({{-4543, -3759, -3519, -2031, -768}, {3217, -4143, 3425, -1887, -1152}, {3745, -4143, 3953, -1887, -1152}, {2102, -1100, 3457, 500, -1152}, {3713, -1100, 5068, 500, -1152}, {3313, -1100, 3857, -747, -1152}, {-2287, -4239, -1100, -3919, -896}, {-844, -4239, 500, -3919, -896}, {756, -4239, 1521, -3919, -896}, {-2287, -4943, -1100, -4623, -896}, {-844, -4943, 500, -4623, -896}, {756, -4943, 1521, -4623, -896}}) do
+              if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
+          end
+          if not inside then SetValue(MapVar("in_tar"), 0) return end
+          if not IsAtLeast(MapVar("in_tar"), 1) then
+              SetValue(MapVar("in_tar"), 1)
+              evt.StatusText("The tar drags at you and burns!")
+          end
       - damage:
           amount: 12
           kind: body

@@ -1,0 +1,49 @@
+# OY-661: Water Walk did nothing on MM9's water volumes: the party walked down the beach to the lake's bed and drowned,
+# with the buff as without it. The surface lies at 3143.7, the bed at 2761.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/water_walk_region_coast.yml --scenario-no-color
+id: mm9.water_walk_region_coast
+title: "MM9 region: Water Walk carries the party over Thjorgard's lake, down the beach and back up"
+world: mm9
+mode: faithful
+tags: [mm9, water, spells, regression]
+steps:
+  - new_game_flow:
+      start_map: thjorgard.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ilsa, class: Lich, level: 60, skills: [{name: WaterMagic, level: 10, mastery: 4}, {name: AirMagic, level: 10, mastery: 4}], equipment: {}}
+          - {name: Kari, class: Knight, level: 5, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - clear_hostiles: {radius: 20000}
+  # The control, without the buff: down to the bed.
+  - set_pose: {map: thjorgard.blv, x: 12700, y: -880, z: 3190, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: forward, seconds: 2}
+  - assert: {water: {eye_under: true, foot_z_max: 3000.0}}
+  # With it: onto the water from the beach, and 16 s there, more than a breath.
+  - cast_spell: {member_index: 0, spell_id: 27, skill: 10, mastery: 4}
+  - assert: {buff: {spell_id: 27, present: true}}
+  - set_pose: {map: thjorgard.blv, x: 12700, y: -880, z: 3190, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: forward, seconds: 2}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 3143.2, foot_z_max: 3144.2}}
+  - advance_runtime: {seconds: 16}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 3143.2, foot_z_max: 3144.2}}
+  # A save made on the water loads on the water.
+  - reload: {}
+  - advance_runtime: {seconds: 1}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 3143.2, foot_z_max: 3144.2}}
+  # The Jump spell from the water comes down on it, about 390 below its top.
+  - cast_spell: {member_index: 0, spell_id: 16, skill: 10, mastery: 4}
+  - advance_runtime: {seconds: 0.7}
+  - assert: {water: {state: dry, eye_under: false, foot_z_min: 3343.7}}
+  - advance_runtime: {seconds: 3}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 3143.2, foot_z_max: 3144.2}}
+  # Back up the beach.
+  - set_pose: {map: thjorgard.blv, x: 13400, y: -880, z: 3143.7, yaw_degrees: 180, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: 3143.2, foot_z_max: 3144.2}}
+  - press_action: {action: forward, seconds: 1.3}
+  - assert: {water: {state: dry, eye_under: false, foot_z_min: 3153.7}}

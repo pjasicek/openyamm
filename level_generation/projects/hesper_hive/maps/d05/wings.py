@@ -12,6 +12,7 @@ name the core's things by their BLV numbers.
 """
 import math
 
+import pools
 from common import q, rect, ngon, surf
 from kit import (CHITIN, GIRDER, CALM, FLESH, SKIN, BONE, HORN, BASALT, DRESSED, FLOOR, OBSIDIAN, CRUST, GRATE,
                  FLESH_FLOOR, IRIS, ICHOR, TAR, door_spans, hive_bays, rib_vault, dome_ribs, ngon_piers,
@@ -48,6 +49,7 @@ PYRES = [
 GATE_PYRES = ('wrath', 'pride')
 HARVESTER = 80
 BONE_PIT_GROUP = 55
+TAR_LINE = 'The tar drags at you and burns!'
 COURT_MOTHER = 60
 COURT_EGGS = [(3970, 4650), (4220, 4880), (5000, 4650), (5250, 4880), (3970, 5900), (5250, 5900)]
 NURSERY_EGGS = [(4300, 3000), (4920, 3000)]
@@ -696,15 +698,17 @@ def wiring():
                'effects': [{'shake': {'strength': 1, 'seconds': 2}},
                            {'text': 'Both pyres burn. The Pyre Gate sinks: break the heart in the rib cage to '
                                     'strip the High Pyre of its ward.'}]})
-    # The Bone Pit: the tar burns (12 Body every 2 s) and three Gloamers rise from it.
+    # The Bone Pit: the tar burns (12 Body every 2 s while the party's feet are on its floor, pools.py) and three
+    # Gloamers rise from it.
     tar = ['plate:tar_2', 'plate:tar_3', 'plate:tar_4']
     ev += [
         {'id': 'evt:w_tar_on', 'preset': 'script', 'trigger': 'step', 'source': 'plate:tar_1', 'sources': tar,
-         'effects': [{'set': {'var': {'map_var': 'on_tar'}, 'value': 1}}, {'show_actors': BONE_PIT_GROUP}]},
+         'effects': [{'set': {'var': {'map_var': 'on_tar'}, 'value': 1}}, {'text': TAR_LINE}, {'show_actors': BONE_PIT_GROUP}]},
         {'id': 'evt:w_tar_off', 'preset': 'script', 'trigger': 'step', 'source': 'level:ledge',
          'sources': ['platform:mound'], 'effects': [{'set': {'var': {'map_var': 'on_tar'}, 'value': 0}}]},
-        {'id': 'evt:w_tar', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'condition': {'map_var': 'on_tar'},
-         'effects': [{'damage': {'amount': 12, 'kind': 'body'}}]},
+        {'id': 'evt:w_tar', 'preset': 'script', 'trigger': 'timer', 'every': 2,
+         'effects': [pools.guard(rooms(), ['room:bone_pit'], 'on_tar', TAR_LINE),
+                     {'damage': {'amount': 12, 'kind': 'body'}}]},
     ]
     # The Brood Court: entering it wakes the egg beds; each living clutch hatches two Brood once.
     ev.append({'id': 'evt:w_court', 'preset': 'script', 'trigger': 'step', 'source': 'plate:court_s',

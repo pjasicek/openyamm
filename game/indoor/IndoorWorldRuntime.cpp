@@ -13015,7 +13015,8 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
                 state.preciseY, state.preciseZ, float(state.collisionHeight)).has_value();
     };
     const bool mm9InWater = mm9WaterKnown && actorInWater(aiState);
-    // The party it fights: the local one's swimming, or another player's body where it stands.
+    // The party it fights: the local one's swimming, or another player's body where it stands. One that Water Walk
+    // carries on the surface counts as in the water, as one that floats there does.
     bool mm9PartyInWater = false;
 
     if (mm9WaterKnown && aiState.partyPlayer == LocalPlayer)
@@ -13026,7 +13027,7 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
     {
         const ActorPartyBody body = actorPartyBody(aiState.partyPlayer);
         mm9PartyInWater = indoorBodyWaterSample(m_pIndoorMapData->waterVolumes, m_waterTopOffsets, body.x, body.y,
-            body.footZ, PartyCollisionHeight).has_value();
+            body.footZ - IndoorWaterWalkReach, PartyCollisionHeight).has_value();
     }
 
     if (mm9Profile)
@@ -13850,7 +13851,7 @@ bool IndoorWorldRuntime::partyNeedsTurnBasedPhysicsUpdate() const
     // waited, grounded, for turn-based combat to end.
     return m_pPartyRuntime != nullptr
         && (!m_pPartyRuntime->movementState().grounded || m_pPartyRuntime->specialJumpActive()
-            || m_pPartyRuntime->dashActive());
+            || m_pPartyRuntime->dashActive() || m_pPartyRuntime->waterStoppedCarrying());
 }
 
 bool IndoorWorldRuntime::partyDashActive() const
@@ -28094,7 +28095,14 @@ bool IndoorWorldRuntime::partyClimbingLadder() const
 
 bool IndoorWorldRuntime::partySwimming() const
 {
-    return m_pPartyRuntime != nullptr && m_pPartyRuntime->swimming();
+    // Walking on the water too: Fly Down dives from there, and a touch screen's flight arrows are its only key for it.
+    return m_pPartyRuntime != nullptr
+        && (m_pPartyRuntime->swimming() || m_pPartyRuntime->swimState() == IndoorSwimState::WaterWalk);
+}
+
+bool IndoorWorldRuntime::partyIsWalkingOnWaterForHud() const
+{
+    return m_pPartyRuntime != nullptr && m_pPartyRuntime->swimState() == IndoorSwimState::WaterWalk;
 }
 
 std::optional<float> IndoorWorldRuntime::partyBreathFraction() const

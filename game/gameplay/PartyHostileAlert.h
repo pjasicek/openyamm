@@ -50,6 +50,8 @@ float nearestHostileDistanceToParty(const IGameplayWorldRuntime &worldRuntime);
 // The HUD's green state: no living, visible hostile within the world's engagement range or the yellow alert range,
 // whichever is shorter (MM9: 3800). MM9's Fleet Foot runs faster in it (game/party/WorldSpells.h).
 bool partyHasGreenAlert(const IGameplayWorldRuntime &worldRuntime);
+// A living, visible hostile that has noticed the party stands within that same range. Fleet Foot runs slower then.
+bool partyHasAlertedHostileNear(const IGameplayWorldRuntime &worldRuntime);
 // A party blow's reach, as GameplayActionController's melee test measures it (edge distance, 407.2).
 constexpr float PartyMeleeReachDistance = 407.2f;
 // A living hostile actor (seen or not, visible or not) within a party blow's reach: Hesper's Berserker's Seed

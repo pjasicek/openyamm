@@ -306,7 +306,10 @@ fish, crow, duck, rabbit, butterfly, gopher). Named characters carry cutscene cl
   `sba10a/sba10b` over the engine's) and effect are MM9's: the party buff `FleetFoot` runs the party 125/150/175 % fast
   at Expert/Master/Grandmaster for 15/30/60 minutes a point of Air (MM9's `SPELL.txt` row 21), indoors too. The
   user's adaptation: the speed-up is a quarter larger in the HUD's green state (no hostile within the engagement
-  range, `partyHasGreenAlert`). The MM9 book of spell 21 is named Fleet Foot (`mm9_spellbooks.py`); the HUD shows
+  range, `partyHasGreenAlert`), and since 2026-12-22 (OY-691) half as large while a hostile that has noticed the party
+  is within that range (`partyHasAlertedHostileNear`), in real time and turn-based: Grandmaster 193.75 % with no
+  hostile near, 175 % beside an unaware one, 137.5 % in a fight. The slower speed counts at once, the faster one after
+  three seconds without the threat (`FleetFootPace`). The MM9 book of spell 21 is named Fleet Foot (`mm9_spellbooks.py`); the HUD shows
   MM9's winged boot (`fleetfoot01-08`, `level_generation/ui/mm9_fleet_foot_20261109/`). Leaving MM9 ends the buff.
   Still to check: Jump (cliff skips), Water Walk (sea borders) and Town Portal (needs MM9 town destinations).
 

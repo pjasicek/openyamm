@@ -369,7 +369,8 @@ Decider D-58, 2026-11-21. Where this file differs from `briefs/d7/L1/`, `briefs/
   - steps out of the water at every walk;
   - the outer sea's push-back from edge volumes with constant currents (approval);
   - nothing on the critical path needs swimming.
-  - Water Walk does nothing on a volume yet. That is accepted and recorded, not asked of A1.
+  - Water Walk does nothing on a volume yet. That is accepted and recorded, not asked of A1. (Outdated: since OY-661,
+    2026-12-22, it carries the party on every water volume, P4's sea included.)
 - **WHY:** The feature already runs in open-air BLVs, and a water plane you can swim in is the element.
 - **WHO ACTS:** A6, A1 (confirm only).
 - **REVERSIBLE:** Yes.

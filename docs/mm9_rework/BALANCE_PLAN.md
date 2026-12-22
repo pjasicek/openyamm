@@ -132,6 +132,7 @@ characters (the Jarls, Forad Darre, Tamur Leng, Njam, the gods) keep MM9's numbe
 | Spell skill | At most MM6–MM8's highest monster spell skill for the ten levels (Zombie L17 had Harm M,28). |
 | Resistances | Family profiles by name (`FAMILIES`, 20 themes): each of the seven schools takes the MM6–MM8 median for the level (0 to level 10, 5, 15, 18, 30 above 55), the theme's immunity `Imm`, its strong school 2 × base + 20 and its weak school 0. For example undead and vampires are immune to Mind, strong in Body and weak to Spirit; fire creatures and demons are immune to Fire and weak to Water; ice creatures the reverse; fighting people have no theme. MM9 had one value for the four elements and one for the self schools (up to 100 late), so a caster's best school yielded 0.62–0.87 of its damage against MM7's 0.93–1.0. Light, Dark and Physical stay MM9's. |
 | On-hit conditions | None, as in MM9 (accepted as MM9 character). |
+| Kinds (OY-860) | Undead, Dragon, Demon and Titan (the giants) from `tools/mm9_import_discovery/mm9_monster_kinds.tsv`, written into the world's `bolster_monsters.txt`: the undead spells, slaying enchants and artifacts and Finger of Death read them. They change no number of the monster itself. |
 
 ### 3.3 Gold and drops
 

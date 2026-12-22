@@ -30,7 +30,8 @@ enum class Mm9HireOutcome : uint8_t
 Mm9HireOutcome hireMm9Hireling(Party &party, const Mm9Hireling &row);
 
 // RUDE -11: removes the hireling and clears its hire key (MM9's dismiss rows clear it in their own tails), so its
-// world body stands at its post again on the next map load. False when it was not along.
+// world body stands at its post again on the next map load. A story companion's key stays: it is his quest's.
+// False when it was not along.
 bool dismissMm9Hireling(Party &party, const Mm9Hireling &row);
 
 enum class Mm9HirelingServiceOutcome : uint8_t

@@ -1,0 +1,22 @@
+# OY-950 (2026-12-22): Drangheim Prison's PatrolGuard0 (actor 67) opens guardstation1door (door 3), a one-way leaf that
+# swings toward his side. With the party near enough for the monsters' bodies to be tested, the leaf stopped at the guard
+# who had opened it, "opening" for good, and he waited for it at (-3386, 319). A swinging door monsters open does not
+# wait for them while it opens (indoorOpeningLeafPassesActors). The party waits by the booth with a visitor's pass (5007).
+id: mm9.prison_patrol_opens_booth_door
+title: "MM9 Drangheim Prison: the patrol walks through the booth door it opens"
+world: mm9
+mode: faithful
+tags: [mm9]
+steps:
+  # The pass before the prison loads: the map's load turns the guards on a party without it, and a hostile guard hunts.
+  - load_map: {map: guberlandcity.blv}
+  - setup_shortcut: {kind: immortal}
+  - setup_shortcut: {kind: set_qbit, id: 95007, value: true}
+  - load_map: {map: drangheimprison.blv}
+  - set_pose: {map: drangheimprison.blv, x: -3700, y: 600, z: -81, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 45}
+  # He walks through at about 28 s, is at the marker inside (-2992, 728) by 36 s and on the way west along y 728 at 45 s;
+  # held by the leaf he stands at y 319. The door has shut behind him.
+  - lua_event: {source: "local x, y, z = evt.GetMapActorPosition(67); evt.SetMapVar('PatrolX', math.floor(x)); evt.SetMapVar('PatrolY', math.floor(y))"}
+  - play_lua: {source: 'log("PatrolGuard0 at " .. mapvar("PatrolX") .. "," .. mapvar("PatrolY")); assert(mapvar("PatrolY") > 600, "PatrolGuard0 has not passed the booth door")'}
+  - assert: {mechanism: {id: 3, state: closed}}

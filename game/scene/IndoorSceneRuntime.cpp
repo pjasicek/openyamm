@@ -1218,9 +1218,12 @@ void IndoorSceneRuntime::applyMoverBodyRules(
             && mechanismDoorContainsFace(door, partyState.supportFaceIndex);
         bool blocked = !partyOnMover && touches(party);
 
-        for (size_t index = 0; !blocked && index < actorBodies.size(); ++index)
+        if (!blocked && !indoorOpeningLeafPassesActors(*m_pIndoorMapData, mover, previous.state))
         {
-            blocked = touches(actorBodies[index].second);
+            for (size_t index = 0; !blocked && index < actorBodies.size(); ++index)
+            {
+                blocked = touches(actorBodies[index].second);
+            }
         }
 
         if (!blocked)

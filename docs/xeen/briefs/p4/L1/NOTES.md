@@ -19,7 +19,7 @@ Validation: `fmt --check` clean, `validate` no issues (see the run log in `level
 | C5 two ways out | the way up and the dais, both `exit` presets to D7's entrance:p4_return (lines m38.way_up_water, m38.dais_water) | always open / after the sleeper |
 | C7 S's pieces | the sleeper, couch, statue, pedestal and dais are S's; L4 builds their spots by name and marks them blocked | no stand-ins |
 | C8 POIs and chests | the test's chest and one trapped cache at treasure 6, one find, one buff device (the gem device stays as drawn: its one-time gem is planes.yml's) | 10 POIs, 2 chests |
-| Q1 water | MM9 water volumes; edge volumes with a constant inward `current` 256 (no radial current); Water Walk does nothing on a volume (recorded, accepted) | nothing critical swum |
+| Q1 water | MM9 water volumes; edge volumes with a constant inward `current` 256 (no radial current); Water Walk carries the party on the sea since OY-661 (2026-12-22), where the edge currents and walls hold it as they hold a swimmer | nothing critical swum |
 | Q2 diving | none anywhere; the wreck's hold half flooded and waded | 0 dives |
 | Q3 sky | `xeen_plane_water` (the lead's preset in Xeen's sky.yml) | atmosphere.yml |
 | Q4 octopods | two swimmer groups, homes moved where needed | sea_octopods_e: 4,537 from the landing, 5,196 from the arena, 5,717 from the chamber; sea_octopods_n: 3,973 from the landing, 2,660 from the arena, 7,725 from the chamber |

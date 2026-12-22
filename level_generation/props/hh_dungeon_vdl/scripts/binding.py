@@ -20,6 +20,14 @@ HINTS = {'hh_vdl_rib': 'Bone rib', 'hh_vdl_tusk': 'Ivory tusk', 'hh_brood_eggsac
          'hh_vdl_ward_cage': 'Ward Heart rib cage'}
 
 
+def body_radius(name, model, height):
+    """The collision cylinder of the bones a party would walk through (OY-864): the great horns at their foot, and the
+    Brood Throne's root trunks. Ribs, tusks and crests trim edges and ceilings and stay without one."""
+    if model == 'hh_vdl_horn':
+        return round(0.075 * height)
+    return 208 if name == 'hh_vdl_root_1312' else 0
+
+
 def main():
     needs = {}
     for path in sorted((PROP / 'needs').glob('*.json')):
@@ -39,7 +47,7 @@ def main():
         if spec.get('collision_model'):
             entry['collision'] = 'model'
             entry['collision_model'] = spec['collision_model']
-        row = {'hint': hint, 'radius': 0, 'height': spec['height']}
+        row = {'hint': hint, 'radius': body_radius(name, model, spec['height']), 'height': spec['height']}
         if spec.get('light'):
             row['light'] = spec['light']
         entry['row'] = row

@@ -30,7 +30,7 @@ local function give(raw, source)
     return MM9.giveItem(raw, source)
 end
 local function locked() evt.StatusText("The door is locked.") end
-local BOX = {BustTrigger0 = {{-2725, -5684, -471}, {-2006, -5129, 20}}, BustTrigger1 = {{-3575, -5684, -471}, {-2856, -5129, 20}}, PaddleTrigger = {{-5971, -4005, -338}, {-5661, -3450, -297}}, PentaCenter = {{-4440, -3785, -332}, {-4325, -3670, -280}}, PitDamage = {{-6472, -3973, -737}, {-5980, -3482, -410}}, SawBladeTrigger1 = {{-4701, -2326, -317}, {-4392, -1770, -154}}, SawDamage = {{-4669, -2212, -307}, {-4403, -1884, -82}}, TortureChamber = {{-7424, -4403, -328}, {-4736, -3046, 164}}, TrapRoom = {{-82, -2703, -983}, {819, -778, 0}}, Trigger0 = {{-257, -1553, -476}, {-152, -833, 15}}, TriggerPentagram1 = {{-4182, -3936, -319}, {-4092, -3846, -293}}, TriggerPentagram2 = {{-4468, -3526, -319}, {-4379, -3437, -293}}, TriggerPentagram3 = {{-4468, -4018, -319}, {-4379, -3928, -293}}, TriggerPentagram4 = {{-4182, -3608, -319}, {-4092, -3519, -293}}, TriggerPentagram5 = {{-4673, -3772, -319}, {-4584, -3683, -293}}}
+local BOX = {BustTrigger0 = {{-2725, -5684, -471}, {-2006, -5129, 20}}, BustTrigger1 = {{-3575, -5684, -471}, {-2856, -5129, 20}}, PaddleTrigger = {{-5971, -4005, -338}, {-5661, -3450, -297}}, PentaCenter = {{-4440, -3785, -332}, {-4325, -3670, -280}}, PitDamage = {{-6472, -3973, -737}, {-5980, -3482, -410}}, SawBladeTrigger1 = {{-4701, -2326, -317}, {-4392, -1770, -154}}, SawDamage = {{-4669, -2212, -307}, {-4403, -1884, -82}}, TortureChamber = {{-7424, -4403, -328}, {-4736, -3046, 164}}, TrapRoom = {{-146, -2703, -983}, {819, -778, 0}}, Trigger0 = {{-257, -1553, -476}, {-152, -833, 15}}, TriggerPentagram1 = {{-4182, -3936, -319}, {-4092, -3846, -293}}, TriggerPentagram2 = {{-4468, -3526, -319}, {-4379, -3437, -293}}, TriggerPentagram3 = {{-4468, -4018, -319}, {-4379, -3928, -293}}, TriggerPentagram4 = {{-4182, -3608, -319}, {-4092, -3519, -293}}, TriggerPentagram5 = {{-4673, -3772, -319}, {-4584, -3683, -293}}}
 
 -- Doors: each MM9 door group opens and closes on a click.
 handlers[101] = function() evt.SetDoorState(1, DoorAction.Trigger) evt.SetDoorState(2, DoorAction.Trigger) end   -- Cell10
@@ -53,7 +53,6 @@ handlers[117] = function() evt.SetDoorState(37, DoorAction.Trigger) evt.SetDoorS
 handlers[118] = function() evt.SetDoorState(39, DoorAction.Trigger) evt.SetDoorState(40, DoorAction.Trigger) end   -- DD2
 handlers[119] = function() evt.SetDoorState(41, DoorAction.Trigger) evt.SetDoorState(42, DoorAction.Trigger) end   -- DD3
 handlers[120] = function() evt.SetDoorState(43, DoorAction.Trigger) evt.SetDoorState(44, DoorAction.Trigger) end   -- DD4
-handlers[121] = function() evt.SetDoorState(45, DoorAction.Trigger) evt.SetDoorState(46, DoorAction.Trigger) end   -- DD5
 handlers[122] = function() evt.SetDoorState(47, DoorAction.Trigger) evt.SetDoorState(48, DoorAction.Trigger) end   -- DD6
 handlers[123] = function() evt.SetDoorState(49, DoorAction.Trigger) evt.SetDoorState(50, DoorAction.Trigger) end   -- DD7
 handlers[124] = function() evt.SetDoorState(51, DoorAction.Trigger) evt.SetDoorState(52, DoorAction.Trigger) end   -- DD8
@@ -206,6 +205,10 @@ end
 -- nozzles' OpenTriggers light the drain button's PerceptionBrush and put out the nozzles' PerceptionLights).
 -- The water rises to the ceiling at MM9's 10 LT a second; under it the party drowns. The drain button
 -- (WaterRoomButton2) lowers it again and unlocks the door and the nozzles (TriggerWaterUnlock).
+handlers[121] = function()   -- DD5
+    if var("WaterState") == 1 then locked() return end
+    toggleGroup("DD5")
+end
 local function trapFill()
     if var("WaterState") ~= 0 then return end
     set("WaterState", 1)
@@ -256,6 +259,10 @@ handlers[155] = function()   -- the rising water: the engine drowns a party unde
     if var("WaterState") ~= 1 then return end
     evt.StartTimer(155, seconds(1))
     set("WaterSeconds", var("WaterSeconds") + 1)
+    -- Not MM9's: a room the party left while it was full (a defeat, a teleport, out as the door shut) drains
+    -- by itself, 60 s after the valve at the earliest; its only drain button is inside.
+    local x, y, z = evt.GetPartyPosition()
+    if var("WaterSeconds") >= 60 and not inBox(BOX.TrapRoom, x, y, z) then trapDrain() end
 end
 
 -- The saw blade (SawBladeTrigger1: SawBlade1 on, SawBladeArm1 use, its damage brush on 0.5 s later and off at
@@ -461,7 +468,6 @@ RegisterEvent(117, "Door", handlers[117], "Door")
 RegisterEvent(118, "Door", handlers[118], "Door")
 RegisterEvent(119, "Door", handlers[119], "Door")
 RegisterEvent(120, "Door", handlers[120], "Door")
-RegisterEvent(121, "Door", handlers[121], "Door")
 RegisterEvent(122, "Door", handlers[122], "Door")
 RegisterEvent(123, "Door", handlers[123], "Door")
 RegisterEvent(124, "Door", handlers[124], "Door")
@@ -487,6 +493,7 @@ RegisterEvent(222, "Writ", handlers[222], "Writ")
 RegisterEvent(220, "Book", handlers[220], "Book")
 RegisterEvent(224, "Scrap of Diary", handlers[224], "Scroll")
 RegisterEvent(225, "Scrap of Diary", handlers[225], "Scroll")
+RegisterEvent(121, "Door", handlers[121], "Door")
 RegisterEvent(226, "BreakOut1 broken", handlers[226])
 RegisterEvent(227, "BreakOut0 broken", handlers[227])
 RegisterEvent(204, "Door", handlers[204], "Door")

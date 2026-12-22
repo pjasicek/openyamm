@@ -324,6 +324,7 @@ events:
   evt:vent_6: 176
   evt:vent_7: 177
   evt:vent_8: 178
+  evt:vents_rest: 325
 containers:
   chest:thing:chest_1: 0
   chest:thing:chest_10: 9

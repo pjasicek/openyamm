@@ -141,4 +141,10 @@ bool partyHasGreenAlert(const IGameplayWorldRuntime &worldRuntime)
     return nearestHostileDistanceToParty(worldRuntime)
         >= std::min(worldRuntime.partyEngagementRange(), PartyYellowAlertDistance);
 }
+
+bool partyHasAlertedHostileNear(const IGameplayWorldRuntime &worldRuntime)
+{
+    return partyHasAlertWithin(
+        worldRuntime, std::min(worldRuntime.partyEngagementRange(), PartyYellowAlertDistance));
+}
 }

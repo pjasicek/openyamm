@@ -235,8 +235,8 @@ three save scenarios in order, in one user-data folder.
 
 For swimming (scene `water_volumes`, docs/INDOOR_OPEN_SKY.md "Swimming"): `assert: {water: {state, eye_under,
 breath_min, breath_max, drowning_ticks_min, drowning_ticks_max, foot_z_min, foot_z_max}}` checks the party's water
-state (`dry`, `wading`, `falling`, `bed`, `submerged`, `surface`, `surface_jump`), its breath (1 full, 1 with the eye
-out), the drowning ticks taken on this map and its feet's height; the swim keys are `movement_segment`'s `jump`,
+state (`dry`, `wading`, `falling`, `bed`, `submerged`, `surface`, `surface_jump`, `water_walk`: Water Walk carries it on
+the surface, `mm9/water_walk_*.yml`), its breath (1 full, 1 with the eye out), the drowning ticks taken on this map and its feet's height; the swim keys are `movement_segment`'s `jump`,
 `fly_up`, `fly_down` with the pitch from `start` (Verhoffin Ruins' `scenario_swim.yml`).
 `assert: {actor_visible: {actor_index, over_water: bool}}` checks whether an outdoor walker's centre stands over deep
 water with no deck under it, as the water rule tests it (`xeen/x1_bridge_walkers.yml`).

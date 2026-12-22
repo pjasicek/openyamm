@@ -477,6 +477,13 @@ water_volumes:
   Jump leaps out (704 u/s up, party gravity, air control 384/192). Feet on a floor → walking (wading, or on the bed with
   the eye under: Jump/Fly Up rises off it). Falling in is an ordinary fall until the eye goes under; landing in water
   takes no fall damage. Ladders are taken from the water.
+- **Water Walk** (OY-661; `IndoorPartyRuntime::stepOnWater`, `landOnWater`, state `water_walk`): with the party buff
+  (Water Walk, Levitate), or when every member has water walking from an item, the party stands on the surface as on a
+  floor: at the land speed, with the land jump, stepping up to 50 onto a shore or quay, falling onto it unhurt. A
+  volume's horizontal current still pushes it. Fly Down dives (looking down does not); a party whose eye comes out of
+  the water rises onto it at 384 u/s. When the buff ends it falls in, in turn-based combat too. Lava volumes and volumes
+  with a `mover_door_id` (Verhoffin's flooding trap, the Bathhouse's draining pool) carry nobody. Steps on it sound as
+  water; swimming monsters fight a party on the surface as one floating there.
 - **Breath**: 15 s with the eye under, then every 2 s each member loses 1/6 of its maximum HP ("You are drowning!",
   `drown01/02.wav`); out of the water it refills at once; runtime only (full after a load). HUD: a thin bar above the
   party basebar while the eye is under (`GameplayUiRenderer`). Splash, out-of-water and MM9's `player/unwater2.wav` loop
@@ -487,7 +494,7 @@ water_volumes:
 - **Monsters**: a monster whose Fly cell holds `S` (MM9's AISwimFly: Sea Monsters, the Spores, Fish) and that starts
   inside a volume flies in it and never leaves it (`refreshActorWaterVolumes`, the binding after its flying move);
   walkers in water move at half speed under the liquid's gravity 512 and sink at most 102 u/s, walking the bed.
-- **Android**: the flight arrows show while swimming (`partySwimming`).
+- **Android**: the flight arrows show while swimming or walking on the water (`partySwimming`).
 
 - **Reflections of the sky**: a map open to the sky draws its sky into each water reflection capture before the
   reflected faces (`IndoorRenderer::renderWaterReflections`). Without it the capture kept its black clear wherever

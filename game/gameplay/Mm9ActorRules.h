@@ -51,12 +51,10 @@ inline constexpr float Mm9FlyShotStopSeconds = 1.1f;
 inline constexpr float Mm9BansheeBackOffSeconds = 0.6f;
 inline constexpr float Mm9BansheeBackOffRise = 0.2f;
 // lobber.scr: an idle scan turns 20-120 degrees every 5-15 s (at 180 degrees a second); a target found starts the
-// Aware clip (the Lobbers' lasts 1.5 s) and the attack check 1 s after it, then every second; at most five pods live
-// at once (the native CanLob, Lobber 0x1002a160).
+// Aware clip (the Lobbers' lasts 1.5 s) and the attack check 1 s after it, then every second.
 inline constexpr float Mm9TurretScanTurnRadiansPerSecond = 3.14159265358979f;
 inline constexpr float Mm9TurretAwareSeconds = 1.5f;
 inline constexpr float Mm9TurretAttackCheckSeconds = 1.0f;
-inline constexpr int Mm9TurretMaxPods = 5;
 
 // MM9's recovery (MM9_AI_NATIVE_RE.md section 7.2.1): `Recovery` game seconds of 33 ms of real time (the importer
 // converts it), counted from the end of the attack clip for blows and shots alike, without a random factor; a cast
@@ -261,11 +259,12 @@ float mm9FlyPassSpeedShare(bool targetMoving, float flySpeed);
 float mm9TurretScanSeconds(float unit);
 float mm9TurretScanTurnRadians(float angleUnit, float sideUnit);
 
-// lobber.scr's AttackCheck: a pod when it can lob (CanLob: its attack ready and fewer than five pods alive; ruling
-// Q1 of pin archive p11 adds the script's own 5-10 s wait between launches, which MM9 never ran, and a lifetime total,
-// 0: no limit), else a shot within its range attack range, taken without a clear shot only when GetRandomInt 0, 100
-// is not below 75 (26 in 101).
-bool mm9TurretCanLob(bool attackReady, int livePods, int launchedPods, int podTotal, float cooldownSeconds);
+// lobber.scr's AttackCheck: a pod when it can lob (CanLob: its attack ready and fewer than podAlive pods alive, five in
+// MM9; ruling Q1 of pin archive p11 adds the script's own 5-10 s wait between launches, which MM9 never ran, and a
+// lifetime total, 0: no limit), else a shot within its range attack range, taken without a clear shot only when
+// GetRandomInt 0, 100 is not below 75 (26 in 101).
+bool mm9TurretCanLob(
+    bool attackReady, int livePods, int podAlive, int launchedPods, int podTotal, float cooldownSeconds);
 // The wait after a launch: from minSeconds to maxSeconds by unit (0-1).
 float mm9TurretPodCooldownSeconds(float minSeconds, float maxSeconds, float unit);
 float mm9TurretShotChance(bool clearShot);

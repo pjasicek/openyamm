@@ -95,6 +95,11 @@ bool indoorMoverFaceBlocksBody(
     std::span<const bx::Vec3> previous,
     std::span<const bx::Vec3> current,
     const bx::Vec3 &slideDirection = {0.0f, 0.0f, 0.0f});
+// Whether a leaf that stops on bodies passes the monsters all the same: a swinging door monsters open (scene
+// `ai_open`), while it opens. A leaf that swings toward the monster that opened it would wait for it, and it for the
+// leaf, for good (MM9's opening doors test no bodies). The party still holds it, and shutting it meets everyone.
+bool indoorOpeningLeafPassesActors(const IndoorMapData &indoorMapData, const IndoorMoverDefinition &mover,
+    uint16_t mechanismState);
 // The move that takes the body clear of the polygon (zero when it does not touch it). `sideHint` points to the side
 // of the polygon the body came from; it decides the direction when the polygon cuts through the body's axis.
 bx::Vec3 indoorBodyPolygonClearance(

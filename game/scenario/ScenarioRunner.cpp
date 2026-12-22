@@ -7076,8 +7076,8 @@ bool assertScriptedFog(
 }
 
 // assert water: {state, eye_under, breath_min, breath_max, drowning_ticks_min, drowning_ticks_max, foot_z_min,
-// foot_z_max}: the party's state in a scene water volume (dry, wading, falling, bed, submerged, surface, surface_jump),
-// its breath (1 full; 1 with the eye out), the drowning ticks taken on this map and its feet's height.
+// foot_z_max}: the party's state in a scene water volume (dry, wading, falling, bed, submerged, surface, surface_jump,
+// water_walk), its breath (1 full; 1 with the eye out), the drowning ticks taken on this map and its feet's height.
 bool assertWater(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,

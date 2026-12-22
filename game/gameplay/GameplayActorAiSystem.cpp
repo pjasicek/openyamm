@@ -6793,8 +6793,8 @@ bool AI_Mm9TurretEngage(ActorAiCommandContext &ai)
     const bool ready = actorAttackReady(actor, frame);
 
     if (profile.podLaunchMonsterId != 0
-        && mm9TurretCanLob(ready, actor.mm9World.livePods, actor.mm9World.launchedPods, profile.podTotal,
-            state.podCooldownSeconds))
+        && mm9TurretCanLob(ready, actor.mm9World.livePods, profile.podAlive, actor.mm9World.launchedPods,
+            profile.podTotal, state.podCooldownSeconds))
     {
         const GameplayActorAttackAbility ability = actor.stats.attackConstraints.attack1IsRanged
             || !actor.stats.attackConstraints.attack2IsRanged ? GameplayActorAttackAbility::Attack1
@@ -6850,8 +6850,8 @@ bool AI_Mm9TurretTurnBasedPod(ActorAiCommandContext &ai)
     if (frame.turnBased.mode == ActorTurnBasedMode::RealTime || pProfile == nullptr
         || pProfile->archetype != Mm9AiArchetype::Turret || pProfile->podLaunchMonsterId == 0
         || actor.behavior.mm9Script.drivesAttacks
-        || !mm9TurretCanLob(actorAttackReady(actor, frame), actor.mm9World.livePods, actor.mm9World.launchedPods,
-            pProfile->podTotal, actor.runtime.mm9.podCooldownSeconds))
+        || !mm9TurretCanLob(actorAttackReady(actor, frame), actor.mm9World.livePods, pProfile->podAlive,
+            actor.mm9World.launchedPods, pProfile->podTotal, actor.runtime.mm9.podCooldownSeconds))
     {
         return false;
     }

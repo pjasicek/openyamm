@@ -1,0 +1,54 @@
+# OY-661: P4's sea is a scene water volume (the surface at -64), so Water Walk carries the party on it as on MM9's. The
+# edges' inward current (256) still drives it back and their walls stop it where they stop a swimmer (x -6619), and
+# neither the colonnade behind the Veil nor the Sleeper's Grotto (202 to 259 over the sea) is climbed or jumped onto.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/xeen/p4_water_walk.yml --scenario-no-color
+id: xeen.p4_water_walk
+title: "Plane of Water (P4): Water Walk carries the party on the sea, whose edge currents and walls hold it as they hold a swimmer"
+world: xeen
+mode: faithful
+tags: [xeen, water, spells, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_p4.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ilsa, class: Lich, level: 60, skills: [{name: WaterMagic, level: 10, mastery: 4}, {name: AirMagic, level: 10, mastery: 4}], equipment: {}}
+          - {name: Kari, class: Knight, level: 5, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - clear_hostiles: {radius: 20000}
+  - setup_shortcut: {kind: immortal, value: true}
+  # The control, without the buff: the current drives a floating party in, to its edge at x -5632. (Not further north:
+  # the court has its outer wall there, which slants across the current and turns swimmer and walker aside alike.)
+  - set_pose: {map: xeen_p4.blv, x: -6200, y: -2000, z: -190, yaw_degrees: 180, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - advance_runtime: {seconds: 3}
+  - assert: {party_position: {x: -5632, y: -2000, radius: 40, z_min: -260, z_max: -150}}
+  - cast_spell: {member_index: 0, spell_id: 27, skill: 10, mastery: 4}
+  - assert: {buff: {spell_id: 27, present: true}}
+  # With it, standing: driven in to the edge of the current.
+  - set_pose: {map: xeen_p4.blv, x: -6200, y: -2000, z: -64, yaw_degrees: 180, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: -64.5, foot_z_max: -63.5}}
+  - advance_runtime: {seconds: 3}
+  - assert: {party_position: {x: -5632, y: -2000, radius: 40, z_min: -65, z_max: -63}}
+  - assert: {water: {state: water_walk, eye_under: false, drowning_ticks_max: 0, foot_z_min: -64.5, foot_z_max: -63.5}}
+  # Running outward against it: the same wall.
+  - set_pose: {map: xeen_p4.blv, x: -6200, y: -2000, z: -64, yaw_degrees: 180, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: forward, seconds: 4}
+  - assert: {party_position: {x: -6619, y: -2000, radius: 12, z_min: -65, z_max: -63}}
+  # Running and jumping at the colonnade behind the Veil, from the east.
+  - set_pose: {map: xeen_p4.blv, x: -3500, y: -1500, z: -64, yaw_degrees: 180, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - movement_segment: {input: forward, seconds: 3, jump: true, start: {map: xeen_p4.blv, x: -3500, y: -1500, z: -64, yaw_degrees: 180, pitch: 0}, expect_stop: {map: xeen_p4.blv, x: -3739, y: -1500, z: 0, yaw_degrees: 180, pitch: 0}, loose_tolerance: true, tolerance_xy: 60, tolerance_z: 130}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {party_position: {x: -3739, y: -1500, radius: 60, z_min: -65, z_max: -63}}
+  # And at the Grotto.
+  - set_pose: {map: xeen_p4.blv, x: -2500, y: -4224, z: -64, yaw_degrees: 180, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: forward, seconds: 1}
+  - press_action: {action: jump, seconds: 2}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {party_position: {x: -2780, y: -4224, radius: 120, z_min: -65, z_max: -63}}

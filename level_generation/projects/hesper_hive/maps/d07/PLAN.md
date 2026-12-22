@@ -192,8 +192,8 @@ About 55 monsters when the map fills, plus up to 10 Gloamers from the bridges an
 
 `evt:arrive` (load, once: "The Ossuary of the Eaten. The Leviathan's bones are full of other bones."), `evt:exit`,
 `evt:atlas_rise`, `evt:spine_rise`, `evt:run_rise` (step on the bridge levels, once each: summon Gloamers slot 1 at
-the tar beside them), `evt:tar_on/off/tar` (12 Body every 2 s in tar: stepping on the tar floor sets `in_tar`, any
-level or platform clears it), `evt:sternum_gate` (locked text "A gate of fused ribs. Something lifts it from
+the tar beside them), `evt:tar_on/off/tar` (12 Body every 2 s while the party's feet are on the tar, `maps/pools.py`;
+stepping on it says the line), `evt:sternum_gate` (locked text "A gate of fused ribs. Something lifts it from
 elsewhere."), `evt:lever` (switch in 14: opens `door:sternum`, text "Far off, bone grinds on bone."), `evt:ledge`,
 `evt:tar_rise_a/b`, `evt:ward2_broken` (the destructible's `on_destroyed`), `evt:beam2_down`, `evt:ward2_spent`,
 `evt:tyrant_dead`, `evt:vault` (locked text), `evt:black_pool` (`Hesper.blackIchorPool()`), chests, the four casks

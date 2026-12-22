@@ -86,6 +86,16 @@ std::optional<IndoorWaterSample> indoorBodyWaterSample(
     float y,
     float footZ,
     float height);
+// The surface Water Walk carries a body standing at footZ on (OY-661): that of the water its column reaches into, also
+// with the feet at the surface itself. None over lava, nor over a volume a door moves: a trap room that fills to its
+// ceiling drowns a water walker as it drowns a swimmer.
+std::optional<IndoorWaterSample> indoorWaterWalkSurface(
+    std::span<const IndoorWaterVolume> volumes,
+    std::span<const float> topOffsets,
+    float x,
+    float y,
+    float footZ,
+    float height);
 // The piece of one volume over (x, y), its sample (for a body bound to the volume).
 std::optional<IndoorWaterSample> indoorWaterVolumeColumn(
     std::span<const IndoorWaterVolume> volumes,
@@ -102,6 +112,7 @@ inline constexpr float IndoorSwimSurfaceHold = 1.0f;          // the surface pos
 inline constexpr float IndoorSurfaceJumpVelocity = 704.0f;    // jump vel 275 LT/s
 inline constexpr float IndoorSurfaceJumpForwardSpeed = 384.0f;    // air control 150 LT/s forward
 inline constexpr float IndoorSurfaceJumpSideSpeed = 192.0f;       // 75 LT/s back and sideways
+inline constexpr float IndoorWaterWalkReach = 0.5f;           // Water Walk: feet this close over the water stand on it
 inline constexpr float IndoorBreathSeconds = 15.0f;
 inline constexpr float IndoorDrowningTickSeconds = 2.0f;
 inline constexpr int IndoorDrowningMaxHealthDivisor = 6;       // each tick takes 1/6 of each member's maximum HP
@@ -121,6 +132,7 @@ enum class IndoorSwimState : uint8_t
     Submerged,      // the eye under water, off the floor: swimming
     Surface,        // eye out, body in, having been under: held at the surface
     SurfaceJump,    // the jump out of the water from the surface
+    WaterWalk,      // Water Walk carries the party on the surface, or raises it there (never from indoorSwimState)
 };
 
 const char *indoorSwimStateName(IndoorSwimState state);

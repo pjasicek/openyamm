@@ -9,7 +9,7 @@ local function var(name) return evt.GetMapVar(name, 0) end
 local function set(name, value) evt.SetMapVar(name, value) end
 local function seconds(n) return n * 30 end
 
-SetMapMetadata({onLoad = {1}, onLeave = {}, timers = {}, openedChestIds = {}})
+SetMapMetadata({onLoad = {1, 902}, onLeave = {}, timers = {}, openedChestIds = {}})
 
 -- Doors: each MM9 door group opens and closes on a click.
 
@@ -199,6 +199,9 @@ handlers[53099] = function() MM9.playSound("voices/npc/npc_003.wav"); MM9.openRu
 handlers[53100] = function() MM9.playSound("voices/npc/npc_045.wav"); MM9.openRude(45) end   -- BjarniThorvaldssen0
 handlers[53101] = function() MM9.playSound("voices/npc/npc_087.wav"); MM9.openRude(87) end   -- SigmundtheStressed0
 
+handlers[902] = function()   -- map load: the shared objects
+    evt.SetSprite(18, false)   -- Sven19: MM9 hides it (dungeon/objects.py starts_hidden)
+end
 
 RegisterEvent(53094, "Skraelos", handlers[53094])
 RegisterEvent(56094, "Skraelos", handlers[56094])
@@ -210,5 +213,6 @@ RegisterEvent(53098, "Markel the Great", handlers[53098])
 RegisterEvent(53099, "Sven Forkbeard", handlers[53099])
 RegisterEvent(53100, "Bjarni Thorvaldssen", handlers[53100])
 RegisterEvent(53101, "Sigmund the Stressed", handlers[53101])
+RegisterEvent(902, "Shared objects", handlers[902])
 RegisterMonsterKilledHook(601, "Forad Darre killed", handlers[601])
 RegisterMapOnLeaveEvent(600, "Reborn", handlers[600])

@@ -95,6 +95,7 @@ TEST_CASE("mm9_ai parses its archetype, numbers and hooks, with defaults and con
     CHECK(lobber.podLaunchMonsterId == 9084);
     CHECK(lobber.podCooldownMinSeconds == doctest::Approx(5.0f));
     CHECK(lobber.podCooldownMaxSeconds == doctest::Approx(10.0f));
+    CHECK(lobber.podAlive == 5);    // the native CanLob's
     CHECK(lobber.throttle);
     CHECK(lobber.dormantUntil == Mm9AiDormantUntil::None);
     CHECK(lobber.eyeBelowTop == doctest::Approx(12.0f));
@@ -152,10 +153,13 @@ TEST_CASE("the generated MM9 profiles map known rows to their archetypes")
     CHECK(jellyspore.archetype == Mm9AiArchetype::Swimmer);
     CHECK(jellyspore.movement == Mm9AiMovement::Swim);
 
-    // Lobber (86, lobber.scr): a rooted turret that launches Lobber Pods.
+    // Lobber (86, lobber.scr): a rooted turret that launches Lobber Pods, three alive at most (OY-586: new parties meet
+    // it in Beethoven); the Ice Lobber keeps MM9's five.
     const Mm9AiProfile &lobber = generatedProfile(9086);
     CHECK(lobber.archetype == Mm9AiArchetype::Turret);
     CHECK(lobber.podLaunchMonsterId == 9084);
+    CHECK(lobber.podAlive == 3);
+    CHECK(generatedProfile(9106).podAlive == 5);
     CHECK(lobber.runSpeed == 0.0f);
     CHECK(generatedProfile(9084).alwaysEvade);
 

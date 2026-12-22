@@ -66,8 +66,18 @@ decorations:
   parts: [worlds/hesper/models/hh_war_coffer_lid.glb]
   height: 60.4
   yaw: facing
-- {name: hh_brood_tent, model: worlds/hesper/models/hh_brood_tent.glb, height: 480, yaw: facing}
-- {name: hh_brood_tent_burnt, model: worlds/hesper/models/hh_brood_tent_burnt.glb, height: 480, yaw: facing}
+- name: hh_brood_tent
+  model: worlds/hesper/models/hh_brood_tent.glb
+  height: 480
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_brood_tent.gltf
+- name: hh_brood_tent_burnt
+  model: worlds/hesper/models/hh_brood_tent_burnt.glb
+  height: 480
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_brood_tent.gltf
 - name: hh_geyser_vent
   model: worlds/hesper/models/hh_geyser_vent.glb
   height: 130

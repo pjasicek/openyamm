@@ -495,6 +495,8 @@ handlers[901] = function()
     end
 end
 handlers[902] = function()   -- map load: the shared objects
+    evt.SetSprite(0, false)   -- TheBone0: MM9 hides it (dungeon/objects.py starts_hidden)
+    evt.SetSprite(1, false)   -- TheBone1: MM9 hides it (dungeon/objects.py starts_hidden)
     for cog, _ in pairs(HINTS) do set("Hint" .. cog, 0) end
     handlers[901]()
 end

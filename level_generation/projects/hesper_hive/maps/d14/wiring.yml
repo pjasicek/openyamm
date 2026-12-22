@@ -256,24 +256,6 @@ events:
           strength: 0.8
           seconds: 2
       - text: The roots of the gate blacken and part. The way down to the Queen is open.
-  - id: evt:hazards
-    preset: script
-    trigger: timer
-    every: 1
-    effects:
-      - lua: |-
-          local x, y, z = evt.GetPartyPosition()
-          local tar, lava = 0, 0
-          local zones = {{-4736, 3008, -3200, 4800, -1552, 1}, {-4768, 5088, -4576, 6112, -1552, 1}, {-5312, 6144, -4032, 7168, -1552, 1}, {-4992, 2144, -4352, 2720, -1552, 1}, {-1408, -2080, 1408, -1824, -400, 2}, {-2976, -2784, -2592, -1120, -400, 2}, {1504, -5216, 2528, -4576, -16, 2}, {-3840, 7584, -2816, 8608, -3088, 2}, {-704, 2686, 2752, 6210, -4624, 2}, {2784, 3808, 4064, 5088, -4624, 2}}
-          if x ~= nil then
-              for _, p in ipairs(zones) do
-                  if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and z <= p[5] then
-                      if p[6] == 1 then tar = 1 else lava = 1 end
-                  end
-              end
-          end
-          SetValue(MapVar("in_tar"), tar)
-          SetValue(MapVar("in_lava"), lava)
   - id: evt:heart_1_broken
     preset: script
     trigger: timer
@@ -332,12 +314,21 @@ events:
     preset: script
     trigger: timer
     every: 2
-    condition: {map_var: in_lava}
     effects:
+      - lua: |-
+          local x, y, z = evt.GetPartyPosition()
+          local inside = false
+          for _, p in ipairs({{-1392, -2080, -832, -1824, -416}, {-576, -2080, 576, -1824, -416}, {832, -2080, 1392, -1824, -416}, {-2976, -2768, -2592, -2080, -416}, {-2976, -1824, -2592, -1136, -416}, {1504, -5216, 2528, -4576, -32}, {-3680, 8032, -2976, 8128, -3104}, {-704, 2720, 2752, 6176, -4640}, {3128, 4152, 3720, 4744, -4640}}) do
+              if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
+          end
+          if not inside then SetValue(MapVar("in_lava"), 0) return end
+          if not IsAtLeast(MapVar("in_lava"), 1) then
+              SetValue(MapVar("in_lava"), 1)
+              evt.StatusText("The lava sears you!")
+          end
       - damage:
           amount: 30
           kind: fire
-      - text: "The lava sears you!"
   - id: evt:near_den
     preset: script
     source: plate:near_den
@@ -558,12 +549,21 @@ events:
     preset: script
     trigger: timer
     every: 2
-    condition: {map_var: in_tar}
     effects:
+      - lua: |-
+          local x, y, z = evt.GetPartyPosition()
+          local inside = false
+          for _, p in ipairs({{-3840, 4032, -3200, 4800, -1568}, {-4736, 4032, -4096, 4800, -1568}, {-4736, 3008, -3984, 3776, -1568}, {-3952, 3008, -3200, 3776, -1568}, {-4768, 5104, -4576, 6096, -1568}, {-4896, 2240, -4448, 2560, -1568}, {-5027, 6301, -4317, 7011, -1568}}) do
+              if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
+          end
+          if not inside then SetValue(MapVar("in_tar"), 0) return end
+          if not IsAtLeast(MapVar("in_tar"), 1) then
+              SetValue(MapVar("in_tar"), 1)
+              evt.StatusText("The tar drags at you and burns!")
+          end
       - damage:
           amount: 12
           kind: body
-      - text: "The tar drags at you and burns!"
   - id: evt:throne_dims
     preset: script
     trigger: call

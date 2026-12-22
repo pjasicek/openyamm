@@ -10,6 +10,7 @@ namespace OpenYAMM::Game
 {
 class GameplayScreenRuntime;
 class Party;
+struct EventDialogContent;
 struct HouseEntry;
 
 class GameplayDialogueRenderer
@@ -83,10 +84,15 @@ public:
         const std::vector<std::string> &dialogueBodyLines);
 
     // The buttons of the event panel, laid out once for the panel that draws them and the input that hit-tests them.
-    // Up to five rows keep the topic row template's size; more (an event's choice box, Kore S-3) are drawn smaller,
-    // in steps, until they fit the height the panel leaves them.
+    // Up to five rows keep the topic row template's size; more (an event's choice box, Kore S-3; a shop that teaches
+    // eight skills, GH-219) stand closer and are drawn smaller, in steps, until they fit the height the panel leaves
+    // them. When the smallest does not fit, the rows are one page of the list with a "Next" row at its end.
     struct EventTopicRows
     {
+        // The action of the first row; the rows after it are the actions after it, but for the "Next" row.
+        size_t firstAction = 0;
+        // Set when the last row is "Next": the action it selects, whose page then shows.
+        std::optional<size_t> nextPageAction;
         float scale = 1.0f;
         float lineHeight = 0.0f;
         float rowGap = 0.0f;
@@ -102,7 +108,20 @@ public:
         float panelScale,
         float panelInnerWidth,
         const std::vector<std::string> &labels,
-        float availableHeight);
+        float availableHeight,
+        size_t selectedAction);
+    static std::vector<std::string> eventTopicLabels(const EventDialogContent &dialog);
+    // The panel's heading: a transition's title, an event box's own title or the host house's name.
+    static std::string eventPanelHeading(const EventDialogContent &dialog, const HouseEntry *pHostHouseEntry);
+    // The height a heading or an NPC's name takes: its template's, or more when it wraps onto more lines. The hit
+    // test needs it to find the rows below where the panel draws them.
+    static float eventPanelTitleHeight(
+        const GameplayScreenRuntime &context,
+        const std::string &layoutId,
+        float width,
+        float templateHeight,
+        float scale,
+        const std::string &label);
 
 private:
     // The popup over the scene that offers to reset a cleared dungeon on the way in (transitionResetPopupOpen).

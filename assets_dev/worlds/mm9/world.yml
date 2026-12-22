@@ -169,6 +169,11 @@ tableContributions:
     idDomain: monsters
     mode: append
     path: data_tables/monster_descriptors.txt
+  # Monster kinds: undead, dragon, demon, titan (tools/mm9_import_discovery/mm9_monster_kinds.tsv).
+  - table: bolster_monsters
+    idDomain: monsters
+    mode: append
+    path: data_tables/bolster_monsters.txt
   - table: sounds
     idDomain: sounds
     mode: append

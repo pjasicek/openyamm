@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 from common import ROOM_AMBIENT, opening_finishes, exit_frame, ngon, rect, surf, dump, q  # noqa: E402
 import kit  # noqa: E402
+import pools  # noqa: E402
 from kit import (CHITIN, GIRDER, CALM, FLESH, SKIN, BONE, BASALT, DRESSED, FLOOR, OBSIDIAN, CRUST, IRIS,  # noqa: E402
                  ICHOR, door_spans, rib_vault, dome_ribs, ngon_piers, ngon_side_index, horn, arch)
 
@@ -472,7 +473,8 @@ def wiring():
          'effects': [{'lights_off': 'light:pool'}, {'lights_on': 'light:pool_dim'},
                      {'set': {'var': {'map_var': 'in_pit'}, 'value': 0}}],   # lane VO: the Lantern speaks
          'notes': 'Crack the Clutch completes by itself on her death (lane W/K10 kill hook).'},
-        # The Bone Bridge's channel burns: in it, 10 Body damage every 2 s.
+        # The Bone Bridge's channel burns: 10 Body damage every 2 s while the party's feet are on its floor (pools.py;
+        # the step events only say the line at once).
         {'id': 'evt:acid_on', 'preset': 'script', 'trigger': 'step', 'source': 'plate:acid_w',
          'sources': ['plate:acid_e'],
          'effects': [{'set': {'var': {'map_var': 'on_acid'}, 'value': 1}},
@@ -481,12 +483,10 @@ def wiring():
          'effects': [{'set': {'var': {'map_var': 'on_acid'}, 'value': 0}}]},
         {'id': 'evt:acid_out', 'preset': 'script', 'trigger': 'step', 'source': 'platform:landing',
          'effects': [{'set': {'var': {'map_var': 'on_acid'}, 'value': 0}}]},
-        {'id': 'evt:acid', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'condition': {'map_var': 'on_acid'},
-         'effects': [{'lua': 'local _, _, z = evt.GetPartyPosition()\n'
-                             'if z > -440 then SetValue(MapVar("on_acid"), 0) return end\n'
-                             'evt.DamagePlayer(Players.All, const.Damage.Body, 10)'}],
-         'notes': 'The burn ends once the party is out of the channel (above it); the bridge and the landing also '
-                  'clear it by their step events.'},
+        {'id': 'evt:acid', 'preset': 'script', 'trigger': 'timer', 'every': 2,
+         'effects': [pools.guard(rooms()['rooms'], ['room:bridge'], 'on_acid', 'The ichor burns!'),
+                     {'damage': {'amount': 10, 'kind': 'body'}}],
+         'notes': "Burns by the party's place alone (pools.py)."},
     ]
     ev.append({'id': 'evt:hall_enter', 'preset': 'script', 'trigger': 'step', 'source': 'plate:hall', 'once': True,
                'effects': [{'set': {'var': {'map_var': 'in_hall'}, 'value': 1}}]})

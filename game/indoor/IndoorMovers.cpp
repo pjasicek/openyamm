@@ -1,5 +1,7 @@
 #include "game/indoor/IndoorMovers.h"
 
+#include "game/events/EvtEnums.h"
+
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -510,6 +512,19 @@ bool indoorMoverFaceBlocksBody(
     bodyAxis(body, low, high);
     return moverDot(moverSub(low, current.front()), normal) >= 0.0f
         || moverDot(moverSub(high, current.front()), normal) >= 0.0f;
+}
+
+bool indoorOpeningLeafPassesActors(const IndoorMapData &indoorMapData, const IndoorMoverDefinition &mover,
+    uint16_t mechanismState)
+{
+    return mover.rotation
+        && mechanismState == static_cast<uint16_t>(EvtMechanismState::Opening)
+        && std::any_of(indoorMapData.aiDoors.begin(), indoorMapData.aiDoors.end(),
+            [&mover](const IndoorAiDoor &door)
+            {
+                return std::find(door.opensDoorIds.begin(), door.opensDoorIds.end(), mover.doorId)
+                    != door.opensDoorIds.end();
+            });
 }
 
 bx::Vec3 indoorBodyPolygonClearance(

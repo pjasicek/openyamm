@@ -48,7 +48,7 @@ indoor_decorations:
   yaw: facing
   row:
     hint: Bone
-    radius: 0
+    radius: 83
     height: 1104
 - name: hh_vdl_horn_624
   model: worlds/hesper/models/hh_vdl_horn.glb
@@ -56,7 +56,7 @@ indoor_decorations:
   yaw: facing
   row:
     hint: Bone
-    radius: 0
+    radius: 47
     height: 624
 - name: hh_vdl_horn_640
   model: worlds/hesper/models/hh_vdl_horn.glb
@@ -64,7 +64,7 @@ indoor_decorations:
   yaw: facing
   row:
     hint: Bone
-    radius: 0
+    radius: 48
     height: 640
 - name: hh_vdl_horn_720
   model: worlds/hesper/models/hh_vdl_horn.glb
@@ -72,7 +72,7 @@ indoor_decorations:
   yaw: facing
   row:
     hint: Bone
-    radius: 0
+    radius: 54
     height: 720
 - name: hh_vdl_horn_800
   model: worlds/hesper/models/hh_vdl_horn.glb
@@ -80,7 +80,7 @@ indoor_decorations:
   yaw: facing
   row:
     hint: Bone
-    radius: 0
+    radius: 60
     height: 800
 - name: hh_vdl_horn_960
   model: worlds/hesper/models/hh_vdl_horn.glb
@@ -88,7 +88,7 @@ indoor_decorations:
   yaw: facing
   row:
     hint: Bone
-    radius: 0
+    radius: 72
     height: 960
 - name: hh_vdl_rib10_256
   model: worlds/hesper/models/hh_vdl_rib10.glb
@@ -232,7 +232,7 @@ indoor_decorations:
   yaw: facing
   row:
     hint: Bone
-    radius: 0
+    radius: 208
     height: 1312
 - name: hh_vdl_spawn_cradle
   model: worlds/hesper/models/hh_vdl_spawn_cradle.glb

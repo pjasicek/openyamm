@@ -50910,7 +50910,7 @@ initial_state:
       height: 127
       move_speed: 295
       position:
-        x: -459
+        x: -411
         y: -10403
         z: 1152
       sprite_ids: [0, 0, 0, 0]
@@ -52560,7 +52560,7 @@ initial_state:
       height: 60
       move_speed: 295
       position:
-        x: -15707
+        x: -15515
         y: 20162
         z: 1024
       sprite_ids: [0, 0, 0, 0]

@@ -158,12 +158,14 @@ struct Mm9AiProfile
     // target, answers no hit or call and never attacks; its loop still wanders and wakes as placed.
     bool passive = false;
     // A turret launches this monster every podCooldownMinSeconds-podCooldownMaxSeconds (the Lobbers); 0: none. It
-    // launches at most podTotal in all (0: no limit), never more than Mm9TurretMaxPods alive (ruling Q1 of pin archive
-    // p11: MM9's script never read its cooldown, and its Lobbers launched without end).
+    // launches at most podTotal in all (0: no limit; ruling Q1 of pin archive p11: MM9's script never read its
+    // cooldown, and its Lobbers launched without end) and none while podAlive of them live (5: the native CanLob,
+    // Lobber 0x1002a160).
     int16_t podLaunchMonsterId = 0;
     float podCooldownMinSeconds = 5.0f;
     float podCooldownMaxSeconds = 10.0f;
     int16_t podTotal = 0;
+    int16_t podAlive = 5;
     // During each melee pass it is undead (immune) for up to this long (the Banshees); 0: never.
     float meleeWindowSeconds = 0.0f;
     // MM9 runs these two only for monsters spawned with p0 = 1 (the 1000 Terrors spawners): it appears with its spawn

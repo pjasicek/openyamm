@@ -458,8 +458,15 @@ end, nil)
 
 -- evt:w_tar
 RegisterEvent(66, nil, function()
-    if not (IsAtLeast(MapVar(22), 1)) then
-        return
+    local x, y, z = evt.GetPartyPosition()
+    local inside = false
+    for _, p in ipairs({{-3168, 3936, -2496, 5344, -1152}}) do
+        if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and math.abs(z - p[5]) <= 12 then inside = true end
+    end
+    if not inside then SetValue(MapVar(22), 0) return end
+    if not IsAtLeast(MapVar(22), 1) then
+        SetValue(MapVar(22), 1)
+        evt.StatusText("The tar drags at you and burns!")
     end
     evt.DamagePlayer(Players.All, const.Damage.Body, 12)
 end, nil)
@@ -472,6 +479,7 @@ end, nil)
 -- evt:w_tar_on
 RegisterEvent(68, nil, function()
     SetValue(MapVar(22), 1)
+    evt.StatusText("The tar drags at you and burns!", 4)
     evt.SetMonGroupBit(55, MonsterBits.Invisible, 0)
 end, nil)
 

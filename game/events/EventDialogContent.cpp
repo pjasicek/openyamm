@@ -2203,17 +2203,58 @@ EventDialogContent buildEventDialogContent(
     return dialog;
 }
 
-size_t eventDialogVisibleActionCount(const EventDialogContent &dialog)
+EventDialogTopicPage eventDialogTopicPage(
+    const std::vector<float> &rowHeights,
+    float rowGap,
+    float nextRowHeight,
+    float availableHeight,
+    size_t selectedAction)
 {
-    constexpr size_t StandardDialogVisibleActions = 5;
-    constexpr size_t EventChoiceVisibleActions = 8;
-    const bool eventChoiceBox = !dialog.actions.empty()
-        && std::all_of(dialog.actions.begin(), dialog.actions.end(),
-            [](const EventDialogAction &action)
+    // The rows from first on that fit the height, at least one.
+    const auto rowsFrom =
+        [&rowHeights, rowGap](size_t first, float height) -> size_t
+        {
+            size_t count = 0;
+            float used = 0.0f;
+
+            while (first + count < rowHeights.size())
             {
-                return action.kind == EventDialogActionKind::EventChoice;
-            });
-    return std::min(dialog.actions.size(), eventChoiceBox ? EventChoiceVisibleActions : StandardDialogVisibleActions);
+                const float next = used + rowHeights[first + count] + (count > 0 ? rowGap : 0.0f);
+
+                if (count > 0 && next > height)
+                {
+                    break;
+                }
+
+                used = next;
+                ++count;
+            }
+
+            return count;
+        };
+
+    EventDialogTopicPage page = {};
+    page.actionCount = rowsFrom(0, availableHeight);
+
+    if (page.actionCount == rowHeights.size())
+    {
+        return page;
+    }
+
+    const float pageHeight = availableHeight - nextRowHeight - rowGap;
+    page.hasNextRow = true;
+    page.actionCount = rowsFrom(0, pageHeight);
+
+    while (selectedAction >= page.firstAction + page.actionCount
+        && page.firstAction + page.actionCount < rowHeights.size())
+    {
+        page.firstAction += page.actionCount;
+        page.actionCount = rowsFrom(page.firstAction, pageHeight);
+    }
+
+    const size_t end = page.firstAction + page.actionCount;
+    page.nextFirstAction = end < rowHeights.size() ? end : 0;
+    return page;
 }
 
 bool transitionResetPopupOpen(const EventDialogContent &dialog)

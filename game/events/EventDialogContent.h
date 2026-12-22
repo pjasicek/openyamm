@@ -169,9 +169,25 @@ struct EventDialogContent
 };
 
 bool transitionResetPopupOpen(const EventDialogContent &dialog);
-// The buttons a dialog's panel shows: up to eight for an event's choice box (every action an EventChoice; Kore S-3),
-// up to five for every other dialog.
-size_t eventDialogVisibleActionCount(const EventDialogContent &dialog);
+
+// The buttons a dialog's panel shows at a time: all of them when they fit the panel, else (GH-219: a shop can teach
+// twelve skills) a page of them with a "Next" row below that leads to the page after it, from the last to the first.
+struct EventDialogTopicPage
+{
+    size_t firstAction = 0;
+    size_t actionCount = 0;
+    bool hasNextRow = false;
+    // The action the "Next" row selects: the first of the page it leads to.
+    size_t nextFirstAction = 0;
+};
+
+// The page that shows the selected action. Every page has at least one button, so none is ever out of reach.
+EventDialogTopicPage eventDialogTopicPage(
+    const std::vector<float> &rowHeights,
+    float rowGap,
+    float nextRowHeight,
+    float availableHeight,
+    size_t selectedAction);
 // Cancel of the reset popup: the dialog goes on as an ordinary transition without the reset.
 void dismissTransitionResetPopup(EventDialogContent &dialog);
 
