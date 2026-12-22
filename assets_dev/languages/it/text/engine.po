@@ -93550,7 +93550,7 @@ msgstr "Indicatori degli ingressi"
 msgid ""
 "Mark discovered buildings and dungeon entrances on the map and minimap."
 msgstr ""
-"Segna sulla mappa e sulla minimappa gli edifici e gli ingressi dei dungeon scoperti."
+"Mostra sulla mappa e sulla minimappa gli edifici scoperti e gli ingressi dei dungeon individuati."
 
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:1393 assets_dev/engine/ui/menu/settings_catalog.yml:285
 msgid "Map style"
@@ -95109,7 +95109,7 @@ msgstr "Risposta: {answer}_"
 # machine translation (Claude), review
 #: game/app/GameApplication.cpp:13059
 msgid "The mods that are on cannot be played with {ruleset}: {reason}"
-msgstr "Le mod attive non si possono usare con {ruleset}: {reason}"
+msgstr "Le mod attive sono incompatibili con {ruleset}: {reason}"
 
 #: game/app/GameApplication.cpp:14281
 msgid "immortal"
@@ -95345,14 +95345,14 @@ msgstr ""
 # machine translation (Claude), review
 #: game/app/GameApplication.cpp:17113
 msgid "The mods that are on cannot be played with {ruleset}."
-msgstr "Le mod attive non si possono usare con {ruleset}."
+msgstr "Le mod attive sono incompatibili con {ruleset}."
 
-# machine translation (Claude), review
 #: game/app/GameApplication.cpp:17200
 msgid ""
 "Loaded with changed files of the mod {mod}: what the edit removed may be missing."
 msgstr ""
-"Caricato con file modificati della mod {mod}: ciò che la modifica ha rimosso potrebbe mancare."
+"Partita caricata con i file modificati della mod {mod}. "
+"I contenuti rimossi potrebbero non essere più disponibili."
 
 #: game/app/GameApplication.cpp:17210
 #, python-brace-format
@@ -95386,7 +95386,7 @@ msgstr "{world} - Giorno {day}"
 msgid ""
 "The mod {mod} changed since the game started. Restart the game to play."
 msgstr ""
-"La mod {mod} è cambiata dall'avvio del gioco. Riavvia il gioco per giocare."
+"La mod {mod} è cambiata dall'avvio del gioco. Riavvia il gioco per proseguire."
 
 #: game/app/GameApplication.cpp:17775
 msgid "you"
@@ -96491,7 +96491,7 @@ msgstr "Mondo di {name}"
 msgid ""
 "co-op cannot be played with content mods yet: switch {mod} off (mods disable {mod}) and start the game again"
 msgstr ""
-"la cooperativa non è ancora giocabile con mod di contenuto: disattiva {mod} (mods disable {mod}) e avvia di nuovo il gioco"
+"la modalità cooperativa non supporta ancora le mod di contenuto. Disattiva {mod} (mods disable {mod}) e riavvia il gioco"
 
 #: game/coop/CoopSession.cpp:912
 msgid "The host's world"
@@ -109508,7 +109508,8 @@ msgstr "Richiede {mod} {version} o successiva."
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:105
 msgid "It needs {mod} {version} or later; {installed} is installed."
-msgstr "Richiede {mod} {version} o successiva; è installata la {installed}."
+msgstr ""
+"Richiede {mod} {version} o successiva. La versione installata è la {installed}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:107
@@ -109520,7 +109521,7 @@ msgstr "Aggiorna {mod}."
 msgid ""
 "It needs {mod} from {version} and below {below}; {installed} is installed."
 msgstr ""
-"Richiede {mod} dalla {version} e precedente alla {below}; è installata la {installed}."
+"Richiede {mod} dalla versione {version} inclusa alla {below} esclusa. La versione installata è la {installed}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:114
@@ -109533,7 +109534,7 @@ msgstr ""
 #: game/ui/ModsPageText.cpp:120
 msgid "{limit} gameplay mods are on already; a save records no more."
 msgstr ""
-"Sono già attive {limit} mod di gioco; un salvataggio non ne registra di più."
+"Hai già raggiunto il limite di {limit} mod di gioco attive per salvataggio."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:122
@@ -109544,14 +109545,14 @@ msgstr "Disattiva un'altra mod e riavvia."
 #: game/ui/ModsPageText.cpp:126
 msgid "Its scripts need mod Lua API {api}; this game has {game}."
 msgstr ""
-"I suoi script richiedono l'API Lua per le mod {api}; questo gioco ha la {game}."
+"Gli script richiedono la versione {api} dell'API Lua per le mod. Il gioco dispone della versione {game}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:132
 msgid ""
 "Its scripts need the Lua feature {feature} at revision {revision}; this game has {game}."
 msgstr ""
-"I suoi script richiedono la funzione Lua {feature} alla revisione {revision}; questo gioco ha la {game}."
+"Gli script richiedono la revisione {revision} della funzionalità Lua {feature}. Il gioco dispone della revisione {game}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:139
@@ -109572,7 +109573,8 @@ msgstr ""
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:149
 msgid "Its numbers do not fit this game."
-msgstr "I suoi numeri identificativi non sono adatti a questo gioco."
+msgstr ""
+"I suoi identificativi sono incompatibili con questa versione del gioco."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:154
@@ -109587,22 +109589,22 @@ msgstr "Traduce {mod}, che è a sua volta una traduzione."
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:163
 msgid "It waits: {mod}, which it translates, is refused."
-msgstr "In attesa: {mod}, che traduce, è stata rifiutata."
+msgstr "In attesa: la mod da tradurre, {mod}, è stata rifiutata."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:167
 msgid "It waits: {mod}, which it translates, is off."
-msgstr "In attesa: {mod}, che traduce, è disattivata."
+msgstr "In attesa: la mod da tradurre, {mod}, è disattivata."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:171
 msgid "It waits: {mod}, which it translates, is not installed."
-msgstr "In attesa: {mod}, che traduce, non è installata."
+msgstr "In attesa: la mod da tradurre, {mod}, non è installata."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:175
 msgid "Its files cannot be read as a mod."
-msgstr "I suoi file non possono essere letti come una mod."
+msgstr "Impossibile riconoscere questi file come una mod."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:176
@@ -109612,20 +109614,20 @@ msgstr "Installala di nuovo o chiedi una correzione all'autore."
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:180
 msgid "The mods that are on do not play together with this game's rules."
-msgstr "Le mod attive non funzionano insieme con le regole di questa partita."
+msgstr ""
+"La combinazione di mod attive è incompatibile con le regole della partita."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:181
 msgid ""
 "Turn mods off until they do. The game's log file, openyamm.log, says why."
 msgstr ""
-"Disattiva delle mod finché non funzionano. Il file di log del gioco, openyamm.log, indica il motivo."
+"Disattiva una mod alla volta finché il problema non si risolve. Trovi i dettagli in openyamm.log."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:185
 msgid "It cannot be played. The game's log file, openyamm.log, says why."
-msgstr ""
-"Non si può usare. Il file di log del gioco, openyamm.log, indica il motivo."
+msgstr "Impossibile usare questa mod. Trovi il motivo in openyamm.log."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:196
@@ -109661,7 +109663,7 @@ msgstr "hai la {version}"
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:215
 msgid "other files under this version"
-msgstr "altri file con questa versione"
+msgstr "stessa versione, file diversi"
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:217
@@ -109671,7 +109673,7 @@ msgstr "attiva, assente nel salvataggio"
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:219
 msgid "in another order"
-msgstr "in un altro ordine"
+msgstr "ordine di caricamento diverso"
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:236
@@ -109700,7 +109702,7 @@ msgstr ""
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:248
 msgid "This save's mods were on in another order."
-msgstr "Le mod di questo salvataggio erano attive in un altro ordine."
+msgstr "Quando hai salvato, le mod erano attive in un ordine diverso."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:259
@@ -109712,14 +109714,14 @@ msgstr "{mod} è installata"
 msgid ""
 "It is on: the list of mods that are on names it already. It loads when the game starts again."
 msgstr ""
-"È attiva: l'elenco delle mod attive la comprende già. Verrà caricata al prossimo avvio del gioco."
+"È già nell'elenco delle mod attive. Verrà caricata al prossimo avvio del gioco."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:262
 msgid ""
 "It stays off until you turn it on under Installed. Turning it on needs a restart."
 msgstr ""
-"Resta disattivata finché non la attivi in Installate. Per attivarla serve un riavvio."
+"La mod resta disattivata. Per usarla, attivala nella scheda «Installate» e riavvia il gioco."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:265
@@ -109731,14 +109733,14 @@ msgstr "{mod} è aggiornata"
 msgid ""
 "It stays on, and the new version loads when the game starts again. Roll back on the Installed tab brings the old one back."
 msgstr ""
-"Resta attiva e la nuova versione verrà caricata al prossimo avvio del gioco. Il pulsante Torna alla versione nella scheda Installate ripristina quella precedente."
+"La mod resta attiva. La nuova versione verrà caricata al prossimo avvio. Per tornare alla versione precedente, usa «Torna alla versione» nella scheda «Installate»."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:268
 msgid ""
 "It stays off, as it was. Turning it on needs a restart. Roll back on the Installed tab brings the old version back."
 msgstr ""
-"Resta disattivata, com'era. Per attivarla serve un riavvio. Il pulsante Torna alla versione nella scheda Installate ripristina la versione precedente."
+"La mod resta disattivata. Se la attivi, dovrai riavviare il gioco. Per ripristinare la versione precedente, usa «Torna alla versione» nella scheda «Installate»."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:305
@@ -109775,7 +109777,7 @@ msgstr "Sostituisci"
 msgid ""
 "The installed files of {mod} {version} are replaced with these, of the same version."
 msgstr ""
-"I file installati di {mod} {version} verranno sostituiti con questi, della stessa versione."
+"I file installati di {mod} {version} verranno sostituiti con quelli selezionati. Il numero di versione resterà invariato."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:323
@@ -109791,14 +109793,14 @@ msgstr ""
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:337
 msgid "Some mods are missing or will not work with it:"
-msgstr "Alcune mod mancano o non funzioneranno con questa:"
+msgstr "Alcune mod mancano o sono incompatibili con questa mod:"
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:351
 msgid ""
 "The list of mods that are on names {mod} already: it is on from the next start."
 msgstr ""
-"L'elenco delle mod attive comprende già {mod}: sarà attiva dal prossimo avvio."
+"{mod} è già nell'elenco delle mod attive e verrà caricata al prossimo avvio."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:353
@@ -109819,7 +109821,8 @@ msgstr "Resta disattivata, com'era."
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:372
 msgid "It needs {mod}, which is installed but off: turn it on as well."
-msgstr "Richiede {mod}, che è installata ma disattivata: attiva anche quella."
+msgstr ""
+"Richiede {mod}, che è installata ma disattivata. Attiva anche questa mod."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:407
@@ -109833,42 +109836,42 @@ msgstr ""
 msgid ""
 "{other} needs {mod} from {least} and below {below}: with {version}, {other} stays off."
 msgstr ""
-"{other} richiede {mod} dalla {least} e precedente alla {below}: con la {version}, {other} resta disattivata."
+"{other} richiede {mod} dalla versione {least} inclusa alla {below} esclusa. Con la versione {version}, {other} resta disattivata."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:416
 msgid ""
 "It needs {mod} {version} or later, which is not installed: install it as well."
 msgstr ""
-"Richiede {mod} {version} o successiva, che non è installata: installa anche quella."
+"Richiede {mod} {version} o successiva. Installa anche questa dipendenza mancante."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:418
 msgid ""
 "It needs {mod} from {version} and below {below}, which is not installed: install it as well."
 msgstr ""
-"Richiede {mod} dalla {version} e precedente alla {below}, che non è installata: installa anche quella."
+"Richiede {mod} dalla versione {version} inclusa alla {below} esclusa. Installa anche questa dipendenza mancante."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:424
 msgid ""
 "It needs {mod} {version} or later; you have {installed}: install a newer one as well."
 msgstr ""
-"Richiede {mod} {version} o successiva; hai la {installed}: installa anche una versione più recente."
+"Richiede {mod} {version} o successiva. Hai la versione {installed}. Installa anche una versione più recente di questa mod."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:426
 msgid ""
 "It needs {mod} from {version} and below {below}; you have {installed}: install a release in that range as well."
 msgstr ""
-"Richiede {mod} dalla {version} e precedente alla {below}; hai la {installed}: installa anche una versione in quell'intervallo."
+"Richiede {mod} dalla versione {version} inclusa alla {below} esclusa. Hai la versione {installed}. Installa anche una versione compatibile di questa mod."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:435
 msgid ""
 "The game was closed while {mod} was being changed, and its folder could not be put right. The game's log file, openyamm.log, says where its files wait."
 msgstr ""
-"Il gioco è stato chiuso mentre {mod} veniva modificata e non è stato possibile sistemarne la cartella. Il file di log del gioco, openyamm.log, indica dove si trovano i suoi file."
+"Il gioco è stato chiuso durante la modifica di {mod} e non è stato possibile ripristinarne la cartella. Consulta openyamm.log per sapere dove si trovano i file."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:441
@@ -109882,7 +109885,7 @@ msgstr ""
 msgid ""
 "The game was closed while {mod} was being changed. Its folder is whole again, with version {version}."
 msgstr ""
-"Il gioco è stato chiuso mentre {mod} veniva modificata. La sua cartella è di nuovo integra, con la versione {version}."
+"Il gioco è stato chiuso durante la modifica di {mod}. La cartella è stata ripristinata con la versione {version}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:454
@@ -109918,7 +109921,7 @@ msgstr "L'autore deve assegnarle un altro identificativo."
 msgid ""
 "This version is kept for them: Restore mods on the Load screen puts it back."
 msgstr ""
-"Questa versione viene conservata per loro: Ripristina mod nel menu Carica la rimette al suo posto."
+"Il gioco conserva questa versione per i salvataggi elencati. Per ripristinarla, scegli «Ripristina mod» nella schermata di caricamento."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:480
@@ -109933,49 +109936,54 @@ msgstr "{mod} {version}: conservata nella cartella delle mod"
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:485
 msgid "{mod} {version}: not kept here, downloaded from the mod registry"
-msgstr "{mod} {version}: non conservata qui, scaricata dal registro delle mod"
+msgstr ""
+"{mod} {version}: non disponibile in locale, da scaricare dal registro delle mod"
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:488
 msgid "{mod}: turned off, as the save was made without it"
-msgstr "{mod}: disattivata, perché il salvataggio è stato creato senza"
+msgstr "{mod}: disattivata perché non era in uso al momento del salvataggio"
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:51
 msgid "It needs mod support {api}; this game has {game}."
-msgstr "Richiede il supporto mod {api}; questo gioco ha la {game}."
+msgstr ""
+"Richiede la versione {api} del sistema di supporto alle mod. Il gioco dispone della versione {game}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:128 game/ui/ModsPageText.cpp:135 game/ui/ModsPageText.cpp:53
 msgid "Update the game, or ask the author for a release for this one."
-msgstr "Aggiorna il gioco o chiedi all'autore una versione per questo."
+msgstr ""
+"Aggiorna il gioco o chiedi all'autore una versione della mod compatibile con quella del gioco in uso."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:57
 msgid "It changes game data this game does not take."
-msgstr "Modifica dati di gioco che questo gioco non accetta."
+msgstr ""
+"La mod interviene su dati che questa versione del gioco non consente di modificare."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:150 game/ui/ModsPageText.cpp:155 game/ui/ModsPageText.cpp:58
 msgid ""
 "Ask the author for a fix. The game's log file, openyamm.log, says what."
 msgstr ""
-"Chiedi una correzione all'autore. Il file di log del gioco, openyamm.log, indica cosa."
+"Chiedi all'autore di correggere la mod. Trovi i dettagli in openyamm.log."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:62
 msgid "It needs mod scripts, which this game does not run yet."
-msgstr "Richiede script per le mod, che questo gioco non esegue ancora."
+msgstr ""
+"Richiede script per le mod che questa versione del gioco non è ancora in grado di eseguire."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:63
 msgid "A later version of the game will play it."
-msgstr "Una versione successiva del gioco potrà usarla."
+msgstr "Potrai usarla con una versione successiva del gioco."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:67
 msgid "It needs the world {world}, which this game does not have."
-msgstr "Richiede il mondo {world}, che questo gioco non ha."
+msgstr "Richiede il mondo {world}, assente in questa installazione."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:72
@@ -109995,12 +110003,13 @@ msgstr "Richiede {mod}, che è disattivata."
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:78
 msgid "Turn {mod} on above it and restart."
-msgstr "Attiva {mod} sopra di essa e riavvia."
+msgstr ""
+"Attiva {mod}, posizionala prima di questa mod nell'elenco e riavvia il gioco."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:82
 msgid "It needs {mod}, which no mod can need."
-msgstr "Richiede {mod}, che nessuna mod può richiedere."
+msgstr "Richiede {mod}, che non può essere usata come dipendenza."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:145 game/ui/ModsPageText.cpp:83
@@ -110010,17 +110019,18 @@ msgstr "Chiedi una correzione all'autore."
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:87
 msgid "It needs {mod} above it in the list."
-msgstr "Richiede {mod} sopra di essa nell'elenco."
+msgstr "Richiede che {mod} preceda questa mod nell'elenco."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:88
 msgid "Move {mod} up, or this mod down, and restart."
-msgstr "Sposta {mod} in alto, o questa mod in basso, e riavvia."
+msgstr ""
+"Sposta {mod} più in alto o questa mod più in basso, poi riavvia il gioco."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:92
 msgid "It and {mod} need each other."
-msgstr "Questa mod e {mod} si richiedono a vicenda."
+msgstr "Questa mod e {mod} dipendono l'una dall'altra."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:93
@@ -110584,17 +110594,18 @@ msgstr[1] "e altre {count} mod"
 #: game/ui/screens/LoadGameScreen.cpp:2107
 msgid "Restore mods puts back the versions this save was made with."
 msgstr ""
-"Ripristina mod rimette le versioni con cui è stato creato questo salvataggio."
+"Scegli «Ripristina mod» per recuperare le versioni in uso al momento del salvataggio."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2109
 msgid "Install or turn on these mods in Mods, then restart."
-msgstr "Installa o attiva queste mod in Mod, poi riavvia."
+msgstr "Apri «Mod», installa o attiva le mod richieste e riavvia il gioco."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2110
 msgid "Install or turn on these mods in the main menu's Mods, then restart."
-msgstr "Installa o attiva queste mod in Mod nel menu principale, poi riavvia."
+msgstr ""
+"Nel menu principale scegli «Mod», installa o attiva le mod richieste e riavvia il gioco."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2145 game/ui/screens/LoadGameScreen.cpp:2330
@@ -110627,7 +110638,7 @@ msgstr "Download di {mod} {version}: {done} di {total} MB"
 msgid ""
 "Not every mod could be put back as it was. The game puts the mods folder right when it starts again: restart before you play."
 msgstr ""
-"Non è stato possibile ripristinare tutte le mod com'erano. Il gioco sistemerà la cartella delle mod al prossimo avvio: riavvia prima di giocare."
+"Ripristino incompleto. Riavvia il gioco prima di proseguire per consentire il ripristino della cartella delle mod."
 
 #: game/ui/screens/LoadGameScreen.cpp:2230 game/ui/screens/LoadGameScreen.cpp:2249 game/ui/screens/LoadGameScreen.cpp:2280
 #: game/ui/screens/MainMenuScreen.cpp:1034 game/ui/screens/MainMenuScreen.cpp:965
@@ -110673,7 +110684,7 @@ msgstr ""
 msgid ""
 "The versions on now are kept, so the saves made with them can be restored the same way. The game restarts to load the save."
 msgstr ""
-"Le versioni attive ora vengono conservate, così i salvataggi creati con esse si potranno ripristinare allo stesso modo. Il gioco si riavvierà per caricare il salvataggio."
+"Le versioni attualmente in uso verranno conservate per poter ripristinare anche i salvataggi che le richiedono. Il gioco si riavvierà per caricare la partita."
 
 #: game/ui/screens/LoadGameScreen.cpp:2310 game/ui/screens/MainMenuScreen.cpp:1235
 msgid "Restore"
@@ -110684,14 +110695,14 @@ msgstr "Ripristina"
 msgid ""
 "This game cannot download mods. Install the missing versions by hand, then try again."
 msgstr ""
-"Questo gioco non può scaricare mod. Installa a mano le versioni mancanti, poi riprova."
+"Questa versione del gioco non può scaricare mod. Installa manualmente le versioni mancanti e riprova."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2323
 msgid ""
 "The missing versions are downloaded from the mod registry, checked against its signed list and against the save."
 msgstr ""
-"Le versioni mancanti verranno scaricate dal registro delle mod e verificate con il suo elenco firmato e con il salvataggio."
+"Le versioni mancanti verranno scaricate dal registro delle mod e confrontate con l'elenco firmato del registro e con i dati del salvataggio."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2326
@@ -111472,7 +111483,7 @@ msgstr "La tua avventura comincia qui"
 # machine translation (Claude), review
 #: game/ui/screens/MainMenuScreen.cpp:658
 msgid "Mods changed. Restart now?"
-msgstr "Mod modificate. Riavviare ora?"
+msgstr "Modifiche alle mod. Riavviare ora?"
 
 # machine translation (Claude), review
 #: game/ui/screens/MainMenuScreen.cpp:659
@@ -111627,7 +111638,7 @@ msgstr "Aggiornamento di OpenYAMM"
 msgid ""
 "Mods load from the top; a later mod's data comes after an earlier one's."
 msgstr ""
-"Le mod si caricano dall'alto; i dati di una mod successiva vengono dopo quelli di una precedente."
+"Il gioco carica le mod nell'ordine dell'elenco, dall'alto verso il basso."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1063
@@ -111638,7 +111649,7 @@ msgstr "non ancora installata"
 #: game/ui/screens/ModsScreen.cpp:1087 game/ui/screens/ModsScreen.cpp:2270
 msgid "An example mod for modders. Small and not meant as a full adventure."
 msgstr ""
-"Una mod di esempio per i modder. Piccola, non pensata come un'avventura completa."
+"Una piccola mod di esempio per chi crea mod. Non è un'avventura completa."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1095
@@ -111653,19 +111664,19 @@ msgstr "Rifiutata all'ultimo avvio: {problem}"
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1105
 msgid "The next start refuses it: {problem}"
-msgstr "Il prossimo avvio la rifiuterà: {problem}"
+msgstr "Al prossimo avvio verrà rifiutata: {problem}"
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1115
 msgid "{change}: restart the game to apply."
-msgstr "{change}: riavvia il gioco per applicare."
+msgstr "{change}: riavvia il gioco per applicare la modifica."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1123
 msgid ""
 "Version {version} is in the mods folder. Saves made with {current} need {current}; after Update, Roll back brings it back."
 msgstr ""
-"La versione {version} è nella cartella delle mod. I salvataggi creati con la {current} richiedono la {current}; dopo Aggiorna, Torna alla versione la ripristina."
+"La versione {version} è nella cartella delle mod. I salvataggi creati con la {current} richiedono la stessa versione. Dopo l'aggiornamento, usa «Torna alla versione» per ripristinare la {current}."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1141 game/ui/screens/ModsScreen.cpp:2353
@@ -111706,12 +111717,12 @@ msgstr "Mappe modificate"
 msgid ""
 "Checked first. The list of mods that are on names it: it is on from the next start."
 msgstr ""
-"Prima viene verificata. L'elenco delle mod attive la comprende: sarà attiva dal prossimo avvio."
+"Dopo la verifica, la mod verrà caricata al prossimo avvio perché è già nell'elenco delle mod attive."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1302
 msgid "Checked first. It stays off until you turn it on."
-msgstr "Prima viene verificata. Resta disattivata finché non la attivi."
+msgstr "La mod verrà verificata e resterà disattivata finché non la attivi."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1315
@@ -111736,7 +111747,7 @@ msgstr "Sposta giù"
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1343
 msgid "Roll back to {version}"
-msgstr "Torna alla {version}"
+msgstr "Torna alla versione {version}"
 
 #: assets_dev/engine/ui/gameplay/character_creation.yml:358 game/ui/screens/ModsScreen.cpp:1350 game/ui/screens/ModsScreen.cpp:1353
 #: game/ui/screens/ModsScreen.cpp:2750
@@ -111763,7 +111774,7 @@ msgstr "Ancora nessuna mod"
 msgid ""
 "Put a mod's ZIP or folder into the mods folder, or install one from a file."
 msgstr ""
-"Metti lo ZIP o la cartella di una mod nella cartella delle mod, oppure installane una da file."
+"Copia l'archivio ZIP o la cartella di una mod nella cartella delle mod, oppure scegli «Installa da file»."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1391 game/ui/screens/ModsScreen.cpp:1394
@@ -111843,12 +111854,12 @@ msgstr "Non testata"
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1740
 msgid "Needs a newer OpenYAMM"
-msgstr "Richiede un OpenYAMM più recente"
+msgstr "Richiede una versione più recente di OpenYAMM"
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1742
 msgid "Made for an older OpenYAMM"
-msgstr "Creata per un OpenYAMM precedente"
+msgstr "Creata per una versione precedente di OpenYAMM"
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1748
@@ -111891,7 +111902,7 @@ msgstr "Cerca mod"
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1918
 msgid "Checking for mods contacts GitHub."
-msgstr "La ricerca delle mod contatta GitHub."
+msgstr "Per cercare le mod, il gioco si connette a GitHub."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1921 game/ui/screens/ModsScreen.cpp:1990
@@ -111928,7 +111939,7 @@ msgstr "L'elenco delle mod è stato rifiutato"
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1931
 msgid "Its signature does not match, so nothing from it was used."
-msgstr "La sua firma non corrisponde, quindi non ne è stato usato nulla."
+msgstr "La firma non corrisponde. Il gioco ha ignorato l'intero elenco."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1932
@@ -111946,7 +111957,7 @@ msgstr "Questo gioco non può leggere l'elenco delle mod"
 #: game/ui/screens/ModsScreen.cpp:1937
 msgid "The list is newer than this game. A newer OpenYAMM reads it."
 msgstr ""
-"L'elenco è più recente di questo gioco. Un OpenYAMM più recente può leggerlo."
+"Per leggere questo elenco occorre una versione più recente di OpenYAMM."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:1956
@@ -111996,7 +112007,7 @@ msgstr "Metti mi piace o commenta sul sito"
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2206
 msgid "Show on Installed"
-msgstr "Mostra in Installate"
+msgstr "Mostra nella scheda «Installate»"
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2222
@@ -112013,35 +112024,37 @@ msgstr "{megabytes} MB"
 msgid ""
 "Version {version} is out. Saves made with {current} need {current}; after the update, Roll back on the Installed tab brings it back."
 msgstr ""
-"È uscita la versione {version}. I salvataggi creati con la {current} richiedono la {current}; dopo l'aggiornamento, Torna alla versione nella scheda Installate la ripristina."
+"È disponibile la versione {version}. I salvataggi creati con la {current} richiedono la stessa versione. Dopo l'aggiornamento puoi ripristinare la {current} con «Torna alla versione» nella scheda «Installate»."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2288
 msgid "It needs a newer OpenYAMM. Update the game to install it."
-msgstr "Richiede un OpenYAMM più recente. Aggiorna il gioco per installarla."
+msgstr ""
+"Per installare questa mod occorre una versione più recente di OpenYAMM. Aggiorna il gioco."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2291
 msgid "It was made for an older OpenYAMM and does not install on this one."
 msgstr ""
-"È stata creata per un OpenYAMM precedente e non si installa su questo."
+"Questa mod è stata creata per una versione precedente di OpenYAMM e non è installabile su quella in uso."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2294
 msgid "It needs a world this game does not have: {badge}."
-msgstr "Richiede un mondo che questo gioco non ha: {badge}."
+msgstr "Richiede un mondo assente in questa installazione: {badge}."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2303
 msgid ""
 "It was made for an earlier version of the game's mod format. It should work, but it was not tested on this version."
 msgstr ""
-"È stata creata per una versione precedente del formato delle mod del gioco. Dovrebbe funzionare, ma non è stata testata su questa versione."
+"Questa mod usa un formato precedente. Dovrebbe funzionare, ma non è stata provata con questa versione del gioco."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2334
 msgid "It needs {mods}, which you have. Turn them on above it."
-msgstr "Richiede {mods}, che hai già. Attivale sopra di essa."
+msgstr ""
+"Le mod richieste sono già installate: {mods}. Attivale e posizionale prima di questa mod nell'elenco."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2365
@@ -112071,7 +112084,7 @@ msgstr "Commenta sul sito"
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2478
 msgid "Back returns to the cards."
-msgstr "Indietro riporta alla griglia delle mod."
+msgstr "Premi «Indietro» per tornare alla griglia delle mod."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2482
@@ -112103,7 +112116,7 @@ msgstr "Download: {done} di {total} MB"
 msgid ""
 "Its size and checksum are checked against the signed mod list before anything is installed."
 msgstr ""
-"Dimensione e checksum vengono verificati con l'elenco firmato delle mod prima di installare qualsiasi cosa."
+"Prima dell'installazione, il gioco confronta le dimensioni e la somma di controllo del file con i valori dell'elenco firmato delle mod."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2579
@@ -112113,7 +112126,7 @@ msgstr "Verificato. Controllo dei file della mod e installazione..."
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2605
 msgid "Go to Installed"
-msgstr "Vai a Installate"
+msgstr "Vai alla scheda «Installate»"
 
 #: game/ui/screens/ModsScreen.cpp:2605
 msgid "Stay here"
@@ -112122,7 +112135,8 @@ msgstr "Resta qui"
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2623
 msgid "This release does not install on this game."
-msgstr "Questa versione non si installa su questo gioco."
+msgstr ""
+"Questa versione della mod non è compatibile con la versione del gioco in uso."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2626
@@ -112147,7 +112161,7 @@ msgstr ""
 #: game/ui/screens/ModsScreen.cpp:2636
 msgid "The game's checks refused the mod, so nothing was installed."
 msgstr ""
-"I controlli del gioco hanno rifiutato la mod, quindi non è stato installato nulla."
+"La mod non ha superato i controlli del gioco. Nessuna installazione eseguita."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2640 game/ui/screens/ModsScreen.cpp:2667
@@ -112167,17 +112181,17 @@ msgstr "Rimuovere {mod}?"
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:2748
 msgid "Its files are taken out of the mods folder."
-msgstr "I suoi file verranno tolti dalla cartella delle mod."
+msgstr "I file di questa mod verranno rimossi dalla cartella delle mod."
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:315
 msgid "An unfinished change was put right"
-msgstr "Una modifica incompleta è stata sistemata"
+msgstr "Modifica interrotta. Ripristino completato"
 
 # machine translation (Claude), review
 #: game/ui/screens/ModsScreen.cpp:316
 msgid "An unfinished change needs a look"
-msgstr "Una modifica incompleta richiede attenzione"
+msgstr "Modifica interrotta. Verifica necessaria"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/menu/mods.yml:113 game/ui/screens/ModsScreen.cpp:1608 game/ui/screens/ModsScreen.cpp:2379
