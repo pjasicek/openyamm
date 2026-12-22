@@ -270,3 +270,8 @@ girla's scripts are in `girla_mm6/`, work in `work/girla_mm6/` (row 39).
    221.5,510 --size 6.5 --gain 1.0` models a front-facing kneecap (Qwen always drew the knee in profile). Slimming the
    other leg instead was rejected.
 5. `underlap.py`, `fill_holes.py --row 39`, `soft_edge.py`, `check_doll.py` green, `all_poses.sh 39 <out.png>`.
+6. Hip hand, after the commit (the copied hand had a claw-like finger strand from the old mask and pixel steps):
+   `prompts/hand_rest_l.txt` 0.7 seed 1 repaints it relaxed (0.7 and 0.8 at seed 1 gave the same picture), merged so
+   the alpha only shrinks, `girla_mm6/hand_soften.py --from-row 96` smooths the outline over the body (`soft_edge.py`
+   leaves joints opaque) and `girla_mm6/finger_smooth.py --box 6,112,22,132 --fit-from 115 --tip 1.6` redraws the
+   thin index finger as a smooth tapering shape with a round tip: blurring it instead cut the tip off.
