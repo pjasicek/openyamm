@@ -6126,14 +6126,13 @@ actors:
 
 # MM6 Demon Queen (qfi): Meshy queen (head-only graft) on a local hybrid rig (source-frame upper body on a six-bone
 # abdomen) and the Meshy rock alcove on its own Rock bone, one actor (level_generation/creatures/mm6_qfi_claude).
-# 393 native units / 2.4 m model. The rock stands against the end wall of her Hive room, so the model keeps a fixed
-# facing (east, as placed) and her spine, neck and head turn toward the party instead. Death: the rock collapses
-# while she sinks into it (native qdea0-qdef0).
+# 393 native units / 2.4 m model. The native sprite is front-only, so the whole model turns to the party, rock included:
+# with a fixed rock she turns into its side when the party stands beside it. Death: the rock collapses while she sinks
+# into it (native qdea0-qdef0).
 - descriptor: zDemonQueen
   model: worlds/mm6/models/mm6_qfi.glb
   scale: 163.75
   yaw_offset: -1.570796327
-  fixed_yaw_degrees: 0
   animation:
     cast: Cast
     run: Standing

@@ -12,6 +12,18 @@ local function queenKilled()
     return evt.GetMapVar("HiveQueenKilled", 0) ~= 0
 end
 
+-- Once the Hive is destroyed the story is over: later visits have no ending, good or bad.
+local function hiveDestroyed()
+    return IsQBitSet(QBit(784))
+end
+
+-- The exit opens when the reactor and the queen are both dead, in either order.
+local function unlockExitWhenBothDead()
+    if reactorKilled() and queenKilled() then
+        SetQBit(QBit(1226))
+    end
+end
+
 local function partyHasRitualOfTheVoid()
     evt.ForPlayer(Players.All)
     return HasItem(2164)
@@ -73,9 +85,9 @@ RegisterMonsterDamageHook(65010, "Hive reactor physical damage override", functi
 end)
 
 RegisterMonsterKilledHook(65011, "Hive reactor and queen kill flow", function(context)
-    if reactorKilled() and context.monsterId == 646 then
+    if context.monsterId == 646 then
         evt.SetMapVar("HiveQueenKilled", 1)
-        SetQBit(QBit(1226))
+        unlockExitWhenBothDead()
         return
     end
 
@@ -83,8 +95,9 @@ RegisterMonsterKilledHook(65011, "Hive reactor and queen kill flow", function(co
         return
     end
 
-    if partyHasRitualOfTheVoid() then
+    if partyHasRitualOfTheVoid() or hiveDestroyed() then
         evt.SetMapVar("HiveReactorKilled", 1)
+        unlockExitWhenBothDead()
         summonReactorAmbush()
         openReactorDoors()
         evt.MoveToMap(
@@ -103,12 +116,20 @@ RegisterMonsterKilledHook(65011, "Hive reactor and queen kill flow", function(co
 end)
 
 RegisterMapOnLeaveEvent(65012, "Hive ending", function()
-    if reactorKilled() then
+    if reactorKilled() and not hiveDestroyed() then
         if queenKilled() and partyHasRitualOfTheVoid() then
             goodEnd()
         else
             badEnd()
         end
+    end
+end)
+
+RegisterMapOnLoadEvent(65013, "Migrate a queen killed before the reactor", function()
+    -- Older saves did not record the queen's death while the reactor still stood, which left the exit locked.
+    if not queenKilled() and evt.CheckMonstersKilled(ActorKillCheck.MonsterId, 646, 1, false) then
+        evt.SetMapVar("HiveQueenKilled", 1)
+        unlockExitWhenBothDead()
     end
 end)
 

@@ -1,0 +1,47 @@
+# OY-680: the Hive's exit opens when the reactor and the queen are both dead, in either order, and a Hive that was
+# won once has no ending on a later visit. The refilled reactor's death is in ScriptedMapRegressionTests.cpp.
+id: mm6.hive_ending_orders
+title: "MM6 Hive: queen first opens the exit, and a won Hive has no second ending"
+world: mm6
+mode: faithful
+tags: [mm6, hive, events]
+steps:
+  # The queen (actor 1) dies before the reactor (actor 0).
+  - new_game_flow: {start_map: oute3.odm}
+  - grant_item: {item_id: 2164, member_index: 0}
+  - load_map: {map: hive.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert: {actor_visible: {actor_index: 0, monster_id: 647}}
+  - assert: {actor_visible: {actor_index: 1, monster_id: 646}}
+  - combat_loot: {actor_index: 1}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {qbit_clear: [784, 1226]}
+  - combat_loot: {actor_index: 0}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {qbit_set: [1226], qbit_clear: [784]}
+  - execute_event: {id: 60}
+  - advance_runtime: {seconds: 2, present_dialogs: true, follow_map_move: true}
+  - assert: {map_loaded: oute3.odm}
+  - assert: {qbit_set: [784, 1226]}
+  - assert: {award_acquired: [{id: 78}]}
+  # Back into the won Hive and out again.
+  - load_map: {map: hive.blv}
+  - advance_runtime: {seconds: 1}
+  - execute_event: {id: 60}
+  - advance_runtime: {seconds: 2, present_dialogs: true, follow_map_move: true}
+  - assert: {map_loaded: oute3.odm}
+  # The usual order still wins.
+  - new_game_flow: {start_map: oute3.odm}
+  - grant_item: {item_id: 2164, member_index: 0}
+  - load_map: {map: hive.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - combat_loot: {actor_index: 0}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {qbit_clear: [784, 1226]}
+  - combat_loot: {actor_index: 1}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {qbit_set: [1226], qbit_clear: [784]}
+  - execute_event: {id: 60}
+  - advance_runtime: {seconds: 2, present_dialogs: true, follow_map_move: true}
+  - assert: {map_loaded: oute3.odm}
+  - assert: {qbit_set: [784]}

@@ -51,6 +51,11 @@ Single-edge maxima of 11-22x remain at a few spine/shoulder slivers left by deci
 with the actor, so the rock stays against the wall; a `look` block (spine, neck, head; 60 deg) turns her toward the
 party. Regression `mm6_qfi_actor_model_keeps_rock_facing_and_native_size`.
 
+Since 2026-12-22 the binding no longer uses `fixed_yaw_degrees`: the whole model, rock included, turns with the actor, as
+the front-only native sprite faced the party from everywhere. The lock (east) showed her side-on to a party arriving from
+the south after the reactor's death. A rock that stays while she turns on `Abdomen1` was tried: seen from beside the rock
+she stood inside it. The regression is now `mm6_qfi_actor_model_turns_with_her_and_keeps_native_size`.
+
 ## Rebuild
 
 Claim `mm6:qfi` with `tools/creature_workspace.py`, then (Blender scripts via `tools/run_creature_blender.sh`):

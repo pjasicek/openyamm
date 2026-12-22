@@ -8271,6 +8271,33 @@ TEST_CASE("mm6 remaining mmmerge delta overlays port map event fixes")
         CHECK_EQ(queenState.namedMapVars["HiveQueenKilled"], 1);
         CHECK(party.campaign().hasQuestBit(1226));
 
+        // OY-680: the queen may die before the reactor; the exit opens with the second of the two deaths.
+        OpenYAMM::Game::Party queenFirstParty = makeScriptedRegressionParty();
+        queenFirstParty.grantItem(2164);
+        OpenYAMM::Game::EventRuntimeState queenFirstState = {};
+        queenFirstState.activeHookContext = killedContext;
+        REQUIRE(eventRuntime.executeHooks(
+            localEventProgram,
+            std::nullopt,
+            OpenYAMM::Game::EventRuntimeHookKind::MonsterKilled,
+            queenFirstState,
+            &queenFirstParty));
+        CHECK_EQ(queenFirstState.namedMapVars["HiveQueenKilled"], 1);
+        CHECK_FALSE(queenFirstParty.campaign().hasQuestBit(1226));
+        killedContext.monsterId = 647;
+        queenFirstState.activeHookContext = killedContext;
+        RecordingSceneEventContext queenFirstContext = {};
+        REQUIRE(eventRuntime.executeHooks(
+            localEventProgram,
+            std::nullopt,
+            OpenYAMM::Game::EventRuntimeHookKind::MonsterKilled,
+            queenFirstState,
+            &queenFirstParty,
+            &queenFirstContext));
+        CHECK_EQ(queenFirstState.namedMapVars["HiveReactorKilled"], 1);
+        CHECK(queenFirstParty.campaign().hasQuestBit(1226));
+        CHECK_FALSE(queenFirstState.pendingReturnToMainMenu);
+
         OpenYAMM::Game::Party endingParty = makeScriptedRegressionParty();
         endingParty.grantItem(2164);
         endingParty.campaign().setQuestBit(1222, true);
@@ -8295,11 +8322,35 @@ TEST_CASE("mm6 remaining mmmerge delta overlays port map event fixes")
             std::nullopt,
             completedWithoutScrollState,
             &completedWithoutScrollParty));
-        REQUIRE(completedWithoutScrollState.pendingMovie.has_value());
-        CHECK_EQ(completedWithoutScrollState.pendingMovie->movieName, "mm6end2");
-        CHECK(completedWithoutScrollState.pendingReturnToMainMenu);
-        REQUIRE_FALSE(completedWithoutScrollState.pendingSounds.empty());
-        CHECK_EQ(completedWithoutScrollState.pendingSounds.back().soundId, 130u);
+        // OY-680: the Hive is destroyed (784); later visits end without a movie, though the scroll is used up.
+        CHECK_FALSE(completedWithoutScrollState.pendingMovie.has_value());
+        CHECK_FALSE(completedWithoutScrollState.pendingReturnToMainMenu);
+
+        // Nor does the reactor of a refilled Hive ask for the scroll again.
+        OpenYAMM::Game::EventRuntimeState refilledState = {};
+        refilledState.activeHookContext = killedContext;
+        RecordingSceneEventContext refilledContext = {};
+        REQUIRE(eventRuntime.executeHooks(
+            localEventProgram,
+            std::nullopt,
+            OpenYAMM::Game::EventRuntimeHookKind::MonsterKilled,
+            refilledState,
+            &completedWithoutScrollParty,
+            &refilledContext));
+        CHECK_EQ(refilledState.namedMapVars["HiveReactorKilled"], 1);
+        CHECK_FALSE(refilledState.pendingReturnToMainMenu);
+
+        // Before the victory it does.
+        OpenYAMM::Game::Party noScrollParty = makeScriptedRegressionParty();
+        OpenYAMM::Game::EventRuntimeState noScrollState = {};
+        noScrollState.activeHookContext = killedContext;
+        REQUIRE(eventRuntime.executeHooks(
+            localEventProgram,
+            std::nullopt,
+            OpenYAMM::Game::EventRuntimeHookKind::MonsterKilled,
+            noScrollState,
+            &noScrollParty));
+        CHECK(noScrollState.pendingReturnToMainMenu);
 
         OpenYAMM::Game::EventRuntimeState badEndingState = {};
         badEndingState.namedMapVars["HiveReactorKilled"] = 1;

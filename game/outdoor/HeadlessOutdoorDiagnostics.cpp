@@ -16972,7 +16972,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         return true;
     });
 
-    runCase("mm6_qfi_actor_model_keeps_rock_facing_and_native_size", [&](std::string &failure)
+    runCase("mm6_qfi_actor_model_turns_with_her_and_keeps_native_size", [&](std::string &failure)
     {
         if (!gameDataLoader.loadMapByFileNameForHeadlessGameplay(assetFileSystem, "6d07.blv"))
         {
@@ -16989,6 +16989,15 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         if (!scenario.world.summonHostileMonsterById(646, 1, 0, 0, 0, 0))
         {
             failure = "could not summon the Demon Queen";
+            return false;
+        }
+        // Only a peaceful actor turns to a talker.
+        GameplayRuntimeActorState state = {};
+        if (!scenario.world.actorRuntimeState(first, state)
+            || !scenario.world.turnMapActors(first, 0, 0.0f)
+            || !scenario.world.faceMapActorForTalk(first, state.preciseX, state.preciseY - 1000.0f))
+        {
+            failure = "could not turn the Demon Queen south";
             return false;
         }
         SpriteFrameTable frames;
@@ -17009,15 +17018,14 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             return false;
         }
         // The rock alcove (native 648 units tall, x1.1 apparent size) with the queen standing in front of it is about
-        // 1.7 times wider than deep. With fixed_yaw_degrees 0 its width always runs along world y, whatever the
-        // actor's own facing.
+        // 1.7 times wider than deep. It turns with her: facing south, its width runs along world x.
         const float sizeX = pBounds->max[0] - pBounds->min[0];
         const float sizeY = pBounds->max[1] - pBounds->min[1];
         const float height = pBounds->max[2] - pBounds->min[2];
-        if (sizeY < 1.5f * sizeX || height < 650.0f || height > 780.0f)
+        if (sizeX < 1.5f * sizeY || height < 650.0f || height > 780.0f)
         {
             failure = "Demon Queen bounds " + std::to_string(sizeX) + " x " + std::to_string(sizeY) + " x "
-                + std::to_string(height) + " do not keep the rock's fixed facing and native size";
+                + std::to_string(height) + " do not follow her facing south at native size";
             return false;
         }
         return true;
