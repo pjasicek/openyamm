@@ -30157,6 +30157,38 @@ msgstr ""
 msgid "MM9 promotion service"
 msgstr ""
 
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:403
+msgid "+{amount} Hit Points!"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:406
+msgid "+{amount} Spell Points!"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:413
+msgid "The party gains +{amount} {stat}!"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:416
+msgid "+{amount} {stat} temporarily"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:422
+msgid "+{amount} {school} Resistance!"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:426 assets_dev/worlds/mm9/events/common/mm9_common.lua:450
+msgid "+{amount} {school} Resistance temporarily"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:439
+msgid "The party gains +{amount} {school} Resistance!"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:459
+msgid "A four-leaf clover!"
+msgstr ""
+
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1000
 msgid "Cinema njam_freeze_win: switch"
 msgstr ""
@@ -30657,6 +30689,31 @@ msgstr ""
 #: assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:79 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:44 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:32
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:56 assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:247
 msgid "The door is locked."
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: Concubine!!  Get my towel!!"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: Gosh this bathhouse is soooo lovely... aaahhhh..."
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid ""
+"Ebora: Thank you my large friend for inviting me to this cozy bathhouse!"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: What's that?  Did you three concubines hear something?"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
+msgid "Ebora: Bah! Luck is with you! But you shall not prevail!"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
+msgid "Ebora: Do not defy me! My concubines will slay you!"
 msgstr ""
 
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:270
@@ -32695,6 +32752,18 @@ msgstr ""
 
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:261
 msgid "Flames burn by stone {stones} (from the left)."
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 1 chance left!!!"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 2 chances left!!!"
+msgstr ""
+
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 3 chances left!!!"
 msgstr ""
 
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:292

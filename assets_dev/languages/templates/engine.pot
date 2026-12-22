@@ -85648,7 +85648,7 @@ msgstr ""
 msgid "Waiting for the host to arrive there ..."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:16129 game/events/EventDialogContent.cpp:1398
+#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:16129 game/events/EventDialogContent.cpp:1399
 #: game/ui/screens/LoadGameScreen.cpp:2181 game/ui/screens/LoadGameScreen.cpp:2243 game/ui/screens/LoadGameScreen.cpp:2263
 #: game/ui/screens/LoadGameScreen.cpp:844 game/ui/screens/MainMenuScreen.cpp:1026 game/ui/screens/MainMenuScreen.cpp:1048
 #: game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:788 game/ui/screens/ModsScreen.cpp:2641
@@ -86902,26 +86902,26 @@ msgid_plural "It will take {days} days to travel to {place}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/events/EventDialogContent.cpp:1378 game/events/EventDialogContent.cpp:1388
+#: game/events/EventDialogContent.cpp:1379 game/events/EventDialogContent.cpp:1389
 msgid "Do you wish to leave {place}?"
 msgstr ""
 
-#: game/events/EventDialogContent.cpp:1383
+#: game/events/EventDialogContent.cpp:1384
 msgid "Do you wish to enter {place}?"
 msgstr ""
 
-#: game/events/EventDialogContent.cpp:1393
+#: game/events/EventDialogContent.cpp:1394
 msgid "Do you wish to leave this area?"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/dialogue.yml:302 game/events/EventDialogContent.cpp:1413 game/ui/GameplayDialogueRenderer.cpp:899
+#: assets_dev/engine/ui/gameplay/dialogue.yml:302 game/events/EventDialogContent.cpp:1414 game/ui/GameplayDialogueRenderer.cpp:899
 #: game/ui/screens/MainMenuScreen.cpp:1766
 msgid "Reset"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/alchemy_bench.yml:346 assets_dev/engine/ui/gameplay/alchemy_bench.yml:714 assets_dev/engine/ui/gameplay/chest.yml:478
 #: assets_dev/engine/ui/gameplay/dialogue.yml:343 assets_dev/engine/ui/gameplay/journal.yml:1036 assets_dev/engine/ui/gameplay/lloyds_beacon.yml:165
-#: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1425
+#: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1426
 #: game/ui/GameplayAlchemyBenchRenderer.cpp:660 game/ui/GameplayBattleOrders.cpp:2443 game/ui/GameplayCraftingBenchRenderer.cpp:522
 #: game/ui/GameplayHiveMind.cpp:451 game/ui/GameplayJournalTrainers.cpp:808 game/ui/GameplayLootSummaryRenderer.cpp:403
 #: game/ui/GameplayMenuRing.cpp:443 game/ui/GameplayQuickItems.cpp:1352 game/ui/GameplayQuickItems.cpp:511
@@ -86931,11 +86931,11 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: game/events/EventDialogContent.cpp:1545
+#: game/events/EventDialogContent.cpp:1546
 msgid "Serve Sentence"
 msgstr ""
 
-#: game/events/EventDialogContent.cpp:1612
+#: game/events/EventDialogContent.cpp:1613
 msgid "News"
 msgstr ""
 
@@ -86960,7 +86960,7 @@ msgstr ""
 msgid "Join"
 msgstr ""
 
-#: game/events/EventDialogContent.cpp:1956 game/gameplay/GameplayDialogController.cpp:4473
+#: game/events/EventDialogContent.cpp:1956 game/gameplay/GameplayDialogController.cpp:4474
 msgid "You already have enough followers."
 msgstr ""
 
@@ -87162,15 +87162,15 @@ msgstr ""
 msgid "{stat} +{amount} (Permanent)"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:10911
+#: game/events/EventRuntime.cpp:10919
 msgid "Quest updated"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:10917
+#: game/events/EventRuntime.cpp:10925
 msgid "{item} handed in"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:12328
+#: game/events/EventRuntime.cpp:12337
 msgid "+{experience} experience"
 msgstr ""
 
@@ -87199,7 +87199,7 @@ msgstr ""
 msgid "No Time Stop casts left today"
 msgstr ""
 
-#: game/gameplay/ArenaRuntime.cpp:168 game/gameplay/GameplayDialogController.cpp:4795
+#: game/gameplay/ArenaRuntime.cpp:168 game/gameplay/GameplayDialogController.cpp:4796
 msgid "The Arena is unavailable here."
 msgstr ""
 
@@ -87576,16 +87576,16 @@ msgstr ""
 msgid "The Adventurer's Inn is empty."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:1557 game/gameplay/GameplayDialogController.cpp:4078
+#: game/gameplay/GameplayDialogController.cpp:1557 game/gameplay/GameplayDialogController.cpp:4079
 msgid "{name} waits at the Adventurer's Inn."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:1577 game/gameplay/GameplayDialogController.cpp:4107 game/gameplay/GameplayPartyOverlayInputController.cpp:4145
+#: game/gameplay/GameplayDialogController.cpp:1577 game/gameplay/GameplayDialogController.cpp:4108 game/gameplay/GameplayPartyOverlayInputController.cpp:4145
 msgid "{name} joined the party."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:1767 game/gameplay/GameplayDialogController.cpp:1888 game/gameplay/GameplayDialogController.cpp:4264
-#: game/gameplay/GameplayDialogController.cpp:4318 game/gameplay/GameplayDialogController.cpp:4770 game/gameplay/GameplayDialogController.cpp:4856
+#: game/gameplay/GameplayDialogController.cpp:1767 game/gameplay/GameplayDialogController.cpp:1888 game/gameplay/GameplayDialogController.cpp:4265
+#: game/gameplay/GameplayDialogController.cpp:4319 game/gameplay/GameplayDialogController.cpp:4771 game/gameplay/GameplayDialogController.cpp:4857
 msgid "That topic does not have an event yet."
 msgstr ""
 
@@ -87747,7 +87747,7 @@ msgstr ""
 msgid "Bounty"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2323 game/gameplay/GameplayDialogController.cpp:2726 game/gameplay/GameplayDialogController.cpp:4662
+#: game/gameplay/GameplayDialogController.cpp:2323 game/gameplay/GameplayDialogController.cpp:2726 game/gameplay/GameplayDialogController.cpp:4663
 #: game/gameplay/HouseInteraction.cpp:2115 game/gameplay/HouseInteraction.cpp:2788 game/ui/GameplayTransportSchedule.cpp:374
 msgid "You don't have enough gold."
 msgstr ""
@@ -87873,16 +87873,16 @@ msgid ""
 "Good tidings. I am {name}, {impression} {class}. I'd love to see the world and taste the adventure, but it'd be foolish to go alone. Perhaps I could come with you?"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:3983 game/gameplay/GameplayDialogController.cpp:4016
+#: game/gameplay/GameplayDialogController.cpp:3984 game/gameplay/GameplayDialogController.cpp:4017
 msgid "That companion is not ready to join yet."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4091 game/gameplay/GameplayDialogController.cpp:4129 game/gameplay/GameplayDialogController.cpp:4869
+#: game/gameplay/GameplayDialogController.cpp:4092 game/gameplay/GameplayDialogController.cpp:4130 game/gameplay/GameplayDialogController.cpp:4870
 msgid "Recruitment is not available for this companion yet."
 msgstr ""
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:2388 assets_dev/engine/data_tables/npc_topic_text.txt:367 assets_dev/engine/data_tables/npc_topic_text.txt:5045
-#: game/gameplay/GameplayDialogController.cpp:4274 game/gameplay/GameplayDialogController.cpp:4328
+#: game/gameplay/GameplayDialogController.cpp:4275 game/gameplay/GameplayDialogController.cpp:4329
 msgid "You're already a member of this guild."
 msgstr ""
 
@@ -87892,51 +87892,51 @@ msgstr ""
 #: assets_dev/engine/events/Global.lua:3493 assets_dev/engine/events/Global.lua:3558 assets_dev/engine/events/Global.lua:3623
 #: assets_dev/engine/events/Global.lua:3688 assets_dev/engine/events/Global.lua:3753 assets_dev/engine/events/Global.lua:3818
 #: assets_dev/engine/events/Global.lua:3883 assets_dev/engine/events/Global.lua:3948 assets_dev/engine/events/Global.lua:4013
-#: assets_dev/engine/events/Global.lua:5255 game/gameplay/GameplayDialogController.cpp:4335
+#: assets_dev/engine/events/Global.lua:5255 game/gameplay/GameplayDialogController.cpp:4336
 msgid "You don't have enough gold!"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4384 game/gameplay/GameplayDialogController.cpp:4459
+#: game/gameplay/GameplayDialogController.cpp:4385 game/gameplay/GameplayDialogController.cpp:4460
 msgid "That follower is not available."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4392
+#: game/gameplay/GameplayDialogController.cpp:4393
 msgid "I will join you."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4464
+#: game/gameplay/GameplayDialogController.cpp:4465
 msgid "{name} is already following you."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4486 game/gameplay/MasteryTeacherDialog.cpp:621
+#: game/gameplay/GameplayDialogController.cpp:4487 game/gameplay/MasteryTeacherDialog.cpp:621
 msgid "You do not have enough gold."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4518
+#: game/gameplay/GameplayDialogController.cpp:4519
 msgid "{name} joined the followers."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4589
+#: game/gameplay/GameplayDialogController.cpp:4590
 msgid "{name} left the followers."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4592
+#: game/gameplay/GameplayDialogController.cpp:4593
 msgid "The follower"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:63 game/gameplay/GameplayDialogController.cpp:5654 game/gameplay/HouseInteraction.cpp:1715
+#: assets_dev/engine/data_tables/english/Global.txt:63 game/gameplay/GameplayDialogController.cpp:5655 game/gameplay/HouseInteraction.cpp:1715
 msgid "Deposit"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:247 game/gameplay/GameplayDialogController.cpp:5655 game/gameplay/HouseInteraction.cpp:1719
+#: assets_dev/engine/data_tables/english/Global.txt:247 game/gameplay/GameplayDialogController.cpp:5656 game/gameplay/HouseInteraction.cpp:1719
 msgid "Withdraw"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:5658 game/gameplay/HouseInteraction.cpp:1196
+#: game/gameplay/GameplayDialogController.cpp:5659 game/gameplay/HouseInteraction.cpp:1196
 msgid "Balance: {gold}"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:115 game/gameplay/GameplayDialogController.cpp:5661
+#: assets_dev/engine/data_tables/english/Global.txt:115 game/gameplay/GameplayDialogController.cpp:5662
 msgid "How Much?"
 msgstr ""
 
@@ -96590,17 +96590,17 @@ msgstr ""
 msgid "{count} claimed, {gold} gold"
 msgstr ""
 
-#: game/ui/GameplayJournalTrainers.cpp:1199
+#: game/ui/GameplayJournalTrainers.cpp:1198
 msgid "Skill, mastery, trainer or town"
 msgstr ""
 
-#: game/ui/GameplayJournalTrainers.cpp:1314
+#: game/ui/GameplayJournalTrainers.cpp:1313
 msgid "{count} trainer on {continent}. Click one to see where."
 msgid_plural "{count} trainers on {continent}. Click one to see where."
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/ui/GameplayJournalTrainers.cpp:1317
+#: game/ui/GameplayJournalTrainers.cpp:1316
 msgid "Try another word, or clear the search."
 msgstr ""
 

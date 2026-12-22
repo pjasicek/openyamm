@@ -2393,7 +2393,7 @@ msgstr "珊瑚皮盔"
 msgid ""
 "Decorated with fragments of red coral and small seashells, this peculiar helmet is believed to have originated from the coastal villages of Xeen. Its coral plates possess a faint protective enchantment, although most seasoned warriors would still prefer a sturdy iron helmet."
 msgstr ""
-"这顶奇特的头盔缀满红珊瑚碎片和小贝壳，据信源自Xeen沿海的渔村。珊瑚片带有微弱的防护魔力，不过大多数身经百战的战士仍然更愿意戴一顶结实的铁盔。"
+"这顶奇特的头盔缀满红珊瑚碎片和小贝壳，据信源自辛恩沿海的渔村。珊瑚片带有微弱的防护魔力，不过大多数身经百战的战士仍然更愿意戴一顶结实的铁盔。"
 
 # imported from xeen_zz-v3.7.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:267
@@ -11479,6 +11479,18 @@ msgstr "灯神：“好运的一天！为报答你们放我出来，我将满足
 msgid ""
 "Genie of the Lamp: \"My powers are low. I can give you 10,000 gold, but it is all that I have. Do you want it?\""
 msgstr "灯神：“我的法力不多了。我可以给你们 10,000 金币，但这是我的全部了。要吗？”"
+
+#: assets_dev/worlds/xeen/events/common/xeen_common.lua:853
+msgid "Take me"
+msgstr "拿我的命吧"
+
+#: assets_dev/worlds/xeen/events/common/xeen_common.lua:853
+msgid "Take my friends"
+msgstr "拿我朋友们的命吧"
+
+#: assets_dev/worlds/xeen/events/common/xeen_common.lua:854
+msgid "Make me king"
+msgstr "让我当国王"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:865
 msgid ""
@@ -36466,15 +36478,6 @@ msgstr "税"
 # --- map names, houses ---
 #~ msgid "Magic Shop"
 #~ msgstr "魔法商店"
-
-#~ msgid "Take me"
-#~ msgstr "带走我"
-
-#~ msgid "Take my friends"
-#~ msgstr "带走我的朋友们"
-
-#~ msgid "Make me king"
-#~ msgstr "让我当国王"
 
 #~ msgid ""
 #~ "The Ogres aren't gone yet. I think their base of operation is in the hills to the Northwest of here, up the north river."

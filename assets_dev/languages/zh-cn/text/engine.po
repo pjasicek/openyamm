@@ -7234,8 +7234,7 @@ msgstr "僧侣专注于徒手战斗。僧侣的战斗能力仅次于骑士，晋
 #: assets_dev/engine/data_tables/english/class.txt:25
 msgid ""
 "Initiate is the first promotion of the Monk class.  Initiates gain an additional hit point and spell point per level, as well as the ability to cast spells from the Clerical schools of magic."
-msgstr ""
-"见习僧是僧侣职业的第一次晋升。见习僧每级获得额外 1 点生命值和法术值，并获得施放牧师学派（灵魂、心灵、身体）魔法（原文为 Clerical schools）的能力。"
+msgstr "见习僧是僧侣职业的第一次晋升。见习僧每级获得额外 1 点生命值和法术值，并获得施放牧师学派（灵魂、心灵、身体）魔法的能力。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/class.txt:26
@@ -7282,7 +7281,7 @@ msgstr ""
 msgid ""
 "Villain is the second and last Paladin promotion for Paladins following the path of Darkness.  Villains gain an extra hit point and spell point per level. Villains may grandmaster in the Repair, Mace, and Shield skills.  Villains also gain the ability to learn spells from the realm of Light magic."
 msgstr ""
-"恶徒是圣武士在黑暗之路上的第二次也是最后一次晋升。恶徒每级获得额外 1 点生命值和法术值。恶徒可以将修理、钉锤和盾牌技能修炼到宗师等级。恶徒还获得学习光明魔法领域法术的能力。（原文本即写 Light，照原文翻译）"
+"恶徒是圣武士在黑暗之路上的第二次也是最后一次晋升。恶徒每级获得额外 1 点生命值和法术值。恶徒可以将修理、钉锤和盾牌技能修炼到宗师等级。恶徒还获得学习光明魔法领域法术的能力。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/class.txt:32
@@ -7411,7 +7410,7 @@ msgstr ""
 msgid ""
 "Arch Mages is the second and last Sorcerer promotion for Sorcerers following the path of Dark.  Upon their promotions, Arch Mages gain two additional spell points per level, and access to the realm of Dark magic.  Arch Mages can grandmaster in all their spell skills, plus Identify Monster and Identify Item."
 msgstr ""
-"死灵大师是巫师在黑暗之路上的第二次也是最后一次晋升。晋升后，死灵大师每级获得 2 点额外法术值，并解锁暗黑魔法领域。死灵大师可以将所有法术技能以及鉴定怪物和鉴定物品修炼到宗师等级。（原文本描述沿用 大法师，系原版笔误，照原文含义翻译）"
+"死灵大师是巫师在黑暗之路上的第二次也是最后一次晋升。晋升后，死灵大师每级获得 2 点额外法术值，并解锁暗黑魔法领域。死灵大师可以将所有法术技能以及鉴定怪物和鉴定物品修炼到宗师等级。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/class.txt:5
@@ -7443,14 +7442,14 @@ msgstr "农民步履蹒跚占位描述。"
 msgid ""
 "High Priest is the second and last Cleric promotion. High Priest can learn and master in spells from the realm of both Dark and Lighr. High Priest gain an extra hit point and spell point per level, and may grandmaster in all of their spell skills and the Merchant skill."
 msgstr ""
-"高阶神甫是牧师的第二次也是最后一次晋升。高阶神甫可以学习和掌握光明与黑暗两个领域的法术。高阶神甫每级获得额外 1 点生命值和法术值，并且可以将所有法术技能和商人技能修炼到宗师等级。（原文本拼写 Lighr 为笔误）"
+"高阶神甫是牧师的第二次也是最后一次晋升。高阶神甫可以学习和掌握光明与黑暗两个领域的法术。高阶神甫每级获得额外 1 点生命值和法术值，并且可以将所有法术技能和商人技能修炼到宗师等级。"
 
 # imported from engine.po
 #: assets_dev/engine/data_tables/english/class.txt:56
 msgid ""
 "Master Wizard is the second and last Sorcerer promotion. Upon their promotions, Master Wizards gain two additional spell points per level, and access to the realm of Light and Dark magic. Arch Mages can grandmaster in all their spell skills, plus Identify Monster and Identify Item.\""
 msgstr ""
-"大师魔法师是巫师的第二次也是最后一次晋升。晋升后，大师魔法师每级获得 2 点额外法术值，并解锁光明与暗黑魔法领域。大师魔法师可以将所有法术技能以及鉴定怪物和鉴定物品修炼到宗师等级。（原文本描述沿用 大法师，系原版笔误，照原文含义翻译）"
+"大师魔法师是巫师的第二次也是最后一次晋升。晋升后，大师魔法师每级获得 2 点额外法术值，并解锁光明与暗黑魔法领域。大师魔法师可以将所有法术技能以及鉴定怪物和鉴定物品修炼到宗师等级。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/class.txt:6
@@ -14789,7 +14788,7 @@ msgstr "将假的报告带回去给雷格那岛上的海盗休息站酒吧给恐
 #: assets_dev/engine/data_tables/english/quests.txt:1187
 msgid ""
 "Find Memory Crystal Alpha in the Supreme Temple of Baa and restore it to a module altar at the Oracle beneath the High Council.."
-msgstr "前往超级羊鸣庙，找到阿尔法记忆水晶，把它放回到高级议会地下的恩洛斯神使的模块坛处。"
+msgstr "前往羊鸣至尊神殿，找到阿尔法记忆水晶，把它放回到高级议会地下的恩洛斯神使的模块坛处。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/quests.txt:1188
@@ -16235,7 +16234,7 @@ msgid ""
 "Silvertongue,  My spies report there is a small group of would-be heroes traveling about the land trying to put an end to our little Plan for a New World.  They are reportedly seeking permission to visit the Oracle in Free Haven.  You must not permit this to happen--If the Guardian awakens before our plan has matured it will spell the end for both of us.  Deny them permission to visit the Oracle, even if it reveals you to be a traitor.  We need the time your delay will buy us.  Oh yeah...Praise Baa. \n"
 "Zenofex"
 msgstr ""
-"银舌， 我的间谍报告说，有一小群自诩英雄的人在各地游历，妄图终结我们那小小的\"新世界计划\"。据说他们正在寻求获准拜访自由天堂的先知。你绝不能允许此事发生--如果守护者在我们的计划成熟之前苏醒，那将是我们俩的末日。拒绝他们拜访先知，即使这会暴露你是叛徒。我们需要你拖延时间换来的时间。哦对了……赞美巴阿。 \n"
+"银舌， 我的间谍报告说，有一小群自诩英雄的人在各地游历，妄图终结我们那小小的\"新世界计划\"。据说他们正在寻求获准拜访自由天堂的先知。你绝不能允许此事发生--如果守护者在我们的计划成熟之前苏醒，那将是我们俩的末日。拒绝他们拜访先知，即使这会暴露你是叛徒。我们需要你拖延时间换来的时间。哦对了……赞美羊鸣。 \n"
 "泽诺费克斯"
 
 # imported from packs (base v1.21)
@@ -17122,7 +17121,7 @@ msgstr ""
 "各位同行！\n"
 "\n"
 "高贵的马卡姆领主将在翡翠岛举办一场盛大的比武！\n"
-"抓住机会跻身贵族殿堂吧，获胜者将赢得统治著名的哈莫尼达城堡及其周边全部领地的权利！\n"
+"抓住机会跻身贵族殿堂吧，获胜者将赢得统治著名的哈蒙代尔城堡及其周边全部领地的权利！\n"
 "\n"
 "比赛期间，每周三都有从斯坦德威克开往翡翠岛的船只。"
 
@@ -49536,7 +49535,7 @@ msgid ""
 "Nighon is the place to learn the ways of magic.\n"
 "Have you visited all who could teach you?"
 msgstr ""
-"奈贡是修习魔法之道的地方。\n"
+"尼根是修习魔法之道的地方。\n"
 "所有能教导你们的人，你们都拜访过了吗？"
 
 # imported from packs (base v1.21)
@@ -51566,9 +51565,9 @@ msgstr ""
 "祖先。\n"
 "[大树满足地叹了口气，开始念诵]\n"
 "叶尖。\n"
-"Who.\n"
+"他。\n"
 "生于。斑皮。\n"
-"Who.\n"
+"他。\n"
 "生于。\n"
 "三枝。\n"
 "又生……[叽里咕噜，叽里咕噜]"
@@ -51862,7 +51861,7 @@ msgstr ""
 "啊，哈蒙代尔的领主们，是哪阵风把你们吹来了。我就是托尔·安文，尼根邪术师的领袖，很高兴见到你们。\n"
 "真有趣！\n"
 "我的魔宠说她在你们身上闻到了大海彼岸土地的气息。\n"
-"我是托尔·安温，奈贡巫师的领袖，不过并非奈贡之王。\n"
+"我是托尔·安温，尼根巫师的领袖，不过并非尼根之王。\n"
 "那个头衔属于另一个人。\n"
 "很高兴见到你们。"
 
@@ -57638,7 +57637,7 @@ msgstr "在银湾镇和白帽镇的保护服务教派可以传授你匕首、经
 #: assets_dev/engine/data_tables/npc_news.txt:157
 msgid ""
 "Duelists' Edge in Free Haven teaches mace, bow, chain, shield, and repair item."
-msgstr "浓雾镇的双面剑锋教派会教你钉锤、弓箭、锁甲、盾牌和修补术。"
+msgstr "自由天堂的双面剑锋教派会教你钉锤、弓箭、锁甲、盾牌和修补术。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_news.txt:158
@@ -75353,7 +75352,7 @@ msgid ""
 "Nothing you or I can say or do will change that."
 msgstr ""
 "不必再威胁我，我会协助你的。\n"
-"毕竟，巴阿最终将统治整个王国。\n"
+"毕竟，羊鸣最终将统治整个王国。\n"
 "你我无论说什么做什么都无法改变这一点。"
 
 # imported from packs (base v1.21)
@@ -77538,7 +77537,7 @@ msgstr "护盾"
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/special_item_enchants.txt:41
 msgid "Regenerate 1hp/x while walking, etc"
-msgstr "行走时每单位时间回复 1 点生命，等等"
+msgstr "行走时每单位时间回复 1 点生命"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/special_item_enchants.txt:41
@@ -77548,7 +77547,7 @@ msgstr "再生"
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/special_item_enchants.txt:42
 msgid "Regenerate 1sp/x while walking, etc"
-msgstr "行走时每单位时间回复 1 点法术，等等"
+msgstr "行走时每单位时间回复 1 点法术"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/special_item_enchants.txt:42
@@ -77853,7 +77852,7 @@ msgstr "（弹体爆炸：火球半径，伤害等于武器伤害）"
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/special_item_enchants.txt:70
 msgid "Regenerate 1 hp/x and 1 sp/x while walking, etc."
-msgstr "行走时每单位时间回复 1 点生命与 1 点法术，等等"
+msgstr "行走时每单位时间回复 1 点生命与 1 点法术"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/special_item_enchants.txt:70
@@ -81017,7 +81016,7 @@ msgid ""
 msgstr ""
 "我猜这项差事不用着急完成，但我们可不想让死灵法师们等得不耐烦，等着我们完成自己那份任务、摧毁那道屏障。\n"
 "所以，请你们一准备好，就必须立刻进攻恶魔。\n"
-"记住，尼贡的术士们已经从他们的火山挖了一条隧道，通往恶魔的领地。\n"
+"记住，尼根的术士们已经从他们的火山挖了一条隧道，通往恶魔的领地。\n"
 "你们应该可以借助那条隧道抵达那里。"
 
 # imported from engine_zz-names.po
@@ -81231,7 +81230,7 @@ msgstr ""
 "我们之所以还能共享，仅仅是因为他们现在很虚弱。\n"
 "一旦他们强大起来，就会试图杀死世界上的每一个人。不管怎样，统治一个满是死人的世界毫无乐趣可言，所以我们必须在恶魔杀死我们之前先杀死他们。\n"
 "我们的计划是让你们潜入恶魔的老巢，摧毁他们的首领泽诺费克斯。\n"
-"尼贡的术士们已经从他们的火山挖了一条隧道，通往巨人国度——也就是恶魔的领地。\n"
+"尼根的术士们已经从他们的火山挖了一条隧道，通往巨人国度——也就是恶魔的领地。\n"
 "你们大概可以借助那条隧道抵达那里。"
 
 # imported from packs (base v1.21)
@@ -82606,7 +82605,7 @@ msgid ""
 "Glad to hear the Baa cult has gone missing, instead of my sheep!\n"
 "Good job!"
 msgstr ""
-"很高兴听说巴阿教销声匿迹了——而不是我的羊！\n"
+"很高兴听说羊鸣教销声匿迹了——而不是我的羊！\n"
 "干得漂亮！"
 
 # imported from packs (base v1.21)
@@ -86337,7 +86336,7 @@ msgid ""
 msgstr ""
 "干得好！\n"
 "我很高兴你们及时赶到。\n"
-"我不愿去想巴会怎么处置那块水晶。\n"
+"我不愿去想羊鸣教会怎么处置那块水晶。\n"
 "你们为整个恩洛斯立了大功。"
 
 # imported from packs (base v1.21)
@@ -95995,7 +95994,7 @@ msgstr ""
 "要想被册封为德鲁伊长老，你必须为这片土地效力。\n"
 "我知道有一件你可以效劳的事。\n"
 "在石城上方，矮人们埋葬亡者的那片土地里，坐落着佐卡尔四世国王的陵墓。\n"
-"在尼贡入侵伊拉西亚期间，他为保卫石城而战死。\n"
+"在尼根入侵伊拉西亚期间，他为保卫石城而战死。\n"
 "他的遗骸从未被找回，至今仍躺在那些隧道里。\n"
 "\n"
 "找回他的骸骨，把它们安放进他陵墓中的棺椁里。\n"
@@ -104306,7 +104305,7 @@ msgstr "个性永久 +3"
 # imported from terms.engine.po
 #: assets_dev/engine/rulesets/maw/events/maps/outd1_maw.lua:20
 msgid "Shrine of Personality"
-msgstr "人格神龛"
+msgstr "个性神龛"
 
 # imported from terms.engine.po
 #: assets_dev/engine/rulesets/maw/events/maps/outd2_maw.lua:11
@@ -104532,7 +104531,7 @@ msgstr ""
 msgid ""
 "(Intellect +100, of Dark Magic, Lich) So named by its creator and only sovereign wearer, Mederon, the first and last Lich Emperor of Nighon. The everlasting dynasty he hoped to found lasted barely a dozen years. Mederon escaped the fate of his kingdom. It is said he still lives as a madman and searches the world for his lost crown."
 msgstr ""
-"（智力 +100，暗黑魔法，巫妖）它的创造者兼唯一君主佩戴者梅德隆为其命名，他是奈根第一位也是最后一位巫妖皇帝。他期望建立的永恒王朝只延续了短短十几年。梅德隆逃脱了王国的命运。据说他仍以疯癫之身活着，在世间搜寻他失落的王冠。"
+"（智力 +100，暗黑魔法，巫妖）它的创造者兼唯一君主佩戴者麦德隆为其命名，他是尼根第一位也是最后一位巫妖皇帝。他期望建立的永恒王朝只延续了短短十几年。麦德隆逃脱了王国的命运。据说他仍以疯癫之身活着，在世间搜寻他失落的王冠。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:116
@@ -108304,7 +108303,7 @@ msgid "Waiting for the host to arrive there ..."
 msgstr "正在等待主机抵达那里……"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:16129 game/events/EventDialogContent.cpp:1398
+#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:16129 game/events/EventDialogContent.cpp:1399
 #: game/ui/screens/LoadGameScreen.cpp:2181 game/ui/screens/LoadGameScreen.cpp:2243 game/ui/screens/LoadGameScreen.cpp:2263
 #: game/ui/screens/LoadGameScreen.cpp:844 game/ui/screens/MainMenuScreen.cpp:1026 game/ui/screens/MainMenuScreen.cpp:1048
 #: game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:788 game/ui/screens/ModsScreen.cpp:2641
@@ -108464,8 +108463,7 @@ msgstr "已开启的模组无法在{ruleset}规则集下游玩。"
 #: game/app/GameApplication.cpp:17200
 msgid ""
 "Loaded with changed files of the mod {mod}: what the edit removed may be missing."
-msgstr ""
-"已用模组 {mod} 更改后的文件载入：被修改删除的内容可能缺失。"
+msgstr "已用模组 {mod} 更改后的文件载入：被修改删除的内容可能缺失。"
 
 # imported from engine_zz-v2.6.po
 #: game/app/GameApplication.cpp:17210
@@ -109812,22 +109810,22 @@ msgid_plural "It will take {days} days to travel to {place}."
 msgstr[0] "前往{place}需要 {days} 天。"
 
 # imported from terms.engine.po
-#: game/events/EventDialogContent.cpp:1378 game/events/EventDialogContent.cpp:1388
+#: game/events/EventDialogContent.cpp:1379 game/events/EventDialogContent.cpp:1389
 msgid "Do you wish to leave {place}?"
 msgstr "要离开{place}吗？"
 
 # imported from terms.engine.po
-#: game/events/EventDialogContent.cpp:1383
+#: game/events/EventDialogContent.cpp:1384
 msgid "Do you wish to enter {place}?"
 msgstr "要进入{place}吗？"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1393
+#: game/events/EventDialogContent.cpp:1394
 msgid "Do you wish to leave this area?"
 msgstr "你要离开这个区域吗？"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/dialogue.yml:302 game/events/EventDialogContent.cpp:1413 game/ui/GameplayDialogueRenderer.cpp:899
+#: assets_dev/engine/ui/gameplay/dialogue.yml:302 game/events/EventDialogContent.cpp:1414 game/ui/GameplayDialogueRenderer.cpp:899
 #: game/ui/screens/MainMenuScreen.cpp:1766
 msgid "Reset"
 msgstr "重置"
@@ -109835,7 +109833,7 @@ msgstr "重置"
 # imported from packs (base v1.21)
 #: assets_dev/engine/ui/gameplay/alchemy_bench.yml:346 assets_dev/engine/ui/gameplay/alchemy_bench.yml:714 assets_dev/engine/ui/gameplay/chest.yml:478
 #: assets_dev/engine/ui/gameplay/dialogue.yml:343 assets_dev/engine/ui/gameplay/journal.yml:1036 assets_dev/engine/ui/gameplay/lloyds_beacon.yml:165
-#: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1425
+#: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1426
 #: game/ui/GameplayAlchemyBenchRenderer.cpp:660 game/ui/GameplayBattleOrders.cpp:2443 game/ui/GameplayCraftingBenchRenderer.cpp:522
 #: game/ui/GameplayHiveMind.cpp:451 game/ui/GameplayJournalTrainers.cpp:808 game/ui/GameplayLootSummaryRenderer.cpp:403
 #: game/ui/GameplayMenuRing.cpp:443 game/ui/GameplayQuickItems.cpp:1352 game/ui/GameplayQuickItems.cpp:511
@@ -109846,12 +109844,12 @@ msgid "Close"
 msgstr "关闭"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1545
+#: game/events/EventDialogContent.cpp:1546
 msgid "Serve Sentence"
 msgstr "服刑"
 
 # imported from terms.engine.po
-#: game/events/EventDialogContent.cpp:1612
+#: game/events/EventDialogContent.cpp:1613
 msgid "News"
 msgstr "消息"
 
@@ -109881,7 +109879,7 @@ msgid "Join"
 msgstr "加入"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1956 game/gameplay/GameplayDialogController.cpp:4473
+#: game/events/EventDialogContent.cpp:1956 game/gameplay/GameplayDialogController.cpp:4474
 msgid "You already have enough followers."
 msgstr "你的随从已经够多了。"
 
@@ -110119,16 +110117,16 @@ msgid "{stat} +{amount} (Permanent)"
 msgstr "{stat} +{amount}（永久）"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:10911
+#: game/events/EventRuntime.cpp:10919
 msgid "Quest updated"
 msgstr "任务已更新"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:10917
+#: game/events/EventRuntime.cpp:10925
 msgid "{item} handed in"
 msgstr "已交付{item}"
 
-#: game/events/EventRuntime.cpp:12328
+#: game/events/EventRuntime.cpp:12337
 msgid "+{experience} experience"
 msgstr "+{experience} 经验"
 
@@ -110164,7 +110162,7 @@ msgid "No Time Stop casts left today"
 msgstr "今天已无法再施放时间停止"
 
 # imported from packs (base v1.21)
-#: game/gameplay/ArenaRuntime.cpp:168 game/gameplay/GameplayDialogController.cpp:4795
+#: game/gameplay/ArenaRuntime.cpp:168 game/gameplay/GameplayDialogController.cpp:4796
 msgid "The Arena is unavailable here."
 msgstr "此处没有竞技场。"
 
@@ -110617,18 +110615,18 @@ msgid "The Adventurer's Inn is empty."
 msgstr "冒险者旅店空无一人。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:1557 game/gameplay/GameplayDialogController.cpp:4078
+#: game/gameplay/GameplayDialogController.cpp:1557 game/gameplay/GameplayDialogController.cpp:4079
 msgid "{name} waits at the Adventurer's Inn."
 msgstr "{name}在冒险者旅店等候。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:1577 game/gameplay/GameplayDialogController.cpp:4107 game/gameplay/GameplayPartyOverlayInputController.cpp:4145
+#: game/gameplay/GameplayDialogController.cpp:1577 game/gameplay/GameplayDialogController.cpp:4108 game/gameplay/GameplayPartyOverlayInputController.cpp:4145
 msgid "{name} joined the party."
 msgstr "{name}加入了队伍。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:1767 game/gameplay/GameplayDialogController.cpp:1888 game/gameplay/GameplayDialogController.cpp:4264
-#: game/gameplay/GameplayDialogController.cpp:4318 game/gameplay/GameplayDialogController.cpp:4770 game/gameplay/GameplayDialogController.cpp:4856
+#: game/gameplay/GameplayDialogController.cpp:1767 game/gameplay/GameplayDialogController.cpp:1888 game/gameplay/GameplayDialogController.cpp:4265
+#: game/gameplay/GameplayDialogController.cpp:4319 game/gameplay/GameplayDialogController.cpp:4771 game/gameplay/GameplayDialogController.cpp:4857
 msgid "That topic does not have an event yet."
 msgstr "该话题还没有对应事件。"
 
@@ -110814,7 +110812,7 @@ msgid "Bounty"
 msgstr "赏金"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:2323 game/gameplay/GameplayDialogController.cpp:2726 game/gameplay/GameplayDialogController.cpp:4662
+#: game/gameplay/GameplayDialogController.cpp:2323 game/gameplay/GameplayDialogController.cpp:2726 game/gameplay/GameplayDialogController.cpp:4663
 #: game/gameplay/HouseInteraction.cpp:2115 game/gameplay/HouseInteraction.cpp:2788 game/ui/GameplayTransportSchedule.cpp:374
 msgid "You don't have enough gold."
 msgstr "你的金币不够。"
@@ -110964,18 +110962,18 @@ msgid ""
 msgstr "你好，我是{name}，{impression}{class}。我很想出去闯荡、见识冒险，但一个人上路太蠢了。也许我可以跟你们一起走？"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:3983 game/gameplay/GameplayDialogController.cpp:4016
+#: game/gameplay/GameplayDialogController.cpp:3984 game/gameplay/GameplayDialogController.cpp:4017
 msgid "That companion is not ready to join yet."
 msgstr "该同伴还没准备好加入。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:4091 game/gameplay/GameplayDialogController.cpp:4129 game/gameplay/GameplayDialogController.cpp:4869
+#: game/gameplay/GameplayDialogController.cpp:4092 game/gameplay/GameplayDialogController.cpp:4130 game/gameplay/GameplayDialogController.cpp:4870
 msgid "Recruitment is not available for this companion yet."
 msgstr "该同伴暂不可招募。"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/npc_topic_text.txt:2388 assets_dev/engine/data_tables/npc_topic_text.txt:367 assets_dev/engine/data_tables/npc_topic_text.txt:5045
-#: game/gameplay/GameplayDialogController.cpp:4274 game/gameplay/GameplayDialogController.cpp:4328
+#: game/gameplay/GameplayDialogController.cpp:4275 game/gameplay/GameplayDialogController.cpp:4329
 msgid "You're already a member of this guild."
 msgstr "你已经是本行会成员了。"
 
@@ -110986,62 +110984,62 @@ msgstr "你已经是本行会成员了。"
 #: assets_dev/engine/events/Global.lua:3493 assets_dev/engine/events/Global.lua:3558 assets_dev/engine/events/Global.lua:3623
 #: assets_dev/engine/events/Global.lua:3688 assets_dev/engine/events/Global.lua:3753 assets_dev/engine/events/Global.lua:3818
 #: assets_dev/engine/events/Global.lua:3883 assets_dev/engine/events/Global.lua:3948 assets_dev/engine/events/Global.lua:4013
-#: assets_dev/engine/events/Global.lua:5255 game/gameplay/GameplayDialogController.cpp:4335
+#: assets_dev/engine/events/Global.lua:5255 game/gameplay/GameplayDialogController.cpp:4336
 msgid "You don't have enough gold!"
 msgstr "你的金币不够。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:4384 game/gameplay/GameplayDialogController.cpp:4459
+#: game/gameplay/GameplayDialogController.cpp:4385 game/gameplay/GameplayDialogController.cpp:4460
 msgid "That follower is not available."
 msgstr "该随从无法加入。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:4392
+#: game/gameplay/GameplayDialogController.cpp:4393
 msgid "I will join you."
 msgstr "我愿意加入你们。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:4464
+#: game/gameplay/GameplayDialogController.cpp:4465
 msgid "{name} is already following you."
 msgstr "{name}已经在跟随你了。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:4486 game/gameplay/MasteryTeacherDialog.cpp:621
+#: game/gameplay/GameplayDialogController.cpp:4487 game/gameplay/MasteryTeacherDialog.cpp:621
 msgid "You do not have enough gold."
 msgstr "你的金币不足。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:4518
+#: game/gameplay/GameplayDialogController.cpp:4519
 msgid "{name} joined the followers."
 msgstr "{name}加入了随从。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:4589
+#: game/gameplay/GameplayDialogController.cpp:4590
 msgid "{name} left the followers."
 msgstr "{name}离开了随从。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:4592
+#: game/gameplay/GameplayDialogController.cpp:4593
 msgid "The follower"
 msgstr "该随从"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:63 game/gameplay/GameplayDialogController.cpp:5654 game/gameplay/HouseInteraction.cpp:1715
+#: assets_dev/engine/data_tables/english/Global.txt:63 game/gameplay/GameplayDialogController.cpp:5655 game/gameplay/HouseInteraction.cpp:1715
 msgid "Deposit"
 msgstr "存款"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:247 game/gameplay/GameplayDialogController.cpp:5655 game/gameplay/HouseInteraction.cpp:1719
+#: assets_dev/engine/data_tables/english/Global.txt:247 game/gameplay/GameplayDialogController.cpp:5656 game/gameplay/HouseInteraction.cpp:1719
 msgid "Withdraw"
 msgstr "取款"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayDialogController.cpp:5658 game/gameplay/HouseInteraction.cpp:1196
+#: game/gameplay/GameplayDialogController.cpp:5659 game/gameplay/HouseInteraction.cpp:1196
 msgid "Balance: {gold}"
 msgstr "余额：{gold}"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:115 game/gameplay/GameplayDialogController.cpp:5661
+#: assets_dev/engine/data_tables/english/Global.txt:115 game/gameplay/GameplayDialogController.cpp:5662
 msgid "How Much?"
 msgstr "多少？"
 
@@ -121621,18 +121619,18 @@ msgid "{count} claimed, {gold} gold"
 msgstr "已领取 {count}，{gold} 金币"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayJournalTrainers.cpp:1199
+#: game/ui/GameplayJournalTrainers.cpp:1198
 msgid "Skill, mastery, trainer or town"
 msgstr "技能、精通、导师或城镇"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayJournalTrainers.cpp:1314
+#: game/ui/GameplayJournalTrainers.cpp:1313
 msgid "{count} trainer on {continent}. Click one to see where."
 msgid_plural "{count} trainers on {continent}. Click one to see where."
 msgstr[0] "{continent}共有 {count} 位导师。点击一位即可查看其所在位置。"
 
 # imported from terms.engine.po
-#: game/ui/GameplayJournalTrainers.cpp:1317
+#: game/ui/GameplayJournalTrainers.cpp:1316
 msgid "Try another word, or clear the search."
 msgstr "换个词试试，或清空搜索。"
 
@@ -125862,10 +125860,9 @@ msgstr "遭遇 {encounters}% · 固定怪群 {placed}%（空间允许时）"
 msgid "Bosses"
 msgstr "首领"
 
-# machine translation (Claude), review
 #: game/ui/screens/MainMenuScreen.cpp:1465 game/ui/screens/NewGameScreen.cpp:2287
 msgid "Give some enemies Doomfall boss powers. Elite bosses have several."
-msgstr "让部分敌人获得 Doomfall 首领能力。精英首领拥有多种能力。"
+msgstr "让部分敌人获得 末日降临首领能力。精英首领拥有多种能力。"
 
 #: game/ui/screens/MainMenuScreen.cpp:1466 game/ui/screens/NewGameScreen.cpp:2288
 msgid "Adjust the number of bosses. Off keeps MAW's own boss rules."

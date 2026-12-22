@@ -652,9 +652,16 @@ def extract_lua_file(template, path, domain):
     # Hesper's data (hesper_data.lua): the Lantern's lines, `lantern = "..."`.
     # Rise of Baa map orders also carry the warnings, alarms and victory messages shown by the shared script.
     named_text = r"\b(?:targetName|title|hint|destinationName|completionText|effect|question|pay|fight|closedText|" \
-                 r"lantern|warning|alarm|victory)" \
+                 r"lantern|warning|alarm|victory|reward|refused|ENTRY|\w+Message)" \
                  r"\s*=\s*(?=[\"'])"
     for match in re.finditer(named_text, text):
+        shown.update(index for index, (start, _, _) in enumerate(literals) if start == match.end())
+    # Lists of lines a script picks from by index (MM9's bathhouse gossip and taunts, Thjorgard's chances left).
+    for match in re.finditer(r"\blocal\s+(?:GOSSIP|TAUNTS|left)\s*=\s*\{(?=\s*[\"'])", text):
+        end = text.find("}", match.end())
+        shown.update(index for index, (start, _, _) in enumerate(literals) if match.end() <= start < end)
+    # A choice's button before its quest hook: {"Take me", "q-d27.angry_self"} (Xeen's genie lamps).
+    for match in re.finditer(r"\{(?=\"[^\"]+\"\s*,\s*\"q-)", text):
         shown.update(index for index, (start, _, _) in enumerate(literals) if start == match.end())
     # A rules topic's key inside a shown call (`evt.SetMessage(evt.RulesTopic("key"))`) names its text, which the
     # ruleset's YAML holds and extract takes from there.
@@ -695,8 +702,9 @@ def extract_lua(template):
     sources += [(path, "engine") for path in (ENGINE / "layers").rglob("*.lua")]
     sources += [(path, "engine") for path in (ENGINE / "rulesets").rglob("*.lua")]
     for world in sorted(WORLDS.iterdir()):
-        if world.is_dir() and (world / "events").is_dir():
-            sources += [(path, world.name) for path in (world / "events").rglob("*.lua")]
+        for folder in (world / "events", world / "behaviors"):
+            if folder.is_dir():
+                sources += [(path, world.name) for path in folder.rglob("*.lua")]
     for path, domain in sorted(sources):
         extract_lua_file(template, path, domain)
 

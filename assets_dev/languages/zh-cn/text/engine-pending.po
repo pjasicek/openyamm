@@ -7378,11 +7378,6 @@ msgstr "菌毯沼泽"
 
 # imported from pr134_zh-cn.po
 msgid ""
-"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
-msgstr "罪孽收割者：“你们身上的每一桩罪孽都熟透了。我的摇篮会把它们缝进我的身体。”（冷蓝色的摇篮可以被打破。）"
-
-# imported from pr134_zh-cn.po
-msgid ""
 "The cradles hum. A grafted limb tears free of the first and sews itself into the Sin-Harvester."
 msgstr "摇篮嗡鸣。一条被移植的肢体从第一个摇篮里挣脱，缝进了罪孽收割者的身体。"
 
