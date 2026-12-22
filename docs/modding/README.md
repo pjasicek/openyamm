@@ -6,8 +6,8 @@ command below from the core's root unless it says otherwise; `<mod repo>` is the
 
 ## Check support in this build
 
-Use the game and Map Studio from the same checkout. This guide includes work after v3.28:
-`api: "1.1"` and what needs it are newer: combat hooks, the gameplay observers (`observers: 3`), sets, `spells` patches,
+Use the game and Map Studio from the same checkout. This guide describes v3.29.
+v3.28 lacks `api: "1.1"` and what needs it: combat hooks, the gameplay observers (`observers: 3`), sets, `spells` patches,
 player options, endings, actor behaviours, replacing an event of a shipped map, `map_objects` 2 and 3, `party: 1` and the
 shop tables. `oymap mod check` says when a mod uses one with `api: "1.0"`, which `oymap mod new` writes.
 Check the installed tools before promising a feature to an author.

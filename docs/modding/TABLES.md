@@ -34,7 +34,7 @@ Some rows refer to an existing number, such as a map's `bolster_maps` row or the
 | Append only | `map_navigation`, `kill_credits`, `item_effects`, `item_sets`, `monster_stats`, `monster_descriptors`, `monster_drops`, `sounds`, `decorations`, `music`, `loading_pictures` |
 | Append only, for a mod's own houses | `weapon_shop_standard`, `weapon_shop_special`, `armor_shop_standard`, `armor_shop_special`, `magic_shop_standard`, `magic_shop_special`, `alchemist_standard`, `alchemist_special`, `spellbook_shops`, `training_halls`, `arcomage_taverns` |
 
-See [set thresholds and computed bonuses](COMBAT.md) for both effect tables. The working build has 56 tables. The v3.28 release has 43: it lacks
+See [set thresholds and computed bonuses](COMBAT.md) for both effect tables. v3.29 has 56 tables. v3.28 has 43: it lacks
 `item_sets`, `spells` and the eleven shop, training and tavern tables.
 
 ## Changing one field

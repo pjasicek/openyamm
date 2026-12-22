@@ -1,6 +1,6 @@
 # Bloodmoon Isle: the example content mod
 
-**Version 1.2.0 requires an OpenYAMM newer than 3.28** (content API and mod Lua API 1.1). A save made with 1.1.2 goes
+**Version 1.2.0 requires OpenYAMM 3.29 or later** (content API and mod Lua API 1.1). A save made with 1.1.2 goes
 on with it; Evenmorn Island is rebuilt once. For saves started with 1.1.1, keep that version installed.
 On your first visit to the House of the Blood Moon, a bell calls a guard into the well. Defeat Abbot Corvin
 and ask Sister Vela about the silent bell.

@@ -23,7 +23,7 @@ description: |
   Two things change outside the isle: Destroy Undead does a tenth more damage everywhere, and Evenmorn's own altar asks
   about the letter from the beach and answers a party that broke the pact.
 
-  Requires an OpenYAMM newer than 3.28 and the Might and Magic VII world.
+  Requires OpenYAMM 3.29 or later and the Might and Magic VII world.
 adds:
   - "Bloodmoon Isle, an outdoor map, and the House of the Blood Moon, a dungeon"
   - "Two quests: Sister Vela's on the isle and Ysolde's shore watch on Evenmorn Island"
