@@ -32,7 +32,7 @@ msgstr "La porta è chiusa a chiave"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm7/events/common/mm7_common.lua:513
 msgid "You must all be wearing your wetsuits!"
-msgstr "Dovete indossare tutti la muta!"
+msgstr "Dovete indossare tutti la muta da sub!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm7/events/common/mm7_common.lua:524

@@ -95325,8 +95325,7 @@ msgstr "Partita salvata!"
 #: game/app/GameApplication.cpp:17177
 msgid ""
 "The update changes records used by this save. Restore the original mods."
-msgstr ""
-"L’aggiornamento modifica dati usati da questo salvataggio. Ripristina le mod originali."
+msgstr "L'aggiornamento modifica dati da cui dipende questo salvataggio. Ripristina le mod originali."
 
 # machine translation (Claude), review
 #: game/app/GameApplication.cpp:17183
@@ -95348,7 +95347,7 @@ msgstr "Le mod attive sono incompatibili con {ruleset}."
 # machine translation (Claude), review
 #: game/app/GameApplication.cpp:17277
 msgid "Confirm the mod update in Load Adventure first."
-msgstr "Conferma prima l’aggiornamento delle mod in Carica avventura."
+msgstr "Prima conferma l'aggiornamento delle mod in «Carica avventura»."
 
 #: game/app/GameApplication.cpp:17320
 msgid ""
@@ -95367,8 +95366,7 @@ msgstr ""
 #: game/app/GameApplication.cpp:17385
 msgid ""
 "The save changed or its backup failed. Check free space and try again."
-msgstr ""
-"Il salvataggio è cambiato o la sua copia di sicurezza non è riuscita. Controlla lo spazio libero e riprova."
+msgstr "Il salvataggio è cambiato o non è stato possibile crearne una copia di sicurezza. Controlla lo spazio libero e riprova."
 
 #: game/app/GameApplication.cpp:17595 game/ui/screens/MainMenuScreen.cpp:1473
 msgid "Doomfall is locked in co-op, Nightmare and challenge games."
@@ -95457,7 +95455,7 @@ msgstr "gruppo di lich invincibili"
 # machine translation (Claude), review
 #: game/app/GameApplication.cpp:1939
 msgid "{map} was rebuilt. Its old beacons were removed."
-msgstr "{map} è stata ricostruita. I suoi vecchi segnali sono stati rimossi."
+msgstr "La mappa {map} è stata ricostruita. I vecchi segnali di Lloyd sono stati rimossi."
 
 #: game/app/GameApplication.cpp:1941
 #, python-brace-format
@@ -109601,7 +109599,7 @@ msgstr "Disattivane una o chiedi una correzione all'autore."
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:144
 msgid "It changes the same place as {mod}."
-msgstr "Modifica lo stesso punto di {mod}."
+msgstr "Questa mod interviene sullo stesso punto di {mod}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:149
@@ -110464,7 +110462,7 @@ msgstr "Nuovo salvataggio"
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:1250
 msgid "Recovery"
-msgstr "Copia di sicurezza"
+msgstr "Backup"
 
 #: game/ui/screens/LoadGameScreen.cpp:1252
 msgid "Quick"
@@ -110631,7 +110629,7 @@ msgstr "{ruleset} (non installato)"
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:1800
 msgid "Recovery · {size} KiB · {name}"
-msgstr "Copia · {size} KiB · {name}"
+msgstr "Backup · {size} KiB · {name}"
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:1886
@@ -110667,7 +110665,7 @@ msgstr[1] "e altre {count} mod"
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2235
 msgid "Find originals checks this computer and the mod registry."
-msgstr "Trova originali cerca in questo computer e nel registro delle mod."
+msgstr "Con «Cerca originali» puoi trovare le versioni originali sul computer e nel registro delle mod."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2237
@@ -110774,8 +110772,7 @@ msgstr ""
 #: game/ui/screens/LoadGameScreen.cpp:2462
 msgid ""
 "We'll check the registry for the original versions and verify them against the save. If unavailable, you'll need the original mod files."
-msgstr ""
-"Cercheremo le versioni originali nel registro e le confronteremo con il salvataggio. Se non sono disponibili, serviranno i file originali delle mod."
+msgstr "Il gioco cercherà nel registro le versioni originali e verificherà che corrispondano a quelle del salvataggio. Se non le trova, ti serviranno i file originali delle mod."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2465
@@ -110817,41 +110814,39 @@ msgstr ""
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2177 game/ui/screens/LoadGameScreen.cpp:679
 msgid "Find originals"
-msgstr "Trova originali"
+msgstr "Cerca originali"
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:681
 msgid "This save needs different mods"
-msgstr "Questo salvataggio richiede altre mod"
+msgstr "Le mod in uso non corrispondono a quelle del salvataggio"
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:682
 msgid ""
 "Restore the original releases in the saved order from the title menu. If the archive and registry don't have them, you'll need the original files."
-msgstr ""
-"Ripristina le versioni originali nell’ordine salvato dal menu principale. Se non sono né nell’archivio né nel registro, serviranno i file originali."
+msgstr "Dal menu principale, ripristina le versioni originali nell'ordine indicato nel salvataggio. Se mancano sia nell'archivio sia nel registro, ti serviranno i file originali."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:701
 msgid "The save changed or could not be read. Reopen Load Adventure."
-msgstr "Il salvataggio è cambiato o non è leggibile. Riapri Carica avventura."
+msgstr "Il salvataggio è cambiato o non è più leggibile. Riapri «Carica avventura»."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:710
 msgid "{mod} from {old} to {new}"
-msgstr "{mod} da {old} a {new}"
+msgstr "{mod}: da {old} a {new}"
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:723
 msgid "{map} will reset."
-msgstr "{map} verrà reimpostata."
+msgstr "La mappa {map} verrà ripristinata allo stato iniziale."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:739
 msgid ""
 "The authors support this update. We'll keep a backup. Maps are checked on entry. Rebuilt maps can lose stored items and beacons. If you're inside, you'll start at the entrance."
-msgstr ""
-"Gli autori supportano questo aggiornamento. Conserveremo una copia di sicurezza. Le mappe vengono controllate all’ingresso. Le mappe ricostruite possono perdere oggetti depositati e segnali. Se sei all’interno, partirai dall’ingresso."
+msgstr "Gli autori delle mod supportano questo aggiornamento. Il gioco creerà una copia di sicurezza e controllerà ogni mappa al tuo ingresso. Se una mappa viene ricostruita, potresti perdere gli oggetti lasciati sul posto e i segnali di Lloyd. Se ti trovi già lì, ripartirai dall'ingresso."
 
 #: game/ui/screens/LoadGameScreen.cpp:744 game/ui/screens/LoadGameScreen.cpp:773
 msgid "Unsaved progress in the current adventure will be lost."
@@ -110860,7 +110855,7 @@ msgstr "I progressi non salvati dell’avventura attuale andranno persi."
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:747
 msgid "Back up and load"
-msgstr "Copia e carica"
+msgstr "Crea backup e carica"
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:750
@@ -110939,8 +110934,7 @@ msgstr "Eliminare il salvataggio?"
 #: game/ui/screens/LoadGameScreen.cpp:932
 msgid ""
 "Delete this recovery point? This may release the last archived copy of its mods."
-msgstr ""
-"Eliminare questa copia di sicurezza? Potrebbe andare persa l’ultima copia archiviata delle sue mod."
+msgstr "Eliminare questo backup? Potresti perdere l'ultima copia archiviata delle mod associate."
 
 #: game/ui/screens/LoadGameScreen.cpp:933
 #, python-brace-format
@@ -110967,7 +110961,7 @@ msgstr "Eliminare la campagna?"
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:986
 msgid "This also deletes its recovery points."
-msgstr "Verranno eliminate anche le sue copie di sicurezza."
+msgstr "Verranno eliminati anche i backup di questo salvataggio."
 
 #: game/ui/screens/LoadGameScreen.cpp:987
 #, python-brace-format

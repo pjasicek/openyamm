@@ -53,8 +53,7 @@ msgstr ""
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:18
 msgid ""
 "\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing-I hope I wasn't too much trouble to find.  I'll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I'll remember this, and I owe you a favor! \""
-msgstr ""
-"«Grazie per avermi fatto uscire di nascosto dal castello. Mi dispiace per la faccenda del circo, spero di non essere stato troppo difficile da trovare. Entrerò da solo, così nessuno vedrà che siete stati voi a rapirmi. Grazie ancora e addio. Me ne ricorderò, e vi devo un favore!»"
+msgstr "«Be’, grazie per avermi fatto uscire di nascosto dal castello. Scusatemi per la storia del circo. Spero che non abbiate faticato troppo a trovarmi. Entrerò da solo, così nessuno scoprirà che siete stati voi a rapirmi. Grazie ancora e addio. Me ne ricorderò. Vi devo un favore!»"
 
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
 msgid ""
@@ -69,28 +68,27 @@ msgstr "Il tagliapietra e il carpentiere cominciano a ricostruire il tempio."
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:424
 msgid "The shrine is silent. Ask the Seer about your next pilgrimage."
-msgstr ""
-"Il santuario tace. Chiedi al Veggente del tuo prossimo pellegrinaggio."
+msgstr "Il santuario tace. Chiedi al Veggente del prossimo pellegrinaggio."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:435
 msgid "Electricity resistance"
-msgstr "Resistenza all’elettricità"
+msgstr "Resistenza all’Elettricità"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:436
 msgid "Cold resistance"
-msgstr "Resistenza al freddo"
+msgstr "Resistenza al Freddo"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:437
 msgid "Poison resistance"
-msgstr "Resistenza al veleno"
+msgstr "Resistenza al Veleno"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:442
 msgid "Mind, Body and Spirit resistance"
-msgstr "Resistenza di mente, corpo e spirito"
+msgstr "Resistenza alla Mente, al Corpo e allo Spirito"
 
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:471
 #, python-brace-format
