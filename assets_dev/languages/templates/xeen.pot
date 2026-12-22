@@ -11039,6 +11039,18 @@ msgid ""
 "Genie of the Lamp: \"My powers are low. I can give you 10,000 gold, but it is all that I have. Do you want it?\""
 msgstr ""
 
+#: assets_dev/worlds/xeen/events/common/xeen_common.lua:853
+msgid "Take me"
+msgstr ""
+
+#: assets_dev/worlds/xeen/events/common/xeen_common.lua:853
+msgid "Take my friends"
+msgstr ""
+
+#: assets_dev/worlds/xeen/events/common/xeen_common.lua:854
+msgid "Make me king"
+msgstr ""
+
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:865
 msgid ""
 "Genie of the Lamp: \"(yawn) The people before you used up two wishes. There's one left. Take your pick.\""

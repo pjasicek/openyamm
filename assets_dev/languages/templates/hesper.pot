@@ -5,6 +5,26 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: assets_dev/worlds/hesper/behaviors/forgemaster.lua:14
+msgid ""
+"The Forgemaster: \"My columns sing. Every wound you give me, they mend.\" (Break the capacitor columns.)"
+msgstr ""
+
+#: assets_dev/worlds/hesper/behaviors/hierarch.lua:29
+msgid ""
+"The Hierarch: \"You broke my wards and burned my city. Kneel, and I will make it quick.\""
+msgstr ""
+
+#: assets_dev/worlds/hesper/behaviors/hive_queen.lua:29
+msgid ""
+"The Hive Queen turns all her eyes on you. The whole hive screams with her."
+msgstr ""
+
+#: assets_dev/worlds/hesper/behaviors/sin_harvester.lua:5
+msgid ""
+"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
+msgstr ""
+
 #: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
 msgstr ""
@@ -2151,6 +2171,10 @@ msgstr ""
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:792
 msgid ""
 "This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
+msgstr ""
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:799
+msgid "The gate will not open while something is hunting you."
 msgstr ""
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:94

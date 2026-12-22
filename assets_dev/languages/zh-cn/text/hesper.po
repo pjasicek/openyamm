@@ -7,6 +7,27 @@ msgstr ""
 "Language: zh-cn\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: assets_dev/worlds/hesper/behaviors/forgemaster.lua:14
+msgid ""
+"The Forgemaster: \"My columns sing. Every wound you give me, they mend.\" (Break the capacitor columns.)"
+msgstr "锻炉大师：“我的柱子在歌唱。你们给我的每一道伤口，它们都会补好。”（打碎电容柱。）"
+
+#: assets_dev/worlds/hesper/behaviors/hierarch.lua:29
+msgid ""
+"The Hierarch: \"You broke my wards and burned my city. Kneel, and I will make it quick.\""
+msgstr "大祭司长：“你们打破了我的结界，烧毁了我的城市。跪下，我会给你们一个痛快。”"
+
+#: assets_dev/worlds/hesper/behaviors/hive_queen.lua:29
+msgid ""
+"The Hive Queen turns all her eyes on you. The whole hive screams with her."
+msgstr "蜂巢女王把所有的眼睛都转向了你们。整个蜂巢随她一同尖叫。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/behaviors/sin_harvester.lua:5
+msgid ""
+"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
+msgstr "罪孽收割者：“你们身上的每一桩罪孽都熟透了。我的摇篮会把它们缝进我的身体。”（冷蓝色的摇篮可以被打破。）"
+
 #: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
 msgstr "赫斯珀"
@@ -2652,6 +2673,10 @@ msgstr "小鬼熔炉就是灰门营里的那根烟囱，灰门营是克里根陨
 msgid ""
 "This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
 msgstr "这里是蜂巢的最底层。她知道你们要来了。她以前从没有担心过。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:799
+msgid "The gate will not open while something is hunting you."
+msgstr "有东西正在追猎你们，此时传送门不会打开。"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:94
