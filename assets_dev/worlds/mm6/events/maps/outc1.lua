@@ -440,24 +440,24 @@ RegisterEvent(106, "Drink from Fountain", function()
     if not IsPlayerBitSet(PlayerBit(61)) then
         SetPlayerBit(PlayerBit(61))
         AddValue(BaseMight, 5)
-        SetValue(Eradicated, 0)
+        SetValue(Dead, 0)
         evt.StatusText("+5 Might permanent.")
         SetAutonote(424) -- 5 Points of permanent might from the north fountain east of White Cap Temple.
         return
     end
-    SetValue(Eradicated, 0)
+    SetValue(Dead, 0)
 end, "Drink from Fountain")
 
 RegisterEvent(107, "Drink from Fountain", function()
     if not IsPlayerBitSet(PlayerBit(62)) then
         SetPlayerBit(PlayerBit(62))
         AddValue(BaseEndurance, 5)
-        SetValue(Eradicated, 0)
+        SetValue(Dead, 0)
         evt.StatusText("+5 Endurance permanent.")
         SetAutonote(425) -- 5 Points of permanent endurance from the south fountain east of White Cap Temple.
         return
     end
-    SetValue(Eradicated, 0)
+    SetValue(Dead, 0)
 end, "Drink from Fountain")
 
 RegisterEvent(209, nil, function()

@@ -604,6 +604,31 @@ TEST_CASE("inventory item use Deck of Fate applies MMerge month and week reward"
     CHECK_EQ(pMember->permanentBonuses.resistances.body, 4);
 }
 
+TEST_CASE("MM7's Genie Lamp and MM6's Magic Lamp both give the lamp's reward")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+
+    for (uint32_t lampItemId : {1418u, 2103u})
+    {
+        CAPTURE(lampItemId);
+        OpenYAMM::Game::Party party = makeRegressionParty(gameData);
+        OpenYAMM::Game::Character *pMember = party.member(0);
+        REQUIRE(pMember != nullptr);
+        const int might = pMember->permanentBonuses.might;
+        OpenYAMM::Game::InventoryItem lamp = {};
+        lamp.objectDescriptionId = lampItemId;
+
+        // January's first week.
+        const OpenYAMM::Game::InventoryItemUseResult result =
+            OpenYAMM::Game::InventoryItemUseRuntime::useItemOnMember(party, 0, lamp, gameData.itemTable, nullptr);
+        CHECK(result.action == OpenYAMM::Game::InventoryItemUseAction::UseGenieLamp);
+        CHECK(result.handled);
+        CHECK(result.consumed);
+        CHECK_EQ(result.statusText, "+1 Might Permanent");
+        CHECK_EQ(pMember->permanentBonuses.might, might + 1);
+    }
+}
+
 TEST_CASE("inventory item use potions and horseshoe apply the expected effects")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();

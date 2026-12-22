@@ -253,7 +253,7 @@ end, "Chest")
 
 RegisterEvent(101, "Drink from the well", function()
     evt.StatusText("That was not so refreshing")
-    SetValue(PoisonedRed, 0)
+    SetValue(PoisonedYellow, 0)
     if IsAutonoteSet(224) then return end -- Well near the Temple of the Sun in the Murmurwoods is poison!
     SetAutonote(224) -- Well near the Temple of the Sun in the Murmurwoods is poison!
 end, "Drink from the well")

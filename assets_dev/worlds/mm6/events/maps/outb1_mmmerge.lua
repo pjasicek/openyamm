@@ -31,3 +31,15 @@ ReplaceMapEvent(102, "Drink from Well.", function()
     end
     evt.StatusText("Refreshing!")
 end, "Drink from Well.")
+
+-- The party arrives with its back to the temple's door.
+ReplaceMapEvent(90, nil, function()
+    evt.ForPlayer(Players.All)
+
+    if not HasItem(2105) then -- Cloak of Baa
+        evt.StatusText("You are not a follower of Baa.  Begone!")
+        return
+    end
+
+    evt.MoveToMap(2094, -19, 177, 1024, 0, 0, 435, 5, "6t7.blv") -- Superior Temple of Baa
+end)

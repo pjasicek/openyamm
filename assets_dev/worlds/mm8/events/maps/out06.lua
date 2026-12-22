@@ -573,7 +573,7 @@ end)
 RegisterEvent(494, "Rune post", function()
     if IsQBitSet(QBit(281)) then -- Reagant spout area 6
         return
-    elseif IsAtLeast(DisarmTrapSkill, 3) then
+    elseif IsAtLeast(PerceptionSkill, 3) then
         local randomStep = PickRandomOption(494, 4, {5, 7, 9, 11, 13})
         if randomStep == 5 then
             evt.SummonItem(200, 5504, -12224, 96, 1000, 1, true) -- Widowsweep Berries
@@ -595,7 +595,7 @@ end, "Rune post")
 
 RegisterEvent(495, "Rune post", function()
     if IsQBitSet(QBit(279)) then return end -- Reagant spout area 6
-    if not IsAtLeast(DisarmTrapSkill, 5) then return end
+    if not IsAtLeast(PerceptionSkill, 5) then return end
     local randomStep = PickRandomOption(495, 4, {5, 7, 9, 11})
     if randomStep == 5 then
         evt.SummonRandomItem(2, 138, -3136, -4032, 348, 1000, 1, true) -- random item of the Gold Ring's kind
@@ -612,7 +612,7 @@ end, "Rune post")
 RegisterEvent(496, "Rune post", function()
     if IsQBitSet(QBit(280)) then -- Reagant spout area 6
         return
-    elseif IsAtLeast(DisarmTrapSkill, 7) then
+    elseif IsAtLeast(PerceptionSkill, 7) then
         local randomStep = PickRandomOption(496, 4, {5, 7, 9, 11, 13, 15})
         if randomStep == 5 then
             evt.SummonItem(240, -12288, 7744, 988, 1000, 1, true) -- Might Boost

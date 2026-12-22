@@ -221,7 +221,7 @@ end)
 RegisterEvent(176, "Chest", function()
     evt.OpenChest(0)
     SetQBit(QBit(660)) -- Got Lich Jar from Walls of Mist
-    SetAutonote(1) -- Destroyer's Riddles. Riddle One: "Prison." Riddle Two: ? Riddle Three: ? Prison + ? + ?
+    SetValue(DecorVar(23), 1)
 end, "Chest")
 
 RegisterEvent(177, "Chest", function()

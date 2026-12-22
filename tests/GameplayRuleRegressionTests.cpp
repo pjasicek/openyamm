@@ -8702,6 +8702,16 @@ TEST_CASE("interactive decoration rules cover MM6 and MM7 indoor loot decoration
         OpenYAMM::Game::resolveInteractiveDecorationBindingSpec(makeDecoration("7dec01", "trash heap"), "7dec01");
     REQUIRE(mm7TrashSpec.has_value());
     CHECK_EQ(mm7TrashSpec->family, OpenYAMM::Game::InteractiveDecorationFamily::TrashHeap);
+    // A fresh heap rolls armour (281), a weapon (282) or a misc item (283), never the searched heap (284).
+    for (uint32_t seed = 0; seed < 6; ++seed)
+    {
+        CHECK_EQ(
+            OpenYAMM::Game::interactiveDecorationEventId(
+                OpenYAMM::Game::initialInteractiveDecorationState(mm7TrashSpec->family, seed),
+                mm7TrashSpec->baseEventId, mm7TrashSpec->eventCount,
+                mm7TrashSpec->hideWhenCleared, mm7TrashSpec->fixedEvent).value_or(0),
+            281u + seed % 3u);
+    }
     const std::optional<OpenYAMM::Game::InteractiveDecorationBindingSpec> mm7CaskSpec =
         OpenYAMM::Game::resolveInteractiveDecorationBindingSpec(makeDecoration("7dec21", "cask"), "7dec21");
     REQUIRE(mm7CaskSpec.has_value());

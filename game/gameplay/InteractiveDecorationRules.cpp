@@ -582,7 +582,10 @@ uint8_t initialInteractiveDecorationState(InteractiveDecorationFamily family, ui
         case InteractiveDecorationFamily::MightAndMagicSixTrashHeap:
             return 1;
 
+        // Armour, a weapon or a misc item; 3 is a searched heap.
         case InteractiveDecorationFamily::TrashHeap:
+            return static_cast<uint8_t>(seed % 3u);
+
         case InteractiveDecorationFamily::CampFire:
         case InteractiveDecorationFamily::Crystal:
         case InteractiveDecorationFamily::None:

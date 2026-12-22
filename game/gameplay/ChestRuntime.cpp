@@ -945,6 +945,41 @@ bool tryPlaceChestItemAt(
     return true;
 }
 
+void ensureChestItem(
+    GameplayChestViewState &view,
+    uint32_t itemId,
+    uint8_t gridX,
+    uint8_t gridY,
+    const ItemTable *pItemTable)
+{
+    const auto isRequestedItem =
+        [itemId](const GameplayChestItemState &item)
+        {
+            return !item.isGold && (item.itemId == itemId || item.item.objectDescriptionId == itemId);
+        };
+
+    if (itemId == 0 || pItemTable == nullptr
+        || std::any_of(view.items.begin(), view.items.end(), isRequestedItem)
+        || std::any_of(view.hiddenItems.begin(), view.hiddenItems.end(), isRequestedItem))
+    {
+        return;
+    }
+
+    GameplayChestItemState item = {};
+    item.item = ItemGenerator::makeInventoryItem(itemId, *pItemTable, ItemGenerationMode::ChestLoot);
+    item.itemId = item.item.objectDescriptionId;
+    item.quantity = item.item.quantity;
+
+    const ItemDefinition *pDefinition = pItemTable->get(item.itemId);
+    item.width = pDefinition != nullptr ? std::max<uint8_t>(1, pDefinition->inventoryWidth) : 1;
+    item.height = pDefinition != nullptr ? std::max<uint8_t>(1, pDefinition->inventoryHeight) : 1;
+
+    if (!tryPlaceChestItemAt(view, item, gridX, gridY))
+    {
+        view.hiddenItems.push_back(item);
+    }
+}
+
 ChestTrapOpenResult resolveChestTrapOpen(
     const Party &party,
     const MapStatsEntry &map,

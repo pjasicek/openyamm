@@ -39,13 +39,13 @@ end, "The Hive")
 
 RegisterEvent(100, "Drink from Well.", function()
     evt.DamagePlayer(Players.Current, const.Damage.Water, 200)
-    SetValue(Paralyzed, 0)
+    SetValue(PoisonedRed, 0)
     evt.StatusText("Poison!")
 end, "Drink from Well.")
 
 RegisterEvent(101, "Drink from Fountain", function()
     evt.DamagePlayer(Players.Current, const.Damage.Water, 200)
-    SetValue(Paralyzed, 0)
+    SetValue(PoisonedRed, 0)
     evt.StatusText("Poison!")
 end, "Drink from Fountain")
 

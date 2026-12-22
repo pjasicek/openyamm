@@ -759,12 +759,12 @@ RegisterEvent(101, "Drink from Well.", function()
     if not IsPlayerBitSet(PlayerBit(65)) then
         SetPlayerBit(PlayerBit(65))
         AddValue(FireResistance, 5)
-        SetValue(Unconscious, 0)
+        SetValue(DiseasedRed, 0)
         evt.StatusText("+5 Magic resistance permanent.")
         SetAutonote(430) -- 5 Points of permanent magic resistance from the well in the southeast of Blackshire.
         return
     end
-    SetValue(Unconscious, 0)
+    SetValue(DiseasedRed, 0)
 end, "Drink from Well.")
 
 RegisterEvent(102, "Drink from Fountain", function()
@@ -772,23 +772,23 @@ RegisterEvent(102, "Drink from Fountain", function()
         SetPlayerBit(PlayerBit(66))
         AddValue(BaseIntellect, 5)
         AddValue(BasePersonality, 5)
-        SetValue(Unconscious, 0)
+        SetValue(DiseasedRed, 0)
         evt.StatusText("+5 Intellect and Personality permanent.")
         SetAutonote(431) -- 5 Points of permanent intellect and personality from the fountain north of the Temple of the Snake.
         return
     end
-    SetValue(Unconscious, 0)
+    SetValue(DiseasedRed, 0)
 end, "Drink from Fountain")
 
 RegisterEvent(103, "Drink from Fountain", function()
     if not IsAtLeast(WaterResistanceBonus, 30) then
         SetValue(WaterResistanceBonus, 30)
-        SetValue(MajorCondition, 0)
+        SetValue(Stoned, 0)
         evt.StatusText("+30 Magic resistance temporary.")
         SetAutonote(432) -- 30 Points of temporary magic resistance from the fountain in the south side of Blackshire.
         return
     end
-    SetValue(MajorCondition, 0)
+    SetValue(Stoned, 0)
 end, "Drink from Fountain")
 
 RegisterEvent(104, "Drink from Fountain", function()

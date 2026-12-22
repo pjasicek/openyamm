@@ -358,7 +358,7 @@ end)
 RegisterEvent(494, "Cactus", function()
     if IsQBitSet(QBit(278)) then -- Reagant spout area 4
         return
-    elseif IsAtLeast(DisarmTrapSkill, 3) then
+    elseif IsAtLeast(PerceptionSkill, 3) then
         local randomStep = PickRandomOption(494, 4, {5, 7, 9, 11, 13})
         if randomStep == 5 then
             evt.SummonItem(200, -7616, -4160, 504, 1000, 1, true) -- Widowsweep Berries
@@ -380,7 +380,7 @@ end, "Cactus")
 
 RegisterEvent(495, "Rock", function()
     if IsQBitSet(QBit(277)) then return end -- Reagant spout area 4
-    if not IsAtLeast(DisarmTrapSkill, 5) then return end
+    if not IsAtLeast(PerceptionSkill, 5) then return end
     local randomStep = PickRandomOption(495, 4, {5, 7, 9, 11})
     if randomStep == 5 then
         evt.SummonRandomItem(2, 138, 1728, -3776, 1008, 1000, 1, true) -- random item of the Gold Ring's kind

@@ -64,8 +64,15 @@ private:
     std::unordered_map<uint32_t, TrainerPlace> m_places;
 };
 
-// teacher_ledger.yml: what a continent's Ledger of Teachers costs in its taverns and what the innkeeper says.
-// {continent} and {price} are filled in.
+// A lesson an NPC gives only once a script hands it the topic (the end of a quest).
+struct QuestTeacher
+{
+    uint32_t npcId = 0;
+    uint32_t topicId = 0;
+};
+
+// teacher_ledger.yml: what a continent's Ledger of Teachers costs in its taverns and what the innkeeper says
+// ({continent} and {price} are filled in), and the teachers who teach only after a quest.
 struct TeacherLedgerSettings
 {
     int price = 2000;
@@ -74,6 +81,7 @@ struct TeacherLedgerSettings
     std::string buy = "Buy the ledger: {price} gold";
     std::string bought;
     std::string tooPoor;
+    std::vector<QuestTeacher> questTeachers;
 
     bool loadFromYaml(const std::string &text, std::string &errorMessage);
     // The text with {continent} and {price} filled in.
@@ -104,6 +112,8 @@ struct TrainerEntry
     std::optional<uint32_t> autonoteId;
     // Another house the NPC also teaches in (MAW's moved teachers, npc_extra_houses.yml).
     bool extraHouse = false;
+    // Does not teach this yet, only after a quest (TrainerDirectory::afterQuestTeachers).
+    bool afterQuest = false;
     // The map whose script enters the house (lower case), and where the journal map marks it.
     std::string mapFileName;
     std::optional<TrainerPlace> place;
@@ -169,6 +179,7 @@ struct TrainerDirectorySource
 
     std::vector<Npc> npcs;
     std::vector<TrainerEntry> actorTeachers;
+    std::vector<QuestTeacher> questTeachers;
     // Every teacher topic, taught by anyone or not, by topic id.
     std::unordered_map<uint32_t, Topic> topics;
     // The ruleset's moved teachers: the houses where an NPC also teaches (MAW's npc_extra_houses.yml).
@@ -248,6 +259,10 @@ public:
     const std::array<std::vector<TrainerEntry>, 3> *find(const std::string &canonicalSkill) const;
     // Every place, by skill.
     const std::unordered_map<std::string, std::array<std::vector<TrainerEntry>, 3>> &skills() const;
+    // The declared quest teachers (teacher_ledger.yml) who live somewhere and do not teach the lesson yet; once a
+    // script gives the NPC the topic it is in skills() instead. Kept apart so that trainer hints and notes name only
+    // those who teach now.
+    const std::vector<TrainerEntry> &afterQuestTeachers() const;
     // This directory with the party's scripted topic slots and houses; itself when the party changed none. The one
     // built is kept, and the reference good, until a call for another NPC state.
     const TrainerDirectory &forParty(const Party &party) const;
@@ -275,6 +290,7 @@ private:
 
     std::shared_ptr<const TrainerDirectorySource> m_pSource;
     std::unordered_map<std::string, std::array<std::vector<TrainerEntry>, 3>> m_skills;
+    std::vector<TrainerEntry> m_afterQuestTeachers;
     TrainerLinks m_links;
     TeacherLedgerSettings m_ledger;
     // forParty's last directory and the NPC state it was built for.

@@ -4,6 +4,7 @@
 #include "engine/AssetScaleTier.h"
 #include "game/data/GameDataLoader.h"
 #include "game/gameplay/HouseInteraction.h"
+#include "game/gameplay/MasteryTeacherDialog.h"
 #include "game/gameplay/MercenaryRecruitmentRuntime.h"
 #include "game/ui/GameplayMinimapTransform.h"
 #include "game/tables/JournalAutonoteTable.h"
@@ -15,6 +16,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <set>
@@ -244,6 +246,42 @@ TEST_CASE("the trainer directory follows the party's scripted topics and houses"
     CHECK((*moved.find("Bow"))[1].empty());
 }
 
+TEST_CASE("a teacher who teaches after a quest is listed apart until a script gives the topic")
+{
+    TrainerDirectorySource source = syntheticSource();
+    // Ed gets Grand Master Sword at the end of a quest; Ann teaches Expert Bow already; Fay lives nowhere yet.
+    source.npcs.push_back({6, "Fay", 0, {0}});
+    source.questTeachers = {{5, 13}, {1, 10}, {6, 11}};
+    source.autonotes[uint64_t(13) << 32 | 5] = 504;
+    const TrainerDirectory directory = TrainerDirectory::build(source);
+    CHECK((*directory.find("Sword"))[2].empty());
+    REQUIRE_EQ(names(directory.afterQuestTeachers()), "Ed@102");
+    const TrainerEntry &ed = directory.afterQuestTeachers().front();
+    CHECK(ed.afterQuest);
+    CHECK_EQ(ed.skill, "Sword");
+    CHECK(ed.mastery == SkillMastery::Grandmaster);
+    CHECK_FALSE(findEntry(directory, "Bow", 0, 1, 101)->afterQuest);
+    // The ledger names him, but gives no note of a lesson he does not teach yet.
+    CHECK(directory.continentAutonotes(3).empty());
+    Party party;
+    CHECK_FALSE(trainerKnown(ed, party));
+    party.addTeacherLedger(3);
+    CHECK(trainerKnown(ed, party));
+
+    // A home makes Fay's coming lesson known; one gone for good will never teach.
+    party.campaign().setNpcHouseOverride(6, 101);
+    CHECK_EQ(names(directory.forParty(party).afterQuestTeachers()), "Ed@102,Fay@101");
+    party.campaign().setNpcUnavailable(6, true);
+    CHECK_EQ(names(directory.forParty(party).afterQuestTeachers()), "Ed@102");
+
+    // The quest done: an ordinary teacher, once.
+    party.campaign().setNpcTopicOverride(5, 0, 13);
+    const TrainerDirectory &taught = directory.forParty(party);
+    CHECK(taught.afterQuestTeachers().empty());
+    CHECK_EQ(names((*taught.find("Sword"))[2]), "Ed@102");
+    CHECK_FALSE((*taught.find("Sword"))[2].front().afterQuest);
+}
+
 TEST_CASE("a trainer is known by its note, its map pin or the continent's ledger")
 {
     const TrainerDirectory directory = TrainerDirectory::build(syntheticSource());
@@ -320,6 +358,126 @@ TEST_CASE("the Ledger of Teachers takes its price and names the continent's teac
     restored.restoreSnapshot(party.snapshot());
     CHECK(restored.hasTeacherLedger(1));
     CHECK_FALSE(restored.hasTeacherLedger(2));
+}
+
+TEST_CASE("teacher_ledger.yml declares every lesson the event scripts give an NPC after a quest")
+{
+    REQUIRE_MESSAGE(OpenYAMM::Tests::regressionGameDataLoaded(), OpenYAMM::Tests::regressionGameDataFailure());
+    const OpenYAMM::Tests::RegressionGameData &data = OpenYAMM::Tests::regressionGameData();
+    TeacherLedgerSettings ledger;
+    std::string error;
+    REQUIRE_MESSAGE(
+        ledger.loadFromYaml(readSourceFile("assets_dev/engine/data_tables/teacher_ledger.yml"), error), error);
+    std::set<std::pair<uint32_t, uint32_t>> declared;
+
+    for (const QuestTeacher &teacher : ledger.questTeachers)
+    {
+        CHECK_MESSAGE(declared.emplace(teacher.npcId, teacher.topicId).second, teacher.npcId);
+    }
+
+    const std::vector<NpcEntry> npcs = data.npcDialogTable.entries();
+    std::set<std::pair<uint32_t, uint32_t>> given;
+    const auto add = [&](uint32_t npcId, uint32_t topicId)
+    {
+        const bool atStart = std::any_of(npcs.begin(), npcs.end(),
+            [npcId, topicId](const NpcEntry &npc)
+            {
+                return npc.id == npcId
+                    && std::find(npc.topicIds.begin(), npc.topicIds.end(), topicId) != npc.topicIds.end();
+            });
+
+        if (!atStart && isMasteryTeacherTopic(topicId, &data.mergedTeacherTopicTable))
+        {
+            given.emplace(npcId, topicId);
+        }
+    };
+    const std::filesystem::path assets = std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev";
+    std::vector<std::filesystem::path> roots = {
+        assets / "engine/events", assets / "engine/layers", assets / "engine/rulesets"};
+
+    for (const std::filesystem::directory_entry &world : std::filesystem::directory_iterator(assets / "worlds"))
+    {
+        roots.push_back(world.path() / "events");
+    }
+
+    size_t scripts = 0;
+
+    for (const std::filesystem::path &root : roots)
+    {
+        if (!std::filesystem::is_directory(root))
+        {
+            continue;
+        }
+
+        for (const std::filesystem::directory_entry &file : std::filesystem::recursive_directory_iterator(root))
+        {
+            if (file.path().extension() != ".lua")
+            {
+                continue;
+            }
+
+            ++scripts;
+            std::ifstream script(file.path());
+
+            for (std::string line; std::getline(script, line);)
+            {
+                unsigned npcId = 0;
+                unsigned slot = 0;
+                unsigned topicId = 0;
+                unsigned qbit = 0;
+                const size_t call = line.find("SetNPCTopic(");
+
+                if (call != std::string::npos
+                    && std::sscanf(line.c_str() + call, "SetNPCTopic(%u, %u, %u", &npcId, &slot, &topicId) == 3)
+                {
+                    add(npcId, topicId);
+                }
+                // MMMerge's Enroth lessons (Global_mm6_mmmerge.lua): only those waiting for a QBit come later.
+                else if (std::sscanf(line.c_str(), " {npc = %u, slot = %u, topic = %u, qbit = %u",
+                             &npcId, &slot, &topicId, &qbit) == 4)
+                {
+                    add(npcId, topicId);
+                }
+            }
+        }
+    }
+
+    CHECK_GT(scripts, 100u);
+    CHECK(given.contains(std::pair<uint32_t, uint32_t>(817, 1520)));
+
+    for (const std::pair<uint32_t, uint32_t> &lesson : given)
+    {
+        CHECK_MESSAGE(declared.contains(lesson), "not declared: npc ", lesson.first, " topic ", lesson.second);
+    }
+
+    for (const std::pair<uint32_t, uint32_t> &lesson : declared)
+    {
+        CHECK_MESSAGE(given.contains(lesson), "no script gives: npc ", lesson.first, " topic ", lesson.second);
+    }
+
+    // Avinril Smythers, at home in Enroth from the start, for Master and Grand Master Axe; MM7's advisers only once
+    // the party has served their side.
+    const TrainerDirectory directory = TrainerDirectory::build(data.npcDialogTable, data.mergedTeacherTopicTable,
+        data.mergedTeacherAutonoteTable, data.houseTable, data.mapStats, {}, ledger);
+    CHECK_EQ(names(directory.afterQuestTeachers()), "Avinril Smythers@270,Avinril Smythers@270");
+    CHECK(directory.afterQuestTeachers().front().continent == 3u);
+    Party party;
+    party.campaign().setNpcHouseOverride(419, 1062);
+    CHECK_EQ(names(directory.forParty(party).afterQuestTeachers()),
+        "Avinril Smythers@270,Avinril Smythers@270,Resurectra@1062");
+
+    // The end of the quest gives both Axe lessons: listed once each, no longer apart.
+    party.campaign().setNpcTopicOverride(817, 0, 1520);
+    party.campaign().setNpcTopicOverride(817, 3, 311);
+    const TrainerDirectory &after = directory.forParty(party);
+    CHECK_EQ(names(after.afterQuestTeachers()), "Resurectra@1062");
+
+    for (size_t mastery : {size_t(1), size_t(2)})
+    {
+        const std::vector<TrainerEntry> &axe = (*after.find("Axe"))[mastery];
+        CHECK_EQ(std::count_if(axe.begin(), axe.end(),
+            [](const TrainerEntry &entry) { return entry.npcId == 817 && !entry.afterQuest; }), 1);
+    }
 }
 
 TEST_CASE("MAW trainer hints name only the teachers the party knows")

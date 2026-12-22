@@ -465,11 +465,11 @@ RegisterEvent(62, "Pantry", function()
         return
     elseif randomStep == 7 then
         evt.StatusText("Bad Food!")
-        SetValue(PoisonedYellow, 1)
+        SetValue(PoisonedGreen, 1)
         return
     elseif randomStep == 10 then
         evt.StatusText("Hic!")
-        SetValue(PoisonedGreen, 1)
+        SetValue(Drunk, 1)
         return
     elseif randomStep == 13 then
         AddValue(InventoryItem(220), 220) -- Potion Bottle
@@ -525,13 +525,13 @@ end, "Desk")
 
 RegisterEvent(67, nil, function()
     evt.ForPlayer(Players.All)
-    AddValue(Insane, 10)
+    AddValue(Afraid, 10)
 end)
 
 RegisterEvent(68, nil, function()
     evt.ForPlayer(Players.All)
-    if IsAtLeast(Insane, 10) then
-        SubtractValue(Insane, 10)
+    if IsAtLeast(Afraid, 10) then
+        SubtractValue(Afraid, 10)
     end
 end)
 

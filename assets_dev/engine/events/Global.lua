@@ -4150,20 +4150,20 @@ end)
 RegisterGlobalEvent(281, "Trash Heap", function()
     local randomStep = PickRandomOption(281, 1, {1, 6, 11})
     if randomStep == 1 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(1, ItemType.Armor_)
     elseif randomStep == 6 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Nothing Here")
         end
         evt.GiveItem(2, ItemType.Armor_)
     elseif randomStep == 11 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedRed, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedYellow, 0)
             evt.StatusText("Poisoned!")
         end
         evt.GiveItem(3, ItemType.Armor_)
@@ -4174,20 +4174,20 @@ end)
 RegisterGlobalEvent(282, "Trash Heap", function()
     local randomStep = PickRandomOption(282, 1, {1, 6, 11})
     if randomStep == 1 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(1, ItemType.Weapon_)
     elseif randomStep == 6 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Nothing Here")
         end
         evt.GiveItem(2, ItemType.Weapon_)
     elseif randomStep == 11 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedRed, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedYellow, 0)
             evt.StatusText("Poisoned!")
         end
         evt.GiveItem(3, ItemType.Weapon_)
@@ -4198,20 +4198,20 @@ end)
 RegisterGlobalEvent(283, "Trash Heap", function()
     local randomStep = PickRandomOption(283, 1, {1, 6, 11})
     if randomStep == 1 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(1, ItemType.Misc)
     elseif randomStep == 6 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Nothing Here")
         end
         evt.GiveItem(2, ItemType.Misc)
     elseif randomStep == 11 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedRed, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedYellow, 0)
             evt.StatusText("Poisoned!")
         end
         evt.GiveItem(3, ItemType.Misc)
@@ -4222,8 +4222,8 @@ end)
 RegisterGlobalEvent(284, "Trash Heap", function()
     local randomStep = PickRandomOption(284, 1, {1, 5})
     if randomStep == 1 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
             return
         end
@@ -4281,10 +4281,10 @@ RegisterGlobalEvent(289, "Cask", function()
     if randomStep == 1 then
         local randomStep = PickRandomOption(289, 2, {2, 2, 2, 5, 5, 5})
         if randomStep == 2 then
-            SetValue(PoisonedYellow, 0)
+            SetValue(PoisonedGreen, 0)
             evt.StatusText("Poisoned!")
         elseif randomStep == 5 then
-            SetValue(PoisonedGreen, 0)
+            SetValue(Drunk, 0)
             evt.StatusText("Drunk!")
         end
     elseif randomStep == 8 then
@@ -6295,8 +6295,8 @@ RegisterGlobalEvent(597, "Arcomage Tournament", function()
 end)
 
 RegisterGlobalEvent(598, "Rock Spire", function()
-    if not IsAtLeast(DisarmTrapSkill, 1) then
-        SetValue(DiseasedYellow, 0)
+    if not IsAtLeast(PerceptionSkill, 1) then
+        SetValue(DiseasedGreen, 0)
         evt.StatusText("You say you will find me the cheeses I desire, but here you are returned, empty-handed! Do not waste my precious time! Bring me cheese--Frelandeau, Eldenbrie and Dunduck! Do not return until you have them!")
         return
     end
@@ -9588,7 +9588,7 @@ RegisterGlobalEvent(876, nil, function()
     evt.SetNPCTopic(408, 1, 0) -- Queen Catherine topic 1 cleared
     for _, player in ipairs(PartyMembers()) do
         evt.ForPlayer(player)
-        SetValue(Eradicated, 1)
+        SetValue(Dead, 1)
     end
 end)
 RegisterCanShowTopic(876, function()
@@ -9677,7 +9677,7 @@ RegisterGlobalEvent(879, nil, function()
     evt.SetNPCTopic(408, 3, 0) -- Queen Catherine topic 3 cleared
     for _, player in ipairs(PartyMembers()) do
         evt.ForPlayer(player)
-        SetValue(Eradicated, 1)
+        SetValue(Dead, 1)
     end
 end)
 RegisterCanShowTopic(879, function()
@@ -9794,7 +9794,7 @@ RegisterGlobalEvent(883, nil, function()
     evt.SetNPCTopic(409, 1, 0) -- ElfKing topic 1 cleared
     for _, player in ipairs(PartyMembers()) do
         evt.ForPlayer(player)
-        SetValue(Eradicated, 1)
+        SetValue(Dead, 1)
     end
 end)
 RegisterCanShowTopic(883, function()
@@ -9881,7 +9881,7 @@ RegisterGlobalEvent(886, nil, function()
     evt.SetNPCTopic(409, 3, 0) -- ElfKing topic 3 cleared
     for _, player in ipairs(PartyMembers()) do
         evt.ForPlayer(player)
-        SetValue(Eradicated, 1)
+        SetValue(Dead, 1)
     end
 end)
 RegisterCanShowTopic(886, function()
@@ -11476,20 +11476,20 @@ end)
 RegisterGlobalEvent(1146, nil, function()
     local randomStep = PickRandomOption(1146, 1, {1, 6, 11})
     if randomStep == 1 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(1, ItemType.Armor_)
     elseif randomStep == 6 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(2, ItemType.Armor_)
     elseif randomStep == 11 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedRed, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedYellow, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(3, ItemType.Armor_)
@@ -11500,20 +11500,20 @@ end)
 RegisterGlobalEvent(1147, nil, function()
     local randomStep = PickRandomOption(1147, 1, {1, 6, 11})
     if randomStep == 1 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(1, ItemType.Weapon_)
     elseif randomStep == 6 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(2, ItemType.Weapon_)
     elseif randomStep == 11 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedRed, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedYellow, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(3, ItemType.Weapon_)
@@ -11524,20 +11524,20 @@ end)
 RegisterGlobalEvent(1148, nil, function()
     local randomStep = PickRandomOption(1148, 1, {1, 6, 11})
     if randomStep == 1 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(1, ItemType.Misc)
     elseif randomStep == 6 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(2, ItemType.Misc)
     elseif randomStep == 11 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedRed, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedYellow, 0)
             evt.StatusText("Diseased!")
         end
         evt.GiveItem(3, ItemType.Misc)
@@ -11548,8 +11548,8 @@ end)
 RegisterGlobalEvent(1161, nil, function()
     local randomStep = PickRandomOption(1161, 1, {1, 5})
     if randomStep == 1 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Diseased!")
             return
         end
@@ -11561,7 +11561,7 @@ end)
 
 RegisterGlobalEvent(1162, nil, function()
     AddValue(Food, 2)
-    if not IsAtLeast(DisarmTrapSkill, 1) then
+    if not IsAtLeast(PerceptionSkill, 1) then
         evt.ChangeEvent(0)
         return
     end
@@ -11571,7 +11571,7 @@ end)
 
 RegisterGlobalEvent(1163, nil, function()
     AddValue(Food, 1)
-    if not IsAtLeast(DisarmTrapSkill, 1) then
+    if not IsAtLeast(PerceptionSkill, 1) then
         evt.ChangeEvent(0)
         return
     end
@@ -11593,10 +11593,10 @@ RegisterGlobalEvent(1166, nil, function()
     if randomStep == 1 then
         local randomStep = PickRandomOption(1166, 2, {2, 2, 2, 5, 5, 5})
         if randomStep == 2 then
-            SetValue(PoisonedYellow, 0)
+            SetValue(PoisonedGreen, 0)
             evt.StatusText("Poisoned!")
         elseif randomStep == 5 then
-            SetValue(PoisonedGreen, 0)
+            SetValue(Drunk, 0)
             evt.StatusText("Drunk!")
         end
     elseif randomStep == 8 then
@@ -16598,8 +16598,8 @@ end)
 RegisterGlobalEvent(1748, nil, function()
     local randomStep = PickRandomOption(1748, 1, {1, 5})
     if randomStep == 1 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
             evt.StatusText("Disease!")
             return
         end
@@ -16612,18 +16612,18 @@ end)
 RegisterGlobalEvent(1749, nil, function()
     local randomStep = PickRandomOption(1749, 1, {1, 5, 9})
     if randomStep == 1 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedYellow, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedGreen, 0)
         end
         evt.GiveItem(1, 24)
     elseif randomStep == 5 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(DiseasedRed, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedYellow, 0)
         end
         evt.GiveItem(2, 24)
     elseif randomStep == 9 then
-        if not IsAtLeast(DisarmTrapSkill, 1) then
-            SetValue(Unconscious, 0)
+        if not IsAtLeast(PerceptionSkill, 1) then
+            SetValue(DiseasedRed, 0)
         end
         evt.GiveItem(3, 24)
     end
@@ -16635,8 +16635,8 @@ RegisterGlobalEvent(1750, nil, function()
 end)
 
 RegisterGlobalEvent(1751, nil, function()
-    if not IsAtLeast(DisarmTrapSkill, 5) then
-        SetValue(Afraid, 0)
+    if not IsAtLeast(PerceptionSkill, 5) then
+        SetValue(Weak, 0)
         evt.StatusText("Search Failed!")
         return
     end
@@ -16645,8 +16645,8 @@ RegisterGlobalEvent(1751, nil, function()
 end)
 
 RegisterGlobalEvent(1752, nil, function()
-    if not IsAtLeast(DisarmTrapSkill, 6) then
-        SetValue(Asleep, 0)
+    if not IsAtLeast(PerceptionSkill, 6) then
+        SetValue(Cursed, 0)
         evt.StatusText("Search Failed!")
         return
     end
@@ -16655,8 +16655,8 @@ RegisterGlobalEvent(1752, nil, function()
 end)
 
 RegisterGlobalEvent(1753, nil, function()
-    if not IsAtLeast(DisarmTrapSkill, 7) then
-        SetValue(DiseasedGreen, 0)
+    if not IsAtLeast(PerceptionSkill, 7) then
+        SetValue(Insane, 0)
         evt.StatusText("Search Failed!")
         return
     end
@@ -16665,8 +16665,8 @@ RegisterGlobalEvent(1753, nil, function()
 end)
 
 RegisterGlobalEvent(1754, nil, function()
-    if not IsAtLeast(DisarmTrapSkill, 8) then
-        SetValue(Eradicated, 0)
+    if not IsAtLeast(PerceptionSkill, 8) then
+        SetValue(Dead, 0)
         evt.StatusText("Search Failed!")
         return
     end
@@ -16698,70 +16698,70 @@ RegisterGlobalEvent(1759, nil, function()
 end)
 
 RegisterGlobalEvent(1760, nil, function()
-    if IsAtLeast(DisarmTrapSkill, 10) then
+    if IsAtLeast(PerceptionSkill, 10) then
         AddValue(InventoryItem(2056), 2056) -- Diamond
         evt.ChangeEvent(0)
     end
 end)
 
 RegisterGlobalEvent(1761, nil, function()
-    if IsAtLeast(DisarmTrapSkill, 10) then
+    if IsAtLeast(PerceptionSkill, 10) then
         AddValue(InventoryItem(2057), 2057) -- Moonstone
         evt.ChangeEvent(0)
     end
 end)
 
 RegisterGlobalEvent(1762, nil, function()
-    if IsAtLeast(DisarmTrapSkill, 10) then
+    if IsAtLeast(PerceptionSkill, 10) then
         AddValue(InventoryItem(2058), 2058) -- Topaz
         evt.ChangeEvent(0)
     end
 end)
 
 RegisterGlobalEvent(1763, nil, function()
-    if IsAtLeast(DisarmTrapSkill, 10) then
+    if IsAtLeast(PerceptionSkill, 10) then
         AddValue(InventoryItem(2059), 2059) -- Ruby
         evt.ChangeEvent(0)
     end
 end)
 
 RegisterGlobalEvent(1764, nil, function()
-    if IsAtLeast(DisarmTrapSkill, 10) then
+    if IsAtLeast(PerceptionSkill, 10) then
         AddValue(InventoryItem(2060), 2060) -- Amethyst
         evt.ChangeEvent(0)
     end
 end)
 
 RegisterGlobalEvent(1765, nil, function()
-    if IsAtLeast(DisarmTrapSkill, 10) then
+    if IsAtLeast(PerceptionSkill, 10) then
         AddValue(InventoryItem(2061), 2061) -- Emerald
         evt.ChangeEvent(0)
     end
 end)
 
 RegisterGlobalEvent(1766, nil, function()
-    if IsAtLeast(DisarmTrapSkill, 10) then
+    if IsAtLeast(PerceptionSkill, 10) then
         AddValue(InventoryItem(2062), 2062) -- Purple Topaz
         evt.ChangeEvent(0)
     end
 end)
 
 RegisterGlobalEvent(1767, nil, function()
-    if IsAtLeast(DisarmTrapSkill, 10) then
+    if IsAtLeast(PerceptionSkill, 10) then
         AddValue(InventoryItem(2063), 2063) -- Sunstone
         evt.ChangeEvent(0)
     end
 end)
 
 RegisterGlobalEvent(1768, nil, function()
-    if IsAtLeast(DisarmTrapSkill, 10) then
+    if IsAtLeast(PerceptionSkill, 10) then
         AddValue(InventoryItem(2064), 2064) -- Emerald
         evt.ChangeEvent(0)
     end
 end)
 
 RegisterGlobalEvent(1769, nil, function()
-    if IsAtLeast(DisarmTrapSkill, 10) then
+    if IsAtLeast(PerceptionSkill, 10) then
         AddValue(InventoryItem(2065), 2065) -- Sapphire
         evt.ChangeEvent(0)
     end

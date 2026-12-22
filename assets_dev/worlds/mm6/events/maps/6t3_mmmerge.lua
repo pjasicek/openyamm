@@ -10,3 +10,13 @@ ReplaceMapEvent(30, nil, function()
     AddFollowerNpc(940)
     evt.SpeakNPC(940)
 end)
+
+-- The spear has its own map variable: MapVar(2) counts the two levers that open door 16.
+ReplaceMapEvent(55, nil, function()
+    if IsAtLeast(MapVar(3), 1) then
+        return
+    end
+
+    SetValue(MapVar(3), 1)
+    evt.GiveItem(5, 26) -- a spear
+end)

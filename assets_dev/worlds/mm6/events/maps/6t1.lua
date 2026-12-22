@@ -322,9 +322,9 @@ end, "Sign")
 
 RegisterEvent(26, nil, function()
     evt.ForPlayer(Players.All)
-    if IsAtLeast(ThieverySkill, 1) then
+    if IsAtLeast(PerceptionSkill, 1) then
         return
-    elseif IsAtLeast(Asleep, 1) then
+    elseif IsAtLeast(Cursed, 1) then
         return
     else
         evt.CastSpell(63, 10, 1, 0, 0, 0, 0, 0, 0) -- Mass Fear

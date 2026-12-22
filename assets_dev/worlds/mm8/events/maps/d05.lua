@@ -979,7 +979,7 @@ end, "Chest")
 
 RegisterEvent(101, nil, function()
     evt.ForPlayer(Players.All)
-    SetValue(Eradicated, 0)
+    SetValue(Dead, 0)
 end)
 
 RegisterEvent(102, "Button", function()

@@ -162,6 +162,12 @@ bool TeacherLedgerSettings::loadFromYaml(const std::string &text, std::string &e
         buy = root["buy"].as<std::string>(buy);
         bought = root["bought"].as<std::string>(bought);
         tooPoor = root["too_poor"].as<std::string>(tooPoor);
+        questTeachers.clear();
+
+        for (const YAML::Node &teacher : root["quest_teachers"])
+        {
+            questTeachers.push_back({teacher["npc"].as<uint32_t>(), teacher["topic"].as<uint32_t>()});
+        }
     }
     catch (const std::exception &exception)
     {
@@ -425,15 +431,35 @@ TrainerDirectory TrainerDirectory::buildFrom(
             }
         }
 
-        std::vector<std::pair<uint32_t, const TrainerDirectorySource::Topic *>> taught;
+        struct Lesson
+        {
+            uint32_t topicId = 0;
+            const TrainerDirectorySource::Topic *pTopic = nullptr;
+            bool afterQuest = false;
+        };
 
-        for (uint32_t topicId : topicIds)
+        std::vector<Lesson> taught;
+        const auto addLesson = [&source, &taught](uint32_t topicId, bool afterQuest)
         {
             const auto topic = source.topics.find(topicId);
 
             if (topic != source.topics.end() && teachableMastery(topic->second.mastery))
             {
-                taught.emplace_back(topicId, &topic->second);
+                taught.push_back({topicId, &topic->second, afterQuest});
+            }
+        };
+
+        for (uint32_t topicId : topicIds)
+        {
+            addLesson(topicId, false);
+        }
+
+        // After the current lessons: `listed` then drops one the NPC teaches already.
+        for (const QuestTeacher &teacher : source.questTeachers)
+        {
+            if (teacher.npcId == npc.id)
+            {
+                addLesson(teacher.topicId, true);
             }
         }
 
@@ -479,7 +505,7 @@ TrainerDirectory TrainerDirectory::buildFrom(
                 continue;
             }
 
-            for (const auto &[topicId, pTopic] : taught)
+            for (const auto &[topicId, pTopic, afterQuest] : taught)
             {
                 const size_t slot = teacherSlot(pTopic->mastery);
 
@@ -498,6 +524,7 @@ TrainerDirectory TrainerDirectory::buildFrom(
                 entry.requiredGold = pTopic->requiredGold;
                 entry.requiredSkill = pTopic->requiredSkill;
                 entry.extraHouse = extraHouse;
+                entry.afterQuest = afterQuest;
 
                 if (const auto note = source.autonotes.find(autonoteKey(topicId, npc.id));
                     note != source.autonotes.end())
@@ -505,7 +532,9 @@ TrainerDirectory TrainerDirectory::buildFrom(
                     entry.autonoteId = note->second;
                 }
 
-                directory.m_skills[pTopic->skill][slot].push_back(std::move(entry));
+                std::vector<TrainerEntry> &entries =
+                    afterQuest ? directory.m_afterQuestTeachers : directory.m_skills[pTopic->skill][slot];
+                entries.push_back(std::move(entry));
             }
         }
     }
@@ -530,6 +559,7 @@ TrainerDirectory TrainerDirectory::build(
 {
     TrainerDirectorySource source;
     source.continents = std::move(continents);
+    source.questTeachers = ledger.questTeachers;
     const auto addTopic = [&](uint32_t topicId)
     {
         if (source.topics.contains(topicId))
@@ -649,6 +679,11 @@ const std::array<std::vector<TrainerEntry>, 3> *TrainerDirectory::find(const std
 const std::unordered_map<std::string, std::array<std::vector<TrainerEntry>, 3>> &TrainerDirectory::skills() const
 {
     return m_skills;
+}
+
+const std::vector<TrainerEntry> &TrainerDirectory::afterQuestTeachers() const
+{
+    return m_afterQuestTeachers;
 }
 
 const TrainerDirectory &TrainerDirectory::forParty(const Party &party) const

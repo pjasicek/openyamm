@@ -802,20 +802,20 @@ RegisterEvent(223, "Drink from the Well", function()
 end, "Drink from the Well")
 
 RegisterEvent(227, "Drink from the Fountain", function()
-    if not IsAtLeast(PoisonedYellow, 0) then
-        if IsAtLeast(PoisonedRed, 0) then
+    if not IsAtLeast(PoisonedGreen, 0) then
+        if IsAtLeast(PoisonedYellow, 0) then
             evt.StatusText("You probably shouldn't do that.")
             return
-        elseif IsAtLeast(Paralyzed, 0) then
+        elseif IsAtLeast(PoisonedRed, 0) then
             evt.StatusText("You probably shouldn't do that.")
         else
             local randomStep = PickRandomOption(227, 4, {5, 7, 9})
             if randomStep == 5 then
-                SetValue(PoisonedYellow, 0)
+                SetValue(PoisonedGreen, 0)
             elseif randomStep == 7 then
-                SetValue(PoisonedRed, 0)
+                SetValue(PoisonedYellow, 0)
             elseif randomStep == 9 then
-                SetValue(Paralyzed, 0)
+                SetValue(PoisonedRed, 0)
             end
             evt.StatusText("Maybe that wasn't such a good idea.")
         end

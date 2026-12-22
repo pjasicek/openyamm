@@ -414,8 +414,8 @@ RegisterEvent(205, "Drink from the Well", function()
 end, "Drink from the Well")
 
 RegisterEvent(206, "Drink from the Well", function()
-    if not IsAtLeast(PoisonedGreen, 0) then
-        SetValue(PoisonedGreen, 0)
+    if not IsAtLeast(Drunk, 0) then
+        SetValue(Drunk, 0)
         evt.StatusText("You Feel Great!!")
         return
     end

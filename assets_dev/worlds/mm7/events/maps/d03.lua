@@ -532,14 +532,14 @@ RegisterEvent(454, nil, function()
     if not IsAtLeast(FireResistanceBonus, 50) then
         if not IsAtLeast(FireResistance, 50) then
             evt.ForPlayer(Players.All)
-            SetValue(Eradicated, 0)
+            SetValue(Dead, 0)
             return
         end
     end
     local randomStep = PickRandomOption(454, 6, {6, 8})
     if randomStep == 6 then
         evt.ForPlayer(Players.All)
-        SetValue(Eradicated, 0)
+        SetValue(Dead, 0)
     end
 end)
 

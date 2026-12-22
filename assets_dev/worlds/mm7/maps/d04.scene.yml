@@ -618,7 +618,7 @@ initial_state:
       sector_id: 10
       current_action_animation: 0
       carried_item_id: 0
-      group: 51
+      group: 56
       ally: 0
       unique_name_index: 111
     - actor_index: 8

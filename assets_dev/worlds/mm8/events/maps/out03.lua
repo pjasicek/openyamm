@@ -699,7 +699,7 @@ end, "Ogre Raiding Fort")
 
 RegisterEvent(495, "Pine tree", function()
     if IsQBitSet(QBit(276)) then return end -- Reagant spout area 3
-    if not IsAtLeast(DisarmTrapSkill, 5) then return end
+    if not IsAtLeast(PerceptionSkill, 5) then return end
     local randomStep = PickRandomOption(495, 4, {5, 7, 9, 11})
     if randomStep == 5 then
         evt.SummonRandomItem(2, 138, 14624, -160, 3296, 1000, 1, true) -- random item of the Gold Ring's kind
@@ -716,7 +716,7 @@ end, "Pine tree")
 RegisterEvent(496, "Pine tree", function()
     if IsQBitSet(QBit(275)) then -- Reagant spout area 3
         return
-    elseif IsAtLeast(DisarmTrapSkill, 7) then
+    elseif IsAtLeast(PerceptionSkill, 7) then
         local randomStep = PickRandomOption(496, 4, {5, 7, 9, 11, 13, 15})
         if randomStep == 5 then
             evt.SummonItem(240, -15104, 19808, 3698, 1000, 1, true) -- Might Boost

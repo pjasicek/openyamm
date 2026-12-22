@@ -474,44 +474,6 @@ std::optional<int32_t> localMonsterRelation(
         : std::nullopt;
 }
 
-bool chestViewContainsItem(const GameplayChestViewState &view, uint32_t itemId)
-{
-    for (const GameplayChestItemState &item : view.items)
-    {
-        if (!item.isGold && (item.itemId == itemId || item.item.objectDescriptionId == itemId))
-        {
-            return true;
-        }
-    }
-
-    for (const GameplayChestItemState &item : view.hiddenItems)
-    {
-        if (!item.isGold && (item.itemId == itemId || item.item.objectDescriptionId == itemId))
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-std::optional<GameplayChestItemState> buildFixedChestItem(uint32_t itemId, const ItemTable *pItemTable)
-{
-    if (itemId == 0 || pItemTable == nullptr)
-    {
-        return std::nullopt;
-    }
-
-    GameplayChestItemState item = {};
-    item.item = ItemGenerator::makeInventoryItem(itemId, *pItemTable, ItemGenerationMode::ChestLoot);
-    item.itemId = item.item.objectDescriptionId;
-    item.quantity = item.item.quantity;
-
-    const ItemDefinition *pDefinition = pItemTable->get(item.itemId);
-    item.width = pDefinition != nullptr ? std::max<uint8_t>(1, pDefinition->inventoryWidth) : 1;
-    item.height = pDefinition != nullptr ? std::max<uint8_t>(1, pDefinition->inventoryHeight) : 1;
-    return item;
-}
 constexpr float ActorMeleeRange = 307.2f;
 // An Energy Guns Grandmaster's shots turn onto their target at most this fast, for this long.
 constexpr float WeaponHomingRadiansPerSecond = 6.2831853f;
@@ -18645,7 +18607,8 @@ void OutdoorWorldRuntime::applyEventRuntimeState(bool syncPersistentHostilityMas
         }
     }
 
-    for (const auto &[chestId, requests] : m_eventRuntimeState->chestItemRequests)
+    // One-shot: a request left in the state would refill the chest at every later event.
+    for (const auto &[chestId, requests] : std::exchange(m_eventRuntimeState->chestItemRequests, {}))
     {
         if (chestId >= m_chests.size())
         {
@@ -18666,17 +18629,7 @@ void OutdoorWorldRuntime::applyEventRuntimeState(bool syncPersistentHostilityMas
 
         for (const EventRuntimeState::ChestItemRequest &request : requests)
         {
-            if (chestViewContainsItem(view, request.itemId))
-            {
-                continue;
-            }
-
-            const std::optional<GameplayChestItemState> item = buildFixedChestItem(request.itemId, m_pItemTable);
-
-            if (item)
-            {
-                tryPlaceChestItemAt(view, *item, request.gridX, request.gridY);
-            }
+            ensureChestItem(view, request.itemId, request.gridX, request.gridY, m_pItemTable);
         }
 
         if (m_activeChestView && m_activeChestView->chestId == chestId)

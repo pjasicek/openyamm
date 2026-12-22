@@ -9321,7 +9321,7 @@ TEST_CASE("event palm tree requires perception skill")
     REQUIRE(pBlockedMember != nullptr);
     REQUIRE(setCharacterSkill(
         *pBlockedMember,
-        "DisarmTraps",
+        "Perception",
         2,
         OpenYAMM::Game::SkillMastery::Normal) != nullptr);
 
@@ -9334,7 +9334,7 @@ TEST_CASE("event palm tree requires perception skill")
     REQUIRE(pRewardMember != nullptr);
     REQUIRE(setCharacterSkill(
         *pRewardMember,
-        "DisarmTraps",
+        "Perception",
         3,
         OpenYAMM::Game::SkillMastery::Normal) != nullptr);
 

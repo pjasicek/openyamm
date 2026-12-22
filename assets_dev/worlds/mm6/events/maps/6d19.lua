@@ -143,8 +143,8 @@ end, "Switch")
 
 RegisterEvent(35, "Cauldron", function()
     evt.ForPlayer(Players.Current)
-    if not IsAtLeast(Asleep, 0) then
-        SetValue(Eradicated, 0)
+    if not IsAtLeast(Cursed, 0) then
+        SetValue(Dead, 0)
         return
     end
     AddValue(BaseIntellect, 50)

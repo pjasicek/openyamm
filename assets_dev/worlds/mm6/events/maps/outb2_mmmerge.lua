@@ -32,3 +32,26 @@ MM6.RegisterDragonTowerTimer(210, -17921, 9724, 2742, 1184)
 ReplaceMapEvent(211, "Dragon Tower", function()
     MM6.TryDisableDragonTower(1184, 61, 42)
 end)
+
+-- Twillen's chest: the statuettes (7) while his quest runs, the reward (9) once after it, else the empty chest (8).
+-- MapVar(4) keeps the reward chest open to the party until the map refills.
+ReplaceMapEvent(73, "Chest", function()
+    if IsQBitSet(QBit(1245)) then -- Give reward chest
+        if not IsAtLeast(MapVar(4), 1) and not IsQBitSet(QBit(1244)) then
+            evt.OpenChest(8)
+            return
+        end
+
+        SetValue(MapVar(4), 1)
+        ClearQBit(QBit(1244)) -- Give statuette chest
+        evt.OpenChest(9)
+        return
+    end
+
+    evt.OpenChest(IsQBitSet(QBit(1244)) and 7 or 8)
+end, "Chest")
+
+-- The party arrives with its back to the lair's door.
+ReplaceMapEvent(91, nil, function()
+    evt.MoveToMap(-9600, 22127, 1, 1536, 0, 0, 446, 5, "6d17.blv") -- Lair of the Wolf
+end)

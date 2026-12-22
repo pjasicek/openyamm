@@ -557,7 +557,7 @@ end, "Abandoned Temple")
 
 RegisterEvent(455, nil, function()
     evt.ForPlayer(Players.All)
-    SetValue(Eradicated, 0)
+    SetValue(Dead, 0)
 end)
 
 RegisterEvent(456, nil, function()
@@ -836,7 +836,7 @@ end)
 RegisterEvent(494, "Palm tree", function()
     if IsQBitSet(QBit(270)) then -- Reagent spout area 1
         return
-    elseif IsAtLeast(DisarmTrapSkill, 3) then
+    elseif IsAtLeast(PerceptionSkill, 3) then
         local randomStep = PickRandomOption(494, 4, {5, 7, 9, 11, 13})
         if randomStep == 5 then
             evt.SummonItem(200, 3896, 8080, 544, 1000, 1, true) -- Widowsweep Berries
@@ -858,7 +858,7 @@ end, "Palm tree")
 
 RegisterEvent(495, "Flower", function()
     if IsQBitSet(QBit(271)) then return end -- Reagent spout area 1
-    if not IsAtLeast(DisarmTrapSkill, 5) then return end
+    if not IsAtLeast(PerceptionSkill, 5) then return end
     local randomStep = PickRandomOption(495, 4, {5, 7, 9, 11})
     if randomStep == 5 then
         evt.SummonRandomItem(2, 138, -18832, 5840, 330, 1000, 1, true) -- random item of the Gold Ring's kind

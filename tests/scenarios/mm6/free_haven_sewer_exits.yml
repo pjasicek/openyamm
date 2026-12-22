@@ -1,0 +1,17 @@
+# OY-1253: the sewer's west exit (event 25) comes out at the house at the far end of Free Haven, not beside another
+# exit's house. The generated event has the unpatched target (12184, 8703).
+id: mm6.free_haven_sewer_exits
+title: "MM6 Free Haven Sewer: the west exit leads to its own house"
+world: mm6
+mode: faithful
+tags: [mm6, sewer, events, travel]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - load_map: {map: sewer.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - execute_event: {id: 25}
+  - advance_runtime: {seconds: 1, present_dialogs: true, follow_map_move: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map_loaded: outc2.odm}
+  - assert: {party_position: {x: 3770, y: 7549, radius: 64, facing: 1024}}

@@ -516,19 +516,19 @@ RegisterEvent(204, "Drink from the Well", function()
 end, "Drink from the Well")
 
 RegisterEvent(205, "Drink from the Well", function()
-    if not IsAtLeast(DiseasedYellow, 0) then
-        if IsAtLeast(DiseasedRed, 0) then
+    if not IsAtLeast(DiseasedGreen, 0) then
+        if IsAtLeast(DiseasedYellow, 0) then
             if not IsAutonoteSet(265) then -- Disease cured at the eastern well in Steadwick.
                 SetAutonote(265) -- Disease cured at the eastern well in Steadwick.
             end
-            SetValue(MapVar(1), 0)
+            SetValue(MajorCondition, 0)
             evt.StatusText("Disease Cured")
             return
-        elseif IsAtLeast(Unconscious, 0) then
+        elseif IsAtLeast(DiseasedRed, 0) then
             if not IsAutonoteSet(265) then -- Disease cured at the eastern well in Steadwick.
                 SetAutonote(265) -- Disease cured at the eastern well in Steadwick.
             end
-            SetValue(MapVar(1), 0)
+            SetValue(MajorCondition, 0)
             evt.StatusText("Disease Cured")
         else
             evt.StatusText("Refreshing!")
@@ -538,7 +538,7 @@ RegisterEvent(205, "Drink from the Well", function()
     if not IsAutonoteSet(265) then -- Disease cured at the eastern well in Steadwick.
         SetAutonote(265) -- Disease cured at the eastern well in Steadwick.
     end
-    SetValue(MapVar(1), 0)
+    SetValue(MajorCondition, 0)
     evt.StatusText("Disease Cured")
 end, "Drink from the Well")
 

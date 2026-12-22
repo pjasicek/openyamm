@@ -103,6 +103,7 @@ enum class SoundId : uint32_t
     MixPotion = 147,
     Gong = 148,
     Flute = 149,
+    Harp = 150,
     Church = 151,
     Chimes = 152,
     Splash = 153,

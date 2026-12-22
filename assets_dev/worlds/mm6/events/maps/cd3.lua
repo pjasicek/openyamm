@@ -239,7 +239,7 @@ RegisterEvent(27, "Curator of Kriegspire", function(continueStep)
         end
         SubtractValue(Gold, 10000)
         evt.ForPlayer(Players.All)
-        SetValue(MapVar(1), 0)
+        SetValue(MajorCondition, 0)
         AddValue(MaxHealth, 0)
         AddValue(MaxSpellPoints, 0)
         AddValue(ReputationInCurrentLocation, 25)

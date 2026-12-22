@@ -138,12 +138,12 @@ RegisterEvent(100, "Drink from Fountain", function()
         AddValue(WaterResistance, 10)
         AddValue(EarthResistance, 10)
         SetPlayerBit(PlayerBit(63))
-        SetValue(MapVar(0), 0)
+        SetValue(Eradicated, 0)
         evt.StatusText("+10 Elemental resistance permanent.")
         SetAutonote(426) -- 10 Points of permanent fire, electricity, cold, and poison resistance from the fountain on the east island in Dragonsand.
         return
     end
-    SetValue(MapVar(0), 0)
+    SetValue(Eradicated, 0)
 end, "Drink from Fountain")
 
 RegisterEvent(101, "Drink from Fountain", function()
@@ -156,12 +156,12 @@ RegisterEvent(101, "Drink from Fountain", function()
         AddValue(BaseAccuracy, 10)
         AddValue(BaseLuck, 10)
         SetPlayerBit(PlayerBit(64))
-        SetValue(MapVar(0), 0)
+        SetValue(Eradicated, 0)
         evt.StatusText("+10 Seven statistics permanent.")
         SetAutonote(427) -- 10 Points of permanent might, accuracy, speed, endurance, personality, intellect, and luck from the fountain on the south island in Dragonsand.
         return
     end
-    SetValue(MapVar(0), 0)
+    SetValue(Eradicated, 0)
 end, "Drink from Fountain")
 
 RegisterEvent(102, "Drink from Fountain", function()
@@ -194,7 +194,7 @@ RegisterEvent(103, "Shrine of the Gods", function()
         AddValue(BaseLuck, 20)
         SetPlayerBit(PlayerBit(70))
     end
-    SetValue(MapVar(1), 0)
+    SetValue(MajorCondition, 0)
     evt.PlaySound(42797, 0, 0)
     evt.StatusText("+20 to all stats permanent.")
 end, "Shrine of the Gods")

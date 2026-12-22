@@ -4111,6 +4111,9 @@ bool readValue(BinaryReader &reader, EventRuntimeState &value)
         return false;
     }
 
+    // Saves up to v3.29 kept requests that had been carried out, which put the item into the chest again.
+    value.chestItemRequests.clear();
+
     value.activeHistoryContinentId = normalizedHistoryContinentId(value.activeHistoryContinentId);
 
     if (value.historyEventTimesByContinent.empty() && !value.historyEventTimes.empty())

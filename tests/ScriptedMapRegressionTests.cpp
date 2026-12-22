@@ -10202,6 +10202,452 @@ TEST_CASE("mm8 Nightmare slime actor bindings resolve all tiers without ranged s
     }
 }
 
+// OY-1253: the exported map events come from event files without GrayFace's fixes; the map overlays carry the fixes
+// that a player can meet. Every case below fails on the generated event alone.
+namespace
+{
+OpenYAMM::Game::ScriptedEventProgram requireParityProgram(const std::string &worldId, const std::string &mapName)
+{
+    std::string error;
+    const std::string overlayName = mapName + "_mmmerge";
+    std::optional<OpenYAMM::Game::ScriptedEventProgram> program = worldId == "mm6"
+        ? loadMm6MapOverlayProgram(OPENYAMM_SOURCE_DIR, mapName.c_str(), overlayName.c_str(), error)
+        : loadMm7MapOverlayProgram(OPENYAMM_SOURCE_DIR, mapName.c_str(), overlayName.c_str(), error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    return *program;
+}
+
+bool runsOnLoad(const OpenYAMM::Game::ScriptedEventProgram &program, uint16_t eventId)
+{
+    const std::vector<uint16_t> &eventIds = program.onLoadEventIds();
+    return std::find(eventIds.begin(), eventIds.end(), eventId) != eventIds.end();
+}
+
+bool hasTimerFor(const OpenYAMM::Game::ScriptedEventProgram &program, uint16_t eventId)
+{
+    const std::vector<OpenYAMM::Game::ScriptedEventProgram::TimerTrigger> &timers = program.timerTriggers();
+    return std::any_of(timers.begin(), timers.end(),
+        [eventId](const OpenYAMM::Game::ScriptedEventProgram::TimerTrigger &timer)
+        {
+            return timer.eventId == eventId;
+        });
+}
+}
+
+TEST_CASE("patched arrivals: exits and teleporters lead to the right place and turn the party the right way")
+{
+    struct ArrivalCase
+    {
+        const char *pWorldId;
+        const char *pMapName;
+        uint16_t eventId;
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t directionDegrees;
+        const char *pTargetMap;
+    };
+
+    const std::array<ArrivalCase, 11> cases = {{
+        {"mm6", "sewer", 25, 3770, 7549, 256, 180, "outc2.odm"},
+        {"mm6", "outb1", 90, 2094, -19, 177, 180, "6t7.blv"},
+        {"mm6", "outb2", 91, -9600, 22127, 1, 270, "6d17.blv"},
+        {"mm7", "7d07", 502, -14395, 3771, 3201, 0, "out10.odm"},
+        {"mm7", "7d07", 503, 6138, 3063, 2406, 180, "out10.odm"},
+        {"mm7", "out10", 504, -11058, 4858, 3969, 337, "7d07.blv"},
+        {"mm7", "7d16", 501, 8216, -10619, 289, 0, "7out13.odm"},
+        {"mm7", "7out06", 312, 16300, -20704, 800, 0, ""},
+        {"mm7", "t04", 451, 2304, 1152, 1, 180, ""},
+        {"mm7", "t04", 452, 512, 11200, 64, 90, ""},
+        {"mm7", "t04", 453, 512, 7680, -1488, 270, ""},
+    }};
+
+    for (const ArrivalCase &arrival : cases)
+    {
+        CAPTURE(std::string(arrival.pMapName));
+        CAPTURE(arrival.eventId);
+        const std::optional<OpenYAMM::Game::ScriptedEventProgram> program =
+            requireParityProgram(arrival.pWorldId, arrival.pMapName);
+        OpenYAMM::Game::EventRuntime eventRuntime = {};
+        OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+        party.grantItem(2105); // The Cloak of Baa, which the Superior Temple asks for.
+        OpenYAMM::Game::EventRuntimeState state = {};
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, arrival.eventId, state, &party));
+
+        // A move that asks first waits in the transition dialogue; a teleporter's move is queued at once.
+        std::optional<OpenYAMM::Game::EventRuntimeState::PendingMapMove> move = state.pendingMapMove;
+
+        if (state.pendingDialogueContext.has_value())
+        {
+            move = state.pendingDialogueContext->transitionMapMove;
+        }
+
+        REQUIRE(move.has_value());
+        CHECK_EQ(move->x, arrival.x);
+        CHECK_EQ(move->y, arrival.y);
+        CHECK_EQ(move->z, arrival.z);
+        CHECK_EQ(move->directionDegrees.value_or(-1), arrival.directionDegrees);
+        CHECK_EQ(move->mapName.value_or(""), std::string(arrival.pTargetMap));
+    }
+
+    CHECK_EQ(requireParityProgram("mm7", "7d16").getHint(501).value_or(""), "Leave the Wine Cellar");
+}
+
+TEST_CASE("patched chests: a refilled quest chest opens its own second chest, not another one or none")
+{
+    struct ChestCase
+    {
+        const char *pWorldId;
+        const char *pMapName;
+        uint16_t eventId;
+        uint32_t questBitId;
+        uint32_t firstChestId;
+        uint32_t refilledChestId;
+    };
+
+    const std::array<ChestCase, 2> cases = {{
+        {"mm6", "6d11", 50, 1026, 9, 11},
+        {"mm7", "d02", 176, 673, 1, 0},
+    }};
+
+    for (const ChestCase &chest : cases)
+    {
+        CAPTURE(std::string(chest.pMapName));
+        const std::optional<OpenYAMM::Game::ScriptedEventProgram> program =
+            requireParityProgram(chest.pWorldId, chest.pMapName);
+        OpenYAMM::Game::EventRuntime eventRuntime = {};
+        OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+        OpenYAMM::Game::EventRuntimeState state = {};
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, chest.eventId, state, &party));
+        CHECK_EQ(OpenYAMM::Game::consumeOpenedChestIds(state), std::vector<uint32_t>({chest.firstChestId}));
+        CHECK(party.campaign().hasQuestBit(chest.questBitId));
+        // The same chest again on the same visit.
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, chest.eventId, state, &party));
+        CHECK_EQ(OpenYAMM::Game::consumeOpenedChestIds(state), std::vector<uint32_t>({chest.firstChestId}));
+
+        OpenYAMM::Game::EventRuntimeState refilledState = {};
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, chest.eventId, refilledState, &party));
+        CHECK_EQ(
+            OpenYAMM::Game::consumeOpenedChestIds(refilledState),
+            std::vector<uint32_t>({chest.refilledChestId}));
+    }
+
+    CHECK_EQ(requireParityProgram("mm6", "6d11").getOpenedChestIds(50), std::vector<uint32_t>({9, 11}));
+}
+
+TEST_CASE("mm6 Agar's Laboratory: event 20 opens the filled chest and the cauldron works once for each character")
+{
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm6", "6d19");
+    OpenYAMM::Game::EventRuntime eventRuntime = {};
+    OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+    OpenYAMM::Game::EventRuntimeState state = {};
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 20, state, &party));
+    CHECK_EQ(OpenYAMM::Game::consumeOpenedChestIds(state), std::vector<uint32_t>({2}));
+    CHECK_EQ(program->getOpenedChestIds(20), std::vector<uint32_t>({2}));
+
+    const OpenYAMM::Game::EventRuntime::VariableRef intellect = OpenYAMM::Game::EventRuntime::decodeVariable(
+        static_cast<uint32_t>(OpenYAMM::Game::EvtVariable::BaseIntellect));
+    const int32_t startIntellect =
+        OpenYAMM::Game::EventRuntime::getVariableValue(state, intellect, &party, size_t(0));
+    const size_t dead = static_cast<size_t>(OpenYAMM::Game::CharacterCondition::Dead);
+    party.member(0)->conditions.set(static_cast<size_t>(OpenYAMM::Game::CharacterCondition::Cursed));
+
+    for (int drink = 0; drink < 2; ++drink)
+    {
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 35, state, &party));
+        CHECK_EQ(
+            OpenYAMM::Game::EventRuntime::getVariableValue(state, intellect, &party, size_t(0)),
+            startIntellect + 50);
+        CHECK_FALSE(party.member(0)->conditions.test(dead));
+    }
+
+    OpenYAMM::Game::Party uncursedParty = makeScriptedRegressionParty();
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 35, state, &uncursedParty));
+    CHECK(uncursedParty.member(0)->conditions.test(dead));
+    CHECK_EQ(
+        OpenYAMM::Game::EventRuntime::getVariableValue(state, intellect, &uncursedParty, size_t(0)),
+        startIntellect);
+}
+
+TEST_CASE("mm6 Dragoons' Keep: Zoltan's artifact is not in the chest again once he has it")
+{
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm6", "6d10");
+    CHECK(runsOnLoad(*program, 42));
+
+    for (const bool delivered : {false, true})
+    {
+        CAPTURE(delivered);
+        OpenYAMM::Game::EventRuntime eventRuntime = {};
+        OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+        party.campaign().setQuestBit(1028, true);
+
+        if (delivered)
+        {
+            party.addAward(89);
+        }
+
+        OpenYAMM::Game::EventRuntimeState state = {};
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 42, state, &party));
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 29, state, &party));
+        CHECK_EQ(OpenYAMM::Game::consumeOpenedChestIds(state), std::vector<uint32_t>({delivered ? 11u : 10u}));
+    }
+}
+
+TEST_CASE("mm6 Temple of the Sun: the spear does not count as a lever")
+{
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm6", "6t3");
+    OpenYAMM::Game::EventRuntime eventRuntime = {};
+    OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+    OpenYAMM::Game::EventRuntimeState state = {};
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 55, state, &party));
+    CHECK_EQ(state.mapVars[2], 0);
+    CHECK_EQ(state.mapVars[3], 1);
+
+    // With one lever pulled the spear can still be taken.
+    OpenYAMM::Game::EventRuntimeState leverState = {};
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 20, leverState, &party));
+    CHECK_EQ(leverState.mapVars[2], 1);
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 55, leverState, &party));
+    CHECK_EQ(leverState.mapVars[2], 1);
+    CHECK_EQ(leverState.mapVars[3], 1);
+}
+
+TEST_CASE("mm6 6t5 altars: Luck gives every member 5 and a used altar of Might answers the prayer")
+{
+    const std::string prayer = "You kneel at the altar for a moment of silent prayer.";
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm6", "6t5");
+    OpenYAMM::Game::PartySeed seed = {};
+    seed.members = {makeScriptedRegressionMember(), makeScriptedRegressionMember()};
+    OpenYAMM::Game::Party party = {};
+    party.seed(seed);
+    OpenYAMM::Game::EventRuntime eventRuntime = {};
+    OpenYAMM::Game::EventRuntimeState state = {};
+    state.mapVars[6] = 1;
+    const OpenYAMM::Game::EventRuntime::VariableRef luck = OpenYAMM::Game::EventRuntime::decodeVariable(
+        static_cast<uint32_t>(OpenYAMM::Game::EvtVariable::BaseLuck));
+    const int32_t startLuck = OpenYAMM::Game::EventRuntime::getVariableValue(state, luck, &party, size_t(0));
+
+    // The second prayer changes nothing.
+    for (int prayerIndex = 0; prayerIndex < 2; ++prayerIndex)
+    {
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 21, state, &party));
+        REQUIRE_FALSE(state.statusMessages.empty());
+        CHECK_EQ(state.statusMessages.back(), prayer);
+        CHECK_EQ(state.mapVars[4], 1);
+        CHECK_EQ(state.mapVars[8], 6);
+
+        for (size_t memberIndex = 0; memberIndex < 2; ++memberIndex)
+        {
+            CHECK_EQ(
+                OpenYAMM::Game::EventRuntime::getVariableValue(state, luck, &party, memberIndex),
+                startLuck + 5);
+        }
+    }
+
+    OpenYAMM::Game::EventRuntimeState usedState = {};
+    usedState.mapVars[5] = 1;
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 16, usedState, &party));
+    REQUIRE_FALSE(usedState.statusMessages.empty());
+    CHECK_EQ(usedState.statusMessages.back(), prayer);
+
+    // Out of order it still hurts and spoils the altars after it.
+    OpenYAMM::Game::EventRuntimeState outOfOrderState = {};
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 16, outOfOrderState, &party));
+    CHECK_EQ(outOfOrderState.mapVars[5], 1);
+    CHECK_EQ(outOfOrderState.mapVars[8], 3);
+    CHECK_EQ(outOfOrderState.mapVars[9], 1);
+    REQUIRE_FALSE(outOfOrderState.statusMessages.empty());
+    CHECK_EQ(outOfOrderState.statusMessages.back(), "Ouch!");
+}
+
+TEST_CASE("mm6 Oracle: stepping on the plate again leaves the screen up")
+{
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm6", "oracle");
+    OpenYAMM::Game::EventRuntime eventRuntime = {};
+    OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+    OpenYAMM::Game::EventRuntimeState state = {};
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 2, state, &party));
+    REQUIRE(state.mechanisms.contains(2));
+    CHECK_EQ(
+        state.mechanisms.at(2).state,
+        static_cast<uint16_t>(OpenYAMM::Game::EvtMechanismState::Closing));
+
+    state.mechanisms.at(2).state = static_cast<uint16_t>(OpenYAMM::Game::EvtMechanismState::Closed);
+    state.mechanisms.at(2).isMoving = false;
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 2, state, &party));
+    CHECK_EQ(
+        state.mechanisms.at(2).state,
+        static_cast<uint16_t>(OpenYAMM::Game::EvtMechanismState::Closed));
+    CHECK_EQ(state.mapVars[7], 1);
+}
+
+TEST_CASE("patched fountains keep their refill timers: Paradise Valley says Refreshing when empty, the Emerald Island "
+    "well writes its note")
+{
+    OpenYAMM::Game::EventRuntime eventRuntime = {};
+
+    {
+        const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm6", "outa2");
+        CHECK(hasTimerFor(*program, 65535));
+        OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+        OpenYAMM::Game::EventRuntimeState state = {};
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 100, state, &party));
+        REQUIRE_EQ(state.statusMessages.size(), 1u);
+        CHECK_EQ(state.statusMessages.front(), "Refreshing!");
+        CHECK(party.campaign().hasAutonote(440));
+
+        OpenYAMM::Game::EventRuntimeState filledState = {};
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 65535, filledState, &party));
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 100, filledState, &party));
+        CHECK_EQ(filledState.mapVars[2], 9);
+        REQUIRE_FALSE(filledState.statusMessages.empty());
+        CHECK_EQ(filledState.statusMessages.back(), "+100 Power temporary.");
+    }
+
+    {
+        const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm7", "7out01");
+        CHECK(hasTimerFor(*program, 65535));
+        OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+        OpenYAMM::Game::EventRuntimeState state = {};
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 114, state, &party));
+        CHECK_FALSE(party.campaign().hasAutonote(261));
+        state.mapVars[4] = 8;
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 114, state, &party));
+        CHECK(party.campaign().hasAutonote(261));
+        CHECK_EQ(state.mapVars[4], 7);
+        REQUIRE_FALSE(state.statusMessages.empty());
+        CHECK_EQ(state.statusMessages.back(), "+2 Luck permanent");
+    }
+}
+
+TEST_CASE("mm6 Blackshire: Twillen's chest gives the statuettes until they are placed and the reward once")
+{
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm6", "outb2");
+    OpenYAMM::Game::EventRuntime eventRuntime = {};
+    OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+    const auto openedChest = [&](OpenYAMM::Game::EventRuntimeState &state) -> std::vector<uint32_t>
+    {
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 73, state, &party));
+        return OpenYAMM::Game::consumeOpenedChestIds(state);
+    };
+
+    OpenYAMM::Game::EventRuntimeState firstState = {};
+    CHECK_EQ(openedChest(firstState), std::vector<uint32_t>({8}));
+
+    party.campaign().setQuestBit(1244, true);
+    CHECK_EQ(openedChest(firstState), std::vector<uint32_t>({7}));
+    // Statuettes left behind are there again after a refill.
+    OpenYAMM::Game::EventRuntimeState refilledState = {};
+    CHECK_EQ(openedChest(refilledState), std::vector<uint32_t>({7}));
+
+    party.campaign().setQuestBit(1245, true);
+    CHECK_EQ(openedChest(refilledState), std::vector<uint32_t>({9}));
+    CHECK_FALSE(party.campaign().hasQuestBit(1244));
+    CHECK_EQ(openedChest(refilledState), std::vector<uint32_t>({9}));
+
+    OpenYAMM::Game::EventRuntimeState laterState = {};
+    CHECK_EQ(openedChest(laterState), std::vector<uint32_t>({8}));
+}
+
+TEST_CASE("mm7 Walls of Mist: pillar keys placed before a load still count and open the inner doors")
+{
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm7", "7d11");
+    CHECK(runsOnLoad(*program, 1));
+    const uint16_t closed = static_cast<uint16_t>(OpenYAMM::Game::EvtMechanismState::Closed);
+    const uint16_t opening = static_cast<uint16_t>(OpenYAMM::Game::EvtMechanismState::Opening);
+    OpenYAMM::Game::EventRuntime eventRuntime = {};
+    OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+    party.grantItem(1456); // The East Pillar Key.
+    OpenYAMM::Game::EventRuntimeState state = {};
+    state.mechanisms[1].state = closed;
+    state.mechanisms[2].state = closed;
+    state.mapVars[17] = 1;
+    state.mapVars[18] = 1;
+    state.mapVars[20] = 2;
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 1, state, &party));
+    CHECK_EQ(state.mapVars[20], 2);
+    CHECK_EQ(state.mechanisms.at(1).state, closed);
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 378, state, &party));
+    CHECK_EQ(state.mechanisms.at(1).state, opening);
+    CHECK_EQ(state.mechanisms.at(2).state, opening);
+
+    // A save the old reset spoiled: all three keys in place, but the count is short and the doors are shut.
+    OpenYAMM::Game::EventRuntimeState spoiledState = {};
+    spoiledState.mechanisms[1].state = closed;
+    spoiledState.mechanisms[2].state = closed;
+    spoiledState.mapVars[17] = 1;
+    spoiledState.mapVars[18] = 1;
+    spoiledState.mapVars[19] = 1;
+    spoiledState.mapVars[20] = 1;
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 1, spoiledState, &party));
+    CHECK_EQ(spoiledState.mapVars[20], 3);
+    CHECK_EQ(spoiledState.mechanisms.at(1).state, opening);
+    CHECK_EQ(spoiledState.mechanisms.at(2).state, opening);
+
+    // The Lich Jar chest writes no note of the Destroyer's riddles.
+    REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 176, state, &party));
+    CHECK_EQ(OpenYAMM::Game::consumeOpenedChestIds(state), std::vector<uint32_t>({0}));
+    CHECK(party.campaign().hasQuestBit(660));
+    CHECK_FALSE(party.campaign().hasAutonote(1));
+}
+
+TEST_CASE("mm7 Castle Harmondale: the scroll bookcase gives its three finds without a guild membership")
+{
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm7", "7d29");
+    OpenYAMM::Game::EventRuntime eventRuntime = {};
+    OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+    REQUIRE_FALSE(party.campaign().hasQuestBit(657));
+    OpenYAMM::Game::EventRuntimeState state = {};
+
+    // Every search has a random result; about three in five count.
+    for (int search = 0; search < 200; ++search)
+    {
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 196, state, &party));
+    }
+
+    CHECK_EQ(state.mapVars[4], 3);
+}
+
+TEST_CASE("mm7 taken portraits and lit signal fires still look so after the map refills")
+{
+    OpenYAMM::Game::EventRuntime eventRuntime = {};
+
+    {
+        const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm7", "7d33");
+        CHECK(runsOnLoad(*program, 65033));
+        OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+        party.campaign().setQuestBit(777, true);
+        OpenYAMM::Game::EventRuntimeState state = {};
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 65033, state, &party));
+        CHECK_FALSE(state.textureOverrides.contains(15));
+        REQUIRE(state.textureOverrides.contains(16));
+        CHECK_EQ(state.textureOverrides.at(16), "chb1");
+        party.campaign().setQuestBit(776, true);
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 65033, state, &party));
+        REQUIRE(state.textureOverrides.contains(15));
+        CHECK_EQ(state.textureOverrides.at(15), "chb1");
+    }
+
+    {
+        const std::optional<OpenYAMM::Game::ScriptedEventProgram> program = requireParityProgram("mm7", "7out02");
+        CHECK(runsOnLoad(*program, 65004));
+        OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+        party.campaign().setQuestBit(780, true);
+        OpenYAMM::Game::EventRuntimeState state = {};
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 65004, state, &party));
+        CHECK_FALSE(state.spriteOverrides.contains(20));
+        REQUIRE(state.spriteOverrides.contains(21));
+        CHECK_EQ(state.spriteOverrides.at(21).textureName.value_or(""), "v77dec24");
+        CHECK_FALSE(state.spriteOverrides.contains(22));
+
+        // The goblins have come: the fires are out.
+        party.campaign().setQuestBit(774, true);
+        OpenYAMM::Game::EventRuntimeState raidedState = {};
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, 65004, raidedState, &party));
+        CHECK_FALSE(raidedState.spriteOverrides.contains(21));
+    }
+}
+
 TEST_SUITE_END();
 
 TEST_CASE("the journal's Arcomage notes list every tavern per continent and the ones the party has won")

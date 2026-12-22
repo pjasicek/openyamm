@@ -252,15 +252,15 @@ RegisterEvent(14, "Gold vein", function()
 end, "Gold vein")
 
 RegisterEvent(21, "Black liquid filled barrel", function()
-    AddValue(Paralyzed, 3)
+    AddValue(PoisonedRed, 3)
 end, "Black liquid filled barrel")
 
 RegisterEvent(22, "Black liquid filled barrel", function()
-    AddValue(Paralyzed, 3)
+    AddValue(PoisonedRed, 3)
 end, "Black liquid filled barrel")
 
 RegisterEvent(23, "Black liquid filled barrel", function()
-    AddValue(PoisonedRed, 3)
+    AddValue(PoisonedYellow, 3)
 end, "Black liquid filled barrel")
 
 RegisterEvent(25, "Glowing dinosaur bones", function()

@@ -514,20 +514,20 @@ RegisterEvent(459, "Well", function()
     if randomStep == 6 then
         local randomStep = PickRandomOption(459, 7, {8, 10, 12, 14})
         if randomStep == 8 then
-            SetValue(DiseasedGreen, 0)
+            SetValue(Insane, 0)
         elseif randomStep == 10 then
             AddValue(EarthResistanceBonus, 20)
         elseif randomStep == 12 then
             evt.DamagePlayer(Players.Current, const.Damage.Air, 50)
         elseif randomStep == 14 then
-            SetValue(Asleep, 0)
+            SetValue(Cursed, 0)
         end
     elseif randomStep == 16 then
         local randomStep = PickRandomOption(459, 17, {18, 20, 22})
         if randomStep == 18 then
             AddValue(Gold, 250)
         elseif randomStep == 20 then
-            SetValue(Eradicated, 0)
+            SetValue(Dead, 0)
         elseif randomStep == 22 then
             local randomStep = PickRandomOption(459, 23, {24, 34})
             if randomStep == 24 then
@@ -557,20 +557,20 @@ RegisterEvent(459, "Well", function()
 end, "Well")
 
 RegisterEvent(460, "Drink", function()
-    if not IsAtLeast(PoisonedYellow, 0) then
-        if IsAtLeast(PoisonedRed, 0) then
+    if not IsAtLeast(PoisonedGreen, 0) then
+        if IsAtLeast(PoisonedYellow, 0) then
             evt.StatusText("hmmm, You decide against it.")
             return
-        elseif IsAtLeast(Paralyzed, 0) then
+        elseif IsAtLeast(PoisonedRed, 0) then
             evt.StatusText("hmmm, You decide against it.")
         else
             local randomStep = PickRandomOption(460, 4, {5, 7, 9})
             if randomStep == 5 then
-                SetValue(PoisonedYellow, 0)
+                SetValue(PoisonedGreen, 0)
             elseif randomStep == 7 then
-                SetValue(PoisonedRed, 0)
+                SetValue(PoisonedYellow, 0)
             elseif randomStep == 9 then
-                SetValue(Paralyzed, 0)
+                SetValue(PoisonedRed, 0)
             end
             evt.StatusText("Suddenly, You Don't Feel too Well")
         end

@@ -1446,3 +1446,48 @@ TEST_CASE("instruments play their own sound and a flute is not a lute")
     CHECK(instrumentSound("Trumpet") == OpenYAMM::Game::SoundId::Trumpet);
     CHECK_FALSE(instrumentSound("Iron Longsword").has_value());
 }
+
+TEST_CASE("every MM6-MM8 instrument plays its sound when used, and the sound has a file")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+    std::string failure;
+    REQUIRE_MESSAGE(initializeRegressionAssetFileSystem(assetFileSystem, failure), failure.c_str());
+    const std::optional<std::string> soundsText = assetFileSystem.readTextFile("engine/data_tables/sounds.txt");
+    REQUIRE(soundsText.has_value());
+    const std::optional<OpenYAMM::Engine::TextTable> soundsTable =
+        OpenYAMM::Engine::TextTable::parseTabSeparated(*soundsText);
+    REQUIRE(soundsTable.has_value());
+    OpenYAMM::Game::SoundCatalog soundCatalog;
+    std::string errorMessage;
+    REQUIRE(soundCatalog.loadFromScopedRows(rowsFromTextTable(*soundsTable), {}, errorMessage));
+    soundCatalog.initializeVirtualPathIndex(assetFileSystem);
+
+    // MM8's Flute, MM7's Lute, Faerie Pipes and Trumpet, MM6's Bell, Gong, Chime, Flute and Harp.
+    const std::vector<std::pair<uint32_t, uint32_t>> instruments = {
+        {634, 149}, {1434, 130}, {1435, 131}, {1436, 132}, {2081, 151}, {2082, 148}, {2095, 152}, {2098, 149},
+        {2099, 150}};
+
+    for (const std::pair<uint32_t, uint32_t> &instrument : instruments)
+    {
+        const uint32_t itemId = instrument.first;
+        const uint32_t soundId = instrument.second;
+        CAPTURE(itemId);
+        OpenYAMM::Game::Party party = {};
+        OpenYAMM::Game::PartySeed seed = {};
+        seed.members.emplace_back();
+        party.seed(seed);
+        OpenYAMM::Game::InventoryItem item = {};
+        item.objectDescriptionId = itemId;
+        const OpenYAMM::Game::InventoryItemUseResult result =
+            OpenYAMM::Game::InventoryItemUseRuntime::useItemOnMember(party, 0, item, gameData.itemTable, nullptr);
+        CHECK(result.action == OpenYAMM::Game::InventoryItemUseAction::PlayInstrument);
+        CHECK(result.handled);
+        CHECK_FALSE(result.consumed);
+        REQUIRE(result.soundId.has_value());
+        CHECK_EQ(static_cast<uint32_t>(*result.soundId), soundId);
+        const std::optional<std::string> path = soundCatalog.buildVirtualPath(soundId);
+        REQUIRE(path.has_value());
+        CHECK(assetFileSystem.exists(*path));
+    }
+}

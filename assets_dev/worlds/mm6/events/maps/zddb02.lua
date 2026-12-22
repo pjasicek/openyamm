@@ -46,7 +46,7 @@ end, "Crates filled with wood chips.")
 RegisterEvent(4, "Mead filled barrel.", function()
     if not IsAtLeast(MapVar(4), 4) then
         evt.StatusText("You drink the mead and are feeling good.")
-        AddValue(PoisonedGreen, 5)
+        AddValue(Drunk, 5)
         AddValue(MapVar(4), 1)
         return
     end

@@ -343,7 +343,7 @@ end)
 RegisterEvent(451, "Take a Drink", function()
     if not IsAtLeast(EnduranceBonus, 35) then
         if not IsAtLeast(BaseEndurance, 35) then
-            SetValue(Paralyzed, 0)
+            SetValue(PoisonedRed, 0)
             evt.StatusText("Not Very Refreshing")
             return
         end

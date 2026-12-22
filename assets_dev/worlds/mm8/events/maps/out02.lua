@@ -865,7 +865,7 @@ end, "Drink from the well")
 
 RegisterEvent(102, "Drink from the well", function()
     evt.StatusText("That was not so refreshing")
-    SetValue(PoisonedRed, 0)
+    SetValue(PoisonedYellow, 0)
 end, "Drink from the well")
 
 RegisterEvent(103, "Drink from the well", function()
@@ -1247,7 +1247,7 @@ end, "Door")
 RegisterEvent(495, "Tree", function()
     if IsQBitSet(QBit(272)) then -- Reagant spout area 2
         return
-    elseif IsAtLeast(DisarmTrapSkill, 3) then
+    elseif IsAtLeast(PerceptionSkill, 3) then
         local randomStep = PickRandomOption(495, 4, {5, 7, 9, 11, 13})
         if randomStep == 5 then
             evt.SummonItem(200, 1376, 5312, 126, 1000, 1, true) -- Widowsweep Berries
@@ -1270,7 +1270,7 @@ end, "Tree")
 RegisterEvent(497, "Rock", function()
     if IsQBitSet(QBit(273)) then -- Reagant spout area 2
         return
-    elseif IsAtLeast(DisarmTrapSkill, 7) then
+    elseif IsAtLeast(PerceptionSkill, 7) then
         local randomStep = PickRandomOption(497, 4, {5, 7, 9, 11, 13, 15})
         if randomStep == 5 then
             evt.SummonItem(240, 11520, 14320, 992, 1000, 1, true) -- Might Boost

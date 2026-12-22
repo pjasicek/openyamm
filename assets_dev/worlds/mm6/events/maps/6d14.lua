@@ -147,7 +147,7 @@ end, "Sarcophagus")
 RegisterEvent(21, "Burial niche", function()
     evt.StatusText("Fumes make you feel sick.")
     evt.ForPlayer(6)
-    AddValue(Unconscious, 2)
+    AddValue(DiseasedRed, 2)
 end, "Burial niche")
 
 RegisterEvent(22, "Burial niche", function()

@@ -738,7 +738,7 @@ RegisterEvent(163, "Drink from Fountain", function()
 end, "Drink from Fountain")
 
 RegisterEvent(164, "Drink from Trough.", function()
-    SetValue(PoisonedGreen, 0)
+    SetValue(Drunk, 0)
     evt.StatusText("Hic…")
 end, "Drink from Trough.")
 

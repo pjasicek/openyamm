@@ -1125,11 +1125,58 @@ uint32_t eventStepKey(uint32_t eventId, uint32_t step)
     return (eventId << 8) | step;
 }
 
-EvtVariable canonicalMm8Variable(uint32_t rawVariableId, uint32_t index)
+constexpr EvtVariable UnnamedVariable = static_cast<EvtVariable>(0);
+
+// MMerge's converted MM6 and MM7 events use MM8's variable numbers as well; EvtVariable and the Lua names keep MM7's.
+EvtVariable canonicalMm8Variable(uint32_t rawVariableId)
 {
-    if (rawVariableId == 0x00E1u && index != 0)
+    // MM8 put three racial skills (0x59-0x5B) before Identify Item, and Regeneration (0x62) in place of MM7's
+    // Diplomacy and Thievery. No event uses those four, and there is no Lua name for them.
+    if ((rawVariableId >= 0x0059u && rawVariableId <= 0x005Bu) || rawVariableId == 0x0062u)
+    {
+        return UnnamedVariable;
+    }
+
+    // Identify Item to Perception
+    if (rawVariableId >= 0x005Cu && rawVariableId <= 0x0061u)
+    {
+        return static_cast<EvtVariable>(rawVariableId - 3u);
+    }
+
+    // Disarm Traps to Learning, the conditions and MainCondition (MajorCondition)
+    if (rawVariableId >= 0x0063u && rawVariableId <= 0x007Cu)
+    {
+        return static_cast<EvtVariable>(rawVariableId - 2u);
+    }
+
+    // MapVar0-74 (0x7D-0xC7) keep their raw number, so they come out as MapVar(2) and up: saves, overlays and the
+    // other scripts of these maps store them that way.
+    if (rawVariableId >= 0x007Du && rawVariableId <= 0x00C5u)
+    {
+        return static_cast<EvtVariable>(rawVariableId);
+    }
+
+    // The last two have no slot left in that numbering; no event uses them.
+    if (rawVariableId == 0x00C6u || rawVariableId == 0x00C7u)
+    {
+        return UnnamedVariable;
+    }
+
+    // MapVar75-99, the variables of the interactive decorations
+    if (rawVariableId >= 0x00C8u && rawVariableId <= 0x00E0u)
+    {
+        return static_cast<EvtVariable>(rawVariableId - 2u);
+    }
+
+    if (rawVariableId == 0x00E1u)
     {
         return EvtVariable::AutoNotes;
+    }
+
+    // IsMightMoreThanBase to IsLuckMoreThanBase
+    if (rawVariableId >= 0x00E2u && rawVariableId <= 0x00E8u)
+    {
+        return static_cast<EvtVariable>(rawVariableId - 2u);
     }
 
     if (rawVariableId == 0x00F5u)
@@ -1193,7 +1240,12 @@ FormattedSelector formatSelector(
         return {"ReputationInCurrentLocation", SelectorSemantic::ReputationIs, 0, 0};
     }
 
-    const EvtVariable variableId = canonicalMm8Variable(rawVariableId, index);
+    const EvtVariable variableId = canonicalMm8Variable(rawVariableId);
+
+    if (variableId == UnnamedVariable)
+    {
+        return {"0"};
+    }
 
     if (variableId == EvtVariable::QBits)
     {
@@ -2075,6 +2127,13 @@ LegacyLuaInstruction decodeInstruction(
     if (instruction.value1)
     {
         decoded.arguments.push_back(*instruction.value1);
+    }
+
+    // MMerge converted MM6's Perception check (6T1 event 26, the only one) to 0x60, which is Meditation, not 0x61.
+    if (decoded.operation == LegacyLuaOperation::Compare && version == LegacyEventVersion::Mm6
+        && !decoded.arguments.empty() && (decoded.arguments[0] & 0xFFFFu) == 0x0060u)
+    {
+        decoded.arguments[0] += 1;
     }
 
     if (instruction.value2)
@@ -9781,7 +9840,8 @@ bool tryEmitCompactConditionReturnBlock(
     uint8_t startStep,
     const LegacyLuaExportLookups &lookups,
     const std::map<uint8_t, size_t> &predecessorCounts,
-    std::vector<uint8_t> &skippedSteps)
+    std::vector<uint8_t> &skippedSteps,
+    std::optional<uint8_t> &continuation)
 {
     NormalStepInfo stepInfo;
 
@@ -9852,6 +9912,7 @@ bool tryEmitCompactConditionReturnBlock(
             markSkipped(step);
         }
 
+        continuation = falseRawStep;
         return true;
     }
 
@@ -9883,6 +9944,7 @@ bool tryEmitCompactConditionReturnBlock(
         markSkipped(step);
     }
 
+    continuation = instruction.jumpTargetStep;
     return true;
 }
 
@@ -9893,7 +9955,8 @@ bool tryEmitCompactPositiveOptionalSkipBlock(
     uint8_t startStep,
     const LegacyLuaExportLookups &lookups,
     const std::map<uint8_t, size_t> &predecessorCounts,
-    std::vector<uint8_t> &skippedSteps)
+    std::vector<uint8_t> &skippedSteps,
+    std::optional<uint8_t> &continuation)
 {
     NormalStepInfo stepInfo;
 
@@ -9977,6 +10040,7 @@ bool tryEmitCompactPositiveOptionalSkipBlock(
         markSkipped(step);
     }
 
+    continuation = continuationStep;
     return true;
 }
 
@@ -10290,7 +10354,8 @@ bool tryEmitCompactOptionalPrelude(
     uint8_t startStep,
     const LegacyLuaExportLookups &lookups,
     const std::map<uint8_t, size_t> &predecessorCounts,
-    std::vector<uint8_t> &skippedSteps)
+    std::vector<uint8_t> &skippedSteps,
+    std::optional<uint8_t> &continuation)
 {
     std::vector<std::string> conditions;
     std::vector<std::optional<std::string>> comments;
@@ -10451,6 +10516,7 @@ bool tryEmitCompactOptionalPrelude(
         }
     }
 
+    continuation = preludeIsland.returns ? std::nullopt : preludeIsland.continuation;
     return true;
 }
 
@@ -10461,7 +10527,8 @@ bool tryEmitCompactNestedOptionalBlock(
     uint8_t startStep,
     const LegacyLuaExportLookups &lookups,
     const std::map<uint8_t, size_t> &predecessorCounts,
-    std::vector<uint8_t> &skippedSteps)
+    std::vector<uint8_t> &skippedSteps,
+    std::optional<uint8_t> &continuation)
 {
     NormalStepInfo outerStepInfo;
 
@@ -10574,6 +10641,7 @@ bool tryEmitCompactNestedOptionalBlock(
         markSkipped(step);
     }
 
+    continuation = actionIsland.continuation;
     return true;
 }
 
@@ -10584,7 +10652,8 @@ bool tryEmitCompactFalseOptionalBlock(
     uint8_t startStep,
     const LegacyLuaExportLookups &lookups,
     const std::map<uint8_t, size_t> &predecessorCounts,
-    std::vector<uint8_t> &skippedSteps)
+    std::vector<uint8_t> &skippedSteps,
+    std::optional<uint8_t> &continuation)
 {
     NormalStepInfo stepInfo;
 
@@ -10679,6 +10748,7 @@ bool tryEmitCompactFalseOptionalBlock(
         markSkipped(step);
     }
 
+    continuation = falseIsland.returns ? std::nullopt : falseIsland.continuation;
     return true;
 }
 
@@ -10710,6 +10780,73 @@ bool emitCompactGotoOrReturn(
 
     emitIndentedLineWithComment(stream, "goto " + compactStepLabel(*targetStep), std::nullopt, indentLevel);
     return true;
+}
+
+struct CompactLabels
+{
+    std::vector<uint8_t> emitted;
+    std::vector<uint8_t> required;
+};
+
+// A block written by one of the tryEmitCompact* functions goes on at its continuation (none: it returns), which need
+// not be the next step that is still to be written.
+bool emitCompactBlockContinuation(
+    std::ostringstream &stream,
+    const LegacyLuaEvent &event,
+    const std::vector<uint8_t> &steps,
+    size_t blockIndex,
+    std::optional<uint8_t> continuation,
+    const std::vector<uint8_t> &skippedSteps,
+    CompactLabels &labels)
+{
+    const auto followingIterator = std::find_if(
+        steps.begin() + blockIndex + 1,
+        steps.end(),
+        [&skippedSteps](uint8_t step)
+        {
+            return std::find(skippedSteps.begin(), skippedSteps.end(), step) == skippedSteps.end();
+        });
+    const std::optional<uint8_t> followingStep = followingIterator != steps.end()
+        ? std::optional<uint8_t>(*followingIterator)
+        : std::nullopt;
+    std::optional<uint8_t> target;
+    std::optional<uint8_t> following;
+
+    if (!resolveSignificantStep(event, steps, continuation, target)
+        || !resolveSignificantStep(event, steps, followingStep, following))
+    {
+        return false;
+    }
+
+    if (target && isExitOnlyCompactStep(event, *target))
+    {
+        target.reset();
+    }
+
+    if (following && isExitOnlyCompactStep(event, *following))
+    {
+        following.reset();
+    }
+
+    if (target == following)
+    {
+        return true;
+    }
+
+    if (target)
+    {
+        const std::optional<size_t> targetIndex = findStepIndex(steps, *target);
+
+        if (targetIndex && *targetIndex <= blockIndex
+            && std::find(labels.emitted.begin(), labels.emitted.end(), *target) == labels.emitted.end())
+        {
+            return false;
+        }
+
+        labels.required.push_back(*target);
+    }
+
+    return emitCompactGotoOrReturn(stream, steps, target, std::nullopt, 1);
 }
 
 bool emitCompactConditionalTransfer(
@@ -10797,6 +10934,7 @@ bool tryEmitCompactCfgNormalEventFunction(
     const std::map<uint8_t, size_t> predecessorCounts = collectNormalPredecessorCounts(event, steps);
     const std::map<uint8_t, std::vector<uint8_t>> predecessors = collectNormalPredecessorSteps(event, steps);
     std::vector<uint8_t> skippedSteps;
+    CompactLabels labels;
     emitEventRegistrationHeader(stream, registerFunction, eventId, title, hint);
 
     if (tryEmitCompactMemoryCrystalRestoreBody(stream, event, steps, lookups))
@@ -10826,35 +10964,35 @@ bool tryEmitCompactCfgNormalEventFunction(
         }
 
         const bool isLabelTarget = std::find(labelTargets.begin(), labelTargets.end(), step) != labelTargets.end();
-        const bool needsLabel = isLabelTarget && compactLabelHasUnskippedPredecessor(predecessors, skippedSteps, step);
+        const bool needsLabel =
+            (isLabelTarget && compactLabelHasUnskippedPredecessor(predecessors, skippedSteps, step))
+            || std::find(labels.required.begin(), labels.required.end(), step) != labels.required.end();
 
         if (needsLabel)
         {
+            labels.emitted.push_back(step);
             stream << "    ::" << compactStepLabel(step) << "::\n";
         }
 
-        if (tryEmitCompactNestedOptionalBlock(stream, event, steps, step, lookups, predecessorCounts, skippedSteps))
-        {
-            continue;
-        }
+        std::optional<uint8_t> continuation;
 
-        if (tryEmitCompactConditionReturnBlock(stream, event, steps, step, lookups, predecessorCounts, skippedSteps))
+        if (tryEmitCompactNestedOptionalBlock(
+                stream, event, steps, step, lookups, predecessorCounts, skippedSteps, continuation)
+            || tryEmitCompactConditionReturnBlock(
+                stream, event, steps, step, lookups, predecessorCounts, skippedSteps, continuation)
+            || tryEmitCompactPositiveOptionalSkipBlock(
+                stream, event, steps, step, lookups, predecessorCounts, skippedSteps, continuation)
+            || tryEmitCompactFalseOptionalBlock(
+                stream, event, steps, step, lookups, predecessorCounts, skippedSteps, continuation)
+            || tryEmitCompactOptionalPrelude(
+                stream, event, steps, step, lookups, predecessorCounts, skippedSteps, continuation))
         {
-            continue;
-        }
+            if (!emitCompactBlockContinuation(
+                    stream, event, steps, stepIndex, continuation, skippedSteps, labels))
+            {
+                return false;
+            }
 
-        if (tryEmitCompactPositiveOptionalSkipBlock(stream, event, steps, step, lookups, predecessorCounts, skippedSteps))
-        {
-            continue;
-        }
-
-        if (tryEmitCompactFalseOptionalBlock(stream, event, steps, step, lookups, predecessorCounts, skippedSteps))
-        {
-            continue;
-        }
-
-        if (tryEmitCompactOptionalPrelude(stream, event, steps, step, lookups, predecessorCounts, skippedSteps))
-        {
             continue;
         }
 
@@ -10972,6 +11110,14 @@ bool tryEmitCompactCfgNormalEventFunction(
 
             default:
                 return false;
+        }
+    }
+
+    for (uint8_t label : labels.required)
+    {
+        if (std::find(labels.emitted.begin(), labels.emitted.end(), label) == labels.emitted.end())
+        {
+            return false;
         }
     }
 

@@ -206,12 +206,12 @@ RegisterEvent(205, "Well", function()
     if randomStep == 5 then
         local randomStep = PickRandomOption(205, 6, {7, 9, 11, 12})
         if randomStep == 7 then
-            SetValue(MapVar(0), 0)
+            SetValue(Eradicated, 0)
         elseif randomStep == 9 then
             SetValue(Age, 0)
             AddValue(Experience, 5000)
         elseif randomStep == 12 then
-            SetValue(Eradicated, 0)
+            SetValue(Dead, 0)
         end
     elseif randomStep == 14 then
         local randomStep = PickRandomOption(205, 15, {16, 18, 20})
@@ -220,7 +220,7 @@ RegisterEvent(205, "Well", function()
         elseif randomStep == 18 then
             AddValue(FireResistanceBonus, 50)
         elseif randomStep == 20 then
-            SetValue(MajorCondition, 0)
+            SetValue(Stoned, 0)
         end
     elseif randomStep == 22 then
         local randomStep = PickRandomOption(205, 23, {24, 26, 28})

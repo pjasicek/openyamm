@@ -9,6 +9,7 @@
 #include "game/items/ItemRuntime.h"
 #include "game/maps/MapDeltaData.h"
 #include "game/maps/OutdoorSceneYml.h"
+#include "game/maps/SaveSections.h"
 #include "game/tables/ChestTable.h"
 
 #include "tests/RegressionGameData.h"
@@ -533,6 +534,36 @@ TEST_CASE("chest materialization keeps unplaced guaranteed items hidden instead 
     CHECK_EQ(view.items.front().itemId, *secondItemId);
 }
 
+TEST_CASE("an ensured chest item is added once, and waits hidden while the chest is full")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    const std::optional<uint32_t> firstItemId = findSmallChestLootCandidateItemId(gameData.itemTable);
+    REQUIRE(firstItemId.has_value());
+    const std::optional<uint32_t> secondItemId = findSmallChestLootCandidateItemId(gameData.itemTable, *firstItemId);
+    REQUIRE(secondItemId.has_value());
+    OpenYAMM::Game::GameplayChestViewState view = {};
+    view.gridWidth = 1;
+    view.gridHeight = 1;
+
+    OpenYAMM::Game::ensureChestItem(view, *firstItemId, 0, 0, &gameData.itemTable);
+    OpenYAMM::Game::ensureChestItem(view, *firstItemId, 0, 0, &gameData.itemTable);
+    REQUIRE_EQ(view.items.size(), 1u);
+    CHECK_EQ(view.items.front().itemId, *firstItemId);
+    CHECK(view.hiddenItems.empty());
+
+    OpenYAMM::Game::ensureChestItem(view, *secondItemId, 0, 0, &gameData.itemTable);
+    OpenYAMM::Game::ensureChestItem(view, *secondItemId, 0, 0, &gameData.itemTable);
+    CHECK_EQ(view.items.size(), 1u);
+    REQUIRE_EQ(view.hiddenItems.size(), 1u);
+    CHECK_EQ(view.hiddenItems.front().itemId, *secondItemId);
+
+    OpenYAMM::Game::GameplayChestItemState taken = {};
+    REQUIRE(OpenYAMM::Game::takeChestItem(view, 0, taken));
+    REQUIRE_EQ(view.items.size(), 1u);
+    CHECK_EQ(view.items.front().itemId, *secondItemId);
+    CHECK(view.hiddenItems.empty());
+}
+
 TEST_CASE("chest materialization discards random overflow instead of hiding it")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
@@ -1024,6 +1055,17 @@ TEST_CASE("chest open requests are one-shot transient event outputs")
     OpenYAMM::Game::clearTransientEventRuntimeState(runtimeState);
 
     CHECK(runtimeState.openedChestIds.empty());
+}
+
+TEST_CASE("a save's old chest item requests are dropped, so a taken quest item does not come back")
+{
+    OpenYAMM::Game::EventRuntimeState saved = {};
+    saved.chestItemRequests[1].push_back({.itemId = 2119u});
+    const std::vector<uint8_t> bytes = OpenYAMM::Game::SaveSections::encode(saved);
+
+    OpenYAMM::Game::EventRuntimeState loaded = {};
+    REQUIRE(OpenYAMM::Game::SaveSections::decode(bytes, loaded));
+    CHECK(loaded.chestItemRequests.empty());
 }
 
 TEST_CASE("treasure marker gold follows the marker level, or the item tier in a groundGoldByItemTier world")

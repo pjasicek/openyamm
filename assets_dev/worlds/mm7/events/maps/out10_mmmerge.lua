@@ -8,3 +8,8 @@ RegisterMapOnLoadEvent(65010, "MMerge Mount Nighon resident relations", function
         evt.SetMonsterRelation(peasantId, 419, 0) -- Human1 peasant -> Water Warlock
     end
 end)
+
+-- Corrected arrival direction.
+ReplaceMapEvent(504, "Enter Thunderfist Mountain", function()
+    evt.MoveToMap(-11058, 4858, 3969, 1920, 0, 0, 406, 9, "7d07.blv") -- Thunderfist Mountain
+end, "Enter Thunderfist Mountain")

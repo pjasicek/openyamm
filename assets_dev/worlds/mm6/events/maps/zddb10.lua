@@ -85,7 +85,7 @@ end, "Old bones.")
 
 RegisterEvent(9, "Wall with missing bricks.", function(continueStep)
     if continueStep == 2 then
-        AddValue(Insane, 1)
+        AddValue(Afraid, 1)
     end
     if continueStep ~= nil then return end
     evt.SetMessage("Something slimey moves behind this brick wall.")
@@ -94,12 +94,12 @@ end, "Wall with missing bricks.")
 
 RegisterEvent(10, "Wall with missing bricks.", function()
     evt.StatusText("Something slimey moves behind this brick wall.")
-    AddValue(Insane, 2)
+    AddValue(Afraid, 2)
 end, "Wall with missing bricks.")
 
 RegisterEvent(11, "Wall with missing bricks.", function()
     evt.StatusText("Something slimey moves behind this brick wall.")
-    AddValue(Insane, 2)
+    AddValue(Afraid, 2)
 end, "Wall with missing bricks.")
 
 RegisterEvent(12, "Chest.", function()
@@ -118,7 +118,7 @@ end)
 RegisterEvent(19, "Old bones.", function()
     evt.StatusText("You get a bad feeling from the bones.")
     evt.ForPlayer(6)
-    AddValue(Asleep, 1)
+    AddValue(Cursed, 1)
 end, "Old bones.")
 
 RegisterEvent(20, "Iron Maiden", function()
@@ -429,7 +429,7 @@ end, "Long dead adventurer.")
 
 RegisterEvent(35, "Skeleton in a cage.", function()
     evt.StatusText("The skeleton grabs for you.")
-    AddValue(Insane, 1)
+    AddValue(Afraid, 1)
 end, "Skeleton in a cage.")
 
 RegisterEvent(37, nil, function()

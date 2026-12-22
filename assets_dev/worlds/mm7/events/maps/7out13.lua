@@ -418,20 +418,20 @@ RegisterEvent(212, "Stables", nil, "Stables")
 RegisterEvent(213, "Stone", nil, "Stone")
 
 RegisterEvent(214, "Drink", function()
-    if not IsAtLeast(DiseasedYellow, 0) then
-        if IsAtLeast(DiseasedRed, 0) then
+    if not IsAtLeast(DiseasedGreen, 0) then
+        if IsAtLeast(DiseasedYellow, 0) then
             evt.StatusText("You decide it would be a bad idea to try that again.")
             return
-        elseif IsAtLeast(Unconscious, 0) then
+        elseif IsAtLeast(DiseasedRed, 0) then
             evt.StatusText("You decide it would be a bad idea to try that again.")
         else
             local randomStep = PickRandomOption(214, 4, {5, 7, 9})
             if randomStep == 5 then
-                SetValue(DiseasedYellow, 0)
+                SetValue(DiseasedGreen, 0)
             elseif randomStep == 7 then
-                SetValue(DiseasedRed, 0)
+                SetValue(DiseasedYellow, 0)
             elseif randomStep == 9 then
-                SetValue(Unconscious, 0)
+                SetValue(DiseasedRed, 0)
             end
             evt.StatusText("You do not feel well.")
         end

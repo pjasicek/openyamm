@@ -578,6 +578,7 @@ RegisterEvent(451, nil, function()
     if not IsQBitSet(QBit(659)) then -- Gave artifact to arbiter
         SetValue(MapVar(6), 13)
     end
+    goto step_11
     ::step_8::
     SubtractValue(MapVar(5), 1)
     goto step_11

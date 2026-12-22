@@ -665,7 +665,7 @@ end, "Drink from Well.")
 
 RegisterEvent(101, "Drink from Well.", function()
     evt.DamagePlayer(Players.Current, const.Damage.Water, 40)
-    SetValue(PoisonedYellow, 1)
+    SetValue(PoisonedGreen, 1)
     evt.StatusText("Poison!")
 end, "Drink from Well.")
 

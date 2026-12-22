@@ -72,6 +72,15 @@ bool tryPlaceChestItemAt(
     uint8_t gridX,
     uint8_t gridY);
 
+// evt.EnsureChestItem: puts the item into the chest unless it is there already, at the cell, else the first free place,
+// else hidden until there is room.
+void ensureChestItem(
+    GameplayChestViewState &view,
+    uint32_t itemId,
+    uint8_t gridX,
+    uint8_t gridY,
+    const ItemTable *pItemTable);
+
 ChestTrapOpenResult resolveChestTrapOpen(
     const Party &party,
     const MapStatsEntry &map,

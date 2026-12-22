@@ -464,7 +464,7 @@ RegisterEvent(162, "Drink from Fountain", function()
 end, "Drink from Fountain")
 
 RegisterEvent(163, "Drink from Fountain", function()
-    SetValue(DiseasedGreen, 0)
+    SetValue(Insane, 0)
     evt.StatusText("WOW!")
 end, "Drink from Fountain")
 

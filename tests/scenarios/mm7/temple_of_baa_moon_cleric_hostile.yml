@@ -1,0 +1,16 @@
+# OY-612: one placed Cleric of the Moon (actor 7) had monster group 51, not the group 56 the load event makes hostile.
+id: mm7.temple_of_baa_moon_cleric_hostile
+title: "MM7 Temple of Baa (Avlee): every placed Cleric of the Moon is hostile"
+world: mm7
+mode: faithful
+tags: [mm7, events, combat]
+steps:
+  - new_game_flow:
+      start_map: 7out02.odm
+  - load_map: {map: d04.blv}
+  - set_pose: {map: d04.blv, x: -896, y: 7050, z: -1792, yaw_degrees: 90}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      actor_visible: {actor_index: 6, hostile_to_party: true}
+  - assert:
+      actor_visible: {actor_index: 7, hostile_to_party: true}

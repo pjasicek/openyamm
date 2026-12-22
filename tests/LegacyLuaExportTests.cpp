@@ -1041,3 +1041,160 @@ TEST_CASE("legacy lua exporter lists the journal quests each global topic hands 
     CHECK(pIngredients->front().itemCounts.size() == 3);
     CHECK(program->questHandIns(1) == nullptr);
 }
+
+TEST_CASE("legacy lua exporter reads the merged events' variables by MM8's numbers in every world (OY-683)")
+{
+    using namespace OpenYAMM::Game;
+    const std::filesystem::path worlds = std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/worlds";
+    const auto exportFile =
+        [&worlds](const char *pFile, LegacyEventVersion version, LegacyLuaExportScope scope)
+        {
+            EvtProgram program;
+            REQUIRE(program.loadFromBytes(readBinaryFixture(worlds / pFile)));
+            return generateLegacyEventLuaChunk(program, StrTable{}, LegacyLuaExportLookups{}, scope, version);
+        };
+    const auto contains = [](const std::string &text, const char *pPart)
+    {
+        return text.find(pPart) != std::string::npos;
+    };
+    const LegacyLuaExportScope map = LegacyLuaExportScope::Map;
+
+    // Agar's cauldron kills whoever is not cursed.
+    const std::string cauldron = extractLuaEvent(
+        exportFile("mm6/_legacy/events/6D19.EVT", LegacyEventVersion::Mm6, map), "RegisterEvent(35,");
+    INFO(cauldron);
+    CHECK(contains(cauldron, "if not IsAtLeast(Cursed, 0) then\n        SetValue(Dead, 0)\n"));
+
+    // MMerge wrote this one Perception check as Meditation.
+    const std::string haunted = extractLuaEvent(
+        exportFile("mm6/_legacy/events/6T1.EVT", LegacyEventVersion::Mm6, map), "RegisterEvent(26,");
+    INFO(haunted);
+    CHECK(contains(haunted, "IsAtLeast(PerceptionSkill, 1)"));
+    CHECK(contains(haunted, "IsAtLeast(Cursed, 1)"));
+
+    // The wishing well and the poisoned well.
+    const std::string wells = exportFile("mm7/_legacy/events/7out06.EVT", LegacyEventVersion::Mm7, map);
+    const std::string wishingWell = extractLuaEvent(wells, "RegisterEvent(459,");
+    INFO(wishingWell);
+    CHECK(contains(wishingWell, "SetValue(Insane, 0)"));
+    CHECK(contains(wishingWell, "SetValue(Cursed, 0)"));
+    CHECK(contains(wishingWell, "SetValue(Dead, 0)"));
+    CHECK_FALSE(contains(wishingWell, "Eradicated"));
+    const std::string poisonedWell = extractLuaEvent(wells, "RegisterEvent(460,");
+    INFO(poisonedWell);
+    CHECK(contains(poisonedWell, "SetValue(PoisonedGreen, 0)"));
+    CHECK(contains(poisonedWell, "SetValue(PoisonedYellow, 0)"));
+    CHECK(contains(poisonedWell, "SetValue(PoisonedRed, 0)"));
+    CHECK_FALSE(contains(poisonedWell, "Paralyzed"));
+
+    // "Disease Cured": MainCondition, not a map variable.
+    const std::string diseaseWell = extractLuaEvent(
+        exportFile("mm7/_legacy/events/7out03.EVT", LegacyEventVersion::Mm7, map), "RegisterEvent(205,");
+    INFO(diseaseWell);
+    CHECK(contains(diseaseWell, "IsAtLeast(DiseasedGreen, 0)"));
+    CHECK(contains(diseaseWell, "SetValue(MajorCondition, 0)"));
+    CHECK_FALSE(contains(diseaseWell, "MapVar"));
+
+    // The Lich Jar chest of the Walls of Mist writes a decoration variable, not the first autonote.
+    const std::string jarChest = extractLuaEvent(
+        exportFile("mm7/_legacy/events/7d11.EVT", LegacyEventVersion::Mm7, map), "RegisterEvent(176,");
+    INFO(jarChest);
+    CHECK(contains(jarChest, "SetValue(DecorVar(23), 1)"));
+    CHECK_FALSE(contains(jarChest, "SetAutonote"));
+
+    const std::string daggerWound = exportFile("mm8/_legacy/events/Out01.EVT", LegacyEventVersion::Mm8, map);
+    CHECK(contains(extractLuaEvent(daggerWound, "RegisterEvent(494,"), "IsAtLeast(PerceptionSkill, 3)"));
+    CHECK_FALSE(contains(daggerWound, "DisarmTrapSkill"));
+
+    const std::string barrel = extractLuaEvent(
+        exportFile("mm8/_legacy/events/Global.EVT", LegacyEventVersion::Mm8, LegacyLuaExportScope::Global),
+        "RegisterGlobalEvent(1752,");
+    INFO(barrel);
+    CHECK(contains(barrel, "IsAtLeast(PerceptionSkill, 6)"));
+    CHECK(contains(barrel, "SetValue(Cursed, 0)"));
+}
+
+TEST_CASE("legacy lua exporter keeps every variable range of MM8's numbers apart (OY-683)")
+{
+    using namespace OpenYAMM::Game;
+    struct ExpectedName
+    {
+        uint8_t variable = 0;
+        const char *pCall = nullptr;
+    };
+    const std::array<ExpectedName, 19> names = {{
+        {0x58, "SetValue(DarkSkill, 1)"},
+        {0x5C, "SetValue(IdentifyItemSkill, 1)"},
+        {0x60, "SetValue(MeditationSkill, 1)"},
+        {0x61, "SetValue(PerceptionSkill, 1)"},
+        {0x62, "SetValue(0, 1)"}, // Regeneration has no name
+        {0x63, "SetValue(DisarmTrapSkill, 1)"},
+        {0x6A, "SetValue(LearningSkill, 1)"},
+        {0x6B, "SetValue(Cursed, 1)"},
+        {0x7B, "SetValue(Eradicated, 1)"},
+        {0x7C, "SetValue(MajorCondition, 1)"},
+        // Map variables keep the numbers saves and overlays use, two above the original's.
+        {0x7D, "SetValue(MapVar(2), 1)"},
+        {0xC5, "SetValue(MapVar(74), 1)"},
+        {0xC8, "SetValue(DecorVar(0), 1)"},
+        {0xE0, "SetValue(DecorVar(24), 1)"},
+        {0xE1, "SetAutonote(1)"},
+        {0xE2, "SetValue(IsMightMoreThanBase, 1)"},
+        {0xE8, "SetValue(IsLuckMoreThanBase, 1)"},
+        {0xE9, "SetPlayerBit(PlayerBit(1))"},
+        {0xF5, "SetValue(SkillPoints, 1)"},
+    }};
+    std::vector<uint8_t> bytes;
+
+    for (const ExpectedName &name : names)
+    {
+        const std::vector<uint8_t> record = {10, name.variable, 0, 0, static_cast<uint8_t>(EvtOpcode::Set),
+            name.variable, 0, 1, 0, 0, 0};
+        bytes.insert(bytes.end(), record.begin(), record.end());
+        appendExitRecord(bytes, name.variable, 1);
+    }
+
+    EvtProgram program;
+    REQUIRE(program.loadFromBytes(bytes));
+
+    for (const LegacyEventVersion version :
+        {LegacyEventVersion::Mm6, LegacyEventVersion::Mm7, LegacyEventVersion::Mm8})
+    {
+        const std::string lua = generateLegacyEventLuaChunk(
+            program, StrTable{}, LegacyLuaExportLookups{}, LegacyLuaExportScope::Map, version);
+
+        for (const ExpectedName &name : names)
+        {
+            const std::string event =
+                extractLuaEvent(lua, "RegisterEvent(" + std::to_string(name.variable) + ",");
+            INFO(event);
+            CHECK(event.find(name.pCall) != std::string::npos);
+        }
+    }
+}
+
+TEST_CASE("legacy lua exporter jumps on after a block whose continuation is not the next step (GH-117)")
+{
+    using namespace OpenYAMM::Game;
+    const std::vector<uint8_t> bytes = readBinaryFixture(
+        std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/worlds/mm7/_legacy/events/7d29.EVT");
+    EvtProgram program;
+    REQUIRE(program.loadFromBytes(bytes));
+    const std::string lua = extractLuaEvent(
+        generateLegacyEventLuaChunk(
+            program, StrTable{}, LegacyLuaExportLookups{}, LegacyLuaExportScope::Map, LegacyEventVersion::Mm7),
+        "RegisterEvent(451,");
+    INFO(lua);
+
+    // Steps 5 to 7: without the arbiter's artifact both ways go on at step 11; step 8 belongs to the humans' one.
+    CHECK(lua.find(
+        "    if not IsQBitSet(QBit(659)) then\n"
+        "        SetValue(MapVar(6), 13)\n"
+        "    end\n"
+        "    goto step_11\n"
+        "    ::step_8::\n") != std::string::npos);
+    CHECK(lua.find("    ::step_11::\n") != std::string::npos);
+
+    // The label and its jumps form valid Lua.
+    exportPressureTrapProgram(bytes, LegacyEventVersion::Mm7, "7d29.blv");
+}

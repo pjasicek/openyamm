@@ -11,3 +11,16 @@ buy: "Buy the ledger: {price} gold"
 bought: >-
   There you are: the Ledger of Teachers of {continent}. Every trainer is now in your journal's notes.
 too_poor: That's more gold than you carry, friend.
+# Lessons whose topic a script gives an NPC only after a quest. While the NPC lacks the topic, the Trainers notes list
+# the lesson at the NPC's home, marked as taught after a quest; an NPC living nowhere yet (MM7's advisers, before the
+# party has served their side) is left out. A unit test compares the list with the event Lua.
+quest_teachers:
+  - {npc: 817, topic: 1520}  # Avinril Smythers, Master Axe (global event 1604)
+  - {npc: 817, topic: 311}   # Avinril Smythers, Grand Master Axe (Global_mm6_mmmerge.lua, QBit 1051)
+  - {npc: 419, topic: 973}   # Resurectra, Grand Master Blaster (global event 906)
+  - {npc: 420, topic: 972}   # Crag Hack, Master Blaster (906)
+  - {npc: 421, topic: 971}   # Sir Caneghem, Expert Blaster (906)
+  - {npc: 423, topic: 973}   # Kastore, Grand Master Blaster (916)
+  - {npc: 424, topic: 972}   # Maximus, Master Blaster (916)
+  - {npc: 425, topic: 971}   # Dark Shade, Expert Blaster (916)
+  - {npc: 423, topic: 1012}  # Kastore, Grand Master Dark Magic (7d26.lua, event 376)

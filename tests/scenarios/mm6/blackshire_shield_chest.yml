@@ -1,0 +1,32 @@
+# OY-684: the Blackshire chest holds Lord Kilburn's Shield (2119) once. The script's request for it stayed in the event
+# state, and in saves, and put a new shield into the chest at every later event.
+id: mm6.blackshire_shield_chest
+title: "MM6 Blackshire: the chest gives Lord Kilburn's Shield once, also after a reload and a return"
+world: mm6
+mode: faithful
+tags: [mm6, chests, events]
+steps:
+  - new_game_flow:
+      start_map: outb2.odm
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        loot_chest(68)
+        if item_count(2119) ~= 1 then error("first opening: " .. item_count(2119) .. " shields") end
+        loot_chest(68)
+        if item_count(2119) ~= 1 then error("second opening: " .. item_count(2119) .. " shields") end
+  - save_game: opened
+  - load_game: opened
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        loot_chest(68)
+        if item_count(2119) ~= 1 then error("after the reload: " .. item_count(2119) .. " shields") end
+  - load_map: {map: oute3.odm}
+  - advance_runtime: {seconds: 0.5}
+  - load_map: {map: outb2.odm}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        loot_chest(68)
+        if item_count(2119) ~= 1 then error("after the return: " .. item_count(2119) .. " shields") end

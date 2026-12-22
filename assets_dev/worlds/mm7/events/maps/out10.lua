@@ -402,7 +402,7 @@ end, "Obelisk")
 
 RegisterEvent(454, nil, function()
     evt.ForPlayer(Players.All)
-    SetValue(Eradicated, 0)
+    SetValue(Dead, 0)
 end)
 
 RegisterEvent(500, nil, function()

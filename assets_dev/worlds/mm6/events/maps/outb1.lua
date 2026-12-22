@@ -264,12 +264,12 @@ RegisterEvent(103, "Drink from Fountain", function()
     if not IsPlayerBitSet(PlayerBit(68)) then
         SetPlayerBit(PlayerBit(68))
         AddValue(FireResistance, 10)
-        SetValue(MapVar(0), 0)
+        SetValue(Eradicated, 0)
         evt.StatusText("+10 Magic resistance permanent.")
         SetAutonote(436) -- 10 Points of permanent magic resistance from the fountain north of the Dragon Tower in the town of Kriegspire.
         return
     end
-    SetValue(MapVar(0), 0)
+    SetValue(Eradicated, 0)
 end, "Drink from Fountain")
 
 RegisterEvent(104, "Drink from Fountain", function()
@@ -289,12 +289,12 @@ RegisterEvent(105, "Drink from Fountain", function()
         AddValue(AirResistance, 5)
         AddValue(WaterResistance, 5)
         AddValue(EarthResistance, 5)
-        SetValue(Eradicated, 0)
+        SetValue(Dead, 0)
         evt.StatusText("+5 Elemental resistance permanent.")
         SetAutonote(438) -- 5 Points of permanent fire, electricity, cold, and poison resistance from the fountain northwest of the Superior Temple of Baa.
         return
     end
-    SetValue(Eradicated, 0)
+    SetValue(Dead, 0)
 end, "Drink from Fountain")
 
 RegisterEvent(150, "Pedestal", function()

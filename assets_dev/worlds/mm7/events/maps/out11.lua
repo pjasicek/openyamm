@@ -384,11 +384,11 @@ RegisterEvent(321, "Drink from the Well", function()
 end, "Drink from the Well")
 
 RegisterEvent(322, "Drink from the Well", function()
-    if not IsAtLeast(Dead, 0) then
+    if not IsAtLeast(Paralyzed, 0) then
         evt.StatusText("Refreshing!")
         return
     end
-    SetValue(MapVar(1), 0)
+    SetValue(MajorCondition, 0)
     evt.StatusText("Paralysis Relieved")
 end, "Drink from the Well")
 
