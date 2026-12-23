@@ -1,0 +1,1 @@
+Replace only the grey background of image 1 with one completely flat, uniform, pure magenta colour (#FF00FF), without any gradient, light or shadow, and remove the shadow on the floor. Keep the woman, her face, hair, clothing, boots, colours, pose, size and position pixel for pixel exactly as they are.
