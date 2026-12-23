@@ -451,6 +451,8 @@ public:
         ActorMm9State mm9;
         ActorMm9WorldFacts mm9World;
         MonsterAttackAbility queuedAttackAbility = MonsterAttackAbility::Attack1;
+        // Whom the attack under way was started at (ActorRuntimeFacts::attackVictim); runtime only, not saved.
+        ActorAiAttackVictim attackVictim;
         OutdoorMoveState movementState = {};
         bool movementStateInitialized = false;
         float crowdSideLockRemainingSeconds = 0.0f;

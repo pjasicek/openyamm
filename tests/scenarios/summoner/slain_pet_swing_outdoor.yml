@@ -1,0 +1,49 @@
+# Six soldiers fight a Beast on Stay 1,500 from the party, under Standard. It dies while one of them is in mid-swing:
+# that soldier takes the party as its target at once, but the blow it had started was meant for the Beast and hurts no
+# one (it used to strike the party from across the field).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/slain_pet_swing_outdoor.yml --scenario-no-color
+id: summoner.slain_pet_swing_outdoor
+title: "Summoner pets outdoors: a blow swung at a slain Beast does not land on the party"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 200
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 500, spell_points: 2000}
+  - clear_hostiles: {radius: 90000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - press_action: {action: pet_stay}
+  - advance_runtime: {seconds: 1.0}
+  - set_pose: {map: oute3.odm, x: -11228, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - console: {line: "arena trace on"}
+  - spawn_actor: {monster_id: 4, x: -9538, y: -11319, z: 200}
+  - spawn_actor: {monster_id: 4, x: -9918, y: -11319, z: 200}
+  - spawn_actor: {monster_id: 4, x: -9728, y: -11129, z: 200}
+  - spawn_actor: {monster_id: 4, x: -9728, y: -11509, z: 200}
+  - spawn_actor: {monster_id: 4, x: -9588, y: -11179, z: 200}
+  - spawn_actor: {monster_id: 4, x: -9868, y: -11459, z: 200}
+  - advance_runtime: {seconds: 3.3}
+  - assert: {ai_trace: {actor_index: last-3, event: impact, max_count: 1, report: true}}
+  - assert: {member_points: {member_index: 0, health_min: 500}}
+  # The Beast slain in the middle of that swing.
+  - damage_actor: {actor_index: last-6, amount: 100000, by: monster}
+  - advance_runtime: {seconds: 0.6}
+  - assert:
+      summoned_pets: {kind: beast, count: 0, bodies: 0}
+  - assert: {ai_trace: {actor_index: last-3, event: target, latest: true, target: party, report: true}}
+  - assert: {ai_trace: {actor_index: last-3, event: impact, min_count: 2, report: true}}
+  - assert: {member_points: {member_index: 0, health_min: 500}}

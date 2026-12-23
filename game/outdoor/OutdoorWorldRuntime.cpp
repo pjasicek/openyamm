@@ -11884,6 +11884,7 @@ std::optional<ActorAiFacts> OutdoorWorldRuntime::collectOutdoorActorAiFacts(
     facts.runtime.motionState = actorAiMotionStateFromOutdoor(actor.aiState);
     facts.runtime.animationState = actorAiAnimationStateFromOutdoor(actor.animation);
     facts.runtime.queuedAttackAbility = gameplayAttackAbilityFromOutdoor(actor.queuedAttackAbility);
+    facts.runtime.attackVictim = actor.attackVictim;
     facts.runtime.animationTimeTicks = actor.animationTimeTicks;
     facts.runtime.hitstopActive = m_actorHitFeedback.hitstopActive(actorIndex);
     facts.runtime.recoverySeconds = actor.recoverySeconds;
@@ -12822,6 +12823,11 @@ void OutdoorWorldRuntime::applyOutdoorActorStateUpdate(
     if (state.queuedAttackAbility)
     {
         actor.queuedAttackAbility = outdoorAttackAbilityFromGameplay(*state.queuedAttackAbility);
+    }
+
+    if (state.attackVictim)
+    {
+        actor.attackVictim = *state.attackVictim;
     }
 }
 

@@ -140,6 +140,8 @@ public:
         ActorAiMotionState motionState = ActorAiMotionState::Standing;
         ActorAiAnimationState animationState = ActorAiAnimationState::Standing;
         GameplayActorAttackAbility queuedAttackAbility = GameplayActorAttackAbility::Attack1;
+        // Whom the attack under way was started at (ActorRuntimeFacts::attackVictim); runtime only, not saved.
+        ActorAiAttackVictim attackVictim;
         GameplayActorSpellEffectState spellEffects = {};
         float preciseX = 0.0f;
         float preciseY = 0.0f;

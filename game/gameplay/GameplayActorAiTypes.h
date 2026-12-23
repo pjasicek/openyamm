@@ -793,11 +793,20 @@ struct ActorClipChoices
     uint8_t count = 0;
 };
 
+// The target an attack was started at.
+struct ActorAiAttackVictim
+{
+    ActorAiTargetKind kind = ActorAiTargetKind::None;
+    size_t actorIndex = static_cast<size_t>(-1);
+};
+
 struct ActorRuntimeFacts
 {
     ActorAiMotionState motionState = ActorAiMotionState::Standing;
     ActorAiAnimationState animationState = ActorAiAnimationState::Standing;
     GameplayActorAttackAbility queuedAttackAbility = GameplayActorAttackAbility::Attack1;
+    // Whom the attack under way was started at: its blow is meant for them alone (None: not known).
+    ActorAiAttackVictim attackVictim;
     float animationTimeTicks = 0.0f;
     // A party hit's hitstop (GameplayActorHitFeedback) holds the animation clock still; action timing still runs.
     bool hitstopActive = false;
@@ -1253,6 +1262,7 @@ struct ActorStateUpdate
     std::optional<float> skirmishSeconds;
     std::optional<int8_t> skirmishSide;
     std::optional<GameplayActorAttackAbility> queuedAttackAbility;
+    std::optional<ActorAiAttackVictim> attackVictim;
     std::optional<GameplayActorSpellEffectState> spellEffects;
     // An MM9 monster's loop state after this step, when it changed (ActorRuntimeFacts::mm9).
     std::optional<ActorMm9State> mm9;

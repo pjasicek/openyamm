@@ -1052,6 +1052,69 @@ TEST_CASE("shared actor AI returns to standing presentation when attack impact r
     CHECK(*update.state.attackCooldownSeconds > 0.0f);
 }
 
+TEST_CASE("shared actor AI: a blow strikes the one it was swung at, not the target the monster turned to since")
+{
+    GameplayActorAiSystem system;
+    ActorAiFrameFacts frame = makeFrame();
+    ActorAiFacts actor = makeActor(12, 109);
+    actor.world.active = true;
+    actor.identity.hostilityType = 4;
+    actor.status.hostileToParty = true;
+    actor.status.hasDetectedParty = true;
+    actor.stats.aiType = GameplayActorAiType::Normal;
+    actor.stats.attack1Damage.diceRolls = 1;
+    actor.stats.attack1Damage.diceSides = 4;
+    actor.runtime.motionState = ActorAiMotionState::Attacking;
+    actor.runtime.animationState = ActorAiAnimationState::AttackMelee;
+    actor.runtime.actionSeconds = 1.0f / 256.0f;
+    actor.runtime.attackCooldownSeconds = 0.5f;
+    actor.runtime.queuedAttackAbility = GameplayActorAttackAbility::Attack1;
+    actor.target.currentKind = ActorAiTargetKind::Party;
+    actor.target.currentPosition = {1632.0f, 200.0f, 64.0f};
+    actor.target.currentDistance = 1500.0f;
+    actor.target.currentEdgeDistance = 1400.0f;
+    actor.target.currentCanSense = true;
+    actor.target.currentHasAttackLineOfSight = true;
+    actor.target.partyCanSenseActor = true;
+    const auto land = [&]()
+    {
+        frame.activeActors = {actor};
+        const OpenYAMM::Game::ActorAiFrameResult result = system.updateActors(frame);
+        REQUIRE_EQ(result.actorUpdates.size(), 1u);
+        CHECK(result.actorUpdates.front().state.attackImpactTriggered.value_or(false));
+        return result.actorUpdates.front().attackRequest;
+    };
+
+    // Swung at a pet that has died: the blow stays the pet's (the world drops it), and the party is not struck.
+    actor.runtime.attackVictim = {ActorAiTargetKind::Actor, 7};
+    std::optional<OpenYAMM::Game::ActorAttackRequest> request = land();
+    REQUIRE(request.has_value());
+    CHECK(request->kind == OpenYAMM::Game::ActorAiAttackRequestKind::ActorMelee);
+    CHECK_EQ(request->targetActorIndex, 7u);
+
+    // Swung at the party, a pet having drawn the monster since: the party.
+    actor.runtime.attackVictim = {ActorAiTargetKind::Party, static_cast<size_t>(-1)};
+    actor.target.currentKind = ActorAiTargetKind::Actor;
+    actor.target.currentActorIndex = 7;
+    request = land();
+    REQUIRE(request.has_value());
+    CHECK(request->kind == OpenYAMM::Game::ActorAiAttackRequestKind::PartyMelee);
+
+    // A party that vanished is missed, as before.
+    actor.target.currentKind = ActorAiTargetKind::None;
+    CHECK_FALSE(land().has_value());
+
+    // A missile is aimed as it is released.
+    actor.runtime.attackVictim = {ActorAiTargetKind::Actor, 7};
+    actor.stats.attackConstraints.attack1IsRanged = true;
+    actor.target.currentKind = ActorAiTargetKind::Party;
+    actor.target.currentActorIndex = static_cast<size_t>(-1);
+    request = land();
+    REQUIRE(request.has_value());
+    CHECK(request->kind == OpenYAMM::Game::ActorAiAttackRequestKind::RangedProjectile);
+    CHECK(request->targetKind == ActorAiTargetKind::Party);
+}
+
 TEST_CASE("shared actor AI applies an attack at its sprite contact frame and attacks until the action ends")
 {
     GameplayActorAiSystem system;

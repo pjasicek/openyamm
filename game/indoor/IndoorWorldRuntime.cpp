@@ -6929,6 +6929,11 @@ std::vector<bool> IndoorWorldRuntime::applyIndoorActorAiFrameResult(
             aiState.queuedAttackAbility = *update.state.queuedAttackAbility;
         }
 
+        if (update.state.attackVictim)
+        {
+            aiState.attackVictim = *update.state.attackVictim;
+        }
+
         const bool deferPathOwnedMovementIntent =
             IndoorActorPathfindingEnabled
             && indoorActorPathfindingEnabled()
@@ -12952,6 +12957,7 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
     facts.runtime.motionState = aiState.motionState;
     facts.runtime.animationState = aiState.animationState;
     facts.runtime.queuedAttackAbility = aiState.queuedAttackAbility;
+    facts.runtime.attackVictim = aiState.attackVictim;
     facts.runtime.animationTimeTicks = aiState.animationTimeTicks;
     facts.runtime.hitstopActive = m_actorHitFeedback.hitstopActive(actorIndex);
     facts.runtime.recoverySeconds = aiState.recoverySeconds;

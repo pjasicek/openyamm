@@ -1756,6 +1756,11 @@ public:
         m_update.state.queuedAttackAbility = ability;
     }
 
+    void setAttackVictim(const ActorAiAttackVictim &victim)
+    {
+        m_update.state.attackVictim = victim;
+    }
+
     void setDead(bool dead)
     {
         m_update.state.dead = dead;
@@ -3364,6 +3369,42 @@ void applyMm9PodLaunch(const ActorAiFacts &actor, ActorAiUpdate &update, float a
     update.spawnRequest = request;
 }
 
+// Whether a melee swing is under way at someone other than the monster's present target: its victim died or fled, or
+// another drew the monster meanwhile.
+bool meleeSwingAimedElsewhere(const ActorAiFacts &actor)
+{
+    const ActorAiAttackVictim &victim = actor.runtime.attackVictim;
+
+    if (victim.kind == ActorAiTargetKind::None
+        || attackAbilityIsRanged(actor.runtime.queuedAttackAbility, actor.stats.attackConstraints))
+    {
+        return false;
+    }
+
+    return victim.kind != actor.target.currentKind
+        || (victim.kind == ActorAiTargetKind::Actor && victim.actorIndex != actor.target.currentActorIndex);
+}
+
+// Whom an attack strikes as it lands. A blow strikes the one it was swung at, never the target the monster has turned
+// to since (a slain pet's killers struck the party from across the field); the world drops a blow at the dead. A
+// missile or spell is aimed as it is released.
+ActorAiAttackVictim attackImpactVictim(const ActorAiFacts &actor)
+{
+    if (!meleeSwingAimedElsewhere(actor))
+    {
+        return {actor.target.currentKind, actor.target.currentActorIndex};
+    }
+
+    // A party that vanished, or that the monster no longer fights, is not struck.
+    if (actor.runtime.attackVictim.kind == ActorAiTargetKind::Party
+        && (actor.target.currentKind == ActorAiTargetKind::None || !actor.status.hostileToParty))
+    {
+        return {};
+    }
+
+    return actor.runtime.attackVictim;
+}
+
 void applyAttackImpactOutcome(const ActorAiFacts &actor, ActorAiUpdate &update)
 {
     if (!actor.world.active || actor.runtime.motionState != ActorAiMotionState::Attacking)
@@ -3393,6 +3434,7 @@ void applyAttackImpactOutcome(const ActorAiFacts &actor, ActorAiUpdate &update)
     const bool abilityIsRanged =
         attackAbilityIsRanged(actor.runtime.queuedAttackAbility, actor.stats.attackConstraints);
     const bool abilityIsMelee = !abilityIsRanged;
+    const ActorAiAttackVictim victim = attackImpactVictim(actor);
     const GameplayActorService actorService = {};
     GameplayActorSpellEffectState spellEffects = update.state.spellEffects.value_or(actor.status.spellEffects);
     const int attackBonus =
@@ -3406,8 +3448,8 @@ void applyAttackImpactOutcome(const ActorAiFacts &actor, ActorAiUpdate &update)
         attackDamageProfileFromFacts(actor.stats.attack2Damage),
         abilityIsRanged,
         abilityIsMelee,
-        actor.target.currentKind == ActorAiTargetKind::Party,
-        actor.target.currentKind == ActorAiTargetKind::Actor,
+        victim.kind == ActorAiTargetKind::Party,
+        victim.kind == ActorAiTargetKind::Actor,
         actor.status.spellEffects.shrinkRemainingSeconds > 0.0f,
         actor.status.spellEffects.shrinkDamageMultiplier,
         actor.status.spellEffects.darkGraspRemainingSeconds > 0.0f,
@@ -3421,7 +3463,7 @@ void applyAttackImpactOutcome(const ActorAiFacts &actor, ActorAiUpdate &update)
     // An MM9 monster's hit arms its recovery: a blow that connects (its target in reach), a released shot, a cast.
     if (mm9LoopProfile(actor) != nullptr && attackImpact.action != AttackImpactAction::None
         && (abilityIsRanged ? actor.target.currentHasAttackLineOfSight || attackAbilityIsSpell(
-            actor.runtime.queuedAttackAbility) : actor.movement.inMeleeRange))
+            actor.runtime.queuedAttackAbility) : actor.movement.inMeleeRange && !meleeSwingAimedElsewhere(actor)))
     {
         if (!update.state.mm9)
         {
@@ -3489,8 +3531,8 @@ void applyAttackImpactOutcome(const ActorAiFacts &actor, ActorAiUpdate &update)
 
     ActorAttackRequest request = {};
     request.ability = actor.runtime.queuedAttackAbility;
-    request.targetKind = actor.target.currentKind;
-    request.targetActorIndex = actor.target.currentActorIndex;
+    request.targetKind = victim.kind;
+    request.targetActorIndex = victim.actorIndex;
     request.damage = attackImpact.damage;
     request.attackBonus = attackBonus;
     request.damageType = attackDamageTypeFromFacts(actor.runtime.queuedAttackAbility, actor.stats);
@@ -4258,6 +4300,7 @@ void AI_StartAttack(ActorAiCommandContext &ai, const CombatAbilityChoiceResult &
 
     ai.setMotionState(ActorAiMotionState::Attacking);
     ai.setQueuedAttackAbility(abilityChoice.ability);
+    ai.setAttackVictim({actor.target.currentKind, actor.target.currentActorIndex});
     ai.setAttackCooldownSeconds(attackStart.attackCooldownSeconds);
 
     // An MM9 monster recovers MM9's way (section 7.2.1): from its clip's end, a cast from its cast with the spell's own
@@ -8948,7 +8991,7 @@ bool AI_ContinueCurrentAction(ActorAiCommandContext &ai)
         actor.stats.attackConstraints));
     ai.setMovementAction(ActorAiMovementAction::Stand);
     if (!actor.runtime.attackImpactTriggered && actor.target.currentKind != ActorAiTargetKind::None
-        && actor.target.currentCanSense)
+        && actor.target.currentCanSense && !meleeSwingAimedElsewhere(actor))
     {
         const float dx = actor.target.currentPosition.x + actor.tactics.aimLead.x - actor.movement.position.x;
         const float dy = actor.target.currentPosition.y + actor.tactics.aimLead.y - actor.movement.position.y;
