@@ -92,3 +92,19 @@ PC12, PC20 and PC24 now have their own hand layers. PC41's 56 portrait frames ma
 PC60 and PC61 use the human defaults from PC02 and PC04. PC62 uses the elf defaults from PC06. The artwork
 determined these assignments. Rows 9060–9062 use guild pictures 9160–9162 made with `install.py`'s `npc_picture`.
 The three new face sets need both desktop and Android cooks.
+
+## Contributed dolls (2026-12-23)
+
+`PC Paperdolls Male Char T0.zip` and `PC Paperdolls Char T3 T4.zip` replace 41 dolls: the MM8 men, minotaurs, trolls
+and male lich, MM7 elf men and dwarves, and the MM9 men, dwarves and male liches. All men use the pc01 layout
+(30, −33), except PC55 at 29 (its shoulder showed past plate pauldrons at 30); pc24 moved to pc23's troll layout
+(43, −43). MM9 PC01, 03, 11, 13–16, 19, 23 and 55 now have their own hand layers. No helm needs a portrait offset.
+
+- **PC63 and PC64** (rows 9063–9064, guild pictures 9163–9164) are the ZIP's `9pc60` and `9pc61` folders, renumbered
+  because 60 and 61 are the women of 2026-12-20. Their faces are the hirelings Alvar the Clumsy (`9npc09`) and Edina
+  A'Mor (`9npc07`), copied from `worlds/mm9/icons_x2`. The artist drew both on dwarf bodies, so they are dwarves with
+  the defaults of PC13 and PC14. PC41 and PC52–62 use hireling faces in the same way; only `9npc01` has no doll.
+- **Made here:** `pc17lhu` was not supplied. It is `pc19lhu` recoloured row by row to pc17's own resting arm.
+- **Changed layers:** `pc21lhd`, `pc21lhu`, `pc22lhd` and `pc22lhu` got their top 3 rows filled, because a see-through
+  line crossed the upper arm. Repeat this if new versions of these files arrive.
+- The `9pc22` folder holds PC52's files.

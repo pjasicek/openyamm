@@ -1,39 +1,39 @@
 StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Body Y	Background	bod	head	LHd	LHu	LHo	RHb	Unk	Unk	RHd	RHu	Face pics prefix	DefAttack (melee)	DefAttack (range)	NPCPic	Race	Notes	World
-1	0	16	0	0	x	30	-33	backdolm	pc01bod	pc01head	pc01LHo	pc01LHu	pc01LHu	pc01RHb	pc01lwp1	pc01lhu	pc01RHd	pc01RHu	pc01-	0	0	1064	0		mm8
+1	0	16	0	0	x	30	-33	backdolm	pc01bod	pc01head	pc01LHo	pc01LHu	pc01lhd	pc01RHb	pc01lwp1	pc01lhu	pc01RHd	pc01RHu	pc01-	0	0	1064	0		mm8
 2	1	16	1	1	x	60	-47	backdoll	pc02bod	pc02head	pc02LHd	pc02LHu	pc02LHo	pc02RHb	pc18la2b	pc02lhu	pc02RHd	pc02RHu	pc02-	0	0	1063	0		mm8
-3	0	16	2	0	x	30	-31	backdolm	pc03bod	pc03head	pc03LHo	pc03LHu	pc03LHu	pc03RHb	pc07lwp1	pc03lhu	pc03RHd	pc03RHu	pc03-	0	0	1062	0		mm8
+3	0	16	2	0	x	30	-33	backdolm	pc03bod	pc03head	pc03LHo	pc03LHu	pc03lhd	pc03RHb	pc07lwp1	pc03lhu	pc03RHd	pc03RHu	pc03-	0	0	1062	0		mm8
 4	1	16	3	1	x	60	-47	backdoll	pc04bod	pc04head	pc04LHd	pc04LHu	pc04LHo	pc04RHb	pc18la2b	pc04lhu	pc04RHd	pc04RHu	pc04-	0	0	1061	0		mm8
-5	0	4	4	0	x	29	-34	backdolm	pc05bod	null	pc05LHo	pc05LHu	pc05LHu	pc05RHb	pc07lwp1	pc05lhu	pc05RHd	pc05RHu	pc05-	0	0	1060	0		mm8
+5	0	4	4	0	x	30	-33	backdolm	pc05bod	null	pc05LHo	pc05LHu	pc05lhd	pc05RHb	pc07lwp1	pc05lhu	pc05RHd	pc05RHu	pc05-	0	0	1060	0		mm8
 6	1	4	5	1	x	60	-47	backdoll	pc06bod	pc06head	pc06LHd	pc06LHu	pc06LHo	pc06RHb	pc18la2b	pc06lhu	pc06RHd	pc06RHu	pc06-	0	0	1059	0		mm8
-7	0	4	6	0	x	29	-34	backdolm	pc07bod	null	pc07LHo	pc07LHu	pc07LHu	pc07RHb	pc07lwp1	pc07lhu	pc07RHd	pc07RHu	pc07-	0	0	1058	0		mm8
+7	0	4	6	0	x	30	-33	backdolm	pc07bod	null	pc07LHo	pc07LHu	pc07lhd	pc07RHb	pc07lwp1	pc07lhu	pc07RHd	pc07RHu	pc07-	0	0	1058	0		mm8
 8	1	4	7	1	x	60	-47	backdoll	pc08bod	pc08head	pc08LHd	pc08LHu	pc08LHo	pc08RHb	pc18la2b	pc08lhu	pc08RHd	pc08RHu	pc08-	0	0	1057	0		mm8
-9	0	44	8	0	x	29	-34	backdolm	pc09bod	pc09head	pc09LHo	pc09LHu	pc09LHu	pc09RHb	pc07lwp1	pc09lhu	pc09RHd	pc09RHu	pc09-	0	0	1056	0		mm8
+9	0	44	8	0	x	30	-33	backdolm	pc09bod	pc09head	pc09LHo	pc09LHu	pc09lhd	pc09RHb	pc07lwp1	pc09lhu	pc09RHd	pc09RHu	pc09-	0	0	1056	0		mm8
 10	1	44	9	1	x	60	-47	backdoll	pc10bod	pc10head	pc10LHd	pc10LHu	pc10LHo	pc10RHb	pc18la2b	pc10lhu	pc10RHd	pc10RHu	pc10-	0	0	1055	0		mm8
-11	0	44	10	0	x	29	-38	backdolm	pc11bod	pc11head	pc11LHo	pc11LHu	pc11LHu	pc11RHb	pc07lwp1	pc11lhu	pc11RHd	pc11RHu	pc11-	0	0	1054	0		mm8
+11	0	44	10	0	x	30	-33	backdolm	pc11bod	pc11head	pc11LHo	pc11LHu	pc11lhd	pc11RHb	pc07lwp1	pc11lhu	pc11RHd	pc11RHu	pc11-	0	0	1054	0		mm8
 12	1	44	11	1	x	60	-47	backdoll	pc12bod	pc12head	pc12LHd	pc12LHu	pc12LHo	pc12RHb	pc18la2b	pc12lhu	pc12RHd	pc12RHu	pc12-	0	0	1053	0		mm8
-13	0	40	12	0	x	30	-33	backdolm	pc13bod	pc13head	pc13LHo	pc13LHu	pc13LHu	pc13RHb	pc07lwp1	pc13lhu	pc13RHd	pc13RHu	pc13-	0	0	1052	1		mm8
+13	0	40	12	0	x	30	-33	backdolm	pc13bod	pc13head	pc13LHo	pc13LHu	pc13lhd	pc13RHb	pc07lwp1	pc13lhu	pc13RHd	pc13RHu	pc13-	0	0	1052	1		mm8
 14	1	40	13	1	x	60	-47	backdoll	pc14bod	none	pc14LHd	pc14LHu	pc14LHo	pc14RHb	pc18la2b	pc14lhu	pc14RHd	pc14RHu	pc14-	0	0	1051	1		mm8
-15	0	40	14	0	x	30	-34	backdolm	pc15bod	pc15head	pc15LHo	pc15LHu	pc15LHu	pc15RHb	pc07lwp1	pc15lhu	pc15RHd	pc15RHu	pc15-	0	0	1050	1		mm8
+15	0	40	14	0	x	30	-33	backdolm	pc15bod	pc15head	pc15LHo	pc15LHu	pc15lhd	pc15RHb	pc07lwp1	pc15lhu	pc15RHd	pc15RHu	pc15-	0	0	1050	1		mm8
 16	1	40	15	1	x	60	-47	backdoll	pc16bod	pc16head	pc16LHd	pc16LHu	pc16LHo	pc16RHb	pc18la2b	pc16lhu	pc16RHd	pc16RHu	pc16-	0	0	1049	1		mm8
-17	0	8	16	0	x	30	-38	backdolm	pc17bod	pc17head	pc17LHo	pc17LHu	pc17LHu	pc17RHb	pc07lwp1	pc17lhu	pc17RHd	pc17RHu	pc17-	0	0	1048	2		mm8
+17	0	8	16	0	x	30	-33	backdolm	pc17bod	pc17head	pc17LHo	pc17LHu	pc17lhd	pc17RHb	pc07lwp1	pc17lhu	pc17RHd	pc17RHu	pc17-	0	0	1048	2		mm8
 18	1	8	17	1	x	60	-47	backdoll	pc18bod	none	pc18LHd	pc18LHu	pc18LHo	pc18RHb	pc18la2b	pc18lhu	pc18RHd	pc18RHu	pc18-	0	0	1047	2		mm8
-19	0	8	18	0	x	30	-36	backdolm	pc19bod	none	pc19LHo	pc19LHu	pc19LHu	pc19RHb	pc07lwp1	pc19lhu	pc19RHd	pc19RHu	pc19-	0	0	1046	2		mm8
+19	0	8	18	0	x	30	-33	backdolm	pc19bod	none	pc19LHo	pc19LHu	pc19lhd	pc19RHb	pc07lwp1	pc19lhu	pc19RHd	pc19RHu	pc19-	0	0	1046	2		mm8
 20	1	8	19	1	x	60	-47	backdoll	pc20bod	pc20head	pc20LHd	pc20LHu	pc20LHo	pc20RHb	pc18la2b	pc20lhu	pc20RHd	pc20RHu	pc20-	0	0	1045	2		mm8
 21	2	20	20	0	x	47	-62	backdol3	pc21bod	none	pc21LHd	pc21LHu	pc21LHo	pc21RHb	pc07lwp1	pc21lhu	pc21RHd	pc21RHu	pc21-	0	0	1044	3		mm8
 22	2	20	21	0	x	48	-54	backdol3	pc22bod	none	pc22LHd	pc22LHu	pc22LHo	pc22RHb	pc18la2b	pc22lhu	pc22RHd	pc22RHu	pc22-	0	0	1043	3		mm8
 23	3	38	22	0	x	43	-43	backdol4	pc23bod	none	pc23LHd	pc23LHu	pc23LHo	pc23RHb	pc07lwp1	pc23lhu	pc23RHd	pc23RHu	pc23-	0	0	1042	4		mm8
-24	3	38	23	0	x	41	-51	backdol4	pc24bod	none	pc24LHd	pc24LHu	pc24LHo	pc24RHb	pc07lwp1	pc24lhu	pc24RHd	pc24RHu	pc24-	0	0	1041	4		mm8
+24	3	38	23	0	x	43	-43	backdol4	pc24bod	none	pc24LHd	pc24LHu	pc24LHo	pc24RHb	pc07lwp1	pc24lhu	pc24RHd	pc24RHu	pc24-	0	0	1041	4		mm8
 25	5	10	24	0	x	0	0	pc25bod	pc25bod	none	none	none	none	none	none	none	none	none	pc25-	0	137	1040	5		mm8
 26	5	10	25	0	x	0	0	pc26bod	pc26bod	none	none	none	none	none	none	none	none	none	pc26-	0	137	1039	5		mm8
-27	0	45	26	0	-	29	-33	backdolm	pc27bod	none	pc27LHo	pc27LHu	pc27LHu	pc27RHb	pc07lwp1	pc27lhu	pc27RHd	pc27RHu	pc27-	0	0	1038	6	Lich male	mm8
+27	0	45	26	0	-	30	-33	backdolm	pc27bod	none	pc27LHo	pc27LHu	pc27lhd	pc27RHb	pc07lwp1	pc27lhu	pc27RHd	pc27RHu	pc27-	0	0	1038	6	Lich male	mm8
 28	1	45	27	1	-	61	-45	backdoll	pc28bod	none	pc28LHd	pc28LHu	pc28LHo	pc28RHb	pc07lwp1	pc28lhu	pc28RHd	pc28RHu	pc28-	0	0	439	6	Lich female	mm8
 29	0	-1	28	0	-	0	0	backdolm	pc29bod	none	pc29LHo	pc29LHu	pc29LHu	pc29RHb	pc07lwp1	pc29lhu	pc29RHd	pc29RHu	pc29-	0	0	0	-1		mm8
 30	0	-1	29	0	-	0	0	backdoll	pc30bod	none	pc30LHd	pc30LHu	pc30LHo	pc30RHb	pc07lwp1	pc30lhu	pc30RHd	pc30RHu	pc30-	0	0	0	-1		mm8
 31	0	-1	0	0	-	0	0	none	none	none	none	none	none	none	none	none	none	none	WetS_	0	0	0	-1	Wetsuit	mm8
 32	1	0	33	1	x	60	-47	BackElfF	pc31bod	none	pc31LHd	pc31LHu	pc31LHo	pc31RHb	none	pc31lhu	pc31RHd	pc31RHu	pc31-	0	0	1568	7	Elf F1	mm7
-33	0	0	32	0	x	29	-34	BackElfM	pc33bod	none	pc33LHo	pc33LHu	pc33LHu	pc33RHb	none	pc33lhu	pc33RHd	pc33RHu	pc33-	0	0	1570	7	Elf M1	mm7
+33	0	0	32	0	x	30	-33	BackElfM	pc33bod	none	pc33LHo	pc33LHu	pc33LHu	pc33RHb	none	pc33lhu	pc33RHd	pc33RHu	pc33-	0	0	1570	7	Elf M1	mm7
 34	1	0	31	1	x	60	-47	BackElfF	pc32bod	none	pc32LHd	pc32LHu	pc32LHo	pc32RHb	none	pc32lhu	pc32RHd	pc32RHu	pc32-	0	0	1569	7	Elf F2	mm7
-35	0	0	34	0	x	29	-34	BackElfM	pc34bod	none	pc34LHo	pc34LHu	pc34LHu	pc34RHb	none	pc34lhu	pc34RHd	pc34RHu	pc34-	0	0	1571	7	Elf M2	mm7
+35	0	0	34	0	x	30	-33	BackElfM	pc34bod	none	pc34LHo	pc34LHu	pc34LHu	pc34RHb	none	pc34lhu	pc34RHd	pc34RHu	pc34-	0	0	1571	7	Elf M2	mm7
 36	0	16	35	0	x	30	-33	backdolm	pc35bod	none	pc35LHo	pc35LHu	pc35LHd	pc35RHb	none	pc35lhu	pc35RHd	pc35RHu	pc35-	0	0	1572	0		mm7
 37	1	16	36	1	x	60	-47	backdoll	pc36bod	none	pc36LHd	pc36LHu	pc36LHo	pc36RHb	none	pc36lhu	pc36RHd	pc36RHu	pc36-	0	0	1573	0		mm7
 38	0	16	37	0	x	29	-34	6backdol	mlabod	none	malealho	malealhu	malealhu	malearhb	none	malealhu	malearhd	malearhu	malea	0	0	1575	0	MM6 man 1	mm6
@@ -87,38 +87,40 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 87	0	16	98	0	x	25	-36	backdoll	lzm4bod	none	lzm4lhd	lzm4lhu	lzm4lho	lzm4rhb	none	lzm4lhu	lzm4rhd	lzm4rhu	lzm4-	0	0	8050	11	Lizardfolk male 4	mm8
 88	1	16	100	1	x	58	-52	backdoll	lzf4bod	none	lzf4lhd	lzf4lhu	lzf4lho	lzf4rhb	none	lzf4lhu	lzf4rhd	lzf4rhu	lzf4-	0	0	8052	11	Lizardfolk female 4	mm8
 89	1	4	38	1	x	60	-47	6backdol	grlebod	none	grlelhd	grlelhu	grlelho	grlerhb	none	grlelhu	grlerhd	grlerhu	girle	0	0	1587	0	MM6 girl 5 (NPC 157 Heather Mitchell)	mm6
-9001	0	4	90	0	x	29	-34	backdolm	9pc01bod	none	pc05LHo	pc05LHu	pc05LHu	pc05RHb	pc07lwp1	pc05lhu	pc05RHd	pc05RHu	9pc01-	0	0	9101	0	MM9 PC01 human male (body pc05bod)	mm9
+9001	0	4	90	0	x	30	-33	backdolm	9pc01bod	none	9pc01lho	9pc01lhu	9pc01lhd	9pc01rhb	pc07lwp1	9pc01lhu	9pc01rhd	9pc01rhu	9pc01-	0	0	9101	0	MM9 PC01 human male	mm9
 9002	1	16	81	1	x	60	-47	backdoll	9pc02bod	none	9pc02lhd	9pc02lhu	9pc02lho	9pc02rhb	pc18la2b	9pc02lhu	9pc02rhd	9pc02rhu	9pc02-	0	0	9102	0	MM9 PC02 human female	mm9
-9003	0	4	89	0	x	29	-34	backdolm	9pc03bod	none	pc07LHo	pc07LHu	pc07LHu	pc07RHb	pc07lwp1	pc07lhu	pc07RHd	pc07RHu	9pc03-	0	0	9103	0	MM9 PC03 human male (body pc07bod)	mm9
+9003	0	4	89	0	x	30	-33	backdolm	9pc03bod	none	9pc03lho	9pc03lhu	9pc03lhd	9pc03rhb	pc07lwp1	9pc03lhu	9pc03rhd	9pc03rhu	9pc03-	0	0	9103	0	MM9 PC03 human male	mm9
 9004	1	16	84	1	x	60	-47	backdoll	9pc04bod	none	9pc04lhd	9pc04lhu	9pc04lho	9pc04rhb	pc18la2b	9pc04lhu	9pc04rhd	9pc04rhu	9pc04-	0	0	9104	0	MM9 PC04 human female	mm9
-9005	0	0	94	0	x	29	-34	BackElfM	9pc05bod	none	9pc05lho	9pc05lhu	9pc05lhu	9pc05rhb	none	9pc05lhu	9pc05rhd	9pc05rhu	9pc05-	0	0	9105	7	MM9 PC05 elf male (pc34bod layout)	mm9
+9005	0	0	94	0	x	30	-33	BackElfM	9pc05bod	none	9pc05lho	9pc05lhu	9pc05lhd	9pc05rhb	none	9pc05lhu	9pc05rhd	9pc05rhu	9pc05-	0	0	9105	7	MM9 PC05 elf male (pc34bod layout)	mm9
 9006	1	0	80	1	x	60	-47	BackElfF	9pc06bod	none	9pc06lhd	9pc06lhu	9pc06lho	9pc06rhb	none	9pc06lhu	9pc06rhd	9pc06rhu	9pc06-	0	0	9106	7	MM9 PC06 elf female (pc31bod layout)	mm9
-9007	0	0	93	0	x	29	-34	BackElfM	9pc07bod	none	9pc07lho	9pc07lhu	9pc07lhu	9pc07rhb	none	9pc07lhu	9pc07rhd	9pc07rhu	9pc07-	0	0	9107	7	MM9 PC07 elf male (pc33bod layout)	mm9
+9007	0	0	93	0	x	30	-33	BackElfM	9pc07bod	none	9pc07lho	9pc07lhu	9pc07lhd	9pc07rhb	none	9pc07lhu	9pc07rhd	9pc07rhu	9pc07-	0	0	9107	7	MM9 PC07 elf male (pc33bod layout)	mm9
 9008	1	0	85	1	x	60	-47	BackElfF	9pc08bod	none	9pc08lhd	9pc08lhu	9pc08lho	9pc08rhb	none	9pc08lhu	9pc08rhd	9pc08rhu	9pc08-	0	0	9108	7	MM9 PC08 elf female (pc32bod layout)	mm9
-9009	0	16	88	0	x	30	-33	7backdoll	9pc09bod	none	9pc09lho	9pc09lhu	9pc09lhu	9pc09rhb	none	9pc09lhu	9pc09rhd	9pc09rhu	9pc09-	0	0	9109	8	MM9 PC09 half-orc male (pc01bod layout)	mm9
+9009	0	16	88	0	x	30	-33	7backdoll	9pc09bod	none	9pc09lho	9pc09lhu	9pc09lhd	9pc09rhb	none	9pc09lhu	9pc09rhd	9pc09rhu	9pc09-	0	0	9109	8	MM9 PC09 half-orc male (pc01bod layout)	mm9
 9010	1	4	79	1	x	60	-47	7backdoll	9pc10bod	none	9pc10lhd	9pc10lhu	9pc10lho	9pc10rhb	none	9pc10lhu	9pc10rhd	9pc10rhu	9pc10-	0	0	9110	8	MM9 PC10 half-orc female	mm9
-9011	0	16	92	0	x	30	-33	backdolm	9pc11bod	none	9pc56lho	9pc56lhu	9pc56lhu	9pc11rhb	none	9pc56lhu	9pc56rhd	9pc56rhu	9pc11-	0	0	9111	8	MM9 PC11 half-orc male (pc01bod layout)	mm9
+9011	0	16	92	0	x	30	-33	backdolm	9pc11bod	none	9pc11lho	9pc11lhu	9pc11lhd	9pc11rhb	none	9pc11lhu	9pc11rhd	9pc11rhu	9pc11-	0	0	9111	8	MM9 PC11 half-orc male	mm9
 9012	1	8	83	1	x	60	-47	backdoll	9pc12bod	none	9pc12lhd	9pc12lhu	9pc12lho	9pc12rhb	pc18la2b	9pc12lhu	9pc12rhd	9pc12rhu	9pc12-	0	0	9112	8	MM9 PC12 half-orc female	mm9
-9013	4	16	91	0	x	43	-43	7backdoll	9pc13bod	none	7pc13LHd	7pc13LHu	7pc13LHo	7pc13RHb	none	7pc13lhu	7pc13RHd	7pc13RHu	9pc13-	0	0	9113	9	MM9 PC13 dwarf male (body 7pc13bod)	mm9
-9014	4	16	82	1	x	43	-43	7backdoll	9pc14bod	none	7pc16LHd	7pc16LHu	7pc16LHo	7pc16RHb	none	7pc16lhu	7pc16RHd	7pc16RHu	9pc14-	0	0	9114	9	MM9 PC14 dwarf female (body 7pc16bod)	mm9
-9015	4	16	93	0	x	43	-43	7backdoll	9pc15bod	none	7pc14LHd	7pc14LHu	7pc14LHo	7pc14RHb	none	7pc14lhu	7pc14RHd	7pc14RHu	9pc15-	0	0	9115	9	MM9 PC15 dwarf male (body 7pc14bod)	mm9
-9016	4	16	81	1	x	43	-43	7backdoll	9pc16bod	none	7pc15LHd	7pc15LHu	7pc15LHo	7pc15RHb	none	7pc15lhu	7pc15RHd	7pc15RHu	9pc16-	0	0	9116	9	MM9 PC16 dwarf female (body 7pc15bod)	mm9
-9019	0	45	95	0	-	29	-33	backdolm	9pc19bod	none	pc27LHo	pc27LHu	pc27LHu	pc27RHb	pc07lwp1	pc27lhu	pc27RHd	pc27RHu	9pc19-	0	0	9119	6	MM9 PC19 lich male (body pc27bod)	mm9
+9013	4	16	91	0	x	43	-43	7backdoll	9pc13bod	none	9pc13lhd	9pc13lhu	9pc13lho	9pc13rhb	none	9pc13lhu	9pc13rhd	9pc13rhu	9pc13-	0	0	9113	9	MM9 PC13 dwarf male	mm9
+9014	4	16	82	1	x	43	-43	7backdoll	9pc14bod	none	9pc14lhd	9pc14lhu	9pc14lho	9pc14rhb	none	9pc14lhu	9pc14rhd	9pc14rhu	9pc14-	0	0	9114	9	MM9 PC14 dwarf female	mm9
+9015	4	16	93	0	x	43	-43	7backdoll	9pc15bod	none	9pc15lhd	9pc15lhu	9pc15lho	9pc15rhb	none	9pc15lhu	9pc15rhd	9pc15rhu	9pc15-	0	0	9115	9	MM9 PC15 dwarf male	mm9
+9016	4	16	81	1	x	43	-43	7backdoll	9pc16bod	none	9pc16lhd	9pc16lhu	9pc16lho	9pc16rhb	none	9pc16lhu	9pc16rhd	9pc16rhu	9pc16-	0	0	9116	9	MM9 PC16 dwarf female	mm9
+9019	0	45	95	0	-	30	-33	backdolm	9pc19bod	none	9pc19lho	9pc19lhu	9pc19lhd	9pc19rhb	pc07lwp1	9pc19lhu	9pc19rhd	9pc19rhu	9pc19-	0	0	9119	6	MM9 PC19 lich male	mm9
 9020	1	45	86	1	-	61	-45	backdoll	9pc20bod	none	9pc20lhd	9pc20lhu	9pc20lho	9pc20rhb	pc07lwp1	9pc20lhu	9pc20rhd	9pc20rhu	9pc20-	0	0	9120	6	MM9 PC20 lich female	mm9
-9023	0	45	95	0	-	29	-33	backdolm	9pc23bod	none	pc27LHo	pc27LHu	pc27LHu	pc27RHb	pc07lwp1	pc27lhu	pc27RHd	pc27RHu	9pc23-	0	0	9123	6	MM9 PC23 lich male (body pc27bod)	mm9
+9023	0	45	95	0	-	30	-33	backdolm	9pc23bod	none	9pc23lho	9pc23lhu	9pc23lhd	9pc23rhb	pc07lwp1	9pc23lhu	9pc23rhd	9pc23rhu	9pc23-	0	0	9123	6	MM9 PC23 lich male	mm9
 9024	1	45	86	1	-	61	-45	backdoll	9pc24bod	none	9pc24lhd	9pc24lhu	9pc24lho	9pc24rhb	pc07lwp1	9pc24lhu	9pc24rhd	9pc24rhu	9pc24-	0	0	9124	6	MM9 PC24 lich female	mm9
 9041	1	0	85	1	x	60	-47	BackElfF	9pc41bod	none	9pc41lhd	9pc41lhu	9pc41lho	9pc41rhb	none	9pc41lhu	9pc41rhd	9pc41rhu	9pc41-	0	0	9141	7	MM9 PC41 elf female (pc20bod layout)	mm9
-9052	0	4	89	0	x	29	-34	backdolm	9pc52bod	none	9pc52lho	9pc52lhu	9pc52lhu	9pc52rhb	none	9pc52lhu	9pc52rhd	9pc52rhu	9pc52-	0	0	9152	0	MM9 PC52 human male (pc09bod layout)	mm9
-9053	0	0	94	0	x	30	-36	BackElfM	9pc53bod	none	9pc53lho	9pc53lhu	9pc53lhu	9pc53rhb	none	9pc53lhu	9pc53rhd	9pc53rhu	9pc53-	0	0	9153	7	MM9 PC53 elf male (pc19bod layout)	mm9
-9054	0	16	88	0	x	30	-33	7backdoll	9pc54bod	none	9pc54lho	9pc54lhu	9pc54lhu	9pc54rhb	none	9pc54lhu	9pc54rhd	9pc54rhu	9pc54-	0	0	9154	8	MM9 PC54 half-orc male (pc13bod layout)	mm9
-9055	0	16	93	0	x	30	-33	backdolm	9pc55bod	none	9pc56lho	9pc56lhu	9pc56lhu	9pc55rhb	none	9pc56lhu	9pc56rhd	9pc56rhu	9pc55-	0	0	9155	0	MM9 PC55 human male (pc01bod layout)	mm9
-9056	0	16	90	0	x	30	-33	backdolm	9pc56bod	none	9pc56lho	9pc56lhu	9pc56lhu	9pc56rhb	none	9pc56lhu	9pc56rhd	9pc56rhu	9pc56-	0	0	9156	0	MM9 PC56 human male (pc01bod layout)	mm9
-9057	0	16	89	0	x	30	-33	backdolm	9pc57bod	none	9pc57lho	9pc57lhu	9pc57lhu	9pc57rhb	none	9pc57lhu	9pc57rhd	9pc57rhu	9pc57-	0	0	9157	0	MM9 PC57 human male (pc01bod layout)	mm9
-9058	0	4	90	0	x	29	-34	backdolm	9pc58bod	none	9pc58lho	9pc58lhu	9pc58lhu	9pc58rhb	none	9pc58lhu	9pc58rhd	9pc58rhu	9pc58-	0	0	9158	0	MM9 PC58 human male (pc05bod layout)	mm9
-9059	0	16	88	0	x	30	-33	backdolm	9pc59bod	none	9pc59lho	9pc59lhu	9pc59lhu	9pc59rhb	none	9pc59lhu	9pc59rhd	9pc59rhu	9pc59-	0	0	9159	0	MM9 PC59 human male (pc13bod layout)	mm9
+9052	0	4	89	0	x	30	-33	backdolm	9pc52bod	none	9pc52lho	9pc52lhu	9pc52lhd	9pc52rhb	none	9pc52lhu	9pc52rhd	9pc52rhu	9pc52-	0	0	9152	0	MM9 PC52 human male (pc09bod layout)	mm9
+9053	0	0	94	0	x	30	-33	BackElfM	9pc53bod	none	9pc53lho	9pc53lhu	9pc53lhd	9pc53rhb	none	9pc53lhu	9pc53rhd	9pc53rhu	9pc53-	0	0	9153	7	MM9 PC53 elf male (pc19bod layout)	mm9
+9054	0	16	88	0	x	30	-33	7backdoll	9pc54bod	none	9pc54lho	9pc54lhu	9pc54lhd	9pc54rhb	none	9pc54lhu	9pc54rhd	9pc54rhu	9pc54-	0	0	9154	8	MM9 PC54 half-orc male (pc13bod layout)	mm9
+9055	0	16	93	0	x	29	-33	backdolm	9pc55bod	none	9pc55lho	9pc55lhu	9pc55lhd	9pc55rhb	none	9pc55lhu	9pc55rhd	9pc55rhu	9pc55-	0	0	9155	0	MM9 PC55 human male	mm9
+9056	0	16	90	0	x	30	-33	backdolm	9pc56bod	none	9pc56lho	9pc56lhu	9pc56lhd	9pc56rhb	none	9pc56lhu	9pc56rhd	9pc56rhu	9pc56-	0	0	9156	0	MM9 PC56 human male (pc01bod layout)	mm9
+9057	0	16	89	0	x	30	-33	backdolm	9pc57bod	none	9pc57lho	9pc57lhu	9pc57lhd	9pc57rhb	none	9pc57lhu	9pc57rhd	9pc57rhu	9pc57-	0	0	9157	0	MM9 PC57 human male (pc01bod layout)	mm9
+9058	0	4	90	0	x	30	-33	backdolm	9pc58bod	none	9pc58lho	9pc58lhu	9pc58lhd	9pc58rhb	none	9pc58lhu	9pc58rhd	9pc58rhu	9pc58-	0	0	9158	0	MM9 PC58 human male (pc05bod layout)	mm9
+9059	0	16	88	0	x	30	-33	backdolm	9pc59bod	none	9pc59lho	9pc59lhu	9pc59lhd	9pc59rhb	none	9pc59lhu	9pc59rhd	9pc59rhu	9pc59-	0	0	9159	0	MM9 PC59 human male (pc13bod layout)	mm9
 9060	1	16	81	1	x	60	-47	backdoll	9pc60bod	none	9pc60lhd	9pc60lhu	9pc60lho	9pc60rhb	pc18la2b	9pc60lhu	9pc60rhd	9pc60rhu	9pc60-	0	0	9160	0	MM9 PC60 human female	mm9
 9061	1	16	84	1	x	60	-47	backdoll	9pc61bod	none	9pc61lhd	9pc61lhu	9pc61lho	9pc61rhb	pc18la2b	9pc61lhu	9pc61rhd	9pc61rhu	9pc61-	0	0	9161	0	MM9 PC61 human female	mm9
 9062	1	0	80	1	x	60	-47	BackElfF	9pc62bod	none	9pc62lhd	9pc62lhu	9pc62lho	9pc62rhb	none	9pc62lhu	9pc62rhd	9pc62rhu	9pc62-	0	0	9162	7	MM9 PC62 elf female	mm9
+9063	4	16	91	0	x	43	-43	7backdoll	9pc63bod	none	9pc63lhd	9pc63lhu	9pc63lho	9pc63rhb	none	9pc63lhu	9pc63rhd	9pc63rhu	9pc63-	0	0	9163	9	MM9 PC63 dwarf male (hireling Alvar the Clumsy)	mm9
+9064	4	16	82	1	x	43	-43	7backdoll	9pc64bod	none	9pc64lhd	9pc64lhu	9pc64lho	9pc64rhb	none	9pc64lhu	9pc64rhd	9pc64rhu	9pc64-	0	0	9164	9	MM9 PC64 dwarf female (hireling Edina A'Mor)	mm9
 5001	0	16	0	0	x	30	-33	backdolm	xeen01bod	none	xeen01lho	xeen01lhu	xeen01lhu	xeen01rhb	none	xeen01lhu	xeen01rhd	xeen01rhu	xeen01-	0	0	5101	0	Xeen human male 1	xeen
 5002	0	16	2	0	x	30	-33	backdolm	xeen02bod	none	xeen02lho	xeen02lhu	xeen02lhu	xeen02rhb	none	xeen02lhu	xeen02rhd	xeen02rhu	xeen02-	0	0	5102	0	Xeen human male 2	xeen
 5003	0	16	4	0	x	30	-33	backdolm	xeen03bod	none	xeen03lho	xeen03lhu	xeen03lhu	xeen03rhb	none	xeen03lhu	xeen03rhd	xeen03rhu	xeen03-	0	0	5103	0	Xeen human male 3	xeen
