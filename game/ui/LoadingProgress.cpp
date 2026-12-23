@@ -1,6 +1,7 @@
 #include "game/ui/LoadingProgress.h"
 
 #include <algorithm>
+#include <cstddef>
 
 namespace OpenYAMM::Game
 {
@@ -57,5 +58,55 @@ float LoadingProgress::fraction() const
 double LoadingProgress::elapsedSeconds(double nowSeconds) const
 {
     return std::max(0.0, nowSeconds - m_startSeconds);
+}
+
+std::vector<float> loadingBarRectangleEnds(const std::vector<uint8_t> &pixelsBgra, int width, int height)
+{
+    if (width <= 0 || height <= 0 || pixelsBgra.size() < size_t(width) * size_t(height) * 4)
+    {
+        return {};
+    }
+
+    constexpr uint8_t DarkestDrawn = 16;
+    std::vector<float> ends;
+    bool insideRectangle = false;
+
+    for (int x = 0; x < width; ++x)
+    {
+        bool drawn = false;
+
+        for (int y = 0; y < height && !drawn; ++y)
+        {
+            const uint8_t *pPixel = &pixelsBgra[(size_t(y) * size_t(width) + size_t(x)) * 4];
+            drawn = pPixel[3] > DarkestDrawn && std::max({pPixel[0], pPixel[1], pPixel[2]}) > DarkestDrawn;
+        }
+
+        if (insideRectangle && !drawn)
+        {
+            ends.push_back(float(x) / float(width));
+        }
+
+        insideRectangle = drawn;
+    }
+
+    if (insideRectangle)
+    {
+        ends.push_back(1.0f);
+    }
+
+    return ends.size() > 1 ? ends : std::vector<float>{};
+}
+
+float loadingBarShownWidth(const std::vector<float> &rectangleEnds, float progress)
+{
+    const float shown = std::clamp(progress, 0.0f, 1.0f);
+
+    if (rectangleEnds.empty())
+    {
+        return shown;
+    }
+
+    const size_t rectangles = std::min(size_t(shown * float(rectangleEnds.size())), rectangleEnds.size());
+    return rectangles == 0 ? 0.0f : rectangleEnds[rectangles - 1];
 }
 }

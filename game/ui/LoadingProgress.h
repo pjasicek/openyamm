@@ -1,5 +1,8 @@
 #pragma once
 
+#include <cstdint>
+#include <vector>
+
 namespace OpenYAMM::Game
 {
 // The share of a map load's time that has passed when its stage ends, measured on outdoor and indoor maps
@@ -30,4 +33,12 @@ private:
     float m_reached = 0.0f;
     float m_fraction = 0.0f;
 };
+
+// Where each rectangle of a loading bar's artwork ends, 0 to 1 of its width: columns that are black or transparent
+// from top to bottom separate them. Empty for artwork that is one piece.
+std::vector<float> loadingBarRectangleEnds(const std::vector<uint8_t> &pixelsBgra, int width, int height);
+
+// How much of the bar's artwork shows, 0 to 1 of its width: whole rectangles only, or an even fill for artwork
+// without them.
+float loadingBarShownWidth(const std::vector<float> &rectangleEnds, float progress);
 }

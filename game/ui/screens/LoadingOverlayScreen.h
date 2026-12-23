@@ -3,6 +3,7 @@
 #include "game/content/ContentManifest.h"
 #include "game/ui/MenuDesignScreen.h"
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -34,11 +35,15 @@ private:
     void drawScreen(float deltaSeconds) override;
     void drawTransition();
     void drawHourglass(const Rect &rect);
+    // Filled width of the loading bar, in the 640 x 480 units of the page.
+    float progressBarFilledWidth();
 
     Presentation m_presentation = Presentation::Fullscreen;
     std::string m_backgroundTextureName = "loading1";
     float m_progress = 0.0f;
     std::vector<WorldLoadingLayer> m_progressLayers;
+    // Read from the bar's artwork when it is first drawn.
+    std::optional<std::vector<float>> m_progressRectangleEnds;
     uint64_t m_animationStartTicks = 0;
     bgfx::FrameBufferHandle m_transitionBackground = BGFX_INVALID_HANDLE;
 };

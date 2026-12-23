@@ -3,6 +3,9 @@
 #include "game/ui/LoadingProgress.h"
 
 #include <algorithm>
+#include <cstdint>
+#include <string>
+#include <vector>
 
 using OpenYAMM::Game::LoadingProgress;
 
@@ -81,4 +84,51 @@ TEST_CASE("the loading bar is full only when the load is complete")
     CHECK(progress.advance(601.0) == 1.0f);
     progress.begin(700.0, 1.0);
     CHECK(progress.fraction() == 0.0f);
+}
+
+namespace
+{
+// A bar two pixels high whose columns are blue where the pattern has a '#', opaque black at '.' and clear at ' '.
+std::vector<uint8_t> barArt(const std::string &pattern)
+{
+    std::vector<uint8_t> pixels;
+
+    for (int row = 0; row < 2; ++row)
+    {
+        for (const char column : pattern)
+        {
+            const uint8_t blue = column == '.' ? 0 : 134;
+            pixels.insert(pixels.end(), {blue, uint8_t(blue / 2), 0, uint8_t(column == ' ' ? 0 : 255)});
+        }
+    }
+
+    return pixels;
+}
+}
+
+TEST_CASE("a loading bar drawn as rectangles lights only whole ones")
+{
+    using OpenYAMM::Game::loadingBarShownWidth;
+
+    for (const char *pPattern : {"###.###.###.###.", "### ### ### ### "})
+    {
+        const std::vector<float> ends = OpenYAMM::Game::loadingBarRectangleEnds(barArt(pPattern), 16, 2);
+        REQUIRE(ends == std::vector<float>{3.0f / 16.0f, 7.0f / 16.0f, 11.0f / 16.0f, 15.0f / 16.0f});
+        CHECK(loadingBarShownWidth(ends, 0.0f) == 0.0f);
+        CHECK(loadingBarShownWidth(ends, 0.24f) == 0.0f);
+        CHECK(loadingBarShownWidth(ends, 0.25f) == ends[0]);
+        CHECK(loadingBarShownWidth(ends, 0.6f) == ends[1]);
+        CHECK(loadingBarShownWidth(ends, 0.99f) == ends[2]);
+        CHECK(loadingBarShownWidth(ends, 1.0f) == ends[3]);
+    }
+
+    CHECK(OpenYAMM::Game::loadingBarRectangleEnds(barArt("##.##"), 5, 2) == std::vector<float>{0.4f, 1.0f});
+}
+
+TEST_CASE("a loading bar drawn in one piece fills evenly")
+{
+    const std::vector<float> ends = OpenYAMM::Game::loadingBarRectangleEnds(barArt(".######."), 8, 2);
+    CHECK(ends.empty());
+    CHECK(OpenYAMM::Game::loadingBarShownWidth(ends, 0.37f) == 0.37f);
+    CHECK(OpenYAMM::Game::loadingBarRectangleEnds({}, 8, 2).empty());
 }

@@ -1,6 +1,7 @@
 #include "game/ui/screens/LoadingOverlayScreen.h"
 #include "engine/BgfxContext.h"
 #include "game/render/WaterMath.h"
+#include "game/ui/LoadingProgress.h"
 #include "game/ui/RestHourglassAnimation.h"
 
 #include <SDL3/SDL.h>
@@ -16,6 +17,7 @@ namespace
 constexpr float ReferenceWidth = 640.0f;
 constexpr float ReferenceHeight = 480.0f;
 constexpr float MaxUiScale = 8.0f;
+constexpr const char *ProgressBarTexture = "loadprog";
 constexpr float ProgressBarX = 173.0f;
 constexpr float ProgressBarY = 459.0f;
 constexpr float ProgressBarWidth = 299.0f;
@@ -154,6 +156,22 @@ void LoadingOverlayScreen::drawTransition()
     }
 }
 
+float LoadingOverlayScreen::progressBarFilledWidth()
+{
+    if (!m_progressRectangleEnds)
+    {
+        m_progressRectangleEnds.emplace();
+        const std::optional<TexturePixelsBgra> art = texturePixelsBgra(ProgressBarTexture);
+        // Artwork of another width than the bar's slot is cut by the slot, not by its rectangles.
+        if (art && art->logicalWidth == int(ProgressBarWidth))
+        {
+            m_progressRectangleEnds = loadingBarRectangleEnds(art->pixels, art->physicalWidth, art->physicalHeight);
+        }
+    }
+
+    return ProgressBarWidth * loadingBarShownWidth(*m_progressRectangleEnds, m_progress);
+}
+
 void LoadingOverlayScreen::drawScreen(float deltaSeconds)
 {
     static_cast<void>(deltaSeconds);
@@ -218,12 +236,12 @@ void LoadingOverlayScreen::drawScreen(float deltaSeconds)
         return;
     }
 
-    if (m_progress <= 0.0f)
+    const float filledWidth = progressBarFilledWidth();
+    if (filledWidth <= 0.0f)
     {
         return;
     }
 
-    const float filledWidth = ProgressBarWidth * m_progress;
     const Rect destinationRect = {
         std::round(viewportX + ProgressBarX * baseScale),
         std::round(viewportY + ProgressBarY * baseScale),
@@ -237,6 +255,6 @@ void LoadingOverlayScreen::drawScreen(float deltaSeconds)
         ProgressBarHeight
     };
 
-    drawTextureRegion("loadprog", sourceRect, destinationRect);
+    drawTextureRegion(ProgressBarTexture, sourceRect, destinationRect);
 }
 }
