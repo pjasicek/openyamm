@@ -232,6 +232,23 @@ narrow strip stays.
 girlb's neck had a dent and a dark crease under the hair on the left: `girlb/neck.py` (once, on the body of commit
 `f2bf066b6d`).
 
+## Finished dolls: Qwen originals and comparison (2026-12-23)
+
+Every accepted doll keeps its sources in `dolls/<name>/` (tracked with `git add -f`; `level_generation` images are
+otherwise local), so a later change of resolution or model can start again from them:
+- `qwen_pose_a.png`, `qwen_pose_bc.png`: the chosen Qwen paintings at full resolution, as Qwen returned them (the
+  magenta backdrop pass and the fit onto the outline come after). girlc's pose A is the boots pass (`A_L`), which
+  holds the tunic painting; girld's legs come from `qwen_legs.png` (see its step 2).
+- `comparison.png`: MM6 | MMMerge (as installed at `57ca766bf1`) | OpenYAMM, pose A, made by
+  `python compare_sheet.py <row> dolls/<name>/comparison.png` (the user wants it for every new doll).
+
+| Doll | Row | Pose A | Poses B/C |
+| --- | --- | --- | --- |
+| girla | 39 | `work/girla_mm6/A2_s2.png` | `work/girla_mm6/C_s3.png` |
+| girlb | 41 | `work/girlb_mm6/A_s3.png` | `work/girlb_mm6/C_s4.png` |
+| girlc | 43 | `work/girlc_mm6/A_L.png` | `work/girlc_mm6/C2_s1.png` |
+| girld | 45 | `work/girld_mm6/G_s1.png` (legs `A_s4.png`) | `work/girld_mm6/BC_s2.png` |
+
 ## Checking a doll before review (2026-12-20)
 
 `python check_doll.py <row> <layer dir> [--sheet out.png]` measures what the reviews kept finding: pixels outside the
@@ -261,7 +278,7 @@ girla's scripts are in `girla_mm6/`, work in `work/girla_mm6/` (row 39).
    --face-only --over <installed body>`: 0.575 is about 7.5 head heights; the MMerge eye middle is 4.7 px left of the
    outline's head middle (its head is turned), the frontal face sits over the neck.
 3. Hands: where a repaint shrank or smeared a hand, `girla_mm6/hand_from.py <layer> <earlier layer> <out> --from-row Y
-   --alpha` takes the hand below the cuff from the doll of `c0a6debb37` (same outline), colour-matched (lho row 100,
+   --alpha` takes the hand below the cuff from the doll of `43f4cca3d9` (same outline), colour-matched (lho row 100,
    rhd 84, lhd and lhu 88). The hip ghost in B/C: `prompts/hip_girla_mm6.txt` through `girla_mm6/hip_in.py` and
    `pose_repaint.py 39 <dir> B <qwen> --box 160,290,300,470 --write 200,370,270,440 --only bod`.
 4. The standing leg read as too thin ("normally drawn from the front"): its outer half was nearly backdrop-dark.
@@ -292,7 +309,7 @@ pixel). Scripts in `girlb_mm6/` (and girla's in `girla_mm6/`), work in `work/gir
    <body> girlb01.png <out> --scale 0.575 --drop 0 --doll-eyes 67.5,61 --portrait-eyes 56.5,76 --chin 152 --band 0,0
    --face-only` and `girlb_mm6/hair_match.py`: Qwen's hair came out blue, it takes the portrait's colours.
 3. Hands: the open hand (rhd, row 88) and the fists in B/C (lhu, lhd, row 84; the thumb lies on the far side of a
-   grip) from `c0a6debb37` with `girla_mm6/hand_from.py --alpha`. The hip hand (lho) was too narrow: widened up to
+   grip) from `43f4cca3d9` with `girla_mm6/hand_from.py --alpha`. The hip hand (lho) was too narrow: widened up to
    main's silhouette (it may grow over the body, not into the backdrop), `prompts/hand_hip_girlb.txt` 0.75 seed 3,
    `hand_merge.py` and `girlb_mm6/hand_fit_right.py` (moves the hand left, row by row, into the allowed outline). Its
    cuff: `prompts/cuff_girlb.txt` 0.7 seed 2, only the lower half merged (the upper one changed the forearm's tone).
@@ -337,7 +354,7 @@ final layers in `work/girlc_mm6/c6a`.
    wider chain: `girlc_mm6/chain_mirror.py --axis 66.5` copies its right half mirrored to the left; the middle beads
    were redrawn by hand as 2x2 with their lower rim line.
 4. Arms and hands: the forearms take the upper arm's skin (`girlc_mm6/arm_match.py 43 <dir> --hue`). Hands below the
-   wrist come from girla's accepted layers (`d8a621f156`): rhd and lho `girla_mm6/hand_from.py --alpha`, the fists
+   wrist come from girla's accepted layers (`ad5a8236ec`): rhd and lho `girla_mm6/hand_from.py --alpha`, the fists
    lhd/lhu with `girlc_mm6/wrist_blend.py` (no step at the wrist), the raised fist (rhu/rhb)
    `girlc_mm6/raised_fist.py --arm-gain 1.6,1.65,1.5 --fade 42,52` and `wrist_blend.py --side left --rows 38,20 --limit
    <MMerge rhu>`. Hip hand (lho): only the fingers were too short, the back of the hand fits:
@@ -354,3 +371,120 @@ final layers in `work/girlc_mm6/c6a`.
 6. `check_doll.py` green except stairs 116: the narrow background gaps between tunic and hip forearm and between thumb
    and fingers. The user wants them open (filling them with a shadow was rejected). `all_poses.sh 43`. A hair lock over
    the right shoulder was not made.
+
+## girld in MM6's own style (accepted 2026-12-23)
+
+Same rules as girla to girlc, but the head stays Qwen's: the outfit is MM6's original, so no portrait step. Scripts in
+`girld_mm6/`, work in `work/girld_mm6/` (row 45), final layers in `work/girld_mm6/h6`. The user's rule for this doll:
+steer the first painting (input guide and prompt) instead of fixing it afterwards.
+
+1. Size: with the head touching the frame's top edge Qwen painted the figure smaller, and `fit_warp.py` stretched it
+   back (it kinked the round bust, dented the hem and shrank the face by 11 %). The magenta backdrop pass (denoise
+   1.0) squeezed it by another 6 %. So `girld_mm6/pad_frame.py pad` gives every pose input and mask a grey margin
+   (32 px at the sides, 64 px at top and bottom; masks `--fill 0`), and `fit_warp.py --grey` finds the figure on
+   Qwen's own grey backdrop, with no magenta pass. `--rigid` can now be given more than once: face and bust. The fit
+   scale is then about 1.01/0.99.
+2. Outfit: `prompts/girld_mm6_v3.txt` on pose A, 0.9 seed 4. The first prompt said "puffed sleeves", but MM6's
+   sleeves are straight. This painting gave only the legs (breeches, ankle sandals): fitted with the legs' gap closed
+   (`girld_mm6/fit_mask.py`, `fitD_s4`). `girld_mm6/skirt_guide.py in_poseA mask_A installed <out> --legs fitD_s4`
+   paints a short guide skirt into pose A over those legs; padded, it is the input for `prompts/girld_mm6_v4.txt` with
+   `ref_mm6.png` and `ref_mm6_arm.png`, 0.9 seed 1. At other seeds and with similar prompts, Qwen copied MM6's fists
+   from image 2.
+3. Hem: Qwen always paints the hem straight across the legs' gap, and fitting that onto the mask dents it there
+   ("deine Transformation macht dort eine Delle"). A prompt for a curved hem did not work. Instead
+   `girld_mm6/hem_wave.py <fit on the closed mask> <fit on the real mask> maskP_A <out> --left-depth 40
+   --right-depth 30` keeps Qwen's hem from the fit with the gap closed (`fit_mask.py maskP_A --rows 1030,1095 --cols
+   402,482`) and lifts it into a soft arch with its top over the gap, as on MM6's doll. The legs below the arch come
+   from the fit on the real mask. The user picked the depths from a row of variants. Then `pad_frame.py crop` gives
+   pose A.
+4. Poses B and C: `prompts/girld_mm6_bc.txt` on the padded in_poseC with pose A as image 2, 0.9 seed 2, fitted onto
+   mask_B and mask_C with `--grey --rigid 311,214,60,85 --rigid 233,504,75,90` (pose A's ellipses, moved by the
+   boxes' 99 px). B and C give only the arms and the hip under pose A's hand; legs and hem come from A.
+   `poses.py cut 45 installed poses g1 --suffix _g1 --head-rows 0`.
+5. Hands: the hip hand (lho) is girla's accepted relaxed hand (`a702108b96`), taken with `girla_mm6/hand_from.py
+   --from-row 96 --alpha --match-rows 96,102`; the hanging fists (lhu, lhd) are girla's too (`--from-row 86 --alpha`,
+   then one gain per channel to the hip hand's skin). Hip in B/C: `girlb_mm6/hip_in.py --row 45 --skin 55,80,92,146`,
+   `prompts/hip_girld_mm6.txt` 0.75 seed 1, `pose_repaint.py 45 <dir> B ... --box 160,290,300,470 --write
+   200,360,256,442 --feather 4 --only bod`. Seven orange pixels on bod (x 112-118, y 315-321) were set to the median of
+   their green neighbours. `underlap.py`, `fill_holes.py --row 45`, `soft_edge.py`. The hanging arm in B/C starts
+   under the sleeve, so `girlc_mm6/arm_match.py` finds no body skin above it, and Qwen had painted it paler:
+   `girld_mm6/arm_tone.py <lhu|lhd> <lho> --until 60 --ease 10` gives it the tone of the same arm in pose A.
+6. Review round (the user's marks on the all-poses picture):
+   - Cuffs: Qwen's cuffs on the left arm (lho, lhu, lhd) reached down to the wrist; the user wanted them where the right
+     arm's sits, "wie links". `girld_mm6/cuff_short.py --band 46,82 --to 37,66 --skin 28,35 --hand 87` (lhu, lhd) and
+     `--band 46,95 --to 45,74 --skin 36,43 --hand 97` (lho) moves the cuff up, a little shorter, with skin below.
+   - Arms: that guide, `girld_mm6/pose_crop.py` of each pose's box 200,240,310,440 and `prompts/arm_hip_girld_mm6.txt`
+     (A) or `arm_fist_girld_mm6.txt` (B, C), 0.6 seed 1. A first (`--write 222,250,306,440 --only lho`, then
+     `--write 238,262,306,312` for the body under the sleeve: a dark smudge in A, a pale rectangle in B/C), then B and
+     C repainted from that (`--write 240,280,306,440 --only lhu|lhd`).
+   - Raised fist: a hard line across the back of the hand. Under rhb, rhu still had the installed doll's pale colours,
+     which showed through rhb's soft edge next to a weapon. `prompts/fist_raised_girld_mm6.txt` 0.6 seed 1 on B's box
+     20,250,170,340 (`--write 20,250,141,340`), then rhu takes rhb's colours wherever rhb has alpha.
+   - Waist: the body's left side was one straight vertical line in B/C. `girld_mm6/waist_curve.py --rows 212,256
+     --depth 4` moves it inward along a sine (only inward; the rim shading moves with it).
+   - Hem end under the hip hand: a thick gold block with a dark notch. `girld_mm6/hem_end.py --cols 94,120 --fit 80,99
+     --col-feather 5` continues the hem along its line, `prompts/hip_girld_mm6.txt` 0.55 seed 1 through
+     `pose_repaint.py ... B --write 208,402,246,444 --only bod`.
+   - Then `underlap.py`, `fill_holes.py --row 45`, `elbow_seam.py`, `check_doll.py`, `all_poses.sh 45` (`h3`).
+7. Second review round:
+   - The cuffs differed between A and B/C ("das geht nicht"); B/C's was the right one. `girld_mm6/band_copy.py lho lhu
+     --rows 44,74 --from 39,66` copies it onto the hip arm row by row across the arm; lhd takes lhu's arm rows 0-84
+     (same alpha), so B and C are the same too.
+   - Under the sleeve the body's skin beside the hanging arm's top showed in B/C as a darker strip with a corner (it
+     was painted for A's arm). `girld_mm6/arm_top_from.py 45 <dir> lhu|lhd lho --full 8 --fade 18` gives lhu's and
+     lhd's top rows pose A's colours (lho, same outline there), easing out at lho's narrower right rim.
+   - The bust was cut off by a vertical line in B/C ("die Brust ist immer noch abgeschnitten"): the body's left
+     outline runs straight in rows 232-264 (A's sleeve hides its end). `girld_mm6/waist_curve.py --points
+     "134:15,138:15.5,142:14.5,146:13,150:11.8,154:10.8,158:10.3,162:10.6,166:11.8,170:14,174:16.5,178:18.5,182:20.3"`
+     rounds its lower curve (layer rows and columns, inward only).
+   - `underlap.py`, `fill_holes.py --row 45`, `elbow_seam.py`; `check_doll.py 45` is green (stairs 90), then
+     `all_poses.sh 45` (`h4`).
+8. Third review round (`girld_mm6/round3.sh`, h4 and h3's body to `h5`). The user found a new corner where round 2's
+   bust curve ended, the template's own corner under the bust still there, and crooked cuffs ("schief am Arm"):
+   - Body from h3, round 2's curve dropped. `girld_mm6/waist_curve.py` now sets edges to a fraction of a pixel and
+     can work on a right edge (`--side right --near X`). Left side: one curve from the bust's widest row round into
+     the raised forearm (rows 160-191); rows 192-210 stay, as A's sleeve and B/C's forearm cover them, and the body's
+     dark rim must stay under the arm ends there (moving it showed as a black line beside them). Below the forearm
+     the waist (rows 212-248). Right side: the waist's V just under the top, rounded (rows 190-230).
+   - Cuffs: `girld_mm6/band_wrap.py` takes lhu's cuff, straightens it between its four rim lines and puts it square
+     to each arm's fitted axis, with bare skin first where the old cuff was and the arm's own shading across the
+     band (on the hip arm a bright rim end against the dark-shaded outline read as a corner). lhd takes lhu's rows
+     0-84. The pale skin line under the cuff is gone in all poses.
+   - The raised forearm's top met the body in a 1 px step (rhu rows 2-3 had been made opaque): the installed doll's
+     soft ramp there. `underlap.py`.
+   - `check_doll.py` has a new check, corner: sharp bends in the body's own outline between the arms' tops and the
+     hip hand, away from the arms (the outline turns by more than 25 degrees over 3 and over 6 rows on each side).
+     It finds h4's two bust corners; h5 has none. It also flags the template's corners that girla, girlb (bust) and
+     girlc (right waist) still have. `check_doll.py 45` green (stairs 72), `all_poses.sh 45` (`h5`).
+9. Fourth review round (`girld_mm6/round4.sh`, h5 and h3's body to `h6`). The user: the left bust in B/C is no small
+   corner, "da fehlt richtig viel". The original outline cut the bust's lower half off along a diagonal (rows
+   170-192), where pose A's hanging arm lies over the body; Qwen's B/C painting (`BC_s2`) had the bust round down to
+   the forearm. So the outline grows past the original there, and only there: `waist_curve.py --outward`
+   stretches the first `--width` px of each row out to the curve, so the dark rim moves with the edge. The bust stays
+   near its widest column (x 9) and rounds into the raised forearm (rows 167-193, up to 9 px past the old edge).
+   Pose A's arm covers it but for 4 px beside the sleeve, which make the sleeve's side smoother. `check_doll.py
+   --grow x0,y0,x1,y1` names the canvas box where the outline may grow and reports those pixels as grown:
+   `check_doll.py 45 work/girld_mm6/h6 --grow 124,258,146,292` (grown: A 4, B 124).
+   The user's next marks, on the same round:
+   - The stretch bent the pleats sideways. Qwen repainted the top on pose B (`girld_mm6/pose_crop.py ... B
+     work/girld_mm6/r4/in_bustB.png --box 96,190,236,330`, `prompts/bust_girld_mm6.txt`; the user picked 0.7 seed 1
+     from 0.55/0.7 x seeds 1-2): `pose_repaint.py ... --write 114,232,206,288 --only bod`, both breasts up to the
+     sleeve so they match, the braid's tip kept as it was (its pixels restored).
+   - A dark vertical line where the arms end: the body kept pose A's black outline right under the arm layers'
+     last column, and the game's scaling let it through. `girld_mm6/under_fill.py` gives it the hem's and the
+     skin's colours. The ends were still straight vertical cuts (dark arm skin against the light belly): with
+     `girld_mm6/edge_over.py` the raised forearm (B, C) goes behind the body, whose outline runs from the bust over
+     the hem's end down to the waist with the waist's own rim; the body's pixel on that outline is opaque where the
+     forearm lies behind it (else the backdrop showed through, check_doll's pinhole). In A, `waist_curve.py --side
+     right` on rhd rounds the hanging arm's inner side from the sleeve into its diagonal (an armpit). The tool once
+     made a hole in the hem opaque without a colour (a black dot): pixels it uncovers take their right neighbour's.
+   - In A a light spot beside the sleeve and a colour edge to the belly: rhd still carried pose A's own painting of
+     the body next to the arm (the old bust's bright green, darker belly skin and hem), which now stood against the
+     repainted bust and the lighter belly. `girld_mm6/layer_cut.py` cuts rhd along the sleeve's own right edge
+     (body rows 171-207, `--offset 70,-170`), and `waist_curve.py --side right` rounds the armpit from row 207 on.
+     The sleeve's top still lay over the grown bust (its old painting: big sequins, a light strip of the bust's rim
+     beside it). `girld_mm6/arm_behind.py` puts rhd behind the body in rows 170-192 (where the body is opaque the arm
+     goes, at the body's soft edge its pixel becomes the body's edge over the arm), so the sleeve comes out from under
+     the bust's curve and A shows the same bust edge as B and C.
+   `check_doll.py 45 work/girld_mm6/h6 --grow 124,258,146,292` green (outside 0, pinhole 0, stairs 69, corner 0),
+   `all_poses.sh 45`. Final layers: `work/girld_mm6/h6`.

@@ -1,14 +1,16 @@
 """Bend a free Qwen painting of a composed pose onto the original silhouette, so no detail is cut off or smeared.
 
 usage: python fit_warp.py <qwen.png> <target mask.png> <out.png> [--sigma 60,30,16] [--debug d.png]
-       [--rigid x,y,rx,ry]
+       [--rigid x,y,rx,ry ...] [--grey]
 
 Both pictures show the same frame; the target is the pose's alpha (white on black), the painting stands on flat
-magenta (prompts/backdrop_magenta.txt). First a scale and shift, then a smooth displacement field that
+magenta (prompts/backdrop_magenta.txt), or with --grey on Qwen's own grey backdrop (the magenta pass repaints the whole
+picture and squeezed girld by 6 % in height, so --grey fits the painting itself). First a scale and shift, then a smooth displacement field that
 moves the painting's outline onto the target's (demons on the two signed distance fields, coarse to fine). Where the
 painting still ends inside the target the nearest painted colour is taken; outside the target it is grey 128.
 --rigid keeps an ellipse of the target (the face) free of bending: there the field is its best scale, turn and shift,
-eased in over the ellipse's rim.
+eased in over the ellipse's rim. --rigid can be given more than once (girld: the face and the bust, whose round outline
+the bending had kinked).
 """
 import argparse
 
@@ -25,6 +27,23 @@ def painted_mask(rgb):
     labels, _ = ndimage.label(mask)
     mask = labels == np.bincount(labels.ravel())[1:].argmax() + 1
     return mask
+
+
+def grey_mask(rgb):
+    """The figure on Qwen's flat grey backdrop: colour away from the border's grey, or saturated."""
+    ring = np.concatenate([rgb[:8].reshape(-1, 3), rgb[-8:].reshape(-1, 3), rgb[:, :8].reshape(-1, 3),
+                           rgb[:, -8:].reshape(-1, 3)])
+    backdrop = np.median(ring, 0)
+    saturation = rgb.max(2) - rgb.min(2)
+    mask = (np.abs(rgb - backdrop).max(2) > 18) | (saturation > 18)
+    mask = ndimage.binary_opening(mask, iterations=2)
+    labels, _ = ndimage.label(mask)
+    mask = labels == np.bincount(labels.ravel())[1:].argmax() + 1
+    holes = ndimage.binary_fill_holes(mask) & ~mask
+    labels, count = ndimage.label(holes)
+    sizes = ndimage.sum(holes, labels, range(1, count + 1))
+    small = np.isin(labels, 1 + np.flatnonzero(sizes < 150))
+    return mask | small
 
 
 def solid_head(mask):
@@ -100,17 +119,18 @@ def main():
     parser.add_argument('out')
     parser.add_argument('--sigma', default='60,30,16')
     parser.add_argument('--debug')
-    parser.add_argument('--rigid')
+    parser.add_argument('--rigid', action='append', default=[])
+    parser.add_argument('--grey', action='store_true')
     args = parser.parse_args()
     goal = np.asarray(Image.open(args.target).convert('L')) > 127
     shape = goal.shape
     picture = Image.open(args.qwen).convert('RGB').resize(shape[::-1], Image.LANCZOS)
     rgb = np.asarray(picture).astype(float)
-    source = painted_mask(rgb)
+    source = grey_mask(rgb) if args.grey else painted_mask(rgb)
     source, goal = solid_head(source), solid_head(goal)
     dy, dx = fit(source, goal, [float(v) for v in args.sigma.split(',')])
-    if args.rigid:
-        dy, dx = stiffen(dy, dx, [float(v) for v in args.rigid.split(',')])
+    for ellipse in args.rigid:
+        dy, dx = stiffen(dy, dx, [float(v) for v in ellipse.split(',')])
     yy, xx = np.mgrid[0:shape[0], 0:shape[1]].astype(float)
     big = [ndimage.zoom(d, (shape[0] / d.shape[0], shape[1] / d.shape[1]), order=1) * 2 for d in (dy, dx)]
     where = [yy + big[0], xx + big[1]]

@@ -1,6 +1,7 @@
 """Check a doll's layers before anyone looks at them: the defects the reviews of girla, girlb and girlc kept finding.
 
 usage: python check_doll.py <character row> <layer dir> [--sheet out.png [--only check]] [--body-point X,Y]
+       [--grow x0,y0,x1,y1 ...]
 
 Composes the poses A (open hands), B (fist + raised left hand) and C (fist + closed left hand) as the engine does and
 measures, each with a limit:
@@ -20,6 +21,14 @@ measures, each with a limit:
   gap       pixels next to the body that the arm layers hide in every pose and the body leaves
             empty: the background shines through there as a thin line once the game scales
             the doll (underlap.py fills them; the user saw it in game, 2026-12-21)             limit 0
+  corner    sharp bends in the body layer's own outline between the arms' tops and the hip
+            hand's bottom, 3 px or more from any arm layer: the outline turns by more than 25
+            degrees both over 3 rows and over 6 rows on each side (a corner, not a curve). The
+            user found two on girld's bust (2026-12-23): one the template's, one where a
+            correction curve ended; stairs did not see them                                   limit 0
+--grow names a box on the 350x756 canvas where the user let the outline grow past the original (girld's left
+bust in poses B and C, 2026-12-23: the original outline cut its lower half off). Pixels outside the original
+silhouette in such a box are reported as grown, without a limit; outside counts the rest.
 The sheet marks every flagged pixel in red on 3x zooms of the poses, next to the clean picture.
 Exit code 1 when any check is over its limit.
 """
@@ -39,7 +48,7 @@ import underlap
 SIZE = (350, 756)
 warnings.filterwarnings('ignore', 'All-NaN slice')
 LIMITS = {'outside': 0, 'seam': 3, 'speck': 0, 'step': 20, 'grey': 0, 'pinhole': 0, 'ghost': 0, 'stairs': 100,
-          'gap': 0}
+          'gap': 0, 'corner': 0}
 FOREARMS = {'A': 'lho', 'B': 'lhu', 'C': 'lhd'}
 # Where an arm layer's top meets the body: the forearms at the elbow, the other arm at the shoulder (A) or elbow (B, C).
 JOINTS = (('A', 'lho'), ('B', 'lhu'), ('C', 'lhd'), ('A', 'rhd'), ('B', 'rhu'), ('C', 'rhu'))
@@ -196,6 +205,74 @@ def stair_pixels(alpha):
     return (solid ^ smooth) & ndimage.binary_dilation(edge, iterations=1)
 
 
+def run_end(row, x, step):
+    """Where a run's coverage ends, to a fraction of a pixel: x is its outermost pixel with alpha >= 128, step -1 for
+    a left end and +1 for a right one. From the outermost fully opaque pixel the soft pixels outside add their alpha."""
+    solid = x
+    while row[solid] < 250 and 0 <= solid - step < len(row) and row[solid - step] >= 128:
+        solid -= step
+    edge = solid + (1 if step > 0 else 0)
+    k = solid + step
+    while 0 <= k < len(row) and 0 < row[k] < 250:
+        edge += step * row[k] / 255
+        k += step
+    return edge
+
+
+def outline_chains(alpha):
+    """The left and right ends of every run of opaque pixels, row by row to a fraction of a pixel, linked from row to
+    row into chains (an end continues the nearest end of the same side within 2.5 px in the row above)."""
+    solid = alpha >= 128
+    finished, running = [], []
+    for y in range(alpha.shape[0]):
+        step = np.diff(solid[y].astype(int))
+        ends = [('left', x + 1, run_end(alpha[y], x + 1, -1)) for x in np.nonzero(step == 1)[0]]
+        ends += [('right', x, run_end(alpha[y], x, 1)) for x in np.nonzero(step == -1)[0]]
+        continued, used = [], set()
+        for side, pixel, x in ends:
+            near = [i for i, chain in enumerate(running)
+                    if i not in used and chain['side'] == side and abs(chain['x'][-1] - x) <= 2.5]
+            if near:
+                i = min(near, key=lambda i: abs(running[i]['x'][-1] - x))
+                used.add(i)
+                running[i]['x'].append(x)
+                running[i]['pixel'].append(pixel)
+                continued.append(running[i])
+            else:
+                continued.append({'side': side, 'top': y, 'x': [x], 'pixel': [pixel]})
+        finished += [chain for i, chain in enumerate(running) if i not in used]
+        running = continued
+    return finished + running
+
+
+def outline_corners(alpha, limit=25):
+    """(row, column) of each sharp bend: the outline's direction changes by more than limit degrees between the 3
+    rows above and the 3 below, and between the 6 above and the 6 below."""
+    found = []
+    for chain in outline_chains(alpha):
+        x = np.array(chain['x'])
+        for i in range(6, len(x) - 6):
+            turns = [np.degrees(np.arctan2(x[i + k] - x[i], k) - np.arctan2(x[i] - x[i - k], k)) for k in (3, 6)]
+            if min(abs(v) for v in turns) > limit and turns[0] * turns[1] > 0:
+                found.append((chain['top'] + i, chain['pixel'][i]))
+    return found
+
+
+def body_corners(placed, pose):
+    """Sharp bends of the body layer's visible outline in the pose, between the arm layers' highest row and the hip
+    hand's lowest, 3 px or more from every arm layer (where arm meets body, or at fingers, a corner is meant)."""
+    arms = np.logical_or.reduce([placed[key][..., 3] > 0 for key in poses.POSES[pose]])
+    alpha, _ = composite(placed, pose)
+    rows = np.nonzero(np.logical_or.reduce([placed[key][..., 3] > 0 for key in ('rhd', 'rhu', 'lhd', 'lhu')]).any(1))[0]
+    bottom = np.nonzero((placed['lho'][..., 3] > 0).any(1))[0][-1]
+    near_arm = ndimage.binary_dilation(arms, iterations=3)
+    corners = np.zeros(alpha.shape, bool)
+    for y, x in outline_corners(alpha):
+        if rows[0] <= y <= bottom and not near_arm[y, x] and placed['bod'][y, x, 3] > 0:
+            corners[y, x] = True
+    return corners
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('row', type=int)
@@ -203,6 +280,7 @@ def main():
     parser.add_argument('--sheet')
     parser.add_argument('--body-point')
     parser.add_argument('--only', help='sheet: only this check')
+    parser.add_argument('--grow', action='append', default=[], help='x0,y0,x1,y1: canvas box allowed to grow')
     args = parser.parse_args()
     names = poses.assets(args.row)
     poses.BODY_POINT = (tuple(int(v) for v in args.body_point.split(',')) if args.body_point
@@ -227,9 +305,14 @@ def main():
     actual = conform.silhouette(args.row, lambda a: Image.open(f'{args.layer_dir}/{a}.png').convert('RGBA')
                                 if (__import__('pathlib').Path(args.layer_dir) / f'{a}.png').exists()
                                 else conform.original(a), poses.BODY_POINT)
-    results['outside'] = sum(int((actual[m] & ~target[m]).sum()) for m in target)
-    mark('outside', 'A', actual['empty_hand'] & ~target['empty_hand'])
-    mark('outside', 'B', actual['weapon'] & ~target['weapon'])
+    allowed = np.zeros(SIZE[::-1], bool)
+    for box in args.grow:
+        x0, y0, x1, y1 = (int(v) for v in box.split(','))
+        allowed[y0:y1, x0:x1] = True
+    results['outside'] = sum(int((actual[m] & ~target[m] & ~allowed).sum()) for m in target)
+    grown = {m: int((actual[m] & ~target[m] & allowed).sum()) for m in target}
+    mark('outside', 'A', actual['empty_hand'] & ~target['empty_hand'] & ~allowed)
+    mark('outside', 'B', actual['weapon'] & ~target['weapon'] & ~allowed)
 
     body_alpha = placed['bod'][..., 3] > 128
     seam_total, steps = 0, []
@@ -299,10 +382,18 @@ def main():
         mark('stairs', pose, s)
     results['stairs'] = stairs
 
+    corner_total = 0
+    for pose in 'ABC':
+        corners = body_corners(placed, pose)
+        corner_total += int(corners.sum())
+        mark('corner', pose, ndimage.binary_dilation(corners, iterations=1))
+    results['corner'] = corner_total
 
     failed = [k for k, v in results.items() if v > LIMITS[k]]
     for key, value in results.items():
         print(f'{key:8} {value:>7} (limit {LIMITS[key]}) {"FAIL" if key in failed else "ok"}')
+    if args.grow:
+        print('grown   ', ', '.join(f'{m} {n}' for m, n in grown.items()), '(--grow, no limit)')
     if args.sheet:
         crops = []
         for (check, pose), pixels in sorted(marks.items()):
