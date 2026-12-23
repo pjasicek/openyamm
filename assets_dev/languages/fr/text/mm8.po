@@ -1181,7 +1181,7 @@ msgid "A giant's sword"
 msgstr "L'épée d'un géant"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm8/world.yml:29
+#: assets_dev/worlds/mm8/world.yml:31
 msgid ""
 "Excellent work! By thwarting the Destroyer of Worlds, you have pulled your world from the brink of unending oblivion. Not only may life continue, but a new peace reigns over Jadame. The mighty alliance you forged will see to the land's restoration and eventual prosperity."
 msgstr ""

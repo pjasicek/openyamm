@@ -434,6 +434,10 @@ msgstr "빗자루"
 msgid "candelabra"
 msgstr "가지 촛대"
 
+#: assets_dev/worlds/mm9/data_tables/decoration_data.txt:472
+msgid "cat"
+msgstr "고양이"
+
 #: assets_dev/worlds/mm9/data_tables/decoration_data.txt:477
 msgid "trophy"
 msgstr "트로피"
@@ -587,6 +591,10 @@ msgstr "투구"
 #: assets_dev/worlds/mm9/data_tables/decoration_data.txt:62
 msgid "harp"
 msgstr "하프"
+
+#: assets_dev/worlds/mm9/data_tables/decoration_data.txt:625
+msgid "dog"
+msgstr "개"
 
 #: assets_dev/worlds/mm9/data_tables/decoration_data.txt:629 assets_dev/worlds/mm9/data_tables/decoration_data.txt:630
 msgid "maypole"
@@ -5762,24 +5770,20 @@ msgstr "마그리브"
 msgid "Armored Magreeb"
 msgstr "갑옷을 입은 마그리브"
 
-#: assets_dev/worlds/mm9/data_tables/decoration_data.txt:472 assets_dev/worlds/mm9/data_tables/monster_data.txt:248
-msgid "cat"
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:248
+msgid "Cat"
 msgstr "고양이"
 
-#: assets_dev/worlds/mm9/data_tables/decoration_data.txt:625 assets_dev/worlds/mm9/data_tables/monster_data.txt:249
-msgid "dog"
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:249
+msgid "Dog"
 msgstr "개"
 
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:251
 msgid "Brown Cow"
 msgstr "갈색 암소"
 
-#: assets_dev/worlds/mm9/data_tables/monster_data.txt:252
-msgid "mouse"
-msgstr "생쥐"
-
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:253
-msgid "evil mouse"
+msgid "Evil Mouse"
 msgstr "사악한 생쥐"
 
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:254
@@ -13302,7 +13306,7 @@ msgid "Alright.  I'll be around if you need me."
 msgstr "알겠습니다. 필요하시면 이 근방에서 찾으세요."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC178.rude:9 assets_dev/worlds/mm9/dialogue/rude/NPC179.rude:10 assets_dev/worlds/mm9/dialogue/rude/NPC308.rude:8
-#: assets_dev/worlds/mm9/dialogue/rude/NPC85.rude:14
+#: assets_dev/worlds/mm9/dialogue/rude/NPC309.rude:11 assets_dev/worlds/mm9/dialogue/rude/NPC85.rude:14
 msgid "We no longer need your services."
 msgstr "이제 그만 함께 다니셔도 됩니다."
 
@@ -16185,7 +16189,7 @@ msgstr "요건을 갖췄다면 요르윅에서 마셜 핸퍼드를 찾으십시�
 msgid "Where can we become Grandmasters in Disarm Trap?"
 msgstr "어디서 함정 해제 그랜드마스터가 될 수 있습니까?"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPC238.rude:10 assets_dev/worlds/mm9/dialogue/rude/NPC308.rude:8
+#: assets_dev/worlds/mm9/dialogue/rude/NPC238.rude:10 assets_dev/worlds/mm9/dialogue/rude/NPC308.rude:8 assets_dev/worlds/mm9/dialogue/rude/NPC309.rude:11
 msgid "Very well.  Farewell."
 msgstr "좋습니다. 안녕히 가십시오."
 
@@ -29069,7 +29073,7 @@ msgid ""
 "Go to Lord Kluso's house in Drangheim and steal his treasured knife.  Return to Atli the Quick when you have the artifact."
 msgstr "드랑하임에 있는 클루소 경의 집에 가서 그가 아끼는 단검을 훔치십시오. 유물을 손에 넣으면 날쌘 아틀리에게 돌아가십시오."
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:97
+#: assets_dev/worlds/mm9/data_tables/english/quests_overlay.txt:293 assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:97
 msgid "Steal the knife."
 msgstr "단검을 훔치십시오."
 
@@ -31650,32 +31654,32 @@ msgid "+{amount} Spell Points!"
 msgstr "주문력 +{amount}!"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm9/events/common/mm9_common.lua:413
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:414
 msgid "The party gains +{amount} {stat}!"
 msgstr "파티 전체 {stat} +{amount}!"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm9/events/common/mm9_common.lua:416
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:417
 msgid "+{amount} {stat} temporarily"
 msgstr "일시적으로 {stat} +{amount}"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm9/events/common/mm9_common.lua:422
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:423
 msgid "+{amount} {school} Resistance!"
 msgstr "{school} 저항 +{amount}!"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm9/events/common/mm9_common.lua:426 assets_dev/worlds/mm9/events/common/mm9_common.lua:450
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:427 assets_dev/worlds/mm9/events/common/mm9_common.lua:452
 msgid "+{amount} {school} Resistance temporarily"
 msgstr "일시적으로 {school} 저항 +{amount}"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm9/events/common/mm9_common.lua:439
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:441
 msgid "The party gains +{amount} {school} Resistance!"
 msgstr "파티 전체 {school} 저항 +{amount}!"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm9/events/common/mm9_common.lua:459
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:461
 msgid "A four-leaf clover!"
 msgstr "네잎클로버!"
 
@@ -31823,7 +31827,7 @@ msgstr "Cinema chess_capture_62: done"
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:481 assets_dev/worlds/mm9/events/maps/1000terrors.lua:482 assets_dev/worlds/mm9/events/maps/1000terrors.lua:483
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:484 assets_dev/worlds/mm9/events/maps/1000terrors.lua:485 assets_dev/worlds/mm9/events/maps/1000terrors.lua:486
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:487 assets_dev/worlds/mm9/events/maps/1000terrors.lua:488 assets_dev/worlds/mm9/events/maps/1000terrors.lua:570
-#: assets_dev/worlds/mm9/events/maps/1000terrors.lua:592 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:486 assets_dev/worlds/mm9/events/maps/isleofashes.lua:299
+#: assets_dev/worlds/mm9/events/maps/1000terrors.lua:592 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:487 assets_dev/worlds/mm9/events/maps/isleofashes.lua:299
 msgid "Locked"
 msgstr "잠김"
 
@@ -31850,44 +31854,44 @@ msgstr "퍼즐 블록"
 msgid "Pull"
 msgstr "당기기"
 
-#: assets_dev/worlds/mm9/events/maps/1000terrors.lua:915 assets_dev/worlds/mm9/events/maps/afterworld.lua:206 assets_dev/worlds/mm9/events/maps/anskramkeep.lua:564
+#: assets_dev/worlds/mm9/events/maps/1000terrors.lua:915 assets_dev/worlds/mm9/events/maps/afterworld.lua:209 assets_dev/worlds/mm9/events/maps/anskramkeep.lua:564
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:211 assets_dev/worlds/mm9/events/maps/bathhouse.lua:283 assets_dev/worlds/mm9/events/maps/beethoven.lua:244
 #: assets_dev/worlds/mm9/events/maps/bootcamp.lua:270 assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:679 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:537
 #: assets_dev/worlds/mm9/events/maps/dookscastle.lua:217 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:198 assets_dev/worlds/mm9/events/maps/drangheim.lua:166
-#: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:306 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:517 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:815
-#: assets_dev/worlds/mm9/events/maps/frosgard.lua:114 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:510 assets_dev/worlds/mm9/events/maps/guberland.lua:710
+#: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:306 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:527 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:847
+#: assets_dev/worlds/mm9/events/maps/frosgard.lua:114 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:511 assets_dev/worlds/mm9/events/maps/guberland.lua:710
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:715 assets_dev/worlds/mm9/events/maps/hallofthegods.lua:109 assets_dev/worlds/mm9/events/maps/inventastorca.lua:402
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:523 assets_dev/worlds/mm9/events/maps/lichlab.lua:680 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:133
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:525 assets_dev/worlds/mm9/events/maps/lichlab.lua:680 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:133
 #: assets_dev/worlds/mm9/events/maps/lindisfarnemonastery.lua:421 assets_dev/worlds/mm9/events/maps/mountainpass.lua:141 assets_dev/worlds/mm9/events/maps/ruinedtemple.lua:397
 #: assets_dev/worlds/mm9/events/maps/sturmford.lua:157 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:486 assets_dev/worlds/mm9/events/maps/tasaracademy.lua:367
 #: assets_dev/worlds/mm9/events/maps/thearena.lua:385 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1047 assets_dev/worlds/mm9/events/maps/thjorgard.lua:732
 #: assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:412 assets_dev/worlds/mm9/events/maps/thronheim.lua:90 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:578
-#: assets_dev/worlds/mm9/events/maps/traininghall.lua:424 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:505 assets_dev/worlds/mm9/events/maps/wizardslab.lua:586
+#: assets_dev/worlds/mm9/events/maps/traininghall.lua:424 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:512 assets_dev/worlds/mm9/events/maps/wizardslab.lua:586
 #: assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:497 assets_dev/worlds/mm9/events/maps/yorwick.lua:244
 msgid "Map load"
 msgstr "지도 불러오기"
 
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:917 assets_dev/worlds/mm9/events/maps/1000terrors.lua:918 assets_dev/worlds/mm9/events/maps/1000terrors.lua:919
 #: assets_dev/worlds/mm9/events/maps/anskramkeep.lua:534 assets_dev/worlds/mm9/events/maps/anskramkeep.lua:535 assets_dev/worlds/mm9/events/maps/beethoven.lua:211
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:481 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:482 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:483
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:484 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:485 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:486
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:487 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:488 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:489
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:490 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:491 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:492
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:493 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:494 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:495
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:496 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:497 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:498
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:499 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:500 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:501
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:502 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:503 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:782
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:783 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:784 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:785
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:786 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:787 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:788
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:789 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:790 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:791
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:792 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:793 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:794
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:795 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:796 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:797
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:798 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:799 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:800
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:801 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:802 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:803
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:804 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:805 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:806
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:807 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:808 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:809
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:810 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:811 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:812
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:813 assets_dev/worlds/mm9/events/maps/lichlab.lua:643 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:946
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:491 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:492 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:493
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:494 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:495 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:496
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:497 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:498 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:499
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:500 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:501 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:502
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:503 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:504 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:505
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:506 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:507 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:508
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:509 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:510 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:511
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:512 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:513 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:814
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:815 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:816 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:817
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:818 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:819 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:820
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:821 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:822 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:823
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:824 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:825 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:826
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:827 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:828 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:829
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:830 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:831 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:832
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:833 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:834 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:835
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:836 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:837 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:838
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:839 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:840 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:841
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:842 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:843 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:844
+#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:845 assets_dev/worlds/mm9/events/maps/lichlab.lua:643 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:946
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:947 assets_dev/worlds/mm9/events/maps/traininghall.lua:385 assets_dev/worlds/mm9/events/maps/traininghall.lua:386
 #: assets_dev/worlds/mm9/events/maps/traininghall.lua:387 assets_dev/worlds/mm9/events/maps/traininghall.lua:388 assets_dev/worlds/mm9/events/maps/traininghall.lua:389
 #: assets_dev/worlds/mm9/events/maps/traininghall.lua:390 assets_dev/worlds/mm9/events/maps/wizardslab.lua:526 assets_dev/worlds/mm9/events/maps/wizardslab.lua:527
@@ -31898,7 +31902,7 @@ msgstr "지도 불러오기"
 msgid "Lever"
 msgstr "지렛대"
 
-#: assets_dev/worlds/mm9/events/maps/1000terrors.lua:920 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:476 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:497
+#: assets_dev/worlds/mm9/events/maps/1000terrors.lua:920 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:482 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:504
 msgid "Button"
 msgstr "버튼"
 
@@ -31921,15 +31925,15 @@ msgstr "정령의 램프"
 msgid "Taunt"
 msgstr "도발"
 
-#: assets_dev/worlds/mm9/events/maps/1000terrors.lua:929 assets_dev/worlds/mm9/events/maps/bootcamp.lua:280 assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:681
-#: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:540 assets_dev/worlds/mm9/events/maps/drangheim.lua:177 assets_dev/worlds/mm9/events/maps/drangheimcity.lua:326
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:821 assets_dev/worlds/mm9/events/maps/frosgard.lua:122 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:543
-#: assets_dev/worlds/mm9/events/maps/guberland.lua:719 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:734 assets_dev/worlds/mm9/events/maps/isleofashes.lua:527
-#: assets_dev/worlds/mm9/events/maps/lindisfarne.lua:147 assets_dev/worlds/mm9/events/maps/sturmford.lua:170 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:503
-#: assets_dev/worlds/mm9/events/maps/templeofhonk.lua:263 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1088 assets_dev/worlds/mm9/events/maps/thjorgard.lua:742
-#: assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:437 assets_dev/worlds/mm9/events/maps/thronheim.lua:95 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:598
-#: assets_dev/worlds/mm9/events/maps/traininghall.lua:434 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:509 assets_dev/worlds/mm9/events/maps/wizardslab.lua:595
-#: assets_dev/worlds/mm9/events/maps/yorwick.lua:252
+#: assets_dev/worlds/mm9/events/maps/1000terrors.lua:929 assets_dev/worlds/mm9/events/maps/afterworld.lua:216 assets_dev/worlds/mm9/events/maps/bootcamp.lua:280
+#: assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:681 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:540 assets_dev/worlds/mm9/events/maps/drangheim.lua:177
+#: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:326 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:853 assets_dev/worlds/mm9/events/maps/frosgard.lua:122
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:544 assets_dev/worlds/mm9/events/maps/guberland.lua:719 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:734
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:529 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:147 assets_dev/worlds/mm9/events/maps/sturmford.lua:170
+#: assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:503 assets_dev/worlds/mm9/events/maps/templeofhonk.lua:263 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1088
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:742 assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:437 assets_dev/worlds/mm9/events/maps/thronheim.lua:95
+#: assets_dev/worlds/mm9/events/maps/thronheimcity.lua:598 assets_dev/worlds/mm9/events/maps/traininghall.lua:434 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:516
+#: assets_dev/worlds/mm9/events/maps/wizardslab.lua:595 assets_dev/worlds/mm9/events/maps/yorwick.lua:252
 msgid "Shared objects"
 msgstr "공유 물체"
 
@@ -31957,35 +31961,35 @@ msgstr "Cinema afterworld_guilt: done"
 msgid "Cinema afterworld_guilt: greeting"
 msgstr "Cinema afterworld_guilt: greeting"
 
-#: assets_dev/worlds/mm9/data_tables/monster_data.txt:224 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:336 assets_dev/worlds/mm9/events/maps/afterworld.lua:203
-#: assets_dev/worlds/mm9/events/maps/afterworld.lua:204 assets_dev/worlds/mm9/events/maps/afterworld.lua:205 assets_dev/worlds/mm9/events/maps/hallofthegods.lua:106
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:224 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:336 assets_dev/worlds/mm9/events/maps/afterworld.lua:206
+#: assets_dev/worlds/mm9/events/maps/afterworld.lua:207 assets_dev/worlds/mm9/events/maps/afterworld.lua:208 assets_dev/worlds/mm9/events/maps/hallofthegods.lua:106
 #: assets_dev/worlds/mm9/events/maps/hallofthegods.lua:111
 msgid "Skraelos"
 msgstr "스크라엘로스"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:180 assets_dev/worlds/mm9/events/maps/afterworld.lua:207
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:180 assets_dev/worlds/mm9/events/maps/afterworld.lua:210
 msgid "Tryygva Ravenlocks"
 msgstr "까마귀머리 트뤼그바"
 
-#: assets_dev/worlds/mm9/data_tables/monster_data.txt:219 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:239 assets_dev/worlds/mm9/events/maps/afterworld.lua:208
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:219 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:239 assets_dev/worlds/mm9/events/maps/afterworld.lua:211
 msgid "Kira the Cold"
 msgstr "냉정한 키라"
 
-#: assets_dev/worlds/mm9/data_tables/monster_data.txt:216 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:127 assets_dev/worlds/mm9/events/maps/afterworld.lua:209
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:216 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:127 assets_dev/worlds/mm9/events/maps/afterworld.lua:212
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:685
 msgid "Markel the Great"
 msgstr "위대한 마르켈"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:2 assets_dev/worlds/mm9/events/maps/afterworld.lua:210 assets_dev/worlds/mm9/events/maps/thearena.lua:381
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:2 assets_dev/worlds/mm9/events/maps/afterworld.lua:213 assets_dev/worlds/mm9/events/maps/thearena.lua:381
 #: assets_dev/worlds/mm9/events/maps/thearena.lua:382 assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:392
 msgid "Sven Forkbeard"
 msgstr "갈래수염 스벤"
 
-#: assets_dev/worlds/mm9/data_tables/monster_data.txt:214 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:45 assets_dev/worlds/mm9/events/maps/afterworld.lua:211
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:214 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:45 assets_dev/worlds/mm9/events/maps/afterworld.lua:214
 msgid "Bjarni Thorvaldssen"
 msgstr "비아르니 토르발드센"
 
-#: assets_dev/worlds/mm9/data_tables/monster_data.txt:215 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:87 assets_dev/worlds/mm9/events/maps/afterworld.lua:212
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:215 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:87 assets_dev/worlds/mm9/events/maps/afterworld.lua:215
 msgid "Sigmund the Stressed"
 msgstr "노심초사 시그문드"
 
@@ -32034,10 +32038,10 @@ msgstr "패널"
 
 #: assets_dev/worlds/mm9/events/maps/anskramkeep.lua:565 assets_dev/worlds/mm9/events/maps/anskramkeep.lua:566 assets_dev/worlds/mm9/events/maps/anskramkeep.lua:567
 #: assets_dev/worlds/mm9/events/maps/anskramkeep.lua:568 assets_dev/worlds/mm9/events/maps/beethoven.lua:248 assets_dev/worlds/mm9/events/maps/beethoven.lua:249
-#: assets_dev/worlds/mm9/events/maps/beethoven.lua:250 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:521 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:522
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:523 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:524 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:525
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:526 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:527 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:528
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:529 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:530 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:531
+#: assets_dev/worlds/mm9/events/maps/beethoven.lua:250 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:531 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:532
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:533 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:534 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:535
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:536 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:537 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:538
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:539 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:540 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:541
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1052 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1053 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1054
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1055 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1056 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1057
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1058 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1059 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1060
@@ -32084,7 +32088,7 @@ msgstr ""
 " 비틀거리는 영웅 선술집에서 생전에 포도주를 잘 빚었던 사람을 찾습니다. 자격이 되시면 선술집의 추남 요쿨을 찾아오십시오."
 
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:192 assets_dev/worlds/mm9/events/maps/drangheim.lua:153 assets_dev/worlds/mm9/events/maps/drangheim.lua:154
-#: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:286 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:468 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:678
+#: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:286 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:469 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:678
 #: assets_dev/worlds/mm9/events/maps/lindisfarne.lua:127 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:128 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:129
 #: assets_dev/worlds/mm9/events/maps/sturmford.lua:150 assets_dev/worlds/mm9/events/maps/sturmford.lua:151 assets_dev/worlds/mm9/events/maps/sturmford.lua:152
 #: assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:443 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:944 assets_dev/worlds/mm9/events/maps/thjorgard.lua:663
@@ -32195,13 +32199,13 @@ msgstr "Cinema gate_writ: done"
 
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:32 assets_dev/worlds/mm9/events/maps/bathhouse.lua:91 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:45
 #: assets_dev/worlds/mm9/events/maps/drangheim.lua:28 assets_dev/worlds/mm9/events/maps/drangheim.lua:33 assets_dev/worlds/mm9/events/maps/drangheimcity.lua:44
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:141 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:189 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:343
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:37 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:55 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:32
-#: assets_dev/worlds/mm9/events/maps/ruinedtemple.lua:112 assets_dev/worlds/mm9/events/maps/sturmford.lua:30 assets_dev/worlds/mm9/events/maps/sturmford.lua:35
-#: assets_dev/worlds/mm9/events/maps/sturmford.lua:40 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:64 assets_dev/worlds/mm9/events/maps/tasaracademy.lua:126
-#: assets_dev/worlds/mm9/events/maps/templeofhonk.lua:51 assets_dev/worlds/mm9/events/maps/thearena.lua:38 assets_dev/worlds/mm9/events/maps/thjorgard.lua:30
-#: assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:79 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:44 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:32
-#: assets_dev/worlds/mm9/events/maps/wizardslab.lua:56 assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:247
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:141 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:167 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:199
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:353 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:37 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:55
+#: assets_dev/worlds/mm9/events/maps/lindisfarne.lua:32 assets_dev/worlds/mm9/events/maps/ruinedtemple.lua:112 assets_dev/worlds/mm9/events/maps/sturmford.lua:30
+#: assets_dev/worlds/mm9/events/maps/sturmford.lua:35 assets_dev/worlds/mm9/events/maps/sturmford.lua:40 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:64
+#: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:126 assets_dev/worlds/mm9/events/maps/templeofhonk.lua:51 assets_dev/worlds/mm9/events/maps/thearena.lua:38
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:30 assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:79 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:44
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:32 assets_dev/worlds/mm9/events/maps/wizardslab.lua:56 assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:247
 msgid "The door is locked."
 msgstr "문이 잠겨 있습니다."
 
@@ -32308,7 +32312,7 @@ msgstr "돌문"
 #: assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:65 assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:66 assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:67
 #: assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:68 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:199 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:200
 #: assets_dev/worlds/mm9/events/maps/dragonstadium.lua:201 assets_dev/worlds/mm9/events/maps/drangheim.lua:171 assets_dev/worlds/mm9/events/maps/drangheim.lua:172
-#: assets_dev/worlds/mm9/events/maps/drangheim.lua:173 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:519 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:520
+#: assets_dev/worlds/mm9/events/maps/drangheim.lua:173 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:529 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:530
 #: assets_dev/worlds/mm9/events/maps/inventastorca.lua:403 assets_dev/worlds/mm9/events/maps/inventastorca.lua:404 assets_dev/worlds/mm9/events/maps/inventastorca.lua:405
 #: assets_dev/worlds/mm9/events/maps/lichlab.lua:682 assets_dev/worlds/mm9/events/maps/lichlab.lua:683 assets_dev/worlds/mm9/events/maps/lichlab.lua:684
 #: assets_dev/worlds/mm9/events/maps/mountainpass.lua:142 assets_dev/worlds/mm9/events/maps/mountainpass.lua:143 assets_dev/worlds/mm9/events/maps/mountainpass.lua:144
@@ -32467,7 +32471,7 @@ msgstr "드래곤 출현 장치"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:90 assets_dev/worlds/mm9/events/maps/drangheim.lua:160 assets_dev/worlds/mm9/events/maps/drangheim.lua:161
 #: assets_dev/worlds/mm9/events/maps/drangheim.lua:162 assets_dev/worlds/mm9/events/maps/drangheim.lua:163 assets_dev/worlds/mm9/events/maps/drangheim.lua:164
-#: assets_dev/worlds/mm9/events/maps/drangheim.lua:165 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:476 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:518
+#: assets_dev/worlds/mm9/events/maps/drangheim.lua:165 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:486 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:528
 #: assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:492
 msgid "Ivsar Forktooth"
 msgstr "이브사르 포크투스"
@@ -32584,9 +32588,9 @@ msgid "Hrolf"
 msgstr "흐롤프"
 
 #: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:295 assets_dev/worlds/mm9/events/maps/drangheimcity.lua:296 assets_dev/worlds/mm9/events/maps/drangheimcity.lua:297
-#: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:298 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:496 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:497
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:498 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:499 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:500
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:501 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:693 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:694
+#: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:298 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:497 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:498
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:499 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:500 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:501
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:502 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:693 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:694
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:695 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:696 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:461
 #: assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:462 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:463 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:464
 #: assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:397 assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:398 assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:399
@@ -32640,7 +32644,7 @@ msgid "Guaire A'Velsi"
 msgstr "구아레 아벨시"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:382 assets_dev/worlds/mm9/events/maps/drangheimcity.lua:323 assets_dev/worlds/mm9/events/maps/drangheimcity.lua:324
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:538 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:539 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:730
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:539 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:540 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:730
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:731 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:143 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:144
 #: assets_dev/worlds/mm9/events/maps/lindisfarne.lua:145 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:500 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:501
 #: assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:434 assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:435 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:595
@@ -32660,43 +32664,43 @@ msgstr "Cinema dwarves_and_humans: fight"
 msgid "Cinema dwarves_and_humans: done"
 msgstr "Cinema dwarves_and_humans: done"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:422 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:473
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:422 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:483
 msgid "Aymril Banito"
 msgstr "아임릴 바니토"
 
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:474 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:480 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:479
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:484 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:490 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:485
 msgid "Cell door"
 msgstr "감방 문"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:430 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:475
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:430 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:485
 msgid "Antoni Banito"
 msgstr "안토니 바니토"
 
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:504
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:514
 msgid "Grate"
 msgstr "쇠창살"
 
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:507
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:517
 msgid "Well lid"
 msgstr "우물 뚜껑"
 
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:508 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:988
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:518 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:988
 msgid "Hatch"
 msgstr "해치"
 
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:513
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:523
 msgid "Interrogator arrives"
 msgstr "심문관 등장"
 
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:514
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:524
 msgid "Prisoner arrives"
 msgstr "죄수 등장"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:420 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:819
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:420 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:851
 msgid "Chadwick Boorsley"
 msgstr "채드윅 부어즐리"
 
-#: assets_dev/worlds/mm9/events/maps/frosgard.lua:112 assets_dev/worlds/mm9/events/maps/guberland.lua:643 assets_dev/worlds/mm9/events/maps/isleofashes.lua:506
+#: assets_dev/worlds/mm9/events/maps/frosgard.lua:112 assets_dev/worlds/mm9/events/maps/guberland.lua:643 assets_dev/worlds/mm9/events/maps/isleofashes.lua:508
 #: assets_dev/worlds/mm9/events/maps/lindisfarne.lua:131 assets_dev/worlds/mm9/events/maps/sturmford.lua:156 assets_dev/worlds/mm9/events/maps/thjorgard.lua:665
 #: assets_dev/worlds/mm9/events/maps/thronheim.lua:88 assets_dev/worlds/mm9/events/maps/yorwick.lua:236
 msgid "Stat stone"
@@ -32799,241 +32803,241 @@ msgstr ""
 "\n"
 "발테이르"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:473
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:474
 msgid "Powder barrel"
 msgstr "화약통"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:474
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:475
 msgid "Powder seller"
 msgstr "화약 장수"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:475
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:476
 msgid "Dockmaster"
 msgstr "부두 관리인"
 
-#: assets_dev/worlds/mm9/data_tables/decoration_data.txt:551 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:477 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:478
+#: assets_dev/worlds/mm9/data_tables/decoration_data.txt:551 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:478 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:479
 msgid "Tryggva"
 msgstr "트뤼그바"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:485
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:486
 msgid "Pledge 191"
 msgstr "맹세 191"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:486
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:487
 msgid "Pledge 193"
 msgstr "맹세 193"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:487
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:488
 msgid "Pledge 195"
 msgstr "맹세 195"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:488
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:489
 msgid "Pledge 196"
 msgstr "맹세 196"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:489
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:490
 msgid "Pledge 197"
 msgstr "맹세 197"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:490
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:491
 msgid "Pledge 199"
 msgstr "맹세 199"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:491
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:492
 msgid "Pledge 217"
 msgstr "맹세 217"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:492
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:493
 msgid "Pledge 218"
 msgstr "맹세 218"
 
 #: assets_dev/worlds/mm9/data_tables/hirelings.txt:16 assets_dev/worlds/mm9/data_tables/monster_data.txt:246 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:309
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:493 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:512
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:494 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:513
 msgid "Tamur Leng"
 msgstr "타무르 렝"
 
 #: assets_dev/worlds/mm9/data_tables/hirelings.txt:15 assets_dev/worlds/mm9/data_tables/monster_data.txt:220 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:3
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:494 assets_dev/worlds/mm9/events/maps/isleofashes.lua:520
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:495 assets_dev/worlds/mm9/events/maps/isleofashes.lua:522
 msgid "Forad Darre"
 msgstr "포라드 다레"
 
-#: assets_dev/worlds/mm9/data_tables/decoration_data.txt:524 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:495
+#: assets_dev/worlds/mm9/data_tables/decoration_data.txt:524 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:496
 msgid "Forad"
 msgstr "포라드"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:207 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:513
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:207 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:514
 msgid "Gotthorm Stonecaster"
 msgstr "돌던지는 고트호름"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:209 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:514
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:209 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:515
 msgid "Jozka Atlia"
 msgstr "요즈카 아틀리아"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:212 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:515
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:212 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:516
 msgid "Vel Dra'dna"
 msgstr "벨 드라드나"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:208 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:516
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:208 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:517
 msgid "Leif the Lucky"
 msgstr "운 좋은 레이프"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:211 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:517
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:211 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:518
 msgid "Halfdan the Rude"
 msgstr "무례한 할프단"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:185 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:518
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:185 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:519
 msgid "Ronan A'Dlinn"
 msgstr "로난 아들린"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:183 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:519
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:183 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:520
 msgid "Skulkil the Dark"
 msgstr "어둠의 스쿨킬"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:184 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:520
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:184 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:521
 msgid "Brewmaster Smith"
 msgstr "양조장인 스미스"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:188 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:521
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:188 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:522
 msgid "Nath'i A'Mor"
 msgstr "나티 아모르"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:190 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:522
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:190 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:523
 msgid "Soxolf Tryygvassen"
 msgstr "속솔프 트뤼그바센"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:191 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:523
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:191 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:524
 msgid "Gudrun Fyridotir"
 msgstr "구드룬 피리도티르"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:192 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:524
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:192 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:525
 msgid "Goti Egilssen"
 msgstr "고티 에길센"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:193 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:525
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:193 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:526
 msgid "Tuathal A'Ghrie"
 msgstr "투아할 아그리"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:194 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:526
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:194 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:527
 msgid "Hjalnek the Orc-faced"
 msgstr "오크 얼굴 히알네크"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:197 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:527
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:197 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:528
 msgid "Rannveig the Elvish"
 msgstr "엘프를 닮은 란베이그"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:198 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:528
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:198 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:529
 msgid "Fyri the Black-heart"
 msgstr "검은 마음 피리"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:199 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:529
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:199 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:530
 msgid "Erik the Fish-head"
 msgstr "생선 대가리 에리크"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:201 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:530
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:201 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:531
 msgid "Tryygva Ironhands"
 msgstr "무쇠손 트뤼그바"
 
-#: assets_dev/worlds/mm9/data_tables/hirelings.txt:12 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:238 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:531
+#: assets_dev/worlds/mm9/data_tables/hirelings.txt:12 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:238 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:532
 msgid "Sowelu Axeldotir"
 msgstr "소웰루 악셀도티르"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:195 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:532
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:195 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:533
 msgid "Tjorvi the Bold"
 msgstr "대담한 트요르비"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:196 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:533
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:196 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:534
 msgid "Jozka Dorcan"
 msgstr "요즈카 도르칸"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:203 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:534
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:203 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:535
 msgid "Thora the Skull-toucher"
 msgstr "두개골을 만지는 토라"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:200 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:535
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:200 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:536
 msgid "Egil Skallagrimsson"
 msgstr "에길 스칼라그림손"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:182 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:536
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:182 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:537
 msgid "Menja Ketildotir"
 msgstr "멘야 케틸도티르"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:210 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:537
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:210 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:538
 msgid "Trota Atlia"
 msgstr "트로타 아틀리아"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:544 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:735 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:599
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:545 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:735 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:599
 msgid "Script poses"
 msgstr "스크립트 자세"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:624
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:625
 msgid "Cinema break_ice: shooter1"
 msgstr "Cinema break_ice: shooter1"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:625
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:626
 msgid "Cinema break_ice: floe27"
 msgstr "Cinema break_ice: floe27"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:626
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:627
 msgid "Cinema break_ice: shooter2"
 msgstr "Cinema break_ice: shooter2"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:627
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:628
 msgid "Cinema break_ice: floe17"
 msgstr "Cinema break_ice: floe17"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:628
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:629
 msgid "Cinema break_ice: shooter3"
 msgstr "Cinema break_ice: shooter3"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:629
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:630
 msgid "Cinema break_ice: floe18"
 msgstr "Cinema break_ice: floe18"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:630
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:631
 msgid "Cinema break_ice: shooter4"
 msgstr "Cinema break_ice: shooter4"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:631
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:632
 msgid "Cinema break_ice: floe6"
 msgstr "Cinema break_ice: floe6"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:632
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:633
 msgid "Cinema break_ice: floe15"
 msgstr "Cinema break_ice: floe15"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:633
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:634
 msgid "Cinema break_ice: floe26"
 msgstr "Cinema break_ice: floe26"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:634
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:635
 msgid "Cinema break_ice: floe25"
 msgstr "Cinema break_ice: floe25"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:635
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:636
 msgid "Cinema break_ice: group1"
 msgstr "Cinema break_ice: group1"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:636
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:637
 msgid "Cinema break_ice: group2"
 msgstr "Cinema break_ice: group2"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:637
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:638
 msgid "Cinema break_ice: group3"
 msgstr "Cinema break_ice: group3"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:638
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:639
 msgid "Cinema break_ice: points"
 msgstr "Cinema break_ice: points"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:639
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:640
 msgid "Cinema break_ice: done"
 msgstr "Cinema break_ice: done"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:655
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:656
 msgid "Cinema bob_and_doug: key"
 msgstr "Cinema bob_and_doug: key"
 
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:656
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:657
 msgid "Cinema bob_and_doug: done"
 msgstr "Cinema bob_and_doug: done"
 
@@ -33558,51 +33562,51 @@ msgstr "연결의 보주"
 msgid "+10 Might for 1 hour"
 msgstr "1시간 동안 힘 +10"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:507
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:509
 msgid "Isle cinema: monsters"
 msgstr "Isle cinema: monsters"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:508
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:510
 msgid "Isle cinema: fortWall"
 msgstr "Isle cinema: fortWall"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:509
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:511
 msgid "Isle cinema: shooter"
 msgstr "Isle cinema: shooter"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:510
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:512
 msgid "Isle cinema: shooter0"
 msgstr "Isle cinema: shooter0"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:511
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:513
 msgid "Isle cinema: sink"
 msgstr "Isle cinema: sink"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:512
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:514
 msgid "Isle cinema: exit"
 msgstr "Isle cinema: exit"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:513
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:515
 msgid "Isle cinema: done"
 msgstr "Isle cinema: done"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:515
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:517
 msgid "Lectern"
 msgstr "독서대"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:518 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:546 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:547
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:520 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:546 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:547
 msgid "Yrsa"
 msgstr "이르사"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:519
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:521
 msgid "Yrsa: dialogue exit"
 msgstr "Yrsa: dialogue exit"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:521
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:523
 msgid "Forad Darre: dialogue exit"
 msgstr "Forad Darre: dialogue exit"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:138 assets_dev/worlds/mm9/events/maps/isleofashes.lua:522
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:138 assets_dev/worlds/mm9/events/maps/isleofashes.lua:524
 msgid "Annud Redeye"
 msgstr "붉은눈 안누드"
 
@@ -34502,8 +34506,8 @@ msgstr "광산 수레"
 msgid "Board"
 msgstr "판자"
 
-#: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:987 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:493 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:494
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:495 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:496
+#: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:987 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:500 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:501
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:502 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:503
 msgid "Valve"
 msgstr "밸브"
 
@@ -35002,7 +35006,7 @@ msgstr "샹들리에 받침대"
 msgid "Target"
 msgstr "표적"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:157
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:156
 msgid ""
 "Scrap of Diary\n"
 "\n"
@@ -35022,7 +35026,7 @@ msgstr ""
 "…그 물건을 넘기면 돈을 주겠다고 했어. ‘질서의 관석’이라고 부르더군. 내게는 이제 쓸모가 없었고 거액을 준다니, 거절할 이유가 있겠어?…\n"
 "…그럴까? 일기를 서재에 넣고 문을 잠갔어. 거기라면 호기심 많은 눈길도 피할 수 있겠지!"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:158
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:157
 msgid ""
 "Scrap of Diary\n"
 "\n"
@@ -35038,42 +35042,42 @@ msgstr ""
 "…그러더니 두 녀석이 시기심(GREEN)에 사로잡혀 싸우기까지 했다. 싸움을 구경하는 재미가 없었다면 말렸을 텐데. 병사들도 재미있었는지 웃었고, 내기를 건 놈도 여럿 있었다…\n"
 "…체디안이라 불리는 야만족 지역에서 발견했다. 금을 닮은 주황(ORANGE) 빛깔의 금속이었다. 실험해 보니 마법을 부여하기 쉬웠다. 이 물질을 더 구해야겠다."
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:241
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:244
 msgid "The valve will not turn."
 msgstr "밸브가 돌아가지 않습니다."
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:480 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:481
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:486 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:487
 msgid "Bolt"
 msgstr "빗장"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:485
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:491
 msgid "Headsman's block"
 msgstr "사형대"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:486
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:492
 msgid "Writ"
 msgstr "증서"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:329 assets_dev/worlds/mm9/data_tables/items.txt:330 assets_dev/worlds/mm9/data_tables/items.txt:342
 #: assets_dev/worlds/mm9/data_tables/items.txt:348 assets_dev/worlds/mm9/data_tables/readable_items.txt:252 assets_dev/worlds/mm9/data_tables/readable_items.txt:258
-#: assets_dev/worlds/mm9/data_tables/readable_items.txt:299 assets_dev/worlds/mm9/data_tables/readable_items.txt:320 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:488
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:489
+#: assets_dev/worlds/mm9/data_tables/readable_items.txt:299 assets_dev/worlds/mm9/data_tables/readable_items.txt:320 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:494
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:495
 msgid "Scrap of Diary"
 msgstr "일기의 일부"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:490
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:497
 msgid "BreakOut1 broken"
 msgstr "BreakOut1 broken"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:491
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:498
 msgid "BreakOut0 broken"
 msgstr "BreakOut0 broken"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:251 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:73
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:254 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:72
 msgid "The button does not move."
 msgstr "버튼이 움직이지 않습니다."
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:92
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:91
 msgid "The door is bolted shut."
 msgstr "문에 빗장이 걸려 있습니다."
 
@@ -35348,7 +35352,7 @@ msgid ""
 "Ebora: \"Free at Last!!  Thank you, adventurers, for freeing me from that accursed tomb...\""
 msgstr "에보라: “드디어 자유다!! 모험가들이여, 저주받은 무덤에서 나를 해방해 줘서 고맙다…”"
 
-#: assets_dev/worlds/mm9/world.yml:257
+#: assets_dev/worlds/mm9/world.yml:262
 msgid ""
 "By imprisoning Njam in the Tomb of a Thousand Terrors, you have finally fulfilled your destiny! For years to come skalds and poets will sing songs of your heroism and glory. By uniting the six clans of Chedian against a common foe, you've encouraged them to stop fighting amongst themselves and rise to become a single prosperous nation."
 msgstr ""

@@ -76,18 +76,19 @@ msgstr "Покинуть храм Луны"
 #: assets_dev/worlds/mm7/events/maps/7d20.lua:188 assets_dev/worlds/mm7/events/maps/7d20.lua:370 assets_dev/worlds/mm7/events/maps/7d20.lua:372
 #: assets_dev/worlds/mm7/events/maps/7d24.lua:227 assets_dev/worlds/mm7/events/maps/7d24.lua:229 assets_dev/worlds/mm7/events/maps/7d29.lua:294
 #: assets_dev/worlds/mm7/events/maps/7d29.lua:296 assets_dev/worlds/mm7/events/maps/7d29.lua:386 assets_dev/worlds/mm7/events/maps/7d29.lua:416
-#: assets_dev/worlds/mm7/events/maps/7d29.lua:418 assets_dev/worlds/mm7/events/maps/7d29.lua:422 assets_dev/worlds/mm7/events/maps/7d32.lua:379
-#: assets_dev/worlds/mm7/events/maps/7d32.lua:408 assets_dev/worlds/mm7/events/maps/7d32.lua:410 assets_dev/worlds/mm7/events/maps/7d32.lua:439
-#: assets_dev/worlds/mm7/events/maps/7d32.lua:441 assets_dev/worlds/mm7/events/maps/7d32.lua:470 assets_dev/worlds/mm7/events/maps/7d32.lua:472
-#: assets_dev/worlds/mm7/events/maps/7d32.lua:473 assets_dev/worlds/mm7/events/maps/7d33.lua:357 assets_dev/worlds/mm7/events/maps/7d33.lua:386
-#: assets_dev/worlds/mm7/events/maps/7d33.lua:388 assets_dev/worlds/mm7/events/maps/7d33.lua:417 assets_dev/worlds/mm7/events/maps/7d33.lua:419
-#: assets_dev/worlds/mm7/events/maps/7d33.lua:420 assets_dev/worlds/mm7/events/maps/7d37.lua:225 assets_dev/worlds/mm7/events/maps/7d37.lua:254
-#: assets_dev/worlds/mm7/events/maps/7d37.lua:256 assets_dev/worlds/mm7/events/maps/7d37.lua:285 assets_dev/worlds/mm7/events/maps/7d37.lua:287
-#: assets_dev/worlds/mm7/events/maps/7d37.lua:316 assets_dev/worlds/mm7/events/maps/7d37.lua:318 assets_dev/worlds/mm7/events/maps/7d37.lua:347
-#: assets_dev/worlds/mm7/events/maps/7d37.lua:349 assets_dev/worlds/mm7/events/maps/7d37.lua:351 assets_dev/worlds/mm7/events/maps/t02.lua:448
-#: assets_dev/worlds/mm7/events/maps/t02.lua:477 assets_dev/worlds/mm7/events/maps/t02.lua:479 assets_dev/worlds/mm7/events/maps/t02.lua:508
-#: assets_dev/worlds/mm7/events/maps/t02.lua:510 assets_dev/worlds/mm7/events/maps/t02.lua:539 assets_dev/worlds/mm7/events/maps/t02.lua:541
-#: assets_dev/worlds/mm7/events/maps/t02.lua:570 assets_dev/worlds/mm7/events/maps/t02.lua:572 assets_dev/worlds/mm7/events/maps/t02.lua:573
+#: assets_dev/worlds/mm7/events/maps/7d29.lua:418 assets_dev/worlds/mm7/events/maps/7d29.lua:422 assets_dev/worlds/mm7/events/maps/7d29_mmmerge.lua:45
+#: assets_dev/worlds/mm7/events/maps/7d32.lua:379 assets_dev/worlds/mm7/events/maps/7d32.lua:408 assets_dev/worlds/mm7/events/maps/7d32.lua:410
+#: assets_dev/worlds/mm7/events/maps/7d32.lua:439 assets_dev/worlds/mm7/events/maps/7d32.lua:441 assets_dev/worlds/mm7/events/maps/7d32.lua:470
+#: assets_dev/worlds/mm7/events/maps/7d32.lua:472 assets_dev/worlds/mm7/events/maps/7d32.lua:473 assets_dev/worlds/mm7/events/maps/7d33.lua:357
+#: assets_dev/worlds/mm7/events/maps/7d33.lua:386 assets_dev/worlds/mm7/events/maps/7d33.lua:388 assets_dev/worlds/mm7/events/maps/7d33.lua:417
+#: assets_dev/worlds/mm7/events/maps/7d33.lua:419 assets_dev/worlds/mm7/events/maps/7d33.lua:420 assets_dev/worlds/mm7/events/maps/7d37.lua:225
+#: assets_dev/worlds/mm7/events/maps/7d37.lua:254 assets_dev/worlds/mm7/events/maps/7d37.lua:256 assets_dev/worlds/mm7/events/maps/7d37.lua:285
+#: assets_dev/worlds/mm7/events/maps/7d37.lua:287 assets_dev/worlds/mm7/events/maps/7d37.lua:316 assets_dev/worlds/mm7/events/maps/7d37.lua:318
+#: assets_dev/worlds/mm7/events/maps/7d37.lua:347 assets_dev/worlds/mm7/events/maps/7d37.lua:349 assets_dev/worlds/mm7/events/maps/7d37.lua:351
+#: assets_dev/worlds/mm7/events/maps/t02.lua:448 assets_dev/worlds/mm7/events/maps/t02.lua:477 assets_dev/worlds/mm7/events/maps/t02.lua:479
+#: assets_dev/worlds/mm7/events/maps/t02.lua:508 assets_dev/worlds/mm7/events/maps/t02.lua:510 assets_dev/worlds/mm7/events/maps/t02.lua:539
+#: assets_dev/worlds/mm7/events/maps/t02.lua:541 assets_dev/worlds/mm7/events/maps/t02.lua:570 assets_dev/worlds/mm7/events/maps/t02.lua:572
+#: assets_dev/worlds/mm7/events/maps/t02.lua:573
 msgid "Bookcase"
 msgstr "Книжный шкаф"
 
@@ -96,6 +97,7 @@ msgstr "Книжный шкаф"
 #: assets_dev/worlds/mm7/events/maps/7d07.lua:353 assets_dev/worlds/mm7/events/maps/7d07.lua:355 assets_dev/worlds/mm7/events/maps/7d07.lua:357
 #: assets_dev/worlds/mm7/events/maps/7d07.lua:359 assets_dev/worlds/mm7/events/maps/7d07.lua:361 assets_dev/worlds/mm7/events/maps/7d07.lua:363
 #: assets_dev/worlds/mm7/events/maps/7d07.lua:365 assets_dev/worlds/mm7/events/maps/7d07.lua:367 assets_dev/worlds/mm7/events/maps/7d07.lua:369
+#: assets_dev/worlds/mm7/events/maps/7d07_mmmerge.lua:5 assets_dev/worlds/mm7/events/maps/7d07_mmmerge.lua:9
 msgid "Leave Thunderfist Mountain"
 msgstr "Покинуть гору Громовой Кулак"
 
@@ -276,6 +278,11 @@ msgstr "Покинуть Сторожевую башню 6"
 msgid "Leave the Vampire Family House"
 msgstr "Покинуть Семейный дом вампиров"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/mm7/events/maps/7d16_mmmerge.lua:6
+msgid "Leave the Wine Cellar"
+msgstr "Покинуть винный погреб"
+
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: assets_dev/worlds/mm7/events/maps/7d17.lua:256 assets_dev/worlds/mm7/events/maps/7d17.lua:258
 msgid "Leave the Tidewater Caverns"
@@ -348,28 +355,28 @@ msgstr "Покинуть Пещеры Белого утеса"
 #: assets_dev/worlds/mm7/events/maps/7out01.lua:268 assets_dev/worlds/mm7/events/maps/7out01.lua:275 assets_dev/worlds/mm7/events/maps/7out01.lua:284
 #: assets_dev/worlds/mm7/events/maps/7out01.lua:286 assets_dev/worlds/mm7/events/maps/7out01.lua:296 assets_dev/worlds/mm7/events/maps/7out01.lua:298
 #: assets_dev/worlds/mm7/events/maps/7out01.lua:310 assets_dev/worlds/mm7/events/maps/7out01.lua:312 assets_dev/worlds/mm7/events/maps/7out01.lua:330
-#: assets_dev/worlds/mm7/events/maps/7out02.lua:754 assets_dev/worlds/mm7/events/maps/7out02.lua:763 assets_dev/worlds/mm7/events/maps/7out02.lua:785
-#: assets_dev/worlds/mm7/events/maps/7out02.lua:802 assets_dev/worlds/mm7/events/maps/7out02.lua:827 assets_dev/worlds/mm7/events/maps/7out02.lua:835
-#: assets_dev/worlds/mm7/events/maps/7out03.lua:473 assets_dev/worlds/mm7/events/maps/7out03.lua:490 assets_dev/worlds/mm7/events/maps/7out03.lua:492
-#: assets_dev/worlds/mm7/events/maps/7out03.lua:503 assets_dev/worlds/mm7/events/maps/7out03.lua:505 assets_dev/worlds/mm7/events/maps/7out03.lua:516
-#: assets_dev/worlds/mm7/events/maps/7out03.lua:518 assets_dev/worlds/mm7/events/maps/7out03.lua:543 assets_dev/worlds/mm7/events/maps/7out03.lua:560
-#: assets_dev/worlds/mm7/events/maps/7out03.lua:571 assets_dev/worlds/mm7/events/maps/7out04.lua:399 assets_dev/worlds/mm7/events/maps/7out04.lua:416
-#: assets_dev/worlds/mm7/events/maps/7out05.lua:358 assets_dev/worlds/mm7/events/maps/7out05.lua:375 assets_dev/worlds/mm7/events/maps/7out05.lua:377
-#: assets_dev/worlds/mm7/events/maps/7out05.lua:388 assets_dev/worlds/mm7/events/maps/7out05.lua:390 assets_dev/worlds/mm7/events/maps/7out05.lua:401
-#: assets_dev/worlds/mm7/events/maps/7out05.lua:403 assets_dev/worlds/mm7/events/maps/7out05.lua:414 assets_dev/worlds/mm7/events/maps/7out05.lua:416
-#: assets_dev/worlds/mm7/events/maps/7out05.lua:428 assets_dev/worlds/mm7/events/maps/7out05.lua:430 assets_dev/worlds/mm7/events/maps/7out05.lua:450
-#: assets_dev/worlds/mm7/events/maps/7out06.lua:477 assets_dev/worlds/mm7/events/maps/7out06.lua:494 assets_dev/worlds/mm7/events/maps/7out06.lua:496
-#: assets_dev/worlds/mm7/events/maps/7out06.lua:498 assets_dev/worlds/mm7/events/maps/7out13.lua:363 assets_dev/worlds/mm7/events/maps/7out13.lua:374
-#: assets_dev/worlds/mm7/events/maps/7out13.lua:376 assets_dev/worlds/mm7/events/maps/7out13.lua:387 assets_dev/worlds/mm7/events/maps/7out13.lua:389
-#: assets_dev/worlds/mm7/events/maps/7out13.lua:400 assets_dev/worlds/mm7/events/maps/out10.lua:288 assets_dev/worlds/mm7/events/maps/out10.lua:299
-#: assets_dev/worlds/mm7/events/maps/out10.lua:301 assets_dev/worlds/mm7/events/maps/out10.lua:312 assets_dev/worlds/mm7/events/maps/out10.lua:314
-#: assets_dev/worlds/mm7/events/maps/out10.lua:340 assets_dev/worlds/mm7/events/maps/out10.lua:358 assets_dev/worlds/mm7/events/maps/out10.lua:366
-#: assets_dev/worlds/mm7/events/maps/out10.lua:368 assets_dev/worlds/mm7/events/maps/out10.lua:376 assets_dev/worlds/mm7/events/maps/out11.lua:373
-#: assets_dev/worlds/mm7/events/maps/out11.lua:384 assets_dev/worlds/mm7/events/maps/out11.lua:386 assets_dev/worlds/mm7/events/maps/out11.lua:393
-#: assets_dev/worlds/mm7/events/maps/out12.lua:179 assets_dev/worlds/mm7/events/maps/out12.lua:186 assets_dev/worlds/mm7/events/maps/out14.lua:318
-#: assets_dev/worlds/mm7/events/maps/out14.lua:325 assets_dev/worlds/mm7/events/maps/out14.lua:327 assets_dev/worlds/mm7/events/maps/out14.lua:344
-#: assets_dev/worlds/mm7/events/maps/out14.lua:346 assets_dev/worlds/mm7/events/maps/out14.lua:357 assets_dev/worlds/mm7/events/maps/out14.lua:359
-#: assets_dev/worlds/mm7/events/maps/out14.lua:370
+#: assets_dev/worlds/mm7/events/maps/7out01_mmmerge.lua:19 assets_dev/worlds/mm7/events/maps/7out01_mmmerge.lua:9 assets_dev/worlds/mm7/events/maps/7out02.lua:754
+#: assets_dev/worlds/mm7/events/maps/7out02.lua:763 assets_dev/worlds/mm7/events/maps/7out02.lua:785 assets_dev/worlds/mm7/events/maps/7out02.lua:802
+#: assets_dev/worlds/mm7/events/maps/7out02.lua:827 assets_dev/worlds/mm7/events/maps/7out02.lua:835 assets_dev/worlds/mm7/events/maps/7out03.lua:473
+#: assets_dev/worlds/mm7/events/maps/7out03.lua:490 assets_dev/worlds/mm7/events/maps/7out03.lua:492 assets_dev/worlds/mm7/events/maps/7out03.lua:503
+#: assets_dev/worlds/mm7/events/maps/7out03.lua:505 assets_dev/worlds/mm7/events/maps/7out03.lua:516 assets_dev/worlds/mm7/events/maps/7out03.lua:518
+#: assets_dev/worlds/mm7/events/maps/7out03.lua:543 assets_dev/worlds/mm7/events/maps/7out03.lua:560 assets_dev/worlds/mm7/events/maps/7out03.lua:571
+#: assets_dev/worlds/mm7/events/maps/7out04.lua:399 assets_dev/worlds/mm7/events/maps/7out04.lua:416 assets_dev/worlds/mm7/events/maps/7out05.lua:358
+#: assets_dev/worlds/mm7/events/maps/7out05.lua:375 assets_dev/worlds/mm7/events/maps/7out05.lua:377 assets_dev/worlds/mm7/events/maps/7out05.lua:388
+#: assets_dev/worlds/mm7/events/maps/7out05.lua:390 assets_dev/worlds/mm7/events/maps/7out05.lua:401 assets_dev/worlds/mm7/events/maps/7out05.lua:403
+#: assets_dev/worlds/mm7/events/maps/7out05.lua:414 assets_dev/worlds/mm7/events/maps/7out05.lua:416 assets_dev/worlds/mm7/events/maps/7out05.lua:428
+#: assets_dev/worlds/mm7/events/maps/7out05.lua:430 assets_dev/worlds/mm7/events/maps/7out05.lua:450 assets_dev/worlds/mm7/events/maps/7out06.lua:477
+#: assets_dev/worlds/mm7/events/maps/7out06.lua:494 assets_dev/worlds/mm7/events/maps/7out06.lua:496 assets_dev/worlds/mm7/events/maps/7out06.lua:498
+#: assets_dev/worlds/mm7/events/maps/7out13.lua:363 assets_dev/worlds/mm7/events/maps/7out13.lua:374 assets_dev/worlds/mm7/events/maps/7out13.lua:376
+#: assets_dev/worlds/mm7/events/maps/7out13.lua:387 assets_dev/worlds/mm7/events/maps/7out13.lua:389 assets_dev/worlds/mm7/events/maps/7out13.lua:400
+#: assets_dev/worlds/mm7/events/maps/out10.lua:288 assets_dev/worlds/mm7/events/maps/out10.lua:299 assets_dev/worlds/mm7/events/maps/out10.lua:301
+#: assets_dev/worlds/mm7/events/maps/out10.lua:312 assets_dev/worlds/mm7/events/maps/out10.lua:314 assets_dev/worlds/mm7/events/maps/out10.lua:340
+#: assets_dev/worlds/mm7/events/maps/out10.lua:358 assets_dev/worlds/mm7/events/maps/out10.lua:366 assets_dev/worlds/mm7/events/maps/out10.lua:368
+#: assets_dev/worlds/mm7/events/maps/out10.lua:376 assets_dev/worlds/mm7/events/maps/out11.lua:373 assets_dev/worlds/mm7/events/maps/out11.lua:384
+#: assets_dev/worlds/mm7/events/maps/out11.lua:386 assets_dev/worlds/mm7/events/maps/out11.lua:393 assets_dev/worlds/mm7/events/maps/out12.lua:179
+#: assets_dev/worlds/mm7/events/maps/out12.lua:186 assets_dev/worlds/mm7/events/maps/out14.lua:318 assets_dev/worlds/mm7/events/maps/out14.lua:325
+#: assets_dev/worlds/mm7/events/maps/out14.lua:327 assets_dev/worlds/mm7/events/maps/out14.lua:344 assets_dev/worlds/mm7/events/maps/out14.lua:346
+#: assets_dev/worlds/mm7/events/maps/out14.lua:357 assets_dev/worlds/mm7/events/maps/out14.lua:359 assets_dev/worlds/mm7/events/maps/out14.lua:370
 msgid "Drink from the Well"
 msgstr "Испить из колодца"
 
@@ -546,7 +553,7 @@ msgid "The door is blocked"
 msgstr "Дверь заблокирована"
 
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
-#: assets_dev/worlds/mm7/events/maps/7d29.lua:639 assets_dev/worlds/mm7/events/maps/7d29.lua:641
+#: assets_dev/worlds/mm7/events/maps/7d29.lua:640 assets_dev/worlds/mm7/events/maps/7d29.lua:642
 msgid "Leave Castle Harmondale"
 msgstr "Покинуть замок Хармондейл"
 
@@ -1349,7 +1356,7 @@ msgstr "нк__нзй_"
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: assets_dev/worlds/mm7/events/maps/out10.lua:416 assets_dev/worlds/mm7/events/maps/out10.lua:418 assets_dev/worlds/mm7/events/maps/out10.lua:424
 #: assets_dev/worlds/mm7/events/maps/out10.lua:426 assets_dev/worlds/mm7/events/maps/out10.lua:428 assets_dev/worlds/mm7/events/maps/out10.lua:430
-#: assets_dev/worlds/mm7/events/maps/out10.lua:432 assets_dev/worlds/mm7/events/maps/out10.lua:434
+#: assets_dev/worlds/mm7/events/maps/out10.lua:432 assets_dev/worlds/mm7/events/maps/out10.lua:434 assets_dev/worlds/mm7/events/maps/out10_mmmerge.lua:15
 msgid "Enter Thunderfist Mountain"
 msgstr "Войти в гору Громовой Кулак"
 
@@ -1519,20 +1526,15 @@ msgstr "Покинуть Великий храм Солнца"
 msgid "Leave the Hall of the Pit"
 msgstr "Покинуть врата в Бездну"
 
-# imported from LocRU_Maslyonok_anims (MMMerge localization)
-#: assets_dev/worlds/mm7/events/maps/t04.lua:177 assets_dev/worlds/mm7/events/maps/t04.lua:181
-msgid "Enter the Pit"
-msgstr "Войти в Бездну"
-
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:31
+#: assets_dev/worlds/mm7/world.yml:33
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "Волновой Разрушитель возвращен, и Врата Древних открыты. Война за наследие Древних окончена, Хармондейл гордо стоит среди королевств, а Антагрич смотрит навстречу светлому веку."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:36
+#: assets_dev/worlds/mm7/world.yml:38
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""

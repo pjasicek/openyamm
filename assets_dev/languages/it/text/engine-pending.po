@@ -697,43 +697,6 @@ msgctxt "world:xeen"
 msgid "Vermin"
 msgstr "Parassiti"
 
-# Xeen 3.4 - lotto 06 da missioni M3-M9, Q-C5, Q-C10, Q-C11 e PNG di X3-X4
-msgctxt "world:xeen"
-msgid "The Mad Dwarf Clan"
-msgstr "Il Clan dei Nani Folli"
-
-msgctxt "world:xeen"
-msgid "The Alacorn of Falista"
-msgstr "Il corno di Falista"
-
-msgctxt "world:xeen"
-msgid "The Sixth Mirror"
-msgstr "Il Sesto Specchio"
-
-msgctxt "world:xeen"
-msgid "Find Crodo"
-msgstr "Trova Crodo"
-
-msgctxt "world:xeen"
-msgid "The Land Below the Land"
-msgstr "La terra sotto la terra"
-
-msgctxt "world:xeen"
-msgid "The Deed to Newcastle"
-msgstr "Atto di Newcastle"
-
-msgctxt "world:xeen"
-msgid "The Walls of Newcastle"
-msgstr "Le mura di Newcastle"
-
-msgctxt "world:xeen"
-msgid "The Snakes of Asp"
-msgstr "I serpenti di Asp"
-
-msgctxt "world:xeen"
-msgid "The Scarab of Imaging"
-msgstr "Lo Scarabeo delle Immagini"
-
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:31
 msgctxt "world:xeen"
 msgid ""
@@ -923,11 +886,6 @@ msgid ""
 "Shrine of Ultimate Evil. The walls seem to lean on it, and dust runs from the ceiling. Destroy?"
 msgstr ""
 "Santuario del Male Supremo. Le pareti sembrano reggersi su di esso e dal soffitto cade della polvere. Distruggerlo?"
-
-#: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:594 assets_dev/worlds/xeen/events/maps/xeen_x5.lua:596
-msgctxt "world:xeen"
-msgid "The Earth Reflector"
-msgstr "Il Riflettore della Terra"
 
 msgctxt "world:xeen"
 msgid ""

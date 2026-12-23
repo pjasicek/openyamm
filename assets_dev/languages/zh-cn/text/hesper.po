@@ -334,16 +334,31 @@ msgstr "裂开的线圈石"
 msgid "The Demon Gate, shut"
 msgstr "魔门，已关闭"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:10
+msgid "Crack the Clutch"
+msgstr "捣毁卵巢"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:10
 msgid "Crack the Clutch: kill the Brood Mother in the Spawning Pits."
 msgstr "捣毁卵巢：在孵化坑里杀死育雏之母。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:11
+msgid "Cut out the Gullet"
+msgstr "割除巨喉"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:11
 msgid ""
 "Cut out the Gullet: kill the Gullet Maw in the living throat of the Rib Forest."
 msgstr "割除巨喉：在肋骨林的活体咽喉里杀死巨喉之口。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:12
+msgid "Second Ward"
+msgstr "第二结界"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:12
@@ -355,16 +370,31 @@ msgstr "第二结界：在被噬者骨堂里打破结界之心。"
 msgid "The Ossuary Tyrant: kill the Pit Lord who keeps the Ossuary."
 msgstr "骨堂暴君：杀死镇守骨堂的深渊领主。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:14
+msgid "Marked: Ashjaw"
+msgstr "悬赏：灰颚"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:14
 msgid "Marked: Ashjaw, an alpha hound, hunts Glassfall at night. Kill it."
 msgstr "悬赏：灰颚，一头头狼般的猎犬，夜里在琉璃坠地猎食。杀掉它。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:15
+msgid "Break the Gap Fort"
+msgstr "攻破隘口要塞"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:15
 msgid ""
 "Break the Gap Fort: kill the garrison of the fort that holds the Brimstone Gap."
 msgstr "攻破隘口要塞：杀死把守硫磺隘口的要塞守军。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:16
+msgid "Silence the Guns"
+msgstr "让炮台闭嘴"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:16
@@ -377,25 +407,55 @@ msgid ""
 "Burn the Pods: destroy the eight spawning pods on the Brimstone Shelf."
 msgstr "烧毁孵化荚：摧毁硫磺台地上的八个孵化荚。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:17
+msgid "Burn the Pods: the Shelf"
+msgstr "烧毁孵化荚：台地"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:18
+msgid "Purge the Ruins"
+msgstr "净化遗迹"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:18
 msgid "Purge the Ruins: destroy the Ruin Warden in the Ruins of the Eaten."
 msgstr "净化遗迹：摧毁被噬者遗迹里的遗迹守卫。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:19
+msgid "Bank the Forge"
+msgstr "封炉"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:19
 msgid "Bank the Forge: kill the Forgemaster in the Hellforge."
 msgstr "封炉：在地狱锻炉里杀死锻炉大师。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:20
+msgid "Slay the Matriarch"
+msgstr "斩杀女族长"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:20
 msgid "Slay the Matriarch: kill the Cinder Matriarch in the Hellwyrm Roost."
 msgstr "斩杀女族长：在地狱蠕龙巢里杀死余烬女族长。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:21
+msgid "Ground the Storm"
+msgstr "平息风暴"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:21
 msgid "Ground the Storm: break the Ward Heart on the Storm Spire."
 msgstr "平息风暴：打破风暴尖塔上的结界之心。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:22
+msgid "Break the Crown"
+msgstr "打破王冠"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:22
@@ -403,10 +463,20 @@ msgid ""
 "Break the Crown: break all three Ward Hearts; the Crown's shield falls."
 msgstr "打破王冠：打破全部三颗结界之心，王冠的护盾就会崩塌。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:23
+msgid "Shut the Gate"
+msgstr "关闭魔门"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:23
 msgid "Shut the Gate: kill the Gatekeeper of the Demon Gate."
 msgstr "关闭魔门：杀死魔门的守门者。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:24
+msgid "Depose the Court"
+msgstr "推翻宫廷"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:24
@@ -414,41 +484,81 @@ msgid ""
 "Depose the Court: kill Lady Ssekh, Lord Mraal and Lord Xith in the Forsaken Palace."
 msgstr "推翻宫廷：在遗弃宫殿里杀死瑟赫夫人、姆拉尔大人和希斯大人。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:25
+msgid "Annihilate Hornholt"
+msgstr "歼灭角堡城"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:25
 msgid ""
 "Annihilate Hornholt: kill every defender of the hive city and its six brood hearts."
 msgstr "歼灭角堡城：杀光这座虫巢城的所有守卫，以及它的六颗母巢之心。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:26
+msgid "Kill the Ship"
+msgstr "击毁巢舰"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:26
 msgid "Kill the Ship: destroy the Hive-Ship's reactor."
 msgstr "击毁巢舰：摧毁巢舰的反应炉。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:27
+msgid "End the Brood"
+msgstr "终结虫巢"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:27
 msgid "End the Brood: kill the Hive Queen in the Brood Throne."
 msgstr "终结虫巢：在虫巢王座上杀死虫巢女王。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:28
+msgid "Marked: Huntmaster Vreth"
+msgstr "悬赏：猎师长弗雷斯"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:28
 msgid "Marked: Huntmaster Vreth waits in the Blooding Ring. Kill him."
 msgstr "悬赏：猎师长弗雷斯在血斗场等着。杀掉他。"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:3
+msgid "Beachhead"
+msgstr "滩头堡"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:3
 msgid "Beachhead: kill every Kreegan on the Gate Mesa."
 msgstr "滩头堡：杀光门台上的所有克里根。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:4
+msgid "Douse the Crucible"
+msgstr "熄灭熔炉"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:4
 msgid "Douse the Crucible: kill the Crucible Mother in the Imp Crucible."
 msgstr "熄灭熔炉：在小鬼熔炉里杀死熔炉之母。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:5
+msgid "Empty the Kennels"
+msgstr "清空犬舍"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:5
 msgid "Empty the Kennels: kill Three-Jaws, the alpha of the Kennels."
 msgstr "清空犬舍：杀死犬舍的头狼三颚。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:6
+msgid "Strip the Derelict"
+msgstr "搜刮星舰"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:6
@@ -456,16 +566,31 @@ msgid ""
 "Strip the Derelict: reach the armoury of the Ancient ship on the ridge."
 msgstr "搜刮星舰：抵达山脊上那艘远古飞船的军械库。"
 
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:7
+msgid "First Ward"
+msgstr "第一结界"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:7
 msgid "First Ward: break the Ward Heart in the Hall of Sins."
 msgstr "第一结界：在罪孽大殿里打破结界之心。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:8
+msgid "Burn the Pods: Kreegfall"
+msgstr "烧毁孵化荚：克里根陨地"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:8
 msgid ""
 "Burn the Pods: destroy all twelve spawning pods in Kreegfall, six in each half."
 msgstr "烧毁孵化荚：摧毁克里根陨地的全部十二个孵化荚，每一半各六个。"
+
+# imported from pr134_zh-cn.po
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:9
+msgid "Raze Ashgate"
+msgstr "踏平灰门营"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:9
@@ -1470,7 +1595,7 @@ msgid "Pit Tyrant"
 msgstr "深渊暴君"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:12 assets_dev/worlds/hesper/data_tables/monster_data.txt:63
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:12 assets_dev/worlds/hesper/data_tables/english/quests.txt:13 assets_dev/worlds/hesper/data_tables/monster_data.txt:63
 msgid "The Ossuary Tyrant"
 msgstr "骨堂暴君"
 
@@ -2786,7 +2911,7 @@ msgstr "蜂巢储物箱"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:25 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:27 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:30
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:914 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:916
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:954 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:956
 msgid "Enter the Kennels"
 msgstr "进入犬舍"
 
@@ -2798,7 +2923,7 @@ msgstr "骨头犬舍"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:33 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:35 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:38
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:909 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:911
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:949 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:951
 msgid "Enter the Hall of Sins"
 msgstr "进入罪孽大殿"
 
@@ -2822,18 +2947,18 @@ msgid "Horn palisade"
 msgstr "角栅栏"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:41 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:957 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:919
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:41 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:997 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:919
 msgid "The red beam"
 msgstr "红色光束"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:44 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:46 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:49
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:919 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:921
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:959 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:961
 msgid "Enter the Derelict"
 msgstr "进入废弃星舰"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/map_stats.txt:9 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:52 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:969
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:9 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:52 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1009
 msgid "The Derelict"
 msgstr "废弃星舰"
 
@@ -2872,10 +2997,10 @@ msgstr "肋骨桥"
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:629 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:632 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:635
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:638 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:641 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:644
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:647 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:650 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:653
-#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:656 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:659 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1104
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1107 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1110 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1113
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1116 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1119 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1122
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1125 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1116 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1119
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:656 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:659 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1144
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1147 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1150 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1153
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1156 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1159 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1162
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1165 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1116 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1119
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1122 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1125 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1128
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1131 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1134 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1137
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1140 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1143 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1146
@@ -2921,8 +3046,8 @@ msgid "Fractured basalt"
 msgstr "碎裂的玄武岩"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:136 assets_dev/worlds/hesper/events/maps/hh_d01.lua:138 assets_dev/worlds/hesper/events/maps/hh_d04.lua:367
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:369
+#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:136 assets_dev/worlds/hesper/events/maps/hh_d01.lua:138 assets_dev/worlds/hesper/events/maps/hh_d04.lua:372
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:374
 msgid "Membrane"
 msgstr "薄膜"
 
@@ -2940,8 +3065,8 @@ msgid "Cinder Reach"
 msgstr "余烬滩"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:29 assets_dev/worlds/hesper/events/maps/hh_d01.lua:35 assets_dev/worlds/hesper/events/maps/hh_d04.lua:289
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:296
+#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:29 assets_dev/worlds/hesper/events/maps/hh_d01.lua:35 assets_dev/worlds/hesper/events/maps/hh_d04.lua:294
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:301
 msgid "Chitin seal"
 msgstr "甲壳封印"
 
@@ -3005,8 +3130,8 @@ msgstr "废弃星舰：一艘正被蜂巢吞食的远古飞船。军械库在前
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:6 assets_dev/worlds/hesper/events/maps/hh_d03.lua:52 assets_dev/worlds/hesper/events/maps/hh_d03.lua:54
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:221 assets_dev/worlds/hesper/events/maps/hh_d04.lua:223 assets_dev/worlds/hesper/events/maps/hh_d06.lua:150
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:152 assets_dev/worlds/hesper/events/maps/hh_d07.lua:107 assets_dev/worlds/hesper/events/maps/hh_d07.lua:109
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:226 assets_dev/worlds/hesper/events/maps/hh_d04.lua:228 assets_dev/worlds/hesper/events/maps/hh_d06.lua:157
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:159 assets_dev/worlds/hesper/events/maps/hh_d07.lua:107 assets_dev/worlds/hesper/events/maps/hh_d07.lua:109
 msgid "Kreegfall"
 msgstr "克里根陨地"
 
@@ -3021,28 +3146,29 @@ msgid "Cabinet"
 msgstr "柜子"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:291
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:296
 msgid "Living chitin. It will not open while the Brood Mother lives."
 msgstr "活体甲壳。育雏之母活着的时候它不会打开。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:321
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:326
 msgid ""
 "The Brood Mother lifts her head from the pool. Six clutches stir round her."
 msgstr "育雏之母从池子里抬起头。六窝卵在她周围蠕动。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:361 assets_dev/worlds/hesper/events/maps/hh_d04.lua:364
-msgid "Horned iris"
-msgstr "带角虹膜"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:44 assets_dev/worlds/hesper/events/maps/hh_d13.lua:587
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:36 assets_dev/worlds/hesper/events/maps/hh_d04.lua:49 assets_dev/worlds/hesper/events/maps/hh_d13.lua:587
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:615
 msgid "The ichor burns!"
 msgstr "灵液在燃烧！"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:53
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:366 assets_dev/worlds/hesper/events/maps/hh_d04.lua:369
+msgid "Horned iris"
+msgstr "带角虹膜"
+
+# imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:58
 msgid "The Spawning Pits. Something below breathes in time with the eggs."
 msgstr "孵化坑。下面有什么东西在跟着卵的节奏呼吸。"
 
@@ -3072,7 +3198,7 @@ msgstr "罪孽收割者活着的时候，虹膜是封着的。"
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:263 assets_dev/worlds/hesper/events/maps/hh_d08.lua:265 assets_dev/worlds/hesper/events/maps/hh_d08.lua:267
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:76 assets_dev/worlds/hesper/events/maps/hh_d08.lua:78 assets_dev/worlds/hesper/events/maps/hh_d08.lua:81
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:83 assets_dev/worlds/hesper/events/maps/hh_d08.lua:86 assets_dev/worlds/hesper/events/maps/hh_d08.lua:88
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:431 assets_dev/worlds/hesper/events/maps/hh_d14.lua:433
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:420 assets_dev/worlds/hesper/events/maps/hh_d14.lua:422
 msgid "Iron door"
 msgstr "铁门"
 
@@ -3141,8 +3267,15 @@ msgid ""
 "The Sin-Harvester turns on his dais. \"Four cradles, four captives, four new limbs for me.\" The cradles round the walls glow cold blue: their glass will break."
 msgstr "罪孽收割者在他的高台上转过身。“四个摇篮，四个俘虏，四条新肢体都归我。”墙边的摇篮泛起冷蓝色的光：它们的玻璃会碎。"
 
+# imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:469 assets_dev/worlds/hesper/events/maps/hh_d05.lua:482 assets_dev/worlds/hesper/events/maps/hh_d07.lua:184
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:197 assets_dev/worlds/hesper/events/maps/hh_d13.lua:630 assets_dev/worlds/hesper/events/maps/hh_d13.lua:808
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:578
+msgid "The tar drags at you and burns!"
+msgstr "焦油拖着你，还在烧你！"
+
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:479 assets_dev/worlds/hesper/events/maps/hh_d05.lua:485
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:487 assets_dev/worlds/hesper/events/maps/hh_d05.lua:493
 msgid "hook:harvester_graft"
 msgstr "hook:harvester_graft"
 
@@ -3157,73 +3290,73 @@ msgid "The High Pyre holds the seal."
 msgstr "高阶火刑祭司守着封印。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:140
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:147
 msgid ""
 "Across the bile, the Gullet Maw gapes in the far wall. Four nerves pulse into it."
 msgstr "隔着胆汁，巨喉之口在远处的墙上张着嘴。四根神经抽动着通向它。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:167 assets_dev/worlds/hesper/events/maps/hh_d06.lua:181 assets_dev/worlds/hesper/events/maps/hh_d06.lua:197
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:211
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:174 assets_dev/worlds/hesper/events/maps/hh_d06.lua:188 assets_dev/worlds/hesper/events/maps/hh_d06.lua:204
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:218
 msgid "The Gullet convulses and swallows."
 msgstr "巨喉痉挛着吞咽。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:231 assets_dev/worlds/hesper/events/maps/hh_d06.lua:238 assets_dev/worlds/hesper/events/maps/hh_d06.lua:241
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:248 assets_dev/worlds/hesper/events/maps/hh_d14.lua:357 assets_dev/worlds/hesper/events/maps/hh_d14.lua:364
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:238 assets_dev/worlds/hesper/events/maps/hh_d06.lua:245 assets_dev/worlds/hesper/events/maps/hh_d06.lua:248
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:255 assets_dev/worlds/hesper/events/maps/hh_d14.lua:340 assets_dev/worlds/hesper/events/maps/hh_d14.lua:347
 msgid "Sphincter"
 msgstr "括约肌"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:233
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:240
 msgid ""
 "The sphincter is clenched. The ganglion in the East Nerve Node keeps it shut."
 msgstr "括约肌紧闭着。东神经节里的那团神经节让它一直关着。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:243
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:250
 msgid ""
 "The sphincter is clenched. The ganglion in the West Nerve Node keeps it shut."
 msgstr "括约肌紧闭着。西神经节里的那团神经节让它一直关着。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:251 assets_dev/worlds/hesper/events/maps/hh_d06.lua:258
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:258 assets_dev/worlds/hesper/events/maps/hh_d06.lua:265
 msgid "Pylorus"
 msgstr "幽门"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:253
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:260
 msgid "The Pylorus is clenched shut."
 msgstr "幽门紧紧闭着。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:301
-msgid "The Maw's shield is gone. It is only meat now."
-msgstr "巨口的护盾没了。现在它只是肉了。"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:309
-msgid "The Gullet heaves and spits you out."
-msgstr "巨喉猛烈抽动，把你吐了出来。"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:33
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:27 assets_dev/worlds/hesper/events/maps/hh_d06.lua:40
 msgid "The bile burns!"
 msgstr "胆汁在燃烧！"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:129 assets_dev/worlds/hesper/events/maps/hh_d06.lua:131 assets_dev/worlds/hesper/events/maps/hh_d06.lua:37
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:39
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:308
+msgid "The Maw's shield is gone. It is only meat now."
+msgstr "巨口的护盾没了。现在它只是肉了。"
+
+# imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:316
+msgid "The Gullet heaves and spits you out."
+msgstr "巨喉猛烈抽动，把你吐了出来。"
+
+# imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:136 assets_dev/worlds/hesper/events/maps/hh_d06.lua:138 assets_dev/worlds/hesper/events/maps/hh_d06.lua:44
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:46
 msgid "Soft flesh"
 msgstr "软肉"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:47
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:54
 msgid "The Gullet. It breathes. Every breath smells of acid."
 msgstr "巨喉。它在呼吸。每一口气都带着酸味。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:65
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:72
 msgid "The floor ripples and opens. The Gullet wants to swallow."
 msgstr "地面起伏着裂开了。巨喉想要吞咽。"
 
@@ -3263,24 +3396,19 @@ msgid ""
 msgstr "一道肋骨熔成的门，是从别处抬来的：也许是教堂某座礼拜堂里的一个按钮。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:190 assets_dev/worlds/hesper/events/maps/hh_d13.lua:793 assets_dev/worlds/hesper/events/maps/hh_d14.lua:585
-msgid "The tar drags at you and burns!"
-msgstr "焦油拖着你，还在烧你！"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:224 assets_dev/worlds/hesper/events/maps/hh_d07.lua:231
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:231 assets_dev/worlds/hesper/events/maps/hh_d07.lua:238
 msgid "Bone jaw"
 msgstr "骨颚"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:226
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:233
 msgid ""
 "A jaw of bone, clenched shut. It will not open while the Tyrant lives."
 msgstr "一副骨头做的颚，紧紧闭着。暴君活着的时候它不会张开。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:25 assets_dev/worlds/hesper/events/maps/hh_d14.lua:250 assets_dev/worlds/hesper/events/maps/hh_d14.lua:261
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:272
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:25 assets_dev/worlds/hesper/events/maps/hh_d14.lua:249 assets_dev/worlds/hesper/events/maps/hh_d14.lua:260
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:271
 msgid "The tar heaves. Something rises from it."
 msgstr "焦油翻涌起来。有东西从里面升起。"
 
@@ -3711,7 +3839,7 @@ msgid "The Hive-Ship. It crashed alive, and it is still breathing."
 msgstr "巢舰。它活着坠毁，现在还在呼吸。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:27
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:27 assets_dev/worlds/hesper/events/maps/hh_d13.lua:600
 msgid "The bile eats at you!"
 msgstr "胆汁在腐蚀你！"
 
@@ -3750,201 +3878,231 @@ msgid "The Hierarch tears his cables free."
 msgstr "大祭司长扯断了他的缆线。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:630 assets_dev/worlds/hesper/events/maps/hh_d13.lua:700 assets_dev/worlds/hesper/events/maps/hh_d13.lua:787
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:645 assets_dev/worlds/hesper/events/maps/hh_d13.lua:715 assets_dev/worlds/hesper/events/maps/hh_d13.lua:802
 msgid "The egg clusters split. Brood spill out of the vats."
 msgstr "卵群裂开了。母巢从槽里涌了出来。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:634 assets_dev/worlds/hesper/events/maps/hh_d13.lua:641 assets_dev/worlds/hesper/events/maps/hh_d13.lua:644
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:651
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:649 assets_dev/worlds/hesper/events/maps/hh_d13.lua:656 assets_dev/worlds/hesper/events/maps/hh_d13.lua:659
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:666
 msgid "Throne iris"
 msgstr "王座虹膜"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:636 assets_dev/worlds/hesper/events/maps/hh_d13.lua:646
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:651 assets_dev/worlds/hesper/events/maps/hh_d13.lua:661
 msgid ""
 "The iris is clenched shut. The throne's cables hold it, fed by the four Conduit Roots."
 msgstr "虹膜紧闭着。王座的缆线把它拉住，由四条导管根供给。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:667
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:682
 msgid "The last conduit dies. Deep in the keel, the throne irises unclench."
 msgstr "最后一根导管死了。龙骨深处，王座虹膜松开了。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:671 assets_dev/worlds/hesper/events/maps/hh_d13.lua:678 assets_dev/worlds/hesper/events/maps/hh_d13.lua:812
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:816
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:686 assets_dev/worlds/hesper/events/maps/hh_d13.lua:693 assets_dev/worlds/hesper/events/maps/hh_d13.lua:827
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:831
 msgid "Lift button"
 msgstr "升降按钮"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:677 assets_dev/worlds/hesper/events/maps/hh_d13.lua:815
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:692 assets_dev/worlds/hesper/events/maps/hh_d13.lua:830
 msgid "Muscle tightens in the shaft; the platform moves."
 msgstr "竖井里肌肉绷紧；平台动了。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:683
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:698
 msgid ""
 "A clenched iris, worked from below: a button by the Sinew Lift in the Brood Pit."
 msgstr "一道紧闭的虹膜，要从下面操作：母巢坑里腱升降机旁有个按钮。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:707
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:722
 msgid ""
 "The reactor tears itself apart. Under the Reactor Root, the ship's keel splits open: the Descent."
 msgstr "反应炉自己裂开了。反应炉根的下方，船的龙骨裂开：下降通道。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:737
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:752
 msgid "The iris answers only to the Hierarch."
 msgstr "虹膜只听大祭司长的。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:747
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:762
 msgid ""
 "The reactor's roots hold the keel shut. They let go only when the reactor itself breaks."
 msgstr "反应炉的根把龙骨牢牢闭着。只有反应炉本身破裂时，它们才会松开。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:797 assets_dev/worlds/hesper/events/maps/hh_d13.lua:799 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:760
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:812 assets_dev/worlds/hesper/events/maps/hh_d13.lua:814 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:760
 msgid "The Descent"
 msgstr "下降通道"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:808
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:823
 msgid "The floor ripples."
 msgstr "地面起伏着。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:196
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:195
 msgid ""
 "The floor beats. Ahead, down the stair, the Queen of the hive is waiting."
 msgstr "地面在跳动。前方，台阶下面，蜂巢女王正在等着。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:210 assets_dev/worlds/hesper/events/maps/hh_d14.lua:427 assets_dev/worlds/hesper/events/maps/hh_d14.lua:451
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:209 assets_dev/worlds/hesper/events/maps/hh_d14.lua:416 assets_dev/worlds/hesper/events/maps/hh_d14.lua:440
 msgid "The eggs split. Wet things crawl out."
 msgstr "卵裂开了。湿漉漉的东西爬了出来。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:214 assets_dev/worlds/hesper/events/maps/hh_d14.lua:216 assets_dev/worlds/hesper/events/maps/hh_d14.lua:367
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:369
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:213 assets_dev/worlds/hesper/events/maps/hh_d14.lua:215 assets_dev/worlds/hesper/events/maps/hh_d14.lua:350
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:352
 msgid "Basalt leaf"
 msgstr "玄武岩叶"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:233 assets_dev/worlds/hesper/events/maps/hh_d14.lua:235
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:232 assets_dev/worlds/hesper/events/maps/hh_d14.lua:234
 msgid "The crater"
 msgstr "火山口"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/map_stats.txt:20 assets_dev/worlds/hesper/events/maps/hh_d14.lua:238 assets_dev/worlds/hesper/events/maps/hh_d14.lua:240
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:20 assets_dev/worlds/hesper/events/maps/hh_d14.lua:237 assets_dev/worlds/hesper/events/maps/hh_d14.lua:239
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:640 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:757
 msgid "The Hive-Ship"
 msgstr "巢舰"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:276 assets_dev/worlds/hesper/events/maps/hh_d14.lua:282
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:275 assets_dev/worlds/hesper/events/maps/hh_d14.lua:281
 msgid "Root Gate"
 msgstr "根门"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:278
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:277
 msgid ""
 "Roots as thick as towers, knotted shut. Two root hearts pump through them, one in the Tar Fens and one in the Brood Nurseries."
 msgstr "粗得像塔的根，打着死结。两颗根心在里面搏动，一颗在焦油沼泽，一颗在母巢育婴室。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:29
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:28
 msgid "The Descent. The rock is warm, and it breathes."
 msgstr "下降通道。岩石是温热的，而且会呼吸。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:295
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:294
 msgid ""
 "The roots of the gate blacken and part. The way down to the Queen is open."
 msgstr "门上的根发黑，裂了开来。通往女王的路打开了。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:327 assets_dev/worlds/hesper/events/maps/hh_d14.lua:343
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:310 assets_dev/worlds/hesper/events/maps/hh_d14.lua:326
 msgid ""
 "The root heart bursts. Far off, the roots of the gate shudder. (%d of 2)"
 msgstr "根心爆开了。远处，门上的根抖动着。（%d/2）"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:347 assets_dev/worlds/hesper/events/maps/hh_d14.lua:354
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:330 assets_dev/worlds/hesper/events/maps/hh_d14.lua:337
 msgid "Living flesh"
 msgstr "活肉"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:349 assets_dev/worlds/hesper/events/maps/hh_d14.lua:359
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:332 assets_dev/worlds/hesper/events/maps/hh_d14.lua:342
 msgid "Living flesh, clenched shut. It answers only to her."
 msgstr "活肉，紧闭着。它只听她的。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:37
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:36
 msgid "The root contracts around you and hauls you up through the crust."
 msgstr "根在你周围收缩，把你拖着穿过地壳拉了上去。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:377
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:364
 msgid "The lava sears you!"
 msgstr "熔岩灼烧着你！"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:413
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:402
 msgid ""
 "The roots knot shut to the north. Two hearts pump through them: one in the west, one in the east."
 msgstr "根在北面打了死结。两颗心在里面搏动：一颗在西，一颗在东。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:436 assets_dev/worlds/hesper/events/maps/hh_d14.lua:438
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:425 assets_dev/worlds/hesper/events/maps/hh_d14.lua:427
 msgid "Bone heap"
 msgstr "骨堆"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:490
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:479
 msgid ""
 "The Hive Queen is dead. Above you, for the first time in an age, Hesper's sky is clearing."
 msgstr "蜂巢女王死了。很久以来第一次，你们头顶赫斯珀的天空在放晴。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:494 assets_dev/worlds/hesper/events/maps/hh_d14.lua:496
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:483 assets_dev/worlds/hesper/events/maps/hh_d14.lua:485
 msgid "A husk"
 msgstr "空壳"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:512 assets_dev/worlds/hesper/events/maps/hh_d14.lua:530 assets_dev/worlds/hesper/events/maps/hh_d14.lua:548
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:566
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:501 assets_dev/worlds/hesper/events/maps/hh_d14.lua:519 assets_dev/worlds/hesper/events/maps/hh_d14.lua:537
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:555
 msgid "An egg sac bursts. (%d of 4)"
 msgstr "一个卵囊爆开了。（%d/4）"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:513 assets_dev/worlds/hesper/events/maps/hh_d14.lua:531 assets_dev/worlds/hesper/events/maps/hh_d14.lua:549
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:567
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:502 assets_dev/worlds/hesper/events/maps/hh_d14.lua:520 assets_dev/worlds/hesper/events/maps/hh_d14.lua:538
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:556
 msgid "Her shield breaks."
 msgstr "她的护盾碎了。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:52
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:51
 msgid "The drill hole falls into the dark. You hear wet roots below."
 msgstr "钻孔掉进了黑暗。你听见下面湿漉漉的根。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:576
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:565
 msgid ""
 "The crust is thin as eggshell here. Below, something vast is breathing."
 msgstr "这里的地壳薄得像蛋壳。下面有个庞然大物在呼吸。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:616
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:611
 msgid "The Hive Queen lifts her head from the roots of the world."
 msgstr "蜂巢女王从世界的根里抬起头。"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:685 assets_dev/worlds/hesper/events/maps/hh_d14.lua:688
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:680 assets_dev/worlds/hesper/events/maps/hh_d14.lua:683
 msgid "hook:queen_phase"
 msgstr "hook:queen_phase"
+
+# imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1000
+msgid "The Hall of Sins"
+msgstr "罪孽大殿"
+
+# imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1003
+msgid "The crucible"
+msgstr "熔炉"
+
+# imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1006
+msgid "The kennel hive"
+msgstr "犬舍蜂巢"
+
+# imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1012
+msgid "The spawning mound"
+msgstr "孵化土丘"
+
+# imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:12 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1015
+msgid "The Gullet"
+msgstr "巨喉"
+
+# imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1018
+msgid "The Leviathan skull"
+msgstr "利维坦头骨"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:102
@@ -3953,30 +4111,30 @@ msgstr "{stat} +5（永久）。"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:59 assets_dev/worlds/hesper/data_tables/decoration_data.txt:62 assets_dev/worlds/hesper/data_tables/decoration_data.txt:63
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1071 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1074 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1077
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1080 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1083 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1086
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1203 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1206 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1209
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1212
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1111 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1114 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1117
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1120 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1123 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1126
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1243 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1246 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1249
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1252
 msgid "Leviathan rib"
 msgstr "利维坦肋骨"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:57 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1002 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1005
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1008 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1011 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1014
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1017 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1020 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1023
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1026 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1029 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1032
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1035 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1038 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1041
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1044 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1047 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1050
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1053 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1056 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1059
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1062 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1065 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1068
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:57 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1024 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1027
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1030 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1033 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1036
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1039 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1042 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1045
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1048 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1051 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1054
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1057 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1060 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1063
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1066 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1069 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1072
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1075 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1078 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1081
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1084 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1087 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1090
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1093 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1096 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1099
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1102 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1105 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1108
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:119 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:122 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:125
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:128 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:131 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:134
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:137 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:140 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:143
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:146 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:149 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:152
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:155 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:158 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:161
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:164 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:167 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:170
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:984 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:987 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:990
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:993 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:996 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:999
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:127 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:130 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:133
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:136 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:139 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:142
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:145 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:148 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:151
@@ -3993,19 +4151,19 @@ msgid "Horn brazier"
 msgstr "角质火盆"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1200
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1240
 msgid "Broken rib"
 msgstr "断裂的肋骨"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1215 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1218 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1221
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1224 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1227 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1230
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1233 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1236 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1239
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1242 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1245 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1248
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1251 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1254 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1257
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1260 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1263 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1266
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1269 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1272 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1275
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1278 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1281 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1284
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1255 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1258 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1261
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1264 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1267 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1270
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1273 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1276 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1279
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1282 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1285 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1288
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1291 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1294 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1297
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1300 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1303 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1306
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1309 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1312 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1315
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1318 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1321 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1324
 msgid "Leviathan vertebra"
 msgstr "利维坦椎骨"
 
@@ -4064,16 +4222,24 @@ msgstr "跨过灵液湖的筋腱桥"
 msgid "Enter the Gullet"
 msgstr "进入巨喉"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:652 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:668 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:684
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:700 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:716 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:732
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:748 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:764
+msgid ""
+"The vent spits out a swarm of imps. Smash the vent, or more will follow."
+msgstr "喷口涌出一群小鬼。砸毁喷口，否则还会有更多。"
+
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1089 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1091 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1094
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1096 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1099 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1101
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:68 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:70 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:73
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:75 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:981
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1021 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1129 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1131
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1134 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1136 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1139
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1141 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:68 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:70
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:73 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:75
 msgid "The Gap fort"
 msgstr "隘口要塞"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1090 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1095 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1100
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1130 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1135 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1140
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:69 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:74
 msgid ""
 "The jaw gate of the Brimstone Gap is shut and fused with brimstone. The way on to the Brimstone Shelf is not open yet."
@@ -4095,65 +4261,35 @@ msgid "Ancient relay"
 msgstr "远古中继站"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:924 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:926
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:964 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:966
 msgid "Enter the Spawning Pits"
 msgstr "进入孵化坑"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:929 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:931
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:969 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:971
 msgid "Enter the Ossuary of the Eaten"
 msgstr "进入被噬者骨堂"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:934 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:936
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:974 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:976
 msgid "The jaw gate of the Brimstone Gap"
 msgstr "硫磺隘口的颚门"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:939
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:979
 msgid "Ashgate"
 msgstr "灰门营"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:942 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:945 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:948
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:951
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:982 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:985 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:988
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:991
 msgid "The horn palisade"
 msgstr "角栅栏"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:954
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:994
 msgid "Gate Mesa"
 msgstr "门台"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:960
-msgid "The Hall of Sins"
-msgstr "罪孽大殿"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:963
-msgid "The crucible"
-msgstr "熔炉"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:966
-msgid "The kennel hive"
-msgstr "犬舍蜂巢"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:972
-msgid "The spawning mound"
-msgstr "孵化土丘"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/map_stats.txt:12 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:975
-msgid "The Gullet"
-msgstr "巨喉"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:978
-msgid "The Leviathan skull"
-msgstr "利维坦头骨"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1011

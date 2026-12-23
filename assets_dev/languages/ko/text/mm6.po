@@ -325,7 +325,7 @@ msgid "Lever"
 msgstr "레버"
 
 #: assets_dev/worlds/mm6/events/maps/6d05.lua:68 assets_dev/worlds/mm6/events/maps/6d05.lua:81 assets_dev/worlds/mm6/events/maps/6t3.lua:128
-#: assets_dev/worlds/mm6/events/maps/hive.lua:269 assets_dev/worlds/mm6/events/maps/hive.lua:82 assets_dev/worlds/mm6/events/maps/hive_mmmerge.lua:119
+#: assets_dev/worlds/mm6/events/maps/hive.lua:269 assets_dev/worlds/mm6/events/maps/hive.lua:82 assets_dev/worlds/mm6/events/maps/hive_mmmerge.lua:140
 #: assets_dev/worlds/mm6/events/maps/pyramid.lua:103 assets_dev/worlds/mm6/events/maps/pyramid.lua:148 assets_dev/worlds/mm6/events/maps/pyramid.lua:419
 msgid "The door is locked"
 msgstr "문이 잠겨 있습니다"
@@ -851,7 +851,7 @@ msgstr "무언가를 발견했습니다!"
 msgid "Chandelier"
 msgstr "샹들리에"
 
-#: assets_dev/worlds/mm6/events/maps/6d19.lua:152
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:152 assets_dev/worlds/mm6/events/maps/6d19_mmmerge.lua:25
 msgid "+50 Intellect permanent."
 msgstr "지능 +50 (영구)."
 
@@ -944,14 +944,15 @@ msgstr "사악한 수정을 파괴했습니다."
 msgid "Cell"
 msgstr "감방"
 
-#: assets_dev/worlds/mm6/events/maps/6t5.lua:102 assets_dev/worlds/mm6/events/maps/6t5.lua:127
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:102 assets_dev/worlds/mm6/events/maps/6t5.lua:127 assets_dev/worlds/mm6/events/maps/6t5_mmmerge.lua:35
 msgid "Altar of Might"
 msgstr "힘의 제단"
 
 #: assets_dev/worlds/mm6/events/maps/6t5.lua:108 assets_dev/worlds/mm6/events/maps/6t5.lua:125 assets_dev/worlds/mm6/events/maps/6t5.lua:134
 #: assets_dev/worlds/mm6/events/maps/6t5.lua:157 assets_dev/worlds/mm6/events/maps/6t5.lua:175 assets_dev/worlds/mm6/events/maps/6t5.lua:185
 #: assets_dev/worlds/mm6/events/maps/6t5.lua:203 assets_dev/worlds/mm6/events/maps/6t5.lua:213 assets_dev/worlds/mm6/events/maps/6t5.lua:231
-#: assets_dev/worlds/mm6/events/maps/6t5.lua:241 assets_dev/worlds/mm6/events/maps/6t5.lua:263 assets_dev/worlds/mm6/events/maps/sewer.lua:125
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:241 assets_dev/worlds/mm6/events/maps/6t5.lua:263 assets_dev/worlds/mm6/events/maps/6t5_mmmerge.lua:21
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:125
 msgid "Ouch!"
 msgstr "아야!"
 
@@ -978,7 +979,7 @@ msgstr "적중률의 제단"
 msgid "Altar of Speed"
 msgstr "속도의 제단"
 
-#: assets_dev/worlds/mm6/events/maps/6t5.lua:235 assets_dev/worlds/mm6/events/maps/6t5.lua:265
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:235 assets_dev/worlds/mm6/events/maps/6t5.lua:265 assets_dev/worlds/mm6/events/maps/6t5_mmmerge.lua:39
 msgid "Altar of Luck"
 msgstr "운의 제단"
 
@@ -1362,26 +1363,27 @@ msgstr "7대 능력치 +50 (임시)"
 
 #: assets_dev/worlds/mm6/events/maps/outa1.lua:46 assets_dev/worlds/mm6/events/maps/outa1.lua:50 assets_dev/worlds/mm6/events/maps/outa1.lua:52
 #: assets_dev/worlds/mm6/events/maps/outa1.lua:66 assets_dev/worlds/mm6/events/maps/outa2.lua:162 assets_dev/worlds/mm6/events/maps/outa2.lua:174
-#: assets_dev/worlds/mm6/events/maps/outa3.lua:40 assets_dev/worlds/mm6/events/maps/outa3.lua:44 assets_dev/worlds/mm6/events/maps/outb1.lua:263
-#: assets_dev/worlds/mm6/events/maps/outb1.lua:273 assets_dev/worlds/mm6/events/maps/outb1.lua:275 assets_dev/worlds/mm6/events/maps/outb1.lua:283
-#: assets_dev/worlds/mm6/events/maps/outb1.lua:285 assets_dev/worlds/mm6/events/maps/outb1.lua:298 assets_dev/worlds/mm6/events/maps/outb2.lua:770
-#: assets_dev/worlds/mm6/events/maps/outb2.lua:781 assets_dev/worlds/mm6/events/maps/outb2.lua:783 assets_dev/worlds/mm6/events/maps/outb2.lua:792
-#: assets_dev/worlds/mm6/events/maps/outb2.lua:794 assets_dev/worlds/mm6/events/maps/outb2.lua:804 assets_dev/worlds/mm6/events/maps/outb3.lua:134
-#: assets_dev/worlds/mm6/events/maps/outb3.lua:147 assets_dev/worlds/mm6/events/maps/outb3.lua:149 assets_dev/worlds/mm6/events/maps/outb3.lua:165
-#: assets_dev/worlds/mm6/events/maps/outb3.lua:167 assets_dev/worlds/mm6/events/maps/outb3.lua:177 assets_dev/worlds/mm6/events/maps/outc1.lua:398
-#: assets_dev/worlds/mm6/events/maps/outc1.lua:407 assets_dev/worlds/mm6/events/maps/outc1.lua:409 assets_dev/worlds/mm6/events/maps/outc1.lua:417
-#: assets_dev/worlds/mm6/events/maps/outc1.lua:419 assets_dev/worlds/mm6/events/maps/outc1.lua:427 assets_dev/worlds/mm6/events/maps/outc1.lua:429
-#: assets_dev/worlds/mm6/events/maps/outc1.lua:437 assets_dev/worlds/mm6/events/maps/outc1.lua:439 assets_dev/worlds/mm6/events/maps/outc1.lua:449
-#: assets_dev/worlds/mm6/events/maps/outc1.lua:451 assets_dev/worlds/mm6/events/maps/outc1.lua:461 assets_dev/worlds/mm6/events/maps/outc2.lua:728
-#: assets_dev/worlds/mm6/events/maps/outc2.lua:738 assets_dev/worlds/mm6/events/maps/outc3.lua:685 assets_dev/worlds/mm6/events/maps/outc3.lua:698
-#: assets_dev/worlds/mm6/events/maps/outd1.lua:454 assets_dev/worlds/mm6/events/maps/outd1.lua:464 assets_dev/worlds/mm6/events/maps/outd1.lua:466
-#: assets_dev/worlds/mm6/events/maps/outd1.lua:469 assets_dev/worlds/mm6/events/maps/outd1.lua:471 assets_dev/worlds/mm6/events/maps/outd1.lua:484
-#: assets_dev/worlds/mm6/events/maps/outd1.lua:486 assets_dev/worlds/mm6/events/maps/outd1.lua:499 assets_dev/worlds/mm6/events/maps/outd2.lua:672
-#: assets_dev/worlds/mm6/events/maps/outd2.lua:685 assets_dev/worlds/mm6/events/maps/outd2.lua:687 assets_dev/worlds/mm6/events/maps/outd2.lua:700
-#: assets_dev/worlds/mm6/events/maps/outd3.lua:378 assets_dev/worlds/mm6/events/maps/outd3.lua:386 assets_dev/worlds/mm6/events/maps/outd3.lua:388
-#: assets_dev/worlds/mm6/events/maps/outd3.lua:393 assets_dev/worlds/mm6/events/maps/outd3.lua:395 assets_dev/worlds/mm6/events/maps/outd3.lua:405
-#: assets_dev/worlds/mm6/events/maps/oute3.lua:533 assets_dev/worlds/mm6/events/maps/oute3.lua:543 assets_dev/worlds/mm6/events/maps/oute3.lua:545
-#: assets_dev/worlds/mm6/events/maps/oute3.lua:555 assets_dev/worlds/mm6/events/maps/oute3.lua:557 assets_dev/worlds/mm6/events/maps/oute3.lua:566
+#: assets_dev/worlds/mm6/events/maps/outa2_mmmerge.lua:16 assets_dev/worlds/mm6/events/maps/outa2_mmmerge.lua:4 assets_dev/worlds/mm6/events/maps/outa3.lua:40
+#: assets_dev/worlds/mm6/events/maps/outa3.lua:44 assets_dev/worlds/mm6/events/maps/outb1.lua:263 assets_dev/worlds/mm6/events/maps/outb1.lua:273
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:275 assets_dev/worlds/mm6/events/maps/outb1.lua:283 assets_dev/worlds/mm6/events/maps/outb1.lua:285
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:298 assets_dev/worlds/mm6/events/maps/outb2.lua:770 assets_dev/worlds/mm6/events/maps/outb2.lua:781
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:783 assets_dev/worlds/mm6/events/maps/outb2.lua:792 assets_dev/worlds/mm6/events/maps/outb2.lua:794
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:804 assets_dev/worlds/mm6/events/maps/outb3.lua:134 assets_dev/worlds/mm6/events/maps/outb3.lua:147
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:149 assets_dev/worlds/mm6/events/maps/outb3.lua:165 assets_dev/worlds/mm6/events/maps/outb3.lua:167
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:177 assets_dev/worlds/mm6/events/maps/outc1.lua:398 assets_dev/worlds/mm6/events/maps/outc1.lua:407
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:409 assets_dev/worlds/mm6/events/maps/outc1.lua:417 assets_dev/worlds/mm6/events/maps/outc1.lua:419
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:427 assets_dev/worlds/mm6/events/maps/outc1.lua:429 assets_dev/worlds/mm6/events/maps/outc1.lua:437
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:439 assets_dev/worlds/mm6/events/maps/outc1.lua:449 assets_dev/worlds/mm6/events/maps/outc1.lua:451
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:461 assets_dev/worlds/mm6/events/maps/outc2.lua:728 assets_dev/worlds/mm6/events/maps/outc2.lua:738
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:685 assets_dev/worlds/mm6/events/maps/outc3.lua:698 assets_dev/worlds/mm6/events/maps/outd1.lua:454
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:464 assets_dev/worlds/mm6/events/maps/outd1.lua:466 assets_dev/worlds/mm6/events/maps/outd1.lua:469
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:471 assets_dev/worlds/mm6/events/maps/outd1.lua:484 assets_dev/worlds/mm6/events/maps/outd1.lua:486
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:499 assets_dev/worlds/mm6/events/maps/outd2.lua:672 assets_dev/worlds/mm6/events/maps/outd2.lua:685
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:687 assets_dev/worlds/mm6/events/maps/outd2.lua:700 assets_dev/worlds/mm6/events/maps/outd3.lua:378
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:386 assets_dev/worlds/mm6/events/maps/outd3.lua:388 assets_dev/worlds/mm6/events/maps/outd3.lua:393
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:395 assets_dev/worlds/mm6/events/maps/outd3.lua:405 assets_dev/worlds/mm6/events/maps/oute3.lua:533
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:543 assets_dev/worlds/mm6/events/maps/oute3.lua:545 assets_dev/worlds/mm6/events/maps/oute3.lua:555
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:557 assets_dev/worlds/mm6/events/maps/oute3.lua:566
 msgid "Drink from Fountain"
 msgstr "분수에서 물 마시기"
 
@@ -1396,7 +1398,7 @@ msgstr "7대 능력치 +50 (임시)."
 msgid "Pedestal"
 msgstr "받침대"
 
-#: assets_dev/worlds/mm6/events/maps/outa2.lua:165 assets_dev/worlds/mm6/events/maps/outa2.lua:172
+#: assets_dev/worlds/mm6/events/maps/outa2.lua:165 assets_dev/worlds/mm6/events/maps/outa2.lua:172 assets_dev/worlds/mm6/events/maps/outa2_mmmerge.lua:15
 msgid "+100 Power temporary."
 msgstr "파워 +100 (임시)."
 
@@ -1418,7 +1420,7 @@ msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            _etecpe__ersoede"
 msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: _etecpe__ersoede"
 
-#: assets_dev/worlds/mm6/events/maps/outb1.lua:203
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:203 assets_dev/worlds/mm6/events/maps/outb1_mmmerge.lua:40
 msgid "You are not a follower of Baa.  Begone!"
 msgstr "당신은 바의 추종자가 아니다. 물러가라!"
 
@@ -2619,7 +2621,7 @@ msgstr "카운터"
 msgid "Desk"
 msgstr "책상"
 
-#: assets_dev/worlds/mm6/world.yml:41
+#: assets_dev/worlds/mm6/world.yml:43
 msgid ""
 "The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
 msgstr ""

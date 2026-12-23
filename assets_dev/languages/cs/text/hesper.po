@@ -343,16 +343,31 @@ msgstr "Rozštípnutý kámen s cívkou"
 msgid "The Demon Gate, shut"
 msgstr "Zavřená brána démonů"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:10
+msgid "Crack the Clutch"
+msgstr "Rozbijte snůšku"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:10
 msgid "Crack the Clutch: kill the Brood Mother in the Spawning Pits."
 msgstr "Rozbijte snůšku: zabijte matku plodu v Líhních."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:11
+msgid "Cut out the Gullet"
+msgstr "Vyřízněte jícen"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:11
 msgid ""
 "Cut out the Gullet: kill the Gullet Maw in the living throat of the Rib Forest."
 msgstr "Vyřízněte jícen: zabijte Chřtán jícnu v živém hrdle Žebrového lesa."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:12
+msgid "Second Ward"
+msgstr "Druhá ochrana"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:12
@@ -364,11 +379,21 @@ msgstr "Druhá ochrana: zničte srdce ochrany v Kostnici pozřených."
 msgid "The Ossuary Tyrant: kill the Pit Lord who keeps the Ossuary."
 msgstr "Tyran kostnice: zabijte pekelného pána, který střeží kostnici."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:14
+msgid "Marked: Ashjaw"
+msgstr "Na odstřel: Popelotlam"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:14
 msgid "Marked: Ashjaw, an alpha hound, hunts Glassfall at night. Kill it."
 msgstr ""
 "Na odstřel: vůdce smečky Popelotlam loví v noci ve Sklopádu. Zabijte ho."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:15
+msgid "Break the Gap Fort"
+msgstr "Dobyjte pevnost v soutěsce"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:15
@@ -376,6 +401,11 @@ msgid ""
 "Break the Gap Fort: kill the garrison of the fort that holds the Brimstone Gap."
 msgstr ""
 "Dobyjte pevnost v soutěsce: pobijte posádku pevnosti, která drží Sirnou soutěsku."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:16
+msgid "Silence the Guns"
+msgstr "Umlčte děla"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:16
@@ -389,16 +419,36 @@ msgid ""
 "Burn the Pods: destroy the eight spawning pods on the Brimstone Shelf."
 msgstr "Spalte kokony: zničte osm líhňových kokonů na Sirné římse."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:17
+msgid "Burn the Pods: the Shelf"
+msgstr "Spalte kokony: Sirná římsa"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:18
+msgid "Purge the Ruins"
+msgstr "Vyčistěte zříceniny"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:18
 msgid "Purge the Ruins: destroy the Ruin Warden in the Ruins of the Eaten."
 msgstr ""
 "Vyčistěte zříceniny: zničte strážce zřícenin ve Zříceninách pozřených."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:19
+msgid "Bank the Forge"
+msgstr "Uhaste výheň"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:19
 msgid "Bank the Forge: kill the Forgemaster in the Hellforge."
 msgstr "Uhaste výheň: zabijte mistra kováře v Pekelné kovárně."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:20
+msgid "Slay the Matriarch"
+msgstr "Zabijte matriarchu"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:20
@@ -406,10 +456,20 @@ msgid "Slay the Matriarch: kill the Cinder Matriarch in the Hellwyrm Roost."
 msgstr ""
 "Zabte matriarchu: zabijte popelavou matriarchu v Hnízdišti pekelných draků."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:21
+msgid "Ground the Storm"
+msgstr "Uzemněte bouři"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:21
 msgid "Ground the Storm: break the Ward Heart on the Storm Spire."
 msgstr "Uzemněte bouři: zničte srdce ochrany na Bouřné věži."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:22
+msgid "Break the Crown"
+msgstr "Zlomte Korunu"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:22
@@ -417,10 +477,20 @@ msgid ""
 "Break the Crown: break all three Ward Hearts; the Crown's shield falls."
 msgstr "Zlomte Korunu: zničte všechna tři srdce ochrany a štít Koruny padne."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:23
+msgid "Shut the Gate"
+msgstr "Zavřete bránu"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:23
 msgid "Shut the Gate: kill the Gatekeeper of the Demon Gate."
 msgstr "Zavřete bránu: zabijte strážce brány u Brány démonů."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:24
+msgid "Depose the Court"
+msgstr "Svrhněte dvůr"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:24
@@ -429,6 +499,11 @@ msgid ""
 msgstr ""
 "Svrhněte dvůr: zabijte paní Ssekh, lorda Mraala a lorda Xitha v Opuštěném paláci."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:25
+msgid "Annihilate Hornholt"
+msgstr "Zničte Hornholt"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:25
 msgid ""
@@ -436,35 +511,70 @@ msgid ""
 msgstr ""
 "Zničte Hornholt: pobijte všechny obránce města Úlu a zničte všech šest srdcí plodu."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:26
+msgid "Kill the Ship"
+msgstr "Zabijte loď"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:26
 msgid "Kill the Ship: destroy the Hive-Ship's reactor."
 msgstr "Zabijte loď: zničte reaktor lodi Úlu."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:27
+msgid "End the Brood"
+msgstr "Skoncujte s plodem"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:27
 msgid "End the Brood: kill the Hive Queen in the Brood Throne."
 msgstr "Skoncujte s plodem: zabijte královnu Úlu u Trůnu plodu."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:28
+msgid "Marked: Huntmaster Vreth"
+msgstr "Na odstřel: lovčí Vreth"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:28
 msgid "Marked: Huntmaster Vreth waits in the Blooding Ring. Kill him."
 msgstr "Na odstřel: v Krvavém kruhu čeká lovčí Vreth. Zabijte ho."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:3
+msgid "Beachhead"
+msgstr "Předmostí"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:3
 msgid "Beachhead: kill every Kreegan on the Gate Mesa."
 msgstr "Předmostí: pobijte všechny Kreegany na stolové hoře s bránou."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:4
+msgid "Douse the Crucible"
+msgstr "Zchlaďte tyglík"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:4
 msgid "Douse the Crucible: kill the Crucible Mother in the Imp Crucible."
 msgstr "Zchlaďte tyglík: zabijte matku tyglíku v Tyglíku šotků."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:5
+msgid "Empty the Kennels"
+msgstr "Vyprázdněte psinec"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:5
 msgid "Empty the Kennels: kill Three-Jaws, the alpha of the Kennels."
 msgstr "Vyprázdněte psinec: zabijte Trojtlama, vůdce smečky v Psinci."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:6
+msgid "Strip the Derelict"
+msgstr "Vyrabujte vrak"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:6
@@ -472,10 +582,20 @@ msgid ""
 "Strip the Derelict: reach the armoury of the Ancient ship on the ridge."
 msgstr "Vyrabujte vrak: dostaňte se do zbrojnice lodi Starobylých na hřebeni."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:7
+msgid "First Ward"
+msgstr "První ochrana"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:7
 msgid "First Ward: break the Ward Heart in the Hall of Sins."
 msgstr "První ochrana: zničte srdce ochrany v Síni hříchů."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:8
+msgid "Burn the Pods: Kreegfall"
+msgstr "Spalte kokony: Kreegfall"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:8
@@ -483,6 +603,11 @@ msgid ""
 "Burn the Pods: destroy all twelve spawning pods in Kreegfall, six in each half."
 msgstr ""
 "Spalte kokony: zničte všech dvanáct líhňových kokonů v Kreegfallu, šest v každé polovině."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:9
+msgid "Raze Ashgate"
+msgstr "Srovnejte Popelobránu se zemí"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:9
@@ -1536,7 +1661,7 @@ msgid "Pit Tyrant"
 msgstr "Pekelný tyran"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:12 assets_dev/worlds/hesper/data_tables/monster_data.txt:63
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:12 assets_dev/worlds/hesper/data_tables/english/quests.txt:13 assets_dev/worlds/hesper/data_tables/monster_data.txt:63
 msgid "The Ossuary Tyrant"
 msgstr "Tyran kostnice"
 
@@ -2931,7 +3056,7 @@ msgstr "Skrýš Úlu"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:25 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:27 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:30
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:914 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:916
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:954 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:956
 msgid "Enter the Kennels"
 msgstr "Vstoupit do Psince"
 
@@ -2943,7 +3068,7 @@ msgstr "Kostěná bouda"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:33 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:35 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:38
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:909 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:911
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:949 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:951
 msgid "Enter the Hall of Sins"
 msgstr "Vstoupit do Síně hříchů"
 
@@ -2967,18 +3092,18 @@ msgid "Horn palisade"
 msgstr "Palisáda z rohů"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:41 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:957 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:919
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:41 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:997 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:919
 msgid "The red beam"
 msgstr "Rudý paprsek"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:44 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:46 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:49
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:919 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:921
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:959 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:961
 msgid "Enter the Derelict"
 msgstr "Vstoupit do vraku"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/map_stats.txt:9 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:52 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:969
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:9 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:52 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1009
 msgid "The Derelict"
 msgstr "Vrak"
 
@@ -3017,10 +3142,10 @@ msgstr "Most z žeber"
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:629 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:632 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:635
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:638 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:641 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:644
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:647 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:650 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:653
-#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:656 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:659 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1104
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1107 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1110 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1113
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1116 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1119 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1122
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1125 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1116 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1119
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:656 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:659 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1144
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1147 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1150 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1153
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1156 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1159 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1162
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1165 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1116 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1119
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1122 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1125 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1128
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1131 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1134 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1137
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1140 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1143 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1146
@@ -3066,8 +3191,8 @@ msgid "Fractured basalt"
 msgstr "Popraskaný čedič"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:136 assets_dev/worlds/hesper/events/maps/hh_d01.lua:138 assets_dev/worlds/hesper/events/maps/hh_d04.lua:367
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:369
+#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:136 assets_dev/worlds/hesper/events/maps/hh_d01.lua:138 assets_dev/worlds/hesper/events/maps/hh_d04.lua:372
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:374
 msgid "Membrane"
 msgstr "Blána"
 
@@ -3085,8 +3210,8 @@ msgid "Cinder Reach"
 msgstr "Popelavá dálava"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:29 assets_dev/worlds/hesper/events/maps/hh_d01.lua:35 assets_dev/worlds/hesper/events/maps/hh_d04.lua:289
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:296
+#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:29 assets_dev/worlds/hesper/events/maps/hh_d01.lua:35 assets_dev/worlds/hesper/events/maps/hh_d04.lua:294
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:301
 msgid "Chitin seal"
 msgstr "Chitinová pečeť"
 
@@ -3152,8 +3277,8 @@ msgstr ""
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:6 assets_dev/worlds/hesper/events/maps/hh_d03.lua:52 assets_dev/worlds/hesper/events/maps/hh_d03.lua:54
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:221 assets_dev/worlds/hesper/events/maps/hh_d04.lua:223 assets_dev/worlds/hesper/events/maps/hh_d06.lua:150
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:152 assets_dev/worlds/hesper/events/maps/hh_d07.lua:107 assets_dev/worlds/hesper/events/maps/hh_d07.lua:109
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:226 assets_dev/worlds/hesper/events/maps/hh_d04.lua:228 assets_dev/worlds/hesper/events/maps/hh_d06.lua:157
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:159 assets_dev/worlds/hesper/events/maps/hh_d07.lua:107 assets_dev/worlds/hesper/events/maps/hh_d07.lua:109
 msgid "Kreegfall"
 msgstr "Kreegfall"
 
@@ -3168,29 +3293,30 @@ msgid "Cabinet"
 msgstr "Skříň"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:291
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:296
 msgid "Living chitin. It will not open while the Brood Mother lives."
 msgstr "Živý chitin. Dokud matka plodu žije, neotevře se."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:321
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:326
 msgid ""
 "The Brood Mother lifts her head from the pool. Six clutches stir round her."
 msgstr ""
 "Matka plodu zvedá hlavu z jezírka. Šest snůšek kolem ní se dává do pohybu."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:361 assets_dev/worlds/hesper/events/maps/hh_d04.lua:364
-msgid "Horned iris"
-msgstr "Rohatá clona"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:44 assets_dev/worlds/hesper/events/maps/hh_d13.lua:587
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:36 assets_dev/worlds/hesper/events/maps/hh_d04.lua:49 assets_dev/worlds/hesper/events/maps/hh_d13.lua:587
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:615
 msgid "The ichor burns!"
 msgstr "Ichor pálí!"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:53
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:366 assets_dev/worlds/hesper/events/maps/hh_d04.lua:369
+msgid "Horned iris"
+msgstr "Rohatá clona"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:58
 msgid "The Spawning Pits. Something below breathes in time with the eggs."
 msgstr "Líhně. Dole cosi dýchá ve stejném rytmu jako vejce."
 
@@ -3222,7 +3348,7 @@ msgstr "Dokud žnec hříchů žije, clona zůstane zavřená."
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:263 assets_dev/worlds/hesper/events/maps/hh_d08.lua:265 assets_dev/worlds/hesper/events/maps/hh_d08.lua:267
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:76 assets_dev/worlds/hesper/events/maps/hh_d08.lua:78 assets_dev/worlds/hesper/events/maps/hh_d08.lua:81
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:83 assets_dev/worlds/hesper/events/maps/hh_d08.lua:86 assets_dev/worlds/hesper/events/maps/hh_d08.lua:88
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:431 assets_dev/worlds/hesper/events/maps/hh_d14.lua:433
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:420 assets_dev/worlds/hesper/events/maps/hh_d14.lua:422
 msgid "Iron door"
 msgstr "Železné dveře"
 
@@ -3294,7 +3420,14 @@ msgstr ""
 "Žnec hříchů se na stupínku otočí. \"Čtyři kolébky, čtyři zajatci, čtyři nové končetiny pro mě.\" Kolébky podél stěn studeně modře září. Jejich sklo lze rozbít."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:479 assets_dev/worlds/hesper/events/maps/hh_d05.lua:485
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:469 assets_dev/worlds/hesper/events/maps/hh_d05.lua:482 assets_dev/worlds/hesper/events/maps/hh_d07.lua:184
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:197 assets_dev/worlds/hesper/events/maps/hh_d13.lua:630 assets_dev/worlds/hesper/events/maps/hh_d13.lua:808
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:578
+msgid "The tar drags at you and burns!"
+msgstr "Dehet vás stahuje dolů a pálí!"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:487 assets_dev/worlds/hesper/events/maps/hh_d05.lua:493
 msgid "hook:harvester_graft"
 msgstr "hook:harvester_graft"
 
@@ -3309,74 +3442,74 @@ msgid "The High Pyre holds the seal."
 msgstr "Pečeť drží Veleplamen."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:140
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:147
 msgid ""
 "Across the bile, the Gullet Maw gapes in the far wall. Four nerves pulse into it."
 msgstr ""
 "Za žlučí zeje v protější stěně Chřtán jícnu. Vedou do něj čtyři tepající nervy."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:167 assets_dev/worlds/hesper/events/maps/hh_d06.lua:181 assets_dev/worlds/hesper/events/maps/hh_d06.lua:197
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:211
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:174 assets_dev/worlds/hesper/events/maps/hh_d06.lua:188 assets_dev/worlds/hesper/events/maps/hh_d06.lua:204
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:218
 msgid "The Gullet convulses and swallows."
 msgstr "Jícen se v křeči stáhne a polkne."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:231 assets_dev/worlds/hesper/events/maps/hh_d06.lua:238 assets_dev/worlds/hesper/events/maps/hh_d06.lua:241
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:248 assets_dev/worlds/hesper/events/maps/hh_d14.lua:357 assets_dev/worlds/hesper/events/maps/hh_d14.lua:364
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:238 assets_dev/worlds/hesper/events/maps/hh_d06.lua:245 assets_dev/worlds/hesper/events/maps/hh_d06.lua:248
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:255 assets_dev/worlds/hesper/events/maps/hh_d14.lua:340 assets_dev/worlds/hesper/events/maps/hh_d14.lua:347
 msgid "Sphincter"
 msgstr "Svěrač"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:233
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:240
 msgid ""
 "The sphincter is clenched. The ganglion in the East Nerve Node keeps it shut."
 msgstr "Svěrač je sevřený. Drží ho uzlina ve východním nervovém centru."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:243
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:250
 msgid ""
 "The sphincter is clenched. The ganglion in the West Nerve Node keeps it shut."
 msgstr "Svěrač je sevřený. Drží ho uzlina v západním nervovém centru."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:251 assets_dev/worlds/hesper/events/maps/hh_d06.lua:258
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:258 assets_dev/worlds/hesper/events/maps/hh_d06.lua:265
 msgid "Pylorus"
 msgstr "Vrátník"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:253
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:260
 msgid "The Pylorus is clenched shut."
 msgstr "Vrátník je pevně sevřený."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:301
-msgid "The Maw's shield is gone. It is only meat now."
-msgstr "Štít Chřtánu je pryč. Teď už je to jen maso."
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:309
-msgid "The Gullet heaves and spits you out."
-msgstr "Jícen se zvedne a vyplivne vás."
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:33
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:27 assets_dev/worlds/hesper/events/maps/hh_d06.lua:40
 msgid "The bile burns!"
 msgstr "Žluč pálí!"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:129 assets_dev/worlds/hesper/events/maps/hh_d06.lua:131 assets_dev/worlds/hesper/events/maps/hh_d06.lua:37
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:39
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:308
+msgid "The Maw's shield is gone. It is only meat now."
+msgstr "Štít Chřtánu je pryč. Teď už je to jen maso."
+
+# machine translation (Codex), review
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:316
+msgid "The Gullet heaves and spits you out."
+msgstr "Jícen se zvedne a vyplivne vás."
+
+# machine translation (Codex), review
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:136 assets_dev/worlds/hesper/events/maps/hh_d06.lua:138 assets_dev/worlds/hesper/events/maps/hh_d06.lua:44
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:46
 msgid "Soft flesh"
 msgstr "Měkká tkáň"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:47
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:54
 msgid "The Gullet. It breathes. Every breath smells of acid."
 msgstr "Jícen. Dýchá. Každý výdech páchne kyselinou."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:65
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:72
 msgid "The floor ripples and opens. The Gullet wants to swallow."
 msgstr "Podlaha se zavlní a otevře. Jícen se chystá polknout."
 
@@ -3418,24 +3551,19 @@ msgstr ""
 "Brána ze srostlých žeber. Zvedá se odjinud, snad tlačítkem v některé z kaplí katedrály."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:190 assets_dev/worlds/hesper/events/maps/hh_d13.lua:793 assets_dev/worlds/hesper/events/maps/hh_d14.lua:585
-msgid "The tar drags at you and burns!"
-msgstr "Dehet vás stahuje dolů a pálí!"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:224 assets_dev/worlds/hesper/events/maps/hh_d07.lua:231
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:231 assets_dev/worlds/hesper/events/maps/hh_d07.lua:238
 msgid "Bone jaw"
 msgstr "Kostěná čelist"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:226
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:233
 msgid ""
 "A jaw of bone, clenched shut. It will not open while the Tyrant lives."
 msgstr "Pevně sevřená kostěná čelist. Dokud tyran žije, neotevře se."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:25 assets_dev/worlds/hesper/events/maps/hh_d14.lua:250 assets_dev/worlds/hesper/events/maps/hh_d14.lua:261
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:272
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:25 assets_dev/worlds/hesper/events/maps/hh_d14.lua:249 assets_dev/worlds/hesper/events/maps/hh_d14.lua:260
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:271
 msgid "The tar heaves. Something rises from it."
 msgstr "Dehet se vzdouvá. Něco se z něj vynořuje."
 
@@ -3883,7 +4011,7 @@ msgid "The Hive-Ship. It crashed alive, and it is still breathing."
 msgstr "Loď Úlu. Zřítila se živá a pořád dýchá."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:27
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:27 assets_dev/worlds/hesper/events/maps/hh_d13.lua:600
 msgid "The bile eats at you!"
 msgstr "Žluč vás rozleptává!"
 
@@ -3924,209 +4052,239 @@ msgid "The Hierarch tears his cables free."
 msgstr "Hierarcha vytrhává své kabely."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:630 assets_dev/worlds/hesper/events/maps/hh_d13.lua:700 assets_dev/worlds/hesper/events/maps/hh_d13.lua:787
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:645 assets_dev/worlds/hesper/events/maps/hh_d13.lua:715 assets_dev/worlds/hesper/events/maps/hh_d13.lua:802
 msgid "The egg clusters split. Brood spill out of the vats."
 msgstr "Snůšky vajec pukají. Z kádí se valí plod."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:634 assets_dev/worlds/hesper/events/maps/hh_d13.lua:641 assets_dev/worlds/hesper/events/maps/hh_d13.lua:644
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:651
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:649 assets_dev/worlds/hesper/events/maps/hh_d13.lua:656 assets_dev/worlds/hesper/events/maps/hh_d13.lua:659
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:666
 msgid "Throne iris"
 msgstr "Clona trůnu"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:636 assets_dev/worlds/hesper/events/maps/hh_d13.lua:646
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:651 assets_dev/worlds/hesper/events/maps/hh_d13.lua:661
 msgid ""
 "The iris is clenched shut. The throne's cables hold it, fed by the four Conduit Roots."
 msgstr ""
 "Clona je pevně sevřená. Drží ji kabely trůnu napájené čtyřmi kořeny vedení."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:667
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:682
 msgid "The last conduit dies. Deep in the keel, the throne irises unclench."
 msgstr "Poslední vedení odumírá. Hluboko v kýlu se rozevírají clony trůnu."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:671 assets_dev/worlds/hesper/events/maps/hh_d13.lua:678 assets_dev/worlds/hesper/events/maps/hh_d13.lua:812
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:816
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:686 assets_dev/worlds/hesper/events/maps/hh_d13.lua:693 assets_dev/worlds/hesper/events/maps/hh_d13.lua:827
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:831
 msgid "Lift button"
 msgstr "Tlačítko výtahu"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:677 assets_dev/worlds/hesper/events/maps/hh_d13.lua:815
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:692 assets_dev/worlds/hesper/events/maps/hh_d13.lua:830
 msgid "Muscle tightens in the shaft; the platform moves."
 msgstr "Sval v šachtě se napne a plošina se dá do pohybu."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:683
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:698
 msgid ""
 "A clenched iris, worked from below: a button by the Sinew Lift in the Brood Pit."
 msgstr ""
 "Sevřená clona. Ovládá se zdola tlačítkem u šlachového výtahu v jámě plodu."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:707
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:722
 msgid ""
 "The reactor tears itself apart. Under the Reactor Root, the ship's keel splits open: the Descent."
 msgstr ""
 "Reaktor se trhá na kusy. Pod kořenem reaktoru se rozestoupí kýl lodi. Sestup."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:737
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:752
 msgid "The iris answers only to the Hierarch."
 msgstr "Clona poslouchá jen hierarchu."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:747
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:762
 msgid ""
 "The reactor's roots hold the keel shut. They let go only when the reactor itself breaks."
 msgstr ""
 "Kořeny reaktoru drží kýl sevřený. Povolí, až když se rozpadne sám reaktor."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:797 assets_dev/worlds/hesper/events/maps/hh_d13.lua:799 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:760
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:812 assets_dev/worlds/hesper/events/maps/hh_d13.lua:814 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:760
 msgid "The Descent"
 msgstr "Sestup"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:808
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:823
 msgid "The floor ripples."
 msgstr "Podlaha se vlní."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:196
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:195
 msgid ""
 "The floor beats. Ahead, down the stair, the Queen of the hive is waiting."
 msgstr "Podlaha tepe. Před vámi dole pod schody čeká královna Úlu."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:210 assets_dev/worlds/hesper/events/maps/hh_d14.lua:427 assets_dev/worlds/hesper/events/maps/hh_d14.lua:451
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:209 assets_dev/worlds/hesper/events/maps/hh_d14.lua:416 assets_dev/worlds/hesper/events/maps/hh_d14.lua:440
 msgid "The eggs split. Wet things crawl out."
 msgstr "Vejce praskají. Něco mokrého vylézá ven."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:214 assets_dev/worlds/hesper/events/maps/hh_d14.lua:216 assets_dev/worlds/hesper/events/maps/hh_d14.lua:367
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:369
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:213 assets_dev/worlds/hesper/events/maps/hh_d14.lua:215 assets_dev/worlds/hesper/events/maps/hh_d14.lua:350
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:352
 msgid "Basalt leaf"
 msgstr "Čedičové křídlo dveří"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:233 assets_dev/worlds/hesper/events/maps/hh_d14.lua:235
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:232 assets_dev/worlds/hesper/events/maps/hh_d14.lua:234
 msgid "The crater"
 msgstr "Kráter"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/map_stats.txt:20 assets_dev/worlds/hesper/events/maps/hh_d14.lua:238 assets_dev/worlds/hesper/events/maps/hh_d14.lua:240
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:20 assets_dev/worlds/hesper/events/maps/hh_d14.lua:237 assets_dev/worlds/hesper/events/maps/hh_d14.lua:239
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:640 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:757
 msgid "The Hive-Ship"
 msgstr "Loď Úlu"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:276 assets_dev/worlds/hesper/events/maps/hh_d14.lua:282
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:275 assets_dev/worlds/hesper/events/maps/hh_d14.lua:281
 msgid "Root Gate"
 msgstr "Brána kořenů"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:278
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:277
 msgid ""
 "Roots as thick as towers, knotted shut. Two root hearts pump through them, one in the Tar Fens and one in the Brood Nurseries."
 msgstr ""
 "Kořeny silné jako věže se spletly v pevný uzel. Tepou v nich dvě srdce kořenů, jedno v Dehtových mokřadech a druhé v líhních plodu."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:29
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:28
 msgid "The Descent. The rock is warm, and it breathes."
 msgstr "Sestup. Skála je teplá a dýchá."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:295
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:294
 msgid ""
 "The roots of the gate blacken and part. The way down to the Queen is open."
 msgstr ""
 "Kořeny brány černají a rozestupují se. Cesta dolů ke královně je volná."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:327 assets_dev/worlds/hesper/events/maps/hh_d14.lua:343
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:310 assets_dev/worlds/hesper/events/maps/hh_d14.lua:326
 msgid ""
 "The root heart bursts. Far off, the roots of the gate shudder. (%d of 2)"
 msgstr "Srdce kořenů puká. V dálce se zachvějí kořeny brány. (%d ze 2)"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:347 assets_dev/worlds/hesper/events/maps/hh_d14.lua:354
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:330 assets_dev/worlds/hesper/events/maps/hh_d14.lua:337
 msgid "Living flesh"
 msgstr "Živá tkáň"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:349 assets_dev/worlds/hesper/events/maps/hh_d14.lua:359
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:332 assets_dev/worlds/hesper/events/maps/hh_d14.lua:342
 msgid "Living flesh, clenched shut. It answers only to her."
 msgstr "Živá tkáň, pevně sevřená. Poslouchá jen ji."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:37
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:36
 msgid "The root contracts around you and hauls you up through the crust."
 msgstr "Kořen vás sevře a vytáhne vzhůru skrz kůru."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:377
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:364
 msgid "The lava sears you!"
 msgstr "Láva vás spaluje!"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:413
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:402
 msgid ""
 "The roots knot shut to the north. Two hearts pump through them: one in the west, one in the east."
 msgstr ""
 "Na severu jsou kořeny spletené do uzlu. Tepou v nich dvě srdce, jedno na západě a druhé na východě."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:436 assets_dev/worlds/hesper/events/maps/hh_d14.lua:438
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:425 assets_dev/worlds/hesper/events/maps/hh_d14.lua:427
 msgid "Bone heap"
 msgstr "Hromada kostí"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:490
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:479
 msgid ""
 "The Hive Queen is dead. Above you, for the first time in an age, Hesper's sky is clearing."
 msgstr ""
 "Královna Úlu je mrtvá. Nad vámi se poprvé po celé věčnosti vyjasňuje obloha Hesperu."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:494 assets_dev/worlds/hesper/events/maps/hh_d14.lua:496
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:483 assets_dev/worlds/hesper/events/maps/hh_d14.lua:485
 msgid "A husk"
 msgstr "Prázdná schránka"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:512 assets_dev/worlds/hesper/events/maps/hh_d14.lua:530 assets_dev/worlds/hesper/events/maps/hh_d14.lua:548
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:566
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:501 assets_dev/worlds/hesper/events/maps/hh_d14.lua:519 assets_dev/worlds/hesper/events/maps/hh_d14.lua:537
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:555
 msgid "An egg sac bursts. (%d of 4)"
 msgstr "Vak s vejci puká. (%d ze 4)"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:513 assets_dev/worlds/hesper/events/maps/hh_d14.lua:531 assets_dev/worlds/hesper/events/maps/hh_d14.lua:549
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:567
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:502 assets_dev/worlds/hesper/events/maps/hh_d14.lua:520 assets_dev/worlds/hesper/events/maps/hh_d14.lua:538
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:556
 msgid "Her shield breaks."
 msgstr "Její štít praská."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:52
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:51
 msgid "The drill hole falls into the dark. You hear wet roots below."
 msgstr "Vrt se ztrácí ve tmě. Zdola slyšíte čvachtání kořenů."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:576
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:565
 msgid ""
 "The crust is thin as eggshell here. Below, something vast is breathing."
 msgstr "Kůra je tu tenká jako skořápka. Dole cosi ohromného dýchá."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:616
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:611
 msgid "The Hive Queen lifts her head from the roots of the world."
 msgstr "Královna Úlu zvedá hlavu z kořenů světa."
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:685 assets_dev/worlds/hesper/events/maps/hh_d14.lua:688
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:680 assets_dev/worlds/hesper/events/maps/hh_d14.lua:683
 msgid "hook:queen_phase"
 msgstr "hook:queen_phase"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1000
+msgid "The Hall of Sins"
+msgstr "Síň hříchů"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1003
+msgid "The crucible"
+msgstr "Tyglík"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1006
+msgid "The kennel hive"
+msgstr "Úl psince"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1012
+msgid "The spawning mound"
+msgstr "Mohyla líhně"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:12 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1015
+msgid "The Gullet"
+msgstr "Jícen"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1018
+msgid "The Leviathan skull"
+msgstr "Lebka leviatana"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:102
@@ -4135,30 +4293,30 @@ msgstr "+5 {stat} (trvale)."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:59 assets_dev/worlds/hesper/data_tables/decoration_data.txt:62 assets_dev/worlds/hesper/data_tables/decoration_data.txt:63
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1071 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1074 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1077
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1080 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1083 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1086
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1203 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1206 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1209
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1212
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1111 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1114 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1117
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1120 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1123 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1126
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1243 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1246 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1249
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1252
 msgid "Leviathan rib"
 msgstr "Žebro leviatana"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:57 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1002 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1005
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1008 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1011 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1014
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1017 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1020 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1023
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1026 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1029 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1032
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1035 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1038 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1041
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1044 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1047 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1050
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1053 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1056 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1059
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1062 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1065 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1068
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:57 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1024 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1027
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1030 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1033 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1036
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1039 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1042 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1045
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1048 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1051 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1054
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1057 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1060 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1063
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1066 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1069 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1072
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1075 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1078 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1081
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1084 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1087 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1090
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1093 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1096 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1099
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1102 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1105 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1108
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:119 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:122 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:125
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:128 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:131 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:134
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:137 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:140 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:143
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:146 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:149 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:152
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:155 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:158 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:161
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:164 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:167 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:170
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:984 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:987 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:990
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:993 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:996 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:999
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:127 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:130 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:133
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:136 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:139 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:142
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:145 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:148 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:151
@@ -4175,19 +4333,19 @@ msgid "Horn brazier"
 msgstr "Ohniště z rohů"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1200
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1240
 msgid "Broken rib"
 msgstr "Zlomené žebro"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1215 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1218 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1221
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1224 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1227 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1230
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1233 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1236 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1239
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1242 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1245 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1248
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1251 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1254 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1257
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1260 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1263 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1266
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1269 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1272 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1275
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1278 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1281 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1284
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1255 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1258 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1261
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1264 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1267 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1270
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1273 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1276 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1279
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1282 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1285 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1288
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1291 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1294 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1297
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1300 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1303 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1306
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1309 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1312 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1315
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1318 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1321 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1324
 msgid "Leviathan vertebra"
 msgstr "Obratel leviatana"
 
@@ -4246,16 +4404,24 @@ msgstr "Most ze šlach přes jezero"
 msgid "Enter the Gullet"
 msgstr "Vstoupit do Jícnu"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:652 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:668 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:684
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:700 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:716 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:732
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:748 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:764
+msgid ""
+"The vent spits out a swarm of imps. Smash the vent, or more will follow."
+msgstr "Průduch chrlí roj šotků. Rozbijte ho, nebo přijdou další."
+
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1089 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1091 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1094
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1096 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1099 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1101
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:68 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:70 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:73
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:75 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:981
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1021 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1129 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1131
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1134 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1136 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1139
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1141 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:68 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:70
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:73 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:75
 msgid "The Gap fort"
 msgstr "Pevnost v soutěsce"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1090 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1095 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1100
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1130 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1135 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1140
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:69 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:74
 msgid ""
 "The jaw gate of the Brimstone Gap is shut and fused with brimstone. The way on to the Brimstone Shelf is not open yet."
@@ -4278,65 +4444,35 @@ msgid "Ancient relay"
 msgstr "Převaděč Starobylých"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:924 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:926
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:964 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:966
 msgid "Enter the Spawning Pits"
 msgstr "Vstoupit do Líhní"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:929 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:931
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:969 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:971
 msgid "Enter the Ossuary of the Eaten"
 msgstr "Vstoupit do Kostnice pozřených"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:934 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:936
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:974 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:976
 msgid "The jaw gate of the Brimstone Gap"
 msgstr "Brána z čelistí v Sirné soutěsce"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:939
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:979
 msgid "Ashgate"
 msgstr "Popelobrána"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:942 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:945 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:948
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:951
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:982 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:985 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:988
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:991
 msgid "The horn palisade"
 msgstr "Palisáda z rohů"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:954
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:994
 msgid "Gate Mesa"
 msgstr "Stolová hora s bránou"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:960
-msgid "The Hall of Sins"
-msgstr "Síň hříchů"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:963
-msgid "The crucible"
-msgstr "Tyglík"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:966
-msgid "The kennel hive"
-msgstr "Úl psince"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:972
-msgid "The spawning mound"
-msgstr "Mohyla líhně"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/map_stats.txt:12 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:975
-msgid "The Gullet"
-msgstr "Jícen"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:978
-msgid "The Leviathan skull"
-msgstr "Lebka leviatana"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1011

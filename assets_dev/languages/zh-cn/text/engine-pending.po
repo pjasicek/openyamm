@@ -256,52 +256,12 @@ msgid "({item}), and {n#} gold"
 msgstr "（{item}）和 {n#} 金币"
 
 # imported from packs (base v1.21)
-msgid "+1 to Seven Stats, HP, SP, Armor, Resistances."
-msgstr "七项属性、生命、法术、护甲、抗性各 +1。"
-
-# imported from packs (base v1.21)
-msgid "+10 Endurance and Accuracy."
-msgstr "耐力、精准 +10。"
-
-# imported from packs (base v1.21)
 msgid "+10 Hit points and Regenerate Hit points over time."
 msgstr "生命值 +10，并持续回复生命。"
 
 # imported from packs (base v1.21)
-msgid "+10 Intellect and Luck."
-msgstr "智力、幸运 +10。"
-
-# imported from packs (base v1.21)
-msgid "+10 Might and Personality."
-msgstr "力量、个性 +10。"
-
-# imported from packs (base v1.21)
 msgid "+10 Spell points and Regenerate Spell points over time."
 msgstr "法术值 +10，并持续回复法术。"
-
-# imported from packs (base v1.21)
-msgid "+10 Spell points, Speed, Intellect."
-msgstr "法术值、速度、智力 +10。"
-
-# imported from packs (base v1.21)
-msgid "+10 Water Resistance and +2 Alchemy skill."
-msgstr "水系抗性 +10，炼金术 +2。"
-
-# imported from packs (base v1.21)
-msgid "+10 to Endurance, Armor, Hit points."
-msgstr "耐力、护甲、生命值 +10。"
-
-# imported from packs (base v1.21)
-msgid "+10 to all Resistances."
-msgstr "所有抗性 +10。"
-
-# imported from packs (base v1.21)
-msgid "+10 to all Seven Statistics."
-msgstr "七项属性各 +10。"
-
-# imported from packs (base v1.21)
-msgid "+15 Endurance and +5 Armor."
-msgstr "耐力 +15，护甲 +5。"
 
 # imported from packs (base v1.21)
 msgid "+15 Endurance and Regenerate Hit points over time."
@@ -324,36 +284,8 @@ msgid "+20 Hit points restored."
 msgstr "+20 生命值已恢复。"
 
 # imported from packs (base v1.21)
-msgid "+3 ID Item and ID Monster skills."
-msgstr "物品鉴定、怪物鉴定 +3。"
-
-# imported from packs (base v1.21)
-msgid "+3 Stealing and Disarm skills."
-msgstr "偷窃术、解除陷阱 +3。"
-
-# imported from packs (base v1.21)
-msgid "+3 Unarmed and Dodging skills."
-msgstr "徒手格斗、闪避 +3。"
-
-# imported from packs (base v1.21)
 msgid "+30 Fire Resistance and Regenerate Hit points over time."
 msgstr "火系抗性 +30，并持续回复生命。"
-
-# imported from packs (base v1.21)
-msgid "+5 Intellect and Personality."
-msgstr "智力、个性 +5。"
-
-# imported from packs (base v1.21)
-msgid "+5 Level."
-msgstr "等级 +5。"
-
-# imported from packs (base v1.21)
-msgid "+5 Might and Endurance."
-msgstr "力量、耐力 +5。"
-
-# imported from packs (base v1.21)
-msgid "+5 Speed and Accuracy."
-msgstr "速度、精准 +5。"
 
 # imported from packs (base v1.21)
 msgid "+50% skill in {school}"
@@ -626,66 +558,6 @@ msgid "Acc"
 msgstr "精确"
 
 # imported from packs (base v1.21)
-msgid "Adds 1-6 points of Fire damage."
-msgstr "附加 1-6 点火焰伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 10-20 points of Fire damage and +25 Might."
-msgstr "附加 10-20 点火焰伤害，力量 +25。"
-
-# imported from packs (base v1.21)
-msgid "Adds 12 points of Body damage."
-msgstr "附加 12 点肢体伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 2-12 points of Fire damage."
-msgstr "附加 2-12 点火焰伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 2-5 points of Electrical damage."
-msgstr "附加 2-5 点电击伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 3-18 points of Fire damage."
-msgstr "附加 3-18 点火焰伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 3-4 points of Cold damage."
-msgstr "附加 3-4 点寒冷伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 4-10 points of Electrical damage."
-msgstr "附加 4-10 点电击伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 5 points of Body damage and +2 Disarm skill."
-msgstr "附加 5 点肢体伤害，解除陷阱 +2。"
-
-# imported from packs (base v1.21)
-msgid "Adds 5 points of Body damage."
-msgstr "附加 5 点肢体伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 6-15 points of Electrical damage."
-msgstr "附加 6-15 点电击伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 6-8 points of Cold damage and +5 Armor Class."
-msgstr "附加 6-8 点寒冷伤害，防御等级 +5。"
-
-# imported from packs (base v1.21)
-msgid "Adds 6-8 points of Cold damage."
-msgstr "附加 6-8 点寒冷伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 8 points of Body damage."
-msgstr "附加 8 点肢体伤害。"
-
-# imported from packs (base v1.21)
-msgid "Adds 9-12 points of Cold damage."
-msgstr "附加 9-12 点寒冷伤害。"
-
-# imported from packs (base v1.21)
 msgid "Adds {n#} points of Fire damage to Bow attacks and +{m} Might."
 msgstr "弓箭攻击附加 {n#} 点火焰伤害，力量 +{m}。"
 
@@ -751,10 +623,6 @@ msgstr "气系公会"
 # imported from packs (base v1.21)
 msgid "Alchemist: {who} - {m} {n#} (best in party)"
 msgstr "炼金师：{who} - {m} {n#}（队内最佳）"
-
-# imported from packs (base v1.21)
-msgid "Alchemy skill"
-msgstr "炼金术"
 
 # imported from packs (base v1.21)
 msgid "Alive: {n#}"
@@ -842,10 +710,6 @@ msgstr "盔甲工坊"
 # imported from packs (base v1.21)
 msgid "Armour {n#}"
 msgstr "护甲 {n#}"
-
-# imported from packs (base v1.21)
-msgid "Armsmaster skill"
-msgstr "武器大师"
 
 # imported from packs (base v1.21)
 msgid "Assign bonus points and starting skills to each adventurer."
@@ -1319,10 +1183,6 @@ msgstr "次元挑战：强度 {p}，{n#} 个词缀"
 msgid "Disarm"
 msgstr "解除陷阱"
 
-# imported from packs (base v1.21)
-msgid "Disarm skill"
-msgstr "解除陷阱"
-
 # imported from terms.engine-pending.po
 msgid "Discovered: {item}!"
 msgstr "发现新配方：{item}！"
@@ -1330,10 +1190,6 @@ msgstr "发现新配方：{item}！"
 # imported from packs (base v1.21)
 msgid "Dmg: {v}"
 msgstr "伤害：{v}"
-
-# imported from packs (base v1.21)
-msgid "Dodge skill"
-msgstr "闪避"
 
 # imported from packs (base v1.21)
 msgid ""
@@ -1355,20 +1211,8 @@ msgid ""
 msgstr "末日审判的怪物设定，地图不再刷新，宗师级需要技能等级 8、16、25。开局 5000 金币与额外经验。"
 
 # imported from packs (base v1.21)
-msgid "Double Damage vs. Elementals."
-msgstr "对元素生物造成双倍伤害。"
-
-# imported from packs (base v1.21)
 msgid "Double Damage vs. Ogres"
 msgstr "对食人魔造成双倍伤害。"
-
-# imported from packs (base v1.21)
-msgid "Double Damage vs. Titans."
-msgstr "对泰坦造成双倍伤害。"
-
-# imported from packs (base v1.21)
-msgid "Double Damage vs. Undead."
-msgstr "对亡灵造成双倍伤害。"
 
 # imported from packs (base v1.21)
 msgid "Double damage vs Dragons"
@@ -1694,10 +1538,6 @@ msgstr "宗师：{d}"
 # imported from packs (base v1.21)
 msgid "Great Gate"
 msgstr "巨门"
-
-# imported from packs (base v1.21)
-msgid "Great might"
-msgstr "强大力量"
 
 # imported from packs (base v1.21)
 msgid "Group"
@@ -2206,10 +2046,6 @@ msgid "Hacking"
 msgstr "黑客术"
 
 # imported from packs (base v1.21)
-msgid "Half damage from all missile attacks."
-msgstr "受到的所有远程攻击伤害减半。"
-
-# imported from packs (base v1.21)
 msgid "Hall Under the Hill"
 msgstr "山丘之下的大厅"
 
@@ -2586,14 +2422,6 @@ msgstr ""
 "我研制出一种魔法可以使时间倒转，让我重获青春。这需要进行一项复杂的仪式。我知道如何进行这项仪式。但问题是我需要把这些魔法小雕像放各地的底座上。虎像放在甜水镇；熊像放在克里格斯镇；鹰像放在飞龙沙漠；狼像放在幽灵沼泽；龙像放在布特雷格湾。我年纪大了，走不了这么远的路，而且我还要准备仪式，没法自己亲自完成整个程序，我需要你的帮助。小雕像就在我屋子外面的箱子里，把它们放到各地相应的底座上，即使实验失败了，你回来后我仍会重重酬谢你的。"
 
 # imported from packs (base v1.21)
-msgid "ID Item skill"
-msgstr "物品鉴定"
-
-# imported from packs (base v1.21)
-msgid "ID Monster skill"
-msgstr "怪物鉴定"
-
-# imported from packs (base v1.21)
 msgid "IDENTIFY ITEM"
 msgstr "物品鉴定术"
 
@@ -2669,14 +2497,6 @@ msgstr ""
 "我是非正规商业的监管人兼恩洛斯的大主教。负责牧师至神甫和神甫至光明主教的升职。现在神甫的名额满了，没有空缺，我无法补充新人。但如果有人为王国立下奇功，可以得到破格升职。< 揉了揉太阳穴> 现在就有一个机会。几个月前，自由天堂的一处神庙被烈火所毁。如果你们能重建神庙，我就可以把你们之中的牧师升级为神甫，其他人授于荣誉神甫职位，并付给你们一大笔酬金。你需要雇一个石匠和一个木匠，并告诉他们如何重建神庙。"
 
 # imported from packs (base v1.21)
-msgid "Increased Knockback."
-msgstr "击退效果增强。"
-
-# imported from packs (base v1.21)
-msgid "Increased Value."
-msgstr "价值提升。"
-
-# imported from packs (base v1.21)
 msgid "Increased Weapon speed."
 msgstr "武器速度提升。"
 
@@ -2719,10 +2539,6 @@ msgstr "增强所有灵魂法术的效果。"
 # imported from packs (base v1.21)
 msgid "Increases effect of all Water spells."
 msgstr "增强所有水系法术的效果。"
-
-# imported from packs (base v1.21)
-msgid "Increases rate of Recovery."
-msgstr "提高恢复速度。"
 
 # imported from packs (base v1.21)
 msgid ""
@@ -3720,14 +3536,6 @@ msgstr "强度：{n#}"
 # imported from packs (base v1.21)
 msgid "Press Esc to cancel"
 msgstr "按 Esc 取消"
-
-# imported from packs (base v1.21)
-msgid "Prevents damage from drowning."
-msgstr "免疫溺水伤害。"
-
-# imported from packs (base v1.21)
-msgid "Prevents damage from falling."
-msgstr "免疫坠落伤害。"
 
 # imported from packs (base v1.21)
 msgid "QBits"
@@ -4737,10 +4545,6 @@ msgid "Steadwick"
 msgstr "斯坦德威克"
 
 # imported from packs (base v1.21)
-msgid "Stealing skill"
-msgstr "偷窃术"
-
-# imported from packs (base v1.21)
 msgid "Step {n#}:"
 msgstr "第 {n#} 步："
 
@@ -5291,10 +5095,6 @@ msgstr "嗨！< 微笑> 你相不相信，我迷了路，然后这些可爱的�
 # imported from packs (base v1.21)
 msgid "Unable to delete this save: {message}"
 msgstr "无法删除该存档：{message}"
-
-# imported from packs (base v1.21)
-msgid "Unarmed skill"
-msgstr "徒手格斗"
 
 # imported from packs (base v1.21)
 msgid "Unidentified:"
@@ -7006,14 +6806,6 @@ msgid "{who}'s poison effect expired"
 msgstr "{who}的中毒效果消失了"
 
 # imported from engine-extra.po
-msgid "Death and Eradication Immunity"
-msgstr "免疫死亡与湮灭"
-
-# imported from engine-extra.po
-msgid "Disease and Curse Immunity"
-msgstr "免疫疾病与诅咒"
-
-# imported from engine-extra.po
 msgid "Explosive Impact! (half damage)"
 msgstr "爆裂冲击！（伤害减半）"
 
@@ -7023,40 +6815,16 @@ msgid ""
 msgstr "飞升大师加瑞特·雾春向所有研习死灵术的学生传授飞升之道。"
 
 # imported from engine-extra.po
-msgid "Insanity and SP drain Immunity"
-msgstr "免疫疯狂与法术值流失"
-
-# imported from engine-extra.po
 msgid "Leech 10% of magical damage, increases cast speed (does not stack)"
 msgstr "吸取 10% 魔法伤害，提升施法速度（不可叠加）"
-
-# imported from engine-extra.po
-msgid "Leech 10% of physical and magical damage"
-msgstr "吸取 10% 物理与魔法伤害"
 
 # imported from engine-extra.po
 msgid "Leech 10% of physical damage, increases attack speed"
 msgstr "吸取 10% 物理伤害，提升攻击速度"
 
 # imported from engine-extra.po
-msgid "Paralysis and fear Immunity"
-msgstr "免疫麻痹与恐惧"
-
-# imported from engine-extra.po
-msgid "Poison and weakness Immunity"
-msgstr "免疫中毒与虚弱"
-
-# imported from engine-extra.po
 msgid "Reduces Physical damage taken by 15%"
 msgstr "受到的物理伤害降低 15%"
-
-# imported from engine-extra.po
-msgid "Sleep and Unconscious Immunity"
-msgstr "免疫睡眠与昏迷"
-
-# imported from engine-extra.po
-msgid "Stone and premature ageing Immunity"
-msgstr "免疫石化与早衰"
 
 # imported from engine-extra.po
 msgid "Troll Death Knight"
@@ -7085,14 +6853,6 @@ msgid "A small pile of gold"
 msgstr "一小堆金币"
 
 # imported from pr134_zh-cn.po
-msgid "Annihilate Hornholt"
-msgstr "歼灭角堡城"
-
-# imported from pr134_zh-cn.po
-msgid "Bank the Forge"
-msgstr "封炉"
-
-# imported from pr134_zh-cn.po
 msgid "Black and white potion"
 msgstr "黑白药剂"
 
@@ -7105,22 +6865,6 @@ msgid "Bottle of Poison"
 msgstr "毒药瓶"
 
 # imported from pr134_zh-cn.po
-msgid "Break the Crown"
-msgstr "打破王冠"
-
-# imported from pr134_zh-cn.po
-msgid "Break the Gap Fort"
-msgstr "攻破隘口要塞"
-
-# imported from pr134_zh-cn.po
-msgid "Burn the Pods: Kreegfall"
-msgstr "烧毁孵化荚：克里根陨地"
-
-# imported from pr134_zh-cn.po
-msgid "Burn the Pods: the Shelf"
-msgstr "烧毁孵化荚：台地"
-
-# imported from pr134_zh-cn.po
 msgid "Castle in a Bottle"
 msgstr "瓶中城堡"
 
@@ -7129,24 +6873,8 @@ msgid "Chainmail "
 msgstr "锁甲"
 
 # imported from pr134_zh-cn.po
-msgid "Crack the Clutch"
-msgstr "捣毁卵巢"
-
-# imported from pr134_zh-cn.po
-msgid "Cut out the Gullet"
-msgstr "割除巨喉"
-
-# imported from pr134_zh-cn.po
 msgid "Deck of Cards (Arcomage)"
 msgstr "魔幻牌牌组"
-
-# imported from pr134_zh-cn.po
-msgid "Depose the Court"
-msgstr "推翻宫廷"
-
-# imported from pr134_zh-cn.po
-msgid "Douse the Crucible"
-msgstr "熄灭熔炉"
 
 # imported from pr134_zh-cn.po
 msgid "Dragon's eye"
@@ -7157,24 +6885,12 @@ msgid "Empty Potion Bottle"
 msgstr "空药剂瓶"
 
 # imported from pr134_zh-cn.po
-msgid "Empty the Kennels"
-msgstr "清空犬舍"
-
-# imported from pr134_zh-cn.po
 msgid "Enchanted Amulets"
 msgstr "魔法护身符"
 
 # imported from pr134_zh-cn.po
-msgid "End the Brood"
-msgstr "终结虫巢"
-
-# imported from pr134_zh-cn.po
 msgid "Fae dust"
 msgstr "非尔之尘"
-
-# imported from pr134_zh-cn.po
-msgid "First Ward"
-msgstr "第一结界"
 
 # imported from pr134_zh-cn.po
 msgid "Floor Tile"
@@ -7189,20 +6905,12 @@ msgid "Good half of amulet"
 msgstr "护身符的善良半片"
 
 # imported from pr134_zh-cn.po
-msgid "Ground the Storm"
-msgstr "平息风暴"
-
-# imported from pr134_zh-cn.po
 msgid "Infused rod"
 msgstr "注魔棒"
 
 # imported from pr134_zh-cn.po
 msgid "Jar with Magic Dust"
 msgstr "魔尘罐"
-
-# imported from pr134_zh-cn.po
-msgid "Kill the Ship"
-msgstr "击毁巢舰"
 
 # imported from pr134_zh-cn.po
 msgid "Lich Jar Case"
@@ -7215,14 +6923,6 @@ msgstr "长弓"
 # imported from pr134_zh-cn.po
 msgid "MM9 Treasure Bag"
 msgstr "九代宝藏袋"
-
-# imported from pr134_zh-cn.po
-msgid "Marked: Ashjaw"
-msgstr "悬赏：灰颚"
-
-# imported from pr134_zh-cn.po
-msgid "Marked: Huntmaster Vreth"
-msgstr "悬赏：猎师长弗雷斯"
 
 # imported from pr134_zh-cn.po
 msgid "Meteorite fragment"
@@ -7321,14 +7021,6 @@ msgid "Poppysnaps "
 msgstr "罂粟花"
 
 # imported from pr134_zh-cn.po
-msgid "Purge the Ruins"
-msgstr "净化遗迹"
-
-# imported from pr134_zh-cn.po
-msgid "Raze Ashgate"
-msgstr "踏平灰门营"
-
-# imported from pr134_zh-cn.po
 msgid "Reptilian Egg"
 msgstr "爬虫蛋"
 
@@ -7341,28 +7033,8 @@ msgid "Sealed Letter"
 msgstr "未拆开的信"
 
 # imported from pr134_zh-cn.po
-msgid "Second Ward"
-msgstr "第二结界"
-
-# imported from pr134_zh-cn.po
-msgid "Shut the Gate"
-msgstr "关闭魔门"
-
-# imported from pr134_zh-cn.po
-msgid "Silence the Guns"
-msgstr "让炮台闭嘴"
-
-# imported from pr134_zh-cn.po
-msgid "Slay the Matriarch"
-msgstr "斩杀女族长"
-
-# imported from pr134_zh-cn.po
 msgid "Small Shield "
 msgstr "小盾牌"
-
-# imported from pr134_zh-cn.po
-msgid "Strip the Derelict"
-msgstr "搜刮星舰"
 
 # imported from pr134_zh-cn.po
 msgid "The Brimstone Shelf"

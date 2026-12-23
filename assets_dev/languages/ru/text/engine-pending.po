@@ -823,48 +823,12 @@ msgstr ""
 "   …наш первый день на Изумрудном острове. К нам подошел чудной человек по имени Мальвик. Предложение его показалось нам странным: волшебная палочка в обмен на «услугу в будущем». Мы отказались. Когда мы уходили к северо-восточной части острова, он расхохотался и крикнул нам вслед, что знает: он нас «больше не увидит»."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +1 to Seven Stats, HP, SP, Armor, Resistances."
-msgstr " +1 к семи характеристикам, здоровью, мане, броне и устойчивости."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +10 Endurance and Accuracy."
-msgstr " +10 к Выносливости и Меткости."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid " +10 Hit points and Regenerate Hit points over time."
 msgstr " +10 к здоровью и постепенное восстановление здоровья."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +10 Intellect and Luck."
-msgstr " +10 к Интеллекту и Удаче."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +10 Might and Personality."
-msgstr " +10 к Мощи и Лидерству."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid " +10 Spell points and Regenerate Spell points over time."
 msgstr " +10 к мане и постепенное восстановление маны."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +10 Spell points, Speed, Intellect."
-msgstr " +10 к мане, Скорости и Интеллекту."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +10 to Endurance, Armor, Hit points."
-msgstr " +10 к Выносливости, броне и здоровью."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +10 to all Resistances."
-msgstr " +10 ко всем видам устойчивости."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +10 to all Seven Statistics."
-msgstr " +10 ко всем семи характеристикам."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +15 Endurance and +5 Armor."
-msgstr " +15 к Выносливости и +5 к броне."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid " +15 Endurance and Regenerate Hit points over time."
@@ -877,22 +841,6 @@ msgstr " +15 к Удаче и постепенное восстановлени�
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid " +30 Fire Resistance and Regenerate Hit points over time."
 msgstr " +30 к устойчивости к Огню и постепенное восстановление здоровья."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +5 Intellect and Personality."
-msgstr " +5 к Интеллекту и Лидерству."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +5 Level."
-msgstr " +5 к уровню героя."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +5 Might and Endurance."
-msgstr " +5 к Мощи и Выносливости."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid " +5 Speed and Accuracy."
-msgstr " +5 к Скорости и Меткости."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -2325,24 +2273,8 @@ msgid "+%d Water Resistance!"
 msgstr "Устойчивость к Воде +%d!"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "+10 Water Resistance and +2 Alchemy skill."
-msgstr "+10 устойчивости к магии Воды и +2 к умению алхимии."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "+20 Air Resistance and Shielding."
 msgstr "+20 устойчивости к магии Воздуха и эффект Щита."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "+3 ID Item and ID Monster skills."
-msgstr "+3 к умениям опознания предметов и опознания монстров."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "+3 Stealing and Disarm skills."
-msgstr "+3 к умениям воровства и разоружения ловушек."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "+3 Unarmed and Dodging skills."
-msgstr "+3 к умениям рукопашного боя и уклонения."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "1 day to %s for %d gold"
@@ -2615,67 +2547,6 @@ msgstr ""
 "Теперь, когда сосудов души вдоволь, наши союзники станут гораздо сильнее. В целом это прекрасно, однако от меня не ускользает нотка разлада при дворе Арчибальда. Из Дейи доносят, что приказы Арчибальда и его «советников» часто противоречат друг другу и что, когда нужно принять решение, Арчибальд не всегда берет верх. Похоже, будто за власть над Дейей борются две партии, а Арчибальд — лишь глава одной из них. Надеюсь, это не так. Союз с сильным защищает нас от нападения, но если сильный союзник начинает выглядеть слабым — жди беды!"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 1-6 points of Fire damage."
-msgstr "Добавляет 1-6 единиц урона от Огня."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 10-20 points of Fire damage and +25 Might."
-msgstr "Добавляет 10-20 единиц урона от Огня и +25 к Мощи."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 12 points of Body damage."
-msgstr "Добавляет 12 единиц урона магией Тела."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 2-12 points of Fire damage."
-msgstr "Добавляет 2-12 единиц урона от Огня."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 2-5 points of Electrical damage."
-msgstr "Добавляет 2-5 единиц урона электричеством."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 3-18 points of Fire damage."
-msgstr "Добавляет 3-18 единиц урона от Огня."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 3-4 points of Cold damage."
-msgstr "Добавляет 3-4 единицы урона от Холода."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 4-10 points of Electrical damage."
-msgstr "Добавляет 4-10 единиц урона электричеством."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 5 points of Body damage and +2 Disarm skill."
-msgstr ""
-"Добавляет 5 единиц урона магией Тела и +2 к умению «Разоружение ловушек»."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 5 points of Body damage."
-msgstr "Добавляет 5 единиц урона магией Тела."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 6-15 points of Electrical damage."
-msgstr "Добавляет 6-15 единиц урона электричеством."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 6-8 points of Cold damage and +5 Armor Class."
-msgstr "Добавляет 6-8 единиц урона от Холода и +5 к классу брони."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 6-8 points of Cold damage."
-msgstr "Добавляет 6-8 единиц урона от Холода."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 8 points of Body damage."
-msgstr "Добавляет 8 единиц урона магией Тела."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adds 9-12 points of Cold damage."
-msgstr "Добавляет 9-12 единиц урона от Холода."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Adjust how far and how brightly the glow spreads."
 msgstr "Насколько далеко и ярко расходится свечение."
 
@@ -2789,10 +2660,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Air Res"
 msgstr "Защита от воздуха"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Alchemy skill"
-msgstr "Умение - алхимия"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -3089,10 +2956,6 @@ msgstr "Защита: +%d"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Armorworks "
 msgstr "Оружейная"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Armsmaster skill"
-msgstr "Умение - владение оружием"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -3865,10 +3728,6 @@ msgid "Dimension Door to %s"
 msgstr "Дверь измерений: %s"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Disarm skill"
-msgstr "Умение - разоружение ловушек"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Disaster in Dagger Wound, too? This is indeed disturbing. If one were to believe all the rumors, one would think that all of Jadame is in upheaval and chaos.\n"
 "\n"
@@ -3945,10 +3804,6 @@ msgid "Do you wish to enter %s?"
 msgstr "Вы желаете войти в «%s»?"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Dodge skill"
-msgstr "Умение - уворачивание"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Donate %d gold"
 msgstr "Пожертвовать %d з.м."
 
@@ -3957,20 +3812,8 @@ msgid "Donate %d gold [disabled]"
 msgstr "Пожертвовать %d з.м. [недоступно]"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Double Damage vs. Elementals."
-msgstr "Двойной урон против духов стихий."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Double Damage vs. Ogres"
 msgstr "Двойной урон против огров"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Double Damage vs. Titans."
-msgstr "Двойной урон против титанов."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Double Damage vs. Undead."
-msgstr "Двойной урон против нежити."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Double damage vs Dragons"
@@ -4773,10 +4616,6 @@ msgstr ""
 "Кризис миновал, и остальные члены совета разъехались по домам. Хоть их здесь и нет, между нами царит добрая воля. Начало новой эпохи мира? Посмотрим. Но время процветания уж точно настало! Наши караваны уже снова в пути."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Half damage from all missile attacks."
-msgstr "Урон от всех стрел и снарядов уменьшается вдвое."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Halian Eversmyle learned all the skills he could from the Grand Master of Chain armor and then fled to the city of Alvar where he teaches Mastery of this armor to the Merchants of Alvar.  He will instruct you to Mastery as well."
 msgstr ""
@@ -5446,14 +5285,6 @@ msgstr ""
 "Ходят сказания о могучем волшебном посохе, который увеличивает запас магических сил и бьет быстро, как сам ветер."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "ID Item skill"
-msgstr "Умение - опознание предмета"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "ID Monster skill"
-msgstr "Умение - опознание монстра"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Icarus "
 msgstr "Икар"
 
@@ -5549,14 +5380,6 @@ msgid "Include nearby creatures, trees and decorations in water reflections."
 msgstr "Добавлять в отражения воды ближних существ, деревья и украшения."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Increased Knockback."
-msgstr "Сильнее отбрасывает врага при ударе."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Increased Value."
-msgstr "Стоит в несколько раз дороже обычного предмета."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Increased Weapon speed."
 msgstr "Повышенная скорость оружия."
 
@@ -5635,10 +5458,6 @@ msgstr "Усиливает действие всех заклинаний Дух
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Increases effect of all Water spells."
 msgstr "Усиливает действие всех заклинаний Воды."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Increases rate of Recovery."
-msgstr "Повышает скорость восстановления."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -7159,14 +6978,6 @@ msgid "Preserve the original turning-speed choices."
 msgstr "Оригинальные варианты скорости поворота."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Prevents damage from drowning."
-msgstr "Предотвращает урон от утопления."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Prevents damage from falling."
-msgstr "Предотвращает урон от падения."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Primary Display Driver"
 msgstr "Первичный драйвер дисплея"
 
@@ -8029,10 +7840,6 @@ msgstr "Стенли"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Starting skills"
 msgstr "Начальные умения"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Stealing skill"
-msgstr "Умение - воровство"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Stephan "
@@ -9299,10 +9106,6 @@ msgstr "Не удается получить описание этого уст�
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Unable to write settings file"
 msgstr "Не удалось записать файл настроек"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Unarmed skill"
-msgstr "Умение - рукопашный бой"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Undead Slaying %s"
