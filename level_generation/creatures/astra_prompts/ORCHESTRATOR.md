@@ -1,4 +1,9 @@
-# Lead guide: one character, one Claude session, one Astra worker
+# Lead guide: one character, one worker
+
+> **The worker is a Claude subagent, not Astra, unless the user says otherwise** (user, 2026-12-23). Where this guide says "Astra", read "your
+> Claude subagent"; its contract is [opus_wave/BRIEF.md](../opus_wave/BRIEF.md), its project folder `<model>_opus/`. How to start it: step 3.
+> A lead may run several characters when the user gave it several: one subagent each, at most three that start heavy jobs at once.
+> Codex still makes the pictures (HD masters, paint-over); that is image generation, not the worker.
 
 You are the **lead** of one character model. **Astra** (Codex `gpt-6.3-astra`, xhigh) models, rigs, textures and exports it
 in Blender from scripts. You write its briefs, look at every render at full size, decide what is good enough, run the gates,
@@ -77,7 +82,20 @@ gates, how to work. Write the character part from your own look at sprite and ma
 - One shared texture set with a region mask and ramps per tier from the native palettes; a separate 1K head set.
 - All the characters below stand next to each other in the game. Ask for a line-up with the finished ones in every stage.
 
-### 3. Run Astra, one session for the whole model
+### 3. Run the worker, one for the whole model
+
+**Default: a Claude subagent.** Agent tool, `subagent_type: general-purpose`, `model: opus`, `effort: high` (the user's choice for the December
+wave), in the background. Prompt, with the character filled in:
+
+> You rebuild <character> (`<model>`) alone and end to end. Read first, fully:
+> `/home/pjasicek/github/OpenYAMM/level_generation/creatures/opus_wave/BRIEF.md` (the contract), `ASTRA_TIPS.md` beside it (binding), then your
+> character's brief `<path of the brief>`. Work up to STOP A and end your turn there with a short report. Limits as in the brief: up to 60 Meshy
+> credits, no git add or commit, no other model, install only after the lead's word.
+
+For the next round send the same subagent a message (SendMessage) with one numbered list of faults, and keep it in `opus_wave/lead_messages/<model>.md`.
+STOP A = shape, rig and clips before the UVs are frozen; STOP B = textured candidate in the game before the install.
+
+**Only when the user asks for Astra:** one Codex session for the whole model, as follows.
 
 First round, then resume the same session for each later round. The first log prints the session id: write it into
 `P/README.md`. Run each as **one background Bash command**, so you are told when it ends:

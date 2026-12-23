@@ -1,4 +1,36 @@
-# Opus wave: handoff of the lead, paused 2026-12-22 evening
+# Humanoid rebuild: handoff of the lead
+
+## Start here (2026-12-23, evening)
+
+A new session needs only this section, then the files named under "To continue". Everything below the line is the log of the first wave.
+
+**State.** The wave of 14 characters is finished: rebuilt, reduced, installed, reviewed by the user, committed and pushed. So are the calmer walks of 14
+earlier characters and the casting sparkles. No agent is running. Done and missing: [HUMANOID_LEDGER.md](../HUMANOID_LEDGER.md) (33 done, 86 missing).
+
+**To continue.** The next ones are section B, in the ledger's order: MM7 archer with horned helmet (`mm7_m154`), MM7 vampire (`mm7_m422`), MM8 pirate woman
+(`mm8_m416`), MM7 elven warrior (`mm7_m218`), MM8 mercenary (`mm8_m656`).
+
+1. Read [the lead guide](../astra_prompts/ORCHESTRATOR.md) and [BRIEF.md](BRIEF.md); each character's own brief is linked in the ledger.
+2. **Workers are Claude subagents, not Astra, unless the user says otherwise** (user, 2026-12-23). One per character; the start prompt is in the lead guide, step 3.
+3. Take 3 to 5 characters per session, at most three subagents with heavy jobs at once, and close the session once they are installed and committed: long
+   sessions cost more with every message.
+4. The lead looks at every character at STOP A and STOP B ("How the lead reviews" below) before anything is installed. "Traps" below is worth reading once.
+5. Required now: `claude_shared/gait_gate.py` on every walk and run (sway, head bobbing), sparkles on casting hands (playbook), light far levels from the start
+   ([REDUCTION_BRIEF.md](REDUCTION_BRIEF.md)), and one reused folder for test films, deleted after the install.
+6. After an install: change the State in `../astra_prompts/README.md`, run `../astra_prompts/build_ledger.py` and `cooked_check.py`.
+7. Commit and push only when the user asks; only our own files, `assets_source` first. Other sessions have uncommitted work in the same tree.
+
+**Open for the lead.** The regression cases that 13 project READMEs propose ("For the lead: regression case") are not in
+`game/outdoor/HeadlessOutdoorDiagnostics.cpp` yet; the general binding cases pass.
+
+**Open for the user** (asked, not answered; do nothing without a yes):
+- Delete the old dagger `mm8_m424_dagger.glb`? No `actors.yml` names it any more (checked 2026-12-23).
+- When may the PC be rebooted? The NVIDIA fault below keeps Blender's Vulkan drawing off until then.
+- Delete the stray picture `-background` in the project's main folder?
+
+---
+
+# Log of the first wave ("Opus wave")
 
 **Resumed 2026-12-22 23:55** by the lead session "Opus wave": 13 new agents run, one per character, with the prompt below. The table shows the state at the pause until a row says otherwise. The PC was rebooted
 before that, so the stalled queue and `/dev/shm/pl400-eye.6XUCdcLL` (see "Traps") are gone.
@@ -161,3 +193,5 @@ Hard deadline (user): completely done by 20:00. Reports by 19:15 at the latest, 
 20:00: light group seen by the lead, good, on the gaits page (11 now). mm6_pmn2 = the MM6 Mage; its head JOINT sits 0.4 m above the visible head, so gait_gate reads it wrongly (only its tilt was real). Extra scripts saved as mm7_m426_astra/scripts/gait_calm_light.py and mm6_pmn2_astra/scripts/gait_head_level.py. Open: bounce group (sor1, dru1, cle).
 20:03: bounce group seen by the lead, good: mm6_sor1, mm6_dru1, mm6_cle. All 14 on the gaits page, all pass gait_gate; mm6_mep needs none. gait_calm_local.py (options cloth, cape, follow, tip/--held) saved in mm6_sor1_astra/scripts/. WAITING for the user: take / fix / keep per character; nothing installed. After the yes: backup, install_model.py GLB only, cooked_check.py, val.sh, short game run.
 20:19: user: "these are good, take them repaired ... commit the stuff". All 14 installed (backup work/before_gait_install/), only the marked clips differ, 1,382 entries on 420 models 0 refused, cooked_check 3,402 ok, gait_gate exit 0 on all 14 installed sources. Committed the same evening, not pushed.
+20:35: wave pushed (assets_source c630efb8, main 1438881ad2). User: "you can delete stuff we dont need": 27 GB of test files and exact copies deleted, lists in work/deleted_scratch_20261223.txt and work/deleted_copies_20261223.tsv (each deleted copy with the path where the same file still is). User wanted a ledger: ../HUMANOID_LEDGER.md, written by ../astra_prompts/build_ledger.py (33 done, 86 missing). mm6_pman_v2 had been missed in the shadow merge, now done.
+20:50: user: commit and push the ledger; "start here" section added; "i want the subagent to be claude and not astra, unless I say otherwise": lead guide, job list, open briefs, playbook, route and CLAUDE.md changed.

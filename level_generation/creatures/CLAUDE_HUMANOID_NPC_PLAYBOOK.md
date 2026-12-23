@@ -7,7 +7,8 @@ motion probes; best current template), `mm6_bar1_claude/` (sword, rig-first gate
 Second route, for bodies Meshy models badly (faces, hands, layered garments, hair): a hand-modelled Blender body
 built by Astra from scripts, under Claude as lead, with Meshy painting frozen UVs only:
 [Astra Blender route](CLAUDE_ASTRA_BLENDER_ROUTE.md) (`mm6_pfem_astra/`, user verdict "very good", 2026-12-18).
-Third route, the same hand-modelled body made by Claude agents, with Codex painting over renders instead of Meshy:
+Third route, the same hand-modelled body made by Claude agents, with Codex painting over renders instead of Meshy
+(**prefer it to the second: the worker is a Claude subagent, not Astra, unless the user says otherwise**, user, 2026-12-23):
 [The December wave](#hand-modelled-by-claude-the-december-wave-2026-12-23) at the end.
 
 ## Two choices to make before anything else
@@ -307,7 +308,7 @@ Every arm, wrist, hand and prop fault was measurable before the user saw it. Bef
 
 ## Hand-modelled by Claude: the December wave (2026-12-23)
 
-14 characters rebuilt in `*_opus/` projects (the pirate `mm8_m412_opus/` was the pilot), all installed; the user's verdict is open.
+14 characters rebuilt in `*_opus/` projects (the pirate `mm8_m412_opus/` was the pilot), all installed, reviewed by the user and committed on 2026-12-23.
 Rules of the job: [BRIEF](opus_wave/BRIEF.md). All lessons with their scripts: [ASTRA_TIPS](opus_wave/ASTRA_TIPS.md), section "From the wave";
 read that section before building LODs or painting a face. What held for most of them:
 

@@ -730,7 +730,7 @@ back-face copies.
 textures untouched). Rollback sources: `opus_wave/work/shadow_merge/before/source/` (git-ignored, this disk only). A new export of one of these projects brings the doubles back: run the script on it again.
 Shadow vertices, all levels: `mm6_cle` 16,267 -> 10,772; `mm6_dru1` 17,977 -> 11,209; `mm6_figc` 20,122 -> 11,797; `mm6_fmp` 16,646 -> 11,045; `mm6_gua` 16,418 -> 10,202; `mm6_mep` 16,688 -> 9,022;
 `mm6_nobl` 12,338 -> 9,201; `mm6_pfem` 15,090 -> 10,163; `mm6_pmn2` 12,973 -> 8,248; `mm6_sor1` 17,271 -> 10,753; `mm7_m322` 16,146 -> 9,695; `mm7_m332` 15,349 -> 9,655; `mm7_m342` 18,040 -> 9,513;
-`mm7_m352` 15,797 -> 9,218; `mm7_m362` 15,842 -> 9,763. Already joined before: `mm7_m372`, `mm7_m406`, `mm7_m426`. Not included: `mm6_pman` (installed model is the older, not hand-made one).
+`mm7_m352` 15,797 -> 9,218; `mm7_m362` 15,842 -> 9,763. Already joined before: `mm7_m372`, `mm7_m406`, `mm7_m426`. `mm6_pman_v2` (the hand-made peasant man) followed the same evening: 15,028 -> 9,707.
 
 ## Opus wave: lossless reduction per LOD (started 2026-12-23)
 

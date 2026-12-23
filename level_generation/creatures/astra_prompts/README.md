@@ -1,6 +1,8 @@
-# Prompts: rebuild the MM6–MM8 humanoids with Claude as lead and Astra in Blender
+# Prompts: rebuild the MM6–MM8 humanoids, Claude as lead and a Claude subagent in Blender
 
-One file per character, 115 jobs in all. **One file = one clean Claude session** that leads one Astra (Codex) worker, as was done for the MM6 peasant woman and the New Sorpigal guard. Written 2026-12-18.
+**Worker: a Claude subagent, not Astra, unless the user says otherwise** (user, 2026-12-23). The open briefs say so too; finished ones keep their old text. The folder keeps its name because many files link to it.
+
+One file per character, 115 jobs in all. **One file = one character = one worker** under a Claude lead. Written 2026-12-18.
 
 ## How to use
 
@@ -8,12 +10,11 @@ Open a new Claude session in the repository and type, for example:
 
 > Read level_generation/creatures/astra_prompts/mm6/A01_mm6_fmp.md and do it.
 
-Each prompt allows its session to run Astra, spend up to 60 Meshy credits, and install over the current model (with a backup of the old one). It does not allow commits. Change those lines in the prompt if you want it otherwise.
+Each prompt allows its session to run one Claude subagent, spend up to 60 Meshy credits, and install over the current model (with a backup of the old one). It does not allow commits. Change those lines in the prompt if you want it otherwise.
 
-- **One clean Claude session = one job = one character.** That session drives exactly one Codex (Astra) session from start to finish, and ends when its character is installed. For the next character, open a new session with the next file.
-- No session starts, watches or waits for another character's work. Whether you run one job after another or a few side by side is up to you; the PC's heavy jobs queue through `tools/heavy.sh` either way.
+- **One worker per character.** One session may lead a small group (3 to 5 characters, to keep token costs down) and ends when they are installed and committed. Heavy jobs queue through `tools/heavy.sh`.
 - The MM7 troll has no job of its own: it is the same body as the MM8 troll peasant, so the `mm8_m480` job installs both.
-- **Cost so far:** the peasant woman took nine Astra rounds, about 5.5 hours and 18 million tokens. The guard took five rounds, with rounds 2 to 5 taking 25 to 50 minutes each. Both used 20 Meshy credits.
+- **Cost of the first two (Astra):** the peasant woman took nine Astra rounds, about 5.5 hours and 18 million tokens. The guard took five rounds, with rounds 2 to 5 taking 25 to 50 minutes each. Both used 20 Meshy credits.
 - All of section A is 17 characters, about 340 Meshy credits at that rate. All 115 would be about 2,300.
 
 | File | What |
@@ -33,6 +34,8 @@ Each prompt allows its session to run Astra, spend up to 60 Meshy credits, and i
 | E. Poor fit | 20 | Wings, tails, extra arms or no legs. Human clips do not fit and most look good today. Only if everything is to be redone. |
 
 "Maps" counts the maps where the family is on the random spawn list, "placed" the ones placed by hand. The look was judged from one standing picture at middle distance, not from close-ups or moves. Each session updates the State column of its own row.
+
+**What is done and what is missing, with links to every character's documents: [HUMANOID_LEDGER.md](../HUMANOID_LEDGER.md).** Run `build_ledger.py` after changing a state here.
 
 Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`), New Sorpigal guard (`mm6_gua_astra`), MM6 male peasant (`mm6_pman_astra`).
 
@@ -55,7 +58,7 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 |---|---|---|---:|---:|---|
 | [B01](mm6/B01_mm6_nobl.md) `mm6_nobl` | Swordsman with cape | Good design, weak detail in face and hands; the cape is stiff. | 3 | 13 | installed 2026-12-19 (`mm6_nobl_astra`), waiting for the user's verdict |
 | [B02](mm6/B02_mm6_thf.md) `mm6_thf` | Thief in a hooded cloak | Cloak and hood hide most of him; the body texture is weak. | 3 | 1 | open |
-| [B03](mm6/B03_mm6_arc1.md) `mm6_arc1` | Archer woman | Very thin legs, doll-like outline, flat hair. | 2 | 6 | installed 2026-12-23 (`mm6_arc1_opus`), made by Claude instead of Astra; new head after the user's feedback installed the same day; waiting for the user's verdict |
+| [B03](mm6/B03_mm6_arc1.md) `mm6_arc1` | Archer woman | Very thin legs, doll-like outline, flat hair. | 2 | 6 | installed 2026-12-23 (`mm6_arc1_opus`), made by Claude instead of Astra; new head after the user's feedback installed the same day; reviewed by the user and committed 2026-12-23 |
 | [B04](mm6/B04_mm6_mfp.md) `mm6_mfp` | Cutpurse woman in a sari | Flat tube of a skirt with a stamped pattern. | 2 | 0 | open |
 | [B05](mm6/B05_mm6_mep.md) `mm6_mep` | Follower of Baa with turban and staff | Good identity, thin arms, staff floats beside the hand. | 2 | 0 | installed 2026-12-20 ([mm6_mep_astra](../mm6_mep_astra/README.md)), awaiting user review |
 | [B06](mm6/B06_mm6_bar1.md) `mm6_bar1` | Magyar swordswoman | Bare skin shows the old body: hard shoulders, flat stomach, stiff hair. | 2 | 0 | open |
@@ -76,7 +79,7 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 
 | Prompt | Character | Today | Maps | Placed | State |
 |---|---|---|---:|---:|---|
-| [D01](mm6/D01_mm6_lch.md) `mm6_lch` | Lich | Thin bones in oversized red boots; looks clownish. | 4 | 3 | installed 2026-12-23 (`mm6_lch_opus`), made by Claude instead of Astra, also on the three Xeen liches; waiting for the user's verdict |
+| [D01](mm6/D01_mm6_lch.md) `mm6_lch` | Lich | Thin bones in oversized red boots; looks clownish. | 4 | 3 | installed 2026-12-23 (`mm6_lch_opus`), made by Claude instead of Astra, also on the three Xeen liches; reviewed by the user and committed 2026-12-23 |
 | [D02](mm6/D02_mm6_ogr.md) `mm6_ogr` | Ogre | Good outline, rubbery skin and simple hands. | 3 | 0 | open |
 | [D03](mm6/D03_mm6_gob2.md) `mm6_gob2` | Goblin | Good, rebuilt on 2026-10-10; big ears, hands and feet. | 3 | 2 | open |
 | [D04](mm6/D04_mm6_ske.md) `mm6_ske` | Skeleton with sword | Already good. | 4 | 0 | open |
@@ -117,13 +120,13 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | Prompt | Character | Today | Maps | Placed | State |
 |---|---|---|---:|---:|---|
 | [B01](mm7/B01_mm7_m426.md) `mm7_m426` | Warlock woman | Torn-looking dark patches on the red skirt, hard folds, plain face. | 4 | 9 | installed 2026-12-19 (`mm7_m426_astra`), waiting for the user's verdict |
-| [B02](mm7/B02_mm7_m274.md) `mm7_m274` | Sorcerer with staff | Rich outfit; beard, hair and face are weak. | 4 | 15 | installed 2026-12-23 (`mm7_m274_opus`), made by Claude instead of Astra, new staff `mm7_m274_staff_opus`; waiting for the user's verdict |
-| [B03](mm7/B03_mm7_m312.md) `mm7_m312` | Dwarf woman | Ragged white edges on the apron, simple face. | 0 | 21 | installed 2026-12-23 (`mm7_m312_opus`), made by Claude instead of Astra; new scissors attack, also on the nine Rise of Baa rows; waiting for the user's verdict |
+| [B02](mm7/B02_mm7_m274.md) `mm7_m274` | Sorcerer with staff | Rich outfit; beard, hair and face are weak. | 4 | 15 | installed 2026-12-23 (`mm7_m274_opus`), made by Claude instead of Astra, new staff `mm7_m274_staff_opus`; reviewed by the user and committed 2026-12-23 |
+| [B03](mm7/B03_mm7_m312.md) `mm7_m312` | Dwarf woman | Ragged white edges on the apron, simple face. | 0 | 21 | installed 2026-12-23 (`mm7_m312_opus`), made by Claude instead of Astra; new scissors attack, also on the nine Rise of Baa rows; reviewed by the user and committed 2026-12-23 |
 | [B04](mm7/B04_mm7_m302.md) `mm7_m302` | Dwarf man with cap and beard | Good body, beard like a solid block. | 0 | 9 | open |
-| [B05](mm7/B05_mm7_m442.md) `mm7_m442` | Goblin woman | Stiff pose, ragged white shirt, blocky face. | 0 | 26 | installed 2026-12-23 (`mm7_m442_opus`), made by Claude instead of Astra; new sickle attack, also on the nine Rise of Baa rows; waiting for the user's verdict |
+| [B05](mm7/B05_mm7_m442.md) `mm7_m442` | Goblin woman | Stiff pose, ragged white shirt, blocky face. | 0 | 26 | installed 2026-12-23 (`mm7_m442_opus`), made by Claude instead of Astra; new sickle attack, also on the nine Rise of Baa rows; reviewed by the user and committed 2026-12-23 |
 | [B06](mm7/B06_mm7_7m452.md) `mm7_7m452` | Goblin man | Good outline, simple face and hands. | 0 | 11 | open |
-| [B07](mm7/B07_mm7_m190.md) `mm7_m190` | Dwarven soldier | Good; beard, mail and hands are simple. | 2 | 22 | installed 2026-12-23 (`mm7_m190_opus`), made by Claude instead of Astra; axe unchanged; waiting for the user's verdict |
-| [B08](mm7/B08_mm7_m170.md) `mm7_m170` | Cleric of the Moon | Striking outfit; the hanging banner cloth and the sleeves are stiff. | 3 | 36 | installed 2026-12-23 (`mm7_m170_opus`), made by Claude instead of Astra; also the co-op party cleric; waiting for the user's verdict |
+| [B07](mm7/B07_mm7_m190.md) `mm7_m190` | Dwarven soldier | Good; beard, mail and hands are simple. | 2 | 22 | installed 2026-12-23 (`mm7_m190_opus`), made by Claude instead of Astra; axe unchanged; reviewed by the user and committed 2026-12-23 |
+| [B08](mm7/B08_mm7_m170.md) `mm7_m170` | Cleric of the Moon | Striking outfit; the hanging banner cloth and the sleeves are stiff. | 3 | 36 | installed 2026-12-23 (`mm7_m170_opus`), made by Claude instead of Astra; also the co-op party cleric; reviewed by the user and committed 2026-12-23 |
 | [B09](mm7/B09_mm7_m154.md) `mm7_m154` | Archer with horned helmet | Small flat face, simple tabard. | 4 | 14 | open |
 | [B10](mm7/B10_mm7_m226.md) `mm7_m226` | Bandit | Wide shoulder cape and a blurred lower face. | 3 | 9 | open |
 | [B11](mm7/B11_mm7_m222.md) `mm7_m222` | Soldier woman | Good design; face and hands are simple. | 3 | 0 | open |
@@ -146,7 +149,7 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 
 | Prompt | Character | Today | Maps | Placed | State |
 |---|---|---|---:|---:|---|
-| [D01](mm7/D01_mm7_m246.md) `mm7_m246` | Goblin soldier | 122 placed by hand: you meet him constantly. Very noisy gold and green texture; hard to read. | 2 | 122 | installed 2026-12-23 (`mm7_m246_opus`), made by Claude instead of Astra on the LoMM `ORC` rig clips; waiting for the user's verdict |
+| [D01](mm7/D01_mm7_m246.md) `mm7_m246` | Goblin soldier | 122 placed by hand: you meet him constantly. Very noisy gold and green texture; hard to read. | 2 | 122 | installed 2026-12-23 (`mm7_m246_opus`), made by Claude instead of Astra on the LoMM `ORC` rig clips; reviewed by the user and committed 2026-12-23 |
 | [D02](mm7/D02_mm7_m470.md) `mm7_m470` | Ghoul | Good; laced leather suit, claws. | 6 | 0 | open |
 | [D03](mm7/D03_mm7_m438.md) `mm7_m438` | Zombie holding his own arm | Plain grey body, painted wounds. | 5 | 0 | open |
 | [D04](mm7/D04_mm7_m430.md) `mm7_m430` | Wight | Good: skull, rags, long robe. | 6 | 0 | open |
@@ -176,17 +179,17 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 
 | Prompt | Character | Today | Maps | Placed | State |
 |---|---|---|---:|---:|---|
-| [A01](mm8/A01_mm8_m412.md) `mm8_m412` | Pirate with cutlass and hook | 144 placed by hand and on 7 maps: the human enemy you meet most in MM8. Good design, simple face, bulging shirt. | 7 | 144 | installed 2026-12-22, repaired and installed again 2026-12-23 (`mm8_m412_opus`), made by Claude instead of Astra on the LoMM `BANDIT` rig clips; waiting for the user's verdict |
-| [A02](mm8/A02_mm8_m428.md) `mm8_m428` | Dark elf woman | Flat face, hard folds and triangles on the skirt. | 1 | 51 | installed 2026-12-23 (`mm8_m428_opus`), made by Claude instead of Astra; waiting for the user's look |
-| [A03](mm8/A03_mm8_m424.md) `mm8_m424` | Dark elf man | Blocky face and hands, arms stick out. | 1 | 34 | installed 2026-12-23 (`mm8_m424_opus`), made by Claude instead of Astra, new dagger `mm8_m424_dagger_opus`; waiting for the user's verdict |
-| [A04](mm8/A04_mm8_m620.md) `mm8_m620` | Ragged human | Rough, dark, noisy vest; thin arms. | 1 | 16 | installed 2026-12-23 (`mm8_m620_opus`), waiting for the user's look |
+| [A01](mm8/A01_mm8_m412.md) `mm8_m412` | Pirate with cutlass and hook | 144 placed by hand and on 7 maps: the human enemy you meet most in MM8. Good design, simple face, bulging shirt. | 7 | 144 | installed 2026-12-22, repaired and installed again 2026-12-23 (`mm8_m412_opus`), made by Claude instead of Astra on the LoMM `BANDIT` rig clips; reviewed by the user and committed 2026-12-23 |
+| [A02](mm8/A02_mm8_m428.md) `mm8_m428` | Dark elf woman | Flat face, hard folds and triangles on the skirt. | 1 | 51 | installed 2026-12-23 (`mm8_m428_opus`), made by Claude instead of Astra; reviewed by the user and committed 2026-12-23 |
+| [A03](mm8/A03_mm8_m424.md) `mm8_m424` | Dark elf man | Blocky face and hands, arms stick out. | 1 | 34 | installed 2026-12-23 (`mm8_m424_opus`), made by Claude instead of Astra, new dagger `mm8_m424_dagger_opus`; reviewed by the user and committed 2026-12-23 |
+| [A04](mm8/A04_mm8_m620.md) `mm8_m620` | Ragged human | Rough, dark, noisy vest; thin arms. | 1 | 16 | installed 2026-12-23 (`mm8_m620_opus`); reviewed by the user and committed 2026-12-23 |
 
 ### MM8 B. Good candidates
 
 | Prompt | Character | Today | Maps | Placed | State |
 |---|---|---|---:|---:|---|
 | [B01](mm8/B01_mm8_m432.md) `mm8_m432` | Dark elf warrior | Good armour; plain face, very dark body. | 1 | 20 | open |
-| [B02](mm8/B02_mm8_m464.md) `mm8_m464` | Vampire townswoman | Smooth doll body; the embroidery looks smeared. | 0 | 19 | installed 2026-12-23 (`mm8_m464_opus`), made by Claude instead of Astra; own attack clip, hair per tier; waiting for the user's look |
+| [B02](mm8/B02_mm8_m464.md) `mm8_m464` | Vampire townswoman | Smooth doll body; the embroidery looks smeared. | 0 | 19 | installed 2026-12-23 (`mm8_m464_opus`), made by Claude instead of Astra; own attack clip, hair per tier; reviewed by the user and committed 2026-12-23 |
 | [B03](mm8/B03_mm8_m460.md) `mm8_m460` | Cleric of the Sun with staff | Good; flat face, stiff robe. | 1 | 18 | open |
 | [B04](mm8/B04_mm8_m472.md) `mm8_m472` | Necromancer woman | Striking green-on-black robe; plain face and hands. | 2 | 14 | open |
 | [B05](mm8/B05_mm8_m416.md) `mm8_m416` | Pirate woman with crossbow | Good outline; wide stiff pose, plain face. | 4 | 11 | open |
@@ -205,7 +208,7 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 
 | Prompt | Character | Today | Maps | Placed | State |
 |---|---|---|---:|---:|---|
-| [D01](mm8/D01_mm8_lizardman_peasant.md) `mm8_lizardman_peasant` | Lizardman villager | 51 placed by hand in the first town: the first people you see in MM8. Simple body, rough cloth edges. | 0 | 51 | installed 2026-12-23 (`mm8_lizardman_peasant_opus`), waiting for the user's look |
+| [D01](mm8/D01_mm8_lizardman_peasant.md) `mm8_lizardman_peasant` | Lizardman villager | 51 placed by hand in the first town: the first people you see in MM8. Simple body, rough cloth edges. | 0 | 51 | installed 2026-12-23 (`mm8_lizardman_peasant_opus`); reviewed by the user and committed 2026-12-23 |
 | [D02](mm8/D02_mm8_m404.md) `mm8_m404` | Lizardman warrior | Reworked recently (`mm8_m404_rework_codex`). | 1 | 8 | open |
 | [D03](mm8/D03_mm8_m480.md) `mm8_m480` | Troll peasant | Good. 28 placed by hand. | 0 | 28 | open |
 | [D04](mm8/D04_mm8_m488.md) `mm8_m488` | Minotaur villager | Flat kilt, smooth plastic body. | 0 | 10 | open |

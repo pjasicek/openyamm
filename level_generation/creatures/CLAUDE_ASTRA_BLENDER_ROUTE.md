@@ -1,5 +1,7 @@
 # Astra Blender route: a hand-modelled humanoid driven by a lead (Claude)
 
+> **Who models:** a Claude subagent by default; Astra only when the user asks for it (user, 2026-12-23). Gates and lessons below hold for both. Start: [lead guide](astra_prompts/ORCHESTRATOR.md), step 3.
+
 The second humanoid route, beside the [humanoid NPC playbook](CLAUDE_HUMANOID_NPC_PLAYBOOK.md)'s default (Meshy
 Smart Topology body plus a source-frame rig). Here an agent **models the body in Blender from scripts**: geometry,
 rig, weights and clip fitting. Meshy only paints it, on frozen UVs. Claude is the lead: it writes the briefs, looks at
