@@ -938,6 +938,14 @@ std::optional<MawEnchantRange> artifactHitRange(const MawRules &rules, const Cha
     return range;
 }
 
+// The fixed elemental rolls of a weapon's item_effects row; none when its artifact row scales them (`on_hit`).
+const std::vector<ItemElementalDamage> &fixedElementalDamage(const MawRules &rules, const ItemDefinition &weapon)
+{
+    static const std::vector<ItemElementalDamage> None;
+    const MawArtifact *pArtifact = rules.itemData().artifact(weapon.itemId);
+    return pArtifact != nullptr && !pArtifact->onHitType.empty() ? None : weapon.contentEffect.elementalDamage;
+}
+
 // The spells MAW rolls itself (spellPowers in zzMaw-Spells.lua, dice in the ruleset's spells.txt), and the Arcane
 // school's damaging spells (docs/plans/ARCANE_IMPLEMENTATION.md). Mass Distortion takes a share of the target's HP
 // instead and keeps the engine's handling.
@@ -1780,7 +1788,7 @@ MawAttackDelay mawCharacterAttackDelay(
                 isTwoHanded(*pItem)));
             // A Minotaur's two-handed axe or halberd in the off hand pays no skill speed (S:482).
             const bool offHandTwoHandedAxe = handIndex == 0 && isTwoHanded(*pItem)
-                && (canonicalSkillName(pItem->skillGroup) == "Axe" || mawIsHalberd(pItem->itemId));
+                && (canonicalSkillName(pItem->skillGroup) == "Axe" || mawIsHalberd(*pItem));
 
             // Swiftness (41, 59): +0.3 for a two-hander, +0.15 for each one-handed weapon (S:464, 495-497).
             if (isSwift(*pRuntime))
@@ -2199,8 +2207,7 @@ void MawCombatRules::resolveCharacterAttack(
             attack.rulesElementalDamage.fire +=
                 int(weaponFireAuraDamage(m_rules, character, weapon, true, context.partyCount) * enchantCrit());
 
-            // World artifacts can give fixed elemental rolls in item_effects alongside MAW's scaled on-hit effects.
-            for (const ItemElementalDamage &element : weapon.pItem->contentEffect.elementalDamage)
+            for (const ItemElementalDamage &element : fixedElementalDamage(m_rules, *weapon.pItem))
             {
                 attack.rulesLateDamage[size_t(artifactHitType(element.element))] +=
                     std::uniform_int_distribution<int>(element.minimum, element.maximum)(*context.pRng);
@@ -2453,7 +2460,7 @@ MawPowerReport mawPowerReport(
         {
             damage += weaponFireAuraDamage(rules, character, weapon, true, partyCount);
 
-            for (const ItemElementalDamage &element : weapon.pItem->contentEffect.elementalDamage)
+            for (const ItemElementalDamage &element : fixedElementalDamage(rules, *weapon.pItem))
             {
                 damage += (element.minimum + element.maximum) / 2.0;
             }
@@ -3626,7 +3633,7 @@ void MawCombatRules::updateArtifacts(Party &party, IGameplayWorldRuntime &world)
         // The Lich class alone, not the Death Knights' Lich King (artifactDrain ExemptClass, ITM-A8).
         if (canonicalClassName(className) != "Lich")
         {
-            party.adjustMemberHealth(index, -3 * mawWornItemCount(wearer, {1317}));
+            party.adjustMemberHealth(index, -3 * mawWornDrainingArtifacts(m_rules, wearer));
         }
 
         // Each worn HP regeneration special (37, 44, 50, 54) gives about 1 % of full HP, each SP one (38, 47, 55) 1 %

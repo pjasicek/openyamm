@@ -326,6 +326,15 @@ TEST_CASE("MAW halberds are wielded with Spear or Axe, whichever is higher (MAW 
     fighter.skills["Spear"].level = 5;
     CHECK_EQ(items.weaponSkill(fighter, halberd), "Spear");
 
+    // A world's halberd is one by its content flag (Xeen's Tidebreaker, the ruleset's items_halberds_patch.txt).
+    ItemDefinition worldHalberd = halberd;
+    worldHalberd.itemId = 12818;
+    Character axeman = member("Knight", 10);
+    axeman.skills["Axe"] = {"Axe", 4, SkillMastery::Normal};
+    CHECK_EQ(items.weaponSkill(axeman, worldHalberd), "Spear");
+    worldHalberd.contentFlags = {"World:xeen", "Halberd"};
+    CHECK_EQ(items.weaponSkill(axeman, worldHalberd), "Axe");
+
     // A Minotaur holds a halberd in one hand as a two-handed axe, in the off hand from Master Axe.
     Character minotaur = member("Minotaur", 10, 3);
     minotaur.skills["Axe"] = {"Axe", 10, SkillMastery::Expert};

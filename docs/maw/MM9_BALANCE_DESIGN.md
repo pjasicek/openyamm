@@ -234,6 +234,8 @@ Proposal:
 
   Open for the user: level-scaled budgets for MM9's artifacts later (as Hesper's have), so that they stay level with
   MAW's own past about level 100; the set weapons' popup says "Artifact level", as every artifact row's does.
+  In the same pass: MM9's halberds (10061-10065, 10191, 10192) are two-handed but take Spear only; MAW's, Xeen's and
+  Hesper's take Spear or Axe through the content flag `Halberd` (`mawIsHalberd`, XEEN_SUPPORT.md section 6).
 
 - **Natives**: the map table's encounter pictures do not always match what MM9's scenes place (Inventa Storca lists
   Zombies and has none, its liches unlisted), so `balance.yml` names a map's natives where they differ (six maps), and

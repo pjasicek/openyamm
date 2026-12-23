@@ -299,6 +299,20 @@ tables:
     table: data_tables/new_game_continents.yml
     mode: replace
     path: worlds/xeen/new_game_continents.yml
+  # The worlds' own halberds, two-handed and wielded with Spear or Axe as MM6-MM8's are (content/items_patch.txt;
+  # Xeen's file is written by tools/maw/xeen_balance.py).
+  - world: xeen
+    table: data_tables/items.txt
+    mode: override
+    path: worlds/xeen/items_halberds_patch.txt
+    keyColumn: 0
+    headerRow: 1
+  - world: hesper
+    table: data_tables/items.txt
+    mode: override
+    path: worlds/hesper/items_halberds_patch.txt
+    keyColumn: 0
+    headerRow: 1
   # Xeen's Seers (docs/maw/XEEN_SUPPORT.md section 7): the skill reset (10010, 10011) and Dimensional Maps (10040)
   # on Zephyra, Castle Burlock's Court Magician (X4, npc 4312), and Madame Oorla in Castleview (D1, npc 4921), in
   # their free topic slots 2-4 (Global_maw.lua's DimensionMapsSlots names slot 4).

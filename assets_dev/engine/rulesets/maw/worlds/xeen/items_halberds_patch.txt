@@ -1,0 +1,25 @@
+key	column	value
+12818	Equip Stat	Weapon2
+12818	content_flags	Unique|NoRandom|NoShop|World:xeen|Halberd
+12819	Equip Stat	Weapon2
+12819	content_flags	Unique|NoRandom|NoShop|World:xeen|Halberd
+12821	Equip Stat	Weapon2
+12821	content_flags	Unique|NoRandom|NoShop|World:xeen|Halberd
+12822	Equip Stat	Weapon2
+12822	content_flags	Unique|NoRandom|NoShop|World:xeen|Halberd
+12850	Equip Stat	Weapon2
+12850	content_flags	World:xeen|Halberd
+12851	Equip Stat	Weapon2
+12851	content_flags	World:xeen|Halberd
+12852	Equip Stat	Weapon2
+12852	content_flags	World:xeen|Halberd
+12853	Equip Stat	Weapon2
+12853	content_flags	World:xeen|Halberd
+12870	Equip Stat	Weapon2
+12870	content_flags	World:xeen|Halberd
+12871	Equip Stat	Weapon2
+12871	content_flags	World:xeen|Halberd
+12872	Equip Stat	Weapon2
+12872	content_flags	World:xeen|Halberd
+12873	Equip Stat	Weapon2
+12873	content_flags	World:xeen|Halberd

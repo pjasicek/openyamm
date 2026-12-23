@@ -174,6 +174,39 @@ void migrateBlazenRescueRosterUnlock(Party &party)
         + " restored_qbit=" + std::to_string(BlazenStormlanceRosterUnlockQBit));
 }
 
+// Xeen's halberds and Hesper's Ion Pike were one-or-two-handed spears under MAW until 2026-12-23. A save may hold one in
+// an off hand the rules now keep it from, or a two-handed one beside a shield or weapon: what the off hand holds goes to
+// the packs. A grip the rules allow (a Master Lizardfolk's, a Minotaur's) stays.
+void migrateWorldHalberdGrips(Party &party)
+{
+    const ItemTable *pItemTable = party.itemTable();
+
+    if (pItemTable == nullptr)
+    {
+        return;
+    }
+
+    for (size_t index = 0; index < party.members().size(); ++index)
+    {
+        const Character &member = party.members()[index];
+        const ItemRules &rules = party.rules().items;
+        const ItemDefinition *pMainHand = pItemTable->get(member.equipment.mainHand);
+        const ItemDefinition *pOffHand = pItemTable->get(member.equipment.offHand);
+        const bool offHandBarred = pOffHand != nullptr && pOffHand->hasContentFlag("Halberd")
+            && !rules.wield(member, *pOffHand).offHand;
+        const bool bothHandsNeeded = pMainHand != nullptr && pMainHand->hasContentFlag("Halberd")
+            && rules.wield(member, *pMainHand).twoHanded;
+        InventoryItem item;
+
+        if ((offHandBarred || bothHandsNeeded)
+            && party.takeEquippedItemFromMember(index, EquipmentSlot::OffHand, item)
+            && !party.tryGrantInventoryItemStartingAt(index, item))
+        {
+            party.waitingGivenItems().push_back(item);
+        }
+    }
+}
+
 void synchronizeGameplayActiveMemberToReadyMember(
     GameplayScreenRuntime &screenRuntime,
     const GameplayScreenState &screenState,
@@ -4021,6 +4054,11 @@ void GameSession::restoreFromSaveData(const GameSaveData &saveData)
     if (m_partyState && saveData.sourceSaveVersion < SaveVersionFormationsEverywhere)
     {
         m_partyState->arrangeDefaultFormationByHealth();
+    }
+
+    if (m_partyState)
+    {
+        migrateWorldHalberdGrips(*m_partyState);
     }
 
     // Saves from before the random streams get their root seed when first loaded.

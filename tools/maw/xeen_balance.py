@@ -9,7 +9,8 @@ This tool
     (tools/maw/xeen_pack_reserve.py) was placed against the installed scene; and that `story_empty` names exactly
     the dungeons whose own load events hide every hostile monster once their quest bits are set (MAW offers no
     reset of those: it would bring nothing back);
-  - writes beside it item_bases.yml (MAW bases of Xeen's gear and artifact weapons)
+  - writes beside it item_bases.yml (MAW bases of Xeen's gear, budgets of its artifacts), items_halberds_patch.txt
+    (its halberds, two-handed under MAW)
     and new_game_continents.yml (Xeen's new-game card with MAW's four new class lines, which
     ruleset.yml puts in place of the world's own card);
   - with --draft FILE writes the suggested bands and madness levels for every map from Xeen's acts (the curve below),
@@ -39,6 +40,7 @@ WORLD = ROOT / "assets_dev/worlds/xeen"
 BALANCE = MAW / "worlds/xeen/balance.yml"
 ITEM_BASES = MAW / "worlds/xeen/item_bases.yml"
 CONTINENTS = MAW / "worlds/xeen/new_game_continents.yml"
+HALBERDS = MAW / "worlds/xeen/items_halberds_patch.txt"
 PROMOTIONS = MAW / "data/promotions.yml"
 QBITS = (110000, 119999)
 # MAW's four new class lines (Seraphim, Death Knight, Shaman, Elementalist: content/character_selection.yml).
@@ -350,7 +352,163 @@ def read_items(path):
     return {int(row[0]): dict(zip(header, row)) for row in rows[header_index + 1:] if row and row[0].strip().isdigit()}
 
 
-def item_bases_text(version):
+# item_effects columns by the name MAW's artifact budgets use.
+BUDGET_STATS = {"might": "Might", "intellect": "Intellect", "personality": "Personality", "endurance": "Endurance",
+                "accuracy": "Accuracy", "speed": "Speed", "luck": "Luck", "max_health": "HP", "max_sp": "SP",
+                "armor_class": "ArmorClass"}
+BUDGET_RESISTANCES = {f"{kind}_resistance": f"{kind.capitalize()}Resistance"
+                      for kind in ("fire", "air", "water", "earth", "mind", "body")}
+# Effects outside the budget: regeneration (0.2 % a second, as MAW's own artifacts), a hit point drain (as Ethric's
+# Staff's) and the share of physical damage taken act; Energy resistance does not, for MAW resists Energy with the
+# weakest of the six resistances.
+FIXED_EFFECTS = {"health_regen_per_second", "spell_regen_per_second", "energy_resistance",
+                 "physical_damage_taken_pct"}
+# Flags the engine gives the wearer under MAW too; HalfMissileDamage never acts there (MAW recomputes every hit), as
+# on MAW's own artifacts.
+FIXED_FLAG = re.compile(r"\w+Immunity|WaterWalking|FeatherFalling|HalfMissileDamage")
+WORN_SLOTS = ("Armor", "Shield", "Helm", "Belt", "Cloak", "Gauntlets", "Boots", "Ring", "Amulet")
+SLOT_MULTIPLIER = {"Missile": 1.25, "Helm": 1.25, "Gauntlets": 1.25, "Boots": 1.25, "Armor": 1.5, "Ring": 0.75}
+
+
+def read_effects():
+    with open(WORLD / "data_tables/item_effects.txt", encoding="utf-8") as file:
+        rows = [row for row in csv.reader(file, delimiter="\t") if row]
+    header = next(row for row in rows if row[0] == "item_id")
+    return {int(row[0]): {name: value for name, value in zip(header[2:], row[2:]) if value}
+            for row in rows if row[0].isdigit()}
+
+
+def artifact_budget(rules, item_id, slot, material, effect):
+    """An artifact's stats and skills as shares of its budget, in proportion to its printed bonuses (the content mods'
+    rule, ContentModMaw.cpp), and what it does on a hit."""
+    weights, errors = {}, []
+    printed = {column: float(value) for column, value in effect.items()
+               if column not in ("skill_bonuses", "effect_flags", "elemental_damage")}
+    for column, value in printed.items():
+        if column in BUDGET_STATS:
+            weights["stats", BUDGET_STATS[column]] = value
+        elif column in BUDGET_RESISTANCES:
+            weights["stats", BUDGET_RESISTANCES[column]] = value
+        elif column == "spirit_resistance":
+            # MAW resists Spirit with Mind (COMBAT_SPEC.md), so Spirit counts where the item gives no Mind of its own.
+            if "mind_resistance" not in printed:
+                weights["stats", "MindResistance"] = value
+        elif column not in FIXED_EFFECTS | {"weapon_damage", "recovery_reduction_ticks"}:
+            errors.append(f"artifact {item_id}: MAW has no rule for its {column}")
+    for entry in filter(None, effect.get("skill_bonuses", "").split("|")):
+        name, points = entry.split(":")
+        weights["skills", name] = float(points) * rules["skill_point_weight"]
+
+    # A wide spread of resistances is cheap, as on MAW's own (Glomenmail, Ring of Planes, Lady's Escort).
+    resistances = [key for key, value in weights.items() if key[1].endswith("Resistance") and value > 0]
+    price = dict.fromkeys(weights, 1.0)
+    if len(resistances) >= 3:
+        price.update(dict.fromkeys(resistances, 0.5))
+    gain = sum(value * price[key] for key, value in weights.items() if value > 0)
+    loss = -sum(value for value in weights.values() if value < 0)
+    if gain <= 0:
+        return {}, [f"artifact {item_id} has no bonus to scale"]
+    unit = (rules["budget"][material] - rules["extra_units"].get(item_id, 0)) / gain
+    loss_unit = min(unit, rules["drawback_cap"] / loss) if loss else 0
+
+    row = {}
+    for (kind, name), value in weights.items():
+        # MawItemRules halves a ring's resistances when it reads them (Ring of Planes is written double too).
+        halved = 2 if slot == "Ring" and name.endswith("Resistance") else 1
+        row.setdefault(kind, {})[name] = round(value * (unit if value > 0 else loss_unit) * halved, 2)
+    hit, versus, schools = None, {}, []
+    if "elemental_damage" in effect:
+        element, low, high = re.fullmatch(r"(\w+):(\d+)-(\d+)", effect["elemental_damage"]).groups()
+        # 10-20 is MAW's usual share, 1; 20-40 its stronger ones', 1.2.
+        hit = [element, round(min(1.2, 0.8 + (int(low) + int(high)) / 150), 2)]
+    for flag in filter(None, effect.get("effect_flags", "").split("|")):
+        if flag.startswith("HalfLearnedSkill"):
+            schools.append(flag.removeprefix("HalfLearnedSkill"))
+        elif flag.startswith("Slaying"):
+            versus[flag.removeprefix("Slaying")] = 2
+        elif flag == "PoisonWeaponDamage":
+            hit = ["Poison", 0.8]
+        elif not FIXED_FLAG.fullmatch(flag):
+            errors.append(f"artifact {item_id}: MAW has no rule for its flag {flag}")
+    if versus and hit is None:
+        hit = ["Physical", 0.8]
+    if hit:
+        row["on_hit"] = {"kind": hit[0], "damage": hit[1], **({"versus": versus} if versus else {})}
+    if schools:
+        row["spell_bonus"] = schools
+    if "recovery_reduction_ticks" in printed:
+        row["attack_delay"] = 0.9
+    return row, errors
+
+
+def flow(value):
+    """A row's value in items.yml's flow style."""
+    if isinstance(value, dict):
+        return "{" + ", ".join(f"{key}: {flow(entry)}" for key, entry in value.items()) + "}"
+    if isinstance(value, list):
+        return "[" + ", ".join(flow(entry) for entry in value) + "]"
+    return str(value).lower() if isinstance(value, bool) else f"{value:g}" if isinstance(value, float) else str(value)
+
+
+def artifact_rows(balance, source, items, ordinary, gear):
+    """Every worn or wielded artifact and relic as a MAW artifact. MAW gives a weapon damage and a piece of armour its
+    class only from a base or an artifact row."""
+    rules = balance["items"]["artifacts"]
+    effects = read_effects()
+    peers = {spec["id"]: spec["like"] for spec in source["artifacts"].values()}
+    lines, errors = [], []
+    for item_id, item in sorted(items.items()):
+        slot, material = item["Equip Stat"], item["material"]
+        if item_id in ordinary or slot not in (*WEAPONS, *WORN_SLOTS):
+            continue
+        if material not in rules["budget"]:
+            if slot in WEAPONS:
+                errors.append(f"Xeen weapon {item_id} {item['Name']} has no MAW damage row")
+            continue
+        row = {"drop": 0}
+        if slot in WEAPONS:
+            like = peers.get(item_id)
+            rolled = re.fullmatch(r"([1-9]\d*)[dD][1-9]\d*", item["Mod1"])
+            if not rolled or (like not in gear["bases"] and like not in gear["artifacts"]):
+                errors.append(f"Xeen weapon {item_id} {item['Name']} has no MAW damage dice or peer")
+                continue
+            # A halberd's equip stat is Weapon1or2 outside MAW, so the hands are its MAW peer's.
+            two_handed = bool(gear["bases"][like][2]) if like in gear["bases"] \
+                else gear["artifacts"][like]["two_handed"]
+            row.update(base="weapon", slot_mult=2 if two_handed else SLOT_MULTIPLIER.get(slot, 1),
+                       two_handed=two_handed, dice=int(rolled[1]))
+        else:
+            armour_class = int(item["Mod1"] or 0) + int(item["Mod2"] or 0)
+            # A hat (a helm without Mod2) reads its enchantments 1.5 times stronger.
+            hat = 1.5 if slot == "Helm" and not int(item["Mod2"] or 0) else 1
+            row.update(base="armor" if armour_class else "flat", slot_mult=SLOT_MULTIPLIER.get(slot, 1) * hat)
+            if armour_class:
+                row.update(printed_ac=armour_class, reference_ac=armour_class)
+        if row["base"] != "flat":
+            row["strength"] = rules["strength"][material]
+        budget, budget_errors = artifact_budget(rules, item_id, slot, material, effects.get(item_id, {}))
+        errors += budget_errors
+        row.update(budget)
+        lines.append(f"  {item_id}: {flow(row)}  # {item['Name']}, {material}")
+    return lines, errors
+
+
+def halberds_text(source, items):
+    """MAW's halberds are two-handed and take Spear or Axe; elsewhere they are Weapon1or2 spears (content/
+    items_patch.txt makes MM6-MM8's two-handed). The same for Xeen's pieces whose like-item is one of those."""
+    with open(MAW / "content/items_patch.txt", encoding="utf-8") as file:
+        halberds = {int(row[0]) for row in csv.reader(file, delimiter="\t")
+                    if len(row) > 2 and row[1:3] == ["Equip Stat", "Weapon2"]}
+    lines = ["key\tcolumn\tvalue"]
+    specs = {**(source.get("weapons") or {}), **(source.get("accessories") or {}), **source["artifacts"]}.values()
+    for spec in sorted(specs, key=lambda entry: entry["id"]):
+        if spec["like"] in halberds:
+            flags = items[spec["id"]]["content_flags"]
+            lines += [f"{spec['id']}\tEquip Stat\tWeapon2", f"{spec['id']}\tcontent_flags\t{flags}|Halberd"]
+    return "\n".join(lines) + "\n"
+
+
+def item_bases_text(balance):
     """The gem gear's bases (it wears artifacts' pictures, U-1), by MM9's rule for its own gear
     (MM9_BALANCE_DESIGN.md section 5): the rung of its Xeen tier (RUNG_BY_TIER), its own dice, two-handed as it is
     equipped, armour MAW's mean AC of its slot at that rung (between rungs on the line through the neighbours) with the
@@ -375,6 +533,7 @@ def item_bases_text(version):
         upper = min(r for r in rungs if r > rung)
         return round(mean[lower] + (mean[upper] - mean[lower]) * (rung - lower) / (upper - lower))
 
+    version = balance.get("version")
     lines = [f"# Generated by tools/maw/xeen_balance.py from balance.yml (version {version}); do not edit.",
              "# MAW base items of Xeen's ordinary gear: [rung, dice, two-handed, AC, reference AC, strength].",
              "bases:"]
@@ -416,28 +575,11 @@ def item_bases_text(version):
         lines.append(f"  {item_id}: [{', '.join(f'{value:g}' for value in base)}]  # {spec['name']}; MAW base of "
                      f"{like} {engine[like]['Name']}")
 
-    # MAW skips a weapon entirely without a base or artifact row. Halberds take two hands for damage even when
-    # their equip stat is Weapon1or2, so take handedness from the same MAW peer as the ordinary glaives.
     ordinary = set(GEM_GEAR) | {spec["id"] for spec in armour.values()}
-    peers = {spec["id"]: spec["like"] for spec in source["artifacts"].values()}
-    lines += ["# Top-rung weapons at the party's level, with their own effects and no random drops.", "artifacts:"]
-    for item_id, item in sorted(items.items()):
-        if item["Equip Stat"] not in WEAPONS or item_id in ordinary:
-            continue
-        like = peers.get(item_id)
-        rolled = re.fullmatch(r"([1-9]\d*)[dD][1-9]\d*", item["Mod1"])
-        if not rolled or item["material"] not in ("Artifact", "Relic"):
-            errors.append(f"Xeen weapon {item_id} {item['Name']} has no MAW damage row")
-            continue
-        if like in bases:
-            two_handed = bool(bases[like][2])
-        elif like in gear["artifacts"]:
-            two_handed = gear["artifacts"][like]["two_handed"]
-        else:
-            errors.append(f"Xeen weapon {item_id} {item['Name']} has no MAW peer for {like}")
-            continue
-        lines.append(f"  {item_id}: {{drop: 0, base: weapon, dice: {rolled[1]}, "
-                     f"two_handed: {str(two_handed).lower()}, own_effects: true}}  # {item['Name']}")
+    artifact_lines, artifact_errors = artifact_rows(balance, source, items, ordinary, gear)
+    errors += artifact_errors
+    lines += ["# Artifacts and relics at the party's level (balance.yml `items.artifacts`), never dropped at random.",
+              "artifacts:"] + artifact_lines
     return "\n".join(lines) + "\n", errors
 
 
@@ -561,11 +703,13 @@ def main():
 
     balance = yaml.safe_load(BALANCE.read_text())
     errors = check(balance, world_maps, monsters)
-    bases, base_errors = item_bases_text(balance.get("version"))
+    bases, base_errors = item_bases_text(balance)
     errors += base_errors
     if errors:
         fail(errors)
-    derived = {ITEM_BASES: bases, CONTINENTS: continents_text()}
+    halberds = halberds_text(yaml.safe_load((WORLD / "source/items.yml").read_text()),
+                             read_items(WORLD / "data_tables/items.txt"))
+    derived = {ITEM_BASES: bases, HALBERDS: halberds, CONTINENTS: continents_text()}
     stale = [path for path, text in derived.items() if not path.exists() or path.read_text() != text]
     if args.check:
         if stale:

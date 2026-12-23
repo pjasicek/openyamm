@@ -621,6 +621,15 @@ std::vector<std::string> artifactPowerLines(
         lines.push_back(Engine::tr("Permanent Feather Fall for the party"));
     }
 
+    // What a world's artifact gives outside MAW's budgets (Xeen's Dominion). Its Energy resistance is not named: MAW
+    // resists Energy with the weakest of the six resistances.
+    if (const int percent = itemDefinition.contentEffect.physicalDamageTakenPercent; percent != 0)
+    {
+        const std::string amount = (percent > 0 ? "+" : "") + std::to_string(percent) + "%";
+        lines.push_back(Engine::tr(
+            "{stat} {amount}", {{"stat", Engine::tr("Physical damage taken")}, {"amount", amount}}));
+    }
+
     // Poison and disease are one word each to the player.
     struct Immunity
     {
@@ -726,10 +735,11 @@ int mawWornItemCount(const Character &character, std::initializer_list<uint32_t>
     return count;
 }
 
-bool mawIsHalberd(uint32_t itemId)
+bool mawIsHalberd(const ItemDefinition &itemDefinition)
 {
     static constexpr std::array<uint32_t, 12> Halberds = {46, 47, 48, 49, 50, 507, 838, 839, 840, 1638, 1639, 1640};
-    return std::find(Halberds.begin(), Halberds.end(), itemId) != Halberds.end();
+    return std::find(Halberds.begin(), Halberds.end(), itemDefinition.itemId) != Halberds.end()
+        || itemDefinition.hasContentFlag("Halberd");
 }
 
 std::string mawWeaponSkill(const Character &character, const ItemDefinition &itemDefinition)
@@ -743,7 +753,7 @@ std::string mawWeaponSkill(const Character &character, const ItemDefinition &ite
         return pBlaster != nullptr ? pBlaster->skill : skill;
     }
 
-    if (skill != "Spear" || !mawIsHalberd(itemDefinition.itemId))
+    if (skill != "Spear" || !mawIsHalberd(itemDefinition))
     {
         return skill;
     }
@@ -767,6 +777,48 @@ bool mawRegenerationArtifact(uint32_t itemId, bool spellPoints)
                        : std::find(HealthArtifacts.begin(), HealthArtifacts.end(), itemId) != HealthArtifacts.end();
 }
 
+namespace
+{
+// A world's artifact that regenerates by its own effect row (MM9's Green Man, Xeen's Silverbough) counts as MAW's
+// regeneration artifacts do, the flat rate being dropped as MAW drops every item's (applyStandardItemEffects).
+bool itemRegenerates(const ItemDefinition &itemDefinition, bool spellPoints)
+{
+    const ItemContentEffect &effect = itemDefinition.contentEffect;
+    return mawRegenerationArtifact(itemDefinition.itemId, spellPoints)
+        || (spellPoints ? effect.spellRegenPerSecond : effect.healthRegenPerSecond) > 0.0f;
+}
+
+// Ethric's Staff, and a world's artifact that drains its wearer by its own effect row (Xeen's Marrow).
+bool itemDrainsHealth(const ItemDefinition &itemDefinition)
+{
+    return itemDefinition.itemId == 1317 || itemDefinition.contentEffect.healthRegenPerSecond < 0.0f;
+}
+}
+
+int mawWornDrainingArtifacts(const MawRules &rules, const Character &character)
+{
+    const ItemTable *pItemTable = rules.itemTable();
+
+    if (pItemTable == nullptr)
+    {
+        return mawWornItemCount(character, {1317});
+    }
+
+    int count = 0;
+
+    for (const EquippedSlot &slot : equippedSlots(character))
+    {
+        const ItemDefinition *pItem = slot.itemId != 0 ? pItemTable->get(slot.itemId) : nullptr;
+
+        if (pItem != nullptr && !slot.pState->broken && itemDrainsHealth(*pItem))
+        {
+            ++count;
+        }
+    }
+
+    return count;
+}
+
 int mawWornRegenerationArtifacts(const MawRules &rules, const Character &character, bool spellPoints)
 {
     const ItemTable *pItemTable = rules.itemTable();
@@ -779,15 +831,9 @@ int mawWornRegenerationArtifacts(const MawRules &rules, const Character &charact
             continue;
         }
 
-        // MM9's artifacts keep their fixed effects under MAW (MM9_BALANCE_DESIGN.md): one that regenerates (the Green
-        // Man, items.txt effect profile) counts as MAW's regeneration artifacts do, the flat rate being dropped as
-        // MAW drops every item's (applyStandardItemEffects).
         const ItemDefinition *pItem = pItemTable != nullptr ? pItemTable->get(slot.itemId) : nullptr;
-        const float ownRegeneration = pItem == nullptr ? 0.0f
-            : spellPoints ? pItem->contentEffect.spellRegenPerSecond
-                          : pItem->contentEffect.healthRegenPerSecond;
 
-        if (mawRegenerationArtifact(slot.itemId, spellPoints) || ownRegeneration > 0.0f)
+        if (pItem != nullptr ? itemRegenerates(*pItem, spellPoints) : mawRegenerationArtifact(slot.itemId, spellPoints))
         {
             ++count;
         }
@@ -2085,7 +2131,7 @@ ItemWield MawItemRules::wield(const Character &character, const ItemDefinition &
         wield.twoHanded = false;
         wield.offHand = false;
     }
-    else if ((skill == "Axe" || mawIsHalberd(itemDefinition.itemId))
+    else if ((skill == "Axe" || mawIsHalberd(itemDefinition))
         && (character.raceId == Dwarf || character.raceId == Minotaur))
     {
         if (!wield.twoHanded)
@@ -2654,14 +2700,19 @@ std::vector<ItemInspectLine> MawItemRules::inspectLines(
             lines.push_back({power, 0x96c8ff});
         }
 
-        if (mawRegenerationArtifact(itemDefinition.itemId, false))
+        if (itemRegenerates(itemDefinition, false))
         {
             lines.push_back({Engine::tr("Regenerates Hit Points"), 0x96c8ff});
         }
 
-        if (mawRegenerationArtifact(itemDefinition.itemId, true))
+        if (itemRegenerates(itemDefinition, true))
         {
             lines.push_back({Engine::tr("Regenerates Spell Points"), 0x96c8ff});
+        }
+
+        if (itemDrainsHealth(itemDefinition))
+        {
+            lines.push_back({Engine::tr("Drains Hit Points"), 0xff3232});
         }
 
         if (pArtifact->attackDelayMultiplier < 1)

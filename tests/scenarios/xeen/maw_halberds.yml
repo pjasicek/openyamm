@@ -1,0 +1,45 @@
+# Xeen's halberds under MAW (Discord, 2026-12-22: "This weapon is not a Halberd. It is count as a Spear, because my
+# Sorcerer can wear it in the left hand on Expert"). MAW's halberds are two-handed and take Spear or Axe; Tidebreaker,
+# three more artifacts, the glaives and the naginatas stayed one-or-two-handed spears with two-handed damage. The
+# ruleset's worlds/xeen/items_halberds_patch.txt makes them halberds; Standard keeps them as they were.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/xeen/maw_halberds.yml --scenario-no-color
+id: xeen.maw_halberds
+title: "Xeen under MAW: Tidebreaker and the glaives are two-handed halberds for Spear or Axe"
+world: xeen
+mode: faithful
+tags: [xeen, maw, items, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_x1.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          # A Lizardfolk holds a spear in each hand from Expert Spear, a halberd in one hand only from Master.
+          - {name: Ssarn, class: Sorcerer, level: 38, race_id: 11, portrait_id: 79,
+             skills: [{name: Spear, level: 10, mastery: 2}], equipment: {}}
+          # Axe alone wields a halberd.
+          - {name: Brokk, class: Knight, level: 38, race_id: 0,
+             skills: [{name: Axe, level: 10, mastery: 2}], equipment: {}}
+  # A true spear, Xeen's Elder Spear, goes in the off hand.
+  - grant_item: {item_id: 12504, member_index: 0}
+  - grant_item: {item_id: 42, member_index: 0}
+  - equip_item: {item_id: 42, member_index: 0, slot: main_hand, paperdoll: true}
+  - equip_item: {item_id: 12504, member_index: 0, slot: off_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 42, member_index: 0, slot: main_hand}, {item_id: 12504, member_index: 0, slot: off_hand}]
+  # Tidebreaker needs both hands: refused while both hold something.
+  - grant_item: {item_id: 12818, member_index: 0}
+  - equip_item: {item_id: 12818, member_index: 0, slot: off_hand, paperdoll: true, expect: refused}
+  # The Knight has no Spear skill: the Axe skill wields Tidebreaker and the Kalindran Glaive, not the Elder Spear.
+  - grant_item: {item_id: 12818, member_index: 1}
+  - equip_item: {item_id: 12818, member_index: 1, slot: off_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 12818, member_index: 1, slot: main_hand}, {item_id: 0, member_index: 1, slot: off_hand}]
+  - grant_item: {item_id: 12853, member_index: 1}
+  - equip_item: {item_id: 12853, member_index: 1, slot: main_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 12853, member_index: 1, slot: main_hand}]
+  - grant_item: {item_id: 12504, member_index: 1}
+  - equip_item: {item_id: 12504, member_index: 1, slot: main_hand, paperdoll: true, expect: refused}

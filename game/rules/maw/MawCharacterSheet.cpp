@@ -244,7 +244,7 @@ CharacterCombatRows mawCombatRows(
 
     for (const HeldWeapon &weapon : weapons)
     {
-        const bool halberd = mawIsHalberd(weapon.pDefinition->itemId);
+        const bool halberd = mawIsHalberd(*weapon.pDefinition);
 
         if (!weapon.bow && (canonicalSkillName(weapon.pDefinition->skillGroup) == "Axe" || halberd))
         {

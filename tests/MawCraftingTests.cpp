@@ -16,6 +16,7 @@
 #include "game/tables/HouseTable.h"
 #include "game/tables/ItemTable.h"
 #include "game/tables/MergedBaseTables.h"
+#include "tests/PartySpellTestHarness.h"
 #include "tests/RegressionGameData.h"
 
 #include <algorithm>
@@ -23,6 +24,7 @@
 #include <cmath>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <memory>
 #include <random>
 #include <sstream>
@@ -307,14 +309,15 @@ TEST_CASE("MM9's artifact, relic and set weapons have MAW damage and keep their 
     CHECK(damageOf(WoodenSword, 1).has_value());
 }
 
-TEST_CASE("Xeen artifact weapons roll MAW damage and Tidebreaker adds its own Water damage")
+TEST_CASE("Xeen artifacts take MAW budgets a step above MM6-MM8's and scale with the party")
 {
     const ItemTable &items = itemTableWithWorldItems();
     MawRules rules(RulesetOptions{}, MawMapLevels{}, itemDataWithWorldBases());
     for (const ItemDefinition &item : items.entries())
     {
+        // The four carried relics of the party (equip stat Misc) are not worn.
         if (item.packageId != "xeen" || (item.rarity != ItemRarity::Artifact && item.rarity != ItemRarity::Relic)
-            || (!item.equipStat.starts_with("Weapon") && item.equipStat != "Missile"))
+            || item.equipStat == "Misc")
         {
             continue;
         }
@@ -322,24 +325,97 @@ TEST_CASE("Xeen artifact weapons roll MAW damage and Tidebreaker adds its own Wa
         CAPTURE(item.itemId);
         const MawArtifact *pArtifact = rules.itemData().artifact(item.itemId);
         REQUIRE(pArtifact != nullptr);
-        CHECK(pArtifact->ownEffects);
+        CHECK_FALSE(pArtifact->ownEffects);
         CHECK_EQ(pArtifact->dropWeight, 0);
+        double gains = 0;
+
+        for (const auto &[name, share] : pArtifact->stats)
+        {
+            gains += std::max(share, 0.0);
+        }
+
+        for (const auto &[name, share] : pArtifact->skills)
+        {
+            gains += std::max(share, 0.0);
+        }
+
+        // Dominion pays for its cut of physical damage and Malice for its spell points; wide resistances are cheap, as
+        // Odin's; a ring's are written double.
+        constexpr uint32_t Dominion = 12555;
+        constexpr uint32_t Malice = 12810;
+        constexpr uint32_t LastFlower = 12510;
+        constexpr uint32_t Equinox = 12801;
+        constexpr uint32_t Overlord = 12807;
+        CHECK_GE(gains, item.itemId == Dominion ? 1.25 : item.itemId == Malice ? 2.45 : 3.1);
+        CHECK((item.itemId != Dominion || gains <= 1.35));
+        const bool doubled = item.itemId == Equinox || item.itemId == Overlord || item.itemId == LastFlower;
+        CHECK_LE(gains, doubled ? 6.7 : 3.35);
+
+        if (!item.equipStat.starts_with("Weapon") && item.equipStat != "Missile")
+        {
+            // Without a row MAW counts no armour class for the piece at all.
+            const int printed = std::atoi(item.mod1.c_str()) + std::atoi(item.mod2.c_str());
+            CHECK_GE(rules.itemRules().armorClass(item, {}, 1).value_or(0), printed);
+            continue;
+        }
+
         const std::optional<MawWeaponDamage> damage = rules.itemRules().weaponDamage(item, {}, 1);
         REQUIRE(damage);
         CHECK_GT(damage->maximum, damage->minimum);
     }
 
     REQUIRE(items.get(12818) != nullptr);
+    rules.state().continentLevels[0] = 38;
     Character knight;
     knight.className = "Knight";
     knight.equipment.mainHand = 12818;
     knight.skills["Spear"] = {"Spear", 5, SkillMastery::Expert};
     rules.itemRules().applyEquippedEnchantEffects(*items.get(12818), {}, nullptr, nullptr, knight, knight);
-    CHECK_EQ(knight.magicalBonuses.might, 25);
+    // One unit at level 38 is 13.13 points, twice that on a two-handed weapon: 0.93 of it is Might, 1.48 Water.
+    CHECK_EQ(knight.magicalBonuses.might, 24);
+    CHECK_EQ(knight.magicalBonuses.resistances.water, 39);
+    CHECK_EQ(knight.magicalBonuses.armorClass, 0);
     const CharacterCombatRows rows = mawCombatRows(rules, knight, items, {38, 13, 13});
     CHECK_GT(rows.meleeMinimumDamage, 7);
     CHECK_GT(rows.meleeMaximumDamage, rows.meleeMinimumDamage);
 
+    // Last Flower of Summer resists as much as its three sister rings strengthen; Marrow drains its wearer.
+    Character warden;
+    rules.itemRules().applyEquippedEnchantEffects(*items.get(12510), {}, nullptr, nullptr, warden, warden);
+    CHECK_GE(warden.magicalBonuses.resistances.fire, 30);
+    warden.equipment.ring1 = 12813;
+    rules.setItemTable(&items);
+    CHECK_EQ(mawWornDrainingArtifacts(rules, warden), 1);
+    CHECK_EQ(mawWornDrainingArtifacts(rules, knight), 0);
+
+    // The five-minute tick takes 3 hit points, as Ethric's Staff's.
+    warden.className = "Knight";
+    warden.level = 30;
+    warden.health = 50;
+    warden.maxHealth = 1000;
+    PartySeed seed;
+    seed.members = {warden};
+    Party party;
+    party.seed(seed);
+    party.setItemTable(&items);
+    party.setRules(&rules.gameRules());
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    const int before = party.member(0)->health;
+    rules.gameRules().combat.updateCombat(party, world, 0.016f);
+    CHECK_EQ(party.member(0)->health, before);
+    world.advanceGameMinutes(5);
+    rules.gameRules().combat.updateCombat(party, world, 0.016f);
+    CHECK_EQ(party.member(0)->health, before - 3);
+
+    // Worn armour counts, and only through its row: MAW takes no armour class from the item table.
+    Character paladin;
+    paladin.equipment.armor = 12529;
+    CHECK_GE(mawArmorBreakdown(rules, paladin, items).pieces, 75 * 1.05 - 1);
+    const MawRules withoutXeen(RulesetOptions{}, MawMapLevels{}, installedItemData());
+    CHECK_EQ(mawArmorBreakdown(withoutXeen, paladin, items).pieces, 0);
+
+    // Its Water damage is MAW's on-hit damage alone, not the row's printed 10-20 too, and grows with the party.
     std::mt19937 rng(44);
     ActorRulesetFacts target;
     target.level = 1;
@@ -350,25 +426,36 @@ TEST_CASE("Xeen artifact weapons roll MAW damage and Tidebreaker adds its own Wa
     context.minimumDamage = rows.meleeMinimumDamage;
     context.maximumDamage = rows.meleeMaximumDamage;
     context.pRng = &rng;
-    int low = 21;
-    int high = 0;
-    for (int i = 0; i < 128; ++i)
+    const auto waterRange = [&](double partyLevel)
     {
-        CharacterAttackResult attack;
-        attack.mode = CharacterAttackMode::Melee;
-        attack.canAttack = true;
-        attack.attackBonus = rows.meleeAttack;
-        rules.gameRules().combat.resolveCharacterAttack(attack, context);
-        if (attack.hit)
+        rules.state().continentLevels[0] = partyLevel;
+        std::pair<int, int> range(std::numeric_limits<int>::max(), 0);
+
+        for (int i = 0; i < 128; ++i)
         {
-            const int water = attack.rulesLateDamage[size_t(CombatDamageType::Water)];
-            low = std::min(low, water);
-            high = std::max(high, water);
+            CharacterAttackResult attack;
+            attack.mode = CharacterAttackMode::Melee;
+            attack.canAttack = true;
+            attack.attackBonus = rows.meleeAttack;
+            rules.gameRules().combat.resolveCharacterAttack(attack, context);
+
+            if (attack.hit)
+            {
+                const int water = attack.rulesLateDamage[size_t(CombatDamageType::Water)];
+                range = {std::min(range.first, water), std::max(range.second, water)};
+            }
         }
-    }
-    CHECK_GE(low, 10);
-    CHECK_LE(high, 20);
-    CHECK_LT(low, high);
+
+        return range;
+    };
+    const std::pair<int, int> early = waterRange(5);
+    const std::pair<int, int> middle = waterRange(38);
+    const std::pair<int, int> late = waterRange(100);
+    MESSAGE("Tidebreaker's Water damage at 5, 38, 100: " << early.first << "-" << early.second << ", "
+        << middle.first << "-" << middle.second << ", " << late.first << "-" << late.second);
+    CHECK_LT(early.first, 10);
+    CHECK_LT(early.second, middle.second);
+    CHECK_LT(middle.second, late.first);
 }
 
 TEST_CASE("the Emerald of Power stays on the map's world and never steps down (DECISIONS H-100)")

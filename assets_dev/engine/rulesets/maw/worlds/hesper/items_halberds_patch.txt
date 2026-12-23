@@ -1,0 +1,3 @@
+key	column	value
+11205	Equip Stat	Weapon2
+11205	content_flags	EnergyBlade|World:hesper|Halberd

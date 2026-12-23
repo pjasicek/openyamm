@@ -1,0 +1,22 @@
+# Hesper's Ion Pike is a halberd under MAW (worlds/hesper/items_halberds_patch.txt): two-handed, for Spear or Axe.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/hesper/maw_ion_pike.yml --scenario-no-color
+id: hesper.maw_ion_pike
+title: "Hesper under MAW: the Ion Pike is a two-handed halberd for the Axe skill"
+world: hesper
+mode: faithful
+tags: [hesper, maw, items]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Brokk, class: Knight, level: 38, race_id: 0,
+             skills: [{name: Axe, level: 10, mastery: 2}], equipment: {}}
+  - grant_item: {item_id: 11205, member_index: 0}
+  - equip_item: {item_id: 11205, member_index: 0, slot: off_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 11205, member_index: 0, slot: main_hand},
+        {item_id: 0, member_index: 0, slot: off_hand}]

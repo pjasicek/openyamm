@@ -15,7 +15,8 @@ As MM9: every Xeen number MAW uses lives in one hand-edited file,
 `assets_dev/engine/rulesets/maw/worlds/xeen/balance.yml` (read by `MawMapLevels::loadWorldBalance` whenever the world
 is mounted, exactly as MM9's). `tools/maw/xeen_balance.py` checks it and writes what is derived:
 
-- `item_bases.yml` beside it (`MawItemData::loadWorldBases`), Xeen's ordinary gear and artifact weapons (section 6);
+- `item_bases.yml` beside it (`MawItemData::loadWorldBases`), Xeen's ordinary gear and its artifacts' budgets (section 6);
+- `items_halberds_patch.txt` beside it: Xeen's halberds, two-handed under MAW (section 6);
 - `new_game_continents.yml` beside it: Xeen's new-game card with MAW's four new class lines (section 8);
 - `--draft FILE`: the suggested band and madness level of every map from Xeen's acts (section 2);
 - `--review FILE`: the testers' table (act, Standard party and monster levels, band, madness, natives, placed
@@ -238,9 +239,33 @@ as a fifth world, Supreme from any four"; scenario `tests/scenarios/xeen/maw_new
   `[5.375, 3, 1, 0, 0, 1.1]`, `[6, 0, 0, 59, 60, 1.15]` (`GEM_GEAR` in `xeen_balance.py`, `item_bases.yml`).
 - **The armour ladder** (Xeen U-20, 2026-12-01; 12600-12699): each piece has the slot, skill and AC of its `like`
   engine item and takes that item's MAW base unchanged (`xeen_balance.py` reads `source/items.yml` `armour`).
-- **Artifacts and relics** keep their values and fixed effects, including elemental damage on hit. Weapon damage
-  scales at MAW's top rung with party level, using the Xeen dice count and the MAW handedness of the `like` item.
-  These weapons never enter MAW's random artifact pool. The Slayer Sword stays value 0 and NoDrop.
+- **Artifacts and relics** (the user, 2026-12-23: as strong as MM6-MM8's, at most slightly stronger): all 53 worn ones
+  are MAW artifacts at the party's level, with a budget split over their printed bonuses in proportion, the rule content
+  mods' artifacts follow (`ContentModMaw.cpp`). The numbers are `items.artifacts` in `balance.yml`.
+  - MM6-MM8's consensus: 3 units of gains; on-hit damage (share about 1), spell schools, regeneration and immunities
+    come on top; drawbacks about 1.1 units. Xeen's take 3.15 (Artifact) or 3.3 (Relic), weapon damage and armour class x1.05
+    or x1.1, and at most 1.5 units of drawbacks.
+  - Printed elemental damage is MAW's on-hit damage (10-20 is share 1, 20-40 is 1.2) in place of the fixed roll; slaying
+    is x2 of it against the kind; half-skill bonuses are spell schools; Whisper is Swift, Malice poisons.
+  - Three or more resistances weigh half (Equinox, Overlord), as on Glomenmail and Odin. A ring's are written double
+    (Last Flower of Summer), as Ring of Planes', since MAW halves them when read. Spirit resistance counts as Mind,
+    which MAW resists Spirit with, on an item without a Mind value of its own; beside one it is dropped
+    (Paradox, Overlord, Tranquility).
+  - `extra_units` are paid from the budget: 2 for Dominion's fixed 25 % cut of physical damage
+    (the user, 2026-12-23), 0.8 for Malice, whose budget is all spell points and they grow faster than the rest
+    (at level 100 it gives 157, Guinevere 160).
+  - Marrow drains hit points as Ethric's Staff does (`mawWornDrainingArtifacts`). Energy resistance (Dominion, Galvanus)
+    never acts under MAW, which resists Energy with the weakest of the six; nor does Overlord's half missile damage, as
+    on MAW's own artifacts.
+  - At low and middle levels most bonuses are below the old fixed ones, as MM6-MM8's artifacts are at those levels:
+    [before and after](XEEN_ARTIFACTS_20261223.md).
+  - Until then (v5) weapon bonuses were fixed, and the worn pieces had no row, so MAW gave them no armour class.
+  - They never enter MAW's random artifact pool. The Slayer Sword stays value 0 and NoDrop.
+- **Halberds**: pieces whose `like` is an MM6-MM8 halberd (Tidebreaker, Silverbough, Scorpion, Tranquility, the glaives
+  and the naginatas) are two-handed under MAW and take Spear or Axe: `items_halberds_patch.txt`, written by the tool,
+  sets their equip stat and the content flag `Halberd` (`mawIsHalberd`). Hesper's Ion Pike has the same, by hand.
+  A save made before with one in an off hand the rules now bar, or a two-handed one beside a shield, is corrected as it
+  loads: the off hand's item goes to the packs (`migrateWorldHalberdGrips`, `GameSession.cpp`).
 - **Shops**: Xeen's houses are MM6-MM8 house types (`house_data` rows 4001+), so MAW's shop rules apply as on MM6-MM8;
   `MawItemRules::shopRerollCost` now knows Xeen's houses (continent 6, the Xeen bank). **Loot**: Xeen rolls its own pool
   plus MM6-MM8's (D-80); MAW's loot rules apply unchanged.

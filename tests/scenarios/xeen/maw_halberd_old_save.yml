@@ -1,0 +1,43 @@
+# A save from before Xeen's halberds were two-handed under MAW (2026-12-23) may hold Tidebreaker in an off hand that the
+# rules now bar: loading puts it in the packs (GameSession's migrateWorldHalberdGrips). A Lizardfolk below Master stands
+# for the old save, the grip taken at Master and the mastery then lowered; one still at Master keeps the grip, and so
+# does a plain spear at Expert.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/xeen/maw_halberd_old_save.yml --scenario-no-color
+id: xeen.maw_halberd_old_save
+title: "Xeen under MAW: an old save's barred off-hand halberd goes to the packs, a Master's stays"
+world: xeen
+mode: faithful
+tags: [xeen, maw, items, save, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_x1.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ssarn, class: Knight, level: 60, race_id: 11, portrait_id: 79,
+             skills: [{name: Spear, level: 10, mastery: 3}], equipment: {}}
+          - {name: Keth, class: Knight, level: 60, race_id: 11, portrait_id: 79,
+             skills: [{name: Spear, level: 10, mastery: 3}], equipment: {}}
+          - {name: Issa, class: Knight, level: 60, race_id: 11, portrait_id: 79,
+             skills: [{name: Spear, level: 10, mastery: 2}], equipment: {}}
+  - grant_item: {item_id: 42, member_index: 0, equip: main_hand}
+  - grant_item: {item_id: 12818, member_index: 0, equip: off_hand}
+  - grant_item: {item_id: 42, member_index: 1, equip: main_hand}
+  - grant_item: {item_id: 12818, member_index: 1, equip: off_hand}
+  - grant_item: {item_id: 42, member_index: 2, equip: main_hand}
+  - grant_item: {item_id: 12504, member_index: 2, equip: off_hand}
+  - console: {line: "skill set Spear 10 E"}
+  - assert:
+      equipped_item: [{item_id: 12818, member_index: 0, slot: off_hand}]
+  - save_game: {name: maw_halberd_old_save}
+  - load_game: {name: maw_halberd_old_save}
+  - assert:
+      equipped_item: [{item_id: 42, member_index: 0, slot: main_hand}, {item_id: 0, member_index: 0, slot: off_hand},
+        {item_id: 42, member_index: 1, slot: main_hand}, {item_id: 12818, member_index: 1, slot: off_hand},
+        {item_id: 42, member_index: 2, slot: main_hand}, {item_id: 12504, member_index: 2, slot: off_hand}]
+  # In the packs: it can be taken in both hands once they are free.
+  - equip_item: {item_id: 12818, member_index: 0, slot: off_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 12818, member_index: 0, slot: main_hand}, {item_id: 0, member_index: 0, slot: off_hand}]

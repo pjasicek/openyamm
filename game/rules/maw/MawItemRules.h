@@ -30,10 +30,13 @@ int mawWornItemCount(const Character &character, std::initializer_list<uint32_t>
 // among them.
 bool mawRegenerationArtifact(uint32_t itemId, bool spellPoints);
 int mawWornRegenerationArtifacts(const MawRules &rules, const Character &character, bool spellPoints);
+// How many worn artifacts drain hit points: Ethric's Staff and Xeen's Marrow.
+int mawWornDrainingArtifacts(const MawRules &rules, const Character &character);
 // The product of the attack delay multipliers of the artifacts the character wears (x0.9 each, GetAttackDelay).
 double mawArtifactAttackDelayMultiplier(const MawRules &rules, const Character &character);
 // MAW's halberds (halberdItems, IT:1410): two-handed spears that count as two-handed axes too.
-bool mawIsHalberd(uint32_t itemId);
+// A world's halberds carry the content flag "Halberd", from the ruleset's patch of the world's items.
+bool mawIsHalberd(const ItemDefinition &itemDefinition);
 // The skill the character wields the weapon with: a halberd takes Axe when Axe is the higher skill (level, then
 // mastery), else Spear; every other weapon its own skill (GetWeaponSkillFor, IT:4446-4456, MAW 8967ae88).
 std::string mawWeaponSkill(const Character &character, const ItemDefinition &itemDefinition);
