@@ -1,0 +1,5 @@
+"""orphans.py: which textures of the old goblin (work/before_install) no cooked model of its world names any more, and whether every texture of the new one is there."""
+import re, struct; from pathlib import Path
+P = Path(__file__).resolve().parents[1]; R = P.parents[2]; D = R / 'assets_dev/worlds/mm7/models'; old = {f.name for f in (P / 'work/before_install/assets_dev/worlds/mm7/models/textures').iterdir()}
+def names(g): b = g.read_bytes(); return set(re.findall(r'[0-9a-f]{32}\.oytex', b[20:20 + struct.unpack_from('<I', b, 12)[0]].decode()))
+use = {t for g in D.glob('*.glb') for t in names(g)}; new = names(D / 'mm7_m246.glb') | names(D / 'mm7_m246_sword.glb'); print('old', len(old), 'still used', len(old & use), 'orphans', len(old - use), 'elsewhere used', sum(t in p.read_bytes().decode('latin1') for t in old - use for p in R.glob('assets_dev/**/models/*.glb') if p.parent != D)); print('new textures', len(new), 'missing', [t for t in new if not (D / 'textures' / t).exists()]); print(*sorted(old - use), sep='\n')

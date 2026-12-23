@@ -1,0 +1,2 @@
+D=$(dirname $0); source $D/env.sh; bash $D/c_fz.sh; { B rig_mesh.py | grep "RIG\|rror\|line"; cd $P; OPENBLAS_NUM_THREADS=4 python3 $D/mail_weights.py; } > $P/work/logs/fzrig.log 2>&1; bash $D/c_only.sh Standing,Running,Sprint,Death
+python3 $D/stretch.py Running Sprint Hit Attack > $P/work/logs/str.log 2>&1; bash $D/c_view.sh ../work/tmp/r_run zoom=1.5,1.1,.75 Running:front:0,.07,.13,.2,.27,.33,.4,.47 Running:left:0,.07,.13,.2,.27,.33,.4,.47 Sprint:front:0,.07,.13,.17,.23,.27,.33,.37 Sprint:left:0,.07,.13,.17,.23,.27,.33,.37

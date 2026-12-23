@@ -1,0 +1,5 @@
+"""Skin statistics of the waxy-skin gate on the real skin texels (targets: body sd >= 14, head sd >= 20, head fine detail >= 4.5; normal tilt >= 1.5 / 1.8)."""
+from tex import *; from PIL import Image; from scipy import ndimage as N
+for s, st, k in (('Body', 'm190', 2), ('Head', 'm190_head', 1)):
+    c = np.load(P / f'work/paint/cls_{s}.npz')['cls'] == 'skin'; l = np.asarray(Image.open(P / f'work/maps/{st}_basecolor.png').convert('RGB'), 'f8') @ LUM; m = N.binary_erosion(c, iterations=4); f = m.astype(float); b = N.gaussian_filter(l * f, 3) / np.maximum(N.gaussian_filter(f, 3), 1e-3); n = np.asarray(Image.open(P / f'work/maps/{st}_normal.png').convert('RGB'), 'f8') / 127.5 - 1; mn = m; t = np.degrees(np.arctan2(np.hypot(n[..., 0], n[..., 1]), n[..., 2]))[mn]
+    raw = N.gaussian_filter(n[..., :2] * mn[..., None], (4, 4, 0)) / np.maximum(N.gaussian_filter(mn.astype(float), 4), 1e-3)[..., None]; print(s, 'skin luma sd %.1f' % l[m].std(), 'fine detail %.2f' % np.abs(l - b)[m].mean(), 'normal: tilt %.1f deg, fine %.2f (x100)' % (t.mean(), 100 * np.abs(n[..., :2] - raw)[mn].mean()))

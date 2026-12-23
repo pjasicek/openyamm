@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# codex_paint.sh <sheet>: one picture sheet painted over (references_paint/CODEX_BRIEF.md); state in work/logs/codex_<sheet>.*
+export TMPDIR=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m246_opus/work/tmp
+R=/home/pjasicek/github/OpenYAMM; P=$R/level_generation/creatures/mm7_m246_opus; s=$1; I=(-i "$P/work/paint/in_$s.png")
+case $s in face) I+=(-i "$P/references_head/00_front.png");; head) I+=(-i "$P/references_paint/face.png" -i "$P/references_head/01_three_quarter.png" -i "$P/references_head/02_profile.png");; helmet|plume|locks) I+=(-i "$P/references_head/01_three_quarter.png" -i "$P/references_head/02_profile.png");; sword) I+=(-i "$P/references_hd/broadsword.png");; *) I+=(-i "$P/references_hd/00_three_quarter.png" -i "$P/references_hd/02_back.png");; esac
+exec "$R/level_generation/creatures/claude_shared/codex_slot.sh" timeout 1500 codex exec "Follow the brief in level_generation/creatures/mm7_m246_opus/references_paint/CODEX_BRIEF.md exactly, sheet '$s' only. The first attached image is its render, the others are style references. ${NOTE:-} Produce one image with your built-in image generation tool and save it as level_generation/creatures/mm7_m246_opus/references_paint/$s.png. Touch nothing else in the repository." \
+  -c model_reasoning_effort=medium -C "$R" -s workspace-write --add-dir ~/.codex/generated_images -o "$P/work/logs/codex_$s.md" "${I[@]}" < /dev/null > "$P/work/logs/codex_$s.log" 2>&1

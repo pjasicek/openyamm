@@ -1,0 +1,106 @@
+rig: lomm/TROGLODYTE
+verdict: A
+summary: "Deeply bent, big-headed lizard with jaw, tail and four working claws per hand; all clips are strong in the trunk. Every clip is a copy of mm9/TROGLODYTE, so take the MM9 rig, which also has two backward gaits and a slower stand."
+body: "hunched frog-headed lizard, 1.21 m, trunk horizontal, digitigrade-looking bent legs, 58 joints, full fingers (24 joints), jaw (Box06), four tail joints (Box01 to Box04), hand sockets on the fingers"
+base_for:
+  - "hunched tailed creature with a large head and clawed hands, unarmed or with a thrown weapon"
+candidates:
+  - "mm7_m418 Troglodyte: whole set. The same body shape, and its known faults today are exactly what this rig has: working claws, a jaw that opens, an animated tail"
+  - "rob_troglodyte (Rise of Baa 730-732): already on the MM9 rig, nothing to add"
+  - "mm8_m612 Gog (small, clawed, tail; upright): hattack1, hattack2 and taunt as sources for the arms and jaw only"
+not_for:
+  - "upright bodies: hips lie behind the feet and the trunk is horizontal, a retarget to a straight spine loses the poses"
+  - "minotaurs, ogres and MM8 lizardmen, who all stand upright; for lizardmen take lomm/LIZARDWARRIOR or mm9/LIZARDORC"
+same_as_mm9: "all 15 clips are copies of mm9/TROGLODYTE (at most 0.5 degrees on every joint); stand is the same motion at twice the speed. MM9 only renames three joints (Bip02 Pelvis, Spine1, Head to Bip01) and adds backpedal and backpedalRun. LoMM adds nothing"
+clips:
+  - clip: hattack1
+    role: attack_melee
+    grade: A
+    motion: "right claw, out to the right and up over the head while the jaw opens, then down in front to the right knee and past the hip; hips push 0.3 m forward; feet planted; contact 0.35 s"
+    use: "main claw blow, with a bite"
+    fix: ""
+  - clip: hattack2
+    role: attack_melee
+    grade: A
+    motion: "left claw, wide back-swing out to his left with open jaw, then down across to the right foot, the body drops into a crouch; feet planted; contact 0.45 s"
+    use: "second, heavier claw blow"
+    fix: "claw tips scrape 7 cm under the floor at 0.57 s; the last pose is 10 degrees off the stand"
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "right hand goes out to the right and up behind the head, throws overarm and ends low between the feet in a deep crouch; release 0.40 s; exact stand at both ends"
+    use: "overarm throw of a spear or stone"
+    fix: ""
+  - clip: taunt
+    role: taunt
+    grade: A
+    motion: "crouches, then rears up with spread arms and roars at the sky with the jaw wide open, sinks back; 1.6 s"
+    use: "roar on sighting the party"
+    fix: ""
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "hips drop back, head and chest are thrown up and to his right, arms trail behind, jaw opens; 1.5 s"
+    use: "hard hit"
+    fix: "the tail goes 7 cm through the floor at 0.27 s"
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "right arm flies up and the chest turns to his left, then he collapses into a deep crouch with both hands near the floor and rises; 1.5 s"
+    use: "very hard hit, stagger"
+    fix: ""
+  - clip: die1
+    role: dying
+    grade: A
+    motion: "jumps up and back with the arms out, lands on his back with the legs kicking, comes to rest belly up; 1.4 s"
+    use: "backward death of a light beast"
+    fix: "both hands end 16 cm under the floor: bend the wrists or raise the arms in the last 0.2 s"
+  - clip: die2
+    role: dying
+    grade: B
+    motion: "legs give way behind him, falls forward on his belly, legs and tail swing up and fall; 1.3 s"
+    use: "forward death"
+    fix: "hands and toes up to 11 cm under the floor, also in the last pose"
+  - clip: walk
+    role: walking
+    grade: A
+    motion: "long low steps, head and trunk nod up and down 12 cm, arms swing with bent wrists, tail follows; 1.41 m per 1.33 s cycle"
+    use: "stalking walk of a hunched beast"
+    fix: "seam of 14 degrees is one missing frame: append the first pose 1/30 s after the end; toes 4 cm under the floor"
+  - clip: run
+    role: run
+    grade: B
+    motion: "galumphing run, body drops to a crouch and springs up once per cycle (head moves 38 cm), both arms reach forward together; 1.57 m per 0.8 s cycle"
+    use: "charge of a hunched beast"
+    fix: "short stride for its speed; seam 8 degrees"
+  - clip: stand
+    role: standing
+    grade: B
+    motion: "bent-over stand, arms hanging out, very small breath; the feet and tail do not move"
+    use: "idle"
+    fix: "play at half speed (as MM9 does) and add tail movement"
+  - clip: aware
+    role: fidget
+    grade: A
+    motion: "lowers the head, spreads the elbows and pushes the claws out, holds, returns"
+    use: "threatening low pose"
+    fix: ""
+  - clip: search
+    role: fidget
+    grade: A
+    motion: "raises the head and chest to sniff the air, turns the snout a little to his right, sinks back"
+    use: "scenting the party"
+    fix: ""
+  - clip: fidget1
+    role: fidget
+    grade: A
+    motion: "leans to his right and scratches the chest under the jaw with the left claw"
+    use: "idle scratch"
+    fix: ""
+  - clip: fidget2
+    role: fidget
+    grade: A
+    motion: "turns head and trunk far to his right, then far to his left, weight goes over with it; 3 s"
+    use: "look around"
+    fix: ""
+seen: "all clips at 35 degrees, 8 frames; attacks, hits, deaths, walk, run and taunt at 90 degrees, 12 frames; stand, walk and attacks from the front; idles large at 20 degrees; every joint compared with MM9 after undoing the renames"

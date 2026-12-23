@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# codex_repaint.sh chest|arm|shoulder|shin|cloth|face|hair|hand|boot : paint the renders of one set (references_repaint/CODEX_BRIEF.md) in a shared Codex slot
+R=/home/pjasicek/github/OpenYAMM; P=$R/level_generation/creatures/mm8_m620_opus; s=$1; I=(); V="front left back right"; X=($P/references_hd/01_front.png)
+case $s in shoulder) V="fore aft"; X=($P/work/repaint/al_chest_front.png $P/work/repaint/al_chest_right.png $P/work/repaint/al_chest_back.png $P/work/repaint/al_arm_outer.png);; arm) V="front outer back inner";; face) V="front left right"; X=($(ls $P/references_head/*.png | head -3));; hair) V="front left back right top"; X=($(ls $P/references_head/*.png | head -3));; hand) V="back palm thumb little";; esac
+for v in $V; do I+=(-i $P/work/repaint/${s}_$v.png); done; for x in "${X[@]}"; do I+=(-i "$x"); done
+exec $R/level_generation/creatures/claude_shared/codex_slot.sh timeout 1800 codex exec "Follow the brief in level_generation/creatures/mm8_m620_opus/references_repaint/CODEX_BRIEF.md exactly, set '$s' only. The attached images are its inputs in the order $V, then the style pictures. Produce one painted image per render with your built-in image generation tool and save them as specified. Touch nothing else in the repository. $2" \
+  -c model_reasoning_effort=medium -C $R -s workspace-write --add-dir ~/.codex/generated_images -o $P/work/logs/codex_$s.md "${I[@]}" < /dev/null > $P/work/logs/codex_$s.log 2>&1

@@ -1,0 +1,163 @@
+# Opus wave: handoff of the lead, paused 2026-12-22 evening
+
+**Resumed 2026-12-22 23:55** by the lead session "Opus wave": 13 new agents run, one per character, with the prompt below. The table shows the state at the pause until a row says otherwise. The PC was rebooted
+before that, so the stalled queue and `/dev/shm/pl400-eye.6XUCdcLL` (see "Traps") are gone.
+
+The user asked for "a complete handoff so you can pick up everything later from its current state (spin up the agents and finish end to end) and stop".
+**To resume, the user only says "resume the Opus wave".** Then follow "How to resume". The old agents may be gone: everything needed is in files.
+
+## What the wave is
+
+Thirteen MM6-MM8 characters rebuilt from scratch, one agent each (Claude Opus 5.6, effort high, both chosen by the user), hand-modelled in Blender,
+painted over by Codex pictures, rigged from MM9 or Legends of Might and Magic donors. The lead (you) reviews twice and models nothing:
+
+- **STOP A:** clay, rig and clips, before the UVs are frozen.
+- **STOP B:** textured and running in the game as a candidate, before the install.
+
+The pirate `mm8_m412` (`../mm8_m412_opus/`) was the pilot and is installed.
+
+## State of each character
+
+Closest to the end first. "Not reported" means that the lead has not seen it yet.
+
+| Project | Character | State | First next step |
+|---|---|---|---|
+| `mm7_m246` | MM7 goblin soldier | **User feedback 23 Dec 09:20: walk sways too much, feet too far apart, thigh in the belly in Attack; repaired, seen by the lead, INSTALLED 23 Dec 10:35.** **Installed and validated 23 Dec**, lead has seen the pictures; waits for the user (old or new). Backup `work/before_install/`, `scripts/restore.sh` | Regression case from its README at the end; nothing else |
+| `mm7_m274` | MM7 sorcerer | **Head movement in Jog repaired, seen by the lead, installed and checked 23 Dec 09:48.** 23 Dec: **INSTALLED**, second install with rebuilt LOD1-3 (dark dashes gone), validated, seen by the lead | regression case in the project README for the lead; unused old textures in assets_dev |
+| `mm8_m620` | MM8 ragged human | **Head movement repaired, seen by the lead, install approved 23 Dec; next: strap gap on LOD2/3 as a candidate.** 23 Dec: **INSTALLED**, validated, seen by the lead | regression case in the project README for the lead; 21 textures of the old model still in assets_dev (unused, tell the user) Strap gap repair on LOD2/3 approved 23 Dec. |
+| `mm8_lizardman_peasant` | MM8 lizardman villager | **Head movement repaired and installed 23 Dec.** 23 Dec: **INSTALLED**, validated, seen by the lead | regression case in the project README for the lead; 12 textures of the old model still in assets_dev (unused, tell the user) |
+| `mm7_m170` | MM7 Cleric of the Moon | 23 Dec: **INSTALLED**, validated, seen by the lead | regression case in the project README for the lead; melee blow not seen in the game yet; 12 textures of the old model still in assets_dev (unused) |
+| `mm6_lch` | MM6 lich | **Walking repaired (steady head, straighter knees), installed and checked 23 Dec.** 23 Dec: **INSTALLED** (three MM6 rows, three Xeen rows; `Xeen Lich E` written out because it shared C by a YAML alias), validated, seen by the lead | new Attack not yet seen in the game (they only cast); regression case in the project README for the lead |
+| `mm7_m312` | MM7 dwarf woman | **Eyes LOD2/3 and Walking repaired, seen by the lead; LOD2 mouth cleaned; installed and checked 23 Dec.** 23 Dec: **INSTALLED** (nine MM7 and nine Rise of Baa rows), validated, seen by the lead | LOD1-3 repaired (dark hems, apron edge), second install of the model done and seen by the lead; regression case in the project README for the lead; before a commit force-add `scripts/tune.json` and `scripts/sculpt.json` (git-ignored) |
+| `mm7_m442` | MM7 goblin woman | 23 Dec: **INSTALLED** (nine MM7 and nine Rise of Baa rows), validated, seen by the lead; overwritten by a foreign cook at 07:31 and installed again by the lead | regression case in the project README for the lead; for the user: she is broader in the shoulders and sturdier than the old model |
+| `mm8_m424` | MM8 dark elf man |  **User feedback 23 Dec: relaxed standing pose instead of the dagger held out (lead's wrong order); done; head movement done; installed 23 Dec 10:28.** 23 Dec: **INSTALLED** (three MM8 rows, new dagger `mm8_m424_dagger_opus.glb`), validated, seen by the lead | the same dagger exists twice (also `mm8_m428_dagger_opus.glb`) and the old `mm8_m424_dagger.glb` has no user any more: ask the user before deleting |
+| `mm8_m428` | MM8 dark elf woman | 23 Dec: **INSTALLED** (three MM8 rows, own dagger file `mm8_m428_dagger_opus.glb`), second install with pointed ears on LOD2-3, validated, seen by the lead | regression case in the project README for the lead |
+| `mm8_m464` | MM8 vampire townswoman | 23 Dec: **INSTALLED** (three MM8 rows), validated, seen by the lead | regression case in the project README for the lead |
+| `mm7_m190` | MM7 dwarven soldier | **Head movement in all three gaits repaired, installed and checked 23 Dec 10:24.** 23 Dec: **INSTALLED** (rows Dwarf A, B, C), validated, seen by the lead | regression case in the project README for the lead |
+| `mm6_arc1` | MM6 archer woman | **DONE 23 Dec: head_c5 (softer face, old deep red bob) approved by the lead and INSTALLED**, 11,923 / 6,076 / 3,500 / 2,000 triangles, all checks pass, 35 of 60 credits, backup work/before_install_3. Never run its install.sh or bind_live.py again (they overwrite actors.yml). Before that: **Head movement in walk/run over the limit, `HEAD_BOB.md`: agent makes a candidate, lead looks before the install.** **User feedback 23 Dec: old head was prettier; new face, brows, fringe, deeper red; install together with the arm repair, face shown to the lead first.** 23 Dec: **INSTALLED** (three MM6 rows), validated, seen by the lead | follow-up running: holes under the raised arm on LOD2-3, brows darker, second install of the model; regression case in the project README for the lead |
+
+In every project folder `../<project>_opus/HANDOFF.md` is the agent's own handoff and `README.md` the project description. `lead_messages/<project>.md` has the
+original task and every review from the lead, word for word. Its last entry is the pause; ignore that one when resuming.
+
+## How to resume
+
+1. Read this file, `BRIEF.md`, `ASTRA_TIPS.md`. Check that nothing changed meanwhile: `git status --short` for `assets_dev/worlds/*/models/actors.yml` and
+   `assets_source`, and the date of `build/game/openyamm`.
+2. Check the machine: `free -g`. `tools/heavy.sh` starts nothing while more than half the swap is in use. That stalled the wave on 22 December (see "Traps").
+   Check the server: `ssh -o BatchMode=yes server true`, then `opus_wave/on_server.sh true` (it remounts by itself).
+3. Start one agent per character that is not installed, all in one message: `subagent_type: general-purpose`, `model: opus`, `effort: high`, in the background.
+   Prompt, with the project filled in:
+
+   > You take over the rebuild of <character> (`<project>`) from an agent that was paused. Work alone and end to end.
+   > Read first, fully: `/home/pjasicek/github/OpenYAMM/level_generation/creatures/opus_wave/BRIEF.md` (the contract), `ASTRA_TIPS.md` beside it (binding),
+   > `lead_messages/<project>.md` beside it (your task and every review; the last entry, the pause, is over), then `HANDOFF.md` and `README.md` in
+   > `/home/pjasicek/github/OpenYAMM/level_generation/creatures/<project>_opus/`.
+   > First look at the newest pictures and check that the files named in the handoff exist and still pass their gates. Do not start over and do not change
+   > what the lead has accepted. Then go on with "Next steps" up to the next stop, and end your turn there with a short report.
+   > Limits as in the brief: up to 60 Meshy credits, no git add or commit, no other model, install only after the lead's word.
+
+4. If the quota or the PC is tight, begin with the ones closest to the end (order of the table).
+5. Review each report as below, tell the user briefly after each one, and keep the table here up to date.
+
+## How the lead reviews
+
+- Open the pictures yourself at full size, beside the native sprite and the HD masters. **The sprite wins.** Never call something ready from numbers alone.
+- **STOP A:** face (women: friendly or beautiful where the master is; dwarf and goblin woman keep broad faces), hair in locks instead of flakes, armholes with the arm
+  up, fingertips, grip, cloth folds, silhouette, attack from the front and side frame by frame, wrist and weapon path, stand and death. At most 12,000 triangles.
+- **STOP B:** in the game beside the installed model near, far and in a dark place; every colour tier; head and hands close up; the attack from the final GLB; LOD2 and
+  LOD3; `check_glb.py` (`claude_shared/gltf_venv/bin/python`), `see_through.py` on every LOD, `gait_gate.py`.
+- Send back one numbered list of concrete faults. Accepted things are named as accepted, so that nobody reworks them.
+- If two or more wait at once, the user allows one review subagent per character. Look at the final pictures yourself before any install.
+- After each review the user gets: what is good, what is being fixed, the picture paths as plain text, and the stage table. No agent IDs.
+
+## Install (only after the lead's word)
+
+Backup to `<project>/work/before_install/`, GLB to `assets_source/worlds/<world>/models/`, `tools/install_model.py`, then only the character's own blocks in
+`assets_dev/worlds/<world>/models/actors.yml` (fresh read, temp file, rename, diff against the backup), `--headless-validate-actor-models`, one game run on the
+installed files and a picture old | new for the user.
+
+## What is left for the lead at the end
+
+1. **Regression cases:** apply every "For the lead: regression case" from the project READMEs to `game/outdoor/HeadlessOutdoorDiagnostics.cpp`, build once
+   (`tools/heavy.sh 24 cmake --build /home/pjasicek/github/OpenYAMM/build --target openyamm -j16`), run the cases and the validation for mm6, mm7 and mm8.
+2. **Rise of Baa:** `assets_dev/engine/layers/rise_of_baa/actors.yml` uses `mm7_m312` (nine rows, `attack_melee: Jog` today; the new Attack goes in with the install) and
+   `mm7_m442` (nine rows according to its agent; check). `rise_of_baa` strides must change together with the models. Xeen rows: see `ASTRA_TIPS.md`.
+3. **Pirate, promised to the user:** the feet slide in Attack (about 86 mm at frames 29-32), Hit, Walk and Run; the cutlass floats at least 93 mm above the floor in
+   Dead. Smaller: a dark nick on one boot cuff, the very bright sash. Project `../mm8_m412_opus/`, backup of the original in `work/before_install/`.
+4. **Records:** `astra_prompts/README.md` (status of each character), `REDUCTION_LEDGER.md`, and the proven lessons of the wave (paint-over projection, closed openings,
+   far LODs, the Astra tips that worked) into `CLAUDE_HUMANOID_NPC_PLAYBOOK.md`.
+5. **Cloth on LOD1-3 of the first installs:** the shared LOD builder reduces cloth layers apart and only in the rest pose; they tear when the cloth bends (found on `mm7_m170`,
+   repaired there and on `mm7_m274`; `mm7_m312`). `mm8_m620` and `mm8_lizardman_peasant` were checked on 23 Dec and are clean. `mm6_lch`: LOD3 arm holes closed, second install done.
+   `mm7_m246`: belt, baldric and boots on LOD2-3 repaired, second install done; `mm8_m412`: repaired and installed again 23 Dec, checked; steadier head in all three gaits installed 23 Dec, checked.
+   **Overwritten installs:** a full model cook that started before an install can finish after it and put the old model back (23 Dec: `mm7_m246`, `mm7_m442`, both installed
+   again). `python3 level_generation/creatures/opus_wave/cooked_check.py` compares every cooked model with its source (read only); run it after the last install and before a commit.
+6. **User's choice at the end:** he kept the original goblin over a refit on 3 December, so show old and new side by side for each character.
+   Viewer with old and new side by side, tiers, clips, LODs and verdict buttons: `viewer/index.html` (`viewer/build_data.py` after an install; server: `claude_shared/serve_review.py 8912` from the
+   repository root). Found with it: `mm7_m312` LOD3 has blank white eyes.
+
+## Limits and permissions from the user
+
+- Up to 60 Meshy credits per character through `tools/creature_meshy.py`; HTTP 402 means stop and tell the user. Used by the thirteen so far: 0 Meshy credits according to their reports.
+- Installing over the current model after a backup is allowed once the lead approves. No git add, commit, stash or reset. Nothing of the wave is committed.
+- Heavy jobs only through `opus_wave/heavy3.sh` (eight slots) or `tools/heavy.sh`; never change that guard without asking. The server takes Blender and Python through
+  `opus_wave/on_server.sh` (five slots, exit 75 = busy); change nothing else there, it runs Frigate and GitLab.
+- No Vulkan builds. Game runs isolated, minimized, VSync on, HUD off in pictures.
+
+## Traps
+
+- **Stalled queue:** `heavy.sh` prints "waiting for memory" also when the swap is the reason. On 22 December the user's folder `/dev/shm/pl400-eye.6XUCdcLL` (45 GB,
+  last used 03:55 that day) filled the swap; it fell below the limit by itself at about 20:00. The user was asked whether it may move to disk and has not answered:
+  do not touch it. A reboot empties `/dev/shm`.
+- **Blender on this PC (23 December):** the NVIDIA driver hit a fatal fault (Xid 31 and 154, "Node Reboot Required") 33 seconds after the last boot, so Vulkan drawing in Blender fails until the next reboot, and CUDA probably too. `--gpu-backend opengl` works, the server works, the game (OpenGL) works. After a reboot check `journalctl -k | grep Xid`.
+- **The game may refuse to start** when `build/game/openyamm` is older than data in `assets_dev` (key `full_shot_level` in `worlds/mm9/modifiers.yml`, 22 December).
+- `check_glb.py` counts all weight sets; loose fragments are only a hint. `see_through.py` samples seven moments of a one-shot clip and two of a loop.
+- The engine plays the wind-up of an attack in the native action time, so it can run up to 1.6 times faster than the clip. Judge it at game speed.
+- **The `work/` folders are git-ignored and exist only on this disk** (about 19 GB in all projects). Never clean them (`git clean`, disk clean-ups) before the wave is
+  finished.
+- `clips.py` of the lich names donor clips. Source clip names must not be committed: check all project scripts before the user commits the wave.
+- Several agents share `actors.yml` of mm7 and mm8: only one writes at a time.
+- Pictures from Cycles show the reversed lining twins as dark facets; the game does not.
+
+## Other loose ends
+
+- Review server for the viewers: `serve_review.py 8912`; start it again when needed.
+- `/home/pjasicek/tmp-cleanup-20261222` (499 MB): the unique files from three `/tmp` folders the user had deleted; he may delete it.
+  `docs/plans/modding_finish/paused/RX_STATE.md:74` still names the old path.
+- A stray untracked picture `-background` in the project's main folder (11 December). The user was asked twice; do not delete it without a yes.
+- The Astra reviews are in `astra_reviews/<shape|motion|workflow>/REPORT.md`; what was accepted from them is in `ASTRA_TIPS.md`.
+
+## Casting sparkles (user, 23 Dec)
+
+Switched on in the live MM6-MM8 actors.yml 23 Dec 11:46 (backup work/actors_before_sparkles/). 1,382 entries load, 118 of 120 creature cases pass and two were rewritten for the sparkles. Picture: review/sparkles.png. Rise of Baa and Xeen switched 23 Dec 12:49 after the user's yes (sparkle_more_add.py for hands that showed nothing, then sparkle_rows.py --more --write; backups rise_of_baa.yml and xeen.yml in the same folder; sparkle_more.py lists heights and what is missing). Pictures: review/sparkles_rob_xeen.png.
+
+## Triangle reduction (user, 23 Dec, 12:55)
+
+"check the triangle counts and for every model, check if it can be "losslessly" reduced to some point. imo farther lods are most important, but check all".
+Rules: `REDUCTION_BRIEF.md`. Five agents, each stops after its first character (STOP 1), candidates in `<name>_opus/work/reduce/`, the lead looks and allows each install,
+then writes the ledger row. Groups: m170 m190 m274 / m464 m620 lizardman / m424 m428 arc1 / m246 m312 m442 / lch m412.
+
+State 14:55: m424 approved (LOD0 kept 11,961; 5,522 / 2,021 / 1,053; dagger 286 / 87 / 50 / 50), its agent installs and goes on with m428, arc1. m246: LOD1-3 and sword accepted (4,773 / 2,988 / 1,509), LOD0 9,562 waits for close-ups. Agents (task ids): m170 group a12c56a5b661a91d8, m464 group acd583e4c4eea7579, m424 group aba130a9bf31b6ad0, m246 group a7efd03f65bb32a81, lich group a039ed89765de9e6c.
+
+State 15:25: m246 approved with LOD0 kept (11,960 / 4,773 / 2,988 / 1,509; sword 506 / 180 / 77 / 53); its agent installs and goes on with m312, m442. LOD0 has no slack (limit test: about 2 %), told to all groups.
+
+State 15:50: m464 approved (LOD0 kept 11,990; LOD1 with the installed hair, count open; 2,116 / 1,170), its agent installs and goes on with m620, lizardman.
+
+State 16:05: m424 and m246 installed. lch approved (11,851 kept, 15,961 -> 14,210 vertices; 6,299 / 2,259 / 1,177) once the dark boot tops of LOD2-3 are fixed; its agent then installs and goes on with m412. LOD switches in motion: lead films them at the end.
+Later on 23 Dec: m170 approved (11,937 kept / 5,234 / 1,761 / 859), its agent installs after the vertex savings, then m190 and m274. Shadow doubles of the 15 hand-made Astra models joined and installed (user asked), see the end of REDUCTION_LEDGER.md. m424: LOD1 head to be redone with the texture-aware collapse.
+lch: boots repaired, approved at 11,851 / 6,299 / 2,259 / 1,211 (LOD3 34 heavier for closed soles); its agent installs after the full gates, then m412.
+lch installed (MM6 and Xeen looked at). Ledger: new section "Opus wave: lossless reduction per LOD".
+Disk space (user, 23 Dec evening: delete what can go): 16,749 numbered game frames of review/ (wave) and the Astra projects deleted, 49 GB, list in work/deleted_frames_20261223.txt. Agents delete their own reduction frames after each approval (REDUCTION_BRIEF.md, last section). At the end of the wave: exact copies of GLB/npz (about 22 GB), test mounts and candidates.
+18:20: user: too slow. All agents: at most one or two more candidates per level, else keep the installed level; report each character alone as soon as it passes; no repeated gates.
+Hard deadline (user): completely done by 20:00. Reports by 19:15 at the latest, installs by 19:35, lead final checks after that; what has not passed keeps its installed level.
+18:30: installed so far: lch, m424, m246, m170, m464, m620, lizardman, m442; m190 approved, being installed; m428 sent back (dress through hair in the run at LOD1/LOD2); open: m312, arc1, m412, m274. `switch_film.py <out> <stems>` compares neighbouring LODs at 500/200/80 px in the game: first seven clean, sheet `review/lod_switch_1.png`. `output/` list for the user: `work/output_cleanup_list.md` (A+B about 165 GB offered, waits for the user's yes; nothing deleted).
+18:50: 12 of 14 installed (all but arc1 and m428); level switches of all 12 clean (`review/lod_switch_1.png`, `_2.png`). 46 unused cooked textures (5 MB) in mm7/mm8, list with `orphan_textures.py`.
+19:12: all 14 installed; switches of the last two in `review/lod_switch_3.png`. User: archer woman has "gray patches on her skin, in lods or idk": not reproduced (textures, mips, mask, metal, shadows on/off, 4 sides, 5 distances, 5 poses in the viewer clean; `mm6_arc1_opus/review/skin_gray_check.png`); asked where they saw it.
+19:15: reduction round closed. Validation 1,382 descriptors on 420 models, 0 refused; cooked_check 3,402 ok. Open: user must say where the gray skin was seen; clean-up of exact copies in the character folders; unused cooked textures (list: `orphan_textures.py`); output/ groups A and B wait for the user; walk/run repairs of the 15 earlier characters wait for the user. Before a commit: force-add `mm7_m312_opus/scripts/tune.json` and `sculpt.json`; check scripts for source clip names.
+23 Dec evening: user: archer woman "is fine ingame"; gray patches closed, no model change. mm6_mm7_mm8 and mm9 actor_models_build_every_binding pass.
+19:22: `output/` groups A and B deleted (user: yes), unique texts in `output/kept_from_cleanup_20261223/`. Gait repair of 15 earlier characters started (user: yes; `GAIT_REPAIR_BRIEF.md`, one agent, pilot mm6_gua, before/after to the user before any install).
+19:45: guard pilot (gait repair) approved by the lead with the milder Walk2; the other 14 run. Viewer for the user: `viewer/index.html?set=gaits` (`viewer/build_gaits.py` after every candidate change; `SET=gaits node viewer/shots.mjs` for pictures). Install only after the user has seen it.
+19:42: user: more agents if faster. Split: six sway cases (first agent), bounce mm6_sor1/dru1/cle, light mm6_pmn2/figc/m372/m406/m426; `work/gait_candidates*.json` are merged by build_gaits.py.
+20:20: six sway cases seen by the lead, good; mm6_mep needs nothing (over-limit clips Walking/Running are not played). On the gaits page: gua, nobl, m332, m352, m362, m342. Still out: bounce group (sor1, dru1, cle) and light group (pmn2, figc, m372, m406, m426).
+20:00: light group seen by the lead, good, on the gaits page (11 now). mm6_pmn2 = the MM6 Mage; its head JOINT sits 0.4 m above the visible head, so gait_gate reads it wrongly (only its tilt was real). Extra scripts saved as mm7_m426_astra/scripts/gait_calm_light.py and mm6_pmn2_astra/scripts/gait_head_level.py. Open: bounce group (sor1, dru1, cle).
+20:03: bounce group seen by the lead, good: mm6_sor1, mm6_dru1, mm6_cle. All 14 on the gaits page, all pass gait_gate; mm6_mep needs none. gait_calm_local.py (options cloth, cape, follow, tip/--held) saved in mm6_sor1_astra/scripts/. WAITING for the user: take / fix / keep per character; nothing installed. After the yes: backup, install_model.py GLB only, cooked_check.py, val.sh, short game run.
+20:19: user: "these are good, take them repaired ... commit the stuff". All 14 installed (backup work/before_gait_install/), only the marked clips differ, 1,382 entries on 420 models 0 refused, cooked_check 3,402 ok, gait_gate exit 0 on all 14 installed sources. Committed the same evening, not pushed.

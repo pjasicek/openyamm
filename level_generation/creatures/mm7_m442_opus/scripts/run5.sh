@@ -1,0 +1,4 @@
+export TMPDIR=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m442_opus/work/tmp      # /tmp is at its quota
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m442_opus; R=$P/review; L=$P/work/low.blend
+LIMIT=1200 $P/scripts/b.sh "seq.py ${BODY:+body.py +} head.py + torso.py + high.py + low.py + rig_mesh.py"
+$P/scripts/b.sh "seq.py shot.py $L $R/low_head.png views=front,tq,left,back zoom=head res=1000 + shot.py $L $R/zoom_chest.png views=front,tq,low at=0,-.05,1.22 size=.38 res=1000 + shot.py $L $R/zoom_arm.png views=left,tq,btq at=.13,0,1.2 size=.34 res=1000 + shot.py $L $R/zoom_nape.png views=left,btq,back at=0,0,1.45 size=.26 res=1000 + shot.py $L $R/zoom_waist.png views=front,tqr,back at=0,0,1.0 size=.5 res=1000 + shot.py $L $R/zoom_cheek.png views=front,tq,left at=0.03,-.09,1.45 size=.14 res=1000 + shot.py $L $R/low.png views=front,left,back,tq res=1000"

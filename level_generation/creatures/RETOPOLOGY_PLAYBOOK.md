@@ -206,6 +206,27 @@ Worked example: MM6 Wyrm, 2026-10-13 (`mm6_drr1_retopo_claude/`, installed into 
 14,413 -> 9,212 triangles with every feature kept, Meshy retexture (20 credits), user-reviewed over five rounds.
 Every step below is a script there; `scripts/rebuild_wyrm.sh` reruns the whole chain after the remesh.
 
+## Lossless reduction pass per LOD (2026-12-23)
+
+For a finished, approved model: take out what nobody can see, level by level, without a retexture. Test, stops and rules:
+[reduction brief](opus_wave/REDUCTION_BRIEF.md). First results: LOD0 kept, LOD1 -9 to -21 %, LOD2 -18 to -31 %, LOD3 -18 to -41 %, LOD0 shadow -52 to -87 %.
+
+| Level | Method | Script |
+|---|---|---|
+| LOD0 | **Limit test first:** collapse everything, but no point may move, turn its shading or slide its texture beyond 1 mm / 10 degrees, then 2 mm / 15 degrees. Under 10 %: keep LOD0 byte for byte. | `mm7_m246_opus/scripts/reduce/limit_test.sh` |
+| LOD0 vertices | Join vertices that differ only in a normal split under 25 degrees (lich 15,961 -> 14,210, not visible close up). At 90 degrees chin, rims and teeth go soft. | `mm6_lch_opus/scripts/reduce/write_lod.py --weld` |
+| LOD1 (keeps LOD0's textures) | **Texture-aware collapse** onto existing vertices: UVs, normals and weights stay exact; the cost counts the error in poses of every clip and the slide of the texture; no triangle may leave its UV chart. | `mm6_lch_opus/scripts/reduce/qem.py`, `mm7_m246_opus/scripts/reduce/near.py` |
+| LOD2, LOD3 (own textures) | Collapse by shape with a triangle budget per garment and limb, then **fit the points back onto LOD0's surface** (limbs stay as thick), then new UVs and a bake from LOD0. The texture is made anew, so nothing has to be preserved in the collapse. | `mm7_m246_opus/scripts/reduce/build_far.py`, `fit.py` |
+| Shadow meshes | Their own collapse for the outline only, tucked inside the colour mesh. On opaque models the shader needs only position and weights: join **all** UV and normal doubles (lich LOD0 shadow 15,961 -> 3,017 vertices, 11,851 -> 4,799 triangles). | `write_lod.py --shadow --merge-shadows`; joining alone, for any finished GLB, with a self-check: `opus_wave/merge_shadow_doubles.py <in> <out>` |
+
+- The collapse of LOD1 is the pose-aware successor of the MeshLab step in the default route above (`mm9_imp_reduce_claude/scripts/mpqem.py`). MeshLab judges the rest pose only, so cloth
+  that is flat at rest and bends in motion loses the rows it needs. Do not use Blender's Decimate where the old texture stays in use: it slides UVs over seams.
+- Judge LOD0 on close-ups (1,400 px body height and more): a 20 % cut looked the same at 500 px and had smeared plate rims and a gap at the plume close up.
+- Judge LOD1 to LOD3 at the largest size the game shows them, then enlarged. A level may differ from the level above it at most 10 % more than before; at LOD1 look at round outlines
+  (hair, hats) from the side: they turn angular before any average shows it.
+- After a new bake compare the brightness per part with the old level (the lich's boot tops had turned black).
+- Order: LOD3, LOD2, LOD1, shadows, LOD0. Install only after a look at every colour tier, from behind too, and a pass of `reduction_uv_audit.py`.
+
 ## 0. Priorities (user decisions)
 
 - **Features beat triangle count.** No visible feature may change (spines, toes, claws, horns, teeth, barbels).
@@ -287,8 +308,8 @@ paint it with the previous model's colour at the same 3D point.
   the head islands into the body layout and then moving them out left about 15 % of the body texture empty.
 - Upload layout for the body retexture: body islands at 94 %, head islands in a 6 % corner, so Meshy sees the whole
   creature. The runtime body layout is the same 94 % layout.
-- Smart UV Project at 80 degrees (body) / 85 (head) with concave packing reached about 38 % / 53 % coverage on the
-  bumpy Wyrm; lower angles fragment it into thousands of islands.
+- Lay the UVs with `claude_shared/uv_atlas.py` (PartUV charts, seam pass, sparrow packing, about 70 % coverage):
+  [texture quality pass, section 0](claude_shared/TEXTURE_QUALITY_PASS.md). The Wyrm's Smart UV Project reached only 38 % / 53 %.
 - Check the layout before paying: draw the UV triangles with PIL (`uv_layout.py`; Blender's layout exporter needs a
   GPU and fails in background mode) and print the coverage.
 

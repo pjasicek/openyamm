@@ -1,0 +1,98 @@
+rig: lomm/BASILISK
+verdict: B
+summary: "Low six-legged lizard with a neck frill that opens. The attack, gaze and deaths are strong; the six-legged gait fits few creatures. Same data as MM9, so take it from mm9/BASILISK."
+body: "lizard with six sprawling five-toed legs, back 1.13 m high, about 3.2 m from snout to tail tip, 107 joints, jaw, neck frill and horns on their own joints, tail chain of 3 to 4"
+base_for: ["six-legged reptiles", "low crawling beasts of a mod with three pairs of legs"]
+candidates:
+  - "mm9_basilisk: already uses this set"
+  - "mm8_m516 Thunder Lizard, which has side frills but walks on two legs: only the timing of the frill in Taunt and RAttack1"
+not_for:
+  - "four-legged lizards, wyrms and turtles (mm6_wyrm, mm8_m580): with the middle pair removed the front and rear leg of one side step together, which is a pace"
+  - "insects and spiders: the legs are thick, clawed and carry a heavy trunk"
+same_as_mm9: "all 14 clips are copies of mm9/BASILISK (0.0 degrees)"
+clips:
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "lifts the front pair 0.9 m off the ground and rears on the other four legs with the frill open and the jaw gaping, throws itself forward and snaps down to the floor at 0.67 s; middle and rear feet step along 0.3 m; ends in the stand"
+    use: "rearing bite of a heavy crawler"
+    fix: ""
+  - clip: RAttack1
+    role: attack_ranged
+    grade: A
+    motion: "raises the head, opens the frill, tail lifts, holds the stare with small sways for 1.5 s, closes; feet do not move"
+    use: "petrifying gaze or a long breath"
+    fix: "last pose is 10 degrees off the stand, blend 0.15 s; event at 0.69 s"
+  - clip: Die2
+    role: dying
+    grade: A
+    motion: "rears fully upright on the rear pair, legs flail, twists and topples onto its back with the head to its right, legs kick and curl in the air"
+    use: "dramatic death of a lizard or beetle-like body"
+    fix: "ends 0.12 m above the floor, lower it"
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "head thrown aside, half rears, jumps up as it twists to its left, drops flat on its belly, head falls last"
+    use: "death of a low heavy beast"
+    fix: "body ends turned to its left; allow room"
+  - clip: Walk
+    role: walking
+    grade: B
+    motion: "clean alternating tripod: right front, left middle and right rear against the other three; feet lifted 0.2 m; trunk almost steady, 1.3 s"
+    use: "six-legged walk, best near 0.8 m/s"
+    fix: "rear feet move at 0.94 m/s and middle ones at 0.67 m/s on the ground, so some of them slide; lock the feet with IK. Loop 8 degrees open"
+  - clip: Run
+    role: run
+    grade: B
+    motion: "same legs in a longer stride, 0.6 s; front and middle feet at about 2.4 m/s, rear legs kick far back"
+    use: "six-legged run near 2.4 m/s"
+    fix: "rear feet travel at over 4 m/s while low and skate; loop is 14 degrees open, blend it"
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "head and neck whipped to its left with the jaw open, swings back past the middle; feet stay"
+    use: "ordinary hit"
+    fix: ""
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "head and front of the trunk thrown to its right, left front foot lifts and is put down, slow recovery"
+    use: "heavy hit"
+    fix: ""
+  - clip: Taunt
+    role: taunt
+    grade: A
+    motion: "lowers, then raises the head high, opens the jaw and roars with a short shake, frill half open; feet planted"
+    use: "roar"
+    fix: ""
+  - clip: Aware
+    role: fidget
+    grade: A
+    motion: "steps with one front foot, raises the head, frill snaps open, head pushes forward and pulls back"
+    use: "has noticed the party"
+    fix: ""
+  - clip: Search
+    role: fidget
+    grade: A
+    motion: "turns head and neck far to its left, then far to its right with the frill open"
+    use: "looking around"
+    fix: ""
+  - clip: Fidget2
+    role: fidget
+    grade: A
+    motion: "lowers and tilts the head sideways with the frill up, sniffs, returns"
+    use: "idle variation"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: B
+    motion: "small nod, frill folds and reopens"
+    use: "quiet idle variation"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "breathes with a very small movement of frill and tail"
+    use: "stand"
+    fix: "increase the breathing, it looks frozen at a distance"
+seen: "ready sheet at 35 degrees cuts off the head and tail; own wider sheets with 12 frames at 90 degrees (all but Stand, Fidget1-2, Search) and at 0 degrees (Walk, Search, HAttack1, Wince2, Die2), a close-up of Walk, Run, HAttack1 and Die1; foot timing and ground speed measured for all six legs"

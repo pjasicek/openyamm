@@ -1,0 +1,42 @@
+rig: lomm/BIRD
+verdict: C
+summary: "Hawk-sized ambient bird with one flight loop, one recoil and one death. MM9's CROW does everything it does and also stands, flies fast and attacks."
+body: "bird of prey, 0.42 m, 14 joints named BoneNN, two joints per wing, one per leg, head and tail; no jaw, toes or sockets"
+base_for: []
+candidates: ["mm7_m390 roc and mm8_m552 thunderbird: only the timing of flap as a reference for a slow heavy beat"]
+not_for:
+  - "a combat bird: no attack, no stand, no ground clips"
+  - "close-up birds: legs hang stiff in one piece and the wing has a single elbow"
+same_as_mm9: "none; mm9/CROW is a different, better equipped rig"
+clips:
+  - clip: flap
+    role: fly
+    grade: B
+    motion: "one slow beat in 1.17 s: down stroke, wings bend at the elbow, lifted folded, spread at the top; body rises 3 cm on the down stroke; legs hang and do not move"
+    use: "slow flight of a hawk, or timing for a large bird"
+    fix: "loop is 8 degrees open at the wings, close it; fold the legs back"
+  - clip: wince
+    role: hit
+    grade: B
+    motion: "body is thrown nearly upright with the wings swept forward and the right wing lower, then one beat brings it level again"
+    use: "hit in the air"
+    fix: ""
+  - clip: startdie1
+    role: dying
+    grade: B
+    motion: "wings go out of step, body rears and tips over backwards until it is upside down"
+    use: "death in the air; the last pose is the first pose of fall1"
+    fix: ""
+  - clip: fall1
+    role: fall
+    grade: C
+    motion: "upside down with the wings folded above the body, almost frozen"
+    use: "short drops only"
+    fix: "add flutter in the wing tips"
+  - clip: die1
+    role: dying
+    grade: C
+    motion: "lands on its back, wings spread flat within 0.25 s, one tip twitches, then a second of stillness"
+    use: "corpse landing"
+    fix: "the body stays 0.13 m above the floor (a third of its height); lower it"
+seen: "ready sheet at 35 degrees (wing tips cut), own sheets of all clips at 90 and 0 degrees, 12 frames; body orientation measured"

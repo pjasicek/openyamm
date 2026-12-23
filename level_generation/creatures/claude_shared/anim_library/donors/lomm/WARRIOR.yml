@@ -1,0 +1,39 @@
+rig: lomm/WARRIOR
+verdict: B
+summary: "Class body of a woman with the only own melee clip of the classes that has a wind-up: a two-handed chop straight down. BASE's clips look right on this body: the reported rest pose difference is only the bind pose (BASE is bound in a bent pose), the keys are absolute joint rotations and the bone lengths are the same. Run shows both arms straight out because it is only the lower-body layer: play stand1 or stand2 on Spine1 and above with it."
+body: "adult woman, 1.74 m, 95 joints on the BASE skeleton (bone lengths equal within 2 mm), thumb and one finger block per hand; sockets RHand1 to RHand4 and LHand1"
+base_for: []
+candidates:
+  - "mm7_m286 and mm6_min1 minotaurs with an axe: Wattack_Melee1 as the path of the arms for a second attack"
+  - "mm6_bar1 Magyar swordswoman: stand1 as a two-handed guard, only if she gets a two-handed blade"
+not_for:
+  - "shield carriers: both hands are on the weapon"
+  - "one-handed weapons"
+  - "any creature that needs a finished attack: legs do not move in these clips"
+same_as_mm9: "all 4 own clips are copies of mm9/WARRIOR and mm9/PLAYER; LoMM adds BASE's clips on the same skeleton"
+clips:
+  - clip: Wattack_Melee1
+    role: attack_melee
+    grade: B
+    motion: "UPPER BODY LAYER, both hands on one grip 15 to 16 cm apart: lifts beside the head to 1.5 m in 0.06 s, chops straight down in front to hip height by 0.23 s, trunk folds forward, hands come half way up again; contact 0.15 s; legs frozen"
+    use: "two-handed overhead chop: axe, great sword, maul, also wood chopping"
+    fix: "stretch to about 1.0 s with 0.35 s for the lift; starts 53 degrees off stand1 at the left hand and ends 67 off, add a recovery; add knee bend and a weight shift"
+  - clip: Wattack_Twohanded1
+    role: attack_melee
+    grade: B
+    motion: "UPPER BODY LAYER, both hands on one grip 14 to 16 cm apart all the time: from beside her right shoulder down across the front to her left hip (0.27 s), chest turns 92 degrees, then half way back to the middle; contact 0.21 s; legs frozen"
+    use: "arm and chest path for a two-handed sword, axe or polearm cut"
+    fix: "stretch to 0.9 to 1.2 s, add 0.3 s of wind-up from stand2 (starts 32 degrees off) and a recovery (ends up to 72 degrees off), take legs and hip turn from another clip or key a step"
+  - clip: stand1
+    role: standing
+    grade: B
+    motion: "two-handed guard: both hands at the right side of the chest at 1.3 m, weapon upright, right foot back; hands move 3 cm in 2 s"
+    use: "guard of a two-handed sword or axe, lower and more natural than stand2"
+    fix: "4 keys: add breathing and a weight shift"
+  - clip: stand2
+    role: standing
+    grade: C
+    motion: "two-handed weapon held at the right shoulder, both hands together at 1.4 m, left elbow across the chest, right foot back; hands move 3 cm in 2 s"
+    use: "ready pose of a two-handed sword or axe; first frame of a swing"
+    fix: "4 keys, stiff: add breathing"
+seen: "own clips at 0 and 90 degrees with 12 frames; ten BASE clips on this body at 35 degrees (Run, backpedal, swim, crouchwalk, taunt3, Reload_bow, Wince2, Die1, Die3, Die6) with 7 frames; bone lengths and joint angles against BASE compared for all clips; twohanded and Melee1 paths measured or compared at 60 Hz"

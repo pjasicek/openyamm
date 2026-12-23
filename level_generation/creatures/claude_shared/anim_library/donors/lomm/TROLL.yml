@@ -1,0 +1,106 @@
+rig: lomm/TROLL
+verdict: A
+summary: "Hunched, long-armed, bare-handed brute with full hands and toes. Best for its claw haymaker, the two-armed overhead slam, two long hit reactions and the hunched idles; walk and deaths need floor work, the run is a series of leaps."
+body: "tall stooped troll, 2.03 m, arms hanging to the knees, 61 joints, full fingers (28 joints), three toes per foot, hand sockets RHand1 and LHand1"
+base_for:
+  - "hunched unarmed brute with long arms: troll, ogre without weapon, ape-like beast"
+candidates:
+  - "mm7_m461 and mm8_m480 Trolls (one body, bone club in the right hand): stand, Hattack2, wince1, wince2, taunt; Hattack1 only mirrored, it strikes with the left hand"
+  - "mm8_m476 Troll Clubman (club): stand, Hattack2, wince1, wince2; the audit rates its attack as fine"
+  - "mm8_m436 Ogre villager (bare hands, no attack clip bound at all today): Hattack1 and Hattack2"
+  - "mm8_m520 Cyclops (bare hands): Hattack2 as the slam, wince1, taunt"
+  - "mm8_m592 Plane Guardian (clawed ape-like beast): Hattack1, Hattack2, stand, aware"
+  - "mm8_m468 Vampire monster (hunched, clawed hands): Hattack1, stand, taunt, search"
+  - "mm8_m488 Minotaur villager (bare hands, weak attack today): Hattack2, played upright"
+not_for:
+  - "weapon fighters: the main blow is a left-handed claw swing, nothing is held"
+  - "two-handed weapons: in Hattack2 the hands stay about 1.1 m apart over the head and never meet"
+  - "goblins and other small quick bodies: long recoveries and big weight shifts"
+  - "a chase at high speed: the run has one leap per cycle"
+same_as_mm9: "none, MM9 has no troll rig; lomm/WIGHT shares 59 of its joints"
+clips:
+  - clip: Hattack1
+    role: attack_melee
+    grade: A
+    motion: "left hand, swung out to his left and up over the head while the hips go back, then clawed down across to his right knee; the whole trunk follows and ends bent over the right leg, right arm goes back; feet planted; contact 0.38 s, 0.7 s of recovery; exact stand at both ends"
+    use: "claw haymaker of a troll, ghoul or beast; mirror it for a weapon in the right hand"
+    fix: ""
+  - clip: Hattack2
+    role: attack_melee
+    grade: A
+    motion: "both arms open sideways and go up over the head, back arched, then both hands slam down in front of him to knee height while he folds and bends the knees; feet planted; contact 0.41 s"
+    use: "two-fisted ground slam; with a club in the right hand an overhead smash"
+    fix: ""
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "sinks into a half squat, chest thrown open to his left with the left arm flung far behind, comes up slowly in a second; 1.7 s"
+    use: "heavy hit of a big body"
+    fix: "for a short hit use the first 0.9 s and blend"
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "both arms are thrown over to his right and up, head back, back arched, then he swings forward into a deep bend and rises; feet planted; 1.1 s"
+    use: "hit in the face or chest"
+    fix: ""
+  - clip: stand
+    role: standing
+    grade: A
+    motion: "stooped stand, left foot in front, arms hanging to the knees, head low and forward; slow breath through the whole trunk, loops exactly"
+    use: "idle of any stooped brute"
+    fix: ""
+  - clip: taunt
+    role: taunt
+    grade: A
+    motion: "straightens and lifts the left hand in front of the chest with spread claws, holds it for a second while the fingers work, lowers it"
+    use: "shows his claws to the party"
+    fix: ""
+  - clip: search
+    role: fidget
+    grade: A
+    motion: "4 s look around: first to his right, then up and far to his left with the shoulders opening, back into the stoop"
+    use: "idle look around"
+    fix: ""
+  - clip: fidget2
+    role: fidget
+    grade: A
+    motion: "rises a little, right hand comes to the chest and scratches it for a second, falls back"
+    use: "idle scratch"
+    fix: ""
+  - clip: fidget1
+    role: fidget
+    grade: A
+    motion: "head sinks between the raised shoulders and turns, then comes up again"
+    use: "short idle, sniffing or grumbling"
+    fix: ""
+  - clip: aware
+    role: fidget
+    grade: B
+    motion: "rears up to full height with the elbows back, then throws the head forward in a short roar"
+    use: "notices the party, short roar"
+    fix: "the head turns 35 degrees in one frame at 0.87 s: smooth the head key"
+  - clip: walk
+    role: walking
+    grade: B
+    motion: "low prowling walk with long steps, hips dip 22 cm and swing 40 cm from side to side, arms dangle; 1.5 m per 1.3 s cycle"
+    use: "lumbering walk of a troll or beast"
+    fix: "the feet come down toes first and go 10 cm through the floor: floor pass on both feet; the seam is 11 degrees, add the first pose as the last key"
+  - clip: run
+    role: run
+    grade: C
+    motion: "a bound, not a run: lands in a deep crouch, pushes off and leaps once per cycle, hips rise 65 cm; 2.11 m per 0.9 s cycle"
+    use: "leaping charge of an ape-like beast"
+    fix: "seam 18 degrees, knee snap of 43 degrees per frame at 0.77 s; for a real chase take another run"
+  - clip: die1
+    role: dying
+    grade: B
+    motion: "throws up both arms, knees give way, falls forward on his belly with the arms stretched out, the legs swing up behind and drop; 1.2 s"
+    use: "forward death of a heavy brute"
+    fix: "between 0.3 and 0.7 s the feet are up to 36 cm under the floor: raise the hips there; for a giant play it at 0.7 speed"
+  - clip: die2
+    role: dying
+    grade: B
+    motion: "sits down backwards, lands on his seat, legs and one arm fly up, rolls flat on his back; 1.2 s"
+    use: "backward death of a heavy brute"
+    fix: "seat 20 cm under the floor at 0.6 s and head and back 14 cm at the end: raise the last 0.7 s"
+seen: "all clips at 35 degrees, 8 frames; attacks, hits, deaths, walk, run, taunt and aware at 90 degrees, 12 frames; stand, walk, run and attacks from the front; idles large at 20 degrees; joint paths, floor and seam measured"

@@ -1,0 +1,4 @@
+# shape only: mail, head, high, low, rig, with close pictures of face and armpit in work/tmp
+D=$(dirname $0); source $D/env.sh; { [ "$1" = low ] || { B mail.py | grep "MAIL\|rror"; TAIL=60 B head.py | grep "lids\|eye\|HEAD\|rror"; B high.py; }; TAIL=60 B low.py | grep "LOW\|lids\|unfold\|rror\|GRIP low round 5"; B rig_mesh.py | grep "RIG\|rror"; cd $P; OPENBLAS_NUM_THREADS=3 python3 scripts/mail_weights.py; python3 scripts/stretch.py; } > $P/work/logs/shape.log 2>&1
+S $P/work/head.blend $P/work/tmp/f_high.png at=0,-.12,1.14 size=.19 res=900 views=front,tq,left objs=Skin,Eye.L,Eye.R & S $P/work/low.blend $P/work/tmp/f_low.png at=0,-.12,1.14 size=.19 res=900 views=front,tq,left & S $P/work/low.blend $P/work/tmp/f_wire.png at=0,-.12,1.14 size=.19 res=900 views=front,tq,left wire=1 & S $P/work/low.blend $P/work/tmp/m_low.png at=.2,0,.86 size=.36 res=900 views=front,back,0/-60 objs=Mail,Arm.L,Plate_front,Plate_back wire=1 & wait
+bash $D/c_arm.sh

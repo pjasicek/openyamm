@@ -1,0 +1,4 @@
+"""xeenfilm.py [actor=<index>]: the Xeen Barbarians D and E (xeen_arc1.glb) with the installed bow, frozen, at every level's size -> work/reduce/film/xeen/."""
+import runpy, sys; from pathlib import Path; S = Path(__file__).resolve().parent; sys.path.insert(0, str(S)); import chars
+c = chars.CH['xeen_arc1'] = {**chars.CH['mm6_arc1'], 'world': 'xeen', 'ids': (11104, 11105, 11104), 'actor': 220}; c['views'] = dict(sf=('F_Stand', 0, 0, 0), ss=('F_Stand', 90, 1, 0), at=('F_Attack', 60, 0, 0), a2=('F_Attack', 90, 1, 0)); c['moments'] = {k: c['moments'][k] for k in ('F_Stand', 'F_Attack')}
+chars.SPOT['xeen'] = ('xeen_x1.odm', 4500., -512., 576.); sys.argv = [str(S / 'film.py'), 'xeen_arc1', 'xeen', str(S.parents[4] / 'assets_source/worlds/xeen/models/xeen_arc1.glb'), 'shots=0:850,1:550,2:220,3:88', *sys.argv[1:]]; runpy.run_path(sys.argv[0], run_name='__main__')

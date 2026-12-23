@@ -1,0 +1,39 @@
+rig: lomm/SORCERESS
+verdict: C
+summary: "Class body of a woman with long hair and skirt panels; her own attack is a low one-handed stab that starts exactly in her stand. BASE's clips look right on this body: the reported rest pose difference is only the bind pose (BASE is bound in a bent pose), the keys are absolute joint rotations and the bone lengths are the same. Two flaws of the body: in deep bends (Wince2, Wattack_twohanded1) the hair joints throw the hair straight up, and in the squat clips the front skirt panel goes 0.18 m under the floor."
+body: "adult woman, 1.71 m, 95 joints on the BASE skeleton (bone lengths equal within 2 mm), thumb and one finger block per hand; sockets RHand1 to RHand4 and LHand1; ponytail and skirt joints move with the clips"
+base_for: []
+candidates:
+  - "mm6_thf and mm7_m410 thieves: Wattack_Melee1 as the path of a low dagger stab"
+  - "mm7_m426 warlock woman: stand1 as a pose only"
+not_for:
+  - "shield carriers: no block and no shield pose"
+  - "casters: no spell gesture"
+  - "any creature that needs a finished attack: legs do not move in these clips"
+same_as_mm9: "no MM9 twin of this rig; stand2 and Wattack_twohanded1 equal those of mm9/WARRIOR"
+clips:
+  - clip: Wattack_Melee1
+    role: attack_melee
+    grade: B
+    motion: "UPPER BODY LAYER: right hand from beside the right hip straight forward 0.6 m at belly height, pointing a little to her left, then half back; left arm goes back as a counterweight; contact 0.10 s; first frame equals stand1; legs frozen"
+    use: "dagger or short sword stab from the hip"
+    fix: "stretch to 0.6 to 0.8 s, bring it back to stand1 (43 degrees off at the end), add a step of the front foot"
+  - clip: stand1
+    role: standing
+    grade: B
+    motion: "knife fighter's stand: slight lean, both hands low beside and in front of the hips, right foot back; hands sway 7 cm in 2 s, the most alive stand of the classes"
+    use: "light fighter or dagger carrier at the ready"
+    fix: "few keys: add a weight shift"
+  - clip: Wattack_twohanded1
+    role: attack_melee
+    grade: B
+    motion: "UPPER BODY LAYER, both hands on one grip 14 to 16 cm apart all the time: from beside her right shoulder down across the front to her left hip (0.27 s), chest turns 92 degrees, then half way back to the middle; contact 0.21 s; legs frozen"
+    use: "arm and chest path for a two-handed sword, axe or polearm cut"
+    fix: "stretch to 0.9 to 1.2 s, add 0.3 s of wind-up from stand2 (starts 32 degrees off) and a recovery (ends up to 72 degrees off), take legs and hip turn from another clip or key a step"
+  - clip: stand2
+    role: standing
+    grade: C
+    motion: "two-handed weapon held at the right shoulder, both hands together at 1.4 m, left elbow across the chest, right foot back; hands move 3 cm in 2 s"
+    use: "ready pose of a two-handed sword or axe; first frame of a swing"
+    fix: "4 keys, stiff: add breathing"
+seen: "own clips at 0 and 90 degrees with 12 frames; ten BASE clips on this body at 35 degrees (Run, backpedal, swim, crouchwalk, taunt3, Reload_bow, Wince2, Die1, Die3, Die6) with 7 frames; bone lengths and joint angles against BASE compared for all clips; twohanded and Melee1 paths measured or compared at 60 Hz"

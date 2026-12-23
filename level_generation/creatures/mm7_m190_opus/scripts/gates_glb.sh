@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# gates_glb.sh <glb> [LOD ...]: check_glb, gait gate, look check and the shared see-through test (per LOD and clip group) on a finished GLB -> review/stop_b/*.txt
+D=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m190_opus; C=$D/..; W=$C/opus_wave; L=$D/work/logs; O=$D/review/${OUT:-stop_b}; g=$1; shift; export TMPDIR=$D/work/tmp OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2; mkdir -p $O; PY="$C/claude_shared/gltf_venv/bin/python -W ignore -B"; export D W L g
+$PY $W/check_glb.py $g > $O/check_glb.txt 2>&1; echo "check $?"; tail -12 $O/check_glb.txt | cut -c1-300
+$PY $C/claude_shared/postprocess/gait_gate.py --world mm7 --model mm7_m190.glb --candidate $g --set walking=Walk2 --set run=Running --set stride_length=0.9596 --set run_stride_length=1.5226 --set sprint_stride_length=1.9730 > $O/gait_gate.txt 2>&1 & p=$!
+$W/heavy3.sh 6 /snap/bin/blender --background --gpu-backend opengl --factory-startup --threads 4 -P $C/claude_shared/look_check.py -- $g $O/look_check.png --neck B_Neck --head B_Head --clip Standing --turns "0,0;30,0;-30,0;30,15;-30,15;30,-15;-30,-15;0,15" > $L/look_check.txt 2>&1 & q=$!
+one() { l=$1; c=${2//_/ }; f=$L/st_${1}_$2.txt; a=(/snap/bin/blender --background --factory-startup --threads 2 --python-exit-code 1 --python $W/see_through.py -- $g $l $c); $W/on_server.sh "${a[@]}" > $f 2>&1; r=$?; [[ $r == 75 ]] && { $W/heavy3.sh 4 timeout 900 "${a[@]}" > $f 2>&1; r=$?; }; [[ $r == 0 ]] || echo "FAILED $1 $2 ($r)"; }; export -f one
+for l in ${*:-LOD0 LOD1 LOD2 LOD3}; do for c in Standing_Walk2_Running_Sprint Attack Death_Dead Hit_Fidget; do echo $l $c; done; done | xargs -P 5 -L 1 bash -c 'one $0 $1'
+wait $p; echo "gait $?"; \grep "measured\|PASS\|FAIL" $O/gait_gate.txt; wait $q; echo "look $?"
+: > $O/see_through.txt; for l in ${*:-LOD0 LOD1 LOD2 LOD3}; do for c in Standing_Walk2_Running_Sprint Attack Death_Dead Hit_Fidget; do echo "== $l $c" >> $O/see_through.txt; grep "^SEE" $L/st_${l}_$c.txt >> $O/see_through.txt; done; done; grep -A2 "^==" $O/see_through.txt | cut -c1-230

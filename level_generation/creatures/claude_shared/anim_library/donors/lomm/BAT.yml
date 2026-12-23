@@ -1,0 +1,105 @@
+rig: lomm/BAT
+verdict: A
+summary: "Small bat with a complete air set: roost, launch, hover, bite, sonic shout, two recoils and two three-part deaths. First choice for any bat."
+body: "bat, body 0.12 m high in the facts (wing span is several times that), 37 joints, wing of upper arm, wrist and three finger rays per side, jaw, ears, two short legs with toes"
+base_for: ["bats of any size", "small membrane-winged flyers that hover on the spot"]
+candidates:
+  - "mm7_m158 Bat A-C (own rig, procedural clips): whole set"
+  - "mm6_bat: already done, mm6_bat_rework_codex fitted these clips on 2026-12-03; use its fit as the pattern"
+not_for:
+  - "feathered birds: the wing folds along finger rays"
+  - "large flyers such as wyverns and drakes: 2.2 wing beats per second look frantic on a heavy body"
+  - "a forward flight or glide: there is no such clip, StandAir has to serve for both"
+same_as_mm9: "none, MM9 has no bat"
+clips:
+  - clip: StandAir
+    role: standing
+    grade: A
+    motion: "one wing beat in 0.45 s: wide down stroke, wings bend at the wrist and are pulled up half folded; the body rises and sinks against the wings; loop closes exactly"
+    use: "hover and, played with forward speed, flight"
+    fix: "for flight pitch the body 10 to 15 degrees nose down"
+  - clip: HAttackAir1
+    role: attack_melee
+    grade: A
+    motion: "first beat lifts the chest and lets the legs hang, second beat throws the body forward and down with the jaw wide open at about 0.55 to 0.65 s, third beat recovers; starts and ends in the hover pose"
+    use: "diving bite of a bat or small drake"
+    fix: "has no contact event; set it at about 0.6 s"
+  - clip: rattack1
+    role: attack_ranged
+    grade: B
+    motion: "head and chest pull back for 0.3 s, then the open mouth is pushed forward as the wings beat down (event 0.35 s)"
+    use: "sonic shout or spit"
+    fix: "ends 21 degrees off with the wings level instead of up; add about 0.08 s to finish the up stroke"
+  - clip: WinceAir1
+    role: hit
+    grade: A
+    motion: "thrown back until it is past upright, rolls to one side with the wings out of step, two beats to recover level"
+    use: "strong hit reaction in the air"
+    fix: ""
+  - clip: WinceAir2
+    role: hit
+    grade: A
+    motion: "head drops, then the body is thrown up and twisted with one wing high and one low, recovers in 0.3 s"
+    use: "second hit reaction, different side"
+    fix: ""
+  - clip: DieAir1
+    role: dying
+    grade: A
+    motion: "one weak beat, rears up and tips over backwards until it lies belly up in the air with the head pointing back"
+    use: "death in the air, followed by Fall1 and FallDown1"
+    fix: ""
+  - clip: Fall1
+    role: fall
+    grade: A
+    motion: "belly up, loose wings flutter twice in 0.5 s while it drops; body does not move by itself"
+    use: "loop until it reaches the floor"
+    fix: "loop is 8 degrees open, blend 2 frames"
+  - clip: FallDown1
+    role: fall_dead
+    grade: A
+    motion: "hits the floor on its back, wings are thrown up and flop down, one small second twitch, lies flat"
+    use: "landing of the corpse"
+    fix: ""
+  - clip: DieAir2
+    role: dying
+    grade: A
+    motion: "two beats, folds the body and tips over backwards with both wings trailing straight up"
+    use: "death in the air, followed by Fall2 and FallDown2"
+    fix: ""
+  - clip: Fall2
+    role: fall
+    grade: B
+    motion: "falls on its back, wings held above by the air, only the feet and wing tips tremble"
+    use: "longer drops"
+    fix: ""
+  - clip: FallDown2
+    role: fall_dead
+    grade: A
+    motion: "lands on its back, wings collapse to the sides, one leg kicks, lies still"
+    use: "landing of the corpse"
+    fix: ""
+  - clip: Launch
+    role: air_transition
+    grade: B
+    motion: "lets go with the feet, body swings from hanging to level as the wings unfold; drops little"
+    use: "ambush from the ceiling after Roost"
+    fix: "ends 40 degrees from the hover pose with the wings level; join StandAir at the frame where its wings are level"
+  - clip: Roost
+    role: sit_lie
+    grade: A
+    motion: "hangs by the feet head down with folded wings, head turns slightly to the side and back"
+    use: "resting bat under a ceiling or branch"
+    fix: "root is at body height, so hang the model by its feet joints"
+  - clip: FidgetAir1
+    role: fidget
+    grade: A
+    motion: "two hover beats while the head turns to his left and opens the mouth"
+    use: "variation in the hover"
+    fix: ""
+  - clip: FidgetAir2
+    role: fidget
+    grade: A
+    motion: "two hover beats with a small lift of the head"
+    use: "variation in the hover"
+    fix: ""
+seen: "the ready sheet cuts the wings off; own sheets with a camera 2.7 times farther away, 12 frames, all clips at 90 degrees, and Launch, StandAir, HAttackAir1, rattack1 and WinceAir1 at 0 degrees; body orientation measured"

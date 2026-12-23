@@ -1,0 +1,100 @@
+rig: lomm/WIGHT
+verdict: B
+summary: "Slim clawed undead with full hands. Best for its three claw attacks (one hand, two hands in turn) and the shielding hit; walk, run and the death all need floor repair, and the ranged clip is only a bow."
+body: "slim adult, 1.87 m, 66 joints, five fingers of three joints per hand, toes, two hair chains, sockets LHand1 and Rhand1, RangeAttack on the head"
+base_for: ["clawed, unarmed undead with fingers, once walk, run and die1 are put on the floor"]
+candidates:
+  - "mm7_m470 Ghoul (claws, one attack that is also his cast today): hattack2 and hattack3 as attacks, wince2 as a second hit"
+  - "vampires mm7_m422, mm8_m464, mm8_m468: hattack2 or hattack3 as a claw attack, wince2 against light or fire"
+  - "mm7_m430 Wight (dagger, floor-long robe): hattack1, which leaves the legs still; hattack2 and hattack3 step 0.5 m and would pull the robe"
+not_for:
+  - "sword or dagger chops: open hands rake upwards or down close to the body"
+  - "archers and casters: Rattack1 has no arm gesture, the missile leaves the head"
+  - "heavy bodies: light steps, little weight in the hits"
+same_as_mm9: "none, MM9 has no wight; mm9/GHOUL is different work"
+clips:
+  - clip: hattack2
+    role: attack_melee
+    grade: A
+    motion: "right hand pulled low behind the right hip, he steps forward about 0.5 m with the right foot and claws up across the front to his left at face height, then steps back into the stand; 0.9 s, contact 0.466 s"
+    use: "lunging claw: ghoul, vampire, wight"
+    fix: "keep the step in place, the hips move forward and back by 0.2 of the body height"
+  - clip: hattack3
+    role: attack_melee
+    grade: B
+    motion: "the same step and right claw up to his left, then the left hand claws across to his right and up; steps back; 1.23 s, contacts 0.366 s right and 0.666 s left"
+    use: "double claw"
+    fix: "the left upper arm turns 89 degrees in one frame at 1.07 s on the way back, smooth 1.0 to 1.2 s"
+  - clip: hattack1
+    role: attack_melee
+    grade: B
+    motion: "right hand raised over the shoulder and raked down in front to the hip, the left hand follows 0.1 s later; feet and hips do not move; 1.0 s, contacts 0.512 s right and 0.61 s left"
+    use: "standing two-handed rake, bodies in a long robe"
+    fix: "stiff below the waist: add a small lean and knee bend"
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "throws both forearms up in front of the face, sinks 0.15 m, holds, lowers them; 1.1 s"
+    use: "shielding from light, fire or a blow to the head"
+    fix: "stands 2 cm above the floor, subtract it"
+  - clip: threat
+    role: taunt
+    grade: A
+    motion: "hunches, then slowly raises the right hand and points forward at shoulder height, lowers it; 2.0 s"
+    use: "sighting the party, curse gesture"
+    fix: ""
+  - clip: die1
+    role: dying
+    grade: B
+    motion: "sinks backwards and to the side onto his knees by about 0.6 s with the arms spread, then falls forward on his face; ends on his belly; 1.7 s"
+    use: "slow collapse of a light body"
+    fix: "the whole clip is too high from its first frame, he does not rise at the end: it was authored with the origin at the feet, the others with the origin at mid-body. Subtract about 0.89 m at the start, easing to 0.924 m at the end; the body still hovers a few cm at 0.7 to 1.2 s"
+  - clip: walk
+    role: walking
+    grade: B
+    motion: "narrow prowling steps, arms half raised in front in turn; stride 1.26 m in 1.03 s"
+    use: "stalking walk of a ghoul or vampire"
+    fix: "sinks 7 to 15 cm, different in every frame: lift about 0.12 m and ground the feet per frame; loop is open by about 10 degrees, blend it"
+  - clip: run
+    role: run
+    grade: B
+    motion: "crouched run with bent arms and hands held up before the chest, heels kick high; stride 1.74 m in 0.77 s"
+    use: "scurrying run of a ghoul"
+    fix: "sinks 2 to 14 cm, different in every frame: ground the feet per frame; loop is open by about 12 degrees, blend it"
+  - clip: wince1
+    role: hit
+    grade: B
+    motion: "right hand jerks across the body to his left and the upper body turns with it, the legs hardly react; 0.8 s"
+    use: "light hit"
+    fix: "add a knee dip or a sway of the hips; stands 2 cm above the floor"
+  - clip: stand
+    role: standing
+    grade: B
+    motion: "feet side by side, slightly hunched, arms hanging, short breath; 0.83 s, loops"
+    use: "idle of a clawed undead"
+    fix: "breathes too fast, play it at a third to half speed"
+  - clip: fidget1
+    role: fidget
+    grade: B
+    motion: "slow deep bow and crouch, head goes down and the hands reach low, hips drop 0.15 m, comes up again; 1.63 s"
+    use: "sniffing at the floor, feeding, bow"
+    fix: ""
+  - clip: search
+    role: fidget
+    grade: B
+    motion: "turns the head and shoulders to his right, then to his left, arms still; 1.37 s"
+    use: "quiet idle"
+    fix: ""
+  - clip: taunt
+    role: taunt
+    grade: C
+    motion: "small heave of chest and shoulders with the elbows drawn back; 1.2 s"
+    use: "quiet idle; too small to read as a taunt"
+    fix: ""
+  - clip: Rattack1
+    role: attack_ranged
+    grade: C
+    motion: "identical to fidget1, a slow bow and crouch; the missile leaves the head at 0.533 s"
+    use: "at most a breath or scream from the mouth"
+    fix: "no arm gesture, so no spell cast; take a cast from another rig"
+seen: "all clips at 35 degrees with 8 frames, stand, threat, search and taunt again with 12; attacks, hits, death, walk and run at 0 and 90 degrees with 12 frames, walk and run at 90 degrees with 20 (die1 leaves the picture at the top because it floats)"

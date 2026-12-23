@@ -16,6 +16,11 @@ Result: one session, 15 Meshy credits, no hand posing, first in-game result acce
   and a lagging tail look natural with a few parameters, and every frame can be checked automatically.
 - **Compact bodies take Blender automatic (heat) weights well.** No proxy skeleton, no weight surgery.
 
+**Look for a donor first (since 2026-12-22).** MM9 and Legends of Might and Magic have animator-made rigs with full clip sets for
+cows, goats, pigs, wolves, cats, dogs, spiders, dragons, bats, birds and more. Read the
+[donor index](claude_shared/anim_library/donors/DONORS.md) and take a whole rig and clip set when the body matches; the procedural
+clips below are for bodies without a good donor. Rule: [ANIM_LIBRARY.md](ANIM_LIBRARY.md).
+
 ## Steps (reference scripts in `mm6_rat_claude/scripts/`)
 
 0. **HD masters first ([CLAUDE_HD_MASTER_REFERENCES.md](CLAUDE_HD_MASTER_REFERENCES.md)).** Before any Meshy job,
@@ -51,6 +56,7 @@ Result: one session, 15 Meshy credits, no hand posing, first in-game result acce
    - tail: per-segment yaw/pitch sine with a phase lag along the chain, amplitude growing to the tip;
    - actions: keyed parameter sets (hips offset/pitch/roll, spine, head, paw offsets, tail lift, or free FK legs)
      with smoothstep between keys, choreographed from the native action frames;
+   - two-legged creatures (lizardmen, minotaurs, ogres): `claude_shared/gait_gate.py <glb>` checks sway and head bobbing in walks and runs; its limits do not fit four-legged ones
    - **floor rules every frame**: lift the root if body/head/upper legs sink; aim tail segments up when their end
      dips under the floor; swing an underside leg about its upper joint until its paw clears (lying poses).
    Dead = last Death pose held 1 s. Check with `clip_sheet.py` and a per-clip min-z report (target ≥ −1.5 cm).
@@ -300,7 +306,8 @@ Use the following checks for later dragons, adapting anatomy and motion to their
   rotating segments up until clear arcs the whole tail upward.
 - **Spellcasters need a Cast clip distinct from Attack** (engine check), and `attack_ranged` must not be the cast
   clip either. A head socket in the cast event's `glow` places the glow
-  and the release.
+  and the release. A mouth keeps the plain glow; paws, claws or fists that throw magic take MM9's sparkles
+  (`glow_effect`, [humanoid playbook](CLAUDE_HUMANOID_NPC_PLAYBOOK.md#sparkles-for-spells-and-elemental-attacks-user-decision-2026-12-23)).
 - **LOD0 reduction:** a vertex-group Decimate modifier barely reduced this mesh; edit-mode `mesh.decimate` on the
   part's selected faces works.
 - **Size:** match the native standing height (alpha bbox px × SFT frame scale) to the mean Standing-clip height: 245 × 0.8 / 0.458 m ≈ 428. Silhouette area (359) undersized this winged biped.

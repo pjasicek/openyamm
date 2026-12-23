@@ -1,0 +1,4 @@
+source $(dirname $0)/env.sh; B low.py; H=$P/work/low.blend; R=$P/review
+S $H $R/l_body.png zoom=body res=900 views=front,back,left,tq cull=1 & S $H $R/l_head.png zoom=head res=900 views=front,tq,left,btq cull=1 & S $H $R/l_torso.png zoom=torso res=900 views=front,left,btq,low cull=1 & S $H $R/l_face.png zoom=face at=0,-.12,1.14 res=900 views=front,tq,left,left size=.2 cull=1 & wait
+S $H $R/l_side.png at=.2,0,.86 size=.42 res=900 views=left,120/0,150/0,back cull=1 & S $H $R/l_boot.png zoom=boot res=900 views=front,left,back,20/50 cull=1 & S $H $R/l_hand.png zoom=hand res=900 views=front,right,back,left cull=1 & S $H $R/l_handl.png zoom=handl res=900 views=front,right,back,left cull=1 & wait
+S $H $R/l_up.png at=0,0,.55 size=.7 res=900 views=0/-60,90/-35,180/-60,0/-88 cull=1 & S $H $R/l_wire.png zoom=body res=900 views=front,back,left,tq cull=1 wire=1 & wait

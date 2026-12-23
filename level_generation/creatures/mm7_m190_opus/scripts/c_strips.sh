@@ -1,0 +1,2 @@
+source $(dirname $0)/env.sh; cd $P; ../claude_shared/gltf_venv/bin/python -W ignore scripts/clips.py 2>&1 | grep -v Runtime | cut -c1-520
+B strip.py $P/review/s_attack.png Attack:front:10 Attack:right:10 Attack:left:10 & B strip.py $P/review/s_gait.png Walk2:left:10 Walk2:front:10 Running:left:10 Running:front:10 Sprint:left:10 & B strip.py $P/review/s_rest.png Standing:front:6 Hit:front:10 Hit:left:10 Fidget:front:10 Fidget:left:10 Death:left:10 Death:front:10 & wait

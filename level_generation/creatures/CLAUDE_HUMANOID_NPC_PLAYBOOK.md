@@ -7,6 +7,18 @@ motion probes; best current template), `mm6_bar1_claude/` (sword, rig-first gate
 Second route, for bodies Meshy models badly (faces, hands, layered garments, hair): a hand-modelled Blender body
 built by Astra from scripts, under Claude as lead, with Meshy painting frozen UVs only:
 [Astra Blender route](CLAUDE_ASTRA_BLENDER_ROUTE.md) (`mm6_pfem_astra/`, user verdict "very good", 2026-12-18).
+Third route, the same hand-modelled body made by Claude agents, with Codex painting over renders instead of Meshy:
+[The December wave](#hand-modelled-by-claude-the-december-wave-2026-12-23) at the end.
+
+## Two choices to make before anything else
+
+- **Rig and clips:** MM9 or Legends of Might and Magic first, then the local RPG set, then Mixamo, then hand-made. Start at the
+  [donor index](claude_shared/anim_library/donors/DONORS.md); the rule is in [ANIM_LIBRARY.md](ANIM_LIBRARY.md). This playbook's
+  retarget scripts are written for the RPG set and Mixamo; for an MM9 or LoMM skeleton fit the joints and copy the clips with
+  `mm6_gua_rebuild_claude/scripts/clips_mm9.py`.
+- **UVs:** `claude_shared/uv_atlas.py` (PartUV charts, seam pass, sparrow packing), frozen before the paint, then Meshy at 4K with
+  `enable_original_uv: true`: [texture quality pass, section 0](claude_shared/TEXTURE_QUALITY_PASS.md). The reference
+  projects below are older and copy Meshy's own UVs back (`transfer_uv.py`); do not repeat that.
 
 ## Default route: source-frame rig with gates
 
@@ -27,6 +39,7 @@ Viewer and game are confirmation, not discovery.
 | G5 fingers + grip | fist for our fingers, source grip direction | `finger_weights.py`, `reduce_rigged.py` (after weights), `grip_from_source.py`, `grip_solve.py`, `apply_grip.py`, `g5_hand_stretch.py` on every clip | hand edges ≤ ~4.5x, thumb over the handle |
 | G6 contacts | prop and limbs vs body on the posed mesh, half frames | `g6_contacts.py`: **inside test on the closed skin only**, proximity for open shells (feather cards, panels, cloth); whole prop length sampled | nothing inside the skin |
 | G6 feet + motion | soles on the floor, no jerks | `sole_probe.py` (lowest foot vertex per frame), `jerk_probe.py` (world rotation step and its change per 1/48 s for head, arms, feet) | grounded soles within ±2 cm; no step or second difference far above the source's own |
+| G6 sway + head bobbing | **required for every walk and run** (user, 2026-12-23: goblin soldier swayed, lizardman villager bobbed) | `claude_shared/gait_gate.py <glb>`: seconds, reads the finished GLB, any two-legged rig; head travel up and sideways, pelvis travel, nod, tilt, trunk lean, jerky bounce | exit 0. Exit 2 = not measured, not a pass. Over the limit: repair by `opus_wave/HEAD_BOB.md` (cause first, then pelvis, trunk, neck, legs solved again). `claude_shared/gait_calm.py` does it on the finished GLB without a rebuild and `gait_check.py` measures feet, floor and cuts after it; options for cloaks, robes and staffs are in `mm6_sor1_astra/scripts/gait_calm_local.py`. On purpose (limp, zombie): `--allow` and a line in the README |
 | G7 look | textured renders from the party's camera, viewer, game | `render_clip_glb.py` (front = party eye height, side, close-ups), `check_viewer.mjs`, in-game tours | only after the numbers pass |
 
 `rebuild.sh` (STAGE=rig, then STAGE=anim) replays cleanup → rig → retarget → foot levelling → carry → authored
@@ -82,6 +95,12 @@ The Codex natm attack looked artificial because it was built on clips that canno
 - **Held prop in idle/locomotion** (`author_carry.py`, `carry.json`): wrist in the chest frame plus a share of the
   clip's own wrist motion (idle/walk 0.3, run 0.35), prop direction fixed in the pelvis frame, same global arm solve.
   Angle a long prop so its butt clears the hip (tip slightly out with the hand 4 cm further out and forward).
+- **One-handed weapon from a donor rig: never copy the donor's wrist** (MM8 pirate, user review 2026-12-22). The LoMM bandit's
+  wrist flares the blade sideways in the stand and differs per clip; on a full hand in a wide cuff it looked broken. Solve the hand
+  from the forearm and a chosen blade direction, the same in every clip's first and last frame (`wield`, `sway`, `swing`, `settle` in
+  `mm8_m412_opus/scripts/clips.py`), then run its gate on EVERY frame with the real meshes: weapon, hand, cuff and sleeve against
+  the body, hanging cloth against the legs, weapon against the floor (`hand_gate.py`), and look at strips that follow the hand
+  (`hand_strip.py`).
 - **Long props through the body**: `spear_clear.py` turns the hand the least (≤ 36°, wrist only, smoothed) where
   the shaft enters the skin, on clips that keep their source arms. Run it before the twist bake.
 - **Props from the HD prop references**: model the silhouette, texture by planar projection (`make_props.py`,
@@ -166,11 +185,41 @@ Water creatures need water maps (`outa3.odm`, `oute1.odm`). Never run two game p
 - Keep professional and authored clips at their intended speed; gameplay timing never changes for a model.
 - Attack and cast: mark the blow/release with `animation.events` `impact`; author the wind-up close to the native
   action (±20 % reads fine); keep the follow-through within the recovery; missiles and spells charge at the
-  events' `glow` sockets and leave their `release` (placed in `timing_review/`).
+  events' `glow` sockets and leave their `release` (placed in `timing_review/`). Hands, staffs and weapons sparkle:
+  [Sparkles for spells and elemental attacks](#sparkles-for-spells-and-elemental-attacks-user-decision-2026-12-23).
 - Death and fidget can be any length (the engine finishes them); hit is cut at the native length, keep it short.
 - Measure the blow (contact for a thrust, fastest tip motion while pointing at the target for a cut), never guess.
 - Ease every one-shot clip from and to Standing frame 0 (the engine crossfades only 0.06–0.12 s, not into deaths).
 - The engine plays `run` above 2.4 × scale units/s; check each tier's speed before polishing a run.
+
+## Sparkles for spells and elemental attacks (user decision, 2026-12-23)
+
+The user prefers the sparkles on the hands of MM9's Evil Grand Sorcerer to the round coloured glow. Every MM6-MM8
+creature that casts, or whose ranged attack is an elemental missile, gets them on its sockets:
+
+```yaml
+sockets: {palm_left: Socket_Palm_Left, palm_right: Socket_Palm_Right}
+events:
+  attack_ranged: {impact: 0.53, glow: [palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
+  cast: {impact: 0.83, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+```
+
+- **Where:** on what the gesture throws the magic with: the palms, a staff head or wand, the bow hand
+  (`arrow_release`), a blade. A melee blow that carries an element may have them too (it needs a `color`). Mouths,
+  eyes, stingers and machines keep the plain glow: leave `glow_effect` out.
+- **Ranged elemental attacks:** check the monster's Attack 1 and Attack 2 missile in `monster_data.txt`. Fire, Air,
+  Water, Earth, Mind, Spirit, Body, Light, Dark and Energy need `glow` sockets in `attack_ranged`, not only in `cast`.
+  An arrow or a rock shows nothing by itself, so a creature with both kinds of attack needs no exception.
+- **Colour:** leave `color` out. The game tints the sparkles with the colour of the spell or missile, so every tier has
+  its own. MM9's are always green or red.
+- **Scale:** none on people. The effect has the count, speed, life and size of MM9's, and MM9's sorcerer is as tall as
+  our casters (about 200 units). On giants use `glow_scale` of about height / 200. Do not carry over an old
+  `glow_scale` below 1: it was there to shrink the round glow.
+- **Timing:** the game starts them 16 % into the wind-up and lets them run 0.43 s past the release, as MM9's; only
+  `impact` has to be right.
+- **Check:** `opus_wave/cast_film.py <out> --world mm7 --id <monster id>` films the creature casting at the party in slow
+  motion. The dots must sit on the palm, not the wrist, and stay
+  on the hand also in a fast swing (user, 2026-12-23), with only a few left behind as a short trail.
 
 ## Arm and hand gate (goblin postmortem, 2026-10-07)
 
@@ -251,7 +300,26 @@ Every arm, wrist, hand and prop fault was measurable before the user saw it. Bef
 
 - MakeHuman/MPFB bodies or proxy rigs as the shipped body or rig (likeness lost, misplaced joints, nine review
   rounds on the goblin).
-- Texturing before the mesh and rig are final; conformal or Smart UV unwraps of noisy Meshy meshes (use Meshy UVs).
+- Texturing before the mesh and rig are final; conformal or Smart UV unwraps of noisy Meshy meshes (use `uv_atlas.py`).
 - Choosing a weapon clip by its name; per-frame independent arm solves; synthetic foot paths for a run.
 - Trusting retargeted feet, toes, clavicles or idles without measuring them.
 - Inside tests against open shells (any point behind a feather card counts as "inside").
+
+## Hand-modelled by Claude: the December wave (2026-12-23)
+
+14 characters rebuilt in `*_opus/` projects (the pirate `mm8_m412_opus/` was the pilot), all installed; the user's verdict is open.
+Rules of the job: [BRIEF](opus_wave/BRIEF.md). All lessons with their scripts: [ASTRA_TIPS](opus_wave/ASTRA_TIPS.md), section "From the wave";
+read that section before building LODs or painting a face. What held for most of them:
+
+- **Order:** detailed body and game mesh (up to 12,000 triangles) -> donor rig and clips -> review of shape and motion -> UVs frozen -> bake ->
+  Codex paints over renders of the detailed body, the pictures are projected back -> tiers -> LODs -> review in the game -> install.
+- **Paint-over:** give each oblique area (shoulder, cheek, inner thigh) its own picture; where two pictures only graze a surface the paint is weak.
+  Faces, brows and beards are judged as a crop of the normal game shot, not enlarged: brows decide the mood, shadow in the paint turns to stubble.
+- **Openings:** close every mouth, sleeve, hem and collar behind its edge, and count see-through rays on every LOD, with the arm raised as well.
+- **Far LODs are half of the work.** The shared builder reduces cloth, lining and skirt layers apart and at rest, so they tear when the body bends, and
+  no gate sees it. Use a triangle budget per garment; build belts, straps, skirts, claws and curls from chosen LOD0 rings; add the linings last; compute
+  the normals anew. Then look at LOD1-3 in Running, Attack and Death, from behind too.
+- **Feet:** measure the drift of a planted foot in every clip, Attack and Hit too (the pilot shipped with 86 to 177 mm); a held weapon must lie on the floor in Dead.
+- **Townspeople need an attack too:** most old models played their walk when provoked.
+- **After the install:** compare the parsed `actors.yml` rows with the backup (aliases), validate every world, and run `opus_wave/cooked_check.py`:
+  a full model cook that was already running can put the old model back.

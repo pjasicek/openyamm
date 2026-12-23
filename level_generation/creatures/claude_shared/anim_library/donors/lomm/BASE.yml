@@ -1,0 +1,340 @@
+rig: lomm/BASE
+verdict: B
+summary: "Shared clip set of the LoMM player classes: seven deaths and seven hits by body part, swim, climb, fall, squat, taunts and reloads. Good as a store of single clips and as a player body; its attacks are 0.2 to 0.4 s upper-body snaps with frozen legs. LAYERS: every class file has a weight set named top (Spine1 and all above it at 1; Pelvis, Spine and legs at 0). Lower-body clips: Run, walk, crouchwalk, crouchrun and their reverses. Upper-body clips: all Wattack_* and Reload_*, and stand1 to stand8 when moving. Whole-body: backpedal, swim, standwater, climb, Fall, both jumps, taunts, Wince*, Die*, CrouchDie*, crouchidle. PAIRS for a full clip: legs from Run, walk or crouchwalk (or the stand itself) under stand1 + Wattack_Melee1 (one-handed, class clip), stand2 + Wattack_twohanded1 (class clip), stand3 + Wattack_throw + Reload_throw, stand4 + Wattack_Crossbow1 + Reload_crossbow, stand5 + Wattack_wand1 + Reload_wand, stand6 + Wattack_bow1 + Reload_bow; stand7 and stand8 equal stand5 and serve staff and scroll."
+body: "adult, 1.75 m on a class body, 95 joints of which 22 carry the body, thumb and one finger block with two joints each; hair, skirt and tabard helper joints; hand sockets are on the class rigs (RHand1 to 4, LHand1)"
+base_for:
+  - "third-person body of another player (co-op): one skeleton for every class with weapon stands, run, swim, climb, fall, squat, hits and deaths, layered at Spine1"
+candidates:
+  - "co-op player bodies: Run, swim, climb, Fall, Wince0 to 6, Die0 to 6 with the weapon stands as the upper layer"
+  - "mm8_m416 pirate woman and mm8_m632 dark dwarf, both with a crossbow: stand4, Wattack_Crossbow1, Reload_crossbow"
+  - "mm8_m412 pirate: Die3 or Die4 and WInce4 as variety beside the BANDIT set"
+  - "mm6_thf and mm7_m410 thieves: crouchidle, CrouchDie1, taunt1"
+  - "mm8_m576 triton: swim and standwater, only if it is ever shown in water"
+  - "mm7_m352, mm7_m362 and mm8_m620 townsmen: Die3, Die4, Die0, Wince5, Wince6"
+not_for:
+  - "archers mm6_arc1, mm7_m154, mm7_m214, mm8_m628: the bow clip has no draw and the reload never reaches a quiver"
+  - "casters and staff carriers: wand, staff and scroll are one 0.2 s recoil"
+  - "plain walking of townsfolk: the walk is a jog with frozen arms"
+  - "melee as it is: BASE itself has none, the class files hold it"
+  - "big or beast bodies: the falls are timed for a human"
+same_as_mm9: "none: mm9/PLAYER and mm9/WARRIOR have this skeleton but only the four warrior clips; none of the BASE clips is in them"
+clips:
+  - clip: Die3
+    role: dying
+    grade: B
+    motion: "both arms fly out to the sides (0.3 s), he doubles over into a half squat with the arms across the belly (0.8 to 1.0 s), half rises, drops on his knees at 1.7 s and falls flat on his face by 2.2 s; feet stay planted until the knees go"
+    use: "death of any unarmoured or light human; the clutch and the knee drop read well from far away"
+    fix: "blend the first 0.15 s: the clip opens in a guard pose about 35 degrees (arms, spine) from stand5; lift by the class rig's own floor_m; the pelvis is pinned over one spot, the game moved the body by the Velocity event: move the root, or the feet slide"
+  - clip: Die4
+    role: dying
+    grade: B
+    motion: "right arm swings back as if the right side was hit, he sways, folds forward with a hand to the head (1.2 to 1.7 s), then the legs give way and he falls on his back by 2.3 s, knees bent, arms spread"
+    use: "slow death on the back: guards, mages, townsfolk"
+    fix: "blend the first 0.15 s: the clip opens in a guard pose about 35 degrees (arms, spine) from stand5; the last 0.6 s sinks 6 cm, lift by the class rig's own floor_m; the pelvis is pinned over one spot, the game moved the body by the Velocity event: move the root, or the feet slide"
+  - clip: Die0
+    role: dying
+    grade: B
+    motion: "head whips forward and back, he leans back and sways on planted feet for 1.2 s, knees fold at 1.6 s, falls straight forward on his face at 2.0 s with a small bounce of the legs"
+    use: "head wound; last shot at a standing man"
+    fix: "blend the first 0.15 s: the clip opens in a guard pose about 35 degrees (arms, spine) from stand5; the sway from 0.7 to 1.5 s is long, cut 0.4 s; lift by the class rig's own floor_m; the pelvis is pinned over one spot, the game moved the body by the Velocity event: move the root, or the feet slide"
+  - clip: Die2
+    role: dying
+    grade: B
+    motion: "folds forward over the belly in 0.4 s, then both feet leave the floor and he drops backward to his left, ends on his left side, knees drawn up, hands on the belly at 1.2 s"
+    use: "quick death from a belly hit; short enough for weak monsters"
+    fix: "the opening pose is 39 degrees from stand5: blend 0.15 s; lift by the class rig's own floor_m; the pelvis is pinned over one spot, the game moved the body by the Velocity event: move the root, or the feet slide"
+  - clip: Die6
+    role: dying
+    grade: B
+    motion: "right leg is hit and pulled up, he hops on the left foot, bent double and holding the leg, until 1.0 s, tips over to his left and lies on his side by 1.5 s"
+    use: "leg wound death, variety for a crowd of humans; too specific as the only death of a monster"
+    fix: "blend the first 0.15 s: the clip opens in a guard pose about 35 degrees (arms, spine) from stand5; lift by the class rig's own floor_m; the pelvis is pinned over one spot, the game moved the body by the Velocity event: move the root, or the feet slide"
+  - clip: Die5
+    role: dying
+    grade: B
+    motion: "left leg is pulled up, two small hops on the right foot while bent double until 1.1 s, then he falls forward to his right with the left arm thrown up and lies on his right side at 1.7 s"
+    use: "as Die6 for the other leg"
+    fix: "blend the first 0.15 s: the clip opens in a guard pose about 35 degrees (arms, spine) from stand5; lift by the class rig's own floor_m; the pelvis is pinned over one spot, the game moved the body by the Velocity event: move the root, or the feet slide"
+  - clip: Die1
+    role: dying
+    grade: B
+    motion: "thrown back by a blast: the first frame is already on one leg, both feet are off the floor from 0.1 s, he lands on his shoulders at 0.5 s with the legs in the air, the legs come down at 1.1 s, ends flat on his back"
+    use: "death by explosion, fireball or a giant's blow"
+    fix: "no lead-in: blend 0.1 s from a hit frame; needs 1 to 2 m of root travel backward; lift by the class rig's own floor_m; "
+  - clip: CrouchDie1
+    role: dying
+    grade: B
+    motion: "from a half crouch he rises, stumbles forward and falls on hands and face by 0.75 s, ends with the hips still up"
+    use: "death of a crouching or hunched body (goblin, thief, ratman)"
+    fix: "the hips stay 0.26 m high at the end: let them settle for 0.3 s; starts in a crouch, not in crouchidle; the pelvis is pinned over one spot, the game moved the body by the Velocity event: move the root, or the feet slide"
+  - clip: CrouchDie2
+    role: dying
+    grade: B
+    motion: "from a half crouch the chest is knocked upright, arms forward, he sits down backward and lies on his back with bent knees by 0.9 s"
+    use: "as CrouchDie1, on the back"
+    fix: "starts in a half crouch, not in crouchidle; lift by the class rig's own floor_m; the pelvis is pinned over one spot, the game moved the body by the Velocity event: move the root, or the feet slide"
+  - clip: Wince5
+    role: hit
+    grade: B
+    motion: "hit in the left leg: lifts it with a bent knee, does not hop, balances on the planted right foot with the left arm out, puts the foot down again by 1.0 s; starts and ends in the same guard pose"
+    use: "leg hit on any human, also a stubbed toe or trap reaction"
+    fix: "cut the still last 0.25 s; the pose is 35 degrees from stand5, blend 0.1 s at both ends when stand5 is the stand"
+  - clip: Wince6
+    role: hit
+    grade: B
+    motion: "hit in the right leg: bends forward, right foot goes up behind him and comes down by 0.8 s, right hand reaches for the leg; left foot planted; same pose at both ends"
+    use: "leg hit, pair with Wince5"
+    fix: "blend 0.1 s at both ends when stand5 is the stand"
+  - clip: WInce4
+    role: hit
+    grade: B
+    motion: "right arm is flung up and far back behind him, the shoulders turn 25 degrees with it, then folds forward and comes back; both feet planted, knees give 0.11 m"
+    use: "shoulder hit on the weapon side; strong enough for a critical hit"
+    fix: "opens at the moment of impact and ends 41 degrees off stand5: blend 0.08 s in, 0.2 s out"
+  - clip: Wince3
+    role: hit
+    grade: B
+    motion: "left arm is thrown out and back to shoulder height, trunk leans to his right, back up in 0.5 s; feet planted"
+    use: "light hit on the shield or off-hand side"
+    fix: "opens at the impact, ends 44 degrees off stand5: blend 0.08 s in, 0.2 s out"
+  - clip: Wince2
+    role: hit
+    grade: B
+    motion: "arms fly back, then he folds deep over the belly at 0.3 to 0.45 s with the head at 0.9 m and the arms hanging forward; feet planted, hips drop 0.16 m"
+    use: "belly hit, heavy blow"
+    fix: "the clip stops while he is still bent over (79 degrees off stand5): add 0.4 s of recovery or play Die2 or Die3 after it"
+  - clip: Wince1
+    role: hit
+    grade: B
+    motion: "head and chest are knocked far back over bent knees (0.2 to 0.4 s, hips drop 0.14 m), left arm out, then the reaction carries him forward into a bow; feet planted"
+    use: "heavy chest hit or stun"
+    fix: "ends still bowed (49 degrees off stand5): add 0.3 s of recovery"
+  - clip: Wince0
+    role: hit
+    grade: B
+    motion: "head snaps to his right and back, left hand comes up beside the face, straightens in 0.4 s; feet planted"
+    use: "short head hit"
+    fix: "opens at the impact: blend 0.08 s in, 0.2 s out"
+  - clip: swim
+    role: swim
+    grade: B
+    motion: "breast stroke lying flat: arms forward, pulled apart and back under the chest while the knees draw up, frog kick, glide; symmetrical, closes cleanly"
+    use: "swimming humans, a triton or a co-op player body in water"
+    fix: "no travel and the body is 0.2 m over the origin: put the pelvis just under the water surface; the pull from 0.35 to 0.6 s is fast, 1.3 to 1.5 s per stroke suits an unhurried swimmer"
+  - clip: standwater
+    role: swim
+    grade: B
+    motion: "lies flat on the water, arms sculling in front, legs kicking slowly up and down by 0.3 m; it is not an upright treading of water"
+    use: "idle of a floating or diving swimmer"
+    fix: "set to the water height; needs an own upright pose if the head must stay out of the water"
+  - clip: climb
+    role: climb
+    grade: B
+    motion: "ladder climb in place: right hand and right foot up, then left hand and left foot, hips sway 0.1 m to the sides; chest and head hardly move"
+    use: "ladders in BLV maps for a player body or a thief"
+    fix: "move the root up about 0.33 m per step (the foot travel); lock hands and feet to the rungs"
+  - clip: swimreverse
+    role: swim
+    grade: C
+    motion: "swim played backward, key for key"
+    use: "none of its own; a swimmer does not move like this"
+    fix: "make it from swim by reversing time"
+  - clip: climbreverse
+    role: climb
+    grade: C
+    motion: "climb played backward, key for key"
+    use: "climbing down"
+    fix: "make it from climb by reversing time"
+  - clip: backpedal
+    role: walking
+    grade: B
+    motion: "whole-body backward walk, not a layer: bent knees, shoulders turning 48 degrees with the arms swinging against the legs, hips rise and dip 0.18 m; it looks tired and heavy"
+    use: "a wary retreat, a wounded man or a zombie-like shuffle backward"
+    fix: "the whole body stands 1.80 m behind and 0.16 m to the right of the origin: shift the root back; the ankles lift only 0.08 to 0.11 m and the planted feet do not hold an even speed"
+  - clip: backpedalrun
+    role: run
+    grade: C
+    motion: "backpedal squeezed from 1.5 to 1.2 s, no other motion"
+    use: "fast retreat"
+    fix: "as backpedal"
+  - clip: Run
+    role: run
+    grade: B
+    motion: "LOWER BODY LAYER: legs run with a long stride at about 2.8 m/s, both feet off the floor between steps, hips bob 0.09 m; arms are frozen straight out to the sides and the chest is frozen, a neutral pose the game covered"
+    use: "legs of a steady run under any carried weapon"
+    fix: "split at Bip01 Spine1: Pelvis, Spine and legs from this clip, Spine1 and everything above from another. Tried and clean: + stand5 (wand or free hands), + stand1 (one-handed weapon), + stand2 (two-handed). The chest then stays stiff: add 8 to 10 degrees of counter turn on Spine1, or take a whole-body run of another rig for unarmed people"
+  - clip: walk
+    role: walking
+    grade: C
+    motion: "LOWER BODY LAYER: a slow jog more than a walk, body low, rear shin kicked up level at each step, stance speed about 1.4 m/s; arms frozen folded in front of the chest as if holding a weapon"
+    use: "legs under a weapon stand when nothing better is at hand"
+    fix: "split at Bip01 Spine1: Pelvis, Spine and legs from this clip, Spine1 and everything above from another. Tried and clean: + stand6 (bow), + stand1, + Reload_bow (loading while walking). For a plain walk use another rig"
+  - clip: crouchidle
+    role: crawl
+    grade: B
+    motion: "deep squat on the heels, trunk forward, hands low in front; only breathing, hands do not move"
+    use: "hiding thief, scout, a man looking at tracks"
+    fix: "no clip leads down into it: 0.3 s blend from the stand works; lift by the class rig's own floor_m"
+  - clip: crouchwalk
+    role: crawl
+    grade: C
+    motion: "LOWER BODY LAYER, a waddle in a squat and not a crawl: legs step 0.35 m, the hips do not rise or fall at all, chest and arms are frozen with both hands forward"
+    use: "sneaking, only at a distance"
+    fix: "split at Bip01 Spine1: Pelvis, Spine and legs from this clip, Spine1 and everything above from another (+ crouchidle or a weapon stand); add 2 to 3 cm of hip bob; the lowest point of the body goes 7 cm under the floor"
+  - clip: crouchrun
+    role: crawl
+    grade: C
+    motion: "crouchwalk in 0.6 instead of 0.7 s"
+    use: "as crouchwalk"
+    fix: "as crouchwalk"
+  - clip: crouchwalkreverse
+    role: crawl
+    grade: C
+    motion: "crouchwalk played backward"
+    use: "sneaking backward"
+    fix: "as crouchwalk"
+  - clip: crouchrunreverse
+    role: crawl
+    grade: C
+    motion: "crouchrun played backward"
+    use: "sneaking backward"
+    fix: "as crouchwalk"
+  - clip: Fall
+    role: fall
+    grade: B
+    motion: "whole-body loop in the air: arms up and forward, waving a little, legs pedal alternately; closes cleanly"
+    use: "falling, being lifted by a spell, held by a giant"
+    fix: "the lower foot hangs 0.2 m under the origin: place the body by its height in the air"
+  - clip: RunningJump
+    role: jump
+    grade: C
+    motion: "held flight pose, one leg forward and one back, arms half raised, slow sway for 1.2 s; no push-off and no landing"
+    use: "middle part of a leap only"
+    fix: "needs a push-off, a landing and root travel"
+  - clip: Jump
+    role: jump
+    grade: C
+    motion: "held flight pose with the knees tucked and arms low at the sides, slow sway; no push-off and no landing"
+    use: "middle part of a standing jump only"
+    fix: "needs a push-off and a landing"
+  - clip: taunt1
+    role: taunt
+    grade: B
+    motion: "hands go up to the ears with open palms and he wiggles from foot to foot, hips swinging 0.14 m: a childish mocking; starts and ends exactly in stand5"
+    use: "jesters, goblins, imps, cheeky thieves, peasant children"
+    fix: "feet slide a few centimetres under the wiggle"
+  - clip: taunt2
+    role: taunt
+    grade: B
+    motion: "throws both arms up to his left, holds, brings them down across the belly, throws them up to his right, holds; feet planted, shoulders turn 45 degrees to each side; starts and ends in stand5"
+    use: "pointing at the sky, incantation or crowd gesture, storyteller, priest"
+    fix: "the two throws are fast (0.2 s): slow to about 1.3 times the length for a caster"
+  - clip: taunt3
+    role: taunt
+    grade: B
+    motion: "swings the arms out, spins a full turn on one foot with the other leg bent and an arm over the head like a dancer, then stands with the right hand at the mouth, nodding, for the last second; starts and ends in stand5"
+    use: "dancer or jester; the first 1.5 s alone is a spin"
+    fix: "the right foot, on which he turns, slides 0.25 m to the middle and back, lock it while he spins; never for a serious fighter"
+  - clip: Wattack_Crossbow1
+    role: attack_ranged
+    grade: B
+    motion: "UPPER BODY LAYER: aimed crossbow at breast height, recoil lifts both hands 7 cm and pushes them 6 cm back at 0.09 to 0.17 s, back in place at 0.25 s; hands keep 27 to 31 cm apart; legs frozen in a wide step"
+    use: "crossbow shot from the aim of stand4"
+    fix: "split at Bip01 Spine1: Pelvis, Spine and legs from this clip, Spine1 and everything above from another (lower: stand4, walk or Run); the pose is 20 degrees from stand4, blend it; hold the aim 0.3 to 0.5 s before it and let the recoil settle over 0.3 s"
+  - clip: Reload_crossbow
+    role: reload
+    grade: B
+    motion: "UPPER BODY LAYER over a still stand: lowers the crossbow to the belt, looks down, left hand works forward and back along it twice (string, bolt), lifts it to the aim again; starts and ends in stand4"
+    use: "loading a crossbow, the only one in both games"
+    fix: "feet do not move, so it can also run over walk; the left hand needs a hand lock to the stock at the string"
+  - clip: stand4
+    role: standing
+    grade: B
+    motion: "crossbow or short gun aim at breast height, left hand 25 cm in front of the right; right foot back; hands move 1 to 2 cm in 2 s"
+    use: "aim pose and idle of a crossbowman"
+    fix: "4 keys: add breathing and a weight shift"
+  - clip: Reload_bow
+    role: reload
+    grade: C
+    motion: "UPPER BODY LAYER over a still stand: bends 26 degrees and looks down, both hands fumble at belly height, comes up again; no hand goes to a quiver"
+    use: "stringing or repairing something in the hands"
+    fix: "not an arrow draw; for an archer take the arrow from the back by hand-keying"
+  - clip: stand6
+    role: standing
+    grade: B
+    motion: "bow held low across the belly, left hand forward at 1.1 m, right hand 26 cm behind it; nearly still"
+    use: "resting stand of an archer"
+    fix: "4 keys: add breathing"
+  - clip: Wattack_bow1
+    role: attack_ranged
+    grade: C
+    motion: "UPPER BODY LAYER: both arms already forward at shoulder height, the right hand draws only 7 cm (hands 36 to 43 cm apart) by 0.17 s and then moves forward; legs frozen"
+    use: "none as a bow shot; the arm height can serve as the aim frame"
+    fix: "a real draw (right hand back to the jaw, 0.6 s) has to be keyed; starts 73 and ends 62 degrees from stand6"
+  - clip: Wattack_throw
+    role: attack_ranged
+    grade: C
+    motion: "UPPER BODY LAYER: right hand starts behind and above the head, whips over in 0.1 s and ends low behind his right hip at 0.3 s while the trunk folds forward to 38 degrees; release at 0.125 s; legs frozen"
+    use: "throwing arc for a knife, axe or stone after retiming"
+    fix: "stretch to 0.8 s or more, add the wind-up from stand3 and a recovery (it ends 149 degrees off stand3 at the right arm), and give the front leg a step"
+  - clip: Reload_throw
+    role: reload
+    grade: B
+    motion: "UPPER BODY LAYER over a still stand: the throwing arm comes down, right hand goes to the belt and rummages there for 1.3 s, goes up into the throwing pose again; starts and ends in stand3"
+    use: "taking the next knife or stone, after Wattack_throw; its reverse first half is a usable wind-up"
+    fix: "the arm goes up in 0.2 s at the end, stretch that"
+  - clip: stand3
+    role: standing
+    grade: B
+    motion: "right hand raised above and beside the head, left arm forward, trunk upright; still"
+    use: "throwing or overhead stab pose, first frame of a throw"
+    fix: "4 keys; too tense for an idle"
+  - clip: Reload_wand
+    role: reload
+    grade: B
+    motion: "UPPER BODY LAYER over a still stand: bends a little, brings the wand to the belly, left hand goes to the belt behind the hip and comes to the wand at breast height, both hands work there from 1.2 to 2.3 s; starts and ends in stand5"
+    use: "caster fiddling with a wand, herbalist or tinkerer idle; can run over walk"
+    fix: "no fix for a still caster; the wand must be in the right hand"
+  - clip: Reload_staff
+    role: reload
+    grade: C
+    motion: "the same keys as Reload_wand; the staff is not planted or turned"
+    use: "none of its own"
+    fix: "use Reload_wand"
+  - clip: stand5
+    role: standing
+    grade: B
+    motion: "relaxed ready stand: right forearm forward at hip height, left arm low in front, right foot back, slight lean; hands move 4 cm in 2 s"
+    use: "neutral stand of a wand or dagger carrier; the taunts and reloads start and end in it"
+    fix: "4 keys: add breathing and a weight shift"
+  - clip: stand7
+    role: standing
+    grade: C
+    motion: "the same keys as stand5"
+    use: "none of its own"
+    fix: "use stand5"
+  - clip: stand8
+    role: standing
+    grade: C
+    motion: "the same keys as stand5"
+    use: "none of its own"
+    fix: "use stand5"
+  - clip: Wattack_wand1
+    role: cast
+    grade: C
+    motion: "UPPER BODY LAYER, a wand recoil and not a cast: the right hand at hip height jerks 16 cm back and half returns, 3 keys, 0.2 s; legs frozen"
+    use: "tiny kick after a wand shot"
+    fix: "split at Bip01 Spine1: Pelvis, Spine and legs from this clip, Spine1 and everything above from another; blend back into stand5 (27 degrees off)"
+  - clip: Wattack_staff1
+    role: cast
+    grade: C
+    motion: "the same keys as Wattack_wand1; there is no staff attack in this set"
+    use: "none of its own"
+    fix: "use a staff clip of another rig"
+  - clip: Wattack_scroll
+    role: cast
+    grade: C
+    motion: "the same keys as Wattack_wand1, with a HideWeapon event; nothing is read or raised"
+    use: "none of its own"
+    fix: "use a scroll or spell clip of another rig"
+seen: "played on lomm/PALADIN (BASE has 12 triangles): every clip at 35 and 90 degrees with 12 frames; attacks also at 0 and 270, walk, Run, backpedal, climb, crouchwalk and Jump at 0, all hits, taunts and four reloads at 0; deaths again with 18 frames; joint paths and skinned floor measured at 60 Hz; six layer pairs built and looked at"

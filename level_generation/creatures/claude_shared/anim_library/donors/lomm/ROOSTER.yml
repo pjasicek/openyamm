@@ -1,0 +1,76 @@
+rig: lomm/ROOSTER
+verdict: B
+summary: Longer-legged ground bird than HEN with a high-stepping walk and a quick lunging peck. The better donor of the two for a larger two-legged bird; no wing joints, and the run breaks the floor.
+body: "rooster, 0.74 m, 35 joints, three neck joints, beak, four tail joints, legs with three jointed toes per foot, no wing joints, socket jaw"
+base_for: ["tall ground bird that never opens its wings"]
+candidates:
+  - "mm6_ckt Cockatrice: Walk legs, HAttack1 and Wince2 for body, neck and legs, with its own wings layered on top"
+  - "mm7_7m504 zchicken: HAttack1 as a quicker peck than the hen's"
+  - "mm8_m572 Phoenix: Walk legs for its ground walk; its wings stay on their own rig"
+  - "new axe-beak or ostrich for a mod: whole set except Run, slowed for the size"
+not_for:
+  - "flying birds and anything that spreads its wings: there are no wing joints"
+  - "mm7_m390 Roc and mm8_m552 Thunderbird: they only fly and have no ground clips to fill"
+same_as_mm9: "all 10 clips are copies of mm9/ROOSTER; Run has the same 6 key poses (1.3 degrees on average) but lasts 0.5 s here and 0.35 s in MM9"
+clips:
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "coils the neck back until 0.18 s, rises, then drives body and neck forward and down, beak 34 cm out at 0.43 s, feet pivot on the toes, recovers to the stand by 0.7 s"
+    use: "peck or bite of a two-legged bird"
+    fix: "the event marks contact at 0.36 s but the beak is furthest out at 0.43 s; use 0.43 s"
+  - clip: Walk
+    role: walking
+    grade: A
+    motion: "even two-beat strut, about 0.6 m per 1.1 s cycle, foot lifts 5 to 6 cm with folding toes and stands cleanly for half the cycle; body and tail sway slightly"
+    use: "walk of a tall ground bird"
+    fix: "no head thrust; add it on the neck joints; loop seam 5.3 degrees"
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "head and neck thrown back and down to its right, body sinks, right foot kicks up in front, tail drops to the ground, recovers"
+    use: "strong hit"
+    fix: "1.2 s; play faster for a game hit; 3.5 cm under the floor at 0.2 s"
+  - clip: Wince1
+    role: hit
+    grade: B
+    motion: "ducks to its right, then the head rolls over to its left, right foot steps, recovers"
+    use: "light hit"
+    fix: "1.4 s; play about twice as fast"
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "ducks, straightens, falls backwards and onto its left side by 1.0 s with the head to its left, legs kick and fold"
+    use: "plain death of a bird"
+    fix: ""
+  - clip: Die2
+    role: dying
+    grade: B
+    motion: "jumps and turns over backwards between 0.33 and 0.6 s, up to 22 cm high, lands on its back with the legs up and rolls onto its left side"
+    use: "violent or comic death"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "draws the neck back, stretches up and forward with the beak raised, tail fans, sinks back"
+    use: "crowing"
+    fix: "beak does not open; add it on Xbeak"
+  - clip: Fidget2
+    role: fidget
+    grade: B
+    motion: "looks to its right, then tilts the head far to its left as if listening"
+    use: "looking around"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "motionless apart from a trace of sway"
+    use: "idle under the fidgets"
+    fix: "add small quick head turns"
+  - clip: Run
+    role: run
+    grade: C
+    motion: "body level, neck stretched, steps of 0.55 m from full split to full split"
+    use: "fleeing bird seen from afar"
+    fix: "6 keys only; the pushing foot points straight down and goes 8 cm under the floor, a ninth of its height; needs new foot keys on IK"
+seen: "ready sheet at 35 degrees; all but Stand at 90 degrees, 12 frames; walk, run, attack and deaths also at 0 degrees; foot phases, foot heights and beak path measured; mm9 Run compared by joint angles"

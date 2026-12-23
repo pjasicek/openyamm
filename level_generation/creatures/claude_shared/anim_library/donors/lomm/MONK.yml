@@ -1,0 +1,100 @@
+rig: lomm/MONK
+verdict: B
+summary: Hooded cultist in a long robe who stabs and slashes with a knife in the right hand and throws a spell with the left. Take the two knife attacks, the lunging left-hand throw and the kneeling death; take walk, run, punches and two-handed casts from mm9/MONK.
+body: "robed man, slightly stooped, 1.54 m, 55 joints, three two-joint digits per hand, a few robe bones, weapon socket RHand1 (RNode), spell socket on the left hand"
+base_for: ["hooded cultist or evil priest in a floor-length robe with a dagger in the right hand and a spell in the left"]
+candidates:
+  - "mm7_m290 hooded monk: Wattack1 and Wattack2 for the melee attack, die1 for the death"
+  - "mm6_mnk1 hooded monk: Rattack1 as the elemental throw (its installed attacks are unarmed), fidget2 as a fidget"
+  - "mm6_cle and mm6_mep (followers of Baa): taunt and concentrate as fidgets only, both carry a staff"
+not_for:
+  - "runners: there is no run clip"
+  - "bodies with visible legs: the knees and the step back in Rattack1 were animated to be hidden by the robe"
+  - "staff or two-handed weapons: the hands never work together on a shaft"
+same_as_mm9: "none. mm9/MONK is another skeleton (81 joints, robe and rope chains) with other clips. The mm9_same values near 180 only say that the bind poses differ, not that the poses do. MM9 is better for stand, walk, run, hits from the front and casting (castspell1-3); LoMM adds the knife attacks, the lunging throw, the big hit wince2 and the kneeling death"
+clips:
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "left hand, drawn back to his right shoulder while the right foot steps back and the knees bend, then flung flat forward and out to his left at 0.47 s; hips drop 0.15 m; the last second only settles back"
+    use: "one-handed spell or knife throw with body weight behind it"
+    fix: "cut to about 1.2 s, the tail from 0.8 s is slow; the right foot slides home on the floor, lift it"
+  - clip: Wattack2
+    role: attack_melee
+    grade: A
+    motion: "right hand, drawn low behind the hip with a turn to his right, swings out wide and round at shoulder height across to his left, contact 0.46 s; hips move forward and back, both feet stay planted"
+    use: "flat forehand slash with a dagger or short sword"
+    fix: ""
+  - clip: Wattack1
+    role: attack_melee
+    grade: B
+    motion: "both arms rise out to the sides, the right hand drops and stabs straight forward at chest height, the trunk leans in and the left arm goes back; contact 0.58 s; both feet stay planted"
+    use: "dagger stab by a robed figure"
+    fix: "the wind-up holds wide open arms for 0.2 s, shorten it for a trained fighter; add a short step for reach"
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "folds forward over the belly, then is thrown back and turned to his right, the right foot steps back and returns, back in stand after 1.1 s"
+    use: "strong hit for a robed body"
+    fix: "cut the last 0.3 s, it only stands"
+  - clip: die1
+    role: dying
+    grade: B
+    motion: "knees give way, he drops onto both knees, folds forward and slides flat onto his face, arms ahead; lies from about 0.9 s"
+    use: "quiet collapse for priests, monks and mages"
+    fix: "both hands end about 0.1 to 0.2 m under the floor, raise the arms in the last pose; hips stay in place, so the feet slide back"
+  - clip: die2
+    role: dying
+    grade: B
+    motion: "turns away from a blow, is thrown up and backwards with both arms high and the legs off the floor, lands on his back at about 0.9 s, legs bounce once, then still to 2.0 s"
+    use: "death by an explosion or a heavy blow"
+    fix: "left forearm ends through the floor (floor_m -0.27), raise it; cut the still end"
+  - clip: concentrate
+    role: cast
+    grade: B
+    motion: "both hands rise in front of the face, pass each other and open upwards, then sink; slight knee bend, feet planted, no push towards a target"
+    use: "charging a spell, blessing or summoning on the spot; not a bolt"
+    fix: "no contact event, set the release at about 1.2 s when the hands are highest"
+  - clip: taunt
+    role: taunt
+    grade: A
+    motion: "left hand goes to his right shoulder and sweeps flat out to his left as if throwing something away, then both arms sink; feet planted"
+    use: "dismissing gesture of a cult leader; also usable as a wide area cast"
+    fix: ""
+  - clip: wince1
+    role: hit
+    grade: B
+    motion: "head and chest jerk back, the left arm flies up in front, right arm goes back, slow return over a full second"
+    use: "light hit"
+    fix: "cut or speed up after 0.6 s"
+  - clip: fidget2
+    role: fidget
+    grade: B
+    motion: "both hands rise to the face, stay joined there for about 0.8 s with the body still, and sink"
+    use: "short prayer"
+    fix: "the last frame stands about 0.06 m further forward than the first, blend the last 0.3 s into the stand"
+  - clip: fidget1
+    role: fidget
+    grade: B
+    motion: "right arm crosses to the left forearm and back, then the left hand touches the right arm, as if straightening the sleeves"
+    use: "idle move for any wide-sleeved robe"
+    fix: ""
+  - clip: search
+    role: fidget
+    grade: B
+    motion: "turns the upper body to his right, bends forward and peers, returns; feet planted"
+    use: "suspicious look around"
+    fix: ""
+  - clip: walk
+    role: walking
+    grade: B
+    motion: "slow stooped shuffle, head forward, the right hand swings, the left hardly moves; 1.15 m per 1.37 s cycle"
+    use: "old or sinister robed walker; mm9/MONK walk is better for an upright one"
+    fix: "head and chest are 7 degrees off at the loop, blend the ends; toes go 0.05 m under the floor"
+  - clip: stand
+    role: standing
+    grade: C
+    motion: "stooped, arms away from the body, almost no movement in 1.7 s"
+    use: "start pose for the clips above"
+    fix: "add breathing"
+seen: "own sheets at 0, 35 and 90 degrees with 12 frames, larger ones of the attacks at 35, hand and foot paths of every clip; mm9/MONK at 35 and 90 degrees"

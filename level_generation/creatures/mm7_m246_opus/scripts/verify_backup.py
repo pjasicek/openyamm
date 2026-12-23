@@ -1,0 +1,4 @@
+"""verify_backup.py: every file in work/before_install/ against sha256.json, and the live files against the backup (what changed since)."""
+import hashlib, json, re; from pathlib import Path
+P = Path(__file__).resolve().parents[1]; R = P.parents[2]; O = P / 'work/before_install'; J = json.loads((O / 'sha256.json').read_text()); H = lambda f: hashlib.sha256(f.read_bytes()).hexdigest(); bad = [k for k, (h, n) in J.items() if not (O / k).exists() or H(O / k) != h or (O / k).stat().st_size != n]; print(len(J), 'files, damaged in the backup:', bad); print('live files that differ from it:', [k for k in J if not (R / k).exists() or H(R / k) != J[k][0]])
+s = (R / 'assets_dev/worlds/mm7/models/actors.yml').read_text(); b = [x for x in re.split(r'(?m)^(?=- descriptor: )', s) if 'model: worlds/mm7/models/mm7_m246.glb' in x]; print('live goblin blocks equal the backup:', ''.join(b) == (O / 'goblin_blocks.yml').read_text()); assert not bad

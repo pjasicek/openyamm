@@ -1,0 +1,94 @@
+rig: lomm/ELEMENTALEARTH
+verdict: A
+summary: Wide stone giant with huge fists on a rigid trunk; the heavy golem set of LoMM. Best source for golems, earth elementals and other top-heavy bodies made of blocks, but it has no death and no ranged attack.
+body: "wide block body, 5.11 m, 17 joints: one Spine block carries head, arms and thighs (no pelvis, clavicles, neck or fingers), sockets LHand1 and RHand1"
+base_for: ["golem or earth elemental with rigid stone limbs, death added separately (crumbling)"]
+candidates:
+  - "mm7_m254 golem: Walk, Run, HAttack1-3, Wince1-2, Aware, Taunt; three attacks instead of one, and rigid limbs suit hard material"
+  - "mm6_ert and mm8_m504 earth elementals: Walk, HAttack2, HAttack3, Wince1-2; keep their own attack release for the rock and their crumbling death"
+  - "mm8_m480 troll peasant and mm6_ogr ogre: HAttack3 (free left arm) and Wince1 for wide long-armed bodies"
+not_for:
+  - "slim bodies: hands are carried 0.35 body heights out to the side, feet are far apart"
+  - "anything that needs a death, cast or throw: these clips do not exist"
+  - "soft bodies with a bending waist: the whole trunk turns as one block"
+same_as_mm9: "none (no ELEMENTALEARTH in MM9)"
+clips:
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "both fists: go up and out, meet over and behind the head at 0.3 s with the back arched, then smash straight down in front, passing chest height at 0.45 s and ending between the knees at 0.6 s with the trunk folded; both feet stay planted"
+    use: "two-fisted ground smash"
+    fix: "the down stroke is very fast (0.2 s for 5 m): for the largest bodies play at 0.8 speed"
+  - clip: HAttack2
+    role: attack_melee
+    grade: A
+    motion: "right fist: drawn far back behind the shoulder with the left arm held out in front, then a long roundhouse forward and down at 0.38 s, ends across his front at belly height, left arm thrown behind; the trunk turns through; both feet stay planted"
+    use: "heavy right punch"
+    fix: "0.1 s from full wind-up to contact, 44 degrees per frame in the trunk: stretch 0.28 to 0.42 s"
+  - clip: HAttack3
+    role: attack_melee
+    grade: A
+    motion: "left fist: swings back at shoulder height while the right arm crosses the chest, then hooks round to the front at 0.45 s and across to his right side, right arm flung behind; trunk leans far to his right; both feet stay planted"
+    use: "heavy left hook, clubbing blow"
+    fix: ""
+  - clip: Walk
+    role: walking
+    grade: A
+    motion: "legs wide apart, big trunk turn and long swinging arms, body rocks from side to side; 1.2 s cycle, 3.82 m"
+    use: "golem, earth elemental, ape-like brute"
+    fix: "last pose is 5.5 degrees off the first: close the loop"
+  - clip: Run
+    role: run
+    grade: B
+    motion: "long bounding steps with a clear flight phase, trunk swings wide, fists up to shoulder height; 0.7 s cycle"
+    use: "charging brute"
+    fix: "too springy for stone and thighs snap 42 degrees in one frame: slow to 0.9 to 1.0 s and smooth the thighs"
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "both arms go up, trunk twists far to his right and bends back, then swings over to the other side and returns; feet planted"
+    use: "hard hit on a heavy body"
+    fix: "1 s with a strong twist: keep for big hits only"
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "sags forward for 0.3 s, then is jolted far back with both arms swung behind, holds, and returns; feet planted"
+    use: "hit on a heavy body"
+    fix: "the reaction comes only at 0.35 s: start the clip at 0.27 s with a short blend"
+  - clip: Taunt
+    role: taunt
+    grade: A
+    motion: "swings both arms and the trunk to his left, then to his right, then raises the left fist and hammers it down in front; feet planted"
+    use: "threat of a golem or ape"
+    fix: ""
+  - clip: Fidget2
+    role: fidget
+    grade: A
+    motion: "raises both fists over the head and shakes them, trunk rocks, lowers them; 1.7 s"
+    use: "roar or threat; also a spell cast of a stone creature"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "spreads both fists to shoulder height, then brings them together in front of the chest and bends over them, like knuckles cracked"
+    use: "idle break or threat"
+    fix: ""
+  - clip: Aware
+    role: fidget
+    grade: A
+    motion: "dips, then straightens up with the left arm flung out and up and the chest open, arms sink back; feet planted"
+    use: "noticing the enemy"
+    fix: ""
+  - clip: Search
+    role: fidget
+    grade: B
+    motion: "turns the whole trunk to his right, then to his left, arms carried along; 2.6 s"
+    use: "looking around as one stiff block"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: A
+    motion: "boxer-like stand, left foot and left fist forward, right fist at the side, slow rise and fall of the trunk"
+    use: "stand of a golem ready to fight"
+    fix: "1.6 s breathing is quick for this size: slow down"
+seen: "library sheet at 35 degrees; own sheets at 90 degrees (12 frames) for all clips but Stand and Fidget2 and at 0 degrees (12 frames) for attacks, walk, run, Taunt; hand and foot paths read from the keys"

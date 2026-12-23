@@ -1,0 +1,100 @@
+rig: lomm/DRAGONRED
+verdict: B
+summary: "Upright dragon that stands on its two hind legs with small clawed arms and large wings. It never walks or flies; worth taking for Sleep, WakeUp, hop and the claw attack, which MM9's Dragon King does not have."
+body: "winged dragon standing upright on two legs, 24.05 m, 122 joints, 3-toed hands and feet, neck chain of 5, tail chain of 7, jaw; no walk, run, fly or land clip"
+base_for: ["stationary lair dragon that sleeps, wakes, hops and breathes from one spot"]
+candidates:
+  - "mm9_dragonking: Sleep, WakeUp, hop and HAttack1 as additions (105 joint names shared)"
+  - "mm6_drag Fire, Lightning and Thunder Lizard, whose Standing is upright too: HAttack1 or RAttack2 only if its accepted attack is ever reopened"
+  - "a new lair boss for a mod: whole set, with fly and land from mm9/DRAGON"
+not_for:
+  - "four-legged dragons (mm8_m492, mm8_m548, mm8_m616, mm6_cdr1): the forelegs here are free arms and never carry weight"
+  - "the wyrm mm6_wyrm: wingless and on four legs; the user already excluded the sister rig mm9/DRAGON for it"
+  - "anything that has to walk or fly: those clips do not exist here"
+same_as_mm9: "none; mm9/DRAGON has reworked, shorter versions of Stand, Fidget1-2, RAttack1-3, WingAttack, Wince1-2 and Die1, and adds fly, land, taunt and spitacross. Rest poses differ (about 67 degrees in the wing arm), so move clips as changes from the stand, not as raw rotations"
+clips:
+  - clip: WakeUp
+    role: sit_lie
+    grade: B
+    motion: "curled on the ground; lifts head and chest onto all fours, one wing beat, a second crouch, then rears up on the hind legs with a wing beat and a roar, wings fold into the stand; hind feet shift about 1 m (0.04 of the height)"
+    use: "sleeping lair dragon that notices the party; starts in the Sleep pose and ends in the stand"
+    fix: "wing tips pass 1.8 m under the floor at the down stroke; lift them"
+  - clip: Sleep
+    role: sit_lie
+    grade: B
+    motion: "curled up with head and tail tucked and wings folded over the back; no visible breathing, the pose is held"
+    use: "sleeping dragon before WakeUp"
+    fix: "add a slow breath on chest and neck"
+  - clip: hop
+    role: jump
+    grade: B
+    motion: "legs push, body rises about 3.3 m, wings open and beat down while the feet hang back, lands on both feet at 0.8 s, knees and tail absorb it; no crouch before the push"
+    use: "ground stomp or quake attack; short hop to turn or reposition"
+    fix: "deepen the crouch before take-off; wing tips go 1.3 m under the floor at landing"
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "wings flung up as the body rears, then the trunk drops forward to horizontal; right claw sweeps from outside to the middle at 0.51 s, left claw follows at 0.68 s, head stays bowed; feet planted, back in the stand"
+    use: "two-claw rake of an upright dragon or a large winged brute"
+    fix: ""
+  - clip: RAttack2
+    role: attack_ranged
+    grade: B
+    motion: "neck rears up and back for 0.8 s, wings open, trunk drops to horizontal and the head sweeps low from his right to his left while breathing (1.25 to 1.75 s), slow rise to the stand"
+    use: "breath swept along the ground"
+    fix: "the breath event lasts 0.5 s while the sweep takes about 1 s; move the event to the sweep. Compare with mm9/DRAGON Rattack2 (2.0 s)"
+  - clip: RAttack3
+    role: attack_ranged
+    grade: B
+    motion: "same body as RAttack2 with the head held higher and level during the sweep from his right to his left"
+    use: "breath sweep at standing targets"
+    fix: "as RAttack2"
+  - clip: RAttack1
+    role: attack_ranged
+    grade: A
+    motion: "short rear, wings up, then trunk and neck push forward with a wing down stroke; head points straight ahead for the three release events at 0.51, 0.68 and 0.85 s; feet planted"
+    use: "spit of fireballs straight ahead"
+    fix: ""
+  - clip: WingAttack
+    role: attack_melee
+    grade: B
+    motion: "wings rise behind for 0.4 s and clap down and forward until the tips meet the ground in front, head bowed, legs and pelvis do not move"
+    use: "wing buffet that pushes the party back"
+    fix: "contact event is at 0.0 s, the wings come down at about 0.55 s; add some knee and hip movement"
+  - clip: Die1
+    role: dying
+    grade: B
+    motion: "staggers upright with wings half open, falls backwards at 1.4 to 1.9 s and rolls to his side, wing drops over the body last; good weight"
+    use: "death of an upright dragon"
+    fix: "the body lands about 8 m behind the start (0.35 of the height); wing lies 1 m under the floor"
+  - clip: Wince2
+    role: hit
+    grade: B
+    motion: "heavy blow: arms and wings thrown up, body twists to his left and back, slow recovery over a second"
+    use: "stagger of a boss"
+    fix: "the last pose is 13 degrees off the stand; blend 0.2 s"
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "head and neck jerk up and to his left, arms lift a little, legs stay"
+    use: "ordinary hit reaction"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "spreads the wings, neck bends to his left and then to his right with the jaw open, tail swings against it"
+    use: "threat display while waiting"
+    fix: ""
+  - clip: Fidget2
+    role: fidget
+    grade: A
+    motion: "half opens the wings and looks to his right, then to his left with the jaw open"
+    use: "quieter idle variation"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "upright on the hind legs, arms bent; only the tail tip swings, the trunk rises 4 cm, close to still"
+    use: "stand of an upright dragon"
+    fix: "add breathing in chest and neck"
+seen: "existing sheet (8 frames, 35 degrees, whole body in frame but small); own sheets of all clips but Sleep and Stand at 90 degrees with 12 frames or 8, and at 0 degrees; Sleep only at 35; mm9/DRAGON sheet for comparison; foot positions measured"

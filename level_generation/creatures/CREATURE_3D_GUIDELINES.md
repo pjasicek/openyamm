@@ -206,7 +206,11 @@ the glow and `color` overrides its colour. The colour is derived from the projec
 the Attack1/Attack2 missile token through `monster_projectiles.txt`, with the enhanced flight light when the monster's
 projectile binding has one), so tiers with other elements or spells charge in their own colour. Arrows, rocks and other
 physical missiles charge only in an authored `color`. `effects` keys are Air, Earth, Fire, Water, Body, Mind, Spirit,
-Light and Dark, resolved against the monster table's missile tokens at loading. Impact, interruption, death and leaving
+Light and Dark, resolved against the monster table's missile tokens at loading.
+**Hands, staffs, bows and blades** of casters and of ranged elemental attackers take `glow_effect: openyamm:fx/casting_sparkles` beside `glow` (every role, melee too):
+MM9's hand sparkles in the charge's colour instead of the round glow (user, 2026-12-23). They need no `glow_scale` on
+people (MM9's sorcerer is as tall as ours); use one of about height / 200 on giants. Mouths, eyes and machines keep the
+plain glow. Impact, interruption, death and leaving
 the eight-actor attachment budget stop emission and let the short trail expire.
 
 Named effects on sockets (MM9's `DoFX`/`EndFX` keys, which play a monster's FX0–FX2 such as `bluedots` on its hands)

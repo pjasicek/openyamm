@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# shoot.sh <name> [views]: candidate shots in the game -> review/ingame/<name>_<view>. Views: near b c back grass dark look fight lod2 lod3; old* = the installed files, before* = the backup from before the install, m406* = the town guard
+P=$(realpath "$(dirname "$0")/.."); builtin cd $P; n=$1; shift; export TMPDIR=$P/work/tmp
+for v in ${*:-near b c grass dark look fight lod2 lod3}; do i="--world mm7 --ids 313,314,315"; c=--cand; w=$v; case $v in old*) c=; w=${v#old};; before*) c=--before; w=${v#before};; m406*) c=; w=${v#m406}; i="--world mm7 --ids 403,404,405";; esac
+case $w in near) a=;; b) a=; i="--world mm7 --ids 316,317,318";; c) a=; i="--world mm7 --ids 319,320,321";; back) a="--turn 180,140,-140";; grass) a="--spot grass";; dark) a="--spot dark";; look) a=--look;; fight) a=--fight;; face) a="--face --size .4"; i="--world mm7 --ids 313,316,319";; face2) a="--face --size .4"; i="--world mm7 --ids 314,317,320";; face3) a="--face --size .4"; i="--world mm7 --ids 315,318,321";; baa) a="--fight --baa"; i="--world mm7 --ids 14164,14165,14166";; lod*) a="--lod ${w#lod}";; esac
+(python3 -B scripts/ingame.py . ${n}_$v $i $c $a 2>&1 | grep -v Traceback | tail -2 | cut -c1-250; grep -h "load failed\|refus" review/ingame/${n}_$v/game.log | head -3) & done; wait

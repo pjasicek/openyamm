@@ -1,0 +1,93 @@
+rig: lomm/PIG
+verdict: B
+summary: Barrel-bodied, short-legged quadruped with a full lie-down, wallow, rest and stand-up chain and two deaths. No attack, and the gaits slide.
+body: "pig, 0.36 m, 30 joints, three-joint legs with a hoof, nose joint, two-joint ears, no jaw, no socket"
+base_for: ["pig or other low, heavy, short-legged farm animal"]
+candidates:
+  - "new boar for a mod: lie-down chain, hits and deaths; the tusk attack has to be made"
+  - "mm8_m564 Gorgon: Standdown, Rest and Standup as reference for a sleeping bull only; proportions differ"
+not_for:
+  - "any attacker: there is no attack clip and no jaw joint"
+  - "long-legged animals: the legs only paddle under the barrel"
+  - "wolves, cats and rats: no spine flexion, hoofed feet"
+same_as_mm9: "all 13 clips are copies of mm9/PIG; Run has the same key poses in the same order (1.2 degrees on average) but lasts 0.55 s here and 0.3 s in MM9"
+clips:
+  - clip: Standdown
+    role: sit_lie
+    grade: A
+    motion: "kneels on the forelegs, lets the hindquarters sink and rolls onto its right side by 0.9 s, rocks once and settles; starts in the stand, ends in the pose of Rest"
+    use: "lying down to sleep"
+    fix: "4 cm into the floor while it kneels, which is a tenth of its height"
+  - clip: Rest
+    role: sit_lie
+    grade: B
+    motion: "lies on its right side, almost motionless"
+    use: "sleeping loop, also a usable corpse pose"
+    fix: "add breathing"
+  - clip: Roll
+    role: sit_lie
+    grade: B
+    motion: "from the lying pose rocks towards its back with the legs up and returns to the same side; it never rolls over"
+    use: "wallowing, restless sleep"
+    fix: "0.9 s is hasty; slow it to about 1.5 s"
+  - clip: Standup
+    role: sit_lie
+    grade: A
+    motion: "rocks, folds the legs under, pushes up the forehand with a swing of the head to its left, hindquarters follow; in the stand by 1.2 s"
+    use: "waking, getting up after a knock-down"
+    fix: "ends 6.8 degrees off the stand; blend the last 0.1 s; 4 cm into the floor at 0.4 s"
+  - clip: Die2
+    role: dying
+    grade: A
+    motion: "nose down, head thrown up, thrown sideways onto its right side by 0.7 s, legs kick up twice and go limp"
+    use: "death of a stout quadruped"
+    fix: ""
+  - clip: Die1
+    role: dying
+    grade: B
+    motion: "nose down, rears almost upright on the hindquarters, turns to its left and crashes onto its left side by 0.9 s; ends still settling"
+    use: "second death"
+    fix: "1.2 s in all; hold the last pose and ease the last 0.2 s"
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "head thrown up and to its right, whole body recoils 16 cm, forelegs step and cross, returns to the stand"
+    use: "strong hit, recoil from a frontal blow"
+    fix: ""
+  - clip: Wince1
+    role: hit
+    grade: B
+    motion: "head up, then round and down to its left; forelegs shuffle and cross under the chest; returns to the stand"
+    use: "lighter hit"
+    fix: "forelegs pass very close to each other; spread them on a wider body"
+  - clip: Fidget2
+    role: fidget
+    grade: A
+    motion: "puts the snout to the ground and roots from side to side, feet planted"
+    use: "rooting, feeding"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "raises the snout, looks from its right to its left, lifts and sets down the left forefoot"
+    use: "sniffing the air"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "almost still"
+    use: "idle under the fidgets"
+    fix: "add breathing"
+  - clip: Run
+    role: run
+    grade: C
+    motion: "scurry in which all four feet swing forward within a quarter of the cycle, hind pair just ahead of the fore pair, then push back together; ears flap; about 0.4 m of fore and 0.65 m of hind stride per 0.55 s"
+    use: "panicked piglet, comic effect"
+    fix: "fore and hind strides do not match, so one pair always slides; loop seam 12.9 degrees; make a new gallop, GOAT Run is the better start"
+  - clip: Walk
+    role: walking
+    grade: C
+    motion: "a trot, not a walk: right fore with left hind, then left fore with right hind; body level, trotters lift 4 cm"
+    use: "short-legged trot"
+    fix: "fore stride 0.47 m against hind stride 0.34 m, so the hind feet slide; they also scuff the floor in mid-swing; loop seam 6.7 degrees"
+seen: "ready sheet at 35 degrees; all but Stand, Rest and the fidgets at 90 degrees, 12 frames; walk, run and deaths also at 0 degrees; footfall phases measured; mm9 Run compared by joint angles"

@@ -1,0 +1,106 @@
+rig: lomm/SKELETONWARRIOR
+verdict: B
+summary: "Armoured skeleton for a one-handed weapon. Take its two attacks and two hits, which return to the stand where the MM9 cuts stop early; stand, run, search and both deaths are the MM9 clips."
+body: "human skeleton with helmet and kilt, 1.89 m, 32 joints, one finger joint per hand, weapon socket RHand1; the preview hand is empty"
+base_for: ["one-handed armoured skeleton without shield, with the run taken from another rig"]
+candidates:
+  - "mm7_m398 Skeleton Warrior (sword, already on MM9 joint names): Wattack1 and Wattack2 as attacks, wince1 or wince2 as the hit, die2 as a second death"
+  - "mm6_ske skeleton with sword: die2 or die1 for the death (its corpse drifts 0.5 m today), Wattack2 as a second attack"
+  - "mm8_m628 skeleton archer: die1, die2, wince1, wince2; there is no bow clip here"
+not_for:
+  - "archers and throwers: Rattack1 is the melee chop Wattack1 again"
+  - "shield carriers: the left arm swings free"
+  - "two-handed weapons"
+same_as_mm9: "Copies of mm9/SKELETONWARRIOR: stand, run, search, die1, die2, fidget1 (= MM9 fidget2), aware (= MM9 fidget1), walk (1.33 s here, 1.1 s there). wince1, wince2 and Wattack2 (= MM9 Hattack2) are the same motion within 1.5 to 2.2 degrees, but MM9 stops 30, 34 and 71 degrees away from the stand and LoMM returns. Wattack1 is close to MM9 Hattack1OLD (3.3); MM9 Hattack1 bends deeper and keeps the blade low in front for longer. New: taunt, fidget2."
+clips:
+  - clip: Wattack1
+    role: attack_melee
+    grade: A
+    motion: "right hand, up behind the right shoulder in 0.27 s, over it and forward, down through the middle to knee height, ends beside the right hip; the trunk bends well forward, both feet stay planted; full return, 1.0 s, contact 0.353 s"
+    use: "sword or axe chop, one hand"
+    fix: ""
+  - clip: Wattack2
+    role: attack_melee
+    grade: A
+    motion: "deep crouch with the right hand low at his left knee at 0.23 s, then a backhand rises across the front to high right and swings on behind him; both feet stay planted; full return, 1.2 s"
+    use: "rising backhand slash with a sword"
+    fix: "the contact event at 0.369 s is early, the hand passes the front at 0.40 to 0.47 s"
+  - clip: die2
+    role: dying
+    grade: A
+    motion: "drops to his knees at 0.2 s, sways on them until about 1.3 s, falls forward on his face with the arms spread; 2.1 s"
+    use: "slow death, collapse of an undead"
+    fix: "lies 9 cm below the floor at the end and 16 cm at the lowest: lift the fall from 1.3 s on"
+  - clip: die1
+    role: dying
+    grade: B
+    motion: "thrown backwards off both feet, arms flung up, lands on his back at about 0.6 s, bounces, ends flat on his back with the arms spread; 1.2 s"
+    use: "death by a heavy blow or an explosion"
+    fix: "lies 11 cm below the floor at the end, lift from the landing on; right foot is 15 degrees off the stand in the first frame"
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "blow on the left shoulder: left arm flung back, trunk turns to his left, folds forward, straightens; feet planted; 1.1 s"
+    use: "hit reaction, one side"
+    fix: "the left arm jumps 55 degrees in one 30 fps frame at 0.17 s, soften it if the arm carries something"
+  - clip: wince2
+    role: hit
+    grade: B
+    motion: "knocked back, head and chest thrown back, both arms thrown wide, comes forward again; 1.0 s"
+    use: "blow to the chest"
+    fix: "ends 12 degrees off the stand, blend the last 0.2 s"
+  - clip: walk
+    role: walking
+    grade: B
+    motion: "high knees and long steps, trunk forward, the arms reach out in front in turn; stride 1.45 m in 1.33 s"
+    use: "marching walk of an undead"
+    fix: "loop is open by about 12 degrees and the feet sink 4 cm; blend the last frames to the first"
+  - clip: stand
+    role: standing
+    grade: A
+    motion: "knees bent, right forearm held forward, left hand at the waist, small breath; 2.0 s, loops"
+    use: "ready pose with a weapon in the right hand"
+    fix: ""
+  - clip: taunt
+    role: taunt
+    grade: A
+    motion: "right hand pushed forward at chest height, chest opens to his left, left arm swings out sideways and back; 1.7 s"
+    use: "challenge, sighting the party"
+    fix: ""
+  - clip: fidget1
+    role: fidget
+    grade: A
+    motion: "right arm lifts out to the side above shoulder height, holds and comes down; 1.37 s"
+    use: "threat with a raised weapon"
+    fix: ""
+  - clip: search
+    role: fidget
+    grade: A
+    motion: "crouches and turns head and trunk far to his right, then upright to his left with the arms out, returns; 4.7 s"
+    use: "looking around"
+    fix: ""
+  - clip: fidget2
+    role: fidget
+    grade: A
+    motion: "quiet: the right hand sinks in front of him, he looks at it and lifts it again; 2.6 s"
+    use: "calm idle with a weapon in the hand"
+    fix: ""
+  - clip: aware
+    role: fidget
+    grade: B
+    motion: "arms drop and swing back, knees dip, comes back up; 1.2 s"
+    use: "short start or wake-up twitch"
+    fix: ""
+  - clip: Rattack1
+    role: attack_ranged
+    grade: C
+    motion: "identical to Wattack1, a melee chop"
+    use: "at most an overarm throw; no bow and no cast"
+    fix: ""
+  - clip: run
+    role: run
+    grade: C
+    motion: "long bounding run; body hovers 4 to 10 cm above the floor for most of the cycle, few and uneven keys, the feet jump up to 0.28 m in one 30 fps frame and then hold; stride 2.97 m in 0.67 s"
+    use: "none before a repair; use a run from another rig"
+    fix: "loop is open by about 38 degrees and legs turn up to 98 degrees between two keys"
+seen: "all clips at 35 degrees with 8 frames, fidgets again with 12; attacks, hits, deaths, walk and run at 0 and 90 degrees with 12 frames, walk and run at 90 degrees with 20; MM9 twin at 90 degrees"

@@ -1,0 +1,111 @@
+rig: lomm/EVILEYETERROR
+verdict: A
+summary: "Floating eye with five eyestalks on top, jaw and hanging tentacles that lag behind the body. First choice for beholders; same data as MM9, so take it from mm9/EVILEYETERROR."
+body: "floating head, body centre 2.07 m up, 2.89 m high, 74 joints; central eye with lids, jaw, five eyestalks of 3 to 4 joints, eight tentacles of 4 to 5 joints; no wings"
+base_for: ["beholders and floating eyes", "floating heads, jellyfish or squid bodies with hanging tentacles"]
+candidates:
+  - "mm7_m166 Beholder A-C (own rig): whole set"
+  - "mm6_bh: already done, mm6_bh_rework_codex fitted these clips on 2026-12-03; use its fit as the pattern"
+  - "mm9_eye: already uses this set"
+not_for:
+  - "anything with wings or legs"
+  - "a clean fall from height: DieAir1 and DieAir2 drop the body 2.5 m inside the clip"
+same_as_mm9: "all 16 clips of its own are copies of mm9/EVILEYETERROR (0.0 degrees)"
+clips:
+  - clip: HattackAir1
+    role: attack_melee
+    grade: A
+    motion: "rises 0.2 m and pulls back 0.4 m with tentacles spread, dives 1.1 m down and forward with the jaw open; contact 0.47 s; all tentacles whip forward and close in front of the mouth; returns in 0.5 s"
+    use: "diving bite with a tentacle grab"
+    fix: "tentacle tips go 0.7 m under the floor; keep the start height or shorten the dive"
+  - clip: HattackAir2
+    role: attack_melee
+    grade: A
+    motion: "rises 0.3 m, first the left and then the right upper tentacles are raised level with the body, both lash inward and down as the body drops 0.6 m forward; contact 0.71 s; slow settling"
+    use: "tentacle whip"
+    fix: ""
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "sinks 0.35 m, the lid of the central eye closes, tentacles spread and hold from 0.35 to 0.9 s while the stalk eyes stare ahead, then the eye opens again"
+    use: "rays from the stalk eyes; the hold gives time for several shots (six RangeAttack sockets)"
+    fix: "for a ray from the central eye leave out the lid"
+  - clip: winceAir1
+    role: hit
+    grade: A
+    motion: "knocked up 0.4 m and tilted back, tentacles stream forward under it, swings back to level"
+    use: "hit from the front"
+    fix: "last pose is 7 degrees off the hover, blend 0.1 s"
+  - clip: winceAir2
+    role: hit
+    grade: A
+    motion: "thrown back 0.4 m and up, tentacles first forward, then swinging behind as it drops below the hover height and recovers"
+    use: "heavy hit"
+    fix: ""
+  - clip: standair
+    role: standing
+    grade: A
+    motion: "slow bob in 2.7 s, tentacles open and close half a beat later, stalk eyes sway"
+    use: "hover"
+    fix: ""
+  - clip: Fly
+    role: fly
+    grade: A
+    motion: "body level, tentacles stream backwards and ripple slowly"
+    use: "drift or flight at any speed"
+    fix: ""
+  - clip: Flap
+    role: fly
+    grade: A
+    motion: "identical to Fly apart from a sound event"
+    use: "ignore, use Fly"
+    fix: ""
+  - clip: searchair
+    role: fidget
+    grade: A
+    motion: "stalk eyes look in different directions, jaw opens, tentacles sweep to his left and then to his right"
+    use: "looking around"
+    fix: ""
+  - clip: fidgetair1
+    role: fidget
+    grade: C
+    motion: "standair with a tiny change in the eyes; not visible at normal distance"
+    use: "nothing standair does not give"
+    fix: "add a glance or a blink"
+  - clip: DieAir1
+    role: dying
+    grade: B
+    motion: "tilts over backwards and drops 2.5 m to the floor in 0.7 s, tentacles trail up in front"
+    use: "death close to the floor"
+    fix: "remove the vertical root travel when the engine moves the falling body; 12 degrees of pose jump into fall1"
+  - clip: fall1
+    role: fall
+    grade: B
+    motion: "on its back, tentacles stand up and wave"
+    use: "drop"
+    fix: "body sits 2.4 m below the hover height; add that offset"
+  - clip: FallDown1
+    role: fall_dead
+    grade: B
+    motion: "lands on the back, bounces, stalks fold outwards, tentacles drop to the floor one after the other"
+    use: "corpse landing, eye up"
+    fix: "raise by 0.76 m, the body lies under the floor"
+  - clip: DieAir2
+    role: dying
+    grade: B
+    motion: "pitches forward and drops 2.5 m in 1.0 s, face down, tentacles trail behind"
+    use: "second death"
+    fix: "as DieAir1; stalks and tentacles jump by up to 170 degrees into fall2, blend it"
+  - clip: fall2
+    role: fall
+    grade: C
+    motion: "face down, tentacles wave above"
+    use: "drop"
+    fix: "one joint is 22 degrees open at the loop; add the height offset"
+  - clip: FallDown2
+    role: fall_dead
+    grade: B
+    motion: "lands face down, small bounce, stalks fall flat, tentacles settle behind it"
+    use: "corpse landing, eye hidden"
+    fix: "raise by 0.8 m; starts with a different tentacle pose than fall2 ends"
+seen: "ready sheet at 35 degrees (fits), own sheets with 12 frames at 90 degrees (all but searchair, fidgetair1, Flap and the falls) and at 0 degrees for the attacks and idles, plus a close-up of the face; body height measured"

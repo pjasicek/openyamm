@@ -1,0 +1,6 @@
+# the pictures of c_fz.sh alone; drawn by the CPU when the graphics card of this PC is full
+D=$(dirname $0); source $D/env.sh; L=$P/work/low.blend; H=$P/work/high.blend; Z=$P/work/tmp
+[ "$1" = cpu ] && { export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json LP_NUM_THREADS=6; }
+S $H $Z/z_hh.png at=0,-.06,1.13 size=.46 res=900 views=front,tq,left cull=1 & S $L $Z/z_lh.png at=0,-.06,1.13 size=.46 res=900 views=front,tq,left cull=1 & S $L $Z/z_lb.png at=0,-.03,.72 size=1.62 res=1000 views=front,left,back,tq cull=1 & S $L $Z/z_boot.png at=.17,-.05,.18 size=.42 res=700 views=front,left,back,tq cull=1 & wait
+S $H $Z/z_hb.png at=0,-.03,.72 size=1.62 res=1000 views=front,left,back,tq cull=1 & S $L $Z/z_face.png at=0,-.12,1.14 size=.19 res=900 views=front,tq,left cull=1 & S $H $Z/z_hface.png at=0,-.12,1.14 size=.19 res=900 views=front,tq,left cull=1 & S $L $Z/z_tor.png at=0,0,.88 size=.62 res=900 views=front,tq,left,btq cull=1 & wait
+S $H $Z/z_pl.png at=0,0,.88 size=.44 res=800 views=front,tq,left,back objs=Plate_front,Plate_back,Collar cull=1 & S $L $Z/z_pll.png at=0,0,.88 size=.44 res=800 views=front,tq,left,back objs=Plate_front,Plate_back,Collar cull=1 & wait

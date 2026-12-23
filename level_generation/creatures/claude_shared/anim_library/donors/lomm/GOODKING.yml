@@ -1,0 +1,37 @@
+rig: lomm/GOODKING
+verdict: D
+summary: "Two clips under four names: stand1 is stand2 and Wattack_Melee1 is Wattack_twohanded1, both the shared two-handed pair of the classes. The same as lomm/EVILKING with another skin: use lomm/WARRIOR for these clips. BASE's clips look right on this body: the reported rest pose difference is only the bind pose (BASE is bound in a bent pose), the keys are absolute joint rotations and the bone lengths are the same. "
+body: "adult man in plate, 1.77 m, 95 joints on the BASE skeleton (bone lengths equal within 2 mm), thumb and one finger block per hand; sockets RHand1 to RHand4 and LHand1"
+base_for: []
+candidates: []
+not_for:
+  - "everything: nothing of its own"
+  - "kings or nobles: no gesture, no throne or cape motion"
+  - "one-handed weapons: Wattack_Melee1 is two-handed"
+same_as_mm9: "no MM9 twin of this rig; the clips equal stand2 and Wattack_Twohanded1 of mm9/WARRIOR"
+clips:
+  - clip: Wattack_twohanded1
+    role: attack_melee
+    grade: B
+    motion: "UPPER BODY LAYER, both hands on one grip 14 to 16 cm apart all the time: from beside his right shoulder down across the front to his left hip (0.27 s), chest turns 92 degrees, then half way back to the middle; contact 0.21 s; legs frozen; same keys in every class but ARCHER and DRUID"
+    use: "arm and chest path for a two-handed sword, axe or polearm cut"
+    fix: "stretch to 0.9 to 1.2 s, add 0.3 s of wind-up from stand2 (starts 32 degrees off) and a recovery (ends up to 72 degrees off), take legs and hip turn from another clip or key a step"
+  - clip: Wattack_Melee1
+    role: attack_melee
+    grade: C
+    motion: "UPPER BODY LAYER, both hands on one grip 14 to 16 cm apart all the time: from beside his right shoulder down across the front to his left hip (0.27 s), chest turns 92 degrees, then half way back to the middle; contact 0.21 s; legs frozen; the same keys as Wattack_twohanded1"
+    use: "none of its own"
+    fix: "use Wattack_twohanded1"
+  - clip: stand2
+    role: standing
+    grade: C
+    motion: "two-handed weapon held at the right shoulder, both hands together at 1.4 m, left elbow across the chest, right foot back; hands move 3 cm in 2 s"
+    use: "ready pose of a two-handed sword or axe; first frame of a swing"
+    fix: "4 keys, stiff: add breathing"
+  - clip: stand1
+    role: standing
+    grade: C
+    motion: "the same keys as stand2"
+    use: "none of its own"
+    fix: "use stand2"
+seen: "own clips at 90 degrees with 12 frames (keys equal to EVILKING, whose clips were also seen at 0); ten BASE clips on this body at 35 degrees (Run, backpedal, swim, crouchwalk, taunt3, Reload_bow, Wince2, Die1, Die3, Die6) with 7 frames; bone lengths and joint angles against BASE compared for all clips; twohanded and Melee1 paths measured or compared at 60 Hz"

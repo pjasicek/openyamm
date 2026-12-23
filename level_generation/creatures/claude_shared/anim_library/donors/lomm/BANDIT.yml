@@ -1,0 +1,129 @@
+rig: lomm/BANDIT
+verdict: A
+summary: A light, quick one-handed swordsman without a shield. Best for its overhead chop, its two diagonal and low cuts from the right, and a feet-planted hit; every clip but the runs and deaths starts and ends in one stand.
+body: "adult man, 1.73 m, 24 joints, no fingers, no hair or cloth joints; weapon socket RHand1 (blade runs along the socket's +Y), LHand1 is a joint without a socket"
+base_for: ["one-handed sword, sabre, club or axe fighter without a shield", "one-handed fighter whose left hand is a hook, stump or claw: the left hand never touches the weapon"]
+candidates:
+  - "mm8_m412 pirate: stand, walk, run, Wattack1, wince2, die2 (not die1), taunt as the hook shake; ranking of attacks for him: Wattack1, Wattack2, Wattack6, Wattack5, Wattack7, Wattack4, Wattack3"
+  - "mm7_m410 thief: Wattack3 and Wattack6 as low knife work, search as the idle"
+  - "mm6_thf thief: Wattack3, Wattack7, search"
+  - "mm6_bar1 Magyar swordswoman: Wattack1, Wattack2, Wattack5 only; the stand and walk are a man's"
+  - "mm6_nobl swordsman with cape: Wattack2, Wattack5, Wattack7 (needs cape joints of its own)"
+not_for: ["shield carriers: the left arm swings wide in every cut", "two-handed weapons", "bow or crossbow", "real throws: Rattack is Wattack2 cut short", "heavy brutes: the stand is upright with the feet 0.3 m apart"]
+same_as_mm9: "none"
+clips:
+  - clip: Wattack1
+    role: attack_melee
+    grade: A
+    motion: "right hand, overhead: up in 0.2 s, blade level behind the head until 0.4 s, then down across to in front of his left knee by 0.7 s; the trunk goes from leaning back to bent forward, head travels 0.46 m; right foot planted, left foot lifts and steps 0.1 m; the left arm is thrown out to his left as a counterweight; recovery 0.8 to 1.7 s"
+    use: "sword, sabre or axe chop; closest match to the MM8 pirate's own attack frames, including the blade behind the head"
+    fix: "the arm snaps up in the first 0.1 s (24 degrees per frame): stretch the first 0.2 s to about 0.35 s; at 0.67 s the blade passes 0.11 m from the left thigh bone, so turn the wrist out for a wide blade or wide trousers; for the pirate's deeper native lean add 15 to 20 degrees of spine from 0.5 to 0.9 s"
+  - clip: Wattack2
+    role: attack_melee
+    grade: B
+    motion: "right hand, from above and behind his right shoulder, one diagonal cut down to his left hip, blade ends pointing out to his left; the fastest part is 0.27 to 0.40 s, held low until 0.9 s; knees bend and the hips drop 0.15 m; left arm swings back behind him"
+    use: "diagonal sabre cut with a committed crouch; second attack for the pirate"
+    fix: "the left foot slides 0.34 m back on the floor in 0 to 0.4 s and creeps forward again after 0.6 s (a lunge without its root travel): give the root 0.3 m forward or pin the foot; the first frame has the right calf 17 degrees off the stand"
+  - clip: Wattack6
+    role: attack_melee
+    grade: B
+    motion: "right hand, low sweep: drawn back at hip height, down to shin height on his right at 0.3 s, then across at knee height and up to his left hip; deep crouch with the head at 1.2 m; left foot planted, right foot takes a real 0.24 m step forward"
+    use: "leg cut, dagger or claw swipe, dirty fighting; third attack for the pirate"
+    fix: "the first frame has the right calf 17 degrees off the stand; blend 0.1 s"
+  - clip: Wattack5
+    role: attack_melee
+    grade: B
+    motion: "right hand, level slash at chest height from far out on his right to his left; arm cocked behind the shoulder until 0.35 s, blade across by 0.75 s; trunk turns 77 degrees; hand swings wide back to the stand"
+    use: "wide horizontal slash with a long blade; fastest blade tip of the set"
+    fix: "the right foot is dragged 0.43 m back on the floor from 0.4 to 0.8 s and returns by 1.2 s: needs 0.4 m of root travel forward or a foot lock"
+  - clip: Wattack7
+    role: attack_melee
+    grade: B
+    motion: "right hand, backhand: wound up across the chest to his left shoulder, then a level cut from left to right, ending with the arm straight out to his right at 0.8 s; the left arm opens to the other side; both feet stay planted, the hips move only 0.05 m"
+    use: "backhand slash; second half of a two-cut combination after Wattack2 or Wattack5"
+    fix: "the lower body is stiff: add hip turn"
+  - clip: Wattack4
+    role: attack_melee
+    grade: C
+    motion: "right hand held beside the head with the blade level, then a high thrust forward at face height; reaches full length at 0.77 s, slow"
+    use: "high stab with a rapier, or over a shield edge"
+    fix: "same dragged right foot as Wattack5 (0.44 m); play the thrust from 0.45 to 0.8 s about 1.4 times faster"
+  - clip: Wattack3
+    role: attack_melee
+    grade: C
+    motion: "right hand from beside the hip, thrust forward at waist height, reaches out at 0.6 s; the slowest attack, the blade tip moves mostly by the step of the body"
+    use: "low stab with a dagger or short sword"
+    fix: "same dragged right foot (0.41 m); play 0.35 to 0.6 s faster"
+  - clip: Rattack
+    role: attack_ranged
+    grade: D
+    motion: "the first 1.33 s of Wattack2, key for key; no throw, and it stops 46 degrees off the stand"
+    use: ""
+    fix: "use Wattack2"
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "both feet planted; the knees give, the hips drop 0.28 m in 0.25 s, head and chest go back, both arms open low to the sides; back up by 1.0 s"
+    use: "main hit reaction; the pirate's native hit has the same planted feet and thrown-back head"
+    fix: "for a light hit scale the knee bend to half"
+  - clip: wince1
+    role: hit
+    grade: B
+    motion: "folds forward for a moment, then staggers back with the left leg behind him, trunk bent back, and steps up again; 1.37 s"
+    use: "heavy hit"
+    fix: "the right foot glides 0.5 m forward on the floor and back again: move the root back by that amount or drop the clip"
+  - clip: die2
+    role: dying
+    grade: A
+    motion: "knocked off his feet backwards: the right leg kicks up, both legs swing over, he lands on his shoulders at about 0.75 s, the legs fall flat, ends on his back with the arms spread; the blade stays above the floor and tips over last"
+    use: "death by a strong blow or a blast; the same fall as the MM8 pirate's native death (on the back, legs in the air, blade upright beside him)"
+    fix: "the lowest vertex goes 0.05 m under the floor; settle it at the end"
+  - clip: die1
+    role: dying
+    grade: B
+    motion: "sways, bends forward, both feet slip out to his right and he falls on his left side; still from 1.2 s, curled on the left side with the right arm in front"
+    use: "plain death without a knockback, for unarmed or dropped-weapon bodies"
+    fix: "a blade in the hand ends 0.13 m under the floor and close to the left arm: turn the wrist or let the weapon drop at 0.9 s; feet slide 0.37 m in the first 0.57 s"
+  - clip: walk
+    role: walking
+    grade: B
+    motion: "upright, easy stride with a clear knee bend and heel kick, hips sway 0.09 m; sword arm and left arm swing a little, blade level at the hip; planted feet move at 1.1 m/s"
+    use: "patrol walk of an armed man"
+    fix: "the last key is one frame short of the first: add a closing key about 0.05 s after the end; only 9 keys, resample with PCHIP; the left foot is already moving back for 0.15 s before it is down"
+  - clip: run
+    role: run
+    grade: B
+    motion: "long bounding stride with forward lean and big arm swing, the blade upright in front of the chest on one step and level at the hip on the other; both feet off the ground between steps"
+    use: "charge or flight of a light fighter"
+    fix: "lower by floor_m 0.761; add a closing key about 0.03 s after the end; the steps are uneven (left foot down at 0.37 s, right at 0.77 s, so 0.40 and 0.57 s apart), retime the second half if it reads as a limp; the planted foot slows in mid-stance, so lock the feet after resampling"
+  - clip: stand
+    role: standing
+    grade: B
+    motion: "upright, feet 0.3 m apart, right hand at the hip with the blade up and out to his right; almost no movement, no visible breathing"
+    use: "common start and end pose of the set"
+    fix: "layer breathing on it; for the pirate widen the stance, his native feet stand clearly further apart"
+  - clip: taunt
+    role: taunt
+    grade: B
+    motion: "raises the left fist to face height and shakes it at the enemy while the right hand comes up to the chest; feet planted, closes exactly"
+    use: "threat; with a hook for a left hand it shows the hook"
+    fix: ""
+  - clip: search
+    role: fidget
+    grade: A
+    motion: "peers ahead, turns the trunk to his left, then far to his right with a small bend, and back; feet planted, closes exactly"
+    use: "looking-around idle for a guard, thief or pirate"
+    fix: ""
+  - clip: Aware
+    role: fidget
+    grade: B
+    motion: "both hands go to the hips, elbows out, taps the left toe, and back"
+    use: "impatient idle of an unarmed man"
+    fix: "with a sword the blade lies along the right hip, 0.13 m from the thigh bone: keep the right arm of the stand"
+  - clip: fidget1
+    role: fidget
+    grade: C
+    motion: "right hand jumps up to scratch the left upper arm, then he bends over with both hands on the thighs, and straightens"
+    use: "tired idle of an unarmed man"
+    fix: "with a sword the blade crosses in front of the face and touches the left arm (0.09 m from the bone): use only for empty hands; the first 0.1 s of the right arm is abrupt"
+seen: "sheets at 35, 0 and 90 degrees (8 and 12 frames), stick figures with the LoMM scimitar length on the RHand1 socket from the front and the left, foot, hand and blade paths at 30 fps, and the MM8 pirate's native frames"

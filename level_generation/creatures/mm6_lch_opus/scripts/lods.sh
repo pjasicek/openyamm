@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# work/lod0.glb -> LOD1 (shared builder), LOD2 about 2,000 and LOD3 about 1,000 triangles -> glow of the eyes -> export/mm6_lch.glb
+set -euo pipefail
+R=/home/pjasicek/github/OpenYAMM; P=$R/level_generation/creatures/mm6_lch_opus; F=$R/level_generation/creatures/lod_repair_claude; H=$P/../opus_wave/heavy3.sh; export TMPDIR=$P/work/tmp; mkdir -p $P/work/lod
+$H 8 /snap/bin/blender --background --factory-startup --threads 6 --python-exit-code 1 --python $R/tools/build_actor_lods.py -- $P/work/lod0.glb $P/work/lod/lods.glb --mesh-node Lich > $P/work/logs/lods.log 2>&1 || { tail -5 $P/work/logs/lods.log; exit 1; }
+grep "LOD tri" $P/work/logs/lods.log; python3 -B $P/scripts/lod_variants.py $P/work/lod/lods.glb; $F/venv/bin/python -B $P/scripts/lod1_thin.py $P/work/lod/lods.glb
+python3 -B $P/../claude_shared/emission.py $P/work/lod/lods.glb $P/work/lod/lit.glb --material LichHead --mask $P/work/maps/eye_glow.png --color 1,.17,.02 --strength 1.0 | tail -1; mv $P/work/lod/lit.glb $P/work/lod/lods.glb      # before the far LODs: they carry the glow over to their own UVs
+cd $F; LOD_REPAIR_PYTHON=$F/venv/bin/python LOD_REPAIR_RUN=lch_opus LOD_RENDER_CULL=1 LOD_CURVATURE_LEVELS=2 $H 12 venv/bin/python $P/scripts/repair_run.py --ladder ${1:-c0.17/0.085} --source $P/work/lod/lods.glb mm6_lch > $P/work/logs/repair.log 2>&1 || echo 'repair.py ended early (the audit render needs the GPU); the LODs are judged in the game'
+S=$(ls -t $F/work/lch_opus/mm6_lch/[rc][0-9]*_[0-9]*.glb | grep -v built | head -1); [ "$S" -nt $P/work/lod/lods.glb ]; echo "chosen $S"; mkdir -p $P/export; cp $S $P/work/lod/lined.glb; $F/venv/bin/python -B $P/scripts/line.py $P/work/lod/lined.glb; python3 -B $P/../opus_wave/check_glb.py $P/work/lod/lined.glb | tail -12; cp $P/work/lod/lined.glb $P/export/mm6_lch.glb; ls -la $P/export

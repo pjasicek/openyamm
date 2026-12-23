@@ -1,0 +1,135 @@
+rig: lomm/DRAGONFLY
+verdict: A
+summary: "Four-winged flyer with a long snake-like body that hangs in an S and lags behind every move. Best source for segmented bodies and tails in the air; same data as MM9, so take it from mm9/DRAGONFLY."
+body: "four rigid wings, body and tail chain of 12 joints ending in tailnode, neck, head, jaw; 31 joints, 1.2 m high in the hover; no legs"
+base_for: ["flying serpents and long-bodied insects that never land"]
+candidates:
+  - "mm7_m186 Dragonfly A-C (own rig with ten abdomen joints and a tail claw, procedural clips): StandAir, HAttackair2 for the claw, HAttackair1 for the bite, both deaths"
+  - "mm9_dfly: already uses this set"
+not_for:
+  - "mm8_m408 Couatl as a whole set: it travels on the ground; only Glide's body wave carries over"
+  - "ground snakes and cobras: nothing here touches the floor"
+  - "bodies whose wings must bend: each wing is one stiff plate"
+same_as_mm9: "all 20 clips are copies of mm9/DRAGONFLY (0.0 degrees)"
+clips:
+  - clip: HAttackair1
+    role: attack_melee
+    grade: A
+    motion: "rears head and chest up and back with the tail curled under it for 0.55 s, shoots 0.25 m forward and level into a bite at 0.65 s, the tail whips up behind and uncurls while it returns"
+    use: "strike of a flying snake or drake with a long neck"
+    fix: ""
+  - clip: HAttackair2
+    role: attack_melee
+    grade: A
+    motion: "body bends into a C, the tail swings forward underneath and stabs ahead of the head at 0.51 s, holds and jabs once more, then hangs back"
+    use: "tail sting or tail claw: wasps, scorpion tails, the MM7 dragonfly"
+    fix: ""
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "head thrown up and back, then snapped forward and down with the jaw open at about 0.6 s; tail follows upwards in a loop"
+    use: "spit"
+    fix: "release event is at 0.67 s"
+  - clip: StandAir
+    role: standing
+    grade: B
+    motion: "hover with four wing beats in 1.4 s, head steady, body S-curve sways and the tail tip lags"
+    use: "hover"
+    fix: "loop is 8 degrees open and jumps by 0.05 of the height; blend the last frames. Real insects beat faster: replay the wings at two to three times the rate if it should look small"
+  - clip: Flap
+    role: fly
+    grade: A
+    motion: "body stretched level, four wing beats, a wave runs from neck to tail and sideways"
+    use: "forward flight"
+    fix: ""
+  - clip: Glide
+    role: fly
+    grade: A
+    motion: "wings held out, only the slow wave through body and tail"
+    use: "gliding serpent, swimming eel, body-wave reference"
+    fix: ""
+  - clip: oldFlap
+    role: fly
+    grade: B
+    motion: "like Flap with larger and faster beats, four in 0.9 s, and a stiffer body"
+    use: "hurried flight"
+    fix: ""
+  - clip: WinceAir1
+    role: hit
+    grade: A
+    motion: "thrown upright, spins half around with the wings out of step, tail coils, settles in three beats"
+    use: "strong hit in the air"
+    fix: ""
+  - clip: WinceAir2
+    role: hit
+    grade: A
+    motion: "head recoils, body coils up under the wings, uncoils to the hover; milder than WinceAir1"
+    use: "ordinary hit"
+    fix: ""
+  - clip: DieAir1
+    role: dying
+    grade: A
+    motion: "recoils, rises, tips over backwards with tail and wings trailing up"
+    use: "death in the air before fall1"
+    fix: ""
+  - clip: fall1
+    role: fall
+    grade: B
+    motion: "back first, wings and tail blown upwards, small trembling; loop closed"
+    use: "drop"
+    fix: ""
+  - clip: FallDOwn1
+    role: fall_dead
+    grade: A
+    motion: "back hits the floor, body bounces and rolls over, tail flops around the body, still by 0.8 s"
+    use: "corpse landing"
+    fix: ""
+  - clip: DieAir2
+    role: dying
+    grade: A
+    motion: "recoils and turns around while the wings fail, ends upside down"
+    use: "second death"
+    fix: ""
+  - clip: fall2
+    role: fall
+    grade: B
+    motion: "upside down with a slow sway of body and wings"
+    use: "drop"
+    fix: ""
+  - clip: FallDown2
+    role: fall_dead
+    grade: A
+    motion: "hits, arches once with the head pressed to the floor, rolls onto its belly and lies coiled"
+    use: "corpse landing"
+    fix: ""
+  - clip: TauntAir
+    role: taunt
+    grade: B
+    motion: "lowers and opens the jaw, straightens the body, swings the head to the side while the tail curls and uncurls"
+    use: "threat in the hover"
+    fix: "last pose is 12 degrees off the hover, blend 0.15 s"
+  - clip: AwareAir
+    role: fidget
+    grade: A
+    motion: "tail whips forward and curls under the body as the head pushes ahead, then back to the hover"
+    use: "has noticed the party"
+    fix: ""
+  - clip: SearchAir
+    role: fidget
+    grade: A
+    motion: "turns head and upper body far to one side, passes the middle, looks to the other side; tail counters"
+    use: "looking around in the air"
+    fix: ""
+  - clip: FidgetAir1
+    role: fidget
+    grade: A
+    motion: "hover with a bend in the middle of the body and the jaw opening"
+    use: "variation in the hover"
+    fix: ""
+  - clip: FidgetAir2
+    role: fidget
+    grade: A
+    motion: "stretches the whole body straight down, then pulls it back into the S"
+    use: "variation in the hover"
+    fix: "tail tip reaches 0.27 m under the clip's floor; keep the hover height above that"
+seen: "ready sheet at 35 degrees (fits), own sheets with 12 frames at 90 degrees for all but AwareAir, SearchAir, FidgetAir1-2, and at 0 degrees for StandAir, Flap and the attacks; wing beats counted from the wing-tip height"

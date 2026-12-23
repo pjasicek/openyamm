@@ -1,0 +1,2 @@
+# weights, then gate on the clips of the last round, holes, armpits (no new clips)
+D=$(dirname $0); bash $D/c_weights.sh; source $D/env.sh; bash $D/c_gate.sh nogen | grep "^==\|bracer\|arm \|haft" | cut -c1-120; cd $P; ../claude_shared/gltf_venv/bin/python -W ignore scripts/export_clay.py 2>/dev/null; bash $D/gpu_wait.sh; TAIL=80 B see_through.py $P/work/clay.glb | grep SEE | head -8 | cut -c1-200; bash $D/c_arm.sh

@@ -1,0 +1,2 @@
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m424_opus; DG=/home/pjasicek/github/OpenYAMM/assets_source/worlds/mm8/models/mm8_m424_dagger.glb
+TAIL=1 bash $P/scripts/par.sh "shot.py $P/work/body.blend $P/review/head_base.png views=front,tq,left,back size=.36 at=0,-.02,1.64" "shot.py $P/work/body.blend $P/review/hands_base.png views=front,left,back,right,tq,top size=.26 at=-.56,-.06,.93 dagger=$DG" "shot.py $P/work/body.blend $P/review/handl_base.png views=front,left,back,right,tq,top size=.26 at=.56,-.06,.93"

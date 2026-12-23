@@ -1,0 +1,37 @@
+rig: lomm/DRUID
+verdict: D
+summary: "Its stand1 and Wattack_Melee1 have the same keys as PALADIN's, and its two-handed pair differs only in small arm angles: use lomm/PALADIN. BASE's clips look right on this body: the reported rest pose difference is only the bind pose (BASE is bound in a bent pose), the keys are absolute joint rotations and the bone lengths are the same. "
+body: "adult elf man, 1.73 m, 95 joints on the BASE skeleton (bone lengths equal within 2 mm), thumb and one finger block per hand; sockets RHand1 to RHand4 and LHand1"
+base_for: []
+candidates: []
+not_for:
+  - "everything: nothing of its own"
+  - "shield carriers: no block and no shield pose"
+  - "casters: no spell gesture"
+same_as_mm9: "no MM9 twin of this rig"
+clips:
+  - clip: Wattack_twohanded1
+    role: attack_melee
+    grade: C
+    motion: "UPPER BODY LAYER, both hands on one grip 14 to 16 cm apart all the time: from beside his right shoulder down across the front to his left hip (0.27 s), chest turns 92 degrees, then half way back to the middle; contact 0.21 s; legs frozen; elbows and wrists turned up to 41 degrees off the PALADIN version, no visible gain"
+    use: "arm and chest path for a two-handed sword, axe or polearm cut"
+    fix: "stretch to 0.9 to 1.2 s, add 0.3 s of wind-up from stand2 (starts 32 degrees off) and a recovery (ends up to 72 degrees off), take legs and hip turn from another clip or key a step"
+  - clip: Wattack_Melee1
+    role: attack_melee
+    grade: C
+    motion: "UPPER BODY LAYER: right hand, starts already in front above his right shoulder and cuts down across to his left hip in 0.13 s, ends at the left thigh; the left arm swings back behind him; contact 0.10 s; legs frozen; same keys as lomm/PALADIN"
+    use: "arm path of a one-handed diagonal cut"
+    fix: "stretch 3 to 4 times, wind up from stand1 (hand 0.65 m further back), add a recovery (it ends 79 degrees off) and legs; lomm/BANDIT Wattack1 has all of that already"
+  - clip: stand1
+    role: standing
+    grade: C
+    motion: "one-handed ready stand: right hand high beside and behind the head (1.62 m), left arm stretched forward at breast height; practically still; same keys as lomm/PALADIN"
+    use: "coiled pose before an overhead cut, not an idle"
+    fix: "4 to 5 keys; lower the weapon arm for an idle"
+  - clip: stand2
+    role: standing
+    grade: C
+    motion: "two-handed weapon held at the right shoulder, both hands together at 1.4 m, left elbow across the chest, right foot back; hands move 3 cm in 2 s; right upper arm 19 degrees off the PALADIN version"
+    use: "ready pose of a two-handed sword or axe; first frame of a swing"
+    fix: "4 keys, stiff: add breathing"
+seen: "own clips at 0 and 90 degrees with 12 frames; ten BASE clips on this body at 35 degrees (Run, backpedal, swim, crouchwalk, taunt3, Reload_bow, Wince2, Die1, Die3, Die6) with 7 frames; bone lengths and joint angles against BASE compared for all clips; twohanded and Melee1 paths measured or compared at 60 Hz"

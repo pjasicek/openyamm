@@ -1,0 +1,86 @@
+rig: lomm/NOBLEMAN
+verdict: B
+summary: A vain, unarmed townsman. Best for his idles (hand on the hip, collar, fingernails, hand to the mouth), one clean right-hand punch and a wide, theatrical hit; not a fighter.
+body: "slim adult man, 1.61 m, 32 joints, thumb plus one finger chain per hand (8 joints), no cloth joints; socket RHand1 but no clip carries a weapon"
+base_for: ["unarmed rich townsman, merchant, courtier"]
+candidates:
+  - "mm6_mer1 merchant: stand, fidget2, Fidget3, walk"
+  - "mm7_m362 peasant man and mm8_m444 wererat in human form: Hattack1 and wince1"
+  - "mm6_nobl swordsman with cape: stand, taunt and Fidget3 only; take the sword work from lomm/BANDIT"
+  - "mm9/NOBLEMAN: Hattack1, search and Fidget3 as additions to its own set"
+not_for: ["armed characters", "guards and soldiers", "poor or old townsfolk: the stand is a pose"]
+same_as_mm9: "none: MM9 has a NOBLEMAN of 38 joints, but its clips with the same names are other motions (more than 60 degrees apart). MM9 alone has hattack2, wince2 and the cower set; LoMM alone has Fidget3 and search"
+clips:
+  - clip: Hattack1
+    role: attack_melee
+    grade: A
+    motion: "turns away to his right with the left arm in front, then the trunk swings round and the right fist goes straight out at chin height and across to his left at 0.53 s; hips drop 0.14 m and shift 0.2 m forward, feet stay planted; back in the stand at 1.0 s"
+    use: "fist blow of an unarmed man; the hips lead the arm"
+    fix: "first and last frame have the right calf 8 degrees off the stand: blend 0.1 s"
+  - clip: stand
+    role: standing
+    grade: A
+    motion: "right hand on the hip, left arm hanging, feet 0.4 m apart, chin level; a slow sway of 0.03 m"
+    use: "self-satisfied idle"
+    fix: "the right hand touches the hip: solve it again on a body with other proportions"
+  - clip: fidget2
+    role: fidget
+    grade: A
+    motion: "both hands come up to the collar, straighten it, chin turns, hands go back; closes exactly"
+    use: "dressing gesture for anyone with a collar, cloak or beard"
+    fix: "hands touch the clothes: check the contact on the new body"
+  - clip: Fidget3
+    role: fidget
+    grade: A
+    motion: "draws the right foot in with a real step, lifts the left hand to the chest and looks at his fingernails for a second, steps back out"
+    use: "bored, arrogant idle"
+    fix: ""
+  - clip: taunt
+    role: taunt
+    grade: B
+    motion: "right hand goes up to the mouth with the chin raised, then flicks forward towards the enemy and returns to the hip"
+    use: "insult or mocking kiss; a talk gesture"
+    fix: "the wrist flick at 1.0 s is 22 degrees per frame; first and last frame 8 degrees off the stand"
+  - clip: fidget1
+    role: fidget
+    grade: B
+    motion: "shifts the weight 0.13 m from one leg to the other and turns the head"
+    use: "quiet filler idle"
+    fix: ""
+  - clip: search
+    role: fidget
+    grade: B
+    motion: "looks to his left, then bends and turns far to his right, and returns; feet planted; the same idea as lomm/BANDIT search"
+    use: "looking for something"
+    fix: "ends 4 degrees off the stand"
+  - clip: wince1
+    role: hit
+    grade: B
+    motion: "both arms fly out to the sides, head and trunk go back at 0.25 s, then he folds forward with the right hand to the stomach and straightens; feet planted"
+    use: "frightened or overplayed hit of a civilian"
+    fix: "the right arm leaves the hip at 44 degrees per frame: spread the first 0.1 s over 0.15 s"
+  - clip: die1
+    role: dying
+    grade: B
+    motion: "hit from the front, arms up, staggers down on the left knee, then on both knees, and falls forward on his face with the right arm stretched ahead; 1.17 s"
+    use: "death of a civilian, theatrical"
+    fix: "the whole clip is 0.71 m too high from its first frame: subtract floor_m 0.714; the last 0.2 s stop without settling, hold and ease the end; stretch to about 1.4 s"
+  - clip: die2
+    role: dying
+    grade: B
+    motion: "thrown backwards, legs come up over the head at 0.53 s, lands on the shoulders, unrolls flat on his back by 0.83 s; both feet are off the floor from 0.4 s"
+    use: "death by a spell or a blast"
+    fix: "subtract floor_m 0.691; the original moved 1.3 m/s backwards meanwhile, so give the root about 0.6 to 0.9 m back or it turns over on the spot; play at 0.8 speed"
+  - clip: walk
+    role: walking
+    grade: B
+    motion: "relaxed long stride with a high heel kick (0.28 m), arms swing loosely, hips sway 0.09 m; planted feet move at 1.05 m/s"
+    use: "stroll of a healthy man"
+    fix: "the last key is about one frame short of the first: add a closing key; 9 keys, resample with PCHIP"
+  - clip: run
+    role: run
+    grade: B
+    motion: "long bounding run, the same step pattern as lomm/BANDIT run with the arms bent tighter"
+    use: "flight of an unarmed man"
+    fix: "subtract floor_m 0.758; add a closing key about 0.03 s after the end; uneven steps (left foot down at 0.37 s, right at 0.77 s of a 0.97 s cycle)"
+seen: "sheets at 35, 0 and 90 degrees (8 and 12 frames; walk, run, search and deaths at 35 and 90), stick figures from the front and left, foot and hand paths at 30 fps, clip by clip comparison with mm9/NOBLEMAN"

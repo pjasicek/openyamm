@@ -1,0 +1,92 @@
+rig: lomm/ZOMBIE
+verdict: C
+summary: "The lomm/MUMMY set on another body; only fidget2 is its own. Take lomm/MUMMY for the shared clips and mm9/ZOMBIE for a slow zombie."
+body: "adult man in ragged clothes, 1.79 m, 27 joints, 4 finger joints in all, sockets at the finger tips"
+base_for: []
+candidates:
+  - "mm7_m438 Zombie: fidget2 as an idle; for attacks, hits and deaths see lomm/MUMMY and mm9/ZOMBIE"
+not_for:
+  - "weapon carriers: Hattack1 strikes with the left hand, Hattack2 with both"
+  - "a second undead beside one made from lomm/MUMMY: they would move alike"
+  - "casters: no cast and no ranged clip"
+same_as_mm9: "none exactly. mm9/ZOMBIE has the same choreography animated again in a staggered stance (nearest pose 10 to 19 degrees), with slower attacks of 1.6 and 1.5 s that also return to the stand, and coffin and wake-up clips, but no run; its walk is different. Inside LoMM: stand, fidget1, walk, die1 are identical to MUMMY, search = MUMMY fidget2, aware, wince1, die2, Hattack1, Hattack2, wince2 within 2 degrees, run 3.1."
+clips:
+  - clip: fidget2
+    role: fidget
+    grade: A
+    motion: "looks up, sinks into a hunch with the head down, lifts the left hand towards the face, straightens; 4.0 s"
+    use: "idle of a confused undead; the only clip that lomm/MUMMY does not have"
+    fix: ""
+  - clip: Hattack1
+    role: attack_melee
+    grade: A
+    motion: "LEFT hand, up over the left shoulder, forward and down across to his right knee, trunk turns and bends deep, both feet planted; full return, 1.0 s, contact 0.328 s; MUMMY Hattack1 slightly faster"
+    use: "heavy one-armed blow of an undead"
+    fix: "mirror it for a creature that strikes with the right hand"
+  - clip: Hattack2
+    role: attack_melee
+    grade: A
+    motion: "both arms out sideways, up over the head and slammed down in front to knee height, left at 0.374 s, right at 0.413 s; the hands land closer together than in MUMMY and the recovery is 0.2 s longer; feet planted; 1.2 s"
+    use: "two-fisted slam"
+    fix: ""
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "head and trunk bent back and to his right, right arm flung up, sways forward to the stand; 1.0 s; as MUMMY"
+    use: "blow to the head or chest"
+    fix: ""
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "right shoulder knocked back, trunk twists to his right, left hand comes across; 1.2 s; as MUMMY"
+    use: "blow on the right side"
+    fix: ""
+  - clip: walk
+    role: walking
+    grade: B
+    motion: "slow shuffle with both arms held out in front, identical to MUMMY; loop closes; 1.37 s"
+    use: "sleepwalker walk"
+    fix: "floats 0.872 m: authored with the origin at the feet, the other clips with the origin at mid-body. Subtract 0.872 m as one constant, the motion itself is sound"
+  - clip: run
+    role: run
+    grade: B
+    motion: "lurching run as MUMMY, chest twists to both sides, arms wide, starts on the other foot; 1.0 s"
+    use: "clumsy run of an undead"
+    fix: "floats 0.871 m for the same reason as walk, subtract it as one constant; loop is open by 8.5 degrees. MUMMY run closes better"
+  - clip: die2
+    role: dying
+    grade: B
+    motion: "sits back, falls on his back, legs kick up and drop; ends on his back; 1.03 s"
+    use: "short backward death"
+    fix: "lies 5 cm below the floor at the end, lift from the fall on"
+  - clip: die1
+    role: dying
+    grade: B
+    motion: "knees hit the floor, falls flat forward, lower legs swing up and drop; ends on his belly; 1.27 s; identical to MUMMY"
+    use: "short forward death"
+    fix: "lies 16 cm below the floor at the end, lift from the fall on"
+  - clip: fidget1
+    role: fidget
+    grade: A
+    motion: "lifts the right and then the left arm forward to shoulder height like a sleepwalker, holds, lowers them; 4.1 s; identical to MUMMY"
+    use: "sighting the party"
+    fix: ""
+  - clip: search
+    role: fidget
+    grade: A
+    motion: "turns head and trunk slowly to his left, then to his right, returns; 4.0 s; MUMMY fidget2"
+    use: "looking around"
+    fix: ""
+  - clip: aware
+    role: fidget
+    grade: A
+    motion: "leans and turns the head a little to one side, sways back with the right arm lifting slightly; 3.0 s; as MUMMY"
+    use: "quiet idle, listening"
+    fix: ""
+  - clip: stand
+    role: standing
+    grade: A
+    motion: "upright, arms hanging a little away from the body, nearly still; 2.2 s, loops; identical to MUMMY"
+    use: "idle of a slow undead"
+    fix: ""
+seen: "all clips at 35 degrees with 8 frames, fidgets again with 12; attacks, hits, deaths, walk and run at 0 and 90 degrees with 12 frames (walk and run leave the picture at the top because they float); MM9 twin, all clips at 90 degrees"

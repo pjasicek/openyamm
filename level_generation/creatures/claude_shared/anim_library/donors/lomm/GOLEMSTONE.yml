@@ -1,0 +1,81 @@
+rig: lomm/GOLEMSTONE
+verdict: B
+summary: A slim bare-fisted man in stone paint, 12 clips; he moves like a quick human brawler, not like a heavy golem. Useful for two hooks, a plain walk and jog and two full deaths.
+body: "slim adult man, 2.61 m, 27 joints, one finger joint per hand, sockets LHand1 and RHand1, nothing in the hands"
+base_for: ["unarmed human brawler with a small clip set"]
+candidates:
+  - "mm8_m620 ragged human: HAttack1 or HAttack2 as his missing attack (the model has none, it plays Walking), Aware, Wince1"
+  - "mm7_m254 golem: only HAttack1 and HAttack2 as extra punches, played at about 0.7 speed; walk, hits and deaths are too light for him"
+  - "MM8 and MM7 villagers without an attack: HAttack2 as a fist blow"
+not_for:
+  - "heavy golems, stone or earth bodies: use lomm/ELEMENTALEARTH; here steps are light, the trunk is soft and limbs flail in the deaths"
+  - "anything needing a ranged attack, cast, taunt or idle break: none of these clips exists"
+same_as_mm9: "none (no GOLEMSTONE in MM9)"
+clips:
+  - clip: HAttack2
+    role: attack_melee
+    grade: A
+    motion: "left hand: fist goes up beside the head by 0.2 s, hooks forward and down across his front, contact 0.3 s at chest height, ends at his right hip; trunk turns with it, knees give a little; both feet stay planted"
+    use: "left hook, claw swipe or back-up attack of an unarmed creature"
+    fix: "0.8 s: slow down for a heavy body"
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "right hand: fist is drawn back low behind the hip, trunk turns away, then swings wide and level from his right to the front at belly height, contact 0.38 s, follows through up to his left chest; trunk bends far forward, left arm goes back; both feet stay planted"
+    use: "heavy body hook, unarmed"
+    fix: "the swing takes about 0.1 s, very fast: stretch 0.3 to 0.5 s for a big body"
+  - clip: Walk
+    role: walking
+    grade: A
+    motion: "ordinary man's walk with sideways sway of the trunk and loose arm swing; 1.1 s cycle, 1.84 m"
+    use: "unarmed man"
+    fix: "last pose is 4.5 degrees off the first: close the loop over the last 0.1 s"
+  - clip: Run
+    role: run
+    grade: A
+    motion: "light jog, elbows bent, trunk a little forward, head bobs; 0.7 s cycle"
+    use: "jogging man, chase at medium speed"
+    fix: ""
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "folds forward, then is thrown far back with both arms swung behind him, and straightens; feet do not move"
+    use: "hard hit in the belly or chest"
+    fix: "1.3 s: play faster for frequent hits; the back bend is deep for feet that never step"
+  - clip: Wince1
+    role: hit
+    grade: B
+    motion: "small nod, then the trunk leans back to his left with both hands drifting back; feet planted"
+    use: "light hit"
+    fix: "slow for a hit at 1 s: speed up by a third"
+  - clip: Die1
+    role: dying
+    grade: B
+    motion: "reels back with arms wide, turns to his right, drops on his knees at 0.75 s and falls flat on his face at 1 s, right arm out to the side, left arm forward"
+    use: "forward death of a man"
+    fix: "shins stay raised at the end, feet about 0.1 body heights up: lower them; body starts 0.03 body heights ahead of the Stand pose"
+  - clip: Die2
+    role: dying
+    grade: B
+    motion: "folds forward at 0.15 s, then is knocked off his feet backwards, legs fly up, lands on his back at 0.8 s and slides forward on it"
+    use: "death by a strong blow from the front"
+    fix: "right leg and right forearm stay in the air at the end: lower them; same 0.03 shift at the start"
+  - clip: Aware
+    role: fidget
+    grade: A
+    motion: "leans forward, brings both fists up in front of the chest, spreads the left arm and lowers both; feet planted"
+    use: "noticing the enemy, putting up the fists"
+    fix: ""
+  - clip: Search
+    role: fidget
+    grade: B
+    motion: "turns head and trunk to his left, then to his right, arms swing along; feet planted; 2.5 s"
+    use: "looking around"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "straight upright stand, left forearm bent in front of the belly, right arm hanging; almost no movement"
+    use: "neutral stand"
+    fix: "nearly frozen: add breathing"
+seen: "library sheet at 35 degrees; own sheets at 90 degrees (12 frames) for attacks, hits, deaths, walk, run and at 0 degrees (12 frames) for attacks, walk, Aware, Die1, Wince2; hand and foot paths read from the keys"

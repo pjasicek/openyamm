@@ -1,0 +1,111 @@
+rig: lomm/LIZARDWARRIOR
+verdict: A
+summary: "Upright lizardman with real digitigrade legs, tail, long neck and jaw. First choice for the gaits, hits, deaths and the spit attack of upright reptiles; its two weapon blows are quick but light, mm9/LIZARDORC hits harder."
+body: "slim upright lizardman, 2.38 m, bird legs with a HorseLink joint and three toes, 61 joints, neck in three parts, jaw, four tail joints, weapon sockets RHand1 and LHand1; right hand has a thumb joint only, left hand partial fingers"
+base_for:
+  - "upright tailed reptile on digitigrade legs, bare-handed or with a one-handed weapon"
+candidates:
+  - "mm8_lizardman_peasant (attack bound to Walk today, 51 placed): whole set; WAttack1 or WAttack2 as the missing blow"
+  - "mm8_m404 Lizardman warrior (two-handed sword, tail): walk, run, wince1, wince2, die1, die2 and fidget3; not the attacks"
+  - "mm8_m612 Gog (tail, claws, throws fire): stand, walk, run, Rattack1 as a fire spit, WAttack1 as a claw blow"
+  - "mm6_lzd Lizard archer (human-like legs, no tail): aware, taunt and wince2 for the upper body; nothing for the bow"
+  - "mm8_m568 Fire Newt and mm8_m524 Serpentman (no legs): Rattack1 for neck and jaw only"
+  - "mm8_m576 Triton (human legs, trident): wince1 and wince2 for the upper body only"
+not_for:
+  - "two-handed swords and bows: right hand strikes alone, left arm swings back"
+  - "humans and lizardmen with flat human feet: the leg clips need the extra HorseLink joint"
+  - "heavy brutes: almost no hip movement in the attacks"
+  - "ratmen: they stand on human legs in a wide crouch, only the tail would gain"
+same_as_mm9: "none; mm9/LIZARDORC is a different, broader rig with other clips"
+clips:
+  - clip: walk
+    role: walking
+    grade: A
+    motion: "bird-legged walk, the feet lift high and swing forward toes hanging, light bob of 4 percent of the height, arms swing at the hips, tail follows; 1.87 m per 1.1 s cycle"
+    use: "walk of any digitigrade biped"
+    fix: "raise by floor_m 0.042, the toe tips dip; the seam of 9 degrees is less than one normal frame step, add the first pose as the last key"
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "head and neck draw back, then the head is thrust forward with the jaw open; arms and hips only give a little; 0.6 s, release 0.30 s at the jaw"
+    use: "spitting acid, poison or fire; bite at close range"
+    fix: ""
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "head goes back, the left arm flies over in front of the face, then he folds down to his right until the back is level, tail out as a counterweight, and rises; feet planted, 1.2 s"
+    use: "heavy hit"
+    fix: ""
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "ducks, then neck and chest turn back to his left, left forearm up before the chest, tail swings; feet planted, 0.9 s"
+    use: "normal hit"
+    fix: ""
+  - clip: die2
+    role: dying
+    grade: A
+    motion: "head and arms thrown back, blown off both feet backwards, lands on his back with the legs up, the legs drop to the side; 1.5 s"
+    use: "death by a heavy blow"
+    fix: "made to be pushed back by the game (Velocity event); neck and head up to 13 cm under the floor at 1.0 s, toes 10 cm at 0.23 s"
+  - clip: die1
+    role: dying
+    grade: A
+    motion: "ducks, rears up with the neck stretched to the sky, twists in the air and falls on his chest with the head to his left, tail last; 1.9 s"
+    use: "standard death of a reptile"
+    fix: "toes 8 cm under the floor at 0.7 s"
+  - clip: taunt
+    role: taunt
+    grade: A
+    motion: "raises both arms, the left fist beside the head, then leans forward and hisses with open jaw while the right hand reaches out"
+    use: "challenge, hiss at the party"
+    fix: "the last pose is 8 degrees off the stand"
+  - clip: aware
+    role: fidget
+    grade: A
+    motion: "straightens, opens the left arm to the side, then drops forward with open jaw and swinging tail"
+    use: "notices the party"
+    fix: ""
+  - clip: fidget3
+    role: fidget
+    grade: A
+    motion: "3.8 s look around: neck and trunk turn far to his left, sweep low over the front to far right, head comes up and back; the tail swings the other way"
+    use: "look around of a tailed creature"
+    fix: ""
+  - clip: WAttack1
+    role: attack_melee
+    grade: B
+    motion: "right hand goes out and up beside the head in 0.2 s, then chops down in front of the belly to the middle; chest turns 44 degrees, left arm and tail swing back; feet planted, 0.7 s"
+    use: "quick chop with a one-handed sword or claw"
+    fix: "the hips hardly move: add a shift onto the front leg; the hand is fastest near 0.35 s, the event at 0.42 s comes when it is already down; last pose 11 degrees off the stand"
+  - clip: WAttack2
+    role: attack_melee
+    grade: B
+    motion: "right hand is drawn back low behind the right hip, chest leaning back, then sweeps flat across the front at belly height; contact 0.35 s, 0.7 s in all"
+    use: "flat cut or claw rake"
+    fix: "light, as WAttack1"
+  - clip: run
+    role: run
+    grade: B
+    motion: "fast upright run with springing bird legs, arms bent, tail level behind; 2.76 m per 0.5 s cycle"
+    use: "run of a digitigrade biped"
+    fix: "toe tips go 10 cm under the floor at each push-off and snap 59 degrees in a frame: floor pass on the toes"
+  - clip: fidget1
+    role: fidget
+    grade: A
+    motion: "neck stretches up, head tilts back with open jaw and turns from left to right, tasting the air"
+    use: "sniffing, silent call"
+    fix: "the last pose is 8 degrees off the stand"
+  - clip: fidget2
+    role: fidget
+    grade: A
+    motion: "lowers the head and looks slowly to his left and then to his right, arms almost still"
+    use: "quiet idle"
+    fix: ""
+  - clip: stand
+    role: standing
+    grade: C
+    motion: "good pose, bent bird legs, left hand on the hip, right arm ready, but nearly frozen: nothing moves more than 2 cm in 1.8 s"
+    use: "start pose of the other clips"
+    fix: "add breathing, tail and head movement, or loop fidget2 between"
+seen: "all clips at 35 degrees, 8 frames; attacks, hits, deaths, walk, run and taunt at 90 degrees, 12 frames; stand, walk, run and weapon attacks from the front; idles large at 20 degrees; joint paths, floor and seam measured; mm9/LIZARDORC compared on its ready sheet only"

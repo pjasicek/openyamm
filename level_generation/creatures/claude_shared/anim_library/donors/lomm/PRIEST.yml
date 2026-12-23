@@ -1,0 +1,61 @@
+rig: lomm/PRIEST
+verdict: B
+summary: Calm townsman in a long gown without any attack. Worth it for the sign of the cross, the prayer, two weighty hits, two deaths and an even robe walk.
+body: "grown man with bare forearms in an ankle-length gown, 1.79 m, 33 joints, two-joint thumb and mitten hand, five toe chains, socket RHand1, no robe chain"
+base_for: ["unarmed clergy, scholars and other townsmen in a gown"]
+candidates:
+  - "mm8_m460 cleric of the Sun and mm7_m174 cleric of the Sun: fidget1 or fidget2 as the fidget if one hand is free for it, die1 or die2"
+  - "mm6_mer1 merchant and mm7_m352 peasant man: wince1, wince2, die1, die2"
+  - "town healers and temple people of a mod: whole set"
+not_for: ["anything that fights: no attack and no cast clip", "runners: there is no run clip"]
+same_as_mm9: "none, MM9 has no such rig"
+clips:
+  - clip: fidget1
+    role: fidget
+    grade: A
+    motion: "makes the sign of the cross with the left hand: forehead, chest, his right shoulder, his left shoulder; right arm hangs, slight sway"
+    use: "clergy idle; mirror it if the right hand should do it"
+    fix: "the body stands about 0.05 m further forward than in stand, move the root by that"
+  - clip: fidget2
+    role: fidget
+    grade: A
+    motion: "hands meet at the chest, the head bows, prayer held for about 2 s, hands go back"
+    use: "prayer of priests and temple people"
+    fix: "knees and feet jump slightly on the last frame, drop that frame"
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "is hit from the front right, spins the trunk back and to his left with the left arm thrown up, knees bend 0.15 m, sways and comes back up; both feet stay planted"
+    use: "strong hit for an unarmed person"
+    fix: "back in stand at about 1.3 s, cut the rest"
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "arms fly out, then he folds down to his right side holding himself, straightens slowly; feet planted"
+    use: "blow to the body, older or weak people"
+    fix: "1.8 s is long for a game hit, speed up the recovery"
+  - clip: die2
+    role: dying
+    grade: A
+    motion: "doubles over, is thrown backwards with both arms up and the legs off the floor, lands on his back, legs and arms bounce once"
+    use: "death by a heavy blow or spell; hands stay above the floor"
+    fix: "starts 0.2 m further forward than the stand, move the root by that"
+  - clip: die1
+    role: dying
+    grade: B
+    motion: "doubles over holding the belly, straightens with the right arm flung up, then falls full length onto his face"
+    use: "dramatic death of an unarmed person"
+    fix: "hands go 0.1 to 0.2 m under the floor, raise the arms at the end; same 0.2 m root step as die2"
+  - clip: walk
+    role: walking
+    grade: A
+    motion: "even upright walk with relaxed arms swinging against the legs, small hip drop, 1.28 m per 1.37 s cycle, loop closes"
+    use: "adult men in gowns and robes"
+    fix: "the root stands 0.16 m further forward than in stand, move it by that"
+  - clip: stand
+    role: standing
+    grade: B
+    motion: "left hand on the hip, right arm hanging, very slow sway over 2.5 s"
+    use: "relaxed townsman"
+    fix: ""
+seen: "own sheets at 0 and 90 degrees with 12 frames, larger ones of walk and hits at 35, ready sheet not used, hand and foot paths of every clip"

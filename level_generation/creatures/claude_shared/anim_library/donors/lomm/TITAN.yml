@@ -1,0 +1,119 @@
+rig: lomm/TITAN
+verdict: A
+summary: Unarmed giant that fights tiny enemies at his feet with a kick, a stamp, a low palm sweep and an overhand throw. Best source for titans and other giants with empty hands.
+body: "muscular man, 8.28 m, 65 joints, thumb and one mitten finger per hand, spare armour joints (names starting with C), sockets RHand1, RFoot, LFoot"
+base_for: ["unarmed giant or titan that throws bolts or rocks"]
+candidates:
+  - "mm6_ttn titan: whole set; today one clip (Cast) serves melee, ranged and cast, here HAttack1, HAttack2, StepOn and Rattack1 are separate"
+  - "mm8_m520 cyclops: Rattack1 for the boulder throw, StepOn and HAttack1 as melee"
+  - "mm7_m414 titan: StepOn, HAttack1 kick, Search, Wince1-2 and Die1-2; his sword stroke has to come from elsewhere"
+  - "mm8_m612 gog: only Rattack1, sped up, as a one-hand fire throw"
+not_for:
+  - "man-sized fighters: every blow is aimed at shin height or below and would pass under a target of the same size"
+  - "armed giants: both hands are empty, no weapon joint"
+  - "corpses that must lie flat after Die1: it ends kneeling and folded over"
+same_as_mm9: "none (no TITAN in MM9; MM9 GIANT has the same two deaths acted with a hammer, and the same kick)"
+clips:
+  - clip: StepOn
+    role: attack_melee
+    grade: A
+    motion: "left foot: weight goes over the right leg, left knee rises to hip height by 0.5 s, foot stamps about 0.35 body heights further forward at 0.75 s, trunk bends over it to look down, then the foot returns; right foot stays planted"
+    use: "giant stamping on a small target in front"
+    fix: "the file's attack event is at 0.916 s, but the foot is down at 0.75 s: time the hit to the foot"
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "right foot: swings back until the shin is level at 0.25 s, then a straight-legged football kick forward to knee height at 0.65 s; right arm goes back and forward with it, trunk leans to his left; left foot stays planted"
+    use: "kick by a giant or any big unarmed brute"
+    fix: ""
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "right hand goes out to the side and up over the head by 0.35 s, throws forward and down with a straight arm, release 0.58 s, ends across his front at chest height; left arm swings back as balance; both feet stay planted and the hips hardly move"
+    use: "lightning bolt, boulder or fire throw, right hand"
+    fix: "for a heavy boulder add a step or hip shift, the throw is all arm and trunk"
+  - clip: HAttack2
+    role: attack_melee
+    grade: A
+    motion: "right hand: arm drops out to his right, then sweeps low from right to left in front of his feet, palm at knee height at 0.5 s; knees bend and the trunk folds forward; recovery through the left hip; both feet stay planted"
+    use: "giant slapping or scooping at a small target on the ground"
+    fix: ""
+  - clip: Walk
+    role: walking
+    grade: A
+    motion: "even upright stride, trunk turns against the hips, arms swing low with closed hands; 1.2 s cycle, 4.76 m"
+    use: "giants and heavy men without a weapon"
+    fix: "toes reach 0.14 m under the floor (under 2 % of his height)"
+  - clip: Run
+    role: run
+    grade: A
+    motion: "slow heavy run, 1.1 s cycle, trunk leans forward, elbows bent, knees low, long push-off behind"
+    use: "running giant; also a jog for a heavy man"
+    fix: "toes reach 0.16 m under the floor"
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "doubles over, then is thrown upright and back with both arms flung wide, head back, settles by 1.2 s; feet stay almost still"
+    use: "hard hit on a giant or brute"
+    fix: "1.4 s, too long as a frequent hit reaction: speed up or cut the last 0.3 s"
+  - clip: Wince1
+    role: hit
+    grade: B
+    motion: "short dip, then the right forearm comes up to the face and the trunk leans back to his left, then lowers; feet planted"
+    use: "hit in the face, blinded"
+    fix: "1.4 s: speed up for a normal hit reaction"
+  - clip: Die2
+    role: dying
+    grade: A
+    motion: "rocks back, clutches the belly with both hands, bends and sags for a second, then loses balance and falls straight back at 1.9 to 2.2 s, small bounce, ends on his back with knees slightly bent"
+    use: "slow death of a big humanoid"
+    fix: "the fall itself lasts 0.3 s, fast for a giant: stretch 1.8 to 2.3 s; the file's contact time is the ground shake, not a hit"
+  - clip: Die1
+    role: dying
+    grade: B
+    motion: "arms go wide, knees give way at 0.75 s, lands on both knees, falls onto both hands at 1.3 s, head lifts once with the right hand reaching forward, then folds down over his forearms"
+    use: "death that ends in a heap on knees and forearms"
+    fix: "ends kneeling, not lying: add a roll to the side if the corpse must look dead from above"
+  - clip: Search
+    role: fidget
+    grade: A
+    motion: "bends forward and looks at the ground far to his right, then swings over and looks far to his left, hands loose; feet planted; 4 s"
+    use: "giant looking for something small near his feet; idle break"
+    fix: ""
+  - clip: Wipe
+    role: fidget
+    grade: A
+    motion: "no attack: lifts the left foot, looks at the sole, scrapes it on the floor several times, lifts and checks it again; stands on the right foot all through; 3.2 s"
+    use: "comic follow-up after StepOn; idle break of a giant"
+    fix: "the index calls it attack_melee; it has no hit event. The last leg-down takes under 0.3 s, ease it"
+  - clip: Taunt
+    role: taunt
+    grade: A
+    motion: "both arms go up and out to head height while the right foot lifts, then the foot stamps and both arms slam down at 0.55 s, trunk bends, hands meet at the belt"
+    use: "threat of a big unarmed creature; short ground-slam cast"
+    fix: ""
+  - clip: Aware
+    role: fidget
+    grade: B
+    motion: "sways back, then leans in and brings the left fist up in front of the chest while the right swings forward, like fist into palm; feet planted"
+    use: "noticing the enemy, ready to fight"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: B
+    motion: "leans to his right, then rolls the left shoulder and raises the left fist to the chest; feet planted"
+    use: "loosening up between fights"
+    fix: ""
+  - clip: Fidget2
+    role: fidget
+    grade: B
+    motion: "turns the trunk and head to one side and to the other, arms stay at the sides"
+    use: "quiet look around"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "legs a little apart, left foot back, fists at the hips; chest breathing is barely visible"
+    use: "stand of an unarmed giant"
+    fix: "nearly frozen: strengthen the breathing and slow it, 1.8 s is short for a giant"
+seen: "library sheet at 35 degrees; own sheets at 90 degrees (12 frames) for all attacks, walk, run, hits, deaths and at 0 degrees (10 frames) for attacks, fidgets, walk, Die2; hand and foot paths read from the keys"

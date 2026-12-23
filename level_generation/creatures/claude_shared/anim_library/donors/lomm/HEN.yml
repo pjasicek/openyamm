@@ -1,0 +1,86 @@
+rig: lomm/HEN
+verdict: B
+summary: Ground bird with jointed toes, a lunging peck, scratching and pecking fidgets and two deaths. The wings have no joints. The slow walk is clean, the run has only 5 keys and pushes the toes through the floor.
+body: "hen, 0.57 m, 34 joints, three neck joints, beak, three tail joints, legs with three jointed toes per foot, no wing joints, sockets jaw and Arrow1"
+base_for: ["small ground bird that never opens its wings"]
+candidates:
+  - "mm7_7m504 zchicken: Walk, HAttack1, Wince1, Wince2, Fidget2 and Fidget3 to replace its invented attack, hit and fidget; keep its own wing bones and the wing flap in its death"
+  - "mm6_ckt Cockatrice: Fidget3 (scratching) for the legs only, and HAttack1 for body and neck, with its own wings layered on top"
+not_for:
+  - "flying birds and anything that spreads its wings: there are no wing joints"
+  - "large birds at a run: take the installed Run2 of mm6_ckt or make a new one"
+same_as_mm9: "all 12 clips are copies of mm9/HEN; Run has the same 5 key poses (1.4 degrees on average) but lasts 0.4 s here and 0.3 s in MM9"
+clips:
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "draws the neck back until 0.23 s, stretches up, then lunges with body and neck, beak 30 cm forward at 0.48 s with only the toes on the ground, sinks into a crouch and recovers"
+    use: "peck of a ground bird"
+    fix: "the event marks contact at 0.37 s but the beak is furthest out at 0.48 s; use 0.48 s"
+  - clip: Fidget2
+    role: fidget
+    grade: A
+    motion: "bends down by 0.6 s and pecks the ground several times, swinging from its right to its left, then rises"
+    use: "feeding"
+    fix: ""
+  - clip: Fidget3
+    role: fidget
+    grade: A
+    motion: "looks at the ground and scratches backwards, twice with the right foot and once with the left"
+    use: "scratching for food"
+    fix: "toes 4 cm under the floor at 1.7 s"
+  - clip: Walk
+    role: walking
+    grade: B
+    motion: "even two-beat walk, about 0.32 m per 0.9 s cycle, feet flat and clean on the floor, toes fold in the swing"
+    use: "slow strut of a hen"
+    fix: "the head does not thrust and hold as in a real hen; add it on the neck joints; loop seam 7.3 degrees"
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "ducks, then the neck whips back over its left shoulder while the right foot lifts, recovers to the stand"
+    use: "strong hit of a long-necked bird"
+    fix: "1.2 s; play faster for a game hit"
+  - clip: Wince1
+    role: hit
+    grade: B
+    motion: "ducks forward, then leans back with the head turned to its right, small shuffle of the feet"
+    use: "light hit"
+    fix: "1.4 s; play about twice as fast"
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "ducks, stretches up, tips over onto its left side by 0.9 s with the head to its left, legs kick in the air until the end"
+    use: "plain death of a bird"
+    fix: "legs still move at the end; ease them out for the corpse pose"
+  - clip: Die2
+    role: dying
+    grade: B
+    motion: "jumps, turns over backwards in the air from 0.47 to 0.78 s and up to 22 cm high, lands on the head and flops down by 0.9 s, then only twitches"
+    use: "violent or comic death"
+    fix: "hold the last second shorter"
+  - clip: Sit
+    role: sit_lie
+    grade: B
+    motion: "body down on folded legs, almost still"
+    use: "brooding hen, sleep loop"
+    fix: "there is no clip into or out of it; blend 0.4 s from the stand"
+  - clip: Fidget1
+    role: fidget
+    grade: B
+    motion: "turns and lowers the head to its right, holds, returns"
+    use: "looking around"
+    fix: "a real hen moves the head in quick steps; sharpen the keys"
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "almost still"
+    use: "idle under the fidgets"
+    fix: "add small quick head turns"
+  - clip: Run
+    role: run
+    grade: C
+    motion: "neck low and stretched, long steps of 0.37 m from full split to full split; both halves of the cycle alike"
+    use: "fleeing hen seen from afar"
+    fix: "5 keys only; the toes drag straight down 7 cm under the floor at the push-off, an eighth of its height; loop seam 12.9 degrees; needs new foot keys on IK"
+seen: "ready sheet at 35 degrees; all but Stand and Fidget1 at 90 degrees, 12 frames; walk, run, attack and deaths also at 0 degrees; foot phases, foot heights and beak path measured; mm9 Run compared by joint angles"

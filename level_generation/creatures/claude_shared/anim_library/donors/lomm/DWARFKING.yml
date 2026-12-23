@@ -1,0 +1,104 @@
+rig: lomm/DWARFKING
+verdict: A
+summary: A stout, bearded king with a cape. The full set for a caped dwarf or short lord; two weapon attacks of the right hand, a left-hand throw, a long kneeling death, and hand-made cape and beard motion in every clip.
+body: "stout dwarf, 1.15 m, 55 joints; cape in 5 chains, long beard and two braids, a dagger piece at the belt; no fingers; sockets RHand1 and LHand1, RangeAttack on the left hand"
+base_for: ["caped dwarf lord with a one-handed weapon", "short, broad humanoid with a cloak or a long beard"]
+candidates:
+  - "mm6_dwa1 dwarf: WAttack1, WAttack2, Wince2, Die1"
+  - "mm7_m190 dwarven soldier: the same, plus Taunt"
+  - "mm8_m632 dark dwarf: hits and deaths only"
+  - "any caped humanoid: the cape chains as a reference for cape timing in a run, a turn, a hit and a fall"
+not_for: ["crossbow shots", "two-handed weapons", "a fast walk: planted feet move at 0.5 m/s"]
+same_as_mm9: "none: MM9 has no DWARFKING rig, so nothing could be compared"
+clips:
+  - clip: WAttack1
+    role: attack_melee
+    grade: A
+    motion: "right hand goes out and up over the head by 0.33 s with the left arm in front, right foot steps forward 0.15 m, chop down in front of him at 0.4 to 0.47 s, trunk bent, left arm thrown out behind; the cape swings after the body"
+    use: "overhead chop with a step, axe, mace or sword"
+    fix: "the clip stays on the spot, so the left foot slides back 0.18 m and returns: give the root 0.18 m forward over 0.1 to 0.5 s and back over 0.7 to 1.0 s"
+  - clip: WAttack2
+    role: attack_melee
+    grade: A
+    motion: "winds the right arm back to his right at shoulder height until 0.27 s, then a flat, slightly falling swing from right to left at head height at 0.33 to 0.47 s, ending in front of his chin; feet planted, closes exactly"
+    use: "side cut with a one-handed weapon"
+    fix: "after 0.47 s a long blade points up past the left side of his face: keep the wrist lower for a weapon over 0.5 m"
+  - clip: RAttack1
+    role: attack_ranged
+    grade: A
+    motion: "the left hand reaches back to the belt at 0.2 to 0.33 s, goes up behind the shoulder by 0.67 s and throws over the shoulder, released at 0.74 s; right arm swings back as a counterweight; feet planted"
+    use: "knife, axe or stone thrown with the left hand while the weapon stays in the right; mirrored, a right-hand throw"
+    fix: "the left arm does 33 degrees per frame at the release: resample with PCHIP, and hide the thrown object at 0.74 s"
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "hit on the left side: the trunk and head turn to his right, the left arm comes up, settles; feet planted, cape follows late"
+    use: "normal hit"
+    fix: "1.2 s: play at 1.4 speed"
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "ducks, then the trunk goes far back with both arms thrown out to the sides at 0.4 s, arms circle for balance, folds forward and settles; feet planted"
+    use: "heavy hit"
+    fix: "1.4 s: play at 1.3 speed"
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "head back and arms out, falls on both knees at 0.5 s, folds down on his hands, pushes himself up once more on his knees at 1.4 s, then falls forward and lies face down under the cape from 1.85 s"
+    use: "death of a lord or a boss"
+    fix: "2.5 s is long for a common monster: cut the second rise (0.75 to 1.6 s) or play at 1.4 speed; feet dip 0.06 m into the floor while he kneels"
+  - clip: Die2
+    role: dying
+    grade: A
+    motion: "doubles over, is thrown back, sits down with the legs forward at 0.6 s, lands on his back at 0.8 s with the arms spread and the cape under him"
+    use: "death by a strong blow"
+    fix: "feet leave the floor at about 0.35 s and he lands where he stood: 0.2 to 0.3 m of root travel back helps; the last frame is the end of the settle, hold it"
+  - clip: Walk
+    role: walking
+    grade: B
+    motion: "short, measured steps with small arm swing; planted feet move at 0.5 m/s, hips level; closes within 0.4 degrees"
+    use: "slow, dignified walk of a short lord"
+    fix: "subtract floor_m -0.034; add 0.02 m of hip sway"
+  - clip: Run
+    role: run
+    grade: A
+    motion: "leans forward and trots with a clear bounce, 0.6 s for two even steps, planted feet move at 2.5 to 2.8 m/s, the cape flies out behind"
+    use: "run of a short, heavy body with a cape"
+    fix: "7.8 degrees between the last and first frame: blend the last key into the first"
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "right arm hanging with the weapon forward, left fist at the hip, weight a little to one side; nearly still"
+    use: "stand of a proud man"
+    fix: "add breathing"
+  - clip: Aware
+    role: fidget
+    grade: A
+    motion: "sweeps the right arm out and up, then the left, as if calling people to him; feet planted, closes exactly"
+    use: "order to attack, greeting of a crowd, talk gesture of a lord"
+    fix: ""
+  - clip: Taunt
+    role: taunt
+    grade: A
+    motion: "raises both fists over the head, leans back, shakes them from side to side and lowers them; the cape follows"
+    use: "war cry, victory"
+    fix: "the right hand comes down fast in the last 0.1 s (16 degrees per frame): ease it"
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "left hand comes up to the beard, strokes it and goes back to the hip"
+    use: "idle of a bearded man with a weapon in the right hand"
+    fix: "check the hand against the beard on the new body"
+  - clip: Fidget2
+    role: fidget
+    grade: B
+    motion: "shifts his weight, brings both hands forward at the waist and turns the right wrist as if testing the weapon"
+    use: "quiet filler idle"
+    fix: ""
+  - clip: Search
+    role: fidget
+    grade: B
+    motion: "turns the whole trunk to his right, back, then to his left; feet planted"
+    use: "looking round"
+    fix: "the trunk turns 50 degrees while the feet stay: reduce to 35 on a slim body"
+seen: "ready sheet at 35 degrees, 0 degrees (attacks, hits, deaths, walk, run, taunt) and 90 degrees (all but Stand) with 12 frames, stick figures with both hand sockets, foot and hand paths"

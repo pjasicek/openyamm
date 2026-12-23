@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# proof.sh <project> <new.glb> [old weapon] [new weapon]: the pictures for a finished candidate, one game run after the other: all poses at LOD1 to LOD3 (film p_f), every other look at LOD1 to LOD3 (p_t1, p_t2), LOD0 close up with
+# its own shadow level at quality 3 (p_c), and the ground shadow with each shadow level forced (p_g). Old is work/reduce/before/. Numbers go to stdout. POSE of the attack comes from config.json.
+H=$(realpath "$(dirname "$0")"); C=$H/../../..; P=$(realpath $C/$1); W=$P/work/reduce; export REDUCE_PROJECT=$P; n=${1%_opus}; O=$W/before/$n.glb; N=$2; ow=${3:+"+$3"}; nw=${4:+"+$4"}; mkdir -p $W/sh; F=$W/film; a=() b=()
+python3 -B $H/film.py $W/config.json p_f up lods=1,2,3 old=$O$ow new=$N$nw; python3 $H/compare.py $F/p_f old new sheet=1:$F/p_f/LOD1.png:new:1:3000 sheet=2:$F/p_f/LOD2.png:new:2 sheet=3:$F/p_f/LOD3.png:new:3 | cut -c1-150
+python3 -B $H/film.py $W/config.json p_t1 lods=1,2,3 poses=stand tiers=1,2,3,4 old=$O$ow new=$N$nw; python3 -B $H/film.py $W/config.json p_t2 lods=1,2,3 poses=stand tiers=5,6,7,8 old=$O$ow new=$N$nw
+for t in p_t1 p_t2; do echo $t; python3 $H/compare.py $F/$t old new sheet=1:$F/$t/LOD1.png:new:1:3000 sheet=2:$F/$t/LOD2.png:new:2:3000 sheet=3:$F/$t/LOD3.png:new:4:3000 | cut -c1-150; done
+for l in 0 1 2 3; do python3 $H/one_shadow.py $O $l $W/sh/old$l.glb; python3 $H/one_shadow.py $N $l $W/sh/new$l.glb; a+=("old$l=$W/sh/old$l.glb$ow" "new$l=$W/sh/new$l.glb$nw"); done
+python3 - $W <<'P'
+import json, sys; W = sys.argv[1]; q = json.load(open(W + '/config.json')); p = q['poses']; far = min(430, round(430 * q['scale'] / 118.8)); t = next(x[2] for x in p if x[0] == 'attack')
+json.dump([dict(name=f'g{l}_{c.lower()}_{a}', at=['B_Pelvis', 0, 0, 0], turn=a, px=far, clip=c, t=u, lod=l, labels=[f'old{l}', f'new{l}']) for l in (0, 1, 2, 3) for c, u in (('Standing', .65), ('Attack', t), ('Jog', .2)) for a in (0, 90, 180, 270)], open(W + '/p_g.json', 'w'), indent=0)
+s = [('face_front', 'B_Head', 0, .06, .05, 0, 4200), ('face_34', 'B_Head', 0, .06, .03, 40, 4200), ('face_side', 'B_Head', 0, .06, 0, 90, 3600), ('head_back', 'B_Head', 0, .06, 0, 180, 3600), ('chest', 'B_Spine1', 0, .05, 0, 0, 2800), ('back', 'B_Spine1', 0, .05, 0, 180, 2400), ('shoulder', 'B_L_UpperArm', 0, 0, 0, 40, 3600), ('hand_right', 'B_R_Hand', 0, 0, 0, -20, 4800), ('hand_left', 'B_L_Hand', 0, 0, 0, 20, 4800), ('belt', 'B_Pelvis', 0, .05, .1, 0, 3000), ('legs', 'B_L_Calf', -.1, 0, 0, 20, 2400), ('whole_front', 'B_Spine', 0, -.05, 0, 0, 1400), ('whole_back', 'B_Spine', 0, -.05, 0, 180, 1400)]
+json.dump([dict(name=n, at=[b, x, y, z], turn=r, px=q, labels=['old0', 'new0']) for n, b, x, y, z, r, q in s] + [dict(name='attack', at=['B_Spine', 0, 0, 0], turn=30, px=1400, clip='Attack', t=t, labels=['old0', 'new0'])], open(W + '/p_c.json', 'w'), indent=0)
+P
+python3 -B $H/close.py $W/config.json p_c $W/p_c.json shadow=3 ${a[0]} ${a[1]}; python3 -B $H/close.py $W/config.json p_g $W/p_g.json shadow=3 ground "${a[@]}" > $F/p_g.txt; python3 $H/ground.py $W/config.json p_g $W/p_g.json; echo ALLDONE

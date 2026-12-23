@@ -1,0 +1,116 @@
+rig: lomm/GOBLIN
+verdict: B
+summary: "Small, quick humanoid with a full clip set. Best for its three attacks (windmill chop, claw swipe, kick), the raised-fist threat and the two short deaths; the stand is stiff and the walk ordinary."
+body: "slim upright goblin, 1.35 m, human proportions, 68 joints, thumb and one finger chain per hand, five toes per foot, two hair chains, weapon sockets RHand1 and LHand1"
+base_for: ["small one-handed or clawed fighter without shield, once the stand is replaced or its arms are lowered"]
+candidates:
+  - "mm7_m442 Peasant Goblin female (sickle; her attack is bound to Walking today): HAttack1 as the sickle slash, HAttack2 kick as a second attack"
+  - "mm7_7m452 Peasant Goblin male (billhook in one hand; his attack is bound to Standing today): WAttack1 or HAttack1"
+  - "mm7_m246 Goblin soldier (sword): Threat with the sword raised, WAttack1 as a wilder extra attack; as a whole set lomm/ORC suits his broad armour better"
+  - "mm6_gob2 BGoblin (curved blade; the audit rates its motion as fine): only HAttack2 kick and Threat as additions"
+  - "mm8_ratman Wererat (sword): HAttack2 kick, Threat; the audit rates its walk and attack as fine"
+  - "mm8_m444 Wererat in human form: HAttack1, HAttack2 and Wince2 as brawler clips"
+not_for:
+  - "ogres, trolls, minotaurs: light, fast and with a hop, no mass"
+  - "shield carriers and two-handed weapons: the left arm swings free as a counterweight"
+  - "hunched goblins as they are: the body stands upright with straight legs"
+  - "any body that needs a calm idle: Stand is a 0.8 s breath with the arms spread"
+same_as_mm9: "none, MM9 has no goblin rig"
+clips:
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "right hand, drawn back beside the right shoulder in 0.3 s, over the head and forward, then down across to his left hip; the left arm swings back as a counterweight, chest turns about 90 degrees; both feet stay planted, ends in the stand"
+    use: "claw swipe, sickle, dagger or short sword slash"
+    fix: ""
+  - clip: WAttack1
+    role: attack_melee
+    grade: B
+    motion: "right hand, wound up low behind his back, out sideways to the right, over the head at the contact and down across to his left, ends low in front of the belly; the whole body hops, both feet leave the ground at the blow and land with a snap of the ankles at 0.57 s"
+    use: "wild overhead chop with a sword, axe or club by a small fighter"
+    fix: "smooth both feet and the hip between 0.35 and 0.65 s, feet sink up to 5 cm at the landing; keep the hop"
+  - clip: HAttack2
+    role: attack_melee
+    grade: B
+    motion: "right leg kick: coil on the left leg in 0.2 s, right foot swings up from the right to waist height in front and slightly across, trunk leans back and to his left; left foot turns on the spot; contact 0.33 s"
+    use: "kick as a second attack for goblins, thugs and wererats"
+    fix: "the last pose is 29 degrees off the stand and the hips 7 cm low: blend the last 0.2 s to the stand"
+  - clip: Threat
+    role: taunt
+    grade: A
+    motion: "looks to his right, then to his left, sinks a little and throws the right fist straight up over the head, shakes it and lowers it; feet planted"
+    use: "sighting the party, war cry with a weapon raised, fidget of a hostile guard"
+    fix: ""
+  - clip: Die1
+    role: dying
+    grade: B
+    motion: "knees give way, drops onto both knees with the arms out in front, then falls forward flat on his face; 1.0 s, moves about 0.6 m forward; both arms end stretched out in front"
+    use: "short forward death of a light body"
+    fix: "toes and shins sink up to 7 cm while he kneels: lift the hips a little between 0.25 and 0.6 s"
+  - clip: Die2
+    role: dying
+    grade: B
+    motion: "thrown backwards off both feet, lies in the air, lands on neck and shoulders with the legs up, the legs drop forward; ends flat on his back"
+    use: "death by a heavy blow or an explosion, small bodies only"
+    fix: "written to be pushed back by the game (Velocity event), in place he only drops; from the landing on the hair is 12 cm and the head 8 cm below the floor: raise the last 0.7 s"
+  - clip: Wince1
+    role: hit
+    grade: B
+    motion: "chest turns to his left and leans back, right forearm goes up in front of the face, left arm swings back; the left foot moves back 28 cm and returns"
+    use: "blow to the head or chest"
+    fix: "the left foot slides on the floor instead of stepping: lift it, or lock both feet"
+  - clip: Wince2
+    role: hit
+    grade: B
+    motion: "folds at the hips and sinks with both arms thrown back, then the arms come forward while he rises; the right foot moves back 35 cm and returns"
+    use: "blow to the belly"
+    fix: "the right foot slides and the toes go 3 cm into the floor"
+  - clip: Run
+    role: run
+    grade: B
+    motion: "high, leaping run with big steps, upright trunk, bent arms swinging far; hips rise and fall 14 cm; 2.15 m per 0.8 s cycle"
+    use: "charge of a small, excited creature"
+    fix: "the last frame does not reach the first (30 degrees, about one frame): append the first pose 1/30 s after the end; feet snap at 57 degrees per frame when they leave the ground"
+  - clip: Walk
+    role: walking
+    grade: B
+    motion: "short, slightly bouncing human walk with bent knees, arms hang long and swing from the shoulder, chest turns 29 degrees; 0.91 m per 0.93 s cycle"
+    use: "plain walk for a small humanoid"
+    fix: "toes pass 2 to 3 cm below the floor: raise by floor_m 0.035 and flatten the feet"
+  - clip: Rattack1
+    role: attack_ranged
+    grade: B
+    motion: "the same motion as WAttack1, only the events differ: the weapon leaves the hand at 0.43 s, over the head"
+    use: "overarm throw of a knife, axe or stone"
+    fix: "as WAttack1"
+  - clip: Taunt
+    role: taunt
+    grade: B
+    motion: "left fist comes up to the upper chest and beats it twice, elbow out; the right arm and the legs do not move"
+    use: "chest beating of a goblin, upper body only"
+    fix: "legs and hips are frozen: lay it over a living stand"
+  - clip: Fidget1
+    role: fidget
+    grade: B
+    motion: "leans back, left hand goes behind the back and scratches there, chest turned; the hand snaps out again at 1.07 s"
+    use: "comic idle of goblins and peasants"
+    fix: "slow the return of the left hand"
+  - clip: Fidget2
+    role: fidget
+    grade: B
+    motion: "bends the knees and leans forward to his left, head pushed forward as if peering or sniffing, returns; arms hang along"
+    use: "looking for the party"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: C
+    motion: "legs wide and straight, both arms held off the body, only a small breath; symmetrical and stiff, loops every 0.8 s"
+    use: "none by itself; the start and end pose of every other clip"
+    fix: "lower the arms, bend one knee and slow it to about 2 s"
+  - clip: WAttack1_copy_copy
+    role: attack_melee
+    grade: C
+    motion: "exact duplicate of WAttack1, left in the file by its makers"
+    use: "none, take WAttack1"
+    fix: ""
+seen: "all clips at 35 degrees, 8 frames; attacks, hits, deaths, walk, run, Threat and Taunt at 90 degrees, 12 frames; Stand, walk, run and the melee attacks from the front; joint paths, floor and seam measured"

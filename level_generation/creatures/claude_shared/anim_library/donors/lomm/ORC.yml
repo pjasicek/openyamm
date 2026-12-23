@@ -1,0 +1,118 @@
+rig: lomm/ORC
+verdict: A
+summary: "Broad armoured fighter who stands low with bent knees and a forward head. Three different one-handed weapon blows, a rolling walk, a strong run, two staggers and two deaths; every clip but the gaits starts and ends in the stand, feet stay put in the attacks."
+body: "stocky upright brute in armour, 1.76 m with helmet horns, 39 joints, no toe joints, one finger chain and a thumb per hand, weapon sockets RHand1 and LHand1, eight joints named X... only for shoulder and skirt plates"
+base_for:
+  - "heavy one-handed fighter without shield: ogre, goblin soldier, minotaur with a one-handed axe, thug with a mace"
+candidates:
+  - "mm7_m246 Goblin soldier (sword, 122 placed): whole set; the broad low stance fits his armour better than lomm/GOBLIN does"
+  - "mm6_ogr Ogre (weapon in the right hand): WAttack1, WAttack3, Wince2, Die1, Walk"
+  - "mm7_m286 Minotaur (axe in the right hand): WAttack1 and WAttack2 as further attacks, Walk, Wince1"
+  - "mm8_m440 Ogre Warrior (spiked club held across the chest): WAttack1 and WAttack3 if the left hand lets go of the club; Fidget2, Wince2, Die1 as they are"
+  - "mm8_m540 Ogre Mage (weak attack today, the skull in his right hand): WAttack3 as the melee blow, Fidget2 slowed down as the cast"
+  - "mm7_7m452 Peasant Goblin male (billhook, attack bound to Standing today): WAttack1; he is broad like the Orc"
+  - "mm8_m484 and mm6_min1 Minotaurs: only Walk, Run, Die1 and Die2, their axes are two-handed"
+  - "mm6_fgt Thug (mace): WAttack1 or WAttack2 as a second attack"
+not_for:
+  - "two-handed axes, clubs and staves: the left arm swings back as a counterweight in every attack"
+  - "bare clawed brutes: the attacks read as weapon swings, take lomm/TROLL"
+  - "bodies whose toes must bend: the rig has no toe joints"
+same_as_mm9: "none, MM9 has no orc rig"
+clips:
+  - clip: WAttack1
+    role: attack_melee
+    grade: A
+    motion: "rises out of the crouch, right hand goes out to the right and up above and behind the shoulder in 0.25 s, then chops down across to his left hip, chest turns about 50 degrees and drops into the blow; left arm swings back; left heel lifts, feet do not travel; contact 0.41 s"
+    use: "main chop with a sword, axe, mace or club"
+    fix: ""
+  - clip: WAttack2
+    role: attack_melee
+    grade: A
+    motion: "right hand is drawn low behind the right hip, sweeps forward to his left hip by 0.5 s and whips straight back out to the right at shoulder height as a backhand; the contact at 0.56 s lies in the backhand; the arm turns 37 degrees in its fastest frame"
+    use: "backhand slash with a sword or axe, two-way swing"
+    fix: ""
+  - clip: WAttack3
+    role: attack_melee
+    grade: A
+    motion: "right hand is cocked across the body at his left shoulder, then slashes outwards and down past the right hip and ends behind it, trunk bends after it; contact 0.38 s, slow return of 0.4 s"
+    use: "diagonal backhand slash, the third blow of a set"
+    fix: ""
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "the motion of WAttack3, slower (1.4 s): from the left shoulder outwards, the axe leaves the hand in front of him at chest height at 0.53 s"
+    use: "sidearm throw of an axe, knife or discus"
+    fix: ""
+  - clip: Walk
+    role: walking
+    grade: A
+    motion: "rolling heavy walk, weight goes from side to side (head sways 17 cm), arms bent and swinging from the shoulder, legs lift well behind; 1.14 m per 1.2 s cycle"
+    use: "walk of a heavy armoured fighter, ogre or minotaur"
+    fix: "raise by floor_m 0.024; the hips are 14 cm higher than in the stand, so blend into it over 0.2 s"
+  - clip: Run
+    role: run
+    grade: A
+    motion: "forward-leaning charge with long steps and bent pumping arms, short flight between the steps; loops exactly; 3.35 m per 0.6 s cycle"
+    use: "charge of an ogre, goblin soldier or minotaur"
+    fix: "raise by floor_m 0.045, the feet sink at each landing"
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "bends forward, is then thrown back with the left arm flung over the head and the right arm out, the front foot rocks up on its heel, swings back to the stand; 1.2 s"
+    use: "heavy hit, stagger"
+    fix: ""
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "dips to his right, then the chest turns away to his right and leans back, left fist comes up to the shoulder, right arm swings behind him; feet planted, 0.9 s"
+    use: "normal hit from the front left"
+    fix: ""
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "thrown back with both arms up, falls on his knees, drops on both hands, raises himself on the knees once more, sways and falls forward on his face; 2.5 s"
+    use: "long death of a boss or a heavy fighter"
+    fix: "feet go up to 12 cm into the floor when the knees hit at 0.47 s and the hand 8 cm at 2.1 s"
+  - clip: Die2
+    role: dying
+    grade: A
+    motion: "folds forward, is thrown backwards off his feet with the arms up and lands flat on his back; 1.2 s"
+    use: "death by a heavy blow"
+    fix: "made to be pushed back by the game (Velocity events); in place he drops where he stood. Only the shoulder plates sink (9 cm)"
+  - clip: Fidget2
+    role: fidget
+    grade: A
+    motion: "rises and throws both fists over his head with bent elbows, holds them there for 0.4 s and drops them; feet planted; this is a war cry, not an idle"
+    use: "war cry, victory, cast with both arms raised"
+    fix: "for a cast stretch it to about 1.6 s"
+  - clip: Taunt
+    role: taunt
+    grade: A
+    motion: "stands up, opens both arms wide, then swings the left forearm across in front while he leans forward at the enemy"
+    use: "challenge before the fight"
+    fix: ""
+  - clip: Aware
+    role: fidget
+    grade: A
+    motion: "straightens up to full height and leans back, chest turns to his left with both arms opening, sinks back into the crouch"
+    use: "notices the party"
+    fix: ""
+  - clip: Search
+    role: fidget
+    grade: A
+    motion: "stands up a little, left forearm comes up across the chest, looks to his left and then to his right"
+    use: "look around of a sentry"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: A
+    motion: "low stand with bent knees, left foot in front, left fist before the belly, right arm hanging with the weapon, head pushed forward; slow breath, 2 s, loops exactly"
+    use: "combat idle of a heavy fighter"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: B
+    motion: "rises a little, turns to his right and settles again, small movement"
+    use: "weight shift between other idles"
+    fix: "too small to read from afar"
+seen: "all clips at 35 degrees, 8 frames; attacks, hits, deaths, walk, run and Taunt at 90 degrees, 12 frames; Stand, Walk and the attacks from the front; deaths again with 12 frames; idles large at 20 degrees; joint paths, floor and seam measured"

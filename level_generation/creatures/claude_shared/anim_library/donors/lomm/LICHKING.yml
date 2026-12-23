@@ -1,0 +1,105 @@
+rig: lomm/LICHKING
+verdict: B
+summary: Crowned skeleton king with cape and empty hands, on most of the lich's body motion. Useful for the two-arm chop, the pointing taunt and the kneeling death without a staff; for staff bearers take mm9/LICHKING, which is already the donor of the MM6 mage and sorcerer.
+body: "tall skeleton man with crown, breastplate and cape, 1.76 m in the stand pose (the library says 1.57 m), 35 joints, thumb and mitten hands, no L Hand joint, sockets RHand1 and LHand1, spell socket on the left hand"
+base_for: ["crowned or armoured undead lord without a weapon"]
+candidates:
+  - "mm6_lch lich (open job D01): taunt and die2 beside the lomm/LICH set"
+  - "mm8_m604 ether knight and mm6_kni death knight: Hattack2 as a two-arm chop, die2"
+  - "mm7_m270 lich: die2 only; its attacks need the staff, so mm9/LICHKING mirrored (the staff is in the left hand)"
+not_for:
+  - "staff bearers: the hands were animated empty, the MM9 rig has the staff"
+  - "the run: it floats and does not close, see the clip"
+same_as_mm9: "not the same skeleton file (35 joints here, 36 in MM9 with the staff bone) and MM9 is shorter. Copies: run and die1 (die1_OLD in MM9), walk within 6 degrees, stand (MM9 keeps only the first 2.67 s, which closes), fidget2 = MM9 fidget1 and aware. Same body with the staff arm redone in MM9: Rattack1, Hattack2 (= MM9 Hattack1), wince2, die1, die2. Different motion: search, aware, taunt, fidget1, wince1. MM9 is better for everything with a staff, for stand, wince1 and Taunt, and alone has resurrect and ResurrectSpell. LoMM adds the empty-handed versions, the pointing taunt and the short aware. Hattack1 here is only Rattack1 played faster"
+clips:
+  - clip: die2
+    role: dying
+    grade: A
+    motion: "drops onto both knees with the head back, stays kneeling and swaying for about a second with one hand moving, then pitches forward onto his face, the shins swing up and fall"
+    use: "slow death of a boss; MM6's sorcerer already uses the MM9 version with the staff"
+    fix: "toes go 0.17 m under the floor while he drops, lift the hips there"
+  - clip: Hattack2
+    role: attack_melee
+    grade: A
+    motion: "both fists rise above the head, then the left strikes down across the body to his right side while the right is pulled back past the hip, trunk turns and bends; contact 0.38 s; feet planted"
+    use: "heavy hammer blow with the fist or a claw; for a two-handed weapon use mm9/LICHKING Hattack1"
+    fix: ""
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "left hand swings out to the side, rises and is thrown forward at head height, then follows through down to his right; hips shift from the back foot to the front foot; release 0.49 s, back in stand at 1.3 s"
+    use: "one-handed bolt of an unarmed lord"
+    fix: ""
+  - clip: taunt
+    role: taunt
+    grade: A
+    motion: "sinks a little, the right arm rises from the hip to head height and points at the enemy, left forearm held in front, then sinks; feet planted"
+    use: "command or threat of a boss; also a slow cast with the right hand, highest at 0.75 s"
+    fix: ""
+  - clip: die1
+    role: dying
+    grade: A
+    motion: "is thrown up and back by about a third of his height with arms and legs in front, lands on his back, legs bounce, lies flat at 1.0 s"
+    use: "death by a strong hit or a blast"
+    fix: "the hop is high, scale the hip lift down for heavy bodies"
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "thrown back and turned with the right arm flung up, knees deep, returns over the front foot; the lich's hit in 1.2 s"
+    use: "strong hit"
+    fix: ""
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "mirrored: head back, left arm up, the right arm swings behind; feet planted"
+    use: "strong hit, alternate with wince1"
+    fix: ""
+  - clip: walk
+    role: walking
+    grade: A
+    motion: "proud stride with strong shoulder turn and swinging arms, the cape swings; 0.99 m per 1.3 s cycle, loop closes"
+    use: "armoured or crowned men and undead"
+    fix: ""
+  - clip: Hattack1
+    role: attack_melee
+    grade: B
+    motion: "Rattack1 in 1.0 s instead of 1.32 s, left hand, contact 0.38 s"
+    use: "overhand swipe"
+    fix: "do not use it beside Rattack1 without a change, they look the same"
+  - clip: aware
+    role: fidget
+    grade: B
+    motion: "both forearms rise, the trunk leans to his right and forward, arms sink; 1.2 s"
+    use: "has noticed the enemy"
+    fix: ""
+  - clip: fidget2
+    role: fidget
+    grade: B
+    motion: "bends the knees and draws the left hand up in front of the body while the right goes back; the lich's fidget1 in 1.4 s"
+    use: "gathering power, quiet cast"
+    fix: "key times were repaired by the importer, 5 degrees off at the loop"
+  - clip: search
+    role: fidget
+    grade: B
+    motion: "looks to his right, then turns to his left with the arms slightly out; feet planted"
+    use: "idle"
+    fix: ""
+  - clip: stand
+    role: standing
+    grade: B
+    motion: "left foot forward, upright, slow sway for 6.7 s"
+    use: "calm stand of a lord"
+    fix: "last pose is 15 degrees off, use only the first 2.67 s, as MM9 does"
+  - clip: fidget1
+    role: fidget
+    grade: C
+    motion: "right forearm lifts a little and drops, 0.8 s"
+    use: "nothing on its own"
+    fix: ""
+  - clip: run
+    role: run
+    grade: D
+    motion: "the lich's bounding run, but the whole body floats about 1.1 m above the floor and the legs jump 38 degrees at the loop; the MM9 file has the same fault"
+    use: "none, take lomm/LICH run, which is the same run on the ground"
+    fix: "lower by floor_m 1.08 and rebuild the last frames"
+seen: "own sheets at 0, 35 and 90 degrees with 12 frames, larger ones of attacks, taunt and gaits at 35, hand and foot paths; mm9/LICHKING at 35 and 90 degrees; every clip matched frame by frame against mm9/LICHKING and lomm/LICH"

@@ -1,0 +1,100 @@
+rig: lomm/COW
+verdict: B
+summary: Heavy hoofed quadruped without any attack. Worth taking for the two knock-downs with their stand-ups, the two rearing deaths and a three-beat canter; the walk needs its leg order corrected.
+body: "cow, 1.53 m at the head, 38 joints, four-joint legs with a hock and a separate hoof, jaw pivot, seven-joint tail, no weapon socket"
+base_for: ["cattle and other heavy hoofed animals that do not fight"]
+candidates:
+  - "mm8_m564 Gorgon (bull): Tipover1 and Standup1 as a knock-down pair, Fidget3 grazing, Die1 or Die2; keep its own horn attack and its own lateral walk"
+  - "mm8_m544 Unicorn: Wince2 as a hit that also moves the forelegs (its installed hit moves only neck, head and tail), Die1"
+  - "mm8_centaur Centaur: Run as reference for the leg order of a canter in the horse half"
+not_for:
+  - "any attacker: there is no attack clip; take GOAT, or mm9/RAM and mm9/SHEEP"
+  - "pawed animals (wolf, cat, rat): the legs are hoofed, straight and stiff"
+  - "a first-choice walk: the footfalls are in the wrong order for a hoofed animal"
+same_as_mm9: "all 14 clips are copies of mm9/COW; Run has the same 10 key poses (within 2.4 degrees) but lasts 0.7 s here and 0.4 s in MM9"
+clips:
+  - clip: Tipover1
+    role: sit_lie
+    grade: A
+    motion: "dips the head, forequarters lift, falls onto its left side with the legs thrown up by 1.2 s, then rolls to lie on the brisket with the head raised; starts in the stand, ends lying awake"
+    use: "knock-down or stun of a heavy quadruped, start of a sleep state"
+    fix: ""
+  - clip: Standup1
+    role: sit_lie
+    grade: A
+    motion: "from the end pose of Tipover1: rocks to its left, gathers, plants the forelegs, lifts the forehand first and then the hindquarters; ends in the stand"
+    use: "getting up after a knock-down, waking"
+    fix: "a real cow raises the hindquarters first; leave it for horses, swap the order only if cattle must be correct; body dips 9 cm into the floor at 0.6 s"
+  - clip: Tipover2
+    role: sit_lie
+    grade: A
+    motion: "mirror idea of Tipover1: falls onto its right side, legs up, ends lying on the brisket with the head turned back and up"
+    use: "second knock-down variant"
+    fix: "lift the lowest legs by up to 9 cm near 0.9 s"
+  - clip: Standup2
+    role: sit_lie
+    grade: A
+    motion: "from the end pose of Tipover2: rolls up, foreleg out, forehand up, then the hindquarters; ends in the stand"
+    use: "getting up after Tipover2"
+    fix: "body dips up to 10 cm into the floor at 0.8 s"
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "head swings to its left, rears with the forelegs folded, turns about 90 degrees to its right in the air and drops onto its right side by 1.2 s, legs kick up once and settle"
+    use: "violent death of a horse, bull or other large hoofed animal"
+    fix: ""
+  - clip: Die2
+    role: dying
+    grade: A
+    motion: "head to its right, rears, turns to its left and falls onto its left side by 1.3 s, legs swing up and drop, neck ends stretched on the ground"
+    use: "second death for the same bodies"
+    fix: "hind end goes up to 11 cm under the floor at 0.8 s; lift it"
+  - clip: Run
+    role: run
+    grade: B
+    motion: "three-beat canter on the left lead: right hind, then left hind with right fore, then left fore, followed by a gathered moment with all feet up; about 2 m per 0.7 s cycle; head and forehand rise with each stride"
+    use: "canter of cattle, bull or horse; the 0.7 s version is the usable speed, the 0.4 s MM9 version is hectic for this weight"
+    fix: "close the loop seam (6.5 degrees); hooves sink about 3 cm"
+  - clip: Wince2
+    role: hit
+    grade: B
+    motion: "head jerks up, swings far to its left and down, forelegs lift and step to catch the weight, back to the stand"
+    use: "strong hit for a large quadruped"
+    fix: "1.4 s is long for a game hit; play at about 1.5 times the speed"
+  - clip: Wince1
+    role: hit
+    grade: B
+    motion: "head and neck swing low and round to its right, body leans with them, all four hooves stay planted"
+    use: "light hit, or shying away"
+    fix: "1.3 s is long for a hit; shorten the return"
+  - clip: Fidget3
+    role: fidget
+    grade: A
+    motion: "lowers the head to the grass between 0.5 and 2 s, small side-to-side pulls while grazing, raises it again"
+    use: "grazing"
+    fix: "muzzle goes 7 cm under the floor; raise the neck a little"
+  - clip: Fidget2
+    role: fidget
+    grade: A
+    motion: "turns the head far round to its left flank and back, tail swings"
+    use: "looking back, chasing flies"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "stretches neck and muzzle up and forward, holds, sinks back"
+    use: "lowing"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "almost still, head drifts by about 2 cm"
+    use: "idle under the fidgets"
+    fix: "add breathing and tail movement"
+  - clip: Walk
+    role: walking
+    grade: B
+    motion: "four beats, but each hind is followed by the opposite fore (left hind, right fore, right hind, left fore), so it reads as a slow trot; low lift, the right hind clears only 3 cm; body stays level while the head nods"
+    use: "slow walk after the fix"
+    fix: "shift both forelegs by half a cycle to get left hind, left fore, right hind, right fore; fore hooves sink 6 cm in mid-stance; close the loop seam (8.7 degrees)"
+seen: "ready sheet at 35 degrees; all but Stand and the fidgets at 90 degrees, 12 frames; walk, run and deaths also at 0 degrees; footfall phases and foot heights measured from the skinned hooves; mm9 Walk and Run at 90 degrees"

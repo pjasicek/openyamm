@@ -1,0 +1,1 @@
+source $(dirname $0)/env.sh; B parts.py; for v in "body res=700" "torso res=600 views=front,tq,left,btq" "boot res=600 views=front,left,back,tq"; do set -- $v; S $P/work/parts.blend $P/review/w_$1.png zoom=$1 ${@:2} & done; wait

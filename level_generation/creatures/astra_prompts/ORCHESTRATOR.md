@@ -117,13 +117,17 @@ What to look for, from the finished ones:
   A blade must show from the front. Skirts follow the legs. The corpse lies on the floor and looks like a body, with no view into
   empty clothes. Attacks look like the sprite's attack. Raised arms grow out of the shoulder: no gap, no floating
   shoulder plate (the MM6 fighter passed every number with both arms detached).
-  **Motion donors: look at MM9 first** (`assets_source/worlds/mm9/models/*.glb`), then `claude_shared/anim_library/`. Name the donor
+  **Motion donors, in this order:** MM9 or Legends of Might and Magic ([donor index](../claude_shared/anim_library/donors/DONORS.md), every
+  clip graded by eye), the local RPG set, Mixamo, hand-made ([rule](../ANIM_LIBRARY.md)). Name the donor
   clip for every action in the brief and forbid typed poses: the fighter's typed attack and death had no energy (hand 6.6 m/s,
   the MM9 clan soldier 14). Compare with `mm6_figc_astra/review/motion_fault/mm9swing.py` and donor strips.
   **Head turn:** the game turns neck and head up to 60 degrees towards the party. Run `claude_shared/look_check.py` on the GLB and look at the
   sheet yourself, at full size: the face, jaw, ears and hair must turn as one rigid piece (100 % head bone), the twist lies in the neck only.
   The male peasant passed Astra's collision gate while his mouth and jaw stayed behind; the user found it in the game.
   If a short neck or high collar still creases at 60 degrees, lower `max_yaw_degrees` and `max_pitch_degrees` in the binding (he has 45 and 20).
+- **Stage 3, UVs.** Only `claude_shared/uv_atlas.py` (PartUV charts, seam pass, sparrow packing), as in the
+  [texture quality pass, section 0](../claude_shared/TEXTURE_QUALITY_PASS.md). Put that link and the command in the brief. The report must show no
+  `UV_ATLAS FALLBACK` and an atlas use of at least 65 %. Frozen before the first Meshy job.
 - **Stage 3, textures.** No painted frown, no dirt on the skin, one skin colour across head, neck and hands, no seam at the set
   border, hair with strands, no shiny cloth, no thin black lines, tier colour on trims and hem insides too.
   Compare the result with the raw Meshy paint: the post-processing must correct it locally, not replace it by formula colours

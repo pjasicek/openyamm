@@ -1,0 +1,81 @@
+rig: lomm/GOAT
+verdict: A
+summary: Complete light hoofed fighter with a leaping butt, a head-down charge gallop, a clean gallop and two deaths. First choice for horned or horse-like quadrupeds; take the MM9 file, which is the same data.
+body: "goat, 0.96 m, 38 joints, four-joint legs with a hock and a separate hoof, jaw, two-joint ears, tail, attack socket Rhand1 on the head"
+base_for: ["horned or horse-like quadruped of light to medium build"]
+candidates:
+  - "mm8_m544 Unicorn: Hattack2 as a charge with the horn down, HAttack1 as a second attack, Run, Wince2, Die1 and Die2, slowed for the larger body"
+  - "mm8_m564 Gorgon (bull): Hattack2 as the charge approach before its own horn blow; Run slowed"
+  - "mm8_centaur Centaur: Run for the horse half (legs and barrel only)"
+not_for:
+  - "pawed predators: no bite, no claws, the back hardly bends"
+  - "heavy animals at the original speed: slow the clips down first"
+same_as_mm9: "all 11 clips are copies of mm9/GOAT; Hattack2 is MM9's RunAttack under another name (within 1.6 degrees); Run has the same 10 key poses (within 1.1 degrees) but lasts 0.5 s here and 0.3 s in MM9"
+clips:
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "throws the head back, springs off the hind legs, all feet clear of the ground from 0.17 to 0.48 s and up to 24 cm high, whips the horns down and forward, lands and is back in the stand; about 12 cm forward and back"
+    use: "leaping butt with horns or a horn"
+    fix: "no landing weight; for a body over about 1.5 m halve the jump height and slow it to about 1 s"
+  - clip: Hattack2
+    role: attack_melee
+    grade: A
+    motion: "the gallop of Run with neck stretched low, chin tucked and horns to the front; a cycle, not a blow; starts and ends in the gallop pose"
+    use: "charge at the target, blended out into HAttack1 or a gore"
+    fix: "bind it as a run or sprint, not as a stationary attack"
+  - clip: Run
+    role: run
+    grade: A
+    motion: "gallop on the left lead: right hind, left hind, right fore, left fore, then a gathered moment with all feet off the ground; about 1.1 m per 0.5 s cycle; hooves meet the floor within 1 cm; loop closes"
+    use: "gallop of goat, deer, pony or unicorn; the 0.5 s version is the usable speed, MM9's 0.3 s reads as a flicker"
+    fix: "back stays straight; add some spine flexion on a larger body"
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "ducks, rears with the head to its right, turns about 90 degrees to its right and drops onto its right side by 1 s, legs kick up and settle"
+    use: "death of a light hoofed animal"
+    fix: "leave out the game's push (event Velocity)"
+  - clip: Die2
+    role: dying
+    grade: A
+    motion: "rears higher, leaves the ground for a moment near 0.6 s, twists to its left and lands on its left side by 1.1 s, legs kick and settle"
+    use: "second death"
+    fix: ""
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "head goes up and round to its left, the forelegs lift and step, hind legs brace, then it settles in the stand"
+    use: "strong hit for a hoofed animal"
+    fix: "play about 1.5 times faster for a short game hit"
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "head and neck twist low to its right and return; hooves stay planted"
+    use: "light hit"
+    fix: ""
+  - clip: Walk
+    role: walking
+    grade: B
+    motion: "even four-beat walk of about 0.5 m per 1.0 s cycle, hooves lift 5 to 7 cm and stand cleanly, loop closes; but the order is left hind, right fore, right hind, left fore, where a hoofed animal follows each hind with the fore of the same side"
+    use: "walk of goat, deer or pony"
+    fix: "shift both forelegs by half a cycle; that gives an evenly spaced lateral walk; the head does not nod, add it"
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "lowers the muzzle to the ground, crops for about a second, raises the head"
+    use: "grazing"
+    fix: ""
+  - clip: Fidget2
+    role: fidget
+    grade: A
+    motion: "dips the head, then lifts it with the muzzle forward and shakes it to its right"
+    use: "bleating, tossing the head"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "almost still"
+    use: "idle under the fidgets"
+    fix: "add breathing and ear movement"
+seen: "ready sheet at 35 degrees; all clips but Stand at 90 degrees, 12 frames; walk, run, HAttack1 and deaths also at 0 degrees; footfall phases and foot heights measured; mm9 Run and HAttack1 at 90 degrees, RunAttack compared by joint angles"

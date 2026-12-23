@@ -1,0 +1,99 @@
+rig: lomm/DUCK
+verdict: B
+summary: Water bird with separate land and water sets. Its value is the water set of seven clips, with idle, two paddling speeds, a dive for food, a hit and a death on the water. It has no attack and no wing joints.
+body: "duck, 0.61 m, 21 joints, four neck joints, beak, webbed foot with three toes, no wing joints, no socket"
+base_for: ["duck, swan and other swimming birds with folded wings"]
+candidates:
+  - "mm9/DUCK, not built in OpenYAMM yet: whole set"
+  - "mm9_goose (installed; mm9/GOOSE shares every joint name but one, XneckA for XneckB): StandWater, Swim, FidgetWater1 and Fidget2, since the goose has no water clips"
+not_for:
+  - "any attacker: there is no attack clip; mm9/GOOSE has one"
+  - "swimmers that use the body or flippers (mm7_m394 sea monster, mm8_m580 dragon turtle): only the feet paddle"
+  - "flying birds: there are no wing joints"
+same_as_mm9: "all 14 clips are copies of mm9/DUCK, with the same lengths"
+clips:
+  - clip: Swim
+    role: swim
+    grade: A
+    motion: "body still, feet paddle alternately under the tail, toes spread; loop closes"
+    use: "calm paddling of a water bird"
+    fix: "the feet hang near floor_m 0 and the belly about 0.1 m above it, so lower the actor to put the water line on the belly; add a slight bob"
+  - clip: FidgetWater1
+    role: swim
+    grade: A
+    motion: "bends the neck, tips forward with the tail straight up, head 0.68 m below its rest height for about 0.6 s at 0.9 s, comes up, settles while paddling"
+    use: "dabbling for food"
+    fix: "needs water at least 0.25 m deep under the actor's origin"
+  - clip: Swim2
+    role: swim
+    grade: A
+    motion: "same paddling at twice the speed with the neck stretched low to the front"
+    use: "fleeing or charging on the water"
+    fix: "0.3 s per cycle; add a wake effect, not more leg motion"
+  - clip: Walk
+    role: walking
+    grade: A
+    motion: "short waddling steps, about 0.3 m per 0.8 s cycle, webbed feet flat on the floor within 1 cm, small sway of body and head"
+    use: "walk of duck, goose or penguin"
+    fix: "loop seam 4.7 degrees; increase the roll of the body for a heavier bird"
+  - clip: Run
+    role: run
+    grade: B
+    motion: "neck stretched low to the front, body level, quick steps of 0.22 m, feet flick up behind"
+    use: "goose-like charge or flight"
+    fix: "loop seam 10.7 degrees; feet sink about 2 cm"
+  - clip: Fidget2
+    role: fidget
+    grade: A
+    motion: "bends the neck round and preens the breast and left flank, then shakes the head"
+    use: "preening"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "stretches the neck and beak up and forward, sinks back"
+    use: "quacking, looking up"
+    fix: ""
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "ducks, then the neck whips back over its right shoulder while the body rocks onto the heels, recovers"
+    use: "hit of a long-necked bird"
+    fix: ""
+  - clip: WinceWater
+    role: hit
+    grade: B
+    motion: "ducks, rears out of the water with the neck thrown back to its right and then to its left, feet treading, settles in the swimming pose"
+    use: "hit on the water"
+    fix: "1.4 s; play faster"
+  - clip: Die1
+    role: dying
+    grade: B
+    motion: "ducks, neck thrown back, staggers upright and slams over to its left between 0.7 and 0.9 s, neck stretched out along the ground, feet kick once"
+    use: "death of a long-necked bird"
+    fix: "the fall takes barely 0.15 s; stretch it to about 0.3 s"
+  - clip: Diewater
+    role: dying
+    grade: B
+    motion: "rears, staggers, turns over and floats belly up with the feet in the air and the head hanging in the water"
+    use: "death on the water, floating corpse"
+    fix: "add a slow bob at the end"
+  - clip: FidgetWater2
+    role: swim
+    grade: B
+    motion: "stretches the neck forward, turns the head to its left, feet paddle slowly"
+    use: "idle on the water"
+    fix: ""
+  - clip: StandWater
+    role: swim
+    grade: B
+    motion: "floats almost motionless, feet trailing"
+    use: "idle on the water under the fidgets"
+    fix: "add a slow bob"
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "motionless"
+    use: "rest pose on land"
+    fix: "add breathing and small head turns"
+seen: "ready sheet at 35 degrees; all but Stand and the land fidgets at 90 degrees, 12 frames; walk, run, swim and death also at 0 degrees; foot phases and heights measured"

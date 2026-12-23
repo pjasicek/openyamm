@@ -1,0 +1,4 @@
+"""foot_sink.py: adds to work/lace_lift.npy (moves on the frozen mesh, read by export.py and verify_glb.py): the foot of the neck frill at the back goes 2.2 mm further under the bodice, where nobody sees it.
+It lay 1.5 mm deep and came through the bending edge in the attack. Starts from work/keep/lace_lift_stopb.npy, so it can run again."""
+from mot import *
+T = Tree(V, F_[FP == PARTS.index('Bodice')]); S = Tree(V, F_[FP == PARTS.index('Skin')]); fr = sel('Frill'); d, k, q, _, _ = T.near(V[fr]); s = ((V[fr] - q) * T.fn[k]).sum(1); m = (d < .006) & (s < .0003) & (V[fr][:, 1] > .02); L = np.load(P / 'work/keep/lace_lift_stopb.npy'); i = fr[m]; dn = S.near(V[i])[0]; L[i] -= T.fn[k[m]] * np.minimum(.0022, np.maximum(dn - .002, 0))[:, None]; np.save(P / 'work/lace_lift.npy', L); print('sunk', len(i), 'mm', np.round(np.linalg.norm(L[i], axis=1) * 1000, 1).min(), 'skin below by mm', np.round(dn.min() * 1000, 1))

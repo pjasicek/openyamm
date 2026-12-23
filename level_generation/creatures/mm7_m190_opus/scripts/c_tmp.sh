@@ -1,0 +1,2 @@
+D=$(dirname $0); source $D/env.sh; bash $D/c_gate.sh; cd $P; ../claude_shared/gltf_venv/bin/python -W ignore scripts/export_clay.py 2>/dev/null
+TAIL=60 B see_through.py $P/work/clay.glb & bash $D/c_view.sh v1 zoom=1.25,1.0,.85 Attack:front:.2,.3,.4,.47,.53,.6,.67 Attack:tq:.4,.53,.67,.73,.8,.87,1.0 & bash $D/c_view.sh v2 zoom=1.5,1.25,.75 Walk2:left:0,.1,.23,.33,.43,.53,.67 Running:front:0,.1,.17,.23,.3,.4,.47 Running:left:0,.1,.17,.23,.3,.4,.47 Sprint:left:0,.07,.13,.2,.27,.33,.36 & wait

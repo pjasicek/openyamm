@@ -1,0 +1,112 @@
+rig: lomm/DAGRELL
+verdict: A
+summary: "Bony four-legged predator that rises on its hind legs to claw and can crouch, prowl, gallop and leap. No death clip. Take it from mm9/DAGRELL, which also has a ranged attack."
+body: "gaunt long-legged quadruped, back about 1.5 m high (the listed height 1.0 m is too low), 67 joints, long clawed forelegs of arm type, digitigrade hind legs, jaw, tail chain of 7"
+base_for: ["gaunt hunting quadrupeds and demons that fight upright", "skeletal hounds, hell hounds, werewolves on all fours"]
+candidates:
+  - "mm9_dagrell: already uses this set"
+  - "mm7_m278 Manticore and mm7_m258 Griffin (own rigs, paws and wings): Walk, Run and Jump timing, HAttack2 as a two-paw strike; wings have to be added"
+  - "a skeletal or demon hound for a mod: whole set"
+not_for:
+  - "hoofed or heavy animals: the forelegs reach and grab like arms"
+  - "wolves and dogs that should stay on four legs: mm9/WOLF is closer"
+  - "anything that needs a death: there is no die clip in either game"
+same_as_mm9: "all 16 clips are copies; Aware is named CrouchedAware and prowl is named Walk1 in MM9, so the facts show no value for them. MM9 adds RAttack1"
+clips:
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "pushes up onto the hind legs turning to its left with the left claw drawn back high, sweeps it from above its left shoulder across and down to its right, contact 0.5 s; tail counters; drops back on the forefeet; hind feet stay planted within 4 cm"
+    use: "one-claw swipe of a rearing beast"
+    fix: ""
+  - clip: HAttack2
+    role: attack_melee
+    grade: A
+    motion: "crouches, springs upright with both claws raised to the sides, strikes down and forward with both at 0.63 s while the jaw opens, lands on the forefeet"
+    use: "pounce strike with both paws"
+    fix: ""
+  - clip: Jump
+    role: jump
+    grade: A
+    motion: "gathers all feet under it, hind legs drive it up, long stretched flight, lands forefeet first at about 0.7 s and hind feet follow"
+    use: "leap attack, crossing a gap; starts and ends in a pose of the run"
+    fix: "no ground travel in the clip; first and last pose differ by 30 degrees; claws dip up to 0.27 m under the floor at landing"
+  - clip: Run
+    role: run
+    grade: A
+    motion: "gallop in 0.5 s: hind pair 0.03 s apart, stretched phase, forefeet 0.05 s apart, then gathered under the body; tail streams"
+    use: "chase near 6 m/s"
+    fix: "claw tips dip 0.2 m under the floor; clamp them"
+  - clip: Walk
+    role: walking
+    grade: A
+    motion: "loose four-beat walk with long low reaches; each hind foot lands 0.13 to 0.15 s before the opposite forefoot; head and shoulders roll, back stays low"
+    use: "stalking walk near 1.8 m/s"
+    fix: "feet are on the ground only 35 to 42 percent of the cycle, close to a trot; slow it only a little"
+  - clip: prowl
+    role: crawl
+    grade: A
+    motion: "three slower walk cycles in 3.8 s, during which the head swings to one side and searches, then returns"
+    use: "wandering walk"
+    fix: "play the whole clip, it is not a single cycle"
+  - clip: Aware
+    role: fidget
+    grade: A
+    motion: "from the crouch on the floor it unfolds to its full upright height, claws raised and circling, then drops into the four-legged stand"
+    use: "ambush: a heap of bones that rises"
+    fix: "starts in crouch, not in the stand"
+  - clip: crouch
+    role: crawl
+    grade: B
+    motion: "folded tight on the floor with the head low, almost motionless"
+    use: "sleeping or waiting pose before Aware"
+    fix: "add breathing"
+  - clip: returntocrouch
+    role: crawl
+    grade: A
+    motion: "steps back with two foot shifts and folds down into the crouch"
+    use: "going back to rest"
+    fix: ""
+  - clip: crouchfidget
+    role: crawl
+    grade: A
+    motion: "still folded, lifts the head, looks round to its left, settles again"
+    use: "restless sleeper"
+    fix: "last pose is 13 degrees off the crouch, blend 0.15 s"
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "blow throws it upright with the claws up, it turns to its left and comes down bent to that side before it straightens; hind feet planted"
+    use: "heavy hit"
+    fix: ""
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "head is knocked down to its right, forelegs lift and catch the weight, slow recovery"
+    use: "ordinary hit"
+    fix: ""
+  - clip: Taunt
+    role: taunt
+    grade: A
+    motion: "raises the head, reaches out with the right claw and screams, claw is pulled back"
+    use: "threat before an attack; MM9 uses the same kind of move for its ranged attack"
+    fix: ""
+  - clip: Search
+    role: fidget
+    grade: A
+    motion: "rises on the hind legs, turns the upper body to one side and the other with the arms hanging, goes down again"
+    use: "looking around over obstacles"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "bends the head down to the raised right claw and picks at it with the teeth, tail flicks"
+    use: "idle with character"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "stands on three feet with the right claw lifted, only the tail waves"
+    use: "stand"
+    fix: "add breathing; the raised claw is part of every clip that starts here"
+seen: "ready sheet at 35 degrees cuts off everything that rises; own wider sheets with 12 frames at 90 degrees (all attacks, gaits, hits, Aware, Search, Jump), 0 degrees (Walk, attacks, hits) and 35 degrees (Taunt, Fidget1, crouch clips, Jump); foot timing and ground speed measured"

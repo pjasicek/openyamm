@@ -1,0 +1,99 @@
+rig: lomm/RABBIT
+verdict: B
+summary: Hopping animal with a full combat set, including two leaping attacks and a spit. Useful wherever a body moves by bounding on paired hind legs; the hind feet break the floor at every push-off.
+body: "rabbit, 0.89 m with the ears up, 25 joints, two-joint legs with a foot, nose joint, two-joint ears, no jaw, sockets rangeattack on the nose and Rhand1 and Lhand1 on the forefeet"
+base_for: ["hare, rabbit, frog or toad and other hopping creatures"]
+candidates:
+  - "mm9/RABBIT, not built in OpenYAMM yet: whole set"
+  - "mm6_rat, mm7_m382 Rat and mm8_m452 wererat in rat form: fidget3 as a rear-up-and-sniff fidget, stand1 as a crouch; not the gaits"
+  - "new giant toad or killer hare for a mod: walk, Hattack1, rattack1"
+not_for:
+  - "walking or galloping quadrupeds, rats included: walk and run are hops with paired feet"
+  - "heavy creatures: 0.3 s bounds have no weight"
+same_as_mm9: "all 14 clips are copies of mm9/RABBIT, with the same lengths"
+clips:
+  - clip: Hattack1
+    role: attack_melee
+    grade: B
+    motion: "one long flat bound: hind legs push off, body stretched in the air from 0.37 to 0.6 s, left forepaw strikes at 0.39 s and right at 0.49 s, forepaws land first and the hind legs gather; starts and ends in the run pose, not in the stand"
+    use: "pouncing attack out of the run"
+    fix: "hind feet go 19 cm under the floor at 0.08 s; raise the body or bend the hocks there; blend 0.15 s from the stand"
+  - clip: Hattack2
+    role: attack_melee
+    grade: B
+    motion: "sits up, crouches and jumps straight up, upright in the air from 0.43 to 0.9 s with the feet up to 20 cm high, forepaws beating at the front, lands on the hind legs and drops back into the stand"
+    use: "leaping flurry of an animal that fights upright"
+    fix: "hangs in the air too long for its height; shorten the airborne part by about a third; sinks 5 cm at the push-off"
+  - clip: rattack1
+    role: attack_ranged
+    grade: A
+    motion: "sits up on the hind legs, throws the head back at 0.32 s, snaps it forward with a small hop at 0.4 s and drops back into the stand by 0.7 s"
+    use: "spit of a toad or other small animal, releases at 0.4 s from the nose socket"
+    fix: "4 cm into the floor at the start"
+  - clip: walk
+    role: walking
+    grade: B
+    motion: "single hop: both hind legs push off together, a short flight from 0.22 to 0.37 s, both forepaws land together and the hind feet swing through"
+    use: "slow hop of rabbit, hare or toad"
+    fix: "hind feet 7 cm under the floor at the push-off; forepaws hardly travel while planted, so drive the actor by the hop and not at constant speed; loop seam 7.6 degrees"
+  - clip: run
+    role: run
+    grade: B
+    motion: "bounding: both hind legs drive together, body stretched in flight for 0.12 s, forepaws land just one after the other, back folds; ears lie back; loop closes"
+    use: "fast bounding of small animals"
+    fix: "hind feet go 14 cm under the floor at 0.03 s, a seventh of its height; at 0.3 s per bound slow it for anything larger"
+  - clip: die2
+    role: dying
+    grade: A
+    motion: "crouches, is thrown up and over backwards in a full turn, off the ground from 0.4 to 0.65 s, lands limp and stays down"
+    use: "small animal killed by a strong blow"
+    fix: "too acrobatic for a weak hit; keep as the second death"
+  - clip: die1
+    role: dying
+    grade: A
+    motion: "sits up, sways and topples onto its back by 0.9 s with the feet to the front"
+    use: "plain death of a small animal"
+    fix: ""
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "ducks to its right, then rocks back on the hind feet with the forepaws up and the head to its left, returns to the stand"
+    use: "strong hit"
+    fix: ""
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "head ducks, then turns to its right while the forehand lifts, returns to the stand"
+    use: "light hit"
+    fix: ""
+  - clip: fidget3
+    role: fidget
+    grade: A
+    motion: "sits up on the hind feet, forepaws hanging, looks to its right and then its left for about 3 s, drops back"
+    use: "watchful rear-up for rabbits, rats and other rodents"
+    fix: ""
+  - clip: fidget2
+    role: fidget
+    grade: B
+    motion: "from the crouch lowers the nose to the ground, nibbles, returns to the crouch"
+    use: "feeding"
+    fix: "starts and ends in stand1, not in stand0"
+  - clip: stand1
+    role: standing
+    grade: B
+    motion: "crouched with the ears flat, motionless"
+    use: "hiding or resting pose"
+    fix: "add breathing"
+  - clip: fidget1
+    role: fidget
+    grade: B
+    motion: "only the ears turn"
+    use: "ear layer over the stand"
+    fix: ""
+  - clip: stand0
+    role: standing
+    grade: C
+    motion: "motionless, ears up"
+    use: "rest pose"
+    fix: "add breathing and nose movement"
+seen: "ready sheet at 35 degrees; walk, run, attacks, hits, deaths and fidget3 at 90 degrees, 12 frames; run and attacks also at 0 degrees; foot phases and heights measured"

@@ -115,8 +115,10 @@ agent visual review and user artistic acceptance separate, bound to the selected
   user-operated handoff supplies concrete files/settings and the exact return needed. Check current official
   documentation for route-specific options and prices before submitting. Diagnose failures and reconcile uncertain
   submissions before further paid requests; never silently regenerate a recorded job.
-- Check the [local animation library](../../../level_generation/creatures/ANIM_LIBRARY.md) before obtaining clips. Choose and preview
-  humanoid source motions before modelling; use `meshy_anim_library.py check` before any paid library action and
+- Take rig and clips in this order: a very good MM9 or Legends of Might and Magic match
+  ([donor index](../../../level_generation/creatures/claude_shared/anim_library/donors/DONORS.md)), the local RPG humanoid set, Mixamo,
+  hand-made; the rule and tools are in the [animation library](../../../level_generation/creatures/ANIM_LIBRARY.md). Choose and preview
+  source motions before modelling; use `meshy_anim_library.py check` before any paid library action and
   ingest each paid result. Preserve source rates and record adapted clips under runtime role names.
 - Before interactive Blender authoring, follow
   [Blender MCP startup](../../../level_generation/BLENDER_MCP_STARTUP.md). Preserve unrelated scenes and selected

@@ -1,0 +1,102 @@
+rig: lomm/LICH
+verdict: A
+summary: Skeletal caster with bare legs and clawed hands; a complete set with grounded run, left-hand throw, claw swipe, two-handed claw smash and two deaths. The same skeleton as mm9/LICH, but the two melee attacks are complete here and cut short in MM9.
+body: "lean skeleton man in a hooded cape, 1.81 m, 49 joints, 19 finger joints (claws), four cape boxes, sockets RHand1 and LHand1, spell socket on the left hand"
+base_for: ["empty-handed undead caster with visible legs", "clawed undead that fights with both hands"]
+candidates:
+  - "mm6_lch lich (open job D01): whole set; it is empty-handed too"
+  - "mm7_m430 wight: Hattack2, walk, die2"
+  - "mm7_m470 ghoul: Hattack2 and Hattack1"
+  - "mm8_m472 necromancer woman and mm7_m294 necromancer woman: Rattack1 for a one-handed bolt"
+  - "mm8_m468 vampire monster: Hattack1, Hattack2"
+not_for:
+  - "staff bearers: use mm9/LICHKING, whose arms were animated with the staff"
+  - "long closed robes: the stride of walk and run is wide and the knees come high"
+  - "two-palm casts: only the left hand casts"
+same_as_mm9: "13 clips share a name with mm9/LICH. Exact copies: stand, fidget1, fidget2, walk, run, search, Rattack1, die1, die2. MM9 changed the rest without new motion: wince1 and wince2 play the same poses in 1.0 s instead of 1.4 s, Hattack2 stops at 0.67 s while still crouched, Hattack1 keeps only the part from 0.2 to 0.8 s, and its Taunt is the start of aware at twice the speed. Better in LoMM: Hattack1, Hattack2, aware. Better in MM9: wince1, wince2 (game speed). Only in MM9: Resurrect (gets up from the floor), the reversed walks; its ResurrectSpell is fidget1 with events"
+clips:
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "left hand, swings out and back at shoulder height, rises above the head and is thrown forward over the front foot, then follows through down to his right hip; right arm goes back, trunk turns with it, knees bend; release 0.45 s; feet planted"
+    use: "one-handed bolt, or an overhand claw swipe"
+    fix: "right knee is 9 degrees off at the end, blend the last 0.1 s into the stand"
+  - clip: Hattack2
+    role: attack_melee
+    grade: A
+    motion: "both hands rise wide above the head, then tear down together in front to knee height while he sinks 0.27 m into a crouch, swings the arms back behind him and stands up; contact 0.39 s; feet planted"
+    use: "two-handed claw smash of undead, ghouls and beasts on two legs; also a ground spell"
+    fix: "take this file, not MM9's cut one; blend the last 0.1 s"
+  - clip: Hattack1
+    role: attack_melee
+    grade: B
+    motion: "the same motion as Rattack1 in 1.0 s instead of 1.2 s, contact 0.37 s, left hand"
+    use: "claw swipe"
+    fix: "do not use it beside Rattack1 without a change, they look the same; mirror it for a right-hand swipe"
+  - clip: run
+    role: run
+    grade: A
+    motion: "long bounding strides with the trunk leaning forward, high knees, arms reaching ahead; both feet leave the floor; 1.9 m per 0.7 s cycle"
+    use: "fast undead and light armoured men; take it instead of the floating run of the Lich King"
+    fix: "arms and right leg 6 to 11 degrees off at the loop, blend two frames"
+  - clip: walk
+    role: walking
+    grade: A
+    motion: "stalking walk, shoulders turn strongly against the hips, forearms carried in front with open claws; 1.25 m per 1.3 s cycle"
+    use: "undead, vampires, sinister casters with visible legs"
+    fix: "legs 9 degrees off at the loop, blend the ends"
+  - clip: die1
+    role: dying
+    grade: A
+    motion: "is kicked off the floor backwards with arms and legs trailing in front, lands on his back, legs bounce once, lies flat from about 1.1 s"
+    use: "death of a light body by a strong hit"
+    fix: "right hand goes 0.09 m under the floor on impact"
+  - clip: die2
+    role: dying
+    grade: A
+    motion: "throws both arms up and reels round to his right, sinks onto one knee and falls onto his face, one leg kicks up and drops at the end"
+    use: "theatrical death of casters and bosses"
+    fix: "arms end 0.1 m under the floor and the cape much deeper, raise the arms and run own cloth"
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "thrown back and turned with the right arm flung up, knees deep, comes back over the front foot; feet planted"
+    use: "strong hit"
+    fix: "play in 1.0 s as MM9 does"
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "the mirrored version: head back, left arm flung up, trunk turns the other way; feet planted"
+    use: "strong hit, alternate with wince1"
+    fix: "play in 1.0 s as MM9 does"
+  - clip: aware
+    role: fidget
+    grade: A
+    motion: "both claws rise in front of the chest, he crouches slightly and leans to one side, then lets the arms sink; feet planted"
+    use: "has noticed the enemy, or a quiet threat"
+    fix: "the last second is slow, cut to about 1.6 s"
+  - clip: fidget1
+    role: fidget
+    grade: A
+    motion: "bends the knees, gathers with the left hand low in front and draws it up across the chest to the right shoulder; MM9 uses it as the resurrection spell"
+    use: "slow cast on the spot, summoning, or a fidget"
+    fix: "blend the last 0.1 s; for a cast use MM9's event times (effect at 1.13 s)"
+  - clip: fidget2
+    role: fidget
+    grade: B
+    motion: "left hand reaches forward to chest height with open fingers, holds and returns, trunk turns slightly"
+    use: "beckoning or pointing gesture"
+    fix: ""
+  - clip: search
+    role: fidget
+    grade: B
+    motion: "looks to his right, then to his left with the shoulders following; feet planted"
+    use: "long idle"
+    fix: ""
+  - clip: stand
+    role: standing
+    grade: B
+    motion: "left foot forward, hands ready at the hips, light breathing over 2.7 s"
+    use: "ready stand of an empty-handed caster"
+    fix: ""
+seen: "own sheets at 0, 35 and 90 degrees with 12 frames, larger ones of the attacks at 35, hand and foot paths; mm9/LICH at 90 degrees; every MM9 clip matched frame by frame against every LoMM clip"

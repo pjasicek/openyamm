@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# far.sh <name>: LOD2 and LOD3 with the budgets of work/reduce/<name>/plan.json through the project's own steps (build, unwrap, transfer, tuck, mouth) -> work/reduce/<name>/far.glb (LOD0 and LOD1 as installed)
+set -euo pipefail; P=$(realpath "$(dirname "$0")/../.."); F=$P/../lod_repair_claude; W=$P/work/reduce/$1; export PATH=$P/scripts/shim:$PATH TMPDIR=$P/work/tmp FAR_PLAN=$W/plan.json LOD_REPAIR_PYTHON=$F/venv/bin/python LOD_REPAIR_RUN=m312_red_$1 LOD_RENDER_CULL=1 LOD_CURVATURE_LEVELS=2; cd $F
+$P/../opus_wave/heavy3.sh 12 venv/bin/python $P/scripts/reduce/repair_run.py --ladder 0.18/0.09 --source $P/work/lod/lods.glb mm7_m312 > $W/repair.log 2>&1 || { tail -5 $W/repair.log; exit 1; }
+venv/bin/python $P/scripts/tuck_far.py work/m312_red_$1/mm7_m312/r18_9.glb $W/tucked.glb > $W/tuck.log; venv/bin/python -W ignore $P/scripts/mouth_far.py $W/tucked.glb $W/far.glb >> $W/tuck.log; tail -1 $W/repair.log | cut -c1-200; python3 -c "import sys; sys.path.insert(0,'$P/../mm7_m246_opus/scripts/reduce'); import glb; print('$1', glb.counts(glb.load('$W/far.glb')[0]))"

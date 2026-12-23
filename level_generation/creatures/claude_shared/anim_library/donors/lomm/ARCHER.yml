@@ -1,0 +1,38 @@
+rig: lomm/ARCHER
+verdict: C
+summary: "Class body with a low one-handed side swing; despite the name it has no bow clip of its own, the bow clips are BASE's and show no draw. BASE's clips look right on this body: the reported rest pose difference is only the bind pose (BASE is bound in a bent pose), the keys are absolute joint rotations and the bone lengths are the same. "
+body: "adult man, 1.68 m, 95 joints on the BASE skeleton (bone lengths equal within 2 mm), thumb and one finger block per hand; sockets RHand1 to RHand4 and LHand1"
+base_for: []
+candidates: []
+not_for:
+  - "archers mm6_arc1, mm7_m154, mm7_m214 and mm8_m628: no bow draw here or in BASE"
+  - "shield carriers: no block and no shield pose"
+  - "casters: no spell gesture"
+  - "any creature that needs a finished attack: legs do not move in these clips"
+same_as_mm9: "no MM9 twin of this rig"
+clips:
+  - clip: Wattack_twohanded1
+    role: attack_melee
+    grade: B
+    motion: "UPPER BODY LAYER, both hands on one grip 14 to 16 cm apart all the time: from beside his right shoulder down across the front to his left hip (0.27 s), chest turns 92 degrees, then half way back to the middle; contact 0.21 s; legs frozen; slightly other left hand and arm angles than the other classes (up to 43 degrees at the hand)"
+    use: "arm and chest path for a two-handed sword, axe or polearm cut"
+    fix: "stretch to 0.9 to 1.2 s, add 0.3 s of wind-up from stand2 (starts 32 degrees off) and a recovery (ends up to 72 degrees off), take legs and hip turn from another clip or key a step"
+  - clip: Wattack_Melee1
+    role: attack_melee
+    grade: D
+    motion: "UPPER BODY LAYER: right hand from behind his right hip swings low around his right side to the front, left arm is thrown out to his left; 0.15 s in all, the hand moves 0.6 m in 0.02 s, so it reads as a pop; contact 0.08 s; legs frozen"
+    use: "none"
+    fix: "too fast and too coarse to stretch; key a new low swing from the first and last pose"
+  - clip: stand1
+    role: standing
+    grade: C
+    motion: "fencing-like stand: left hand forward at 1.1 m, right hand drawn back 0.4 m behind the hip, trunk turned; short 1.2 s breathing"
+    use: "pose before a low side swing"
+    fix: "few keys"
+  - clip: stand2
+    role: standing
+    grade: C
+    motion: "two-handed weapon held at the right shoulder, both hands together at 1.4 m, left elbow across the chest, right foot back; hands move 3 cm in 2 s; right upper arm up to 34 degrees off the other classes, hands closer to the chest"
+    use: "ready pose of a two-handed sword or axe; first frame of a swing"
+    fix: "4 keys, stiff: add breathing"
+seen: "own clips at 0 and 90 degrees with 12 frames; ten BASE clips on this body at 35 degrees (Run, backpedal, swim, crouchwalk, taunt3, Reload_bow, Wince2, Die1, Die3, Die6) with 7 frames; bone lengths and joint angles against BASE compared for all clips; twohanded and Melee1 paths measured or compared at 60 Hz"

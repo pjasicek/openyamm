@@ -1,0 +1,3 @@
+"""reduce.py in.npz out.npz target qweight : quadric reduction (pymeshlab) of v,f with an optional vertex quality q (bigger = keep)"""
+import sys, numpy as np, pymeshlab as ml
+d = np.load(sys.argv[1]); s = ml.MeshSet(); q = d['q'] if 'q' in d else np.ones(len(d['v'])); s.add_mesh(ml.Mesh(d['v'] * 1000., d['f'], v_scalar_array=q.astype(float))); s.meshing_decimation_quadric_edge_collapse(targetfacenum=int(sys.argv[3]), qualitythr=.3, preserveboundary=False, boundaryweight=.4, preservenormal=True, preservetopology=False, optimalplacement=True, planarquadric=False, qualityweight=bool(np.ptp(q) > 0), autoclean=True); m = s.current_mesh(); np.savez(sys.argv[2], v=m.vertex_matrix() / 1000., f=m.face_matrix()); print('reduced to', m.face_number())

@@ -190,6 +190,8 @@ def setCharge(lines, start, end, decision, roles):
             items.append(("release", spec["release"]))
         if spec.get("glowScale") not in (None, 1, 1.0):
             items.append(("glow_scale", formatNumber(float(spec["glowScale"]))))
+        if spec.get("glow") and old.get("glow_effect"):
+            items.append(("glow_effect", old["glow_effect"]))
         if spec.get("color"):
             items.append(("color", "[" + ", ".join(str(int(c)) for c in spec["color"]) + "]"))
         rendered = []

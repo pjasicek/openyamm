@@ -52,8 +52,10 @@ Read the section for the asset kind you work on.
 - For MM6–MM8 creature sprite restoration/upscaling, atlas export, masks, or color variants, start with
   [Sprite Atlas and Variants Pipeline](../../level_generation/creatures/SPRITE_ATLAS_VARIANTS_PIPELINE.md), even when the
   user does not name the document. It contains the short generation recipe and separately marked future engine deltas.
-- Humanoid animation sources live in the git-ignored [animation library](../../level_generation/creatures/ANIM_LIBRARY.md): a
-  humanoid set, Mixamo clips and stored Meshy library results. Before paying for a Meshy library action, run
+- Rig and clips of a new creature, in this order: a very good match in MM9 or Legends of Might and Magic
+  ([donor index](../../level_generation/creatures/claude_shared/anim_library/donors/DONORS.md): what each rig and clip is good for),
+  the local RPG humanoid set, Mixamo, hand-made. All live in the git-ignored
+  [animation library](../../level_generation/creatures/ANIM_LIBRARY.md), with stored Meshy library results. Before paying for a Meshy library action, run
   `meshy_anim_library.py check <ids>` (see the README) and retarget stored clips instead of buying them again; after
   every paid animation job, `ingest` the result. Check Mixamo there before asking the user for downloads. Never commit
   raw library clips; commit only retargeted clips baked into creature GLBs under our role names.

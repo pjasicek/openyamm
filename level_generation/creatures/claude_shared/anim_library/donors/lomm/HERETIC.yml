@@ -1,0 +1,38 @@
+rig: lomm/HERETIC
+verdict: C
+summary: "Class body with a short vertical one-handed chop. BASE's clips look right on this body: the reported rest pose difference is only the bind pose (BASE is bound in a bent pose), the keys are absolute joint rotations and the bone lengths are the same. "
+body: "adult man, 1.74 m, 95 joints on the BASE skeleton (bone lengths equal within 2 mm), thumb and one finger block per hand; sockets RHand1 to RHand4 and LHand1"
+base_for: []
+candidates:
+  - "mm6_fgt thug with a spiked mace: Wattack_Melee1 as the path of a mace blow, only if their present attack is replaced"
+not_for:
+  - "shield carriers: no block and no shield pose"
+  - "casters: no spell gesture"
+  - "any creature that needs a finished attack: legs do not move in these clips"
+same_as_mm9: "no MM9 twin of this rig; stand2 and Wattack_twohanded1 equal those of mm9/WARRIOR"
+clips:
+  - clip: Wattack_twohanded1
+    role: attack_melee
+    grade: B
+    motion: "UPPER BODY LAYER, both hands on one grip 14 to 16 cm apart all the time: from beside his right shoulder down across the front to his left hip (0.27 s), chest turns 92 degrees, then half way back to the middle; contact 0.21 s; legs frozen"
+    use: "arm and chest path for a two-handed sword, axe or polearm cut"
+    fix: "stretch to 0.9 to 1.2 s, add 0.3 s of wind-up from stand2 (starts 32 degrees off) and a recovery (ends up to 72 degrees off), take legs and hip turn from another clip or key a step"
+  - clip: Wattack_Melee1
+    role: attack_melee
+    grade: C
+    motion: "UPPER BODY LAYER: right hand from above his right shoulder (1.67 m) straight down in front to waist height, then springs up again to breast height; it stays on his right side, left arm hardly moves; contact 0.10 s; legs frozen"
+    use: "hammer, mace or knife blow with a rebound"
+    fix: "stretch 3 to 4 times; ends 38 degrees off stand1, add a recovery; add trunk and knees, the body does little"
+  - clip: stand1
+    role: standing
+    grade: C
+    motion: "right fist raised beside the head at 1.57 m, left hand low in front of the belt; still"
+    use: "boxer-like or hammer-ready pose"
+    fix: "4 keys"
+  - clip: stand2
+    role: standing
+    grade: C
+    motion: "two-handed weapon held at the right shoulder, both hands together at 1.4 m, left elbow across the chest, right foot back; hands move 3 cm in 2 s"
+    use: "ready pose of a two-handed sword or axe; first frame of a swing"
+    fix: "4 keys, stiff: add breathing"
+seen: "own clips at 0 and 90 degrees with 12 frames; ten BASE clips on this body at 35 degrees (Run, backpedal, swim, crouchwalk, taunt3, Reload_bow, Wince2, Die1, Die3, Die6) with 7 frames; bone lengths and joint angles against BASE compared for all clips; twohanded and Melee1 paths measured or compared at 60 Hz"

@@ -1,0 +1,118 @@
+rig: lomm/TITANGRAND
+verdict: A
+summary: The titan king, a giant with a long staff in the right hand and an animated floor-length cape. Best source for a staff or trident bearer of any size, and for keyed cape motion.
+body: "bearded man in armour, 9.51 m, 61 joints, thumb and mitten finger, staff joint Ystaff with top and bottom nodes, five cape chains of 4 to 6 joints, sockets LHand1 (throw), RHand1 (staff head)"
+base_for: ["giant or king with staff and cape", "caped staff bearer of human size, with Walk, Run, HAttack2, RAttack1, Taunt, hits and deaths"]
+candidates:
+  - "mm7_m414 titan: whole set with the staff joint replaced by the sword; HAttack2 is a right-hand sword chop as it stands"
+  - "mm8_m576 triton with trident: Stand, Walk, HAttack2, RAttack1, Taunt"
+  - "mm6_nobl swordsman and mm8_m468 vampire: the cape chains of Walk, Run and Die1-2 as the pattern for a moving cape"
+  - "mm7_m274 sorcerer and mm8_m460 cleric with staff: RAttack1 (free left hand casts, staff stays in the right) and Walk"
+not_for:
+  - "two-handed staff fighting: the left hand never touches the staff"
+  - "HAttack1 and StepON on man-sized enemies: they aim at knee height or the floor"
+same_as_mm9: "none (no TITANGRAND in MM9)"
+clips:
+  - clip: HAttack2
+    role: attack_melee
+    grade: A
+    motion: "right hand raises the staff beside the head by 0.25 s, then swings it down in a wide arc from his upper right to low in front and across to his left at 0.5 s, the staff head brushes the floor; trunk bends and turns, left arm swings back; both feet stay planted"
+    use: "one-handed overhead chop with staff, mace, axe or sword, against small targets"
+    fix: "first and last pose hold the staff 26 degrees off the Stand pose: blend joint Ystaff; staff head goes 0.37 m under the floor; for man-sized use bend the trunk less"
+  - clip: RAttack1
+    role: attack_ranged
+    grade: A
+    motion: "left hand: arm goes out and back to head height by 0.4 s, throws forward and across to his right, release 0.6 s at shoulder height; the trunk turns with it and the staff arm swings back; both feet stay planted"
+    use: "left-handed bolt or spell throw while the right hand keeps a staff or weapon"
+    fix: ""
+  - clip: StepON
+    role: attack_melee
+    grade: A
+    motion: "left foot: knee rises to hip height by 0.5 s, stamps forward at 0.72 s with the trunk folded deep over it, then steps back; staff held clear on the right; right foot stays planted"
+    use: "stamping on a small target, with weapon in hand"
+    fix: ""
+  - clip: HAttack1
+    role: attack_melee
+    grade: A
+    motion: "right foot: short swing back, then kicks forward to knee height at 0.55 s; the staff arm swings across to his left with it, trunk leans to his left; left foot stays planted"
+    use: "kick by an armed giant"
+    fix: "the staff crosses in front of the face: check a longer or wider weapon"
+  - clip: Walk
+    role: walking
+    grade: A
+    motion: "stately stride, the staff is carried upright and moves with the right arm, left arm swings, cape trails; 1.2 s cycle, 4.88 m"
+    use: "staff bearer, king, mage with cape"
+    fix: "last pose is 5 degrees off the first: close the loop over the last 0.1 s"
+  - clip: Run
+    role: run
+    grade: A
+    motion: "strong forward lean, staff carried level at the right hip, left arm pumps, cape streams behind; 0.8 s cycle"
+    use: "running with a pole weapon in one hand"
+    fix: ""
+  - clip: Taunt
+    role: taunt
+    grade: A
+    motion: "strokes his beard with the left hand for a second, then lifts the staff high overhead in the right hand at 1.5 s and strikes its foot on the ground at 1.9 s"
+    use: "staff-pounding threat; also a ground-shake cast from 1.1 s on"
+    fix: "for a cast use only 1.1 to 2.8 s"
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "dips, then staggers back to his left with the left hand to the face, right foot lifts and is put back, staff kept upright"
+    use: "hit reaction with a staff in hand"
+    fix: "1.3 s: speed up for a frequent hit"
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "knocked back to his right: trunk twists, right arm with the staff flies out to the side, left foot lifts and is put back, cape swings"
+    use: "hard hit with a weapon in the right hand"
+    fix: "1.2 s: speed up for a frequent hit"
+  - clip: Die2
+    role: dying
+    grade: A
+    motion: "holds the belly bent over for a second, stumbles, falls onto his back at 1.7 to 1.9 s, right arm with the staff rises once more and drops; ends on his back, knees slightly bent, on the spread cape"
+    use: "death of a big caped figure"
+    fix: "whole body starts 0.04 body heights ahead of the Stand pose: remove that shift; the file's contact time is the ground shake"
+  - clip: Die1
+    role: dying
+    grade: B
+    motion: "arms fly out, knees give way at 0.8 s, lands on knees and both hands at 1.2 s, tries to rise once, then folds down over his forearms under the cape"
+    use: "death ending in a kneeling heap covered by a cape"
+    fix: "same 0.04 body heights shift at the start; ends kneeling, not lying"
+  - clip: Wipe
+    role: fidget
+    grade: A
+    motion: "no attack: leans on the staff, lifts the left foot, looks at the sole, scrapes it on the floor, checks it again; 3.4 s"
+    use: "comic follow-up after StepON; idle break"
+    fix: "the index calls it attack_melee; it has no hit event"
+  - clip: Search
+    role: fidget
+    grade: A
+    motion: "bends and looks at the ground on his left, straightens, then does the same on his right with the staff held level; 4.5 s"
+    use: "giant looking for something small; idle break"
+    fix: ""
+  - clip: Aware
+    role: fidget
+    grade: A
+    motion: "left hand goes to the chin or chest, then he sweeps the arm out to his left and pushes the staff forward, cape swings open"
+    use: "noticing the enemy, a lord's gesture"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "lifts the staff out to his right and sets it down again, left hand moves to the hip"
+    use: "staff bearer's idle break"
+    fix: ""
+  - clip: Fidget2
+    role: fidget
+    grade: B
+    motion: "looks to one side with the left hand near the belt, very little movement; 2.8 s"
+    use: "quiet idle break"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "upright, staff on the ground in the right hand, left fist at the side; breathing hardly visible"
+    use: "standing staff bearer, king, guard"
+    fix: "nearly frozen: strengthen the breathing"
+seen: "library sheet at 35 degrees; own sheets at 90 degrees (12 frames) for all attacks, walk, run, hits, deaths and at 0 degrees (10 frames) for attacks, Taunt, Aware; hand and foot paths read from the keys"

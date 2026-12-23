@@ -1,0 +1,86 @@
+rig: lomm/SPIDER2
+verdict: A
+summary: "Thin long-legged spider with a proper alternating eight-legged gait, a leaping strike, a flurry with the front legs and two deaths. The first source for spider locomotion."
+body: "slim long-legged spider, body carried 0.3 m high, 0.5 m to the knees, 49 joints, four joints per leg, mandibles, abdomen on its own joint; names Lleg1 to Rleg4, 1 is the front pair"
+base_for: ["spiders with long legs", "eight-legged creatures of a mod"]
+candidates:
+  - "mm7_m402 Giant Spider family (own procedural rig): walk and run, Hattack1, die2"
+  - "mm6_spi1: a private pilot (mm6_spi1_rework_codex) already took walk and run from here"
+not_for:
+  - "heavy tarantula-like bodies in attacks and hits: the body flies about as if it weighed nothing; use lomm/SPIDER"
+  - "six-legged insects: the balance rests on four legs at a time"
+same_as_mm9: "no; MM9 has no spider"
+clips:
+  - clip: walk
+    role: walking
+    grade: A
+    motion: "two sets of four legs alternate exactly (right 1, left 2, right 3, left 4 against the others), feet lift 0.15 m and travel straight, body bobs slightly twice per cycle"
+    use: "walk or quick scuttle"
+    fix: "front feet cover 0.53 m, third pair 0.29 m, so some feet slide at any speed; about 1.6 m/s is the middle, equalise with IK. First and last pose differ by 11 degrees, close the loop"
+  - clip: run
+    role: run
+    grade: B
+    motion: "the same keys as walk played in 0.3 s"
+    use: "run near 2.7 m/s"
+    fix: "same sliding and open loop as walk; there is no longer stride"
+  - clip: Hattack1
+    role: attack_melee
+    grade: B
+    motion: "pulls back and sinks, springs up and forward with both front legs raised, left one higher, stabs them down at 0.41 s, body follows through low and slides back"
+    use: "main strike of a light spider"
+    fix: "second left leg ends 45 degrees and 0.4 m away from the stand and would pop; blend 0.2 s or bring the leg back in the last keys"
+  - clip: Hattack2
+    role: attack_melee
+    grade: A
+    motion: "raises the front and strikes three times, left, right, left front leg at 0.18, 0.33 and 0.54 s; rear legs hold the body"
+    use: "fast flurry"
+    fix: "ends 18 degrees off the stand, blend 0.1 s; for a single hit use the first strike"
+  - clip: Rattack1
+    role: attack_ranged
+    grade: B
+    motion: "leaps up, front legs flung up and apart, lands low with the abdomen up and holds the front legs spread for 0.6 s while the body settles; shot at 0.27 s"
+    use: "web shot or threat display"
+    fix: "second right leg ends 27 degrees off the stand, blend 0.2 s"
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "body is knocked back and down, left front leg flies up, returns; the feet of the other legs hold"
+    use: "ordinary hit"
+    fix: ""
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "knocked back with the front lifted and the abdomen dropped to the floor, front legs up, slow return"
+    use: "heavy hit"
+    fix: ""
+  - clip: die2
+    role: dying
+    grade: A
+    motion: "rears to vertical, topples over backwards onto its back, the long legs swing after it and fold towards the middle"
+    use: "main death"
+    fix: "body lands 0.6 m behind the start. The 178 degrees from the stand in the facts belong to the unused joint Bone08; the picture starts in the stand"
+  - clip: die1
+    role: dying
+    grade: B
+    motion: "jumps up with the abdomen hanging, falls straight down and lies flat with the legs spread out"
+    use: "second death"
+    fix: "nothing moves after 0.65 s; ends upright on its belly and reads as crouching, fold the legs in"
+  - clip: fidget2
+    role: fidget
+    grade: A
+    motion: "turns the body on planted feet to its left, then to its right, and back"
+    use: "looking around"
+    fix: ""
+  - clip: fidget1
+    role: fidget
+    grade: A
+    motion: "lifts one front leg and taps, then the other"
+    use: "idle variation"
+    fix: ""
+  - clip: stand
+    role: standing
+    grade: B
+    motion: "very slight sinking and rising of the body"
+    use: "stand"
+    fix: "increase the breathing"
+seen: "ready sheet at 35 degrees cuts off the long legs; own wider sheets with 12 frames at 90 degrees (all but stand and fidget2), 0 degrees (walk, attacks, fidget2) and 35 degrees (walk, attacks, die2); ground contact measured at the real leg ends"

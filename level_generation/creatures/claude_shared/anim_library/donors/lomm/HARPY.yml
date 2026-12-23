@@ -1,0 +1,160 @@
+rig: lomm/HARPY
+verdict: A
+summary: Feathered bird-woman whose wings are her arms, with a full ground and air set and exact take-off and landing. First choice for wings, legs and body of a harpy; it has no arm motion to give.
+body: "woman to the hips, bird legs, 1.5 m, 90 joints, no arms or hands, wing chains of 17 joints per side, hair chains, tail feathers, three front toes and one back claw per foot, sockets Lfoot, Rfoot and RangeAttack (chest)"
+base_for: ["harpy whose wings replace the arms", "wing, leg and body layer of a harpy that also has arms"]
+candidates:
+  - "mm6_hrp harpy: Walk, StandAir, Fly, Launch, Land, WinceAir1-2, Die1 and DieAir1-2 for wings, legs and body; her separate arms need their own layer; keep her accepted talon attack, HAttackAir2 is a second one"
+  - "mm7_m262 harpy: StandAir, Fly, WinceAir1-2 and DieAir1-2 for wings, legs and body in place of the one wing-beat clip she reuses for standing, fidget and run; her sword arm stays as it is"
+  - "mm8_m584 raven man: only the wing beat of StandAir, Fly and Glide on his feather fan and the legs of Launch and Land; both hands hold a polearm"
+not_for:
+  - "any arm motion: there is no arm chain, so no sword, spear, claw or cast by hand (mm7_m150 angel, mm8_m584 raven man)"
+  - "bat-winged creatures with claws (mm6_wdm, mm6_gar): take GARGOYLE"
+  - "ground fights: no attack on the ground"
+same_as_mm9: "none (no HARPY in MM9; WINGEDMUTANT has the same skeleton family and the same air clips played faster, without Stand, Walk, Aware, Fidget1, Wince1, Launch, Glide, Land and Die1)"
+clips:
+  - clip: HAttackAir1
+    role: attack_melee
+    grade: A
+    motion: "both feet: the body climbs and leans forward with the legs tucked by 0.25 s, throws both feet out in front at belly height at 0.35 to 0.4 s with the wings raised, then rakes them down and under as the body drops; wings beat down to climb back"
+    use: "two-talon rake from the air"
+    fix: "wings end 16 degrees short of the hover pose: blend 0.1 s"
+  - clip: HAttackAir2
+    role: attack_melee
+    grade: A
+    motion: "right foot leads: the body slides to her right and winds up, then both legs swing forward and across to her left, right foot furthest forward at 0.4 s, trunk leans back; returns through the left; ends exactly in the hover"
+    use: "sideways talon slash from the air, second attack beside HAttackAir1"
+    fix: ""
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "head and trunk whip forward and down while both wings clap together in front, release 0.27 s at the lowest point of the head, then the body swings upright with the feet forward and wings high"
+    use: "scream, breath or feather volley from the chest or mouth; wing gust"
+    fix: "only 0.2 s of wind-up: slow the start for a heavy spell"
+  - clip: Fly
+    role: fly
+    grade: A
+    motion: "body nearly level, legs stretched out behind, one deep wing beat in 0.6 s with the wing tips lagging, body rises on the down stroke; the loop closes"
+    use: "forward flight of a feathered winged humanoid"
+    fix: ""
+  - clip: StandAir
+    role: standing
+    grade: A
+    motion: "upright hover, knees bent, claws hanging, two wide wing beats in 0.8 s, body almost still"
+    use: "hover and air idle"
+    fix: "the last key is 26 degrees short of the first in both wings: close the loop with one more key"
+  - clip: Launch
+    role: air_transition
+    grade: A
+    motion: "stretches and opens the wings to 0.25 s, crouches with the wings raised at 0.4 s, jumps with a full down stroke at 0.5 s and tips forward; ends exactly in the Fly pose"
+    use: "take-off"
+    fix: "leads into Fly, not into StandAir: blend 0.2 s to hover"
+  - clip: Land
+    role: air_transition
+    grade: A
+    motion: "starts in the Fly pose, climbs and swings the legs under with a braking wing beat, feet down at 0.75 s, sinks deep in the knees at 0.8 s and folds the wings; ends exactly in Stand"
+    use: "landing"
+    fix: ""
+  - clip: Walk
+    role: walking
+    grade: A
+    motion: "bird walk leaning forward with wings folded back, high knees, toes curl as a foot lifts, body rises and sinks 0.03 body heights, shoulders roll against the hips; stride 0.94 m; the loop closes"
+    use: "walk of a harpy or another bird-legged biped"
+    fix: ""
+  - clip: WinceAir1
+    role: hit
+    grade: A
+    motion: "short curl, then head and trunk are thrown back and to her left until she lies back at 0.4 s, legs swing forward and to her right, wings flail apart; returns exactly to the hover"
+    use: "strong air hit from the front right"
+    fix: "large swing of the head: scale to half for light hits"
+  - clip: WinceAir2
+    role: hit
+    grade: A
+    motion: "curls forward, then rolls back and to her right with the head down beside the hip at 0.6 s, one wing after the other catches the air; returns exactly to the hover"
+    use: "strong air hit from the front left"
+    fix: "1.0 s: play at 1.3 speed for frequent hits"
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "ducks, then the head snaps up and back at 0.3 s with both wings half open and one across the front, knees give a second time; feet stay planted"
+    use: "ground hit"
+    fix: ""
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "ducks, is thrown up and back off her feet with wings flung out, lands on her back at 0.7 s, bounces once, legs and wings sink flat"
+    use: "ground death"
+    fix: ""
+  - clip: DieAir1
+    role: dying
+    grade: A
+    motion: "curls forward, then arches up and back with the wings folding in front and tips onto her back in the air"
+    use: "shot down in flight; follow with Fall1 and FallDown1"
+    fix: ""
+  - clip: DieAir2
+    role: dying
+    grade: B
+    motion: "curls with one wing up, then goes over backwards while rolling to one side, wings trailing"
+    use: "shot down in flight; follow with Fall2 and FallDown2"
+    fix: "spine is about 5 degrees off the start of Fall2: blend 0.1 s"
+  - clip: FallDown1
+    role: fall_dead
+    grade: A
+    motion: "hits on the back at 0.25 s, small bounce, legs roll to one side, wings sink flat; lies flat at the end"
+    use: "impact after a fall"
+    fix: ""
+  - clip: FallDown2
+    role: fall_dead
+    grade: A
+    motion: "hits on the upper back at 0.25 s, legs bounce up once, wings spread out flat on both sides"
+    use: "impact after a fall, corpse with open wings"
+    fix: ""
+  - clip: Aware
+    role: fidget
+    grade: A
+    motion: "rises and lifts both wings high, then lunges the head and chest forward with a wide wing stroke at 0.7 s (scream event) and folds up again; feet stay planted"
+    use: "ground threat or notice; scream cast from the ground"
+    fix: ""
+  - clip: AwareAir
+    role: fidget
+    grade: A
+    motion: "kicks both feet forward and up in the air at 0.3 s, then drops and climbs back with two wing beats; returns exactly to the hover"
+    use: "air threat, playful air idle break"
+    fix: ""
+  - clip: Glide
+    role: fly
+    grade: B
+    motion: "level body with wings stretched flat, legs back, only a slight drift"
+    use: "gliding between wing beats"
+    fix: "nearly still: add wing-tip flutter if held for more than a second"
+  - clip: Fidget1
+    role: fidget
+    grade: A
+    motion: "opens the right wing, sweeps it up in front of her to head height at 0.8 s with the trunk turning along, and folds it again; feet stay planted"
+    use: "ground idle break, preening"
+    fix: ""
+  - clip: FidgetAir
+    role: fidget
+    grade: B
+    motion: "hover with four wing beats, trunk turns to both sides and looks round, legs swing a little"
+    use: "air idle break"
+    fix: "wings end 35 degrees off the hover pose: blend 0.15 s"
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "bird legs bent, wings folded at the sides, head sways slightly"
+    use: "ground idle"
+    fix: "nearly frozen: add breathing and small wing shifts"
+  - clip: Fall1
+    role: fall
+    grade: B
+    motion: "loop on the back in the air, wings and feet trailing up, feet waver"
+    use: "falling loop after DieAir1"
+    fix: "wings are stiff: add flutter to the tips"
+  - clip: Fall2
+    role: fall
+    grade: C
+    motion: "loop on the back, one wing out to the side, legs up; almost no movement"
+    use: "falling loop after DieAir2"
+    fix: "stiff: add flutter to wing tips, hair and feet"
+seen: "library sheet at 35 degrees; own sheets at 90 degrees (12 frames) for walk, flight, take-off, landing, attacks, hits, deaths and landings after a fall; at 0 degrees (12 frames) for Stand, Walk, Fly and the three attacks; head, hip and foot paths read from the keys; MM9 WINGEDMUTANT sheet for comparison"

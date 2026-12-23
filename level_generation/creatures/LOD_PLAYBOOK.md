@@ -6,6 +6,9 @@ far-LOD repairs proved (MM6–MM8 2026-10-22, MM9 2026-11-07); history, numbers 
 Scripts: `lod_repair_claude/scripts/`. First audit against this playbook:
 [audit_mm678_20261111/lod_audit/](audit_mm678_20261111/lod_audit/README.md).
 
+To make the levels of a finished model lighter without a visible change, follow the
+[lossless reduction pass](RETOPOLOGY_PLAYBOOK.md#lossless-reduction-pass-per-lod-2026-12-23).
+
 ## 1. What the engine does
 
 | Item | Rule (source) |

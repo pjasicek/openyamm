@@ -1,0 +1,68 @@
+rig: lomm/GOPHER
+verdict: C
+summary: A head and neck that pop out of a burrow; no legs, no gait, no death. Useful only as timing for a creature that ambushes from a hole.
+body: "gopher bust in a mound, 0.17 m, 8 joints of which 4 move the body (centre, neck, head pivot, head), two ears, a fixed Yfloor joint for the mound, socket RangeAttack on the head"
+base_for: []
+candidates:
+  - "mm9/GOPHER, not built in OpenYAMM yet: whole set, if the map needs it"
+  - "new burrowing worm, plant or eel for a mod: up, Rattack1 and down as a timing reference"
+not_for:
+  - "any animal that leaves its hole: there are no legs and no walk"
+  - "a complete monster: there is no death, the hits simply end in the hole"
+same_as_mm9: "all 9 clips are copies of mm9/GOPHER, with the same lengths"
+clips:
+  - clip: Rattack1
+    role: attack_ranged
+    grade: B
+    motion: "leans back with the nose up until 0.15 s, whips the head forward and spits at 0.31 s, returns"
+    use: "spit of a rooted or burrowed creature"
+    fix: "0.5 s is very short; hold the wind-up longer on a larger body; ends 3.7 degrees off the stand"
+  - clip: up
+    role: sit_lie
+    grade: B
+    motion: "waits in the hole for 0.15 s, rises in stages with a look to each side, ends in the pose of Stand"
+    use: "emerging from a burrow"
+    fix: ""
+  - clip: down
+    role: sit_lie
+    grade: B
+    motion: "holds for about 0.15 s, then drops into the hole"
+    use: "diving into a burrow"
+    fix: ""
+  - clip: peek
+    role: fidget
+    grade: B
+    motion: "rises until the eyes clear the rim, looks about, comes up further at 2.1 s and snaps down out of sight; begins and ends in the hole"
+    use: "idle of a hidden creature"
+    fix: "not a standing loop although the file role says so"
+  - clip: wince1
+    role: hit
+    grade: B
+    motion: "nods, recoils with the head to its left at 0.32 s, then drops into the hole"
+    use: "hit that makes the creature hide"
+    fix: "ends in the hole; follow with up"
+  - clip: wince2
+    role: hit
+    grade: B
+    motion: "as wince1 with the recoil to its right"
+    use: "second hit"
+    fix: "ends in the hole; follow with up"
+  - clip: fidget1
+    role: fidget
+    grade: B
+    motion: "raises the nose and swings the head to its left and then its right"
+    use: "looking around"
+    fix: ""
+  - clip: fidget2
+    role: fidget
+    grade: B
+    motion: "sinks a little, turns the head slightly to each side, rises again"
+    use: "shy idle"
+    fix: ""
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "raised out of the hole, small slow turn of the head"
+    use: "idle"
+    fix: ""
+seen: "ready sheet at 35 degrees; peek, up, Rattack1, down and both hits at 90 degrees, 12 frames; head path measured"

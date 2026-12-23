@@ -1,0 +1,93 @@
+rig: lomm/SPIDER
+verdict: B
+summary: "Heavy tarantula-like spider with good bites, a pounce, hits and deaths. Its walk is weak and its stand is one still pose; take locomotion from lomm/SPIDER2."
+body: "stocky eight-legged spider, 0.7 m high, 41 joints, four joints per leg, two mandibles of several joints; head and trunk are one joint (Bone Body); no separate abdomen motion to speak of"
+base_for: ["bites, hits and deaths of heavy spiders"]
+candidates:
+  - "mm7_m402 Giant Spider family (own procedural rig): Hattack1, Hattack3, Wince1 and Wince2, Die1"
+  - "mm6_spi1: a private pilot (mm6_spi1_rework_codex) already took the bite and the recoil from here"
+not_for:
+  - "walking or running of any spider: the feet barely travel and slide sideways"
+  - "thin long-legged spiders, use lomm/SPIDER2"
+  - "six-legged insects without leaving out a leg pair and checking the balance"
+same_as_mm9: "no; MM9 has no spider"
+clips:
+  - clip: Hattack1
+    role: attack_melee
+    grade: A
+    motion: "drops low, then rears the head and front of the trunk almost vertical and throws them down into a bite at 0.64 s, sinks and rises again; rear legs stay planted, second pair is placed anew"
+    use: "main bite of a heavy spider"
+    fix: "one mandible ends 12 degrees off the stand, blend 0.1 s"
+  - clip: Hattack3
+    role: attack_melee
+    grade: A
+    motion: "ducks head-down for 0.4 s, leaps with all eight legs off the floor and the front and rear ones thrown up to 0.9 m, comes down on the target, absorbs the landing with the legs settling in turn"
+    use: "pounce; contact at 0.77 s"
+    fix: "no forward travel in the clip"
+  - clip: Hattack2
+    role: attack_melee
+    grade: B
+    motion: "like Hattack1 with the forelegs opened wide at the top and closing inwards around the target"
+    use: "second bite, a grab"
+    fix: "third right leg ends 20 degrees and 0.17 m away from the stand; blend 0.2 s or correct the last keys"
+  - clip: Wince2
+    role: hit
+    grade: A
+    motion: "head thrown up and turned to its left, then slams down with the body rolled, forelegs re-planted, rises"
+    use: "heavy hit"
+    fix: ""
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "flinches flat to the floor with the head tucked for 0.4 s, all feet stay, rises"
+    use: "ordinary hit"
+    fix: ""
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "shudders, rears until vertical with the legs flung up, falls over backwards onto its back, legs curl in"
+    use: "main death"
+    fix: "corpse lies 0.02 m above the floor"
+  - clip: Die1_copy
+    role: dying
+    grade: B
+    motion: "same first 0.93 s as Die1, then the body spins round several times on its back while the legs twitch"
+    use: "longer comic death; the game used the short one"
+    fix: "parts dip 0.09 m under the floor during the spin; stop it after the first turn for a serious creature"
+  - clip: Die2
+    role: dying
+    grade: A
+    motion: "head lifts, then the legs slide outwards and the body drops flat between them, slightly rolled"
+    use: "quick second death"
+    fix: "0.67 s is short, slow it by a quarter for a large spider"
+  - clip: Rattack1
+    role: attack_ranged
+    grade: B
+    motion: "stays in place, folds the two front legs in under the mouth and works them while the head nods; the shot leaves at 0.57 s"
+    use: "small spit or web throw"
+    fix: "same data as Fidget2 and little to see at a distance; add a push of the body at the release"
+  - clip: Fidget1
+    role: fidget
+    grade: B
+    motion: "sinks down, one front leg is stretched up and out while the body tilts, mandibles work, rises"
+    use: "idle variation"
+    fix: "mandibles end 13 degrees off the stand"
+  - clip: Fidget2
+    role: fidget
+    grade: A
+    motion: "cleans its mouth with the two front legs, same data as Rattack1"
+    use: "idle variation"
+    fix: ""
+  - clip: Walk
+    role: walking
+    grade: C
+    motion: "body almost fixed, legs shuffle; feet travel 0.04 to 0.27 m at different speeds, right front leg hardly lifts and dips 0.1 m under the floor, outer legs slide up to 0.3 m sideways"
+    use: "none, unless re-solved"
+    fix: "use the walk of lomm/SPIDER2"
+  - clip: Stand
+    role: standing
+    grade: C
+    motion: "a single pose of 0.07 s without breathing"
+    use: "reference pose only"
+    fix: "make an idle from it or use the stand of lomm/SPIDER2"
+seen: "ready sheet at 35 degrees with 8 frames, close-ups at 35 and 0 degrees with 10 frames, wider sheets at 90 degrees with 12 frames for walk, all attacks, hits and deaths; ground contact measured at the real leg ends"

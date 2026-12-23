@@ -1,0 +1,4 @@
+FARSET='{"Collar": [70, 40, 3.0, "rest"], "Sash": [104, 54, 2.0, "rest"], "Belt": [32, 32, 2.0, "rest"], "Buckle": [20, 8, 0.0, "rest"], "Knot": [20, 8, 0.5, "rest"], "Tail_long": [40, 18, 6.0, "move"], "Tail_short": [20, 10, 6.0, "move"], "Trousers": [190, 100, 1.0, "move"], "Shirt": [220, 120, 1.0, "move"], "Cuff.L": [80, 44, 3.0, "rest"], "Cuff.R": [76, 42, 3.0, "rest"], "Boot.L_cuff": [36, 22, 3.0, "rest"], "Boot.R_cuff": [36, 22, 3.0, "rest"], "Hook": [46, 24, 0.0, "rest"], "Hook_cup": [34, 14, 0.5, "rest"], "Boot.L": [84, 48, 1.0, "rest"], "Boot.R": [84, 48, 1.0, "rest"], "Hand": [44, 18, 1.0, "rest"], "REST": [20, 0]}'
+HEADSET='{"Skin": [220, 104, 2.0], "Scarf": [84, 40, 2.0], "Scarf_tail.L": [16, 8, 1.0], "Scarf_tail.R": [16, 8, 1.0], "Scarf_knot": [8, 0, 1.0], "Patch": [10, 6, 2.0], "Eye.L": [8, 4, 1.0]}'
+HEAD=.12/.06
+FIT=''

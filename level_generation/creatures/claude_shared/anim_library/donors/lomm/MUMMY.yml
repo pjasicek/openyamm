@@ -1,0 +1,94 @@
+rig: lomm/MUMMY
+verdict: A
+summary: "Unarmed, shambling undead with a full set: two attacks that start and end in the stand, two hits, two deaths and a sleepwalker walk that loops exactly. walk and run need one constant floor offset."
+body: "adult man, 1.81 m, 26 joints, 3 finger joints in all, sockets on both hands"
+base_for: ["unarmed shambling undead: mummy, zombie, slow ghoul"]
+candidates:
+  - "MM9 Mummy A to C and Xeen Mummy A to E (MM9 clips today): Hattack1 and Hattack2, because the MM9 attacks start with the arm already raised and never return to the stand"
+  - "mm7_m438 Zombie (carries his torn-off forearm): Hattack1 as the blow with it, wince2, die1 or die2; Hattack1 strikes with the left hand, so check the side of the attachment or mirror the clip"
+  - "mm7_m470 Ghoul: Hattack2 as a second attack, wince1 and wince2"
+not_for:
+  - "weapon carriers: Hattack1 strikes with the left hand, Hattack2 with both"
+  - "fast or clawed undead: heavy, slow blows with closed hands"
+  - "casters: no cast and no ranged clip"
+same_as_mm9: "Only the walk is nearly the same as in mm9/MUMMY (3.6 degrees), and the MM9 one already stands on the floor. All other clips are different work (nearest pose 10 to 23 degrees; die1 is most like MM9 die2). MM9 adds coffin, wake-up and resurrect clips; its attacks start 122 and 116 degrees away from its stand. lomm/ZOMBIE is this same set."
+clips:
+  - clip: Hattack1
+    role: attack_melee
+    grade: A
+    motion: "LEFT hand, up over the left shoulder in 0.2 s, forward and down across to his right knee; the trunk turns about 70 degrees and bends deep; both feet stay planted; full return, 1.0 s, contact 0.345 s"
+    use: "heavy one-armed blow of an undead"
+    fix: "mirror it for a creature that strikes with the right hand"
+  - clip: Hattack2
+    role: attack_melee
+    grade: A
+    motion: "both arms go out sideways, up over the head, and slam down in front to knee height, the left a moment before the right; hips drop 0.14 m, both feet stay planted; full return, 1.0 s, contact 0.377 s"
+    use: "two-fisted slam: mummy, zombie, golem"
+    fix: ""
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "head and trunk bent back and to his right, right arm flung up, then sways forward to the stand; 1.0 s"
+    use: "blow to the head or chest"
+    fix: ""
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "right shoulder knocked back, trunk twists to his right, left hand comes across the body; 1.2 s"
+    use: "blow on the right side"
+    fix: "ends 8 degrees off the stand, a short blend is enough"
+  - clip: walk
+    role: walking
+    grade: B
+    motion: "slow shuffle with both arms held out in front; loop closes exactly; stride 1.52 m in 1.37 s"
+    use: "sleepwalker walk of a mummy or zombie"
+    fix: "floats 0.872 m: this clip was authored with the origin at the feet, the others with the origin at mid-body. Subtract 0.872 m as one constant, the motion itself is sound"
+  - clip: run
+    role: run
+    grade: B
+    motion: "lurching run, chest twists hard to both sides, arms swing wide, both feet leave the floor twice per cycle; stride 2.14 m in 1.0 s"
+    use: "clumsy run of an undead"
+    fix: "floats 0.872 m for the same reason as walk, subtract it as one constant; one calf turns 33 degrees in the last frame, smooth it"
+  - clip: die1
+    role: dying
+    grade: B
+    motion: "knees hit the floor at about 0.25 s, falls flat forward by 0.47 s, lower legs swing up and drop; ends on his belly; 1.27 s"
+    use: "short forward death"
+    fix: "lies 10 cm below the floor at the end and up to 14 cm on the way, lift from the fall on"
+  - clip: die2
+    role: dying
+    grade: B
+    motion: "sits back, falls on his back, legs kick up and drop, arms settle; ends on his back; 1.2 s"
+    use: "short backward death"
+    fix: "lies 5 cm below the floor at the end, lift from the fall on"
+  - clip: stand
+    role: standing
+    grade: A
+    motion: "upright, arms hanging a little away from the body, nearly still; 2.4 s, loops"
+    use: "idle of a slow undead"
+    fix: ""
+  - clip: fidget1
+    role: fidget
+    grade: A
+    motion: "lifts the right and then the left arm forward to shoulder height like a sleepwalker, holds, lowers them; 4.1 s"
+    use: "sighting the party, mummy idle"
+    fix: ""
+  - clip: taunt
+    role: taunt
+    grade: A
+    motion: "spreads both arms low with the palms out and leans back, then closes them; 2.2 s"
+    use: "slow threat of an undead"
+    fix: ""
+  - clip: fidget2
+    role: fidget
+    grade: A
+    motion: "turns head and trunk slowly to his left, then to his right, returns; feet planted; 3.7 s"
+    use: "looking around"
+    fix: ""
+  - clip: aware
+    role: fidget
+    grade: A
+    motion: "leans and turns the head a little to one side, sways back with the right arm lifting slightly; 2.6 s"
+    use: "quiet idle, listening"
+    fix: ""
+seen: "all clips at 35 degrees with 8 frames, fidgets again with 12; attacks, hits, deaths, walk and run at 0 and 90 degrees with 12 frames (walk and run leave the picture at the top because they float); MM9 twin at 90 degrees"

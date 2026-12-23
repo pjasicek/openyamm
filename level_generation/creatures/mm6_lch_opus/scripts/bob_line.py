@@ -1,0 +1,4 @@
+"""bob_line.py <glb>: the lines of ../opus_wave/bob.py for this lich alone, installed (new) against the candidate (new after); reads a copy of the viewer's list, writes nothing there."""
+import json, sys; from pathlib import Path
+P = Path(__file__).resolve().parents[1]; W = P.parent / 'opus_wave'; sys.path.insert(0, str(W)); s = (W / 'viewer/data.js').read_text(); D = json.loads(s[s.index('DATA = ') + 7:].rstrip().rstrip(';')); D = [c for c in D if c['id'] == 'mm6_lch']; D[0]['old'] = dict(D[0]['new']); D[0]['new'] = dict(D[0]['new'], url='../' * 4 + str(Path(sys.argv[1]).resolve().relative_to(P.parents[2])))
+t = P / 'work/bob/data.js'; t.write_text('DATA = ' + json.dumps(D) + ';'); src = (W / 'bob.py').read_text(); a = "(C/'opus_wave/viewer/data.js')"; assert src.count(a) == 1; print('old = installed, new = candidate'); exec(src.replace(a, f"Path({str(t)!r})"))

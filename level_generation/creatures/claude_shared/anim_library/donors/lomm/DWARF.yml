@@ -1,0 +1,110 @@
+rig: lomm/DWARF
+verdict: A
+summary: The same rig and clips as mm9/DWARF. A heavy, short-legged fighter with one good chop, one good backhand and two readable deaths; take HAttack1 from here, everything else is equal in either game.
+body: "stout dwarf, 1.29 m, 21 joints, no fingers, no cloth or beard joints; sockets RHand1 and RangeAttack, one-handed weapon"
+base_for: ["dwarf with an axe or a hammer in the right hand", "short, stout humanoid with one weapon"]
+candidates:
+  - "mm6_dwa1 dwarf"
+  - "mm7_m190 dwarven soldier"
+  - "mm7_m302 dwarf man, unarmed: Stand, fidgets, HAttack1"
+  - "mm8_m632 dark dwarf with crossbow: Stand, hits, Die1 and Die2 only"
+not_for: ["crossbow or bow shots", "two-handed weapons", "tall slim bodies: the short steps look wrong on them", "a real walk for a fast creature"]
+same_as_mm9: "all 16 clips are copies of mm9/DWARF. Only HAttack1 is cut differently: LoMM starts 0.16 s earlier and ends 0.16 s later, so it leaves and returns to the stand; the shared part is within 2.4 degrees"
+clips:
+  - clip: WAttack1
+    role: attack_melee
+    grade: A
+    motion: "right hand goes out and back, up beside the head by 0.4 s, then chops down in front of him to knee height at 0.5 to 0.65 s with the trunk bent deep; both feet planted, slow rise, closes exactly"
+    use: "chop with an axe, hammer or short sword"
+    fix: "the hips barely drop: add 0.03 to 0.05 m of knee bend at the low point"
+  - clip: WAttack2
+    role: attack_melee
+    grade: A
+    motion: "right hand crosses to his left hip while he bends, then a rising backhand opens to his right at head height at 0.47 s and carries through behind the shoulder; feet planted, closes exactly"
+    use: "backhand with a one-handed weapon"
+    fix: ""
+  - clip: Rattack1
+    role: attack_ranged
+    grade: B
+    motion: "the same body motion as WAttack1; only the events differ, the weapon is hidden at 0.5 s"
+    use: "thrown axe or hammer"
+    fix: "release at 0.5 s, when the arm passes the front; not a bow or crossbow shot"
+  - clip: HAttack1
+    role: attack_melee
+    grade: B
+    motion: "left arm up in front, the right fist comes round at head height, passes the front at 0.5 s and ends in front of his left shoulder while the left arm swings back; head follows the blow; feet planted"
+    use: "hook punch of an unarmed dwarf"
+    fix: "0.33 to 0.4 s is 36 degrees per frame: resample with PCHIP; empty hand only, a blade would pass 0.05 m from the head"
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "short nod forward, then the trunk rocks back with the arms out, and settles; feet planted"
+    use: "normal hit"
+    fix: "1.4 s is long for a hit: play at 1.5 speed"
+  - clip: Wince2
+    role: hit
+    grade: B
+    motion: "thrown back, arms up, balances on the right leg with the left foot 0.28 m off the floor, then steps back into the stand"
+    use: "heavy hit, near fall"
+    fix: "1.5 s: play at 1.3 speed"
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "staggers, bends far back with the arms out, straightens with both arms up, then falls forward full length and lies face down with the arms spread; small bounce"
+    use: "death of a stout fighter"
+    fix: "he falls stiff as a board from a standing position; soften the knees at 1.0 s"
+  - clip: Die2
+    role: dying
+    grade: B
+    motion: "nods, is knocked off both feet and lands on his back with a small bounce of the legs, arms spread; still after 1.3 s"
+    use: "death by a strong blow"
+    fix: "a weapon left in the hand goes 0.18 m under the floor at the end: drop it or turn the wrist; feet rise to 0.5 m at 0.5 s, so give the root about 0.3 m of travel back"
+  - clip: Walk
+    role: walking
+    grade: C
+    motion: "very small steps, planted feet move at only 0.4 m/s; trunk and hips stay stiff and level"
+    use: "slow guard pace of a heavy dwarf"
+    fix: "loop gap 4.8 degrees; add hip sway and a longer step"
+  - clip: Run
+    role: run
+    grade: B
+    motion: "leaning trot with a good bounce, 0.65 s for two steps, planted feet move at 2.4 m/s; loops exactly"
+    use: "run of a stout body with short legs"
+    fix: "the arms swing little: add 10 to 15 degrees at the shoulders"
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "feet apart, arms hanging away from the body, nearly still"
+    use: "stand with a weapon in the right hand"
+    fix: "add breathing"
+  - clip: Aware
+    role: fidget
+    grade: A
+    motion: "raises both fists to head height, shakes them and lowers them; feet planted, closes exactly"
+    use: "war cry when he sees the party, or a cheer"
+    fix: ""
+  - clip: Fidget1
+    role: fidget
+    grade: B
+    motion: "right hand to the beard and back"
+    use: "bearded man thinking"
+    fix: "empty right hand only, or mirror it"
+  - clip: Fidget2
+    role: fidget
+    grade: B
+    motion: "crosses the arms on the chest, waits, lets them down"
+    use: "bored guard without a weapon"
+    fix: "a held weapon crosses the left forearm"
+  - clip: Search
+    role: fidget
+    grade: B
+    motion: "turns the head and trunk left, then right; feet planted"
+    use: "looking round"
+    fix: ""
+  - clip: Taunt
+    role: taunt
+    grade: C
+    motion: "leans to one side and brings the left fist to the chest with the chin up; small"
+    use: "talk gesture"
+    fix: "too small to read from a distance; Aware is the better threat"
+seen: "ready sheet at 35 degrees, 0 and 90 degrees with 12 frames (attacks, hits, deaths, walk, run), stick figures, foot and hand paths, comparison with mm9/DWARF"

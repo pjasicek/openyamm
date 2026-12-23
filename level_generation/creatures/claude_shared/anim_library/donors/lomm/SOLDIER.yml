@@ -1,0 +1,98 @@
+rig: lomm/SOLDIER
+verdict: B
+summary: A drilled guardsman with a one-handed weapon and a shield. The left forearm stays across the front in the stand, the walk, both attacks and both hits, so the shield never swings; the blows are short and come almost only from the arm.
+body: "adult man in mail and a knee-length surcoat, 1.78 m, 26 joints with a pelvis, no fingers, no cloth joints; sockets RHand1 (weapon) and LHand1 (shield)"
+base_for: ["soldier or town guard with a one-handed weapon and a shield"]
+candidates:
+  - "mm6_figc fighter with axe and shield: wattack1, wattack2, Walk, Stand"
+  - "mm6_natm cannibal with spear and shield, mm6_natf cannibal woman with curved blade and long shield: the shield arm of Stand, Walk and the hits; attacks only with more hip and trunk added"
+  - "mm7_m406 and other town guards: Fidget1, Search and Aware as post idles, Die1"
+  - "any armoured human on Bip01 names: Die1 (knees, then face down) and Die2 (thrown on his back)"
+not_for: ["duellists, pirates and thieves: feet nailed down, small stiff blows", "two-handed weapons", "light bodies without armour: the walk and stand read as drill"]
+same_as_mm9: "none"
+clips:
+  - clip: Die1
+    role: dying
+    grade: A
+    motion: "knees buckle, he drops on both knees at 0.5 s with the arms flung out, sways upright for a moment, then falls forward flat on his face by 0.9 s, right arm stretched ahead; both weapon and shield end level on the floor"
+    use: "death of an armoured fighter; the clearest collapse of this group"
+    fix: "raise the knees by 0.08 m between 0.4 and 0.8 s (they go under the floor); the feet slide 0.25 m in the first 0.4 s"
+  - clip: Die2
+    role: dying
+    grade: A
+    motion: "bends over a blow to the stomach, is thrown up and back from both feet with the arms overhead, lands flat on his back at 0.67 s and settles with one leg"
+    use: "death by a heavy blow or a spell"
+    fix: "the landing has no bounce: add a small one if seen close"
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "jerks forward, then the head and trunk are thrown back and to his right, right arm drops, shield arm stays in front; feet planted; 0.8 s"
+    use: "main hit reaction of a shield bearer"
+    fix: "ends 7 degrees off the stand: blend the last 0.1 s"
+  - clip: Wince1
+    role: hit
+    grade: A
+    motion: "head snaps back and to his left, the trunk leans over the left leg, both elbows go out, knees give 0.08 m; feet planted; closes exactly in 0.7 s"
+    use: "short hit reaction"
+    fix: ""
+  - clip: wattack1
+    role: attack_melee
+    grade: B
+    motion: "right hand goes out to his right and up beside the head by 0.2 s, chops down in front of the body, ends at waist height with the blade pointing ahead and slightly to his left at 0.5 s; the hips move only 0.03 m, feet nailed down, shield arm still"
+    use: "chop from behind a shield"
+    fix: "too quick and light for a heavy weapon: stretch to about 1.1 s, lower the hips 0.05 to 0.1 m and turn the trunk into the blow; the end is 8 degrees off the stand"
+  - clip: wattack2
+    role: attack_melee
+    grade: B
+    motion: "right hand drawn across the chest to his left shoulder over the shield, then a backhand down to low behind his right hip at 0.43 s, blade tip at knee height; feet nailed down, hips shift 0.09 m"
+    use: "backhand cut from behind a shield; alternates with wattack1"
+    fix: "same slow-down and trunk turn; the hit event at 0.28 s is before the blade passes the front (0.33 to 0.37 s), so set the contact at 0.35 s; in the wind-up the blade crosses the shield plane, check it with the real shield"
+  - clip: Walk
+    role: walking
+    grade: B
+    motion: "even march, knees lifted, heel kick behind; right arm swings a little with the blade level, left forearm stays in front; planted feet move at 1.1 to 1.2 m/s"
+    use: "patrol walk with a shield"
+    fix: "the hips do not sway at all: add 0.03 to 0.04 m side shift; the last key is about one frame short of the first, add a closing key"
+  - clip: Run
+    role: run
+    grade: B
+    motion: "fast run, one cycle in 0.5 s, small forward lean, arms bent and swinging evenly, both feet off the ground between steps; closes exactly"
+    use: "charge of an armoured man; shield and blade stay in front or beside the body"
+    fix: "planted feet move at about 7 m/s: play at 0.55 to 0.65 speed for usual monster speeds; 7 keys only, resample; toes go 0.03 m under the floor"
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "feet 0.47 m apart, upright, blade up in front of the right side, left forearm across the front; slight weight shift of the arms and the trunk, 3 degrees"
+    use: "guard stand with a shield"
+    fix: "add breathing"
+  - clip: Fidget1
+    role: fidget
+    grade: B
+    motion: "raises the right hand forward to shoulder height as if to look along the weapon, left arm drops back, returns; feet planted, closes exactly"
+    use: "guard checks his sword"
+    fix: ""
+  - clip: Search
+    role: fidget
+    grade: B
+    motion: "lowers both hands, turns the head and trunk to his right, then to his left; closes exactly"
+    use: "guard looks around"
+    fix: ""
+  - clip: Fidget2
+    role: fidget
+    grade: C
+    motion: "small swing of the right forearm in and out while the head turns; hardly visible"
+    use: "filler between other idles"
+    fix: ""
+  - clip: Aware
+    role: fidget
+    grade: B
+    motion: "leans forward a little to his left, then turns the trunk 36 degrees to his right with the weapon hand going back and the shield coming in front of the chest; 1.2 s"
+    use: "alarm, ready behind the shield"
+    fix: ""
+  - clip: Taunt
+    role: taunt
+    grade: B
+    motion: "leans back to his right, opens the left arm out at shoulder height, then brings the right hand up in front of the chest; feet planted"
+    use: "challenge; shows the inside of the shield, so check a strapped shield"
+    fix: ""
+seen: "sheets at 35, 0 and 90 degrees (8 and 12 frames; the fidgets and Search at 35 and 90), stick figures with a 0.62 m blade on both sockets, foot and hand paths at 30 fps"

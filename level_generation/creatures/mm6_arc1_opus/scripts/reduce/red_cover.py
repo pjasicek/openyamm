@@ -1,0 +1,4 @@
+"""red_cover.py -- <in.glb> <out.glb>: the closing step of scripts/cover.py with the caps of env RED ("cap": {"2": triangles, "3": triangles}, "hits": {"2": n, "3": n}: only back faces that more rays met get a turned copy)."""
+import json, os, sys; from pathlib import Path
+P = Path(__file__).resolve().parents[2]; c = json.loads(Path(os.environ['RED']).read_text()); s = (P / 'scripts/cover.py').read_text(); a, b = "dict(LOD1=6480, LOD2=3500, LOD3=2000)[lod]", "dict(LOD0=2, LOD1=3, LOD2=3, LOD3=3)[lod]"; assert s.count(a) == 1 and s.count(b) == 1
+s = s.replace(a, "dict(LOD1=6480, LOD2=%d, LOD3=%d)[lod]" % (c.get('cap', {}).get('2', 3500), c.get('cap', {}).get('3', 2000))).replace(b, "dict(LOD0=2, LOD1=3, LOD2=%d, LOD3=%d)[lod]" % (c.get('hits', {}).get('2', 3), c.get('hits', {}).get('3', 3))); exec(compile(s, 'cover.py', 'exec'), dict(__name__='__main__', __file__=str(P / 'scripts/cover.py')))

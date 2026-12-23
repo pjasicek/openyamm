@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Donor rigs: MM9 and LoMM</title>
+<!-- Viewer of anim_library/rigs (see rig_library.py). Serve the repository root with claude_shared/serve_review.py and open
+     /level_generation/creatures/claude_shared/anim_library/rig_viewer.html#lomm/BANDIT/Wattack1
+     ?sheet=lomm/BANDIT&clips=stand,walk&n=6 draws a contact sheet instead (used for headless checks). -->
+<style>
+:root{color-scheme:dark}
+body{margin:0;font:13px/1.4 system-ui,sans-serif;background:#1c1e21;color:#ddd;display:grid;grid-template-columns:250px 270px 1fr;height:100vh}
+#rigs,#clips{overflow:auto;border-right:1px solid #333;padding:8px}
+#rigs button,#clips button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:3px 6px;border-radius:4px;cursor:pointer}
+button:hover{background:#2c3036}button.on{background:#3b5b83;color:#fff}
+small{color:#8d949c}h4{margin:10px 6px 4px;color:#9fb7d3}
+#stage{position:relative;min-width:0}canvas{display:block}
+#bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px;align-items:center;background:#0008;padding:8px 12px;border-radius:8px}
+#bar input[type=range]{flex:1}#info{position:absolute;left:12px;top:10px;white-space:pre-wrap;text-shadow:0 1px 2px #000}
+input,select{background:#26292e;color:#ddd;border:1px solid #444;border-radius:4px;padding:3px 6px}
+body.sheet{display:block;height:auto;background:#2a2d31}body.sheet #rigs,body.sheet #clips,body.sheet #bar{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"/level_generation/creatures/mm6_goblin/review_20261006/vendor/build/three.module.js","three/addons/":"/level_generation/creatures/mm6_goblin/review_20261006/vendor/addons/"}}</script>
+</head><body>
+<div id="rigs"><input id="q" placeholder="Filter rig, clip or role" style="width:92%"></div>
+<div id="clips"></div>
+<div id="stage"><div id="info"></div><div id="bar"><button id="play">Pause</button><input id="t" type="range" min="0" max="1" step="0.001" value="0">
+<label>Speed <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option></select></label>
+<label><input id="bones" type="checkbox"> Bones</label><label><input id="skin" type="checkbox" checked> Mesh</label></div></div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $=s=>document.querySelector(s), args=new URLSearchParams(location.search);
+const index=await (await fetch('/anim_library/rigs/index.json')).json();
+const loader=new GLTFLoader(), renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+const load=r=>new Promise((ok,no)=>loader.load('/'+r.glb,ok,undefined,no));
+function world(){const s=new THREE.Scene();s.background=new THREE.Color(0x2a2d31);
+  s.add(new THREE.HemisphereLight(0xffffff,0x667080,2.2));const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(2,4,3);s.add(d);
+  return s}
+const facts=c=>`${c.role} · ${c.duration_s} s · ${c.keys} keys`+(c.contact_s!=null?` · contact ${c.contact_s} s`:'')+
+  (c.peak_speed_hps?` · peak ${c.peak_speed_hps} H/s`:'')+(c.from?` · from ${c.from}`:'');
+if(args.get('sheet')){                                   // contact sheet: one row per clip, n frames
+  document.body.className='sheet';
+  const [src,name]=args.get('sheet').split('/'),r=index.rigs.find(r=>r.source==src&&r.rig==name),g=await load(r);
+  const n=+(args.get('n')||8),W=+(args.get('w')||170),H=+(args.get('h')||190),az=(+(args.get('az')||35))*Math.PI/180;
+  const want=args.get('clips')?.split(',').map(s=>s.toLowerCase());
+  const rows=r.clips.filter(c=>!want||want.includes(c.clip.toLowerCase()));
+  const s=world();s.add(g.scene);g.scene.traverse(o=>o.frustumCulled=false);
+  const mix=new THREE.AnimationMixer(g.scene),cam=new THREE.PerspectiveCamera(28,W/H,.01,200);
+  const c2=document.createElement('canvas');c2.width=W*n+190;c2.height=H*rows.length;$('#stage').append(c2);const x=c2.getContext('2d');
+  x.fillStyle='#2a2d31';x.fillRect(0,0,c2.width,c2.height);renderer.setSize(W,H);
+  s.add(new THREE.GridHelper(6*r.height_m,24,0x555b63,0x3a3f45));
+  for(const [i,c] of rows.entries()){
+    const clip=THREE.AnimationClip.findByName(g.animations,c.clip);mix.stopAllAction();const a=mix.clipAction(clip);a.setLoop(THREE.LoopOnce);a.clampWhenFinished=true;a.reset().play();
+    x.fillStyle='#ddd';x.font='bold 14px sans-serif';x.fillText(c.clip,8,i*H+24);x.font='12px sans-serif';x.fillStyle='#9aa';
+    [c.role,`${c.duration_s} s`,c.contact_s!=null?`contact ${c.contact_s}`:'',c.peak_speed_hps?`${c.peak_speed_hps} H/s`:'',c.from?`from ${c.from}`:''].filter(Boolean).forEach((t,k)=>x.fillText(t,8,i*H+44+k*17));
+    for(let k=0;k<n;k++){mix.setTime(Math.min(clip.duration*k/(n-1),clip.duration-1e-4));g.scene.updateMatrixWorld(true);
+      const root=g.scene.getObjectByProperty('isBone',true),p=new THREE.Vector3();root.getWorldPosition(p);const h=Math.max(r.height_m,(r.reach_m||0)*1.3),d=h*3.4;
+      const y=r.body=='biped'||r.body=='monster_biped'?h*.5:p.y;
+      cam.position.set(p.x+Math.sin(az)*d,y+h*.35,p.z+Math.cos(az)*d);cam.lookAt(p.x,y,p.z);renderer.render(s,cam);x.drawImage(renderer.domElement,190+k*W,i*H,W,H)}}
+  $('#info').textContent='';document.body.dataset.ready='1';window.__viewerReady=true;
+}else{
+  $('#stage').prepend(renderer.domElement);const s=world(),cam=new THREE.PerspectiveCamera(35,1,.01,500),ctl=new OrbitControls(cam,renderer.domElement);
+  let cur,mix,act,playing=true,helper,grid;const clock=new THREE.Clock();
+  const size=()=>{const e=$('#stage');renderer.setSize(e.clientWidth,e.clientHeight);cam.aspect=e.clientWidth/e.clientHeight;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+  function list(){const q=$('#q').value.toLowerCase();$('#rigs').querySelectorAll('h4,button').forEach(e=>e.remove());
+    for(const src of ['lomm','mm9']){const rows=index.rigs.filter(r=>r.source==src&&(!q||(r.rig+' '+r.body+' '+r.clips.map(c=>c.clip+' '+c.role).join(' ')).toLowerCase().includes(q)));
+      const h=document.createElement('h4');h.textContent=`${src=='lomm'?'Legends of M&M':'Might and Magic IX'} (${rows.length})`;$('#rigs').append(h);
+      for(const r of rows){const b=document.createElement('button');b.innerHTML=`${r.rig} <small>${r.body}, ${r.clips.length} clips</small>`;b.dataset.k=src+'/'+r.rig;b.className=cur==r?'on':'';b.onclick=()=>open(r);$('#rigs').append(b)}}}
+  async function open(r,clip){if(cur?.g)s.remove(cur.g.scene);if(helper)s.remove(helper);if(grid)s.remove(grid);r.g??=await load(r);cur=r;s.add(r.g.scene);r.g.scene.traverse(o=>o.frustumCulled=false);
+    const h=r.height_m;grid=new THREE.GridHelper(8*h,32,0x555b63,0x3a3f45);s.add(grid);helper=new THREE.SkeletonHelper(r.g.scene);helper.visible=$('#bones').checked;s.add(helper);
+    ctl.target.set(0,h*.5,0);cam.position.set(h*1.5,h*.9,h*2.4);mix=new THREE.AnimationMixer(r.g.scene);
+    $('#clips').innerHTML='';for(const c of r.clips){const b=document.createElement('button');b.innerHTML=`${c.clip}<br><small>${facts(c)}</small>`;b.dataset.c=c.clip;b.onclick=()=>play(c);$('#clips').append(b)}
+    list();play(r.clips.find(c=>c.clip==clip)||r.clips.find(c=>c.role=='standing')||r.clips[0])}
+  function play(c){mix.stopAllAction();act=mix.clipAction(THREE.AnimationClip.findByName(cur.g.animations,c.clip));act.reset().play();location.hash=`${cur.source}/${cur.rig}/${encodeURIComponent(c.clip)}`;
+    $('#info').textContent=`${cur.source.toUpperCase()} ${cur.rig} · ${c.clip}\n${facts(c)}`+(c.events?'\n'+c.events.map(e=>`${e[0]} s  ${e[1]}`).join('\n'):'');
+    $('#clips').querySelectorAll('button').forEach(b=>b.className=b.dataset.c==c.clip?'on':'')}
+  $('#q').oninput=list;$('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'Pause':'Play'};
+  $('#t').oninput=()=>{playing=false;$('#play').textContent='Play';act.time=$('#t').value*act.getClip().duration};
+  $('#bones').onchange=()=>helper.visible=$('#bones').checked;$('#skin').onchange=()=>cur.g.scene.traverse(o=>{if(o.isMesh)o.visible=$('#skin').checked});
+  renderer.setAnimationLoop(()=>{const d=clock.getDelta();if(mix){mix.update(playing?d*$('#speed').value:0);if(playing)$('#t').value=act.time/act.getClip().duration}ctl.update();renderer.render(s,cam)});
+  const [a,b,c]=location.hash.slice(1).split('/').map(decodeURIComponent);await open(index.rigs.find(r=>r.source==a&&r.rig==b)||index.rigs.find(r=>r.rig=='BANDIT')||index.rigs[0],c);
+  document.body.dataset.ready='1';window.__viewerReady=true;
+}
+</script></body></html>

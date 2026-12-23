@@ -1,0 +1,70 @@
+rig: lomm/PRINCESS
+verdict: B
+summary: Lady in a floor-length gown with a set made for a woman in a wide skirt - upright walk, short-stepped run, two theatrical hits, a backward fall and a crawl. No attack.
+body: "slim woman in a wide gown, long hair and pointed hat, 1.81 m in the stand pose with the hat (the library says 0.79 m, which is wrong, so its H/s speeds are more than twice too high), 72 joints, thumb and mitten fingers, 28 skirt bones in chains, two hair chains and a veil chain, nodes LHand1 and RHand1; no thigh joints, the calves hang on the spine"
+base_for: ["unarmed woman in a floor-length gown"]
+candidates:
+  - "mm7_m372 woman with veil, mm7_m342 woman in a laced dress, mm6_fmp peasant woman: walk, wince1, wince2, die1, fidget1"
+  - "mm8_m464 vampire townswoman and mm8_m428 dark elf woman: walk, fidget1, wince2, die1"
+  - "mm8_m472 necromancer woman and mm7_m426 warlock woman: hits, death and walk; the casts must come from another rig"
+  - "a captive or wounded woman in a mod: crawl and crouch"
+not_for:
+  - "trousers, short skirts or bare legs: the thighs are not in the rig, they must be solved from hip, knee and foot"
+  - "anything that fights: no attack and no cast clip"
+same_as_mm9: "none, MM9 has no such rig"
+clips:
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "head and chest are thrown back, the left foot steps back, then both hands come up to the face and she stands a moment covering it before the hands sink"
+    use: "hit in the face or shock; good reaction for any unarmed woman"
+    fix: ""
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "turns away to her right with the left arm raised to shield the head, right foot steps back, bends forward and comes back up with a step"
+    use: "cowering hit; also as a flinch from fire or a monster"
+    fix: ""
+  - clip: die1
+    role: dying
+    grade: A
+    motion: "staggers, the right arm flies up over the head, she faints backwards with a turn to her side and lies still from about 0.9 s"
+    use: "fall of a woman in a gown or a swoon"
+    fix: "skirt bones go about 0.15 m under the floor during the fall, run own cloth instead; cut the still end"
+  - clip: walk
+    role: walking
+    grade: A
+    motion: "upright, small even steps, straight arms swinging, visible lift of the hips, skirt follows; 1.16 m per 1.1 s cycle, loop closes"
+    use: "ladies and townswomen in long skirts"
+    fix: ""
+  - clip: fidget1
+    role: fidget
+    grade: A
+    motion: "right hand rises to the head and strokes the hair back, then sinks; body still"
+    use: "idle of long-haired women"
+    fix: ""
+  - clip: run
+    role: run
+    grade: B
+    motion: "quick short steps with the trunk nearly upright, elbows bent and hands in front of the waist; the knees push the skirt out"
+    use: "fleeing woman in a gown; too prim for a fighter"
+    fix: "skirt hem goes about 0.1 m under the floor; right foot 12 degrees off at the loop, blend the ends"
+  - clip: crawl
+    role: crawl
+    grade: B
+    motion: "on her belly and forearms, the hands reach and pull in turn, the legs trail under the skirt; loop closes"
+    use: "wounded or captive person; rare motion in the library"
+    fix: "legs hardly work, usable under a skirt only; knees 0.06 m under the floor"
+  - clip: crouch
+    role: crawl
+    grade: C
+    motion: "a single pose of 0.07 s: squatting with the hands on the knees, trunk upright"
+    use: "pose for hiding or sitting low"
+    fix: "add breathing and a way in and out"
+  - clip: stand
+    role: standing
+    grade: B
+    motion: "straight, arms hanging, light breathing"
+    use: "formal stand"
+    fix: ""
+seen: "own sheets at 0, 35 and 90 degrees with 12 frames and the camera height set to 1.62 m (the ready sheet and the normal tool cut her off above the waist), hand and foot paths of every clip"

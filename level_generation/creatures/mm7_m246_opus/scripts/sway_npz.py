@@ -1,0 +1,7 @@
+"""sway_npz.py [clips.npz]: numbers of opus_wave/sway.py and bob.py straight from the clips (centimetres of the game's size): sideways travel, trunk lean, feet apart, head movement in % of its height."""
+import sys; sys.path.insert(0, __file__.rsplit('/', 1)[0]); from geo import *
+C = np.load(sys.argv[1] if len(sys.argv) > 1 else P / 'work/clips.npz'); K = 92.8 / 110 * 100
+for k in dict.fromkeys(x.split('|')[0] for x in C.files):
+    if k in ('Dead', 'Death'): continue
+    p = C[k + '|p'] * K; R = C[k + '|R']; j = lambda n: p[:, ix[n]]; h, q = j('B_Head'), j('B_Pelvis'); d = h - q; roll = np.degrees(np.arctan2(d[:, 0], d[:, 2])); f = (j('B_L_Foot') - j('B_R_Foot'))[:, 0]; H = h[:, 2].mean() / 100; M = R[:, ix['B_Head']]; A = np.einsum('nij,kj->nik', M, M[0]); nod = np.degrees(np.unwrap(np.arctan2(A[:, 2, 1], A[:, 2, 2]))); tilt = np.degrees(np.unwrap(np.arctan2(A[:, 0, 2], A[:, 2, 2])))
+    kn = [(j(f'B_{s}_Calf') - j(f'B_{s}_Foot'))[:, 0] * z for s, z in (('L', 1), ('R', -1))]; print(f'{k:9s} side cm pelvis {np.ptp(q[:, 0]):4.1f} head {np.ptp(h[:, 0]):4.1f} | lean {roll.min():4.0f}..{roll.max():.0f} | feet apart {f.mean():.0f} ({f.min():.0f}-{f.max():.0f}) knee outside foot {kn[0].mean():.0f}/{kn[1].mean():.0f} | head % up {np.ptp(h[:, 2]) / H:.1f} side {np.ptp(h[:, 0]) / H:.1f} nod {np.ptp(nod):.0f} tilt {np.ptp(tilt):.0f} | pelvis up {np.ptp(q[:, 2]) / H:.1f} height {q[:, 2].mean():.0f}')

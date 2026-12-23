@@ -1,0 +1,119 @@
+rig: lomm/GARGOYLE
+verdict: A
+summary: Bat-winged clawed humanoid that fights only in the air, with a statue pose it wakes from and lands into. Best source for flying creatures that attack with their hands and for keyed bat wings.
+body: "lean winged man, 1.52 m, 82 joints, five fingers and three toes per limb, wing chains of 9 joints per side, no tail, sockets RHand1 and LHand1"
+base_for: ["gargoyle", "flying demon or other bat-winged humanoid with claws"]
+candidates:
+  - "mm6_gar gargoyle: whole set; the model has only Flight, Attack, Hit and Death, so Flight serves standing, walking and running"
+  - "mm7_m234 gargoyle: whole set; tail chain has to be added"
+  - "mm6_wdm devil (flying): Standair, Flap, HAttackair1-2, Winceair1-2, DieAir1-2 with falls"
+  - "mm7_m150 angel: HAttackair1 as a sword cut from the air, Standair and Flap for the wing beat (feathered wings need new tips)"
+not_for:
+  - "walking creatures: there is no walk, run, ground attack, ground hit or ground death"
+  - "casters and throwers: no ranged clip"
+  - "corpses seen from close by: both deaths freeze with hands and wings pointing up"
+same_as_mm9: "none (no GARGOYLE in MM9)"
+clips:
+  - clip: HAttackair1
+    role: attack_melee
+    grade: A
+    motion: "right claw: reaches up and back above the head by 0.35 s while the body rises and turns, then rakes forward and down across to his left knee, contact 0.5 s; the body dives nearly level and rolls after the hand, wings beat down, then rises back to the hover"
+    use: "airborne claw swipe; one-handed sword or axe cut from the air"
+    fix: "wing root sits 10 degrees off the Standair pose at both ends: blend 0.1 s"
+  - clip: HAttackair2
+    role: attack_melee
+    grade: A
+    motion: "both claws go up beside the head by 0.35 s, then the right and just after it the left rake down in front, second contact 0.5 s, hands end below the belly; body tips forward and climbs back"
+    use: "airborne double claw; can also read as a two-handed cast from the air"
+    fix: "same 10 degrees wing blend at both ends"
+  - clip: Flap
+    role: fly
+    grade: A
+    motion: "body level, lower legs tucked up behind, fists under the chest; one full wing beat in 0.8 s, body rises on the down stroke; wing tips fold on the way up"
+    use: "forward flight of a bat-winged humanoid"
+    fix: ""
+  - clip: Standair
+    role: standing
+    grade: A
+    motion: "upright hover, knees bent and feet trailing, arms open at the waist, one wing beat in 0.6 s, body bobs with it"
+    use: "hover and air idle"
+    fix: ""
+  - clip: Standup
+    role: sit_lie
+    grade: A
+    motion: "starts kneeling on the left knee with wings spread like a statue, rises by 0.6 s, folds the wings, turns the head and trunk to look round, then spreads arms and wings high with a roar at 2 s and settles in the crouched Stand"
+    use: "statue ambush; the last second alone is a ground taunt"
+    fix: "start pose is the last pose of Land, so hold its first frame for the statue"
+  - clip: Launch
+    role: air_transition
+    grade: A
+    motion: "crouches with wings raised, jumps at 0.4 s with arms reaching forward and wings beating down, legs swing up behind; ends exactly in the Flap pose"
+    use: "take-off of a winged humanoid"
+    fix: "leads into Flap, not into Standair: blend 0.2 s to hover"
+  - clip: Land
+    role: air_transition
+    grade: A
+    motion: "from Flap swings the legs down with arms spread, touches down at 0.6 s, sinks on the left knee with both hands on the floor at 0.75 s, then straightens into the kneeling statue pose"
+    use: "heavy landing; return to the statue"
+    fix: "ends kneeling, not in Stand: play Standup to 0.6 s after it to stand up"
+  - clip: Winceair1
+    role: hit
+    grade: A
+    motion: "curls up, then the right side is knocked back: trunk turns to his right, left arm swings across the face, legs swing forward and back; one wing beat to recover"
+    use: "air hit from the front left"
+    fix: "1.4 s: play at 1.5 speed for frequent hits"
+  - clip: Winceair2
+    role: hit
+    grade: A
+    motion: "curls, then is thrown up and open with the right arm above the head and head back, legs pedal, sinks back into the hover"
+    use: "strong air hit"
+    fix: "1.4 s: play at 1.5 speed for frequent hits"
+  - clip: Fidgetair1
+    role: fidget
+    grade: A
+    motion: "clasps the hands in front of the chest, then stretches arms and legs wide with one strong wing beat and returns to the hover"
+    use: "air idle break, air threat"
+    fix: "same 10 degrees wing blend at both ends"
+  - clip: DieAir1
+    role: dying
+    grade: B
+    motion: "curls, jerks upright with the arms thrown up, then tips over backwards until it lies on its back in the air"
+    use: "shot down in flight; follow with Fall1 and FallDown1"
+    fix: "body starts 0.08 body heights ahead of the hover pose: remove the shift"
+  - clip: DieAir2
+    role: dying
+    grade: B
+    motion: "curls, throws both arms up, then goes over backwards further than DieAir1, head lowest"
+    use: "shot down in flight; follow with Fall2 and FallDown2"
+    fix: "same 0.08 shift at the start"
+  - clip: Fall1
+    role: fall
+    grade: B
+    motion: "loop on the back in the air, arms and wings trailing up, only a slight rise and sink"
+    use: "falling loop after DieAir1"
+    fix: "stiff: add flutter to wing tips and hands"
+  - clip: Fall2
+    role: fall
+    grade: B
+    motion: "loop with the head low and legs up, arms and wings trailing up; almost no movement"
+    use: "falling loop after DieAir2"
+    fix: "stiff: add flutter to wing tips and hands"
+  - clip: FallDown1
+    role: fall_dead
+    grade: C
+    motion: "drops flat on its back at 0.3 s with a small bounce; arms and one wing stay pointing up to the end"
+    use: "impact of a stone body that has gone rigid"
+    fix: "for flesh let arms and wings sink to the floor after 0.4 s"
+  - clip: FallDown2
+    role: fall_dead
+    grade: C
+    motion: "head and back hit at 0.3 s, body rocks once; feet, both hands and both wings stay up in the air at the end"
+    use: "impact of a rigid body"
+    fix: "for flesh let limbs and wings sink to the floor after 0.4 s"
+  - clip: Stand
+    role: standing
+    grade: B
+    motion: "crouched on both feet, claws held in front, wings half folded; almost no movement"
+    use: "ground idle of a claw fighter"
+    fix: "frozen: add breathing and wing movement"
+seen: "library sheet at 35 degrees; own sheets at 90 degrees (12 frames) for Launch, Flap, Land, attacks, hits, deaths and landings and at 0 degrees (12 frames) for attacks, Standup, Fidgetair1, Flap, Launch; hand and foot paths read from the keys"

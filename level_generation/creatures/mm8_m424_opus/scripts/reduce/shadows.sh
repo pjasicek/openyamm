@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# shadows.sh <char> <view list> <level:px> <name=glb:mesh or name=old:k ...>: films test copies in which every shadow level shows the one named mesh
+S=$(builtin cd "$(dirname "$0")" && pwd); c=$1; v=$2; q=$3; shift 3; W=$S/../../work/reduce; PY=$S/../../../claude_shared/gltf_venv/bin/python; B=$(ls $W/before/source_$c.glb); node=$(python3 -B -c "import sys; sys.path.insert(0,'$S'); from glblib import Glb; g=Glb('$B'); print(next(m['name'] for m in g.d['meshes'] if 'openyamm_shadow_lods' in m.get('extras',{})))")
+for a in "$@"; do n=${a%%=*}; x=${a#*=}; if [[ $x == old:* ]]; then $PY -W ignore -B $S/shadow.py $B $W/cand/sh_$n.glb $node only=${x#old:}; else $PY -W ignore -B $S/shadow.py $B $W/cand/sh_$n.glb $node 0=$W/cand/$x only=0; fi; timeout 600 python3 -B $S/film.py $c sh_$n $W/cand/sh_$n.glb views=$v shots=$q set=video.shadows=true set=video.model_shadow_quality=2 time=15:30; done

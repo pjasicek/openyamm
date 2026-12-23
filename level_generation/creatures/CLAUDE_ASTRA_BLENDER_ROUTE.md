@@ -46,9 +46,10 @@ Ready-made session prompts for every other MM6–MM8 humanoid, with a shared lea
    stops there.
    1. **Model.** Built from scripts in an A-pose, facing −Y, in metres, with a triangle budget. Gate: per-view silhouette
       IoU ≥ 0.90, landmarks ≤ 3 %.
-   2. **Rig and clips.** An own rig with clips fitted from `anim_library/` (the MM9 library, the bought pack, Mixamo)
-      or authored. Run the arm and hand gate on every clip.
-   3. **UVs and Meshy.** UVs with `claude_shared/uv_atlas.py`, frozen. Then Meshy-7 retexture at 4K with
+   2. **Rig and clips.** Named donors in this order: MM9 or LoMM ([donor index](claude_shared/anim_library/donors/DONORS.md)),
+      the bought RPG set, Mixamo, hand-made ([rule](ANIM_LIBRARY.md)). Run the arm and hand gate on every clip.
+   3. **UVs and Meshy.** UVs with `claude_shared/uv_atlas.py` (PartUV charts, seam pass, sparrow packing; [texture quality pass, section 0](claude_shared/TEXTURE_QUALITY_PASS.md)),
+      no fallback line in its report, frozen. Then Meshy-7 retexture at 4K with
       `enable_original_uv`, run through `tools/run_creature_meshy.sh`. Then the texture quality pass, tier ramps and a
       separate 1K head set.
    4. **Runtime GLB.** LODs from `lod_repair_claude`, KHR variants, floor audit, a review viewer. **No install.**

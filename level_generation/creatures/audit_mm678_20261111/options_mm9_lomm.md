@@ -1,5 +1,11 @@
 # MM6–MM8 rework options: MM9 and LoMM rigs and clips (2026-11-11)
 
+> **Choosing a donor for new work?** Use the [donor index](../claude_shared/anim_library/donors/DONORS.md) (2026-12-22): every
+> LoMM clip was looked at there. It replaces the donor suggestions below, several of which turned out wrong: GOLEMSTONE is
+> not the full golem set (take ELEMENTALEARTH), HARPY has no arms, WIGHT Rattack1 is a bow and not an attack, COW has no
+> attack, the player BASE has no real caster or bow clips, DRAGONFLY does not fit the couatl, and the MM9 versions of the
+> MUMMY and LICH attacks are cut short.
+
 This is a research note for the MM6–MM8 3D monster audit (`bound_models.json`, 185 GLBs). Nothing was built, bought
 or installed. Every number was measured read-only with the repository's own readers:
 `tools/mm9_import_discovery/convert_abc_model.read_abc` for ABC files, `extract_rez.py` for LoMM `MODELS.REZ`, and

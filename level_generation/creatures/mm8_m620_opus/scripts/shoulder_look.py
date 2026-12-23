@@ -1,0 +1,11 @@
+"""shoulder_look.py <glb shapes> <glb clips> <glb with part codes> <out.png> [clip:sec:az:el ...]: shoulder close up, LOD0 / LOD2 / LOD3, front faces only: vest green, skin tan, others grey, shaded; sky = magenta; dark outline = place of a culled back face."""
+import sys; from pathlib import Path; sys.argv_ = sys.argv[1:]; a = sys.argv[1:]; sys.argv = ['x', a[0], a[1], 'LOD2,LOD3', '.', a[2]]; del a[2]; P = Path(__file__).resolve().parents[1]
+src = (P / 'scripts/gap_faces.py').read_text(); __file__ = str(P / 'scripts/gap_faces.py'); exec(src[:src.index("if __name__ == '__main__'")])
+from PIL import Image, ImageDraw; from scipy.spatial import cKDTree; G = np.load(P / 'work/rig_split.npz'); C = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float); nm = np.array([str(x).split('_')[0].split('.')[0] for x in G['parts']])[G['part'][G['f'][:, 0]]]; tr = cKDTree((G['v'] @ C.T)[G['f']].mean(1)); CO = {'Vest': (70, 160, 80), 'Skin': (215, 165, 130), 'Face': (235, 190, 160), 'Hair': (80, 60, 50), 'Trousers': (130, 130, 140)}
+R = 1300.; js = [x['name'] if isinstance(x, dict) else x for x in names]; rows = []
+for sp in a[3:] or ['Running:0.62:90:5', 'Running:0.62:60:20', 'Running:0.26:270:5', 'Running:0.26:300:20']:
+    c, t, az, el = sp.split(':'); q = Cn['pose'](next(x for x in Cn['d']['animations'] if x['name'] == c), float(t)); row = []
+    for l in M:
+        V, F, J, W = M[l]; X = pts(M[l], q); j = q[names.index('B_Neck')]; nk = np.linalg.inv(S['IB'][names.index('B_Neck')]); cx = (j @ nk)[:3, 3] + [0, -.04, 0]; i = ras(X, F, float(az), float(el), cx)[::-1]; k = ras(X, F[:, ::-1], float(az), float(el), cx)[::-1]; n = np.cross(X[F[:, 1]] - X[F[:, 0]], X[F[:, 2]] - X[F[:, 0]]); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12; sh = .45 + .55 * np.clip(n @ np.array([.3, .8, .5]), 0, 1); lab = LAB[l]; col = np.array([CO.get(x, (170, 170, 170)) for x in lab]) * sh[:, None]; im = np.where((i >= 0)[..., None], col[i], (255, 0, 255)); im[(i < 0) & (k >= 0)] = (120, 0, 120); im = Image.fromarray(im.astype('u1')); ImageDraw.Draw(im).text((5, 5), f'{sp} {l}', fill='yellow', font_size=24, stroke_width=2, stroke_fill='black'); row.append(np.array(im))
+    rows.append(np.concatenate(row, 1))
+Image.fromarray(np.concatenate(rows)).save(a[2])

@@ -1,0 +1,108 @@
+rig: lomm/SKELETON
+verdict: B
+summary: "Bare skeleton with two right-handed attacks, a throw and two hits that all start in the stand and return to it. No death clip, the run is jumpy, and most clips are the mm9/SKELETON animations in a longer cut."
+body: "human skeleton, 1.82 m, 42 joints, thumb and one finger chain per hand, weapon sockets RHand1 and LHand1, left leg in front in the stand; the preview hand is empty"
+base_for: ["one-handed skeleton without shield, with the run and the deaths taken from another rig"]
+candidates:
+  - "mm6_ske skeleton with sword: Hattack1 or Hattack2 as a second attack, wince1 or wince2 as the hit; its own attack stays, the prompt asks to keep it"
+  - "mm7_m398 Skeleton Warrior (already on MM9 joint names): Hattack2 as a second attack"
+  - "mm8_m628 skeleton archer: wince1 and wince2 only, there is no bow clip here"
+  - "a skeleton that throws a bone or a knife: Rattack1"
+not_for:
+  - "archers: Rattack1 is an overarm throw"
+  - "shield carriers: the left arm is thrown back or swings free in every attack"
+  - "two-handed weapons"
+  - "anything that needs a death or a run from the same rig"
+same_as_mm9: "Mostly mm9/SKELETON, compared by nearest pose: stand, fidget2, search (= MM9 fidget3), aware (= MM9 fidget1), wince2 (= MM9 wince3) within 1 degree; wince1, Hattack1, Wattack1, Rattack1, Hattack2 and Wattack2 within 3 degrees. LoMM keeps the return to the stand, MM9 cuts its Hattack1 59 degrees and its Hattack2 77 degrees away from the stand. walk 3.4 and run 8.5 degrees apart. Only taunt and fidget1 are new. MM9 adds die1, resurrect and backpedals."
+clips:
+  - clip: Hattack1
+    role: attack_melee
+    grade: A
+    motion: "right hand, drawn up behind the right shoulder in 0.25 s, over the shoulder and forward, down through the middle in front of the body, ends beside the right hip; left arm is thrown back, weight goes back and then forward, both feet stay planted; back in the stand at about 0.8 s, contact event 0.36 s"
+    use: "sword, axe or club chop, one hand"
+    fix: ""
+  - clip: Hattack2
+    role: attack_melee
+    grade: A
+    motion: "right hand crosses to the left hip while he crouches 0.19 m, then a backhand rises from low left across the front to high right and swings on behind him; both feet stay planted; full return, 1.2 s"
+    use: "rising backhand slash with a sword; second attack beside Hattack1"
+    fix: "the contact event at 0.295 s is early, the hand is still at his left hip; set contact at 0.35 to 0.40 s"
+  - clip: Rattack1
+    role: attack_ranged
+    grade: A
+    motion: "right hand, overarm throw: up behind the right shoulder, over it and forward, open in front of the chest at 0.39 s, follows through to the right hip; the same body motion as Hattack1; feet planted"
+    use: "throwing a bone, knife or small missile"
+    fix: ""
+  - clip: wince1
+    role: hit
+    grade: A
+    motion: "blow on the left shoulder: left arm flung back, trunk turns to his left, he folds forward and straightens slowly; feet planted; 1.5 s"
+    use: "strong hit reaction"
+    fix: "long for a hit, cut or speed up the second half where the game needs a short one"
+  - clip: wince2
+    role: hit
+    grade: A
+    motion: "head and trunk bent far back, then settles forward to the stand; feet planted; 1.14 s"
+    use: "blow to the head or chest"
+    fix: ""
+  - clip: Wattack1
+    role: attack_melee
+    grade: A
+    motion: "Hattack1 again at 1.0 s instead of 1.1 s, contact event 0.328 s"
+    use: "as Hattack1; take one of the two"
+    fix: ""
+  - clip: Wattack2
+    role: attack_melee
+    grade: A
+    motion: "identical to Hattack2, only the contact event differs (0.354 s, which fits the motion better)"
+    use: "as Hattack2; take one of the two"
+    fix: ""
+  - clip: walk
+    role: walking
+    grade: B
+    motion: "long low steps with bent knees, trunk a little forward, the forearms reach out in front in turn; stride 1.70 m in 1.33 s"
+    use: "stalking walk of a skeleton"
+    fix: "loop is open by about 8 degrees, blend the last frames to the first"
+  - clip: stand
+    role: standing
+    grade: B
+    motion: "left foot in front, knees bent, right forearm held forward, left hand at the waist; a small bob of the knees; 1.0 s, loops"
+    use: "ready pose with a weapon in the right hand"
+    fix: "short, slow it down or mix with fidgets"
+  - clip: fidget2
+    role: fidget
+    grade: A
+    motion: "right arm lifts out to the side to head height, is shaken once and comes down, left arm hangs out; 1.37 s"
+    use: "threat with a raised weapon"
+    fix: ""
+  - clip: taunt
+    role: taunt
+    grade: A
+    motion: "right hand pushed forward at chest height, chest turns to his left and the left arm swings out sideways and back; 1.7 s"
+    use: "challenge, sighting the party"
+    fix: ""
+  - clip: fidget1
+    role: fidget
+    grade: B
+    motion: "nearly the same as taunt, the arms a little lower and calmer; 1.7 s"
+    use: "as taunt; do not use both on one creature"
+    fix: ""
+  - clip: search
+    role: fidget
+    grade: A
+    motion: "turns head and trunk far to his right, then to his left with the arms lowered, returns; feet planted; 3.4 s"
+    use: "looking around"
+    fix: ""
+  - clip: aware
+    role: fidget
+    grade: B
+    motion: "arms drop and swing back, knees dip, comes back up; 1.0 s"
+    use: "short start or wake-up twitch"
+    fix: ""
+  - clip: run
+    role: run
+    grade: C
+    motion: "long bounding run with the trunk upright; few and uneven keys, the feet jump up to half a metre in one 30 fps frame and then hold"
+    use: "none before a repair; use a run from another rig"
+    fix: "loop is open by about 50 degrees, legs turn up to 86 degrees between two keys, feet 6 cm below the floor; the measured stride 1.41 m is not usable"
+seen: "all clips at 35 degrees with 8 frames, fidgets again with 12; attacks, hits, walk and run at 0 and 90 degrees with 12 frames, walk and run at 90 degrees with 20; MM9 twin at 90 degrees"

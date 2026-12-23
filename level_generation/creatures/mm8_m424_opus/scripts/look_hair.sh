@@ -1,0 +1,2 @@
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m424_opus; F=${1:-high}; H=""; [[ $F == high ]] && H="hide=HairPlain"
+echo "shots.py $P/work/$F.blend $P/review/${F}_head.png views=front,tq,left,btq size=.46 at=0,-.02,1.60 res=800 $H + $P/work/$F.blend $P/review/${F}_head2.png views=back,btqr,tqr,top size=.46 at=0,-.02,1.60 res=800 $H + $P/work/$F.blend $P/review/${F}_face.png views=front,tq,left,low size=.24 at=0,-.06,1.63 res=800 $H"
