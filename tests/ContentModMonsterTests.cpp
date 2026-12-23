@@ -89,7 +89,7 @@ std::string actorsYaml(const std::vector<std::string> &descriptors)
             "  z_offset: 64\n"
             "  yaw_offset: -1.570796327\n"
             "  animation:\n"
-            "    run: Walking\n"
+            "    run: Walking\n    stride_length: 1\n"
             "  clips:\n"
             "    standing: Standing\n"
             "    walking: Walking\n"
@@ -317,6 +317,41 @@ TEST_CASE("content mod monster outside the mod's monsters range is refused")
     CHECK_MESSAGE(textContains(unboundProblems, "monster 20004 'Pit Wisp C' has no model"), unboundProblems);
     CHECK_MESSAGE(textContains(unboundProblems, "the missile 'Plasma' is no token of monster_projectiles.txt"),
         unboundProblems);
+}
+
+TEST_CASE("content mod monster model that would fail its map's load is refused before play")
+{
+    const auto problemsWith = [](const std::string &stats, const std::string &models)
+    {
+        OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+        MonsterModFixture fixture;
+        fixture.set("tables/monster_stats.yml", stats);
+        fixture.set("models/actors.yml", models);
+        return preflightProblems(assetFileSystem, fixture.mount(assetFileSystem));
+    };
+    const auto replaced = [](std::string text, const std::string &from, const std::string &to)
+    {
+        const size_t at = text.find(from);
+        REQUIRE(at != std::string::npos);
+        return text.replace(at, from.size(), to);
+    };
+    const std::string models = actorsYaml(Family);
+
+    // Pit Wisp A casts, and its model names no cast clip.
+    const std::string caster =
+        replaced(familyStats(), "attack1_type: Fire", "spell1_chance: 20, spell1: \"Fire Bolt,N,3\", attack1_type: Fire");
+    const std::string noCast = problemsWith(caster, models);
+    CHECK_MESSAGE(textContains(noCast, "Pit Wisp A: the monster casts a spell, so animation needs a cast clip"), noCast);
+    const std::string withCast = problemsWith(caster, replaced(models, "run: Walking", "run: Walking\n    cast: Attack"));
+    CHECK_MESSAGE(withCast.empty(), withCast);
+
+    const std::string event = problemsWith(familyStats(),
+        replaced(models, "run: Walking", "run: Walking\n    events: {cast: {impact: 0.2}}"));
+    CHECK_MESSAGE(textContains(event, "cast has an event but no clip"), event);
+
+    const std::string reference = problemsWith(familyStats(),
+        replaced(models, "scale: 100", "scale: 100\n  scale_reference: Goblin A"));
+    CHECK_MESSAGE(textContains(reference, "Pit Wisp A: scale_reference sizes a model"), reference);
 }
 
 TEST_CASE("content mod relation row gives the mod's monsters their faction and stance")

@@ -1,0 +1,93 @@
+# What a content mod's boss fight and quest need of Lua API 1.2 (docs/modding/LUA.md), with fixtures/content_monster: a
+# topic whose title its predicate gives with the quest's gold in it, observers that filter on the map's file name (the
+# map's shown name is The Wisp Pit), a monster's hit points in the damage hook (a Pit Flame yields at a tenth of its
+# health), evt.GetMapActorHp, SetMapActorHp and ReviveMapActor, and self:leave() of a behaviour, which hides its monster
+# at once, indoors and outdoors, with no event run after it.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_boss.yml --scenario-no-color
+id: mods.content_boss
+title: "Content mods: a boss that yields, heals, returns and leaves, a priced topic and maps by their file name"
+world: mm7
+mode: faithful
+tags: [mods, actors, combat, events]
+mods:
+  fixture: fixtures/content_monster
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+      party:
+        members:
+          - {name: Amber, class: Sorcerer, level: 30, might: 10, endurance: 100, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+
+  # The topic's title from its predicate; the one that gives none keeps its own.
+  - lua_event: {source: "evt.SpeakNPC(7191)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "Pay the ransom (400 gold)"}}
+  - assert: {dialog: {active: true, action_label_present: "Ask about the pit"}}
+  - select_topic: {match_label: "Pay the ransom (400 gold)"}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:price", value: 400}}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:asked", value: 1}}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+
+  # Outdoors: the Pit Blaze's behaviour leaves after two seconds.
+  - spawn_actor: {monster_id: 20103, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: last, hidden: false}}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: last, hidden: true}}
+
+  # Into the pit by a map move: the observers name it by its file.
+  - lua_event: {source: "evt.MoveToMap(3800, 6500, 1, 0, 0, 0, 0, 0, \"fc_pit.blv\")"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: fc_pit.blv}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:entered", value: 1}}
+  # The pit's monsters were shown as a group (a revealed ambush): one that leaves stays away all the same.
+  - lua_event: {source: "evt.SetMonGroupBit(0, 0x10000, false)"}
+  - spawn_actor: {monster_id: 20103, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: last, hidden: false}}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: last, hidden: true}}
+
+  # Hit points; then dead, back at full health with its behaviour, and dead again.
+  - execute_event: {id: 10}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:health", value: 1}}
+  - damage_actor: {actor_index: 0, amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: 0, hp: 0}}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:killed", value: 1}}
+  - execute_event: {id: 11}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:revived", value: 1}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_visible: {actor_index: 0, hp: 40, hidden: false}}
+  - execute_event: {id: 3}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:woken", value: 1}}
+
+  # Moved by a script, hidden with its whole group and killed: it rises at its new home, in sight, and stays so.
+  - lua_event:
+      source: |
+        assert(evt.SetMapActorPosition(0, 3849, 6000, 1))
+        evt.SetMonGroupBit(0, 0x10000, true)
+        evt.KillMapActor(0)
+  - advance_runtime: {seconds: 2}
+  - execute_event: {id: 11}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 3}
+  - assert: {actor_visible: {actor_index: 0, hp: 40, hidden: false}}
+  - lua_event:
+      source: |
+        local x, y = evt.GetMapActorPosition(0)
+        assert(math.abs(x - 3849) < 200 and math.abs(y - 6000) < 200, "it rose at " .. x .. ", " .. y)
+
+  # A blow of the party's on a Pit Flame that would kill it leaves it a tenth of its health.
+  - spawn_actor: {monster_id: 20102, near_party: true}
+  - cast_spell: {member_index: 0, spell_id: 18, skill: 60, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 2}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:yielded", value: 1}}
+
+  - lua_event: {source: "evt.MoveToMap(0, 0, 0, 0, 0, 0, 0, 0, \"out02.odm\")"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:left", value: 1}}

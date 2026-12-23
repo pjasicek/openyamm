@@ -2721,7 +2721,8 @@ bool GameDataLoader::checkContentModActorModels(const Engine::AssetFileSystem &a
         {
             std::string bindingError;
 
-            if (manifest.binds(descriptor) && !manifest.checkBindingFiles(descriptor, bindingError))
+            if (manifest.binds(descriptor)
+                && !manifest.checkBindingFiles(descriptor, m_monsterTable, bindingError))
             {
                 problems.push_back(binding.modelsPath + ": " + descriptor + ": " + bindingError);
             }

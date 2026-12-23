@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game/maps/ActorModelBindingCheck.h"
+
 #include <yaml-cpp/yaml.h>
 
 #include <array>
@@ -24,6 +26,9 @@ class MonsterTable;
 class SpriteFrameTable;
 struct ActorAttackTiming;
 struct ActorClipChoices;
+
+// What the binding rules ask of the monster a descriptor names (its monster_data.txt picture).
+ActorModelMonster actorModelMonster(const MonsterTable &monsters, const std::string &descriptor);
 
 // Actor model bindings (worlds/<world>/models/actors.yml, and a layer's engine/layers/<id>/actors.yml, bound as a
 // world's that is never the active one, and a content mod's actor_models file, ModBindings): the monster descriptors
@@ -109,8 +114,9 @@ public:
     // The files of one binding as a content mod's preflight checks them (before any map's load, which quits on a
     // broken binding: WorldFxSystem::buildActorModelBinding stays the whole build): its model and each attachment's
     // load with their textures, its skins are variants of them, and each clip it names (clips, script_clips,
-    // animation run, cast and sprint) is a clip of its model.
-    bool checkBindingFiles(const std::string &descriptor, std::string &error) const;
+    // animation run, cast and sprint) is a clip of its model, and its roles and events have the clips its monster
+    // needs (actorModelRoleProblem).
+    bool checkBindingFiles(const std::string &descriptor, const MonsterTable &monsters, std::string &error) const;
     // Reads the existing manifests among paths, then activePath (empty for none), whose bindings replace theirs, then
     // each mod's files (whose every file must exist).
     bool load(const Engine::AssetFileSystem &assets, const std::vector<std::string> &paths,

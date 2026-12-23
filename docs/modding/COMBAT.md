@@ -143,16 +143,30 @@ everything. An absent optional field reads as `nil`. Member slots and actor indi
 
 | Filterable fields | Meaning |
 |---|---|
-| `map`, `sourceKind`, `targetKind` | Map filename with extension and roles `member` or `monster` |
+| `map`, `sourceKind`, `targetKind` | Map file name with extension (`out09.odm`, not the name the game shows) and roles `member` or `monster` |
 | `sourceMember`, `targetMember` | Only the member side has a party slot |
 | `sourceActor`, `targetActor`, `sourceMonster`, `targetMonster` | Only the monster side has a map-local actor index and a monster type ID |
 | `attack`, `damageType`, `critical` | `melee`, `ranged` or `spell`, primary `const.Damage` number (including Arcane 13), critical boolean when known |
 | `spellId`, `weaponItemId` | Original cast or striking weapon ID, when applicable and known |
 
-`originalAmount` and `amount` are read-only input and running result. A `damage_applied` snapshot adds
-`hpBefore`, `hpAfter`, `hpLost` (nonnegative decrease) and `killed`. HP loss can be zero. The observer
+`originalAmount` and `amount` are read-only input and running result. `hpBefore` and `maxHp` are the target's hit points
+before the hit and its maximum (feature `combat: 2` and `api: "1.2"`; a member's maximum counts the health an aura
+reserves). A `damage_applied` snapshot adds
+`hpAfter`, `hpLost` (nonnegative decrease) and `killed`. HP loss can be zero. The observer
 uses recorded facts after resolution. Equipment queries see current gear. Never save an actor index as
 a permanent identity.
+
+With `api: "1.2"` and `combat: 2`, this boss yields at a tenth of its health instead of dying. Shields and exposure come after the modifier, so leave
+some room when the monster has them.
+
+```lua
+mod.modify("damage", {targetMonster = 20102}, function(hit)
+    local least = hit.maxHp // 10
+    if hit.hpBefore - hit.amount < least then
+        return math.max(0, hit.hpBefore - least)
+    end
+end)
+```
 
 ### Cost and failure handling
 

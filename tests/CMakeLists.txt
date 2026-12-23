@@ -74,6 +74,7 @@ add_executable(openyamm_unit_tests
     CharacterSheetRegressionTests.cpp
     CombatActorHealthBarPolicyTests.cpp
     ActorBehaviorRuntimeTests.cpp
+    ActorModelBindingCheckTests.cpp
     StandardRulesGoldenTests.cpp
     StockGameRegressionTests.cpp
     RulesSeamTests.cpp

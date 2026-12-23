@@ -4883,7 +4883,7 @@ int LuaSessionRegistryKey = 0;
 void gameplayFields(const ModGameplayEvent &hit, const std::string &map, int amount,
     const auto &number, const auto &text, const auto &boolean)
 {
-    text("map", map.c_str());
+    text("map", toLowerCopy(map).c_str());
     if (hit.hook == ModHook::EventCompleted)
     {
         number("event", hit.event);
@@ -4924,9 +4924,10 @@ void gameplayFields(const ModGameplayEvent &hit, const std::string &map, int amo
         {
             boolean("critical", *hit.critical);
         }
+        number("hpBefore", hit.hpBefore);
+        number("maxHp", hit.maxHp);
         if (hit.hook == ModHook::DamageApplied)
         {
-            number("hpBefore", hit.hpBefore);
             number("hpAfter", hit.hpAfter);
             number("hpLost", std::max<int64_t>(0, int64_t(hit.hpBefore) - hit.hpAfter));
             boolean("killed", hit.killed);
@@ -6261,7 +6262,7 @@ int luaAddMonsterLoot(lua_State *pLuaState)
     return 1;
 }
 
-// evt.ReviveMapActor(actorIndex): the dead actor stands again at its placement (ISceneEventContext::reviveMapActor).
+// evt.ReviveMapActor(actorIndex): the dead actor stands again at its home (ISceneEventContext::reviveMapActor).
 // Returns whether it did.
 int luaReviveMapActor(lua_State *pLuaState)
 {
@@ -6656,6 +6657,15 @@ int luaGetCurrentMapName(lua_State *pLuaState)
     const ISceneEventContext *pSceneEventContext = readonlySceneEventContext(pExecutionContext);
     const IGameplayWorldRuntime *pWorldRuntime = dynamic_cast<const IGameplayWorldRuntime *>(pSceneEventContext);
     lua_pushstring(pLuaState, pWorldRuntime != nullptr ? pWorldRuntime->mapName().c_str() : "");
+    return 1;
+}
+
+// evt.GetCurrentMapFile() -> the map's file name (out09.odm): what a content mod's evt.GetCurrentMapName gives, whose
+// game function gives the name map_stats shows.
+int luaGetCurrentMapFile(lua_State *pLuaState)
+{
+    const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
+    lua_pushstring(pLuaState, pRuntimeState != nullptr ? toLowerCopy(pRuntimeState->mapFileName).c_str() : "");
     return 1;
 }
 
@@ -7556,7 +7566,7 @@ int luaGetHookContext(lua_State *pLuaState)
     {
         const ModGameplayEvent &hit = pContext->gameplay;
         const bool damage = hit.hook == ModHook::Damage || hit.hook == ModHook::DamageApplied;
-        lua_createtable(pLuaState, 0, damage ? 18 : 5);
+        lua_createtable(pLuaState, 0, damage ? 19 : 5);
         const auto number = [pLuaState](const char *pName, int64_t value)
         {
             lua_pushinteger(pLuaState, value);
@@ -11079,6 +11089,20 @@ int luaRulesetInfo(lua_State *pLuaState)
     return 1;
 }
 
+// evt.QuestGold(base): a quest reward of `base` gold as the party's rules pay it: with the bonus the game adds by
+// itself to a picked topic that pays both gold and experience (payQuestGoldBonus).
+int luaQuestGold(lua_State *pLuaState)
+{
+    constexpr lua_Integer MaxBase = 10000000;
+    const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
+    const Party *pParty = readableParty(pLuaState);
+    const lua_Integer base = luaL_checkinteger(pLuaState, 1);
+    luaL_argcheck(pLuaState, base >= 0 && base <= MaxBase, 1, "gold from 0 to 10000000");
+    lua_pushinteger(pLuaState, base + gameRulesFor(pParty).experience.questGoldBonus(
+        int(base), pRuntimeState != nullptr ? pRuntimeState->activeHistoryContinentId : 0));
+    return 1;
+}
+
 // evt.ArenaMonster(wave): the monster family the rules' Endless Arena brings in this wave, or 0.
 int luaArenaMonster(lua_State *pLuaState)
 {
@@ -12492,6 +12516,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "IsMapActorWithinPartyDistance", luaIsMapActorWithinPartyDistance);
     registerLuaFunction(pLuaState, "GetCurrentScreen", luaGetCurrentScreen);
     registerLuaFunction(pLuaState, "GetCurrentMapName", luaGetCurrentMapName);
+    registerLuaFunction(pLuaState, "GetCurrentMapFile", luaGetCurrentMapFile);
     registerLuaFunction(pLuaState, "GetCurrentContinent", luaGetCurrentContinent);
     registerLuaFunction(pLuaState, "SaveCurrentLocation", luaSaveCurrentLocation);
     registerLuaFunction(pLuaState, "HasSavedLocation", luaHasSavedLocation);
@@ -12624,6 +12649,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "StatusText", luaStatusText);
     registerLuaFunction(pLuaState, "SetUnscaledExperience", luaSetUnscaledExperience);
     registerLuaFunction(pLuaState, "RulesetInfo", luaRulesetInfo);
+    registerLuaFunction(pLuaState, "QuestGold", luaQuestGold);
     registerLuaFunction(pLuaState, "CountItems", luaCountItems);
     registerLuaFunction(pLuaState, "ArenaMonster", luaArenaMonster);
     registerLuaFunction(pLuaState, "RulesTopic", luaRulesTopic);
@@ -13042,7 +13068,8 @@ bool invokeLuaHandler(
     int handlerReference,
     LuaExecutionContext &executionContext,
     std::optional<uint8_t> continueStep = std::nullopt,
-    std::optional<bool> *pBooleanResult = nullptr)
+    std::optional<bool> *pBooleanResult = nullptr,
+    std::string *pTextResult = nullptr)
 {
     if (eventRuntime.m_luaSessionCache == nullptr)
     {
@@ -13111,7 +13138,7 @@ bool invokeLuaHandler(
     {
         session.lua.setInstructionBudget(20000);
     }
-    const bool ok = session.lua.call(continueStep ? 1 : 0, pBooleanResult != nullptr ? 1 : 0, errorMessage);
+    const bool ok = session.lua.call(continueStep ? 1 : 0, pBooleanResult != nullptr ? 2 : 0, errorMessage);
     if (gameplayCallback)
     {
         session.lua.setInstructionBudget(Engine::LuaStateOwner::EventInstructionBudget);
@@ -13162,8 +13189,14 @@ bool invokeLuaHandler(
 
     if (pBooleanResult != nullptr)
     {
-        *pBooleanResult = lua_toboolean(pLuaState, -1) != 0;
-        lua_pop(pLuaState, 1);
+        *pBooleanResult = lua_toboolean(pLuaState, -2) != 0;
+
+        if (pTextResult != nullptr && lua_type(pLuaState, -1) == LUA_TSTRING)
+        {
+            *pTextResult = lua_tostring(pLuaState, -1);
+        }
+
+        lua_pop(pLuaState, 2);
     }
 
     return true;
@@ -14052,12 +14085,59 @@ bool EventRuntime::executeNpcTopicEventById(
     return false;
 }
 
+void orderActorHidden(EventRuntimeState &state, uint32_t actorId, uint32_t groupId,
+    const std::vector<uint32_t> &groupActorIds, bool hidden)
+{
+    using Masks = std::unordered_map<uint32_t, uint32_t>;
+    const uint32_t invisible = static_cast<uint32_t>(EvtActorAttribute::Invisible);
+    const auto drop = [invisible](Masks &masks, uint32_t id)
+    {
+        if (const Masks::iterator mask = masks.find(id); mask != masks.end())
+        {
+            mask->second &= ~invisible;
+
+            if (mask->second == 0)
+            {
+                masks.erase(mask);
+            }
+        }
+    };
+    Masks &groupOpposite = hidden ? state.actorGroupClearMasks : state.actorGroupSetMasks;
+    Masks &opposite = hidden ? state.actorClearMasks : state.actorSetMasks;
+    Masks &same = hidden ? state.actorSetMasks : state.actorClearMasks;
+
+    if (const Masks::const_iterator mask = groupOpposite.find(groupId);
+        mask != groupOpposite.end() && (mask->second & invisible) != 0)
+    {
+        for (const uint32_t other : groupActorIds)
+        {
+            if (other != actorId)
+            {
+                opposite[other] |= invisible;
+                drop(same, other);
+            }
+        }
+
+        drop(groupOpposite, groupId);
+    }
+
+    drop(opposite, actorId);
+
+    // A hidden actor stays hidden by an order of its own. One shown again needs none: the map may hide it anew when it
+    // is filled again.
+    if (hidden)
+    {
+        same[actorId] |= invisible;
+    }
+}
+
 bool EventRuntime::canShowTopic(
     const std::optional<ScriptedEventProgram> &globalProgram,
     uint16_t topicId,
     const EventRuntimeState &runtimeState,
     const Party *pParty,
-    const ISceneEventContext *pSceneEventContext
+    const ISceneEventContext *pSceneEventContext,
+    std::string *pTitle
 ) const
 {
     if (topicId == 0 || !globalProgram)
@@ -14089,10 +14169,19 @@ bool EventRuntime::canShowTopic(
     executionContext.pReadonlySceneEventContext = pSceneEventContext;
     executionContext.readonly = true;
     std::optional<bool> visible = std::nullopt;
+    std::string title;
 
-    if (!invokeLuaHandler(*this, iterator->second, executionContext, std::nullopt, &visible))
+    if (!invokeLuaHandler(*this, iterator->second, executionContext, std::nullopt, &visible, &title))
     {
         return false;
+    }
+
+    if (pTitle != nullptr)
+    {
+        // A dialogue line is one line.
+        std::replace_if(title.begin(), title.end(),
+            [](char character) { return uint8_t(character) < 0x20 || character == 0x7f; }, ' ');
+        *pTitle = title.find_first_not_of(' ') != std::string::npos ? std::move(title) : std::string();
     }
 
     return visible.value_or(true);

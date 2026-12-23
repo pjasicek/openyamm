@@ -970,14 +970,18 @@ bool WorldFxSystem::buildActorModelBinding(const std::string &descriptor, std::s
         }
         // Wimps never fight back, so they may omit the attack clips and hold the standing pose instead.
         const MonsterTable::MonsterStatsEntry *pStats = m_pActorModelMonsters->findStatsByPictureName(descriptor);
-        const bool wimp = pStats != nullptr && pStats->aiType == MonsterTable::MonsterAiType::Wimp;
-        std::array<bool, 2> attackClipOmitted = {};
+        const ActorModelMonster monster = actorModelMonster(*m_pActorModelMonsters, descriptor);
+        // Before the clips below are read: an event's clip and a spellcaster's cast clip are there from here on.
+        if (const std::string problem = actorModelRoleProblem(entry, monster); !problem.empty())
+        {
+            error = "actor model binding of " + descriptor + ": " + problem;
+            return false;
+        }
         for (size_t i = 0; i < StateNames.size(); ++i)
         {
             const bool attack = i == 2 || i == 3;
-            if (attack && wimp && !entry["clips"][StateNames[i]])
+            if (attack && monster.wimp && !entry["clips"][StateNames[i]])
             {
-                attackClipOmitted[i - 2] = true;
                 binding.clips[i] = binding.clips[0];
                 continue;
             }
@@ -1065,6 +1069,10 @@ bool WorldFxSystem::buildActorModelBinding(const std::string &descriptor, std::s
                         throw std::runtime_error("actor look node not found: " + nodeName.as<std::string>());
                     }
                     binding.lookNodes.push_back(*node);
+                }
+                if (binding.lookNodes.empty())
+                {
+                    throw std::runtime_error("actor look needs nodes: " + descriptor);
                 }
                 constexpr float Degrees = std::numbers::pi_v<float> / 180.0f;
                 // Head pivot height above the feet in model units, from the rest pose (glTF +Y up).
@@ -1269,12 +1277,6 @@ bool WorldFxSystem::buildActorModelBinding(const std::string &descriptor, std::s
                     continue;
                 }
                 const size_t roleIndex = size_t(roleIterator - EventRoles.begin());
-                if ((roleIndex < 2 && attackClipOmitted[roleIndex])
-                    || (roleIndex == 2 && binding.castClip == UINT32_MAX))
-                {
-                    throw std::runtime_error("actor animation event on an omitted clip: " + descriptor + " "
-                        + role);
-                }
                 const uint32_t clip = roleIndex == 2 ? binding.castClip : binding.clips[2 + roleIndex];
                 ActorModelBinding::ActionEvent &actionEvent = binding.actionEvents[roleIndex];
                 // Unmarked (no impact): the clip runs on the action clock; the event may still name sockets.
@@ -1373,11 +1375,6 @@ bool WorldFxSystem::buildActorModelBinding(const std::string &descriptor, std::s
                     }
                 }
             }
-        }
-        // A spellcaster names its cast clip; it may name its attack clip to cast with the attack gesture.
-        if (pStats != nullptr && (pStats->hasSpell1 || pStats->hasSpell2) && binding.castClip == UINT32_MAX)
-        {
-            throw std::runtime_error("spellcasting actor model requires a cast clip: " + descriptor);
         }
         // The standing pose's top, in model units above the feet: anchors health bars and quest markers.
         Engine::ModelPose standing;

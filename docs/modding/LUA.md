@@ -34,8 +34,12 @@ and results across 1.x. New capabilities get their own feature or a higher revis
 | `map_objects` | On a map **your mod adds**, use `evt.SetMonsterBit(actor, MonsterBits.Invisible, true)` or `evt.SetChestBit(chest, ChestFlag.Trapped, false)` in that map's script or a file bound to it. Indices start at zero. Pass one flag. The other flags are `MonsterBits.Hostile`, `ChestFlag.ItemsPlaced` and `ChestFlag.Opened`. |
 | `map_objects` 2 | On a map **your mod adds**, call `evt.DamageMonstersInBox(group, minX, minY, minZ, maxX, maxY, maxZ, damage)` once at impact. It returns how many actors lost HP. |
 | `map_objects` 3 | `evt.GetMapActorPosition(actor)` returns `x, y, z` of its feet, or nil without such an actor. `evt.IsMapActorHostile(actor)` asks. On a map **your mod adds**, `evt.SetMapActorPosition(actor, x, y, z)` moves it there and makes the point its home. Give a point on the floor. |
+| `map_objects` 4 | `evt.GetMapActorHp(actor)` returns `hp, maxHp` (0 for a dead one), or nil without such an actor. On a map **your mod adds**, `evt.SetMapActorHp(actor, hp)` heals or weakens a living one, within 1 and its maximum, and `evt.ReviveMapActor(actor)` makes a dead one stand at its home again with full hit points. Both run in that map's script or a file bound to it, not in a global script or an observer of `damage_applied`. |
 | `behaviors` | On a map **your mod adds**, `evt.SetActorBehavior(actor, "<mod>/<name>")` gives one placed monster a [behaviour of your mod](MONSTERS.md#behaviours-the-mods-own-actor-scripts) and `evt.TriggerActor(actor, message)` sends it a message. |
 | `party` | `evt.PartyMemberKnowsSpell(slot, spell)`, `evt.RulesetInfo()` (use `id` and `soloRun`), `evt.QuestCompleteFeedback()` (sound and sparkle only) and `evt.FaceAnimation(FaceAnimation.ShakeHeadNo)` for the members `evt.ForPlayer` selects. |
+| `party` 3 | `evt.QuestGold(base)` returns a quest's gold as the party's rules pay it: `base` under standard. MAW adds `base * L / 100 + 250 * L`, where L is the levels the party gained on other continents (0 in a new game). |
+| `npc_dialogue` 2 | A `RegisterCanShowTopic` predicate may return the topic's title as a second result ([below](#a-topic-whose-title-changes)). |
+| `observers` 4 | `map` in every payload, and `evt.GetCurrentMapName()`, is the map's file name in lower case (`out09.odm`). Up to v3.29 `evt.GetCurrentMapName()` and `map_enter`, `map_leave`, `monster_killed`, `dialogue_topic` and `time_of_day` gave the name the game shows (`Evenmorn Island`): change a script that compares with that name. A `map` filter that is no file name never matches; `oymap mod check` refuses it and the game's log names it. |
 | `summons` | `local placed, actors = evt.SummonMonstersById{monster=1, x=8700, y=-3176, z=32, count=2}` uses a monster row (1–32767). Each monster requested uses one of the handler's 64 queued effects. Check `placed` before using `actors[1]`, a zero-based map actor index. |
 
 For a trap, `evt.DamageMonstersInBox(7, 100, 200, -8, 700, 500, 48, 80)` deals 80 physical damage before
@@ -43,6 +47,21 @@ shields to living, shown members of group 7 whose feet lie within those inclusiv
 only group 0. A wall inside the box gives no protection, so fit it to the hazard. Use integer coordinates
 and damage of 1–65535. This environmental hit gives no party kill credit and leaves the party untouched.
 Call it from an ordinary map event outside hooks. One call counts once toward the handler's queue limit.
+
+The actor functions take the **zero-based index of an actor on the map**, the same number in every one of them:
+the place of a placed monster in the map's actor list, an entry of the list `evt.SummonMonstersById` returns, or the
+`actor` of a `monster_killed` payload and the `targetActor` of a hit. An NPC is named by its `npcs` number instead, and
+these functions do not take that number. In a Map Studio project, `actor_index` in the built `<map>.scene.yml` is the
+index of each placed monster.
+
+To heal a boss at a threshold, let its [behaviour](MONSTERS.md#behaviours-the-mods-own-actor-scripts) call
+`self:runEvent(event)` in `onHealthBelow`, and call `evt.SetMapActorHp` in that event of the map's script.
+
+`evt.ReviveMapActor` takes a dead monster only. It also shows one that an order hid, and starts its behaviour afresh
+(`onStart`). Killing it again pays its experience again, and its loot, `monster_drops` included, falls again (indoors
+not after the party searched its corpse): give a unique item by an event instead. Count revivals in a `mod.mapSet`
+variable. A summoned monster stands up where it fell indoors, and where it was summoned outdoors. To bring back a
+living monster that left or was hidden, call `evt.SetMonsterBit(actor, MonsterBits.Invisible, false)`.
 
 For a summon, `count` is a positive integer (default 1). The position defaults to the origin and
 `radius` to 256. Set `nearActor` to place beside an actor instead. Use `peaceful=true` to prevent
@@ -142,7 +161,7 @@ Example: `scripts/evenmorn.lua` of [Bloodmoon Isle](../../examples/mods/bloodmoo
 
 ## Combat, event extensions and player options
 
-- [Equipment and combat](COMBAT.md) covers `combat: 1`, `equipment: 1` and `observers: 3`.
+- [Equipment and combat](COMBAT.md) covers `combat: 2`, `equipment: 1` and `observers: 3`.
   Use `mod.modify("damage", filter, handler)` for a number and `mod.on` to react after an event.
 - [Player options and endings](OPTIONS_AND_ENDINGS.md) covers `mod.setting` (`settings: 1`) and
   `mod.ending` (`endings: 1`), including save behavior and asset paths.
@@ -188,7 +207,9 @@ given; `{T}` a list, `{a: T, b?: T}` a table with those fields, `A|B` either. Ty
   The game and Studio also check literal NPC numbers against the mod's ranges. With dependencies,
   Studio warns about unresolved ownership and the game checks the required mods' ranges.
   It also checks literal names against `mod.yml` (`mod.item("x")`, `mod.qbit`, `mod.npc`, `mod.ref`, `mod.setting`,
-  `mod.ending`), the fields of an observer's filter, and that `api` is `"1.1"` for the functions newer than v3.28. It
+  `mod.ending`), the fields of an observer's filter, that a filter's `map` is a file name, and that `api` is at least the version each function came with (`"1.1"` for
+  those newer than v3.28, `"1.2"` for those newer than v3.29; in a script that asks `mod.supports` this is a warning).
+  It does not notice a newer payload field (`hit.maxHp`) or a topic title: declare their features. It
   cannot know a name built in play, or a set's name: play every handler once and read the log.
   It knows the kind of a literal (a number, a string, `true`/`false`, `nil`, a table constructor, a `function ...
   end`); any other expression (a variable, `mod.qbit("seal")`, `a + 1`) fits every type and is checked only in play.
@@ -259,6 +280,22 @@ end)
 
 The example mod does this with Wren in Vela's Hut
 (`examples/mods/bloodmoon_isle/mods/bloodmoon_isle/scripts/wren.lua`).
+
+### A topic whose title changes
+
+With the feature `npc_dialogue: 2` the predicate may return a title after its `true`, already translated. Without a
+second result, or with an empty one, the topic keeps the title of its `npc_topics` row.
+
+```lua
+RegisterCanShowTopic(Ransom, function()
+    return true, tr("Pay the ransom ({gold} gold)", {gold = evt.QuestGold(400)})
+end)
+```
+
+`evt.QuestGold` (feature `party: 3`) is for a price like this one, and for a reward the game does not raise by itself.
+It raises only what a topic or choice the player picks pays in gold and experience together: give the plain amount
+there, or the bonus is paid twice. A map event (a chest, an altar), an observer, a typed answer (`evt.AskQuestion`) and
+gold without experience get no bonus: give `evt.QuestGold(amount)` there.
 
 ## Testing
 

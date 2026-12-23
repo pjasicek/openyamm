@@ -63,6 +63,7 @@ prints it in full.
   `load`, from feature `observers` revision 2; `EventRuntimeState::mapEnterCause`, set by
   `GameApplication::mapEnterCause` before the load events), `map_leave` `{map}`, `monster_killed`
   `{map, monster, actor, group, byParty}`, `dialogue_topic` `{map, topic}`, `time_of_day` `{map, hour, minute}`.
+  `map` is the map's file name in lower case (from feature `observers` revision 4; before, the shown name).
   A filter field must equal the payload field. Observers run after the game's handlers: the global scripts' first,
   then the map's. Within each, they run in enabled order and then in registration order. Not built:
   `item_picked` (no event hook at the pickup), and the NPC in `dialogue_topic`.
@@ -71,13 +72,15 @@ prints it in full.
 - **Text.** `tr()`, every `text` argument (`evt.StatusText`, `SimpleMessage`, `SetMessage`, answers) and event
   titles and hints of the mod's events go through the mod's own catalogue (`localizeOwned`), never the game's.
   `oymap mod pot <mod folder> --assets assets_dev` extracts those literals.
-- [Combat and equipment](../modding/COMBAT.md) documents `combat` 1, `equipment` 1 and `observers` 3
+- [Combat and equipment](../modding/COMBAT.md) documents `combat` 2, `equipment` 1 and `observers` 3
   (damage applied, equipment changes, casts and completed events).
   [Options and endings](../modding/OPTIONS_AND_ENDINGS.md) documents `settings` 1 and `endings` 1.
 - **Feature revisions**: `mod.supports("observers"[, revision])` (2: `map_enter`'s cause), `aliases` 1,
-  `questions` 1, `player_bits` 1, `followers` 1 `arcomage` 1, `npc_dialogue` 1, `map_timers` 1,
-  `map_objects` 3 (2: group damage in a box; 3: an actor's position and hostility), `summons` 1,
-  `party` 2 (2: `evt.ShareGift`) and `behaviors` 1. Keep existing stable forms callable throughout 1.x.
+  `questions` 1, `player_bits` 1, `followers` 1 `arcomage` 1, `npc_dialogue` 2 (2: a topic's title from its
+  predicate), `map_timers` 1, `map_objects` 4 (2: group damage in a box; 3: an actor's position and hostility; 4: its
+  hit points and revival), `summons` 1, `party` 3 (2: `evt.ShareGift`; 3: `evt.QuestGold`), `combat` 2 (2: hit points
+  in a hit), `observers` 4 (4: `map` is the file name) and
+  `behaviors` 1. Keep existing stable forms callable throughout 1.x.
   Add a feature or raise its revision for additions a mod can depend on. See the
   [examples](../modding/LUA.md#stock-event-functions-in-a-mod).
 - **Typed questions** (`questions` 1, package DF): `evt.AskQuestion(event, wrongStep, 0, rightStep, question,
@@ -161,7 +164,7 @@ RegisterCanShowTopic(topic: integer, predicate: function)
 *register, global scripts, stable.* Whether a topic of the mod's npc_topics range shows. The predicate only reads (query calls): an action, a message or a dice draw in it is an error, which hides the topic.
 
 - `topic`: a number of the mod's npc_topics range
-- `predicate`: called with no arguments; a true result shows the topic
+- `predicate`: called with no arguments; a true result shows the topic, and a string as a second result is its title this time, already translated (npc_dialogue 2)
 
 ```lua
 SetMapMetadata(metadata: {onLoad?: {integer}, onLeave?: {integer}, openedChestIds?: table, timers?: {table}, contextActions?: table, levitateTrapEvents?: {integer}})
@@ -186,7 +189,7 @@ mod.replaceEvent(event: integer, title: string?, handler: function, hint?: strin
 mod.modify(event: string, filter: table, handler: function)
 ```
 
-*register, stable-ish.* combat 1. Modify damage after resistance, before final absorption. A query-only handler receives a hit and returns one integer from 0 to 10000000 or nil. Zero stops the chain. Global then map handlers run in enabled order. See docs/modding/COMBAT.md for fields and coverage.
+*register, stable-ish.* combat 1 (2: hpBefore and maxHp of the target). Modify damage after resistance, before final absorption. A query-only handler receives a hit and returns one integer from 0 to 10000000 or nil. Zero stops the chain. Global then map handlers run in enabled order. See docs/modding/COMBAT.md for fields and coverage.
 
 - `event`: damage
 - `filter`: exact matches on hit identity fields
@@ -195,7 +198,7 @@ mod.modify(event: string, filter: table, handler: function)
 mod.on(event: string, filter: table, handler: function)
 ```
 
-*register, stable.* An observer. Also accepts equipment_changed, spell_cast, event_completed and damage_applied (observers 3, docs/modding/COMBAT.md). filter: a table whose every field must equal the payload's ({} for all); time_of_day takes {hour = 0-23[, minute = 0-59]}. Observers run after the game's own handlers, global scripts' before map scripts', and within each in the order of the enabled mods and of registration. Payloads: map_enter {map, cause}, cause new_game (a new game's first map), travel (any other arrival: a map move, a spell, a defeat's waking) or load (a saved game loaded), from feature observers 2; map_leave {map}; monster_killed {map, monster, actor, group, byParty}; dialogue_topic {map, topic}; time_of_day {map, hour, minute}.
+*register, stable.* An observer. Also accepts equipment_changed, spell_cast, event_completed and damage_applied (observers 3, docs/modding/COMBAT.md). filter: a table whose every field must equal the payload's ({} for all); time_of_day takes {hour = 0-23[, minute = 0-59]}. Observers run after the game's own handlers, global scripts' before map scripts', and within each in the order of the enabled mods and of registration. Payloads: map_enter {map, cause}, cause new_game (a new game's first map), travel (any other arrival: a map move, a spell, a defeat's waking) or load (a saved game loaded), from feature observers 2; map is the map's file name in lower case (out09.odm) in every payload, and a filter that names another kind of map is refused (observers 4); map_leave {map}; monster_killed {map, monster, actor, group, byParty}; dialogue_topic {map, topic}; time_of_day {map, hour, minute}.
 
 - `event`: map_enter, map_leave, monster_killed, dialogue_topic, time_of_day, equipment_changed, spell_cast, event_completed or damage_applied
 - `filter`: payload fields that must match ({} for every one); time_of_day needs hour (integer 0-23), minute 0-59 defaults to 0
@@ -481,6 +484,30 @@ evt.SetMapActorPosition(actor: integer, x: number, y: number, z: number) -> bool
 
 - `actor`: zero-based map index
 - `z`: the actor's feet
+
+```lua
+evt.GetMapActorHp(actor: integer) -> hp: integer?, maxHp: integer?
+```
+
+*query, stable.* A map actor's hit points and its maximum under this party's rules; nil without such an actor, 0 for a dead one (map_objects 4).
+
+- `actor`: zero-based map index
+
+```lua
+evt.SetMapActorHp(actor: integer, hp: integer) -> boolean
+```
+
+*action, map scripts, stable.* Set a living map actor's hit points on a map this mod adds, held within 1 and its maximum: it heals or weakens, and never kills. False without such a living actor (map_objects 4).
+
+- `actor`: zero-based map index
+
+```lua
+evt.ReviveMapActor(actor: integer) -> boolean
+```
+
+*action, map scripts, stable-ish.* A dead map actor of a map this mod adds stands again at its home with full hit points and in sight, and its behaviour starts afresh (onStart). A summoned one stands up where it fell indoors. False without such a dead actor. Killing it again pays its experience again (map_objects 4).
+
+- `actor`: zero-based map index
 
 ```lua
 evt.SetActorBehavior(actor: integer, behavior: string) -> boolean
@@ -785,6 +812,14 @@ evt.RulesetInfo() -> {id: string, soloRun: boolean, difficulty: integer, bolster
 *query, stable-ish.* The rules this party plays: prefer id (standard, maw) and soloRun; the other fields belong to one ruleset and may change (party 1).
 
 ```lua
+evt.QuestGold(base: integer) -> integer
+```
+
+*query, stable.* A quest's gold as this party's rules pay it: base itself under standard; under MAW more, by the levels the party gained on other continents. For a price, or a reward the game does not raise by itself: it raises only what a topic the player picks pays in gold and experience together (party 3).
+
+- `base`: 0-10000000
+
+```lua
 evt.AddFollower(npc: integer) -> boolean
 ```
 
@@ -820,7 +855,7 @@ evt.CheckSeason(season: integer) -> boolean
 evt.GetCurrentMapName() -> string
 ```
 
-*query, stable-ish.* The map's file name (out09.odm).
+*query, stable-ish.* The map's file name in lower case (out09.odm). Before observers 4 the name the game shows.
 
 ```lua
 evt.RandomBetween(low: integer, high: integer) -> integer
@@ -1312,7 +1347,7 @@ self:restoreShield()
 self:leave(effect?: string)
 ```
 
-*action, stable.* It leaves the map for good, with the effect at it.
+*action, stable.* It leaves the map for good, with the effect at it: hidden at once, its wards gone, no death. Its handlers still run.
 
 ```lua
 self:runEvent(event: integer)
@@ -1547,7 +1582,7 @@ display values or language-independent data.
 | Stable | `evt.GetPartyPosition() -> x, y, z` | Rounded map coordinates at the party’s feet. |
 | Stable | `evt.FloorHeight(x, y[, z]) -> number or nil` | Pass z near the intended floor on stacked geometry. |
 | Stable | `evt.LineOfSight(x1, y1, z1, x2, y2, z2) -> bool` | Geometry test between two points. |
-| Stable-ish | `evt.GetCurrentMapName() -> string` | Runtime map name, empty without a world. Use a canonical map key for persistent links. |
+| Stable-ish | `evt.GetCurrentMapName() -> string` | The map's file name in lower case for a mod, the shown name for the game's own scripts; empty without a world. |
 | Stable-ish | `evt.GetCurrentContinent() -> int` | History continent ID, 0 when absent. Multiple worlds can have different conventions. |
 | Stable-ish | `evt.GetEnemyDetectorState() -> yellow, red` | Two booleans. Detection thresholds follow gameplay. |
 | Stable-ish | `evt.GetActiveEventSpellId() -> spell or 0` | Depends on how the interaction started. |

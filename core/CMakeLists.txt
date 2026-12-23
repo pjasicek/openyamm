@@ -51,6 +51,7 @@ add_library(openyamm_core STATIC
     ../game/maps/MapDeltaData.cpp
     ../game/maps/MapIdentity.cpp
     ../game/maps/DecorationGroundPlacement.cpp
+    ../game/maps/ActorModelBindingCheck.cpp
     # Scene files.
     ../game/maps/OutdoorSceneYml.cpp
     ../game/maps/IndoorSceneYml.cpp

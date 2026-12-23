@@ -1851,12 +1851,15 @@ EventDialogContent buildEventDialogContent(
                     const ISceneEventContext *pSceneEventContext =
                         dynamic_cast<const ISceneEventContext *>(pWorldRuntime);
 
+                    std::string scriptTitle;
+
                     if (!eventRuntime.canShowTopic(
                             globalProgram,
                             static_cast<uint16_t>(topic.id),
                             npcRuntimeState,
                             pParty,
-                            pSceneEventContext))
+                            pSceneEventContext,
+                            &scriptTitle))
                     {
                         continue;
                     }
@@ -1882,7 +1885,9 @@ EventDialogContent buildEventDialogContent(
                     }
 
                     action.id = topic.id;
-                    action.label = Engine::localizeRecord(topic.topic, "npc_topic", topic.id, "title");
+                    action.label = !scriptTitle.empty()
+                        ? std::move(scriptTitle)
+                        : Engine::localizeRecord(topic.topic, "npc_topic", topic.id, "title");
                     dialog.actions.push_back(std::move(action));
                 }
 

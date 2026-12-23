@@ -112,7 +112,7 @@ void IGameplayWorldRuntime::modifyDamage(ModGameplayEvent &event, int &amount)
 }
 
 void IGameplayWorldRuntime::modifyPartyHit(ModGameplayEvent &event, const PartyDamageSource &source,
-    size_t actor, int monster, bool critical, int hp, int &amount)
+    size_t actor, int monster, bool critical, int hp, int maxHp, int &amount)
 {
     if (source.pResolved == nullptr || party() == nullptr || source.member >= party()->members().size()
         || monster <= 0 || amount <= 0)
@@ -128,6 +128,7 @@ void IGameplayWorldRuntime::modifyPartyHit(ModGameplayEvent &event, const PartyD
     event.monster = uint32_t(monster);
     event.critical = critical;
     event.hpBefore = hp;
+    event.maxHp = maxHp;
     event.damageType = evtDamageTypeFromCombatDamageType(source.type);
     modifyDamage(event, amount);
     *source.pResolved = amount;
@@ -797,6 +798,7 @@ bool applyMemberHit(const GameplayCombatController::PendingCombatEventContext &c
     hit.damageType = evtDamageTypeFromCombatDamageType(event.damageType);
     hit.ranged = event.type != GameplayCombatController::CombatEventType::MonsterMeleeImpact;
     hit.hpBefore = member.health;
+    hit.maxHp = Party::effectiveMaximumHealth(member);
     const bool dead = member.conditions.test(size_t(CharacterCondition::Dead));
     pWorld->modifyDamage(hit, amount);
     const bool applied = context.party.applyDamageToMember(index, amount, "", allowUnconscious);

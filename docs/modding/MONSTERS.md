@@ -225,13 +225,21 @@ The working fixture is `tests/scenarios/mods/fixtures/content_monster/fc_pit/` (
    inside `idRanges.monsters` (a family is three numbers from 3k+1, named `<Family> A`, `B`, `C`). Copy a similar
    game monster's rows; a descriptor's `internal_name` equals the stats' `picture`, and its eight sprite names name a
    donor monster's sprites (they size the model and draw it when models are off). Drops: `tables/monster_drops.yml`.
+   MAW keeps only one in five of these drops, even at a chance of 100 (one in 25 for a reagent): never put a quest
+   item there, give it by an event ([MAW](RULESETS_MAW.md#what-happens-to-your-content)).
 3. **Binding**: `models/actors.yml` in the `actors.yml` format, one entry per descriptor the mod adds, `model:
-   assets/models/<name>.glb`, `scale` (no `scale_reference`), skins, clips; declared in `mod.yml` as
+   assets/models/<name>.glb`, `scale` (no `scale_reference`), skins, clips and `animation` with its `run`
+   clip and `stride_length` (a monster with a spell also names a `cast` clip; its attack clip will do); declared in `mod.yml` as
    `bindings: [{kind: actor_models, file: models/actors.yml}]` (and `actor_sounds`, `relations`, `modifiers`,
    `shields` and `behaviors` the same way). Copy an entry of a similar creature from `assets_dev/worlds/<world>/models/actors.yml`.
 4. **Check**: `openyamm-studio/build/oymap mod check <mod> --assets assets_dev --mods <mods folder>` and the mod's
-   scenario (the [root](README.md), steps 9 and 10); the game loads every model with its textures, skins and clips
-   before play and names what is wrong.
+   scenario (the [root](README.md), steps 9 and 10). The check names a missing model, skin or clip, an event on a clip
+   the binding leaves out, a missing stride and a spellcaster without a cast clip; the game refuses the mod for the
+   same before play, and loads every texture too. A caster's hands may sparkle: in an attack's or the cast's event,
+   `glow: [<socket>]` marks where and `glow_effect: openyamm:fx/casting_sparkles` replaces the round glow, tinted with
+   the spell's colour (on `attack_melee` give `color` too). Neither checks node and socket names, effect ids or that an
+   `impact` lies inside its clip: those stop the game as the map loads, so visit the monster's map once in the real
+   game.
 
 ### Behaviours: the mod's own actor scripts
 
@@ -289,6 +297,8 @@ return Behavior.define{
   script registered on that map, and `self:qbit(<id>)` reads a QBit. The other way, on a map your mod adds,
   `evt.TriggerActor(actor, "wake")` calls `onTrigger`, and `evt.SetActorBehavior(actor, "my_mod/warden")` gives one
   placed monster a behaviour that its type does not have.
+- **Leaving**: `self:leave()` hides the monster at once and keeps it hidden, and its wards stop nothing any more. It is not
+  a death: no kill, experience or loot. Its handlers still run: stop its timers and return early from `onThink`.
 - **Limits**: 20000 Lua instructions a handler (keep `onThink` short, it runs for every such monster), 64 messages,
   sounds, effects and monsters a handler, 8 wards and 32 timers an actor, 16 MiB for all of a mod's behaviours.
   An error or a passed limit stops that monster's script until the map is loaded afresh, clears what the script had set (a ward, an
@@ -320,6 +330,9 @@ Madness exclusions go in the mod's MAW balance file: [RULESETS_MAW.md](RULESETS_
    `model:` (`worlds/<world>/models/<name>.glb`), `scale` (native stand height / model height), `yaw_offset`,
    `animation` (strides, `events` impact times, sockets, `look`), `clips` (engine role → clip name) and
    `attachments`. Copy an entry of a similar creature; MM9's are in `assets_dev/worlds/mm9/models/actors.yml`.
+   A new key in the format goes into two places: the loader (`WorldFxSystem::buildActorModelBinding`) and the rules
+   that the game's preflight and `oymap mod check` share (`game/maps/ActorModelBindingCheck.cpp`). A key the rules lack
+   refuses the binding; the unit test "actor model rules accept every shipped binding" finds it. Rebuild Map Studio too.
 5. **Check**:
 
    ```sh

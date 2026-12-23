@@ -1222,7 +1222,7 @@ public:
     void modifyDamage(ModGameplayEvent &event, int &amount);
     void finishDamage(ModGameplayEvent &event, int hp, bool killed);
     void modifyPartyHit(ModGameplayEvent &event, const PartyDamageSource &source, size_t actor, int monster,
-        bool critical, int hp, int &amount);
+        bool critical, int hp, int maxHp, int &amount);
 
     virtual const std::string &mapName() const = 0;
     virtual const MonsterTable *monsterTable() const
@@ -1345,6 +1345,12 @@ public:
 
         applyActorHitMarks(*pFacts, marks, gameMinutes());
         return true;
+    }
+    // Hides one actor for good (self:leave), now and past every later event (orderActorHidden). Unlike
+    // applyEventRuntimeState it repeats none of the last event's other orders.
+    virtual void hideMapActor(size_t actorIndex)
+    {
+        (void)actorIndex;
     }
     virtual int currentLocationReputation() const = 0;
     virtual void setCurrentLocationReputation(int reputation) = 0;

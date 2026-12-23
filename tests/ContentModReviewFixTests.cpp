@@ -435,7 +435,8 @@ std::string wispModels()
     for (const char tier : {'A', 'B', 'C'})
     {
         text += std::string("- descriptor: Pit Wisp ") + tier + "\n  model: assets/models/pit_wisp.glb\n  scale: 100\n"
-            "  z_offset: 64\n  yaw_offset: -1.570796327\n  animation:\n    run: Walking\n  clips:\n"
+            "  z_offset: 64\n  yaw_offset: -1.570796327\n  animation:\n    run: Walking\n"
+            "    stride_length: 1\n  clips:\n"
             "    standing: Standing\n    walking: Walking\n    attack_melee: Attack\n    attack_ranged: Attack\n    hit: Hit\n    dying: Death\n    dead: Dead\n    fidget: Hit\n";
     }
 

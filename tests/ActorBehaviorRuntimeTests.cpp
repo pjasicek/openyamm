@@ -9,6 +9,7 @@
 
 #include "engine/AssetFileSystem.h"
 #include "engine/TextTable.h"
+#include "tests/PartySpellTestHarness.h"
 #include "tests/TestTempPath.h"
 
 #include <algorithm>
@@ -312,6 +313,14 @@ TEST_CASE("actor behaviour wards feed projectile facts and report blocks")
     REQUIRE(runtime.projectileWards().size() == 1);
     CHECK(runtime.projectileWards()[0].radius == doctest::Approx(400.0f));
     CHECK(runtime.projectileWards()[0].center.z == doctest::Approx(100.0f));
+
+    // Hidden (self:leave), it stops nothing; shown again, it does.
+    ActorBehaviorActorFacts hidden = makeActor(100);
+    hidden.invisible = true;
+    runtime.update(makeFrame(hidden, 0.0f));
+    CHECK(runtime.projectileWards().empty());
+    runtime.update(makeFrame(makeActor(100), 0.0f));
+    CHECK(runtime.projectileWards().size() == 1);
 
     GameplayProjectileService::ProjectileWardBlock block = {};
     block.ownerActorIndex = 0;
@@ -1144,6 +1153,97 @@ TEST_CASE("actor behaviour effects: at the actor (height, forward along its faci
     CHECK_EQ(result.effects[1].effectId, "mm9:fireblue");
     CHECK_EQ(result.effects[1].position.z, doctest::Approx(30.0f));
     CHECK_EQ(result.effects[1].scale, doctest::Approx(2.0f));
+}
+
+TEST_CASE("actor behaviour leave hides the actor at once, with no event run after it")
+{
+    struct World : OpenYAMM::Tests::PartySpellTestWorldRuntime
+    {
+        bool actorRuntimeState(size_t actorIndex, GameplayRuntimeActorState &state) const override
+        {
+            state = {};
+            return actorIndex == 0;
+        }
+
+        void applyEventRuntimeState(bool) override
+        {
+            ++applied;
+        }
+
+        void hideMapActor(size_t actorIndex) override
+        {
+            hidden.push_back(actorIndex);
+        }
+
+        int applied = 0;
+        std::vector<size_t> hidden;
+    };
+
+    World world;
+    ActorBehaviorFrameResult result;
+    ActorBehaviorRuntime::applyFrameResult(world, result);
+    CHECK(world.hidden.empty());
+
+    OpenYAMM::Game::ActorBehaviorActorCommand &leave = result.actorCommands.emplace_back();
+    leave.kind = OpenYAMM::Game::ActorBehaviorActorCommand::Kind::Leave;
+    leave.actorIndex = 0;
+    ActorBehaviorRuntime::applyFrameResult(world, result);
+    CHECK(world.hidden == std::vector<size_t>{0});
+    // The last event's orders (a group made peaceful) are not given again.
+    CHECK_EQ(world.applied, 0);
+}
+
+TEST_CASE("an actor hidden or shown by itself wins over its group's order, and the group stays as it was")
+{
+    using OpenYAMM::Game::EventRuntimeState;
+    using OpenYAMM::Game::orderActorHidden;
+    const uint32_t invisible = uint32_t(OpenYAMM::Game::EvtActorAttribute::Invisible);
+    const uint32_t hostile = uint32_t(OpenYAMM::Game::EvtActorAttribute::Hostile);
+    // Group 5 (actors 2, 3 and 4) was shown and made peaceful; 3 was hidden once before that.
+    EventRuntimeState shown;
+    shown.actorGroupClearMasks[5] = invisible | hostile;
+    shown.actorSetMasks[3] = invisible;
+    orderActorHidden(shown, 2, 5, {2, 3, 4}, true);
+    CHECK_EQ(shown.actorSetMasks, std::unordered_map<uint32_t, uint32_t>{{2, invisible}});
+    CHECK_EQ(shown.actorClearMasks, std::unordered_map<uint32_t, uint32_t>{{3, invisible}, {4, invisible}});
+    CHECK_EQ(shown.actorGroupClearMasks, std::unordered_map<uint32_t, uint32_t>{{5, hostile}});
+
+    // A hidden group of which one is raised: the others stay hidden.
+    EventRuntimeState hidden;
+    hidden.actorGroupSetMasks[5] = invisible;
+    hidden.actorSetMasks[2] = invisible | hostile;
+    orderActorHidden(hidden, 2, 5, {2, 3}, false);
+    CHECK_EQ(hidden.actorSetMasks, std::unordered_map<uint32_t, uint32_t>{{2, hostile}, {3, invisible}});
+    CHECK(hidden.actorClearMasks.empty());
+    CHECK(hidden.actorGroupSetMasks.empty());
+}
+
+TEST_CASE("actor behaviour of a revived actor starts afresh")
+{
+    const ActorBehaviorCatalog catalog = makeCatalog(R"(
+        return Behavior.define{
+            onStart = function(self, s)
+                s.starts = (s.starts or 0) + 1
+                self:say("start " .. s.starts)
+            end,
+            onDeath = function(self, s) self:say("dead") end,
+        }
+    )");
+    ActorBehaviorRuntime runtime;
+    runtime.bind(&catalog, nullptr);
+    CHECK(hasMessage(runtime.update(makeFrame(makeActor(100))), "start 1"));
+
+    ActorBehaviorActorFacts slain = makeActor(0);
+    slain.dead = true;
+    CHECK(hasMessage(runtime.update(makeFrame(slain)), "dead"));
+    // Alive again without a word to the behaviour (a spell's resurrection): it stays over.
+    CHECK_FALSE(hasMessage(runtime.update(makeFrame(makeActor(100))), "start 1"));
+
+    runtime.restartRevivedActor(0);
+    CHECK(hasMessage(runtime.update(makeFrame(makeActor(100))), "start 1"));
+    // An actor without a behaviour.
+    runtime.restartRevivedActor(9);
+    CHECK(runtime.instance(9) == nullptr);
 }
 
 TEST_CASE("actor behaviour commands: blink, shield, leave, speed, invulnerability and QBit queries")

@@ -220,6 +220,8 @@ struct ActorBehaviorActorFacts
     float height = 0.0f;
     ActorAiAnimationState animationState = ActorAiAnimationState::Standing;
     float yawRadians = 0.0f;
+    // Hidden: it left the map (self:leave), or an event has not shown it yet.
+    bool invisible = false;
 };
 
 struct ActorBehaviorFrameFacts
@@ -368,6 +370,8 @@ public:
         size_t actorIndex,
         const std::string &behaviorId,
         std::string &error);
+    // A slain actor stands again (evt.ReviveMapActor): its behaviour, over since its death, starts afresh (onStart).
+    void restartRevivedActor(size_t actorIndex);
     const ActorBehaviorInstanceState *instance(size_t actorIndex) const;
     std::vector<const ActorBehaviorInstanceState *> instances() const;
 

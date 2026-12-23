@@ -418,6 +418,72 @@ TEST_CASE("content mods: mod check reports collision")
     std::filesystem::remove_all(root);
 }
 
+TEST_CASE("content mods: mod check refuses the monster models the game refuses")
+{
+    const std::filesystem::path root = modScratch("models");
+    const std::filesystem::path mod = root / "fc_pit";
+    std::filesystem::copy(std::filesystem::path(OPENYAMM_DEV_ASSETS_DIR).parent_path() / "tests" / "scenarios" / "mods"
+            / "fixtures" / "content_monster" / "fc_pit", mod, std::filesystem::copy_options::recursive);
+    const std::string models = readFixture(mod / "models/actors.yml");
+    const std::string stats = readFixture(mod / "tables/monster_stats.yml");
+    const auto problems = [&mod](const std::string &file, std::string text, const std::string &from,
+                              const std::string &to)
+    {
+        const std::string before = text;
+        const size_t at = text.find(from);
+        REQUIRE_MESSAGE(at != std::string::npos, from);
+        writeModFile(mod / file, text.replace(at, from.size(), to));
+        ModCheckRequest request;
+        request.modFolder = mod;
+        request.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+        ModCheckReport report;
+        std::string error;
+        REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+        writeModFile(mod / file, before);
+        return allLines(report.problems);
+    };
+    const auto modelProblems = [&](const std::string &from, const std::string &to)
+    {
+        return problems("models/actors.yml", models, from, to);
+    };
+    const auto names = [](const std::string &text, const std::string &part)
+    {
+        CHECK_MESSAGE(text.find(part) != std::string::npos, text);
+    };
+
+    // The fixture itself: nothing of its models.
+    const std::string clean = modelProblems("scale: 100", "scale: 101");
+    CHECK_MESSAGE(clean.find("models/actors.yml") == std::string::npos, clean);
+
+    names(modelProblems("scale: 100", "scale: 100\n  scale_reference: Goblin A"),
+        "models/actors.yml: Pit Wisp A: scale_reference sizes a model by the game's sprites");
+    names(modelProblems("    cast: Attack\n", "    cast: Chant\n"), "animation cast: the model has no clip Chant");
+    names(modelProblems("    events:\n", "    events:\n      roar: {effect: {id: x}}\n"), "unknown role roar");
+    names(modelProblems("descriptor: Pit Wisp B", "descriptor: Pit Wisp A"), "Pit Wisp A: it is bound twice");
+    names(modelProblems("scale: 100", "scale: 100\n  attack_timing: sprites"), "attack_timing must be sprite or clip");
+    // The game finds a file in any letter case.
+    const std::string otherCase = modelProblems("assets/models/pit_wisp.glb", "assets/models/Pit_Wisp.glb");
+    CHECK_MESSAGE(otherCase.find("cannot be read") == std::string::npos, otherCase);
+    names(modelProblems("    attack_ranged: Attack\n    hit", "    hit"), "clips needs attack_ranged");
+    names(modelProblems("descriptor: Pit Wisp B", "descriptor: Goblin A"), "Goblin A: it is not a monster the mod adds");
+    names(modelProblems("model: assets/models/pit_wisp.glb", "model: assets/models/gone.glb"),
+        "assets/models/gone.glb: cannot be read");
+    names(modelProblems("model: assets/models/pit_wisp.glb", "model: models/pit_wisp.glb"), "lies outside the mod's");
+
+    // A spellcaster: fine with its cast clip, refused without it; so is an event of a cast it does not have.
+    const std::string caster = "spell1_chance: 20, spell1: \"Fire Bolt,N,3\", attack1_type: Fire";
+    const std::string casts = problems("tables/monster_stats.yml", stats, "attack1_type: Fire", caster);
+    CHECK_MESSAGE(casts.find("models/actors.yml") == std::string::npos, casts);
+    std::string castless = models;
+    castless.erase(castless.find("    cast: Attack\n"), std::string("    cast: Attack\n").size());
+    writeModFile(mod / "models/actors.yml", castless);
+    names(problems("tables/monster_stats.yml", stats, "attack1_type: Fire", caster),
+        "Pit Wisp A: the monster casts a spell, so animation needs a cast clip");
+    names(problems("models/actors.yml", castless, "    events:\n", "    events:\n      cast: {impact: 0.5}\n"),
+        "cast has an event but no clip");
+    std::filesystem::remove_all(root);
+}
+
 TEST_CASE("content mods: mod check loads actor behaviours, reads their calls and extracts their lines")
 {
     const std::filesystem::path root = modScratch("behaviors");
@@ -627,6 +693,17 @@ TEST_CASE("content mods: mod check names what a script asks of mod.yml that is n
     REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
     CHECK(anyContains(report.problems, "mod.modify needs api: \"1.1\""));
     CHECK(anyContains(report.problems, "mod.on(\"spell_cast\") needs api: \"1.1\""));
+
+    // Behind mod.supports it is a reminder: such a mod runs in both games.
+    writeModFile(mod / "events" / "names.lua", "if mod.supports(\"map_objects\", 4) then evt.GetMapActorHp(0) end\n"
+        "mod.on(\"map_leave\", {map = \"Amber Island\"}, function(e) end)\n"
+        "mod.on(\"map_leave\", {map = \"OUT09.odm\"}, function(e) end)\n");
+    writeManifest("1.1", "");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_FALSE(anyContains(report.problems, "needs api"));
+    CHECK(anyContains(report.warnings, "evt.GetMapActorHp needs api: \"1.2\""));
+    CHECK(anyContains(report.problems, "events/names.lua:2: mod.on: map_leave: map is the map's file name"));
+    CHECK_FALSE(anyContains(report.problems, "events/names.lua:3"));
     std::filesystem::remove_all(root);
 }
 

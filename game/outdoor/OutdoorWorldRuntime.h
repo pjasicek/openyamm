@@ -900,6 +900,7 @@ public:
     bool isMapActorDead(size_t actorIndex) const override;
     bool mapActorHp(size_t actorIndex, int &hp, int &maxHp) const override;
     bool reviveMapActor(size_t actorIndex) override;
+    void hideMapActor(size_t actorIndex) override;
     bool isMapActorWithinPartyDistance(size_t actorIndex, float distance) const override;
     bool searchLootProp(const std::string &sourceId) override;
     bool useMm9Barrel(const std::string &sourceId) override;
@@ -1822,6 +1823,7 @@ private:
     );
     void buildOutdoorFaceSpatialIndex();
     void rebuildOutdoorFaceGeometryCache();
+    void orderMapActorHidden(size_t actorIndex, bool hidden);
     void syncOutdoorFaceGeometryAttributesFromMapDelta();
     void setOutdoorFaceGeometryAttributes(size_t bModelIndex, size_t faceIndex, uint32_t attributes);
     void initializeOutdoorModelMechanismsFromMapData();

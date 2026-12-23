@@ -234,7 +234,7 @@ public:
         return false;
     }
 
-    // evt.ReviveMapActor: the dead actor stands again where the map first placed it (where it fell for an actor
+    // evt.ReviveMapActor: the dead actor stands again where the map or a script placed it (where it fell for an actor
     // spawned later or a map filled before save version 185), at full hit points and seen, its corpse and loot gone
     // and its AI as at a map load; its attitude stays as it was, for the script to set (Tamur Leng, killed in a 2.8
     // save, back at his post for the talk the story needs). False for a living actor or none.

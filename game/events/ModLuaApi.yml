@@ -52,30 +52,33 @@
 # `behavior` lists, in the same fields, the functions of `self` in a mod's actor behaviour (mod.yml bindings:
 # behaviors; game/content/ContentModBehaviors.h): name `self:<function>`, kind action or query, without the self
 # argument in its forms. A behaviour script has `library`, Behavior and these, and none of `entries`.
-api: "1.1"
+api: "1.2"
 # Optional features a script can test with mod.supports(feature, revision): the highest revision this game has.
 # A change a script may depend on raises its feature's revision, or adds a feature at revision 1; `since` stays the
 # API version. Revisions: observers 2 adds map_enter's `cause`; questions 1 is evt.AskQuestion; player_bits 1 is
 # PlayerBit, IsPlayerBitSet, SetPlayerBit and ClearPlayerBit; party 1 is evt.QuestCompleteFeedback,
-# evt.FaceAnimation, evt.PartyMemberKnowsSpell and evt.RulesetInfo, party 2 evt.ShareGift; map_objects 3 is
-# evt.GetMapActorPosition, evt.IsMapActorHostile and evt.SetMapActorPosition; behaviors 1 is a mod's own actor
-# behaviours, with evt.SetActorBehavior and evt.TriggerActor; event_replacement 1 is mod.replaceEvent and mod.original.
+# evt.FaceAnimation, evt.PartyMemberKnowsSpell and evt.RulesetInfo, party 2 evt.ShareGift, party 3 evt.QuestGold;
+# map_objects 3 is evt.GetMapActorPosition, evt.IsMapActorHostile and evt.SetMapActorPosition, map_objects 4
+# evt.GetMapActorHp, evt.SetMapActorHp and evt.ReviveMapActor; behaviors 1 is a mod's own actor behaviours, with
+# evt.SetActorBehavior and evt.TriggerActor; event_replacement 1 is mod.replaceEvent and mod.original; combat 2 adds
+# hpBefore and maxHp to a hit; npc_dialogue 2 is a topic's title as its predicate's second result; observers 4 is the
+# map's file name in every payload's `map` and in evt.GetCurrentMapName (before, some gave the name the game shows).
 features:
-  - {name: observers, revision: 3}
+  - {name: observers, revision: 4}
   - {name: settings, revision: 1}
   - {name: endings, revision: 1}
   - {name: equipment, revision: 1}
-  - {name: combat, revision: 1}
+  - {name: combat, revision: 2}
   - {name: aliases, revision: 1}
   - {name: questions, revision: 1}
   - {name: player_bits, revision: 1}
   - {name: followers, revision: 1}
   - {name: arcomage, revision: 1}
-  - {name: npc_dialogue, revision: 1}
+  - {name: npc_dialogue, revision: 2}
   - {name: map_timers, revision: 1}
-  - {name: map_objects, revision: 3}
+  - {name: map_objects, revision: 4}
   - {name: behaviors, revision: 1}
-  - {name: party, revision: 2}
+  - {name: party, revision: 3}
   - {name: event_replacement, revision: 1}
   - {name: summons, revision: 1}
 library: [assert, error, ipairs, next, pairs, pcall, select, tonumber, tostring, type, xpcall, string, table, math]
@@ -168,7 +171,8 @@ entries:
     signatures:
       - params:
           - {name: topic, type: integer, doc: "a number of the mod's npc_topics range"}
-          - {name: predicate, type: function, doc: "called with no arguments; a true result shows the topic"}
+          - {name: predicate, type: function, doc: "called with no arguments; a true result shows the topic, and a
+              string as a second result is its title this time, already translated (npc_dialogue 2)"}
   - name: SetMapMetadata
     kind: register
     scope: map
@@ -214,7 +218,7 @@ entries:
     predicate: true
     owner: true
     impl: __modapi.modify
-    doc: "combat 1. Modify damage after resistance, before final absorption. A query-only handler receives a hit
+    doc: "combat 1 (2: hpBefore and maxHp of the target). Modify damage after resistance, before final absorption. A query-only handler receives a hit
       and returns one integer from 0 to 10000000 or nil. Zero stops the chain. Global then map handlers run
       in enabled order. See docs/modding/COMBAT.md for fields and coverage."
     signatures:
@@ -235,7 +239,8 @@ entries:
       Observers run after the game's own handlers, global scripts' before map scripts', and within each in the order
       of the enabled mods and of registration. Payloads: map_enter {map, cause}, cause new_game (a new game's first
       map), travel (any other arrival: a map move, a spell, a defeat's waking) or load (a saved game loaded), from
-      feature observers 2; map_leave {map}; monster_killed {map, monster, actor, group, byParty}; dialogue_topic {map,
+      feature observers 2; map is the map's file name in lower case (out09.odm) in every payload, and a filter that
+      names another kind of map is refused (observers 4); map_leave {map}; monster_killed {map, monster, actor, group, byParty}; dialogue_topic {map,
       topic}; time_of_day {map, hour, minute}."
     signatures:
       - params:
@@ -662,6 +667,45 @@ entries:
           - {name: y, type: number}
           - {name: z, type: number, doc: "the actor's feet"}
         result: boolean
+  - name: evt.GetMapActorHp
+    kind: query
+    since: "1.2"
+    stability: stable
+    impl: __modapi.mapActorHp
+    doc: "A map actor's hit points and its maximum under this party's rules; nil without such an actor, 0 for a dead
+      one (map_objects 4)."
+    signatures:
+      - params:
+          - {name: actor, type: integer, doc: "zero-based map index"}
+        result: [{name: hp, type: "integer?"}, {name: maxHp, type: "integer?"}]
+  - name: evt.SetMapActorHp
+    kind: action
+    since: "1.2"
+    stability: stable
+    scope: map
+    own_map: true
+    impl: __modapi.setMapActorHp
+    doc: "Set a living map actor's hit points on a map this mod adds, held within 1 and its maximum: it heals or
+      weakens, and never kills. False without such a living actor (map_objects 4)."
+    signatures:
+      - params:
+          - {name: actor, type: integer, doc: "zero-based map index"}
+          - {name: hp, type: integer}
+        result: boolean
+  - name: evt.ReviveMapActor
+    kind: action
+    since: "1.2"
+    stability: stable-ish
+    scope: map
+    own_map: true
+    impl: __modapi.reviveMapActor
+    doc: "A dead map actor of a map this mod adds stands again at its home with full hit points and in sight, and its
+      behaviour starts afresh (onStart). A summoned one stands up where it fell indoors. False without such a dead
+      actor. Killing it again pays its experience again (map_objects 4)."
+    signatures:
+      - params:
+          - {name: actor, type: integer, doc: "zero-based map index"}
+        result: boolean
   - name: evt.SetActorBehavior
     kind: action
     since: "1.1"
@@ -1067,7 +1111,7 @@ entries:
       - params: []
   - name: evt.ShareGift
     kind: action
-    since: "1.1"
+    since: "1.2"
     stability: stable
     doc: >-
       Co-op: what this handler gives characters for good (AddValue of a base stat, a resistance or skill points), and a
@@ -1104,6 +1148,17 @@ entries:
     signatures:
       - params: []
         result: "{id: string, soloRun: boolean, difficulty: integer, bolsterLevel: integer, dimensionRun: boolean, challengeMode: string, encounterDensity: number}"
+  - name: evt.QuestGold
+    kind: query
+    since: "1.2"
+    stability: stable
+    doc: "A quest's gold as this party's rules pay it: base itself under standard; under MAW more, by the levels the
+      party gained on other continents. For a price, or a reward the game does not raise by itself: it raises only what
+      a topic the player picks pays in gold and experience together (party 3)."
+    signatures:
+      - params:
+          - {name: base, type: integer, doc: "0-10000000"}
+        result: integer
   # NPC followers: the mod's own npcs (idRanges npcs) or a required mod's, feature followers 1.
   - name: evt.AddFollower
     kind: action
@@ -1166,7 +1221,8 @@ entries:
     kind: query
     since: "1.0"
     stability: stable-ish
-    doc: "The map's file name (out09.odm)."
+    impl: __modapi.mapFileName
+    doc: "The map's file name in lower case (out09.odm). Before observers 4 the name the game shows."
     signatures:
       - params: []
         result: string
@@ -1889,7 +1945,8 @@ behavior:
     since: "1.1"
     stability: stable
     queued: true
-    doc: "It leaves the map for good, with the effect at it."
+    doc: "It leaves the map for good, with the effect at it: hidden at once, its wards gone, no death. Its handlers still
+      run."
     signatures:
       - params:
           - {name: effect, type: string, optional: true}

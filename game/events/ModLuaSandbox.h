@@ -120,6 +120,7 @@ private:
     static int messageHandler(lua_State *pLuaState);
     static int currentScope(lua_State *pLuaState);
     static int currentMap(lua_State *pLuaState);
+    static int logMessage(lua_State *pLuaState);
     static int handlerIsOff(lua_State *pLuaState);
     static void *allocate(void *pUserData, void *pBlock, size_t oldSize, size_t newSize);
 

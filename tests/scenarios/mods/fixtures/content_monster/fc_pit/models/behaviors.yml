@@ -2,5 +2,7 @@ schema: openyamm.actorBehaviors.v1
 behaviors:
   fc_pit/warden: assets/behaviors/warden.lua
   fc_pit/sleeper: assets/behaviors/sleeper.lua
+  fc_pit/leaver: assets/behaviors/leaver.lua
 monsters:
   20101: fc_pit/warden
+  20103: fc_pit/leaver

@@ -6,7 +6,11 @@ command below from the core's root unless it says otherwise; `<mod repo>` is the
 
 ## Check support in this build
 
-Use the game and Map Studio from the same checkout. This guide describes v3.29.
+Use the game and Map Studio from the same checkout. This guide describes v3.30.
+v3.29 lacks `api: "1.2"` and what needs it: a target's hit points in the damage hook, `evt.GetMapActorHp`, `evt.SetMapActorHp`,
+`evt.ReviveMapActor`, `evt.QuestGold`, `evt.ShareGift` and topic titles from a script
+([Lua](LUA.md#stock-event-functions-in-a-mod)). It asks the player to update the game for such a mod. In v3.29 a mod's
+`evt.GetCurrentMapName()` and the `map` of some observers gave the name the game shows, not the file name.
 v3.28 lacks `api: "1.1"` and what needs it: combat hooks, the gameplay observers (`observers: 3`), sets, `spells` patches,
 player options, endings, actor behaviours, replacing an event of a shipped map, `map_objects` 2 and 3, `party: 1` and the
 shop tables. `oymap mod check` says when a mod uses one with `api: "1.0"`, which `oymap mod new` writes.

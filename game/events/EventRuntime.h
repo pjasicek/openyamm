@@ -103,6 +103,7 @@ struct ModGameplayEvent
     int amount = 0;
     int hpBefore = 0;
     int hpAfter = 0;
+    int maxHp = 0;
     bool killed = false;
     uint16_t event = 0;
     bool global = false;
@@ -1045,6 +1046,12 @@ void advanceActorPresentations(EventRuntimeState &state, float deltaSeconds);
 // Starts a decoration's glide to offset (world units from its map position) over seconds (0: at once).
 void moveDecoration(EventRuntimeState &state, uint32_t key, const std::array<float, 3> &offset, float seconds);
 
+// Hides one actor or shows it again, in the event orders that every later event's end applies. An order for its whole
+// group that says the opposite would win over its own (group masks apply last): that order becomes one of each of the
+// group's other actors (`groupActorIds`, those now on the map), so they stay as they are.
+void orderActorHidden(EventRuntimeState &state, uint32_t actorId, uint32_t groupId,
+    const std::vector<uint32_t> &groupActorIds, bool hidden);
+
 class EventRuntime
 {
 public:
@@ -1122,12 +1129,14 @@ public:
         ISceneEventContext *pSceneEventContext = nullptr,
         std::optional<uint8_t> continueStep = std::nullopt
     ) const;
+    // pTitle: the title the topic's predicate gave as its second result, empty when it gave none.
     bool canShowTopic(
         const std::optional<ScriptedEventProgram> &globalProgram,
         uint16_t topicId,
         const EventRuntimeState &runtimeState,
         const Party *pParty,
-        const ISceneEventContext *pSceneEventContext = nullptr
+        const ISceneEventContext *pSceneEventContext = nullptr,
+        std::string *pTitle = nullptr
     ) const;
     bool executeHooks(
         const std::optional<ScriptedEventProgram> &localProgram,

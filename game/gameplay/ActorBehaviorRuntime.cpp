@@ -1906,6 +1906,7 @@ ActorBehaviorFrameFacts ActorBehaviorRuntime::collectFrameFacts(
         actor.hostileToParty = state.hostileToParty;
         actor.position = {state.preciseX, state.preciseY, state.preciseZ};
         actor.partyPosition = world.actorPartyFeet(actorIndex);
+        actor.invisible = state.isInvisible;
         actor.height = static_cast<float>(state.bodyHeight > 0 ? state.bodyHeight : state.height);
         actor.animationState = state.animationState;
         actor.yawRadians = state.yawRadians;
@@ -2019,6 +2020,7 @@ void ActorBehaviorRuntime::applyFrameResult(IGameplayWorldRuntime &world, const 
         }
     }
 
+
     for (const ActorBehaviorActorCommand &command : result.actorCommands)
     {
         switch (command.kind)
@@ -2046,10 +2048,7 @@ void ActorBehaviorRuntime::applyFrameResult(IGameplayWorldRuntime &world, const 
                         pEventRuntimeState->worldEffectRequests.push_back(std::move(request));
                     }
 
-                    const uint32_t actorKey = uint32_t(command.actorIndex);
-                    const uint32_t invisible = uint32_t(EvtActorAttribute::Invisible);
-                    pEventRuntimeState->actorSetMasks[actorKey] |= invisible;
-                    pEventRuntimeState->actorClearMasks[actorKey] &= ~invisible;
+                    world.hideMapActor(command.actorIndex);
                 }
 
                 break;
@@ -2903,6 +2902,25 @@ bool ActorBehaviorRuntime::attachToWorldActor(
     return attach(actorIndex, state.actorId, behaviorId, error);
 }
 
+void ActorBehaviorRuntime::restartRevivedActor(size_t actorIndex)
+{
+    const auto existing = m_instances.find(actorIndex);
+
+    if (existing == m_instances.end())
+    {
+        return;
+    }
+
+    const uint32_t actorId = existing->second.state.actorId;
+    const std::string behaviorId = existing->second.state.behaviorId;
+    std::string error;
+
+    if (!attach(actorIndex, actorId, behaviorId, error))
+    {
+        std::cerr << "Actor behaviour of a revived actor: " << error << '\n';
+    }
+}
+
 const ActorBehaviorInstanceState *ActorBehaviorRuntime::instance(size_t actorIndex) const
 {
     const auto iterator = m_instances.find(actorIndex);
@@ -3613,7 +3631,8 @@ void ActorBehaviorRuntime::rebuildProjectileWards(const ActorBehaviorFrameFacts 
     {
         const auto iterator = m_instances.find(actor.actorIndex);
 
-        if (iterator == m_instances.end() || actor.dead)
+        // Hidden, it wards nothing either (self:leave).
+        if (iterator == m_instances.end() || actor.dead || actor.invisible)
         {
             continue;
         }

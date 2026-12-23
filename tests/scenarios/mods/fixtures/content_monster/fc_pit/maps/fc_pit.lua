@@ -52,6 +52,27 @@ RegisterEvent(8, nil, function()
     mod.set("functions", 1)
 end)
 
+-- tests/scenarios/mods/content_boss.yml: a map actor's hit points and its return from the dead.
+RegisterEvent(10, nil, function()
+    local hp, maximum = evt.GetMapActorHp(0)
+    assert(hp == maximum and maximum > 1)
+    assert(evt.SetMapActorHp(0, 5) and evt.GetMapActorHp(0) == 5)
+    assert(evt.SetMapActorHp(0, 0) and evt.GetMapActorHp(0) == 1)
+    assert(evt.SetMapActorHp(0, 1000000) and evt.GetMapActorHp(0) == maximum)
+    assert(evt.GetMapActorHp(60000) == nil and not evt.SetMapActorHp(60000, 5))
+    assert(not pcall(evt.GetMapActorHp, -1) and not pcall(evt.SetMapActorHp, 70000, 5))
+    assert(not evt.ReviveMapActor(0) and not evt.ReviveMapActor(60000))
+    mod.set("health", 1)
+end)
+
+RegisterEvent(11, nil, function()
+    assert(evt.GetMapActorHp(0) == 0 and not evt.SetMapActorHp(0, 5))
+    assert(evt.ReviveMapActor(0))
+    local hp, maximum = evt.GetMapActorHp(0)
+    assert(hp == maximum and maximum > 1)
+    mod.set("revived", mod.get("revived", 0) + 1)
+end)
+
 RegisterEvent(9, nil, function()
     -- The whole pit: only the two summoned wisps lose a point, the invulnerable one nothing.
     assert(evt.DamageMonstersInBox(0, -20000, -20000, -20000, 20000, 20000, 20000, 1) == 2)

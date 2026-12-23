@@ -386,7 +386,9 @@ one is on.
   `npc_dialogue` (owned NPCs and topic slots), `map_timers` (map load, registration and timer controls),
   `map_objects` (actor and chest flags on maps this mod adds) and `summons` (spawn by monster ID).
   Revision 2 of `map_objects` adds `evt.DamageMonstersInBox` for traps on the mod's own maps, revision 3 an actor's
-  position and hostility. `party` 1 adds spell, ruleset, face and quest feedback calls, and `behaviors` 1 the
+  position and hostility. Revision 4 (`api` 1.2) reads and sets an actor's hit points and revives it, `npc_dialogue` 2 takes a topic's title
+  from its predicate, `party` 3 is `evt.QuestGold`, `combat` 2 gives a hit the target's hit points and `observers` 4
+  the map's file name as `map`. `party` 1 adds spell, ruleset, face and quest feedback calls, and `behaviors` 1 the
   mod's own [actor behaviours](modding/MONSTERS.md#behaviours-the-mods-own-actor-scripts).
   Not built: an `item_picked` observer. `lua_api: {version: "1.0", features: {observers: 1}}` in `mod.yml` names
   the mod Lua API its scripts need (`version` of `game/events/ModLuaApi.yml`: same major, its minor or a later one;

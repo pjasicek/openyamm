@@ -22067,7 +22067,7 @@ bool OutdoorWorldRuntime::applyPartyAttackToMapActor(
     if (observesDamage() && actor.hostileToParty && !partyAlly)
     {
         modifyPartyHit(modHit.emplace(), attack, actorIndex, actor.monsterId, critical,
-            actor.currentHp, damage);
+            actor.currentHp, actor.maxHp, damage);
         if (damage == 0)
         {
             finishDamage(*modHit, modHit->hpBefore, false);
@@ -23363,6 +23363,37 @@ bool OutdoorWorldRuntime::healMapActor(size_t actorIndex, int amount)
     return actor.currentHp > previousHp;
 }
 
+void OutdoorWorldRuntime::orderMapActorHidden(size_t actorIndex, bool hidden)
+{
+    MapActorState &actor = m_mapActors[actorIndex];
+    actor.isInvisible = hidden;
+
+    if (!m_eventRuntimeState)
+    {
+        return;
+    }
+
+    std::vector<uint32_t> group;
+
+    for (size_t index = 0; index < m_mapActors.size(); ++index)
+    {
+        if (m_mapActors[index].group == actor.group)
+        {
+            group.push_back(uint32_t(index));
+        }
+    }
+
+    orderActorHidden(*m_eventRuntimeState, uint32_t(actorIndex), actor.group, group, hidden);
+}
+
+void OutdoorWorldRuntime::hideMapActor(size_t actorIndex)
+{
+    if (actorIndex < m_mapActors.size())
+    {
+        orderMapActorHidden(actorIndex, true);
+    }
+}
+
 // evt.ReviveMapActor: the dead actor stands again at its home (where the map placed it), at full hit points and seen,
 // its corpse and blood gone; its attitude as it was.
 bool OutdoorWorldRuntime::reviveMapActor(size_t actorIndex)
@@ -23380,7 +23411,9 @@ bool OutdoorWorldRuntime::reviveMapActor(size_t actorIndex)
     }
 
     setMapActorDead(actorIndex, false, false);
-    actor.isInvisible = false;
+    // Its next death counts for whoever deals it.
+    actor.killedByParty = false;
+    orderMapActorHidden(actorIndex, false);
     actor.preciseX = actor.homePreciseX;
     actor.preciseY = actor.homePreciseY;
     actor.preciseZ = actor.homePreciseZ;
@@ -23394,6 +23427,7 @@ bool OutdoorWorldRuntime::reviveMapActor(size_t actorIndex)
     actor.moveDirectionY = 0.0f;
     actor.attackImpactTriggered = false;
     actor.attackCooldownSeconds = actor.recoverySeconds;
+    m_actorBehaviors.restartRevivedActor(actorIndex);
     return true;
 }
 

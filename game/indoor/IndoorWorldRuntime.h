@@ -547,6 +547,7 @@ public:
     bool killMapActor(size_t actorIndex) override;
     bool addMapActorLootItem(size_t actorIndex, const InventoryItem &item) override;
     bool reviveMapActor(size_t actorIndex) override;
+    void hideMapActor(size_t actorIndex) override;
     bool setMapActorHp(size_t actorIndex, int hp) override;
     bool setMapActorImmobile(size_t actorIndex, bool immobile) override;
     bool setMm9ActorCanReceiveDamage(size_t actorIndex, bool canReceiveDamage) override;

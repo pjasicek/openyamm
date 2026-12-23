@@ -21,7 +21,7 @@ inline constexpr const char *ContentModAssetFolder = "assets";
 // The content contract this build implements. A mod's `api: "<major>.<minor>"` needs this major and a minor that is
 // not above this one.
 inline constexpr uint32_t ContentModApiMajor = 1;
-inline constexpr uint32_t ContentModApiMinor = 1;
+inline constexpr uint32_t ContentModApiMinor = 2;
 // The longest mod id (isValidContentModId): the game, the schema and Map Studio's check share it.
 inline constexpr size_t ContentModIdMaxLength = 48;
 

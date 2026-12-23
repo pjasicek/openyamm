@@ -410,7 +410,7 @@ TEST_CASE("mod lua manifest scripts, writes_qbits and aliases")
             "RegisterEvent(1, 'Names', function()\n"
             "    if seal == 14002 and mod.ref('qbits', 'quest_taken') == 140001 and mod.id() == 'isle'\n"
             "        and mod.supports('observers') and mod.supports('observers', 2)\n"
-            "        and not mod.supports('observers', 4) and not mod.supports('teleporters') then\n"
+            "        and not mod.supports('observers', 5) and not mod.supports('teleporters') then\n"
             "        mod.mapSet('names', 1)\n"
             "    end\n"
             "end)\n"),
@@ -462,12 +462,101 @@ TEST_CASE("mod lua two observers deterministic order")
     }
 }
 
+TEST_CASE("mod lua topic predicate gives the topic its title")
+{
+    PartyFixture fixture;
+    std::shared_ptr<ModLuaOwner> owner = std::make_shared<ModLuaOwner>(*ownerOf("isle", 140001, 140099));
+    owner->ownedRanges["npc_topics"].emplace_back(61001, 61099);
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Global, "",
+        {chunkOf(owner, "events/topics.lua",
+            "assert(mod.supports('npc_dialogue', 2) and mod.supports('party', 3))\n"
+            "RegisterCanShowTopic(61001, function() return true, tr('Pay {gold}g', {gold = evt.QuestGold(400)}) end)\n"
+            "RegisterCanShowTopic(61002, function() return true end)\n"
+            "RegisterCanShowTopic(61003, function() return true, ' \\n ' end)\n"
+            "RegisterCanShowTopic(61004, function() return true, 'Zapla\\u{165}\\nhned' end)\n"
+            "RegisterCanShowTopic(61005, function() return false, 'Hidden' end)\n"
+            "RegisterCanShowTopic(61006, function() return true, 7 end)\n")},
+        modErrors);
+    REQUIRE_MESSAGE(modErrors.empty(), (modErrors.empty() ? "" : modErrors.front()));
+    const auto title = [&](uint16_t topicId)
+    {
+        std::string text = "unset";
+        const bool shown = fixture.eventRuntime.canShowTopic(
+            program, topicId, fixture.runtimeState, &fixture.party, nullptr, &text);
+        return (shown ? "shown:" : "hidden:") + text;
+    };
+    // Standard pays the quest's gold as it is.
+    CHECK(title(61001) == "shown:Pay 400g");
+    CHECK(title(61002) == "shown:");
+    CHECK(title(61003) == "shown:");
+    CHECK(title(61004) == "shown:Zapla\u0165 hned");
+    CHECK(title(61005) == "hidden:Hidden");
+    CHECK(title(61006) == "shown:");
+}
+
+TEST_CASE("mod lua maps go by their file name, and a filter on another kind of name never runs")
+{
+    PartyFixture fixture;
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, "",
+        {chunkOf(ownerOf("isle"), "events/watch.lua",
+            "assert(mod.supports('observers', 4))\n"
+            "mod.on('map_enter', {map = 'ModLua.ODM'}, function(e)\n"
+            "    evt.StatusText(e.map .. '|' .. evt.GetCurrentMapName())\n"
+            "end)\n"
+            "mod.on('map_enter', {map = 'other.blv'}, function() evt.StatusText('elsewhere') end)\n"),
+            chunkOf(ownerOf("cove"), "events/shown.lua",
+                "mod.on('map_leave', {map = 'Amber Island'}, function() end)\n"),
+            chunkOf(ownerOf("reef"), "events/hit.lua",
+                "mod.modify('damage', {map = 'Amber Island'}, function() end)\n")},
+        modErrors);
+    // Said in the log and by mod check; the mod is not turned off for it.
+    CHECK(modErrors.empty());
+    REQUIRE(fixture.eventRuntime.executeOnLoadEvents(program, std::nullopt, fixture.runtimeState, &fixture.party));
+    REQUIRE(fixture.runtimeState.statusMessages.size() == 1);
+    CHECK(fixture.runtimeState.statusMessages.front() == "modlua.odm|modlua.odm");
+}
+
+TEST_CASE("mod lua damage modifier sees the target's hit points")
+{
+    PartyFixture fixture;
+    std::vector<std::string> errors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, "",
+        {chunkOf(ownerOf("isle"), "events/yield.lua",
+            "assert(mod.supports('combat', 2))\n"
+            "mod.modify('damage', {targetMonster = 42}, function(hit)\n"
+            "    local least = hit.maxHp // 10\n"
+            "    if hit.hpBefore - hit.amount < least then return hit.hpBefore - least end\n"
+            "end)\n"
+            "mod.on('damage_applied', {targetMonster = 42}, function(hit)\n"
+            "    mod.set('left', hit.hpAfter * 1000 + hit.maxHp)\n"
+            "end)\n")}, errors);
+    REQUIRE_MESSAGE(errors.empty(), (errors.empty() ? "" : errors.front()));
+    EventRuntimeState::ActiveHookContext &context = fixture.runtimeState.activeHookContext.emplace();
+    context.kind = EventRuntimeHookKind::ModGameplay;
+    ModGameplayEvent &hit = context.gameplay;
+    hit.byParty = true;
+    hit.monster = 42;
+    hit.hpBefore = 50;
+    hit.maxHp = 200;
+    hit.amount = hit.originalAmount = 80;
+    REQUIRE(fixture.eventRuntime.executeHooks(
+        program, std::nullopt, context.kind, fixture.runtimeState, &fixture.party));
+    CHECK(context.damageOverride == 30);
+    context.damageOverride.reset();
+    hit.hook = ModHook::DamageApplied;
+    hit.hpAfter = 20;
+    REQUIRE(fixture.eventRuntime.executeHooks(
+        program, std::nullopt, context.kind, fixture.runtimeState, &fixture.party));
+    CHECK(fixture.runtimeState.namedGlobalVars["mod:isle:left"] == 20200);
+}
+
 TEST_CASE("mod lua map_enter payload carries its cause")
 {
     std::vector<std::string> modErrors;
     const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, "",
         {chunkOf(ownerOf("isle"), "events/watch.lua",
-            // The map's name comes from the world runtime, which this fixture has not: an empty name.
             "mod.on('map_enter', {}, function(payload) evt.StatusText(payload.map .. '|' .. payload.cause) end)\n"
             "mod.on('map_enter', {cause = 'load'}, function(payload) evt.StatusText('loaded') end)\n")},
         modErrors);
@@ -478,7 +567,7 @@ TEST_CASE("mod lua map_enter payload carries its cause")
         PartyFixture fixture;
         fixture.runtimeState.mapEnterCause = pCause;
         REQUIRE(fixture.eventRuntime.executeOnLoadEvents(program, std::nullopt, fixture.runtimeState, &fixture.party));
-        std::vector<std::string> expected = {std::string("|") + pCause};
+        std::vector<std::string> expected = {std::string("modlua.odm|") + pCause};
 
         if (std::string(pCause) == "load")
         {
@@ -659,7 +748,7 @@ TEST_CASE("mod lua NPC actions check computed ownership and persist dialogue cha
     std::vector<std::string> errors;
     const ModLuaChunk script = chunkOf(owner, "events/npc.lua", R"lua(
 RegisterEvent(10, nil, function()
-    assert(mod.supports("npc_dialogue", 1) and not mod.supports("npc_dialogue", 2))
+    assert(mod.supports("npc_dialogue", 1) and not mod.supports("npc_dialogue", 3))
     local foreign = 1
     assert(not pcall(evt.MoveNPC, foreign, 2))
     assert(not pcall(evt.SpeakNPC, foreign))
@@ -765,6 +854,13 @@ end)
 )lua", true),
             chunkOf(ownerOf("cove"), "events/other.lua", R"lua(
 RegisterEvent(2, nil, function()
+    assert(mod.supports("map_objects", 4))
+    assert(evt.GetMapActorHp(0) == nil)
+    assert(not pcall(evt.GetMapActorHp, -1))
+    assert(not pcall(evt.SetMapActorHp, 0, 5))
+    assert(not pcall(evt.ReviveMapActor, 0))
+    assert(evt.QuestGold(0) == 0 and evt.QuestGold(10000000) == 10000000)
+    assert(not pcall(evt.QuestGold, -1) and not pcall(evt.QuestGold, 10000001))
     assert(not pcall(evt.SetMonsterBit, 2, MonsterBits.Hostile, true))
     assert(not pcall(evt.DamageMonstersInBox, 1, 0, 0, 0, 1, 1, 1, 10))
     assert(not pcall(evt.SetChestBit, 0, ChestFlag.Opened, true))

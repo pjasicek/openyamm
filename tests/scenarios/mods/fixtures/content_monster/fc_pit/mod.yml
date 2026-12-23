@@ -2,14 +2,18 @@ format: 2
 id: fc_pit
 name: The wisp pit
 version: "1.0.0"
-api: "1.1"
+api: "1.2"
 save_schema: 1
 worlds: [mm7]
-lua_api: {version: "1.1", features: {map_objects: 3, behaviors: 1, party: 1}}
+lua_api:
+  version: "1.2"
+  features: {map_objects: 4, behaviors: 1, party: 3, combat: 2, npc_dialogue: 2, observers: 4}
 idRanges:
   maps: {begin: 9690, end: 9690}
   items: {begin: 14301, end: 14309}
   monsters: {begin: 20101, end: 20103}
+  npcs: {begin: 7191, end: 7199}
+  npc_topics: {begin: 61191, end: 61199}
 tables:
   - {table: map_stats, append: tables/maps.yml}
   - {table: bolster_maps, append: tables/bolster_maps.yml}
@@ -17,8 +21,12 @@ tables:
   - {table: monster_stats, append: tables/monster_stats.yml}
   - {table: monster_descriptors, append: tables/monster_descriptors.yml}
   - {table: monster_drops, append: tables/monster_drops.yml}
+  - {table: npcs, append: tables/npcs.yml}
+  - {table: npcs, attach: tables/npc_topic_slots.yml}
+  - {table: npc_topics, append: tables/npc_topics.yml}
 maps:
   - {world: mm7, file: fc_pit.blv, kind: new}
+scripts: [scripts/pit.lua]
 bindings:
   - {kind: actor_models, file: models/actors.yml}
   - {kind: modifiers, file: models/modifiers.yml}

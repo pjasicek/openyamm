@@ -16089,6 +16089,16 @@ bool IndoorWorldRuntime::setMapActorPositionAt(size_t actorIndex, float x, float
     aiState.homePreciseX = aiState.preciseX;
     aiState.homePreciseY = aiState.preciseY;
     aiState.homePreciseZ = aiState.preciseZ;
+
+    if (MapDeltaData *pMapDeltaData = mapDeltaData();
+        pMapDeltaData != nullptr && actorIndex < pMapDeltaData->actors.size()
+        && pMapDeltaData->actors[actorIndex].fillPosition)
+    {
+        MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
+        actor.fillPosition = std::array<int32_t, 3>{actor.x, actor.y, actor.z};
+        actor.fillSectorId = actor.sectorId;
+    }
+
     return true;
 }
 
@@ -20626,6 +20636,11 @@ std::vector<size_t> IndoorWorldRuntime::spawnMonsters(const GameplayMonsterSpawn
         else if (request.healthMultiplier != 1.0f)
         {
             actor.hp = std::max(1, int(std::lround(float(actor.hp) * request.healthMultiplier)));
+
+            if (MapActorAiState &aiState = m_mapActorAiStates[spawned[index]]; aiState.bolster)
+            {
+                aiState.bolster->maxHp = actor.hp;
+            }
         }
 
         if (request.moveSpeed)
@@ -23590,6 +23605,42 @@ void IndoorWorldRuntime::raiseSlainMapActor(size_t actorIndex, const MonsterTabl
     std::erase(m_actorCorpsePhysicsActorIndices, actorIndex);
 }
 
+namespace
+{
+void orderIndoorActorHidden(MapDeltaData &map, EventRuntimeState *pEvents, size_t actorIndex, bool hidden)
+{
+    MapDeltaActor &actor = map.actors[actorIndex];
+    const uint32_t invisible = static_cast<uint32_t>(EvtActorAttribute::Invisible);
+    actor.attributes = hidden ? actor.attributes | invisible : actor.attributes & ~invisible;
+
+    if (pEvents == nullptr)
+    {
+        return;
+    }
+
+    std::vector<uint32_t> group;
+
+    for (size_t index = 0; index < map.actors.size(); ++index)
+    {
+        if (map.actors[index].group == actor.group)
+        {
+            group.push_back(uint32_t(index));
+        }
+    }
+
+    orderActorHidden(*pEvents, uint32_t(actorIndex), actor.group, group, hidden);
+}
+}
+
+void IndoorWorldRuntime::hideMapActor(size_t actorIndex)
+{
+    if (MapDeltaData *pMapDeltaData = mapDeltaData();
+        pMapDeltaData != nullptr && actorIndex < pMapDeltaData->actors.size())
+    {
+        orderIndoorActorHidden(*pMapDeltaData, eventRuntimeState(), actorIndex, true);
+    }
+}
+
 bool IndoorWorldRuntime::reviveMapActor(size_t actorIndex)
 {
     MapDeltaData *pMapDeltaData = mapDeltaData();
@@ -23608,10 +23659,11 @@ bool IndoorWorldRuntime::reviveMapActor(size_t actorIndex)
         return false;
     }
 
-    // A body without a corpse was hidden at its death.
-    actor.attributes &= ~static_cast<uint32_t>(EvtActorAttribute::Invisible);
+    // A body without a corpse was hidden at its death; an order may have hidden it too.
+    orderIndoorActorHidden(*pMapDeltaData, eventRuntimeState(), actorIndex, false);
     actor.currentActionAnimation = indoorActionAnimationFromActorAi(ActorAiAnimationState::Standing);
     raiseSlainMapActor(actorIndex, *pStats);
+    m_actorBehaviors.restartRevivedActor(actorIndex);
     return true;
 }
 
@@ -23993,7 +24045,10 @@ bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(
     if (observesDamage() && actorIndex < m_mapActorAiStates.size()
         && m_mapActorAiStates[actorIndex].hostileToParty && !partyAlly)
     {
-        modifyPartyHit(modHit.emplace(), attack, actorIndex, resolvedMonsterId, critical, actor.hp, damage);
+        int hp = actor.hp;
+        int maxHp = actor.hp;
+        mapActorHp(actorIndex, hp, maxHp);
+        modifyPartyHit(modHit.emplace(), attack, actorIndex, resolvedMonsterId, critical, hp, maxHp, damage);
     }
 
     // Story scripts can force a result even when a modifier cancelled the ordinary hit.
@@ -24180,7 +24235,8 @@ bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(
     }
 
     wakeIndoorActorNeighbours(actorIndex);
-    return actor.hp != previousHp || shieldHit.absorbed || shieldHit.broke;
+    // By the blow, not by the health left: a script may have raised the slain at once (evt.ReviveMapActor).
+    return nextHp != previousHp || shieldHit.absorbed || shieldHit.broke;
 }
 
 bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(

@@ -408,7 +408,9 @@ TEST_CASE("mod registry: a release's fit for this game")
     CHECK(classifyModRegistryRelease(index.mods[0].releases[0], ContentModApiMajor, ContentModApiMinor, mounted)
         == ModRegistryFit::UntestedNewer);
     CHECK(classifyModRegistryRelease(release("1.1"), 1, 0, mounted) == ModRegistryFit::NeedsNewerGame);
-    CHECK(classifyModRegistryRelease(release("1.1"), ContentModApiMajor, ContentModApiMinor, mounted)
+    CHECK(classifyModRegistryRelease(release("1.1"), 1, 1, mounted) == ModRegistryFit::Compatible);
+    CHECK(classifyModRegistryRelease(release("1.2"), 1, 1, mounted) == ModRegistryFit::NeedsNewerGame);
+    CHECK(classifyModRegistryRelease(release("1.2"), ContentModApiMajor, ContentModApiMinor, mounted)
         == ModRegistryFit::Compatible);
 }
 
