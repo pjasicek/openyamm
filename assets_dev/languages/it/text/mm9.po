@@ -32912,17 +32912,17 @@ msgstr "+{amount} {stat} temporaneamente"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/common/mm9_common.lua:422
 msgid "+{amount} {school} Resistance!"
-msgstr "+{amount} resistenza ({school})!"
+msgstr "+{amount} alla resistenza ({school})!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/common/mm9_common.lua:426 assets_dev/worlds/mm9/events/common/mm9_common.lua:450
 msgid "+{amount} {school} Resistance temporarily"
-msgstr "+{amount} resistenza ({school}) temporaneamente"
+msgstr "+{amount} alla resistenza ({school}) per un periodo limitato"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/common/mm9_common.lua:439
 msgid "The party gains +{amount} {school} Resistance!"
-msgstr "Il gruppo ottiene +{amount} resistenza ({school})!"
+msgstr "Il gruppo ottiene +{amount} alla resistenza ({school})!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/common/mm9_common.lua:459
@@ -33464,24 +33464,23 @@ msgstr "La porta è chiusa a chiave."
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
 msgid "Ebora: Concubine!!  Get my towel!!"
-msgstr "Ebora: Concubina!! Prendi il mio asciugamano!!"
+msgstr "Ebora: Concubina! Portami l’asciugamano!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
 msgid "Ebora: Gosh this bathhouse is soooo lovely... aaahhhh..."
-msgstr "Ebora: Oh, queste terme sono cosììì belle... aaahhhh..."
+msgstr "Ebora: Ah, che meraviglia questi bagni... aaahhhh..."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
 msgid ""
 "Ebora: Thank you my large friend for inviting me to this cozy bathhouse!"
-msgstr ""
-"Ebora: Grazie, mio grosso amico, per avermi invitata in queste terme accoglienti!"
+msgstr "Ebora: Grazie, mio grande amico, per avermi invitata in questi bagni così accoglienti!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
 msgid "Ebora: What's that?  Did you three concubines hear something?"
-msgstr "Ebora: Cos’è stato? Voi tre concubine avete sentito qualcosa?"
+msgstr "Ebora: Cos’è stato? Voi tre, mie concubine, avete sentito qualcosa?"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
@@ -35867,7 +35866,7 @@ msgstr "Fiamme accese accanto alle pietre indicate (da sinistra): {stones}."
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
 msgid "Only 1 chance left!!!"
-msgstr "Resta solo 1 possibilità!!!"
+msgstr "Resta una sola possibilità!!!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262

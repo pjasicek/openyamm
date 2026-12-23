@@ -11925,17 +11925,17 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:853
 msgid "Take me"
-msgstr "Prendi me"
+msgstr "Prendi la mia vita"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:853
 msgid "Take my friends"
-msgstr "Prendi i miei amici"
+msgstr "Prendi la vita dei miei amici"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:854
 msgid "Make me king"
-msgstr "Fammi re"
+msgstr "Fammi diventare re"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:865
 msgid ""
