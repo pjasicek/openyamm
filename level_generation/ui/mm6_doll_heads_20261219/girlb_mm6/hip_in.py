@@ -1,7 +1,7 @@
-"""Hip input for girlb's pose B: the canvas box 160,290,300,470 at four times the size, the hip hand left over from
+"""Hip input for pose B (girlb, girlc: the same doll type): the canvas box 160,290,300,470 at four times the size, the hip hand left over from
 pose A (skin in --skin x0,y0,x1,y1 of the box) covered with the blurred colours around it.
 
-usage: python girlb_mm6/hip_in.py <layer dir> <out.png> [--skin 55,90,90,130]
+usage: python girlb_mm6/hip_in.py <layer dir> <out.png> [--skin 55,90,90,130] [--row 41]
 """
 import argparse
 import sys
@@ -15,10 +15,11 @@ parser = argparse.ArgumentParser()
 parser.add_argument('layers')
 parser.add_argument('out')
 parser.add_argument('--skin', default='55,90,90,130')
+parser.add_argument('--row', type=int, default=41)
 args = parser.parse_args()
 BOX = (160, 290, 300, 470)
 x0, y0, x1, y1 = (int(v) for v in args.skin.split(','))
-p = np.asarray(doll.pose_picture(41, args.layers, (60, 47), 'B').crop(BOX).convert('RGB')).astype(float)
+p = np.asarray(doll.pose_picture(args.row, args.layers, (60, 47), 'B').crop(BOX).convert('RGB')).astype(float)
 r, g, b = (p[..., i] for i in range(3))
 yy, xx = np.mgrid[0:p.shape[0], 0:p.shape[1]]
 box = (xx >= x0) & (xx < x1) & (yy >= y0) & (yy < y1)

@@ -1,15 +1,15 @@
 """Lay the original MM6 doll's head (hair, headband, lock) onto a composed pose A, scaled at the eyes.
 
 usage: python girla_mm6/mm6_head_on.py <mm6 body.png> <in_poseA.png> <mask_A.png> <out.png> [--eyes X,Y] [--sx F]
-       [--xknots P0,P1,P2] [--mm6-eyes X,Y] [--edges L,R] [--neck-x X] [--hair blond|dark] [--lock y0,y1,x0,slope]
+       [--xknots P0,P1,P2] [--mm6-eyes X,Y] [--edges L,R] [--neck-x X] [--hair blond|dark|auburn] [--lock y0,y1,x0,slope]
 
 The MM6 eye middle (--mm6-eyes, girla 61.5,25) lands on pose A's --eyes (default 390,128), 4.27 pose pixels per MM6
 pixel (eye distance 15 -> 64). --xknots: pose x of the MM6 hair's left edge, eye middle and right edge (--edges, girla
 43,86), linear between and beyond, so the hair fills the outline on both sides while face and neck stay centred.
---sx: other horizontal scale instead. Down to MM6 row 52 the MM6 head replaces the old head (fading out below row 52
+--sx: other horizontal scale instead. --scale: the whole head that much larger (girlc 1.2). Down to MM6 row 52 the MM6 head replaces the old head (fading out below row 52
 except the neck column around --neck-x and the hair); between the --lock rows only its hair right of x0 + (60 - y) *
 slope (the lock beside the neck, girla 50,66,67,0.4) is laid on. --hair: what counts as hair (blond: golden; dark:
-black or blue-black). Nothing goes outside mask_A.
+black or blue-black; auburn: red-brown, girlc). Nothing goes outside mask_A.
 """
 import argparse
 
@@ -24,14 +24,15 @@ parser.add_argument('mask')
 parser.add_argument('out')
 parser.add_argument('--eyes', default='390,128')
 parser.add_argument('--sx', type=float)
+parser.add_argument('--scale', type=float, default=1.0, help='head size factor on top of 4.27')
 parser.add_argument('--xknots')
 parser.add_argument('--mm6-eyes', default='61.5,25')
 parser.add_argument('--edges', default='43,86')
 parser.add_argument('--neck-x', type=float)
-parser.add_argument('--hair', default='blond', choices=('blond', 'dark'))
+parser.add_argument('--hair', default='blond', choices=('blond', 'dark', 'auburn'))
 parser.add_argument('--lock', default='50,66,67,0.4')
 args = parser.parse_args()
-S = 4.27
+S = 4.27 * args.scale
 MM6_EYES = tuple(float(v) for v in args.mm6_eyes.split(','))
 POSE_EYES = tuple(float(v) for v in args.eyes.split(','))
 NECK_X = args.neck_x if args.neck_x is not None else MM6_EYES[0]
@@ -59,6 +60,8 @@ c = c / np.maximum(a[..., None], 1e-3)
 r, g, b = c[..., 0], c[..., 1], c[..., 2]
 if args.hair == 'blond':
     hair = (g > 0.45 * r) & (b < 0.38 * r) & (r > 60)
+elif args.hair == 'auburn':
+    hair = ((g < 0.5 * r) & (r < 210)) | (c.max(-1) < 60)
 else:
     hair = (c.max(-1) < 75) | ((b > r + 8) & (c.max(-1) < 140))
 hair = ndimage.binary_opening(hair, iterations=2)
@@ -74,7 +77,7 @@ lock_part = ndimage.gaussian_filter(lock.astype(float), 1.0)
 wgt = np.where(sy < 58, a * head_part, 0) + np.where(sy >= ly0, a * lock_part, 0)
 wgt = np.clip(wgt, 0, 1)
 # the old head goes: down to MM6 row 52 the backdrop is grey wherever the MM6 head is not
-near = np.abs(xx - POSE_EYES[0]) < 130
+near = np.abs(xx - POSE_EYES[0]) < 130 * args.scale
 old = near & (sy < 52)
 res = pose.copy()
 res[old] = GREY

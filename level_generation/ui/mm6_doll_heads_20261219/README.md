@@ -308,3 +308,49 @@ pixel). Scripts in `girlb_mm6/` (and girla's in `girla_mm6/`), work in `work/gir
    followed by `girlb_mm6/backdrop_cut.py`. Levelling the left side too (a shorter skirt) was rejected.
 7. Grey backdrop between bodice and left arm in A: `repair_colour.py 41 <dir> --key rhd|bod --box 134,272,146,290
    --bad notred` (a wider box takes gold off the bodice). `fill_holes.py`, `check_doll.py` green, `all_poses.sh 41`.
+
+## girlc in MM6's own style (accepted 2026-12-23)
+
+Same rules as girla and girlb. Scripts in `girlc_mm6/` (and girla's and girlb's), work in `work/girlc_mm6/` (row 43),
+final layers in `work/girlc_mm6/c6a`.
+
+1. Outfit: `prompts/girlc_mm6.txt` on pose A with `ref_mm6.png` and `ref_mm6_arm.png`, 0.9 seed 2 (royal blue satin
+   tunic with a gold and blue checkered trim, studded belt, blue trousers). Boots: the shafts painted over first, then
+   `prompts/legs2_girlc_mm6.txt` 0.75 seed 2 (short plum boots; `legs_girlc_mm6.txt` was the first try). Poses B and
+   C: `prompts/girlc_mm6_bc.txt` on in_poseC with the finished pose A as image 2, seed 1. Hip in B/C:
+   `girlb_mm6/hip_in.py --row 43` and `prompts/hip_girlc_mm6.txt` 0.7.
+2. Head: `girla_mm6/mm6_head_on.py work/mm6_orig/grlcbod.png ... --hair auburn --scale 1.1` (the user picked 1.1 from
+   1.0-1.3; MM6's own proportion 1.32 was "viel zu groß"), `prompts/mm6head_girlc.txt` 0.6, `girla_mm6/portrait_head.py
+   <body> girlc01.png <out> --scale 0.6325 --drop 0 --doll-eyes 66,58.6 --portrait-eyes 57.7,74 --chin 136 --band 0,0
+   --face-only` and `girlb_mm6/hair_match.py --mode auburn` with the MM6 doll as reference (hair "wie MM6"). In review
+   the head went to 95 %: `girlc_mm6/head_scale_fill.py --scale 0.95 --centre 66,96 --full 92 --base 99` (about the
+   chin; the hair band is stretched so it still fills the outline, the necklace rows stay), the face laid on again
+   sharp with `--scale 0.6009 --doll-eyes 66,60.47`.
+3. Skin and neck: `girlc_mm6/skin_match.py <dir> girlc01.png grlc --face 66,69.6,21,30 --body-box 50,108,85,150` gives
+   every layer the portrait's skin hue. The neck is as wide as the portrait's: 28-29 px in rows 98-124, centred under
+   the face middle 66 (`girlc_mm6/neck_widen.py --rows 98,124 --width 29 --centre 66 --ease 5`; a narrower neck made the
+   head look shifted right). Its left edge runs as one curve from the jaw to the collar (`girlc_mm6/neck_edge.py
+   --edge "86:49 ... 115:51" --cut-until 100`), the hair beside it is `prompts/neck_side_girlc.txt` 0.8 seed 2 laid in
+   with `girlc_mm6/merge_left.py --box 32,76,72,124 --keep 41,78,48,94` (face and earring stay pixel for pixel), then
+   `girlc_mm6/edge_clean.py --rows 86,111` (one edge line with rim light). The choker of gold beads under the chin is
+   `prompts/choker_girlc_mm6.txt` 0.6 seed 2, `girlc_mm6/neck_tone.py` evens the skin under it. A wider neck needs a
+   wider chain: `girlc_mm6/chain_mirror.py --axis 66.5` copies its right half mirrored to the left; the middle beads
+   were redrawn by hand as 2x2 with their lower rim line.
+4. Arms and hands: the forearms take the upper arm's skin (`girlc_mm6/arm_match.py 43 <dir> --hue`). Hands below the
+   wrist come from girla's accepted layers (`d8a621f156`): rhd and lho `girla_mm6/hand_from.py --alpha`, the fists
+   lhd/lhu with `girlc_mm6/wrist_blend.py` (no step at the wrist), the raised fist (rhu/rhb)
+   `girlc_mm6/raised_fist.py --arm-gain 1.6,1.65,1.5 --fade 42,52` and `wrist_blend.py --side left --rows 38,20 --limit
+   <MMerge rhu>`. Hip hand (lho): only the fingers were too short, the back of the hand fits:
+   `girlc_mm6/finger_stretch.py --knuckles 106 --scale 1.3 --from-x 7`, the thumb tip rounded and the dark crease at
+   the hand's edge lightened by hand. The forearm edges are smooth curves (`girlc_mm6/edge_aa.py`; the same on girla's
+   and girlb's lho, where the mask's own kink showed as stairs), the elbow seam `girlc_mm6/elbow_join.py --offset
+   114,202` (lho) and `138,202` (lhd, lhu): a colour join over the top rows at full alpha (an alpha fade fails
+   check_doll's gap and step).
+5. Clothing: the belt's silver stripes run on to both ends (`girlc_mm6/stripe_extend.py`, bod `--from 32,237 --to
+   27`, `--from 91,218 --to 95 --slope -0.3`, the lower one `--from 95,230.6 --to 100 --slope -0.35`), grey flecks
+   beside the last stud removed by hand. The checkered trim's grey blotches: `girlc_mm6/trim_fix.py`; its dark gold
+   outer edge line has to run unbroken (a 1 px nub or a near-black stretch reads as a gap; set by hand in rows
+   364-376).
+6. `check_doll.py` green except stairs 116: the narrow background gaps between tunic and hip forearm and between thumb
+   and fingers. The user wants them open (filling them with a shadow was rejected). `all_poses.sh 43`. A hair lock over
+   the right shoulder was not made.
