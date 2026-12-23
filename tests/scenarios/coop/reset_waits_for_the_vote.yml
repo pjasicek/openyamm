@@ -1,0 +1,71 @@
+id: coop.reset_waits_for_the_vote
+title: "Co-op - a dungeon chosen for a reset is reset when the party sets off, not when the others refuse (OY-1254)"
+world: mm6
+mode: faithful
+tags: [coop, maw, regression]
+steps:
+  - note:
+      text: >-
+        MAW offers to reset the cleared Free Haven Sewer at its house entrance. With other players in the world the
+        trip waits for them, and so does the reset. Player 1 refuses: the sewer entered next with OK is still
+        cleared, and its next reset is still the first one. Player 1 agrees to a second Reset: the monsters are back,
+        once.
+  - new_game_flow:
+      start_map: sewer.blv
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - {name: Ann, class: Knight, level: 60, skills: [], equipment: {}}
+          - {name: Bob, class: Cleric, level: 60, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, amount: 1000000000}
+  - advance_runtime: {seconds: 2}
+  - assert: {ruleset: {id: maw, map_cleared: true}}
+  - load_map: {map: outc2.odm}
+  - clear_hostiles: {radius: 90000}
+  # A day-time arrival, so the houses are open.
+  - advance_game_time: {hours: 4}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: coop on, expect_contains: "co-op session: on"}
+  - console: {line: "coop add 300 0", expect_contains: "player 1 at"}
+  - execute_event: {id: 59}
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {kind: house_extra_exit, action_id: 1266}
+  - select_topic: {match_label: "Enter"}
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {match_label: "Reset"}
+  - advance_runtime: {seconds: 0.5, follow_map_move: true}
+  - console: {line: coop show, expect_contains: "travel to sewer.blv proposed by player 0, 0 accepted"}
+  - console: {line: "coop vote 1 no", expect_contains: "player 1 voted no"}
+  - advance_runtime: {seconds: 0.5, follow_map_move: true}
+  - assert: {map: outc2.odm}
+  # Nobody went, so nothing was reset: the sewer is entered cleared.
+  - execute_event: {id: 59}
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {kind: house_extra_exit, action_id: 1266}
+  - select_topic: {match_label: "Enter"}
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {match_label: "OK"}
+  - advance_runtime: {seconds: 0.5, follow_map_move: true}
+  - console: {line: coop show, expect_contains: "travel to sewer.blv proposed by player 0, 0 accepted"}
+  - console: {line: "coop vote 1 yes", expect_contains: "player 1 voted yes"}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: sewer.blv, ruleset: {id: maw, map_cleared: true}}
+  - console: {line: "actor remaining", expect_contains: "slain, 0 left"}
+  - load_map: {map: outc2.odm}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 59}
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {kind: house_extra_exit, action_id: 1266}
+  - select_topic: {match_label: "Enter"}
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {match_label: "Reset"}
+  - advance_runtime: {seconds: 0.5, follow_map_move: true}
+  - console: {line: coop show, expect_contains: "travel to sewer.blv proposed by player 0, 0 accepted"}
+  - console: {line: "coop vote 1 yes", expect_contains: "player 1 voted yes"}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: sewer.blv, ruleset: {id: maw, map_cleared: false}}
+  - console: {line: "actor remaining", expect_contains: "sewer.blv: 0 / "}

@@ -14528,6 +14528,16 @@ std::string GameApplication::statisticsDifficulty(const RulesetSelection &rulese
     return ruleset.isStandard() ? std::string() : std::string(rulesetDifficultyId(ruleset.options.difficulty));
 }
 
+namespace
+{
+std::string statisticsChallengeMode(const RulesetSelection &ruleset)
+{
+    const RulesetChallengeMode mode = ruleset.options.challengeMode;
+    return ruleset.isStandard() || mode == RulesetChallengeMode::None ? std::string()
+                                                                      : std::string(rulesetChallengeModeId(mode));
+}
+} // namespace
+
 void GameApplication::updatePlaythroughStatistics(float realDeltaSeconds, bool gameplayLoaded)
 {
     PlaythroughStatistics &statistics = m_gameSession.playthroughStatistics();
@@ -17605,7 +17615,8 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
             isQuickSavePath(path) ? StatLoadKind::Quick : StatLoadKind::Menu,
             worldIdOfMap(saveData->mapFileName),
             saveData->ruleset.id,
-            statisticsDifficulty(saveData->ruleset));
+            statisticsDifficulty(saveData->ruleset),
+            statisticsChallengeMode(saveData->ruleset));
     }
     else
     {
@@ -17705,6 +17716,12 @@ void GameApplication::resumeMenuGameplay()
 {
     // Keep the Escape used to resume from opening the menu again until it is released.
     m_gameSession.gameplayScreenRuntime().interactionState().menuToggleLatch = true;
+
+    if (SDL_Window *pWindow = SDL_GetKeyboardFocus())
+    {
+        rememberPointerOverScreen(m_gameSession.gameplayScreenState().gameplayMouseLookState().pointer, pWindow);
+    }
+
     m_screenManager.setActiveScreen(nullptr);
     if (m_pMapSceneRuntime)
     {
@@ -17977,6 +17994,13 @@ void GameApplication::openMenuScreen(bool paused)
     }
     if (SDL_Window *pWindow = SDL_GetKeyboardFocus())
     {
+        if (paused && SDL_GetWindowRelativeMouseMode(pWindow))
+        {
+            // The pause menu is a screen like the others (OY-677).
+            placePointerAfterMouseLook(
+                m_gameSession.gameplayScreenState().gameplayMouseLookState().pointer, pWindow, true);
+        }
+
         SDL_SetWindowRelativeMouseMode(pWindow, false);
     }
     SDL_ShowCursor();
@@ -18651,7 +18675,8 @@ bool GameApplication::startNewSession(std::optional<uint32_t> rosterId, bool ini
     const MapStartDestination startupDestination = resolveStartupDestination();
     m_gameSession.setCurrentMapFileName(startupDestination.mapFileName);
     m_gameSession.playthroughStatistics().beginNewPlaythrough(
-        worldIdOfMap(startupDestination.mapFileName), ruleset.id, statisticsDifficulty(ruleset));
+        worldIdOfMap(startupDestination.mapFileName), ruleset.id, statisticsDifficulty(ruleset),
+        statisticsChallengeMode(ruleset));
     // The debug quick start (a roster party or the configured start, without character creation).
     m_gameSession.playthroughStatistics().markAssisted(std::string(Engine::trNoop("debug start")));
     m_playthroughStatisticsMap.clear();
@@ -18807,7 +18832,8 @@ bool GameApplication::startNewSessionFromCharacterCreation(
     const MapStartDestination startupDestination =
         continentStartDestination.value_or(resolveStartupDestination());
     m_gameSession.playthroughStatistics().beginNewPlaythrough(
-        worldIdOfMap(startupDestination.mapFileName), options.ruleset.id, statisticsDifficulty(options.ruleset));
+        worldIdOfMap(startupDestination.mapFileName), options.ruleset.id, statisticsDifficulty(options.ruleset),
+        statisticsChallengeMode(options.ruleset));
 
     if (options.preserveDebugLoadout)
     {
@@ -19230,6 +19256,7 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
         pActiveScreenForInput == nullptr && hudScreenStateForInput == GameplayHudScreenState::Gameplay
         && !GameplayQuickItems::needsCursor(m_gameSession.gameplayScreenRuntime())
         && !GameplayMenuRing::isOpen(m_gameSession.gameplayScreenRuntime()));
+    m_gameInputSystem.setGamepadTargeting(m_gameSession.gameplayScreenState().pendingSpellTarget().active);
     m_gameInputSystem.updateFromEngineInput(
         width,
         height,
@@ -20415,6 +20442,13 @@ bool GameApplication::processPendingMapMove()
                 m_gameSession.gameplayScreenRuntime().setStatusBarEvent(exit.text, 4.0f);
                 return false;
         }
+    }
+
+    // The players agreed to a trip into a dungeon that is to be reset, and nothing refused it.
+    if (pendingMapMove->resetMapOnDeparture)
+    {
+        boundGameRules().monsters.resetMap(*pendingMapMove->resetMapOnDeparture);
+        pendingMapMove->resetMapOnDeparture.reset();
     }
 
     // An ordinary move from a map itself leads to maps themselves.

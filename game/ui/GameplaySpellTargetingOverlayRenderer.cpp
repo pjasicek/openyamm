@@ -116,7 +116,18 @@ void GameplaySpellTargetingOverlayRenderer::renderPendingSpellTargetingOverlay(
     promptRect.width = uiViewport.width;
     promptRect.height = std::round(24.0f * overlayScale);
     promptRect.scale = overlayScale;
+
+    // A long prompt shrinks to the line, where it would lose the words for cancelling. The hair of room left over keeps
+    // the rounding from cutting the last letter.
+    const float promptWidth = context.measureHudTextWidth(promptLayout.fontName, prompt) * overlayScale;
+
+    if (promptWidth > promptRect.width)
+    {
+        promptLayout.textScale = 0.995f * promptRect.width / promptWidth;
+    }
+
     context.renderLayoutLabel(promptLayout, promptRect, prompt);
+    promptLayout.textScale = 1.0f;
 
     if (isSpellId(pendingSpellCast.spellId, SpellId::FingerOfDeath))
     {

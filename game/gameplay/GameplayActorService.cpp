@@ -708,6 +708,7 @@ bool GameplayActorService::hasRunningSpellEffectTimer(const GameplayActorSpellEf
         || state.blindRemainingSeconds > 0.0f
         || state.controlRemainingSeconds > 0.0f
         || state.shrinkRemainingSeconds > 0.0f
+        || state.armorClassHalvedRemainingSeconds > 0.0f
         || state.darkGraspRemainingSeconds > 0.0f
         || state.silenceRemainingSeconds > 0.0f
         || state.moveSlowRemainingSeconds > 0.0f

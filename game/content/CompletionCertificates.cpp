@@ -232,17 +232,7 @@ std::string certificateRulesetLabel(const RulesetSelection &selection, const std
     }
 
     const RulesetOptions &options = selection.options;
-    std::vector<std::string> details;
-
-    if (options.challengeMode != RulesetChallengeMode::None)
-    {
-        details.push_back(Engine::tr(rulesetChallengeModeName(options.challengeMode)));
-    }
-
-    if (!rulesetChallengeModeDifficulty(options.challengeMode))
-    {
-        details.push_back(Engine::tr(rulesetDifficultyName(options.difficulty)));
-    }
+    std::vector<std::string> details = {rulesetDifficultyLabel(options.difficulty, options.challengeMode)};
 
     if (options.randomizer)
     {

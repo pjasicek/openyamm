@@ -563,6 +563,38 @@ bool prefersBow(const Character &character, const ItemTable *pItemTable)
     return pMain == nullptr || !pMain->hasContentFlag("EquipWithoutSkill");
 }
 
+bool classBlasterInHand(const Character &character, const ItemTable *pItemTable)
+{
+    const ClassWeaponRule *pRule = classWeaponRuleOf(character);
+
+    if (pRule == nullptr || !pRule->oneRangedWeapon || pItemTable == nullptr || character.equipment.mainHand == 0
+        || character.equipmentRuntime.mainHand.broken)
+    {
+        return false;
+    }
+
+    const ItemDefinition *pMain = pItemTable->get(character.equipment.mainHand);
+    return pMain != nullptr && blaster(*pMain);
+}
+
+bool shootsAsBow(const Character &character, CharacterAttackMode mode, const ItemTable *pItemTable)
+{
+    return mode == CharacterAttackMode::Bow
+        || (mode == CharacterAttackMode::Blaster && classBlasterInHand(character, pItemTable));
+}
+
+std::string classBlasterTooltip(const Character &character)
+{
+    const ClassWeaponRule *pRule = classWeaponRuleOf(character);
+
+    if (pRule == nullptr || !pRule->oneRangedWeapon)
+    {
+        return {};
+    }
+
+    return Engine::tr("A blaster counts as a bow for the {class}.", {{"class", localizedClassName(character)}});
+}
+
 float damageTakenScale(const Character &character)
 {
     const ClassWeaponRule *pRule = classWeaponRuleOf(character);

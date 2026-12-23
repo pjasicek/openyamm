@@ -59,6 +59,15 @@ struct CharacterRulesRuntime
     // spell the rotation put there (a different spell there means the player bound a new one).
     std::array<int, 2> rotationKinds = {};
     std::array<std::string, 2> rotationSpells;
+    static constexpr size_t RotationQuickSpell = 0;
+    static constexpr size_t RotationAttackOrder = 1;
+
+    // The player bound a spell there: it names the kind anew, also when it is the one the rotation had put there.
+    void spellBoundByPlayer(size_t rotationSlot)
+    {
+        rotationSpells[rotationSlot].clear();
+    }
+
     // Retaliation stacks from covering and their seconds left; a Grandmaster coverer's melee hit adds 15 % to their
     // next cover roll.
     int retaliationStacks = 0;

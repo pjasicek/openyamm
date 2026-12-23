@@ -672,12 +672,20 @@ bool GameplayItemService::tryUseHeldItemOnPartyMember(
             // In a co-op guest's game so does one whose spell still waits for its target: the host takes it with the
             // cast, and a choice called off or a cast refused leaves it.
             Character *pCaster = pParty->member(memberIndex);
+            GameplayScreenState::PendingSpellTargetState &pendingTarget =
+                m_session.gameplayScreenState().pendingSpellTarget();
             const bool paidAtTheCast = m_session.coopReplica()
-                && (m_session.gameplayScreenState().pendingSpellTarget().active
-                    || runtime.utilitySpellOverlayReadOnly().active);
+                && (pendingTarget.active || runtime.utilitySpellOverlayReadOnly().active);
+            const bool usedUp = !paidAtTheCast && !pParty->rules().spells.keepsScroll(*pParty, useResult.spellId);
 
-            if (heldItem.active && ((!paidAtTheCast && !pParty->rules().spells.keepsScroll(*pParty, useResult.spellId))
-                || (pCaster != nullptr && pCaster->addInventoryItem(heldItem.item))))
+            // A used up scroll comes back when it can do nothing for the target chosen later.
+            if (usedUp && pendingTarget.active && pendingTarget.spellId == request.spellId)
+            {
+                pendingTarget.scroll = heldItem.item;
+            }
+
+            if (heldItem.active
+                && (usedUp || (pCaster != nullptr && pCaster->addInventoryItem(heldItem.item))))
             {
                 heldItem = {};
                 pParty->clearHeldItemForQueries();

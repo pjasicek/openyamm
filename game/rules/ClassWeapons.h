@@ -17,6 +17,7 @@ struct CharacterAttackResult;
 class ItemTable;
 enum class EquipmentSlot : uint8_t;
 enum class CombatDamageType;
+enum class CharacterAttackMode;
 
 // The class weapon rules (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 4; docs/hotn/CLASSES.md "Two
 // maces", "Knockback on every blow", "A two-handed weapon in each hand", "Weapons and the drawback"): what a class line
@@ -180,6 +181,14 @@ float pairRecoveryScale(const Character &character, const ItemDefinition *pMainH
 
 // Whether Attack shoots even at melee range, unless a universal melee weapon is in hand.
 bool prefersBow(const Character &character, const ItemTable *pItemTable);
+
+// Whether the main hand holds an intact blaster that is the class's ranged weapon (a oneRangedWeapon class, the
+// Marksman line: a blaster or a bow, never both). The solo bow talents count it as his bow; no other class's blaster.
+bool classBlasterInHand(const Character &character, const ItemTable *pItemTable);
+// Whether an attack of this mode is a bow shot to the solo bow talents: the bow's, or such a blaster's.
+bool shootsAsBow(const Character &character, CharacterAttackMode mode, const ItemTable *pItemTable);
+// The sentence the bow talents' card adds for such a class; empty for any other.
+std::string classBlasterTooltip(const Character &character);
 
 // What every damage the character takes is multiplied by (damageTakenPercent; 1 for a class without it).
 float damageTakenScale(const Character &character);

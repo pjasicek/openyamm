@@ -3127,8 +3127,10 @@ RegisterGlobalEvent(44451, "Quest", function()
 end)
 
 RegisterGlobalEvent(44501, "Quest", function()
-    if (IsQBitSet(QBit(113206)) and IsQBitSet(QBit(113201))) then
+    if (IsQBitSet(QBit(113206)) and not (IsQBitSet(QBit(113202)))) then
         evt.SetMessage(NPCText(44502, "Thank you! It is good to see her back. Here is your reward. And those of you who hunt: the forest has taught you all it can. Walk it now as its lords."))
+        SetQBit(QBit(113200))
+        SetQBit(QBit(113201))
         SetQBit(QBit(113207))
         AddValue(InventoryItem(12334), 12334)
         AddValue(InventoryItem(12334), 12334)
@@ -4046,10 +4048,11 @@ end)
 
 RegisterGlobalEvent(46152, "Promotion", function()
     evt.SetMessage(NPCText(46151, "Another hunter the forest has not met? It has now. Walk it as its lord."))
+    SetQBit(QBit(113201))
     Xeen.promote("sprites")
 end)
 RegisterCanShowTopic(46152, function()
-    return (IsQBitSet(QBit(113207)) and IsQBitSet(QBit(113201)) and Xeen.canPromote("sprites"))
+    return ((IsQBitSet(QBit(113207)) and IsQBitSet(QBit(113201)) and Xeen.canPromote("sprites")) or (IsQBitSet(QBit(113207)) and not (IsQBitSet(QBit(113201))) and not (IsQBitSet(QBit(113202))) and not (IsQBitSet(QBit(113203)))))
 end)
 
 RegisterGlobalEvent(46153, "Promotion", function()

@@ -21,6 +21,7 @@ public:
         input.pState = &state;
         input.pBindings = &bindings;
         input.inPlay = inPlay;
+        input.targeting = targeting;
         input.buttonsCaptured = captured;
         input.screenWidth = 1600;
         input.screenHeight = 900;
@@ -45,6 +46,7 @@ public:
     GamepadMapperSettings settings;
     GamepadMapper mapper;
     bool captured = false;
+    bool targeting = false;
 };
 
 bool held(const GamepadFrameOutput &output, KeyboardAction action)
@@ -584,4 +586,52 @@ TEST_CASE("gamepad D-pad held on a screen steps again after a delay")
     pad.frame(false);
     pad.press(GamepadButton::DpadDown);
     CHECK(pad.frame(false).navigation == GamepadNavigateDown);
+}
+
+TEST_CASE("gamepad chooses a spell's target as on a screen (OY-1150)")
+{
+    GamepadDriver pad;
+    pad.frame();
+    pad.targeting = true;
+    pad.frame();
+    pad.press(GamepadButton::DpadDown);
+    GamepadFrameOutput output = pad.frame();
+    CHECK(output.navigation == GamepadNavigateDown);
+    CHECK(output.pointer.has_value());
+    pad.release(GamepadButton::DpadDown);
+
+    pad.press(GamepadButton::A);
+    output = pad.frame();
+    CHECK(output.leftClickHeld);
+    CHECK_FALSE(held(output, KeyboardAction::Use));
+
+    // The spell is cast: the button still down is the same click, not Use.
+    pad.targeting = false;
+    output = pad.frame();
+    CHECK(output.leftClickHeld);
+    CHECK_FALSE(held(output, KeyboardAction::Use));
+    pad.release(GamepadButton::A);
+    CHECK_FALSE(pad.frame().leftClickHeld);
+
+    pad.targeting = true;
+    pad.press(GamepadButton::B);
+    CHECK(pad.frame().escapeHeld);
+    pad.release(GamepadButton::B);
+
+    pad.state.leftY = -1.0f;
+    pad.state.rightX = 1.0f;
+    const std::optional<std::array<float, 2>> before = pad.frame().pointer;
+    output = pad.frame();
+    CHECK(held(output, KeyboardAction::Forward));
+    CHECK(output.wheelDelta == 0.0f);
+    CHECK(output.lookX == 0.0f);
+    REQUIRE(before);
+    REQUIRE(output.pointer);
+    CHECK((*output.pointer)[0] > (*before)[0]);
+
+    // Without a spell waiting the right stick looks round again.
+    pad.targeting = false;
+    output = pad.frame();
+    CHECK(output.lookX > 0.0f);
+    CHECK_FALSE(output.pointer.has_value());
 }

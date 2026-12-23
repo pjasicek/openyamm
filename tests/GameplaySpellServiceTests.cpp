@@ -11,6 +11,8 @@
 #include "game/party/SummonerPets.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/SpellRules.h"
+#include "game/rules/maw/MawRules.h"
+#include "game/ui/GameplayBattleOrders.h"
 #include "game/ui/GameplayOverlayAdapters.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplaySoloHud.h"
@@ -499,6 +501,142 @@ TEST_CASE("quick cast attacks instead when the quick spell lacks mana or a targe
     {
         CHECK_EQ(pCaster->spellPoints, spellPoints);
         CHECK_EQ(pCaster->recoverySecondsRemaining, 0.0f);
+    }
+}
+
+TEST_CASE("a spell the player binds names the Elementalist's rotation, also the one the rotation put there (OY-709)")
+{
+    using namespace OpenYAMM;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    Engine::AssetFileSystem assets;
+    REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", Engine::AssetScaleTier::X1));
+    Game::GameDataLoader loader;
+    REQUIRE(loader.loadForHeadlessGameplay(assets));
+    Game::GameDataRepository data;
+    data.bind(loader);
+    Game::MawRules rules(Game::RulesetOptions{}, Game::MawMapLevels{});
+    const Game::SpellRules &spellRules = rules.gameRules().spells;
+    Game::Party party;
+    party.seed(Tests::createSpellRegressionPartySeed());
+    party.setRules(&rules.gameRules());
+    Game::Character *pCaster = party.member(0);
+    REQUIRE(pCaster != nullptr);
+    pCaster->className = "Elementalist";
+    // Fire Bolt is a single-target and a shotgun spell; Sparks only a shotgun one, Incinerate only single target.
+    pCaster->knownSpellIds = {2, 11, 15};
+    Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    Game::GameSession session;
+    session.bindDataRepository(&data);
+    session.bindActiveWorldRuntime(&world);
+    Game::GameplayScreenRuntime &runtime = session.gameplayScreenRuntime();
+    const Game::SpellTable &spellTable = data.spellTable();
+    const Game::SpellEntry *pFireBolt = spellTable.findById(2);
+    const Game::SpellEntry *pSparks = spellTable.findById(15);
+    REQUIRE(pFireBolt != nullptr);
+    REQUIRE(pSparks != nullptr);
+    bool attackSpell = false;
+
+    SUBCASE("Quick Cast")
+    {
+    }
+    SUBCASE("the attack spell")
+    {
+        attackSpell = true;
+    }
+
+    const auto bind = [&](const Game::SpellEntry *pSpell)
+    {
+        if (attackSpell)
+        {
+            Game::GameplayBattleOrders::assignAttackSpell(runtime, 0, pSpell);
+        }
+        else
+        {
+            Game::GameplayBattleOrders::assignQuickSlot(runtime, 0, 0, pSpell);
+        }
+    };
+    const auto bound = [&]() -> std::string
+    {
+        return !attackSpell ? pCaster->quickSpellName
+            : pCaster->battleOrders.empty() ? std::string() : pCaster->battleOrders.front().spellName;
+    };
+    const auto cast = [&]()
+    {
+        const Game::SpellEntry *pSpell = spellTable.findByName(bound());
+        REQUIRE(pSpell != nullptr);
+        spellRules.afterCast(party, 0, uint32_t(pSpell->id), spellTable, true, false);
+    };
+
+    // The shotgun rotation has just put Fire Bolt there ...
+    bind(pSparks);
+    for (int count = 0; count < 200 && bound() != pFireBolt->name; ++count)
+    {
+        cast();
+    }
+    REQUIRE_EQ(bound(), pFireBolt->name);
+
+    // ... and the player binds Fire Bolt: single target from now on.
+    bind(pFireBolt);
+    for (int count = 0; count < 40; ++count)
+    {
+        cast();
+        CHECK_NE(bound(), pSparks->name);
+    }
+}
+
+TEST_CASE("a scroll of Raise Dead read for a living member comes back (OY-690)")
+{
+    using namespace OpenYAMM;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    Engine::AssetFileSystem assets;
+    REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", Engine::AssetScaleTier::X1));
+    Game::GameDataLoader loader;
+    REQUIRE(loader.loadForHeadlessGameplay(assets));
+    Game::GameDataRepository data;
+    data.bind(loader);
+    Game::Party party;
+    party.setItemTable(&loader.getItemTable());
+    party.seed(Tests::createSpellRegressionPartySeed());
+    Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    Game::GameSession session;
+    session.bindDataRepository(&data);
+    session.bindActiveWorldRuntime(&world);
+    Game::GameplayScreenRuntime &runtime = session.gameplayScreenRuntime();
+    Game::GameplaySpellService &spells = session.gameplaySpellService();
+    // Any item stands for the scroll: a Longsword.
+    Game::InventoryItem scroll;
+    scroll.objectDescriptionId = 1;
+    Game::PartySpellCastRequest request;
+    request.casterMemberIndex = 1;
+    request.spellId = Game::spellIdValue(Game::SpellId::RaiseDead);
+    request.skillLevelOverride = 5;
+    request.skillMasteryOverride = Game::SkillMastery::Master;
+    request.bypassRequiredMastery = true;
+    request.spendMana = false;
+    spells.armPendingTargetSelection(
+        runtime, request, Game::PartySpellCastTargetKind::Character, "Raise Dead");
+    session.gameplayScreenState().pendingSpellTarget().scroll = scroll;
+    const size_t carried = party.member(1)->inventory.size();
+    const int health = party.member(2)->health;
+    request.targetCharacterIndex = 2;
+
+    SUBCASE("the living keep their hit points and the reader the scroll")
+    {
+        CHECK(spells.resolvePendingTargetSelectionCast(runtime, request).castResult.targetRefused);
+        CHECK_EQ(party.member(1)->inventory.size(), carried + 1);
+        CHECK_EQ(party.member(2)->health, health);
+        CHECK_EQ(party.member(1)->recoverySecondsRemaining, 0.0f);
+        CHECK_FALSE(session.gameplayScreenState().pendingSpellTarget().active);
+    }
+    SUBCASE("the dead rise and the scroll is spent")
+    {
+        party.member(2)->health = -50;
+        party.member(2)->conditions.set(size_t(Game::CharacterCondition::Dead));
+        CHECK(spells.resolvePendingTargetSelectionCast(runtime, request).castResult.succeeded());
+        CHECK_EQ(party.member(1)->inventory.size(), carried);
+        CHECK_GT(party.member(2)->health, 0);
     }
 }
 

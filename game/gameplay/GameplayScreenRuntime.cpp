@@ -1503,6 +1503,11 @@ bool GameplayScreenRuntime::trySelectPartyMember(size_t memberIndex, bool requir
     return true;
 }
 
+bool GameplayScreenRuntime::autoWalkActive() const
+{
+    return m_session.autoWalkActive();
+}
+
 size_t GameplayScreenRuntime::selectedCharacterScreenSourceIndex() const
 {
     const Party *pParty = partyReadOnly();

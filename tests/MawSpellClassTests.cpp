@@ -916,6 +916,185 @@ TEST_CASE("MAW Invisibility lasts longer and Resurrection only heals the living 
     CHECK_EQ(before - caster.spellPoints, int(raised.manaCost));
 }
 
+TEST_CASE("Raise Dead and Resurrection refuse for free whom they do not bring back (OY-690)")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = OpenYAMM::Tests::regressionGameData();
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    MawRules maw(RulesetOptions{}, MawMapLevels{});
+    maw.setSpellTable(&gameData.spellTable);
+
+    struct Case
+    {
+        SpellId spell;
+        SkillMastery mastery;
+        bool mawRules;
+        std::optional<CharacterCondition> condition;
+        int health;
+        bool castFromBook;
+        // A real scroll: skill 7, Master (InventoryItemUseRuntime), whatever the book's mastery.
+        bool castFromScroll;
+        const char *pRefusal;
+    };
+
+    const char *pNotDead = "This character is not dead";
+    const Case cases[] = {
+        // The healthy, the petrified and a zombie keep what they have: the original does nothing for them.
+        {SpellId::RaiseDead, SkillMastery::Master, false, std::nullopt, 20, false, false, pNotDead},
+        {SpellId::RaiseDead, SkillMastery::Master, false, CharacterCondition::Petrified, 20, false, false, pNotDead},
+        {SpellId::RaiseDead, SkillMastery::Master, false, CharacterCondition::Zombie, 20, false, false, pNotDead},
+        {SpellId::Resurrection, SkillMastery::Grandmaster, false, std::nullopt, 20, false, false, pNotDead},
+        {SpellId::RaiseDead, SkillMastery::Master, true, std::nullopt, 20, false, false, pNotDead},
+        // Whom they bring back or wake, as before.
+        {SpellId::RaiseDead, SkillMastery::Master, false, CharacterCondition::Dead, -60, true, true, nullptr},
+        {SpellId::RaiseDead, SkillMastery::Master, false, CharacterCondition::Unconscious, -3, true, true, nullptr},
+        {SpellId::RaiseDead, SkillMastery::Master, true, CharacterCondition::Dead, -60, true, true, nullptr},
+        {SpellId::Resurrection, SkillMastery::Grandmaster, false, CharacterCondition::Eradicated, 0, true, true,
+            nullptr},
+        // MAW's Raise Dead lifts eradication at Grandmaster only, which no scroll has. Its Resurrection heals the
+        // living from the book; from a scroll it is the engine's, which only revives (FSPS-2-3).
+        {SpellId::RaiseDead, SkillMastery::Master, true, CharacterCondition::Eradicated, 0, false, false,
+            "Not skilled enough"},
+        {SpellId::RaiseDead, SkillMastery::Grandmaster, true, CharacterCondition::Eradicated, 0, true, false,
+            "Not skilled enough"},
+        {SpellId::Resurrection, SkillMastery::Grandmaster, true, std::nullopt, 20, true, false, pNotDead},
+        {SpellId::Resurrection, SkillMastery::Grandmaster, true, CharacterCondition::Dead, -60, true, true, nullptr},
+    };
+
+    for (const Case &one : cases)
+    {
+        for (const bool fromScroll : {false, true})
+        {
+            const bool cast = fromScroll ? one.castFromScroll : one.castFromBook;
+            CAPTURE(int(one.spell));
+            CAPTURE(one.mawRules);
+            CAPTURE(one.condition ? int(*one.condition) : -1);
+            CAPTURE(fromScroll);
+            Party party = OpenYAMM::Tests::makeSpellRegressionParty(gameData);
+
+            if (one.mawRules)
+            {
+                party.setRules(&maw.gameRules());
+            }
+
+            OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+            world.bindParty(&party);
+            Character &caster = *party.member(1);
+            caster.skills["SpiritMagic"] = {"SpiritMagic", 10, one.mastery};
+            caster.maxSpellPoints = 5000;
+            caster.spellPoints = 5000;
+            Character &target = *party.member(2);
+            target.health = one.health;
+
+            if (one.condition)
+            {
+                target.conditions.set(size_t(*one.condition));
+            }
+
+            party.applyPartyBuff(PartyBuffId::Invisibility, 600.0f, 1, 19, 10, SkillMastery::Master, 0);
+            PartySpellCastRequest request;
+            request.casterMemberIndex = 1;
+            request.spellId = spellIdValue(one.spell);
+            request.targetCharacterIndex = 2;
+
+            if (fromScroll)
+            {
+                request.fromScroll = true;
+                request.spendMana = false;
+                request.bypassRequiredMastery = true;
+                request.skillLevelOverride = 7;
+                request.skillMasteryOverride = SkillMastery::Master;
+            }
+
+            const PartySpellCastResult result =
+                PartySpellSystem::castSpell(party, world, gameData.spellTable, request);
+            CHECK((result.status == PartySpellCastStatus::Succeeded) == cast);
+            CHECK(result.targetRefused != cast);
+
+            if (cast)
+            {
+                CHECK_GT(target.health, 0);
+                CHECK_FALSE(target.conditions.test(size_t(CharacterCondition::Dead)));
+                CHECK_FALSE(target.conditions.test(size_t(CharacterCondition::Eradicated)));
+                // A living target of MAW's Resurrection only gains.
+                CHECK((one.health <= 0 || target.health > one.health));
+                continue;
+            }
+
+            CHECK_EQ(result.statusText, std::string(one.pRefusal));
+            CHECK_EQ(result.recoverySeconds, 0.0f);
+            CHECK_EQ(caster.spellPoints, 5000);
+            CHECK_EQ(caster.recoverySecondsRemaining, 0.0f);
+            CHECK_EQ(target.health, one.health);
+            CHECK_FALSE(target.conditions.test(size_t(CharacterCondition::Weak)));
+            CHECK((!one.condition || target.conditions.test(size_t(*one.condition))));
+            CHECK(party.hasPartyBuff(PartyBuffId::Invisibility));
+        }
+    }
+}
+
+TEST_CASE("co-op: a guest asks the host for every revival of another player's member the host would do (OY-690)")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = OpenYAMM::Tests::regressionGameData();
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    using enum CharacterCondition;
+    // The guest knows a member's hit points and the one condition shown, so any other the member has is hidden.
+    const CharacterCondition conditions[] = {Dead, Unconscious, Petrified, Eradicated, Zombie, Paralyzed, Weak};
+    const auto cast = [&gameData](SpellId spell, const Character &member, bool guestPreview)
+    {
+        Party casters = OpenYAMM::Tests::makeSpellRegressionParty(gameData);
+        Party others = casters;
+        OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+        world.bindParty(&casters);
+        casters.member(1)->skills["SpiritMagic"] = {"SpiritMagic", 10, SkillMastery::Grandmaster};
+        casters.member(1)->maxSpellPoints = 5000;
+        casters.member(1)->spellPoints = 5000;
+        others.member(0)->health = member.health;
+        others.member(0)->conditions = member.conditions;
+        PartySpellCastRequest request;
+        request.casterMemberIndex = 1;
+        request.spellId = spellIdValue(spell);
+        request.targetCharacterIndex = 0;
+        request.pTargetParty = &others;
+        request.guestPreview = guestPreview;
+        return PartySpellSystem::castSpell(casters, world, gameData.spellTable, request);
+    };
+
+    for (const SpellId spell : {SpellId::RaiseDead, SpellId::Resurrection})
+    {
+        for (const CharacterCondition first : conditions)
+        {
+            for (const CharacterCondition second : conditions)
+            {
+                CAPTURE(int(spell));
+                CAPTURE(int(first));
+                CAPTURE(int(second));
+                Character real;
+                real.health = -60;
+                real.conditions.set(size_t(first));
+                real.conditions.set(size_t(second));
+                Character known;
+                known.health = real.health;
+                known.conditions.set(size_t(GameMechanics::displayedCondition(real).value_or(first)));
+
+                if (cast(spell, real, false).succeeded())
+                {
+                    CHECK(cast(spell, known, true).succeeded());
+                }
+            }
+        }
+
+        // The dead one turned to stone, whom the guest sees as stone alone.
+        Character petrified;
+        petrified.health = -60;
+        petrified.conditions.set(size_t(Petrified));
+        CHECK(cast(spell, petrified, true).succeeded());
+        // The host knows whether stone is all there is, and living stone the guest's game refuses by itself.
+        CHECK(cast(spell, petrified, false).targetRefused);
+        petrified.health = 20;
+        CHECK(cast(spell, petrified, true).targetRefused);
+    }
+}
+
 TEST_CASE("MAW solo parties keep their travel scrolls and see by Wizard Eye and torchlight (A7.12)")
 {
     MawRules rules(RulesetOptions{}, MawMapLevels{});

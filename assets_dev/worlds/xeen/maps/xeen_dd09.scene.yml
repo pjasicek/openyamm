@@ -36,7 +36,7 @@ initial_state:
   actors:
     - actor_index: 0
       name: ""
-      npc_id: 0
+      npc_id: 5114
       attributes: 0
       hp: 68
       hostility_type: 0
@@ -727,7 +727,7 @@ initial_state:
       unique_name_index: 0
     - actor_index: 30
       name: ""
-      npc_id: 0
+      npc_id: 5111
       attributes: 0
       hp: 68
       hostility_type: 0
@@ -1211,7 +1211,7 @@ initial_state:
       unique_name_index: 0
     - actor_index: 51
       name: ""
-      npc_id: 0
+      npc_id: 5107
       attributes: 0
       hp: 40
       hostility_type: 0
@@ -1235,7 +1235,7 @@ initial_state:
       unique_name_index: 0
     - actor_index: 52
       name: ""
-      npc_id: 0
+      npc_id: 5112
       attributes: 0
       hp: 68
       hostility_type: 0
@@ -1259,7 +1259,7 @@ initial_state:
       unique_name_index: 0
     - actor_index: 53
       name: ""
-      npc_id: 0
+      npc_id: 5113
       attributes: 0
       hp: 74
       hostility_type: 0

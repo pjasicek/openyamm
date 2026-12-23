@@ -4,6 +4,7 @@
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/party/Party.h"
+#include "game/rules/ClassWeapons.h"
 #include "game/rules/SoloTalents.h"
 #include "game/ui/GameplayObsidianPainter.h"
 
@@ -11,6 +12,8 @@
 #include <array>
 #include <optional>
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace OpenYAMM::Game
 {
@@ -494,27 +497,55 @@ void GameplaySoloTalentsPage::render(GameplayScreenRuntime &context, int width, 
             : Engine::tr("Passive");
         y = paragraph(painter, "Lucida", 11, Gold, treeName(talent.tree) + " · " + kind, CardLeft, y + 2, CardWidth,
             15) + 8;
+        std::vector<std::pair<uint32_t, std::string>> blocks;
         if (rank > 0)
         {
-            y = paragraph(painter, "Lucida", 12, Body, Engine::tr("Now (rank {rank}): {effect}",
-                {{"rank", int64_t(rank)}, {"effect", talentEffectText(talent, rank)}}), CardLeft, y, CardWidth, Line)
-                + 8;
+            blocks.emplace_back(Body, Engine::tr("Now (rank {rank}): {effect}",
+                {{"rank", int64_t(rank)}, {"effect", talentEffectText(talent, rank)}}));
         }
-        if (rank < talent.maxRank)
+        // A text that already tells every rank (Multishot) is not told twice.
+        if (rank < talent.maxRank
+            && (rank == 0 || talentEffectText(talent, rank + 1) != talentEffectText(talent, rank)))
         {
-            y = paragraph(painter, "Lucida", 12, Ivory, Engine::tr("Next (rank {rank}): {effect}",
-                {{"rank", int64_t(rank + 1)}, {"effect", talentEffectText(talent, rank + 1)}}), CardLeft, y,
-                CardWidth, Line) + 8;
+            blocks.emplace_back(Ivory, Engine::tr("Next (rank {rank}): {effect}",
+                {{"rank", int64_t(rank + 1)}, {"effect", talentEffectText(talent, rank + 1)}}));
         }
+        // Only what a click does now: a refused one learns nothing, but a learned active still goes on the bar.
         const std::string refusal = talentLearnRefusal(table, *pMember, talent);
-        if (!refusal.empty())
+        std::string hint;
+        if (refusal.empty())
         {
-            paragraph(painter, "Lucida", 12, Refusal, refusal, CardLeft, y, CardWidth, Line);
+            hint = talent.kind == TalentKind::Active
+                ? Engine::tr("Click: learn a rank. Right click: put on the action bar.")
+                : Engine::tr("Click: learn a rank.");
         }
-        paragraph(painter, "Lucida", 10, Grey,
-            talent.kind == TalentKind::Active ? Engine::tr("Click: learn a rank. Right click: put on the action bar.")
-                                              : Engine::tr("Click: learn a rank."),
-            CardLeft, CardBottom - 28, CardWidth, 13);
+        else
+        {
+            blocks.emplace_back(Refusal, refusal);
+            if (talent.kind == TalentKind::Active && rank > 0)
+            {
+                hint = Engine::tr("Right click: put on the action bar.");
+            }
+        }
+        // The longest cards (Arc and Challenge in German) set their lines closer to stay above the hint.
+        constexpr float Gap = 8;
+        constexpr float ClosestLine = 14;
+        size_t lineCount = 0;
+        for (const std::pair<uint32_t, std::string> &block : blocks)
+        {
+            lineCount += painter.wrapped("Lucida", 12, block.second, CardWidth).size();
+        }
+        const float hintTop = CardBottom - 28;
+        const float room = (hint.empty() ? CardBottom : hintTop) - y - Gap * float(blocks.size() - 1);
+        const float line = std::clamp(room / float(std::max<size_t>(lineCount, 1)), ClosestLine, Line);
+        for (const std::pair<uint32_t, std::string> &block : blocks)
+        {
+            y = paragraph(painter, "Lucida", 12, block.first, block.second, CardLeft, y, CardWidth, line) + Gap;
+        }
+        if (!hint.empty())
+        {
+            paragraph(painter, "Lucida", 10, Grey, hint, CardLeft, hintTop, CardWidth, 13);
+        }
     }
     else if (hover && entry.kind == EntryKind::Keystone && entry.pDefinition != nullptr)
     {
@@ -529,9 +560,12 @@ void GameplaySoloTalentsPage::render(GameplayScreenRuntime &context, int width, 
         {
             paragraph(painter, "Lucida", 12, Refusal, refusal, CardLeft, y, CardWidth, Line);
         }
-        paragraph(painter, "Lucida", 10, Grey,
-            Engine::tr("Click: bind it (until you forget your talents at a training hall)."), CardLeft,
-            CardBottom - 28, CardWidth, 13);
+        if (refusal.empty())
+        {
+            paragraph(painter, "Lucida", 10, Grey,
+                Engine::tr("Click: bind it (until you forget your talents at a training hall)."), CardLeft,
+                CardBottom - 28, CardWidth, 13);
+        }
     }
     else
     {
@@ -555,6 +589,13 @@ void GameplaySoloTalentsPage::render(GameplayScreenRuntime &context, int width, 
                       {{"slots", int64_t(slots)}, {"level", int64_t(nextSlot)}})
                 : Engine::tr("Keystone slots: {slots} open.", {{"slots", int64_t(slots)}}),
             CardLeft, y, CardWidth, Line) + 8;
+        // The Archery texts say bow and arrows: the Marksman's blaster counts as his bow (ClassWeapons::shootsAsBow).
+        const std::string blasterText = !path || *path == TalentTree::Archery
+            ? ClassWeapons::classBlasterTooltip(*pMember) : std::string();
+        if (!blasterText.empty())
+        {
+            y = paragraph(painter, "Lucida", 12, Body, blasterText, CardLeft, y, CardWidth, Line) + 8;
+        }
         paragraph(painter, "Lucida", 12, Grey, Engine::tr("Point at a talent to read it."), CardLeft, y, CardWidth,
             Line);
     }

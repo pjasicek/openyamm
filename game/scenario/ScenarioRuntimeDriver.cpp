@@ -943,6 +943,7 @@ bool ScenarioRuntimeDriver::holdGamepad(const GamepadState &state, float seconds
         mapperInput.pBindings = &bindings;
         mapperInput.inPlay =
             session.gameplayScreenRuntime().currentHudScreenState() == GameplayHudScreenState::Gameplay;
+        mapperInput.targeting = session.gameplayScreenState().pendingSpellTarget().active;
         mapperInput.screenWidth = ScenarioViewWidth;
         mapperInput.screenHeight = ScenarioViewHeight;
         mapperInput.mousePointerX = input.pointerX;

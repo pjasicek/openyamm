@@ -374,6 +374,15 @@ InventoryItemMixResult InventoryItemMixingRuntime::mixItems(
         if (targetItemId == catalystItemId)
         {
             targetItem.objectDescriptionId = heldItemId;
+
+            // The potion moves into the catalyst's bottle with the drinks an Endless Potion added to it, as it keeps
+            // them when the catalyst is poured the other way (OY-695). A full or used bottle comes out full.
+            const PotionDefinition *pPotion = potionSettingTable.effects().find(heldItemId);
+
+            if (pPotion != nullptr && pPotion->charges > 1 && int(heldItem.currentCharges) > pPotion->charges)
+            {
+                targetItem.currentCharges = heldItem.currentCharges;
+            }
         }
 
         targetItem.standardEnchantPower = uint16_t(std::clamp(power, 0, 0xFFFF));

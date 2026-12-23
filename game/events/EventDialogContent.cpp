@@ -1399,8 +1399,15 @@ EventDialogContent buildEventDialogContent(
         confirmAction.label = Engine::tr("OK");
         dialog.actions.push_back(std::move(confirmAction));
 
+        EventDialogAction cancelAction = {};
+        cancelAction.kind = EventDialogActionKind::MapTransitionCancel;
+        cancelAction.label = Engine::tr("Close");
+        dialog.actions.push_back(std::move(cancelAction));
+
         // The rules may offer to reset a completed dungeon on the way in (MAW), or say why this one cannot be: a line
-        // under the question, no popup and no Reset action.
+        // under the question, no popup and no Reset action. Reset comes last: the reset popup's Cancel takes it out
+        // of the list of the game it is pressed in (dismissTransitionResetPopup), and a co-op guest names its choice
+        // to the host by position (PlayerCommands).
         const bool enteringByDoor = !leavingCurrentDungeon && !transitionMapName.empty()
             && context.transitionMapMove.has_value() && !context.boundaryTravel;
 
@@ -1420,11 +1427,6 @@ EventDialogContent buildEventDialogContent(
         {
             dialog.lines.push_back(*resetRefusal);
         }
-
-        EventDialogAction cancelAction = {};
-        cancelAction.kind = EventDialogActionKind::MapTransitionCancel;
-        cancelAction.label = Engine::tr("Close");
-        dialog.actions.push_back(std::move(cancelAction));
     }
     else if (context.kind == DialogueContextKind::HouseService)
     {

@@ -1,0 +1,48 @@
+id: gamepad.spell_target
+title: "Gamepad - the D-pad and A choose the member a spell is for, B calls it off (OY-1150)"
+world: mm6
+mode: faithful
+tags: [gamepad, input, spells, regression]
+steps:
+  - note:
+      text: >-
+        A spell that asked for a party member could not be finished with a pad: A stayed Use and nothing moved a
+        pointer. While a spell waits for its target the pad now works as on a screen, with the portraits as the
+        D-pad's targets.
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ann, class: Cleric, level: 20, endurance: 100, skills: [{name: BodyMagic, level: 8, mastery: 2}], spells: [68], equipment: {}}
+          - {name: Bob, class: Knight, level: 20, endurance: 100, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - clear_hostiles: {radius: 30000}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 60, spell_points: 50}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, health: 5, spell_points: 0}
+  - gamepad: {seconds: 0.2}
+  # B calls the spell off with the D-pad on Bob: A is Use again and heals nobody.
+  - cast_spell: {member_index: 0, spell_id: 68, skill: 8, mastery: 2, ui: true, expect_status: succeeded}
+  - gamepad: {seconds: 0.2}
+  - gamepad: {buttons: [dpad_down], seconds: 0.1}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_right], seconds: 0.1}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [b], seconds: 0.1}
+  - gamepad: {seconds: 0.2}
+  - gamepad: {buttons: [a], seconds: 0.1}
+  - gamepad: {seconds: 0.2}
+  - assert: {member_points: {member_index: 0, health_max: 60}}
+  - assert: {member_points: {member_index: 1, health_max: 5}}
+  # The D-pad goes down to the portraits and along them to Bob; A heals him, not Ann. (Spell points prove nothing: the
+  # cast_spell step fills them first.)
+  - cast_spell: {member_index: 0, spell_id: 68, skill: 8, mastery: 2, ui: true, expect_status: succeeded}
+  - gamepad: {seconds: 0.2}
+  - gamepad: {buttons: [dpad_down], seconds: 0.1}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_right], seconds: 0.1}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [a], seconds: 0.1}
+  - gamepad: {seconds: 0.2}
+  - assert: {member_points: {member_index: 0, health_max: 60}}
+  - assert: {member_points: {member_index: 1, health_min: 20}}

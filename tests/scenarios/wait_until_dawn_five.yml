@@ -1,0 +1,19 @@
+id: wait_until_dawn_five
+title: "Wait until Dawn ends at five o'clock (OY-675)"
+world: mm6
+mode: faithful
+tags: [rest, time, regression]
+steps:
+  - note:
+      text: >-
+        The rest screen's button waited until six, although dawn, the light and the originals' button are at five.
+        After five it waits for the next day's dawn.
+  - new_game_flow: {start_map: oute3.odm}
+  - clear_hostiles: {radius: 20000}
+  - console: {line: "time set 23:00"}
+  - press_action: {action: rest}
+  - advance_runtime: {seconds: 0.2}
+  - press_action: {action: click, pointer: [194, 254]}
+  - advance_runtime: {seconds: 12}
+  - console: {line: "time"}
+  - assert: {game_hour: 5}

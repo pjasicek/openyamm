@@ -12,23 +12,57 @@ events:
     preset: switch
     source: mover:cage
     title: Hanging cage
-    toggles: [mover:cage, door:gate_top, door:gate_bottom]
-    text: You pull the chain. The winch overhead groans and the cage moves.
-    notes: "link:cage_lift: ride the cage (D-4.4)."
+    lua: |-
+      local cage = evt.GetDoorState(12)
+      if cage == 1 or cage == 3 then return end -- it moves (1 down, 3 up)
+      local gate = cage == 0 and 6 or 5 -- the gate where the cage stands
+      if evt.GetDoorState(gate) == 2 then
+          evt.SetDoorState(gate, DoorAction.Open)
+          return
+      end
+      evt.SetDoorState(6, DoorAction.Close)
+      evt.SetDoorState(5, DoorAction.Close)
+      evt.SetDoorState(12, cage == 0 and DoorAction.Close or DoorAction.Open)
+      evt.StatusText("You pull the chain. The winch overhead groans and the cage moves.", 6)
+    notes: "link:cage_lift: ride the cage (D-4.4). Doors 12 mover:cage, 6 door:gate_top, 5 door:gate_bottom (ids.lock.yml)."
+  - id: evt:cage_gates
+    preset: script
+    trigger: timer
+    every: 1
+    lua: |-
+      local cage = evt.GetDoorState(12)
+      local top, bottom = evt.GetDoorState(6), evt.GetDoorState(5)
+      if cage == 0 and top == 2 then evt.SetDoorState(6, DoorAction.Open) end
+      if cage ~= 0 and top == 0 then evt.SetDoorState(6, DoorAction.Close) end
+      if cage == 2 and bottom == 2 then evt.SetDoorState(5, DoorAction.Open) end
+      if cage ~= 2 and bottom == 0 then evt.SetDoorState(5, DoorAction.Close) end
+    notes: "Opens a gate once the cage rests at it (up to a second later) and shuts one that stands open anywhere else (a body in its way opened it again). It waits while turn-based mode stops the clock: a click on the cage, a gate or a call button opens the gate then."
   - id: evt:call_bottom
     preset: switch
     source: switch:call_bottom
     title: Call the cage
-    opens: [door:gate_bottom]
-    closes: [mover:cage, door:gate_top]
-    text: "The chain rattles: the cage comes down."
+    lua: |-
+      if evt.GetDoorState(12) == 2 then
+          evt.SetDoorState(5, DoorAction.Open) -- the cage is here
+      else
+          evt.SetDoorState(5, DoorAction.Close)
+          evt.SetDoorState(6, DoorAction.Close)
+          evt.SetDoorState(12, DoorAction.Close)
+          evt.StatusText("The chain rattles: the cage comes down.", 4)
+      end
   - id: evt:call_top
     preset: switch
     source: switch:call_top
     title: Call the cage
-    opens: [mover:cage, door:gate_top]
-    closes: [door:gate_bottom]
-    text: "The chain rattles: the cage comes up."
+    lua: |-
+      if evt.GetDoorState(12) == 0 then
+          evt.SetDoorState(6, DoorAction.Open) -- the cage is here
+      else
+          evt.SetDoorState(6, DoorAction.Close)
+          evt.SetDoorState(5, DoorAction.Close)
+          evt.SetDoorState(12, DoorAction.Open)
+          evt.StatusText("The chain rattles: the cage comes up.", 4)
+      end
   - id: evt:chest_barracks
     preset: chest
     source: chest:barracks
@@ -95,16 +129,28 @@ events:
     preset: switch
     source: door:gate_bottom
     title: Cage gate
-    opens: [door:gate_bottom]
-    closes: [mover:cage, door:gate_top]
-    text: "The chain rattles: the cage comes down."
+    lua: |-
+      if evt.GetDoorState(12) == 2 then
+          evt.SetDoorState(5, DoorAction.Open) -- the cage is here
+      else
+          evt.SetDoorState(5, DoorAction.Close)
+          evt.SetDoorState(6, DoorAction.Close)
+          evt.SetDoorState(12, DoorAction.Close)
+          evt.StatusText("The chain rattles: the cage comes down.", 4)
+      end
   - id: evt:gate_top
     preset: switch
     source: door:gate_top
     title: Cage gate
-    opens: [mover:cage, door:gate_top]
-    closes: [door:gate_bottom]
-    text: "The chain rattles: the cage comes up."
+    lua: |-
+      if evt.GetDoorState(12) == 0 then
+          evt.SetDoorState(6, DoorAction.Open) -- the cage is here
+      else
+          evt.SetDoorState(6, DoorAction.Close)
+          evt.SetDoorState(5, DoorAction.Close)
+          evt.SetDoorState(12, DoorAction.Open)
+          evt.StatusText("The chain rattles: the cage comes up.", 4)
+      end
     notes: The upper gate calls the cage like the button beside it (XD-04's hoist gate).
   - id: evt:great_coffin
     preset: chest

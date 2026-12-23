@@ -113336,3 +113336,64 @@ msgstr "Occhio di falco"
 #~ "Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
 #~ msgstr ""
 #~ "L'Arcievocatore è la seconda e ultima promozione dell'Evocatore. Può raggiungere il grado Gran Maestro in Evocazione e Alchimia, Maestro nelle quattro scuole elementali ed evocare due creature contemporaneamente."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1535
+msgid ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Hai ripulito questo sotterraneo. Ripristinandolo, tutti i mostri torneranno di {levels} livello più forti, senza una seconda ricompensa."
+msgstr[1] ""
+"Hai ripulito questo sotterraneo. Ripristinandolo, tutti i mostri torneranno di {levels} livelli più forti, senza una seconda ricompensa."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1546
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger than at first, with no second completion reward."
+msgstr ""
+"Hai ripulito questo sotterraneo. Ripristinandolo, i suoi mostri comuni torneranno appena più forti della prima volta, senza una seconda ricompensa."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1527
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back no stronger than now, with no second completion reward."
+msgstr ""
+"Hai ripulito questo sotterraneo. Ripristinandolo, i suoi mostri comuni torneranno non più forti di adesso, senza una seconda ricompensa."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1550
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Hai ripulito questo sotterraneo. Ripristinandolo, i suoi mostri comuni torneranno in media di {levels} livello più forti della prima volta, senza una seconda ricompensa."
+msgstr[1] ""
+"Hai ripulito questo sotterraneo. Ripristinandolo, i suoi mostri comuni torneranno in media di {levels} livelli più forti della prima volta, senza una seconda ricompensa."
+
+# machine translation (Claude), review
+#: game/rules/ClassWeapons.cpp:595
+msgid "A blaster counts as a bow for the {class}."
+msgstr "{class}: il blaster vale come un arco."
+
+# machine translation (Claude), review
+#: game/ui/GameplaySoloTalentsPage.cpp:527
+msgid "Right click: put on the action bar."
+msgstr "Clic destro: metti sulla barra azioni."
+
+# machine translation (Claude), review
+#: game/party/PartySpellSystem.cpp:57
+msgid "This character is not dead"
+msgstr "Questo personaggio non è morto"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplaySpellService.cpp:866
+msgid "  {select} cast  {cancel} cancel"
+msgstr "  {select}: lancia  {cancel}: annulla"
+
+# machine translation (Claude), review
+#: game/app/KeyboardBindings.cpp:640
+msgid "{key} (US)"
+msgstr "{key} (US)"

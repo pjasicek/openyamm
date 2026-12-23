@@ -83,7 +83,7 @@ GamepadMapper::Target GamepadMapper::resolvePress(
         return target;
     }
 
-    if (!input.inPlay)
+    if (input.pointerDriven())
     {
         switch (button)
         {
@@ -358,7 +358,7 @@ GamepadFrameOutput GamepadMapper::update(const GamepadMapperInput &input, const 
                 state.leftX, state.leftY, settings.deadZone, MovementFullSpeedRadius);
         }
 
-        if (rightStick)
+        if (rightStick && !input.targeting)
         {
             const float pixels = rightStick->response * settings.lookPixelsPerSecond * input.deltaSeconds;
             output.lookX = rightStick->directionX * pixels;
@@ -391,7 +391,7 @@ GamepadFrameOutput GamepadMapper::update(const GamepadMapperInput &input, const 
         }
     }
 
-    if (input.inPlay)
+    if (!input.pointerDriven())
     {
         m_pointerActive = false;
         return output;

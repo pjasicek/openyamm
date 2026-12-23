@@ -437,9 +437,10 @@ def objects_yml():
     ]
     # The hanging cage: XD-04's hoist method (mover:hoist) with its bars (cage_1). The shaft is 512 square; the cage
     # 504 square, standing at the top (state end) when the map is first entered. Parts are given at the travel's start
-    # (down): the floor's top at -638.
+    # (down), in heights over the shaft's floor (-640; `bottom` of a mover counts from the room's floor, OY-873): the
+    # cage floor's top 2 over it, at -638.
     cx0, cy0 = 4672, 3904
-    top = -638
+    top = 2
     bars = S('xwcage', 128, 256)
     rail = S('xwiron', 128, 128)
     parts = [
@@ -665,6 +666,47 @@ def hook(name):
     return {'lua': f'XeenQuests.hook("{name}")'}
 
 
+def cage_ride_lua(cage, gate_top, gate_bottom, text, seconds):
+    """A click on the cage: both gates shut and it goes to its other stop, where cage_gates_lua opens the gate; nothing
+    happens while it moves. At rest behind a gate that is still shut (cage_gates_lua waits while turn-based mode stops
+    the clock) the click opens that gate instead, so nobody is locked in."""
+    return (f'local cage = evt.GetDoorState({cage})\n'
+            'if cage == 1 or cage == 3 then return end -- it moves (1 down, 3 up)\n'
+            f'local gate = cage == 0 and {gate_top} or {gate_bottom} -- the gate where the cage stands\n'
+            'if evt.GetDoorState(gate) == 2 then\n'
+            '    evt.SetDoorState(gate, DoorAction.Open)\n'
+            '    return\n'
+            'end\n'
+            f'evt.SetDoorState({gate_top}, DoorAction.Close)\n'
+            f'evt.SetDoorState({gate_bottom}, DoorAction.Close)\n'
+            f'evt.SetDoorState({cage}, cage == 0 and DoorAction.Close or DoorAction.Open)\n'
+            f'evt.StatusText("{text}", {seconds})')
+
+
+def cage_call_lua(cage, gate_here, gate_there, here, text):
+    """A call button or a gate (`here`: the cage's state at this level, 0 top, 2 bottom): both gates shut and the cage
+    comes; if it stands here already, the gate opens."""
+    return (f'if evt.GetDoorState({cage}) == {here} then\n'
+            f'    evt.SetDoorState({gate_here}, DoorAction.Open) -- the cage is here\n'
+            'else\n'
+            f'    evt.SetDoorState({gate_here}, DoorAction.Close)\n'
+            f'    evt.SetDoorState({gate_there}, DoorAction.Close)\n'
+            f'    evt.SetDoorState({cage}, DoorAction.{"Open" if here == 0 else "Close"})\n'
+            f'    evt.StatusText("{text}", 4)\n'
+            'end')
+
+
+def cage_gates_lua(cage, gate_top, gate_bottom):
+    """Every second: a gate opens only while the cage rests at it (cage 0 top, 2 bottom); a gate standing open anywhere
+    else shuts (0 open, 2 shut)."""
+    return (f'local cage = evt.GetDoorState({cage})\n'
+            f'local top, bottom = evt.GetDoorState({gate_top}), evt.GetDoorState({gate_bottom})\n'
+            f'if cage == 0 and top == 2 then evt.SetDoorState({gate_top}, DoorAction.Open) end\n'
+            f'if cage ~= 0 and top == 0 then evt.SetDoorState({gate_top}, DoorAction.Close) end\n'
+            f'if cage == 2 and bottom == 2 then evt.SetDoorState({gate_bottom}, DoorAction.Open) end\n'
+            f'if cage ~= 2 and bottom == 0 then evt.SetDoorState({gate_bottom}, DoorAction.Close) end')
+
+
 def wiring_yml():
     ev = []
 
@@ -703,18 +745,22 @@ def wiring_yml():
       text="The iron maiden swings open. Its back is no back at all: behind the spikes a stair goes down into the dark.",
       notes="link:maiden_stair: the secret door (D-4).")
     e(id='evt:cage', preset='switch', source='mover:cage', title='Hanging cage',
-      toggles=['mover:cage', 'door:gate_top', 'door:gate_bottom'],
-      text="You pull the chain. The winch overhead groans and the cage moves.",
-      notes="link:cage_lift: ride the cage (D-4.4).")
+      lua=cage_ride_lua(12, 6, 5, 'You pull the chain. The winch overhead groans and the cage moves.', 6),
+      notes="link:cage_lift: ride the cage (D-4.4). Doors 12 mover:cage, 6 door:gate_top, 5 door:gate_bottom "
+            "(ids.lock.yml).")
+    e(id='evt:cage_gates', preset='script', trigger='timer', every=1, lua=cage_gates_lua(12, 6, 5),
+      notes="Opens a gate once the cage rests at it (up to a second later) and shuts one that stands open anywhere else "
+            "(a body in its way opened it again). It waits while turn-based mode stops the clock: a click on the cage, "
+            "a gate or a call button opens the gate then.")
     e(id='evt:call_top', preset='switch', source='switch:call_top', title='Call the cage',
-      opens=['mover:cage', 'door:gate_top'], closes=['door:gate_bottom'], text="The chain rattles: the cage comes up.")
+      lua=cage_call_lua(12, 6, 5, 0, 'The chain rattles: the cage comes up.'))
     e(id='evt:gate_top', preset='switch', source='door:gate_top', title='Cage gate',
-      opens=['mover:cage', 'door:gate_top'], closes=['door:gate_bottom'], text="The chain rattles: the cage comes up.",
+      lua=cage_call_lua(12, 6, 5, 0, 'The chain rattles: the cage comes up.'),
       notes="The upper gate calls the cage like the button beside it (XD-04's hoist gate).")
     e(id='evt:call_bottom', preset='switch', source='switch:call_bottom', title='Call the cage',
-      closes=['mover:cage', 'door:gate_top'], opens=['door:gate_bottom'], text="The chain rattles: the cage comes down.")
+      lua=cage_call_lua(12, 5, 6, 2, 'The chain rattles: the cage comes down.'))
     e(id='evt:gate_bottom', preset='switch', source='door:gate_bottom', title='Cage gate',
-      closes=['mover:cage', 'door:gate_top'], opens=['door:gate_bottom'], text="The chain rattles: the cage comes down.")
+      lua=cage_call_lua(12, 5, 6, 2, 'The chain rattles: the cage comes down.'))
     for c in ('stocks', 'west_mourning', 'hoard'):
         e(id=f'evt:chest_{c}', preset='chest', source=f'chest:{c}', title='Chest')
     pay = QBITS['pay_potions']

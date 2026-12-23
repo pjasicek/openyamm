@@ -90,7 +90,7 @@ steps:
   - walk_to: {x: 4672, y: 3500, z: 0, radius: 48, timeout_seconds: 30, close_dialogs: true}
   - walk_to: {x: 4672, y: 3904, z: 0, radius: 48, timeout_seconds: 30, close_dialogs: true}
   # The cage down to the crypt ring.
-  - play_lua: {source: "click(2); wait(8); if door_state(5) ~= 'open' then error('the cage did not come down: ' .. door_state(12) .. ' ' .. door_state(5)) end"}
+  - play_lua: {source: "click(2); wait(9); if door_state(5) ~= 'open' then error('the cage did not come down: ' .. door_state(12) .. ' ' .. door_state(5)) end"}
   - assert: {party_position: {x: 4672, y: 3904, radius: 96, z_min: -660, z_max: -600}}
   - walk_to: {x: 4672, y: 4500, z: -640, radius: 64, timeout_seconds: 30, clear_hostiles: 1500, close_dialogs: true}
   - clear_hostiles: {radius: 2500}

@@ -299,6 +299,38 @@ TEST_CASE("class weapons: who holds what in which hand, and the refusals")
         CHECK_FALSE(ClassWeapons::excludedSlot(archer, item(*tables, HuntingBow), pItems).has_value());
     }
 
+    SUBCASE("the solo bow talents count the Marksman line's blaster as its bow, no other class's (OY-696)")
+    {
+        const ItemTable *pItems = &tables->loader.getItemTable();
+
+        for (const char *pClass : {"Marksman", "Sharpshooter", "Deadeye"})
+        {
+            CAPTURE(pClass);
+            Character shooter = member(pClass);
+            CHECK_FALSE(ClassWeapons::classBlasterInHand(shooter, pItems));
+            CHECK_FALSE(ClassWeapons::classBlasterTooltip(shooter).empty());
+            shooter.equipment.mainHand = Blaster;
+            CHECK(ClassWeapons::classBlasterInHand(shooter, pItems));
+            CHECK(ClassWeapons::shootsAsBow(shooter, CharacterAttackMode::Blaster, pItems));
+            CHECK(ClassWeapons::shootsAsBow(shooter, CharacterAttackMode::Bow, pItems));
+            CHECK_FALSE(ClassWeapons::shootsAsBow(shooter, CharacterAttackMode::Melee, pItems));
+            shooter.equipmentRuntime.mainHand.broken = true;
+            CHECK_FALSE(ClassWeapons::classBlasterInHand(shooter, pItems));
+        }
+
+        // The Ranger's talents say bow and arrows: the blaster he may hold beside a bow stays a blaster.
+        for (const char *pClass : {"Ranger", "Archer", "Knight"})
+        {
+            CAPTURE(pClass);
+            Character other = member(pClass);
+            other.equipment.mainHand = Blaster;
+            CHECK_FALSE(ClassWeapons::classBlasterInHand(other, pItems));
+            CHECK_FALSE(ClassWeapons::shootsAsBow(other, CharacterAttackMode::Blaster, pItems));
+            CHECK(ClassWeapons::shootsAsBow(other, CharacterAttackMode::Bow, pItems));
+            CHECK(ClassWeapons::classBlasterTooltip(other).empty());
+        }
+    }
+
     SUBCASE("Party::tryEquipItemOnMember: the refusal's status line, the other ranged weapon to the packs")
     {
         Character marksman = member("Marksman");
@@ -326,6 +358,71 @@ TEST_CASE("class weapons: who holds what in which hand, and the refusals")
         CHECK_EQ(worn.equipment.bow, 0u);
         CHECK(std::any_of(worn.inventory.begin(), worn.inventory.end(),
             [](const InventoryItem &carried) { return carried.objectDescriptionId == HuntingBow; }));
+    }
+}
+
+TEST_CASE("a Minotaur's MAW halberd leaves the off hand free, a spear below Master does not (OY-1216)")
+{
+    constexpr uint32_t StoneAxe = 31;
+    constexpr uint32_t SteelSpear = 42;
+    constexpr uint32_t Halberd = 47;
+    const auto minotaur = [](SkillMastery axe, SkillMastery spear)
+    {
+        Character character = member("Minotaur");
+        character.raceId = 3;
+        teach(character, "Axe", axe);
+        teach(character, "Shield");
+
+        if (spear != SkillMastery::None)
+        {
+            teach(character, "Spear", spear);
+        }
+
+        return character;
+    };
+
+    SUBCASE("MAW")
+    {
+        const std::unique_ptr<LoadedTables> tables = loadTables(MawRulesetId);
+        MawRules rules(RulesetOptions{}, MawMapLevels{});
+        bindGameRules(&rules.gameRules());
+        const auto offHand = [&tables](Character character, uint32_t mainHandId, uint32_t itemId)
+        {
+            character.equipment.mainHand = mainHandId;
+            return planSlot(*tables, character, itemId, EquipmentSlot::OffHand);
+        };
+
+        // From Expert Axe an axe, from Master a second halberd, and a shield at any mastery, as beside a two-handed
+        // axe.
+        const Character expert = minotaur(SkillMastery::Expert, SkillMastery::None);
+        CHECK_EQ(offHand(expert, Halberd, StoneAxe), std::optional<EquipmentSlot>(EquipmentSlot::OffHand));
+        CHECK_EQ(offHand(expert, Halberd, TrollishShield), std::optional<EquipmentSlot>(EquipmentSlot::OffHand));
+        CHECK_EQ(offHand(expert, TwoHandedAxe, StoneAxe), std::optional<EquipmentSlot>(EquipmentSlot::OffHand));
+        CHECK_NE(offHand(expert, Halberd, Halberd), std::optional<EquipmentSlot>(EquipmentSlot::OffHand));
+        const Character master = minotaur(SkillMastery::Master, SkillMastery::None);
+        CHECK_EQ(offHand(master, Halberd, Halberd), std::optional<EquipmentSlot>(EquipmentSlot::OffHand));
+
+        // A plain spear still takes both hands below Master Spear, whatever the axe.
+        CHECK_FALSE(offHand(minotaur(SkillMastery::Master, SkillMastery::Expert), SteelSpear, StoneAxe).has_value());
+        CHECK_FALSE(
+            offHand(minotaur(SkillMastery::Master, SkillMastery::Expert), SteelSpear, TrollishShield).has_value());
+        CHECK_EQ(offHand(minotaur(SkillMastery::Master, SkillMastery::Master), SteelSpear, StoneAxe),
+            std::optional<EquipmentSlot>(EquipmentSlot::OffHand));
+
+        // Others hold a halberd in both hands: no shield goes beside it.
+        Character knight = member("Knight");
+        teach(knight, "Spear", SkillMastery::Expert);
+        teach(knight, "Shield");
+        CHECK_FALSE(offHand(knight, Halberd, TrollishShield).has_value());
+        bindGameRules(nullptr);
+    }
+
+    SUBCASE("Standard: the same halberd is a spear")
+    {
+        const std::unique_ptr<LoadedTables> tables = loadTables(StandardRulesetId);
+        Character character = minotaur(SkillMastery::Master, SkillMastery::Expert);
+        character.equipment.mainHand = Halberd;
+        CHECK_FALSE(planSlot(*tables, character, TrollishShield, EquipmentSlot::OffHand).has_value());
     }
 }
 

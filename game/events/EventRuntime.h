@@ -203,6 +203,9 @@ struct EventRuntimeState
         // What the trip costs while it is not paid yet: in a world shared with other players the move waits for
         // their agreement, and every party pays as it sets off (TravelCost). Not saved.
         std::optional<TravelCost> unpaidCost;
+        // The cleared dungeon the player chose to reset on the way in, while the other players have not agreed to the
+        // trip: like the cost, it is reset as the party sets off, and never if the trip does not happen. Not saved.
+        std::optional<std::string> resetMapOnDeparture;
         // The item that leads there (ItemRules::planTravelItem): it is used for good as the party sets off, after
         // the autosave of the map being left, so that save holds the item unused. Until then it stays where it is, in
         // the player's hand or back in a bag.

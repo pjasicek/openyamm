@@ -208,6 +208,8 @@ public:
         std::string startWorld;
         std::string ruleset;
         std::string difficulty;
+        // The challenge mode's id ("doom"); empty without one and in files from before it was kept (OY-1178).
+        std::string challengeMode;
         // The party's members in their order (memberKey), as last seen; empty in files from before it was kept.
         std::vector<std::string> party;
     };
@@ -244,9 +246,14 @@ public:
     const std::filesystem::path &directory() const;
 
     // A new party: a new id, empty counters, the first session.
-    void beginNewPlaythrough(const std::string &startWorld, const std::string &ruleset, const std::string &difficulty);
+    void beginNewPlaythrough(
+        const std::string &startWorld,
+        const std::string &ruleset,
+        const std::string &difficulty,
+        const std::string &challengeMode = {});
     // A loaded save. The id is the save's, else derived from its random root seed (saves made before statistics).
-    // The timeline comes from the save; the lifetime from the sidecar, else from the timeline (marked partial).
+    // The timeline comes from the save; the lifetime from the sidecar, else from the timeline (marked partial). A
+    // sidecar without a challenge mode takes the save's: a game keeps its mode.
     void attachLoadedSave(
         const std::string &savedPlaythroughId,
         uint64_t randomRootSeed,
@@ -254,7 +261,8 @@ public:
         StatLoadKind loadKind,
         const std::string &startWorld,
         const std::string &ruleset,
-        const std::string &difficulty);
+        const std::string &difficulty,
+        const std::string &challengeMode = {});
     // Returning to the menu: writes the file and ends the session.
     void endPlaythrough();
     bool active() const;

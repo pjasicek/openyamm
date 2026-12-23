@@ -21,8 +21,8 @@ class MawMapLevels
 public:
     bool loadFromYaml(const std::string &text, std::string &errorMessage);
     // A world's maps from its MAW balance file (rulesets/maw/worlds/<world>/balance.yml `maps`: band,
-    // horizontal_starter, madness_start, madness_level, ranged_free, story_bands, story_empty), after map_levels.yml.
-    // A map both list is an error.
+    // horizontal_starter, madness_start, madness_level, ranged_free, story_bands, story_empty, reset_unasked), after
+    // map_levels.yml. A map both list is an error.
     bool loadWorldBalance(const std::string &text, std::string &errorMessage);
     // A content mod's new map that no file lists takes a band and Beyond Madness level derived from the maps leading
     // to it (ContentModMaw.h). Nothing changes for a map already listed.
@@ -38,6 +38,10 @@ public:
     // reached): its own load event hides every monster once the lair is burnt or the clan at peace, so a refill
     // brings nothing back and the rules offer no reset of it.
     bool storyEmptied(const std::string &mapFileName) const;
+    // Whether no way into the map asks the entrance question (map_levels.yml `reset_unasked_maps`, a world balance
+    // file's `reset_unasked`): the party is taken there by a passage, a talk or a flight, so nothing offers it a
+    // reset and the Progress tab promises none.
+    bool entersUnasked(const std::string &mapFileName) const;
     // Whether a monster counts toward the map's clearing: not one its world's balance file leaves out
     // (`completion_exclude` for all its maps and a map's own), by monster row, name, picture or family (a picture
     // without its tier letter).
@@ -98,6 +102,7 @@ private:
     std::unordered_set<std::string> m_horizontalStarterMaps;
     std::unordered_set<std::string> m_madnessStartingMaps;
     std::unordered_set<std::string> m_rangedFreeMaps;
+    std::unordered_set<std::string> m_unaskedMaps;
     std::unordered_map<std::string, int> m_madnessLevels;
     ImplantScale m_implantScale;
     std::unordered_map<int, double> m_bossHealth;

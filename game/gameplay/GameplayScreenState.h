@@ -1,5 +1,6 @@
 #pragma once
 
+#include "game/gameplay/GameplayMouseLookPointer.h"
 #include "game/gameplay/GameplayWorldInteraction.h"
 #include "game/party/PartySpellSystem.h"
 #include "game/ui/GameplayUiController.h"
@@ -44,6 +45,8 @@ public:
         bool applyRecovery = true;
         PartySpellCastTargetKind targetKind = PartySpellCastTargetKind::None;
         std::string spellName;
+        // The scroll that was read, given back when the spell does nothing for the chosen target.
+        std::optional<InventoryItem> scroll;
         bool clickLatch = false;
         bool cancelLatch = false;
         bool hasSelectedGroundTargetPoint = false;
@@ -100,6 +103,9 @@ public:
         bool inspectMouseActivateLatch = false;
         // A Ctrl click held after the steal: the left button is the attack too, and must not attack until released.
         bool stealClickLatch = false;
+        // The click that chose a spell's target owns the left button until it is released: with Use, Trigger or the
+        // smart click on that button it must not also act on what lies under the crosshair (OY-663).
+        bool spellTargetClickLatch = false;
         // The smart left click's choice for this press, kept until the button is released.
         enum class SmartClick : uint8_t
         {
@@ -122,8 +128,9 @@ public:
         // The Free Cursor key's mode (KeyboardAction::CursorMode): no mouse look under the modern controls until the
         // key is pressed again. Kept across screens, dialogues and maps; a new game starts without it.
         bool freeCursorToggled = false;
+        GameplayMouseLookPointer pointer;
 
-        // Clears the frame's mouse look, keeping the Free Cursor mode.
+        // Clears the frame's mouse look, keeping the Free Cursor mode and the pointer's place.
         void clear();
     };
 

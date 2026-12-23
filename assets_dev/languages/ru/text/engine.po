@@ -138447,3 +138447,68 @@ msgstr "Купец"
 #~ "Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
 #~ msgstr ""
 #~ "Архипризыватель — второе и последнее продвижение Призывателя. Архипризыватели могут достичь уровня Великого Мастера в Призыве и Алхимии и Магистра в четырёх стихийных школах, а также призывать двух питомцев сразу."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1535
+msgid ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Вы зачистили это подземелье. После сброса все монстры вернутся сильнее, чем вначале (уровней: +{levels}), а повторной награды за прохождение не будет."
+msgstr[1] ""
+"Вы зачистили это подземелье. После сброса все монстры вернутся сильнее, чем вначале (уровней: +{levels}), а повторной награды за прохождение не будет."
+msgstr[2] ""
+"Вы зачистили это подземелье. После сброса все монстры вернутся сильнее, чем вначале (уровней: +{levels}), а повторной награды за прохождение не будет."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1546
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger than at first, with no second completion reward."
+msgstr ""
+"Вы зачистили это подземелье. После сброса его обычные монстры вернутся едва ли сильнее, чем вначале, а повторной награды за прохождение не будет."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1527
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back no stronger than now, with no second completion reward."
+msgstr ""
+"Вы зачистили это подземелье. После сброса его обычные монстры вернутся не сильнее, чем сейчас, а повторной награды за прохождение не будет."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1550
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Вы зачистили это подземелье. После сброса его обычные монстры вернутся сильнее, чем вначале (в среднем уровней: +{levels}), а повторной награды за прохождение не будет."
+msgstr[1] ""
+"Вы зачистили это подземелье. После сброса его обычные монстры вернутся сильнее, чем вначале (в среднем уровней: +{levels}), а повторной награды за прохождение не будет."
+msgstr[2] ""
+"Вы зачистили это подземелье. После сброса его обычные монстры вернутся сильнее, чем вначале (в среднем уровней: +{levels}), а повторной награды за прохождение не будет."
+
+# machine translation (Claude), review
+#: game/rules/ClassWeapons.cpp:595
+msgid "A blaster counts as a bow for the {class}."
+msgstr "{class}: бластер считается луком."
+
+# machine translation (Claude), review
+#: game/ui/GameplaySoloTalentsPage.cpp:527
+msgid "Right click: put on the action bar."
+msgstr "Правый щелчок: поставить на панель действий."
+
+# machine translation (Claude), review
+#: game/party/PartySpellSystem.cpp:57
+msgid "This character is not dead"
+msgstr "Этот персонаж не мёртв"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplaySpellService.cpp:866
+msgid "  {select} cast  {cancel} cancel"
+msgstr "  {select} — применить  {cancel} — отмена"
+
+# machine translation (Claude), review
+#: game/app/KeyboardBindings.cpp:640
+msgid "{key} (US)"
+msgstr "{key} (US)"

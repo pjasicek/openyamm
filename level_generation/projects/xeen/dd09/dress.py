@@ -150,11 +150,11 @@ def monsters():
                 'notes': "Barkman (11633, 60), placed hidden: shown the first time a limb alcove takes a gem (D-27; map variable barkman_shown). Optional; his XP counts in Act IV (D-1.2)."})
     for key, room, body, at, facing, notes in PEOPLE:
         out.append({'id': f'monster:{key}', 'room': R(room), 'monster': body, 'at': at, 'facing': facing,
-                    'hostile': False, 'immobile': True, 'group': PRISONER_GROUP,
-                    'notes': notes + " Peaceful; talked to through the cage gate; hidden on the next entry (not a reload) once freed."})
+                    'hostile': False, 'immobile': True, 'group': PRISONER_GROUP, 'npc': NPC[key],
+                    'notes': notes + " Peaceful; talks once the cage gate has sunk (the gate's rim and the body); hidden on the next entry (not a reload) once freed."})
     out.append({'id': 'monster:sheewana', 'room': R('shaalth'), 'monster': SHEEWANA_BODY, 'at': [8512, 1344],
-                'facing': 270, 'hostile': False, 'immobile': True, 'group': SHEEWANA_GROUP,
-                'notes': "Princess Sheewana (row 11905, her own friendly faction; NPC 5107) in her cage; hidden once she has gone home (sheewana_freed)."})
+                'facing': 270, 'hostile': False, 'immobile': True, 'group': SHEEWANA_GROUP, 'npc': NPC['sheewana'],
+                'notes': "Princess Sheewana (row 11905, her own friendly faction; NPC 5107) in her cage: talks once its gate has sunk (the gate's rim and her body, OY-687); hidden once she has gone home (sheewana_freed)."})
     return out
 
 
@@ -552,7 +552,7 @@ def events():
               'lua': 'XeenQuests.hook("q-d10.shaalth")',
               'notes': "goal:shaalth: Shaalth's death runs A3's q-d10.shaalth (shaalth_slain 113204)."})
     E.append({'id': 'evt:cage', 'preset': 'script', 'source': 'mover:cage_sheewana', 'title': 'Cage', 'lua': CAGE,
-              'notes': "goal:sheewana: A3's q-d10.cage (needs shaalth_slain; its fail and else texts); once open, Princess Sheewana talks (NPC 5107, topic Home). Words needed: an indoor monster with an npc id."})
+              'notes': "goal:sheewana: A3's q-d10.cage (needs shaalth_slain; its fail and else texts); once open, Princess Sheewana talks (NPC 5107, topic Home)."})
     E.append({'id': 'evt:cage_opens', 'preset': 'switch', 'trigger': 'timer', 'every': 1,
               'condition': {'qbit': 'cage_opened', 'not': {'map_var': 'cage_moved'}}, 'opens': ['mover:cage_sheewana'],
               'effects': [{'set': {'var': {'map_var': 'cage_moved'}, 'value': 1}}],
@@ -569,7 +569,7 @@ def events():
                   'title': {'nathan': 'Nathan the Prisoner', 'sky': 'Sky the Prisoner', 'snog': 'Snog the Orc',
                             'alicia': 'Alicia the Just'}[key],
                   'lua': prisoner_lua(key),
-                  'notes': f"poi:prisoners: NPC {NPC[key]} talks through the opened cage (A3's topic: thanks, 500 XP once). Words needed: an indoor monster with an npc id."})
+                  'notes': f"poi:prisoners: NPC {NPC[key]} talks through the opened cage (A3's topic: thanks, 500 XP once)."})
     E.append({'id': 'evt:prisoners_gone', 'preset': 'script', 'trigger': 'load', 'lua': PRISONERS_GONE,
               'notes': "D-27: once the cages have been opened, the prisoners are gone on the next entry. A load inside a visit (a saved game) finds in_visit set (saved with the map) and leaves them; leaving clears it (evt:visit_end), so only a fresh entry hides them."})
     E.append({'id': 'evt:visit_end', 'preset': 'script', 'trigger': 'leave',

@@ -1,0 +1,31 @@
+id: rulesets.maw_reset_popup_keys_mm9
+title: "Ruleset - MAW: at an MM9 entrance Escape closes only the reset popup (OY-1151)"
+world: mm9
+mode: faithful
+tags: [rulesets, maw, mm9, dialogue]
+steps:
+  - note:
+      text: >-
+        Anskram Keep, cleared, from its front door in Sturmford. Escape (the pad's B) closes the reset popup and leaves
+        the entrance question, a second Escape closes that. Before: Escape closed both at once.
+  - new_game_flow: {start_map: anskramkeep.blv, ruleset: {id: maw, difficulty: maw, progression: free}, party: {gold: 1000, food: 20, members: [{name: Ann, class: Knight, level: 60, skills: [], equipment: {}}]}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, amount: 1000000000}
+  - advance_runtime: {seconds: 2}
+  - assert: {ruleset: {id: maw, map_cleared: true}}
+  - load_map: {map: sturmford.blv}
+  - clear_hostiles: {radius: 90000}
+  - set_pose: {map: sturmford.blv, x: 15135, y: 16677, z: 1160, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: forward, seconds: 1.5}
+  - advance_runtime: {seconds: 0.1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "Reset"}}
+  - gamepad: {seconds: 0.1}
+  # The pad's B is Escape.
+  - gamepad: {buttons: [b]}
+  - gamepad: {seconds: 0.2}
+  - assert: {dialog: {active: true, action_label_present: "OK", action_label_absent: "Reset"}}
+  - gamepad: {buttons: [b]}
+  - gamepad: {seconds: 0.2}
+  - assert: {dialog: {active: false}}

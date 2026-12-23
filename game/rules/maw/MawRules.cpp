@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <numeric>
 #include <tuple>
 #include <utility>
 #include <vector>
@@ -859,13 +860,11 @@ MawMonsterLevelInputs MawRules::monsterLevelInputs(const MapStatsEntry &map) con
 
 namespace
 {
-// The mean level of a map's native families' B rows (the Progress tab's map level); 0 without natives.
-int nativeMeanLevel(
-    const MonsterTable &monsterTable, const MawMapLevels &mapLevels, const MawMonsterLevelInputs &inputs)
+// The B rows of a map's native families, in the order of its encounter pictures.
+std::vector<const MonsterTable::MonsterStatsEntry *> nativeFamilies(
+    const MonsterTable &monsterTable, const MawMonsterLevelInputs &inputs)
 {
-    const std::unordered_map<int, int> levels = resolveMawMonsterLevels(monsterTable, mapLevels, inputs);
-    double sum = 0;
-    int count = 0;
+    std::vector<const MonsterTable::MonsterStatsEntry *> families;
 
     for (const std::string &picture : inputs.encounterPictures)
     {
@@ -886,13 +885,28 @@ int nativeMeanLevel(
 
         if (pFamilyB != nullptr)
         {
-            const auto level = levels.find(pFamilyB->id);
-            sum += level != levels.end() ? level->second : pFamilyB->level;
-            ++count;
+            families.push_back(pFamilyB);
         }
     }
 
-    return count > 0 ? int(std::lround(sum / count)) : 0;
+    return families;
+}
+
+// The mean level of a map's native families' B rows (the Progress tab's map level); 0 without natives.
+int nativeMeanLevel(
+    const MonsterTable &monsterTable, const MawMapLevels &mapLevels, const MawMonsterLevelInputs &inputs)
+{
+    const std::unordered_map<int, int> levels = resolveMawMonsterLevels(monsterTable, mapLevels, inputs);
+    const std::vector<const MonsterTable::MonsterStatsEntry *> families = nativeFamilies(monsterTable, inputs);
+    double sum = 0;
+
+    for (const MonsterTable::MonsterStatsEntry *pFamilyB : families)
+    {
+        const auto level = levels.find(pFamilyB->id);
+        sum += level != levels.end() ? level->second : pFamilyB->level;
+    }
+
+    return families.empty() ? 0 : int(std::lround(sum / double(families.size())));
 }
 }
 
@@ -908,6 +922,61 @@ std::pair<int, int> MawRules::mapLevelSummary(const MonsterTable &monsterTable, 
 
     inputs.resetCount = 0;
     return {level, level - nativeMeanLevel(monsterTable, m_mapLevels, inputs)};
+}
+
+MawRules::ResetGain MawRules::mapResetGain(const std::string &mapFileName) const
+{
+    const int resets = m_state.resetCount(lowercase(mapFileName));
+    ResetGain gain{20 * (resets + 1), true};
+    const MapStatsEntry *pMap = m_pMapTable != nullptr ? m_pMapTable->findByFileName(mapFileName) : nullptr;
+
+    if (pMap == nullptr || m_pMonsterTable == nullptr)
+    {
+        return gain;
+    }
+
+    // The map's own monsters, whatever rift or bounty is open on it.
+    MawMonsterLevelInputs inputs = monsterLevelInputs(*pMap);
+    inputs.dimensionPower.reset();
+    inputs.bountyLevel.reset();
+    const std::unordered_map<int, int> now = resolveMawMonsterLevels(*m_pMonsterTable, m_mapLevels, inputs);
+    inputs.resetCount = resets + 1;
+    const std::unordered_map<int, int> after = resolveMawMonsterLevels(*m_pMonsterTable, m_mapLevels, inputs);
+    inputs.resetCount = 0;
+    const std::unordered_map<int, int> first = resolveMawMonsterLevels(*m_pMonsterTable, m_mapLevels, inputs);
+    std::vector<int> gains;
+    bool grows = false;
+
+    for (const MonsterTable::MonsterStatsEntry *pFamilyB : nativeFamilies(*m_pMonsterTable, inputs))
+    {
+        for (const int row : mawMonsterFamily(m_pMonsterTable, pFamilyB->id).rows)
+        {
+            const auto levelAfter = after.find(row);
+
+            // A tier the family lacks.
+            if (row == 0 || levelAfter == after.end())
+            {
+                continue;
+            }
+
+            gains.push_back(levelAfter->second - first.at(row));
+            grows = grows || levelAfter->second > now.at(row);
+        }
+    }
+
+    if (gains.empty())
+    {
+        return gain;
+    }
+
+    const auto [lowest, highest] = std::minmax_element(gains.begin(), gains.end());
+    gain.levelsOverFirst = int(std::lround(std::accumulate(gains.begin(), gains.end(), 0.0) / double(gains.size())));
+    // A tenth either way is "about": past level 100 a monster's level grows a little slower than the 20 a reset.
+    const int tolerance = gain.levelsOverFirst / 10;
+    gain.everyMonster = gain.levelsOverFirst > 0 && gain.levelsOverFirst - *lowest <= tolerance
+        && *highest - gain.levelsOverFirst <= tolerance;
+    gain.strongerThanNow = grows;
+    return gain;
 }
 
 std::vector<MawRules::MapLevelRow> MawRules::mapLevelTable(const MonsterTable &monsterTable, double bankedLevels) const

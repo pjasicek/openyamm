@@ -215,6 +215,12 @@ bands:
 # file marks its own (`ranged_free`).
 ranged_free_maps: [out01.odm, out02.odm, 7out01.odm, 7out02.odm, oute3.odm, outd3.odm]
 
+# Dungeons no entrance of which asks the entrance question, so none offers the reset of a cleared one (DEVIATIONS 229):
+# the Barrows reached only from other Barrows, the Temples of the Light and the Dark (entered through a talk) and New
+# World Computing. The Progress tab promises no reset there. A world's balance file marks its own (`reset_unasked`).
+reset_unasked_maps: [7d13.blv, mdk02.blv, mdk03.blv, mdk04.blv, mdk05.blv, mdr02.blv, mdr03.blv, mdr04.blv, mdr05.blv,
+  mdt02.blv, mdt03.blv, mdt04.blv, mdt05.blv, t01.blv, t02.blv, znwc.blv]
+
 horizontal_starter_maps: [d05.blv, 7d29.blv, out01.odm, 7out01.odm, 6d01.blv, oute3.odm, 6d02.blv, 7d28.blv, 7d06.blv]
 
 madness:

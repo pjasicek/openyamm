@@ -559,3 +559,44 @@ TEST_CASE("a changed timeline in a save is not trusted")
     CHECK(other.timelineInfo().partial);
     CHECK(other.timelineInfo().unverified);
 }
+
+TEST_CASE("a playthrough's file keeps the challenge mode, and an older file takes it from a loaded save (OY-1178)")
+{
+    const std::filesystem::path directory = freshDirectory("challenge_mode");
+    std::string id;
+    std::string savedTimeline;
+
+    {
+        PlaythroughStatistics statistics;
+        statistics.setDirectory(directory);
+        statistics.beginNewPlaythrough("mm6", "maw", "nightmare", "doom");
+        id = statistics.playthroughId();
+        statistics.endPlaythrough();
+        const std::optional<PlaythroughStatistics::StoredSummary> stored =
+            PlaythroughStatistics::readStoredSummary(directory, id);
+        REQUIRE(stored);
+        CHECK(stored->header.difficulty == "nightmare");
+        CHECK(stored->header.challengeMode == "doom");
+
+        // A file without the mode, as written before it was kept.
+        statistics.beginNewPlaythrough("mm6", "maw", "nightmare");
+        id = statistics.playthroughId();
+        savedTimeline = statistics.serializedTimeline();
+        statistics.endPlaythrough();
+    }
+
+    std::optional<PlaythroughStatistics::StoredSummary> stored =
+        PlaythroughStatistics::readStoredSummary(directory, id);
+    REQUIRE(stored);
+    CHECK(stored->header.challengeMode.empty());
+
+    PlaythroughStatistics statistics;
+    statistics.setDirectory(directory);
+    statistics.attachLoadedSave(id, 0, savedTimeline, StatLoadKind::Menu, "mm6", "maw", "nightmare", "doom");
+    CHECK(statistics.header().challengeMode == "doom");
+    statistics.endPlaythrough();
+    stored = PlaythroughStatistics::readStoredSummary(directory, id);
+    REQUIRE(stored);
+    CHECK(stored->header.challengeMode == "doom");
+    std::filesystem::remove_all(directory);
+}

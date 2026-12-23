@@ -1807,7 +1807,8 @@ void LoadGameScreen::refreshSaveSlots()
 
         if (!summary.ruleset.isStandard())
         {
-            slot.difficultyName = Engine::tr(rulesetDifficultyName(summary.ruleset.options.difficulty));
+            slot.difficultyName = rulesetDifficultyLabel(
+                summary.ruleset.options.difficulty, summary.ruleset.options.challengeMode);
         }
         slot.rulesetBadge = describeRulesetSelection(summary.ruleset, slot.rulesetName);
         slot.contentMods = summary.contentMods;
@@ -2018,7 +2019,8 @@ void LoadGameScreen::describeGroup(PlaythroughGroup &group)
 
         if (const std::optional<RulesetDifficulty> difficulty = parseRulesetDifficulty(pRecord->header.difficulty))
         {
-            group.difficulty = Engine::tr(rulesetDifficultyName(*difficulty));
+            group.difficulty = rulesetDifficultyLabel(*difficulty,
+                parseRulesetChallengeMode(pRecord->header.challengeMode).value_or(RulesetChallengeMode::None));
         }
     }
 

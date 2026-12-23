@@ -1,0 +1,37 @@
+id: rulesets.maw_house_exit_reset_question
+title: "Ruleset - MAW: the way into a cleared dungeon through a house asks the reset question; Escape is its popup's Cancel (OY-1254, OY-1151)"
+world: mm6
+mode: faithful
+tags: [rulesets, maw, dialogue]
+steps:
+  - note:
+      text: >-
+        The Free Haven Sewer is entered only from houses (house 1266). Cleared since its last refill it asks the same
+        question a dungeon door asks, with the reset popup over it. Escape (the pad's B) is the popup's Cancel; the
+        question's OK then leads to the house's own arrival place. Before: the house led straight in, with no question
+        and no reset. Space and Enter on the popup: GameplayUiRuntimeTests.cpp (press_action sends no raw key).
+  - new_game_flow: {start_map: sewer.blv, ruleset: {id: maw, difficulty: maw, progression: free}, party: {gold: 1000, food: 20, members: [{name: Ann, class: Knight, level: 60, skills: [], equipment: {}}]}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, amount: 1000000000}
+  - advance_runtime: {seconds: 2}
+  - assert: {ruleset: {id: maw, map_cleared: true}}
+  - load_map: {map: outc2.odm}
+  - clear_hostiles: {radius: 90000}
+  - advance_game_time: {hours: 4}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 59}
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {kind: house_extra_exit, action_id: 1266}
+  - select_topic: {match_label: "Enter"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {map: outc2.odm}
+  - assert: {dialog: {active: true, action_label_present: "Reset"}}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [b]}
+  - gamepad: {seconds: 0.2}
+  - assert: {map: outc2.odm}
+  - assert: {dialog: {active: true, action_label_present: "OK", action_label_absent: "Reset"}}
+  - select_topic: {match_label: "OK"}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: sewer.blv}

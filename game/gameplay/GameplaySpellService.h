@@ -148,10 +148,13 @@ public:
     void clearPendingTargetSelection(
         GameplayScreenRuntime &runtime,
         const std::string &statusText = {}) const;
+    void returnPendingScroll(GameplayScreenRuntime &runtime) const;
 
     PartySpellCastRequest makePendingTargetSelectionRequest() const;
 
     std::string pendingTargetSelectionPromptText(bool includeControls = false) const;
+    // The pad's buttons that take and cancel a target, by the names the settings show; none while the mouse points.
+    static std::optional<std::string> gamepadTargetControlsText(const GameplayScreenRuntime &runtime);
 
     void showPendingTargetSelectionPrompt(
         GameplayScreenRuntime &runtime,

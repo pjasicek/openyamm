@@ -19,6 +19,7 @@
 #include "game/maps/SaveGame.h"
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SpellIds.h"
+#include "game/rules/maw/MawRules.h"
 #include "game/tables/MapStats.h"
 #include "game/tables/MergedBaseTables.h"
 #include "game/ui/GameplayUiController.h"
@@ -1977,6 +1978,103 @@ TEST_CASE("merged house exits add direct destination actions with entrance coord
     CHECK_EQ(harness.eventRuntimeState().pendingMapMove->y, 13740);
     CHECK_EQ(harness.eventRuntimeState().pendingMapMove->z, 177);
     CHECK_FALSE(harness.eventRuntimeState().pendingMapMove->useMapStartPosition);
+}
+
+TEST_CASE("a house exit asks a door's entrance question when its dungeon has a reset answer (OY-1254)")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    // The reset answer follows the destination: none (not cleared), an offer, or why its story allows none.
+    MawMapLevels mapLevels;
+    std::string error;
+    constexpr uint32_t StoryBit = 12345;
+    REQUIRE_MESSAGE(mapLevels.loadWorldBalance(
+        "maps:\n  sewer.blv: {band: [24, 29, 34], story_empty: [12345]}\n", error), error);
+    MawRules rules(RulesetOptions{}, mapLevels);
+    OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
+    harness.party().setRules(&rules.gameRules());
+
+    const auto pressEnter = [&harness]() -> const EventDialogContent &
+    {
+        const std::optional<size_t> sewer =
+            findActionIndexByLabel(harness.openHouseDialog(FreeHavenSewerEntranceHouseId), "Free Haven Sewer");
+        REQUIRE(sewer.has_value());
+        const std::optional<size_t> enter = findActionIndexByLabel(harness.executeAndPresent(*sewer), "Enter");
+        REQUIRE(enter.has_value());
+        harness.eventRuntimeState().pendingMapMove.reset();
+        return harness.executeAndPresent(*enter);
+    };
+    const auto checkArrival = [&harness]()
+    {
+        REQUIRE(harness.eventRuntimeState().pendingMapMove.has_value());
+        const EventRuntimeState::PendingMapMove &move = *harness.eventRuntimeState().pendingMapMove;
+        CHECK_EQ(move.mapName, std::optional<std::string>("sewer.blv"));
+        CHECK_EQ(move.x, -6575);
+        CHECK_EQ(move.y, 13740);
+        CHECK_EQ(move.z, 177);
+        CHECK_FALSE(move.useMapStartPosition);
+        CHECK_FALSE(move.travelTimeApplied);
+    };
+
+    // Not cleared: entered at once.
+    CHECK_FALSE(pressEnter().isActive);
+    checkArrival();
+
+    rules.state().clearedSinceRefill.insert("sewer.blv");
+
+    SUBCASE("OK enters at the same place and resets nothing")
+    {
+        const EventDialogContent &question = pressEnter();
+        CHECK_FALSE(harness.eventRuntimeState().pendingMapMove.has_value());
+        REQUIRE(question.isActive);
+        CHECK(question.presentation == EventDialogPresentation::Transition);
+        CHECK(transitionResetPopupOpen(question));
+        const std::optional<size_t> ok = findActionIndexByLabel(question, "OK");
+        REQUIRE(ok.has_value());
+        CHECK_FALSE(harness.executeAndPresent(*ok).isActive);
+        checkArrival();
+        CHECK(rules.state().pendingRefills.empty());
+    }
+
+    SUBCASE("Reset enters at the same place and refills the dungeon")
+    {
+        const EventDialogContent &question = pressEnter();
+        const std::optional<size_t> reset = findActionIndexByLabel(question, "Reset");
+        REQUIRE(reset.has_value());
+        // Reset is the last choice: without it the others keep their places, by which a co-op guest names them.
+        CHECK_EQ(findActionIndexByLabel(question, "OK"), std::optional<size_t>(0));
+        CHECK_EQ(findActionIndexByLabel(question, "Close"), std::optional<size_t>(1));
+        CHECK_EQ(*reset, 2u);
+        CHECK_FALSE(harness.executeAndPresent(*reset).isActive);
+        checkArrival();
+        CHECK(rules.state().pendingRefills.contains("sewer.blv"));
+        // Alone the reset is done here: nothing is left for the departure to do a second time.
+        CHECK_FALSE(harness.eventRuntimeState().pendingMapMove->resetMapOnDeparture.has_value());
+    }
+
+    SUBCASE("Close stays outside")
+    {
+        const std::optional<size_t> close = findActionIndexByLabel(pressEnter(), "Close");
+        REQUIRE(close.has_value());
+        harness.executeAndPresent(*close);
+        CHECK_FALSE(harness.eventRuntimeState().pendingMapMove.has_value());
+    }
+
+    SUBCASE("a dungeon its story holds empty says so, without Reset")
+    {
+        harness.party().campaign().setQuestBit(StoryBit, true);
+        rules.updateStoryBands(harness.party());
+        const EventDialogContent &question = pressEnter();
+        REQUIRE(question.isActive);
+        CHECK_FALSE(transitionResetPopupOpen(question));
+        CHECK_FALSE(findActionIndexByLabel(question, "Reset").has_value());
+        CHECK(std::any_of(question.lines.begin(), question.lines.end(),
+            [](const std::string &line) { return line.find("cannot be reset") != std::string::npos; }));
+        const std::optional<size_t> ok = findActionIndexByLabel(question, "OK");
+        REQUIRE(ok.has_value());
+        harness.executeAndPresent(*ok);
+        checkArrival();
+    }
 }
 
 TEST_CASE("merged house exits without explicit entrance coordinates use destination map start")

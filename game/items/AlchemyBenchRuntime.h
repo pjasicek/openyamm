@@ -134,6 +134,8 @@ struct AlchemyPreview
     // What the result's rules ask (potion_effects.yml): the power it needs to work and the drinks in its bottle.
     int minimumPower = 0;
     int charges = 1;
+    // Whether the drinks are worth telling: the result's bottle usually holds more than one, or a mixed one did.
+    bool tellsCharges = false;
 };
 
 struct AlchemyMixOutcome

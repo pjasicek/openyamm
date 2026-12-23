@@ -127,6 +127,7 @@ add_executable(openyamm_unit_tests
     GameplayRuleRegressionTests.cpp
     GameInputSystemTests.cpp
     GamepadTests.cpp
+    ControlsTests.cpp
     GlUniformCacheTests.cpp
     HudDrawListTests.cpp
     HudReadingTests.cpp
@@ -386,6 +387,7 @@ add_executable(openyamm_unit_tests
     ../game/gameplay/GameplayWorldItemInteraction.cpp
     ../game/gameplay/InteractiveDecorationRules.cpp
     ../game/gameplay/BountyHuntRuntime.cpp
+    ../game/gameplay/ActorActiveEffects.cpp
     ../game/gameplay/ActorNameText.cpp
     ../game/gameplay/ArenaRuntime.cpp
     ../game/gameplay/ArmageddonSpell.cpp
@@ -394,6 +396,7 @@ add_executable(openyamm_unit_tests
     ../game/gameplay/MercenaryRecruitmentRuntime.cpp
     ../game/gameplay/GameMechanics.cpp
     ../game/gameplay/GenericActorDialog.cpp
+    ../game/gameplay/GameplayMouseLookPointer.cpp
     ../game/gameplay/HouseInteraction.cpp
     ../game/gameplay/HouseServiceRuntime.cpp
     ../game/gameplay/SharedPouch.cpp
@@ -708,6 +711,7 @@ add_executable(openyamm_runtime_tests
     CoopNetTests.cpp
     CoopSharedSkillsTests.cpp
     HeldKeyRepeatTests.cpp
+    SpellTargetClickRuntimeTests.cpp
 )
 
 target_include_directories(openyamm_runtime_tests PRIVATE

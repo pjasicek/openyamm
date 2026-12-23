@@ -1,0 +1,42 @@
+# OY-690: Raise Dead and Resurrection on a living or petrified member are refused and cost nothing; before, they
+# set a healthy member to the revived hit points and made them Weak.
+# Run: ./build/game/openyamm --headless-run-scenario tests/scenarios/restored_spells/raise_dead_refuses_the_living.yml
+id: restored_spells.raise_dead_refuses_the_living
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: oute3.odm, party: {gold: 0, food: 10,
+        members: [{name: Ann, class: Cleric, level: 30, skills: [], equipment: {}},
+        {name: Hale, class: Knight, level: 20, skills: [], equipment: {}},
+        {name: Stone, class: Knight, level: 20, skills: [], equipment: {}},
+        {name: Down, class: Knight, level: 20, skills: [], equipment: {}},
+        {name: Dead, class: Knight, level: 20, skills: [], equipment: {}}]}}
+  - clear_hostiles: {radius: 90000}
+  - advance_runtime: {seconds: 0.2}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, health: 30}
+  - setup_shortcut: {kind: set_member_points, member_index: 2, health: 30}
+  - setup_shortcut: {kind: set_condition, member_index: 2, condition: petrified}
+  - setup_shortcut: {kind: set_member_points, member_index: 3, health: -3}
+  - setup_shortcut: {kind: set_condition, member_index: 3, condition: unconscious}
+  - setup_shortcut: {kind: set_member_points, member_index: 4, health: -60}
+  - setup_shortcut: {kind: set_condition, member_index: 4, condition: dead}
+  - cast_spell: {member_index: 0, spell_id: 53, skill: 5, mastery: 3, target_member: 1, keep_recovery: true,
+        expect: refused, expect_status_text: "This character is not dead"}
+  - assert: {member_points: {member_index: 1, health_min: 30, health_max: 30}}
+  - cast_spell: {member_index: 0, spell_id: 53, skill: 5, mastery: 3, target_member: 1, keep_recovery: true, scroll: true,
+        expect: refused, expect_status_text: "This character is not dead"}
+  - assert: {member_points: {member_index: 1, health_min: 30, health_max: 30}}
+  - cast_spell: {member_index: 0, spell_id: 53, skill: 5, mastery: 3, target_member: 2, keep_recovery: true,
+        expect: refused, expect_status_text: "This character is not dead"}
+  - assert: {member_points: {member_index: 2, health_min: 30, health_max: 30}}
+  - cast_spell: {member_index: 0, spell_id: 55, skill: 5, mastery: 4, target_member: 1, keep_recovery: true,
+        expect: refused, expect_status_text: "This character is not dead"}
+  - assert: {member_points: {member_index: 1, health_min: 30, health_max: 30}}
+  - cast_spell: {member_index: 0, spell_id: 53, skill: 5, mastery: 3, target_member: 3, keep_recovery: true,
+        expect: applied}
+  - assert: {member_points: {member_index: 3, health_min: 1}}
+  - advance_runtime: {seconds: 15}
+  - cast_spell: {member_index: 0, spell_id: 53, skill: 5, mastery: 3, target_member: 4, keep_recovery: true,
+        expect: applied}
+  - assert: {member_points: {member_index: 4, health_min: 1}}
+  - advance_runtime: {seconds: 15}

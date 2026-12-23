@@ -203,6 +203,12 @@ public:
     // Whether the attack waits: from a steal click until the left button is released, so the next ready member
     // does not strike while the button is still held.
     static bool stealClickHoldsAttack(bool &stealClickLatch, const GameplayInputFrame &input, bool stealPressed);
+    // Whether an action bound to the left button is still the click that chose a spell's target (OY-663). A key bound
+    // to the same action is never held back.
+    static bool spellTargetClickTakesAction(
+        const GameplayScreenRuntime &runtime,
+        const GameplayScreenState &screenState,
+        KeyboardAction action);
     static WorldInteractionFrameResult updateWorldInteractionFrame(
         GameplayScreenState &screenState,
         GameplayOverlayInteractionState &overlayInteractionState,
@@ -213,6 +219,9 @@ public:
         bool worldInputBlocked);
     // Drops the held item in front of the party, for the touch Drop buttons.
     static bool dropHeldItemInFrontOfParty(GameplayScreenRuntime &runtime);
+    // The bow talents' shot (Multishot, Power Shot) is ready in a solo hero's arms: the drawn bow, or the blaster of a
+    // class that shoots one as its bow. Otherwise they answer "needs the bow drawn".
+    static bool soloBowTalentDrawn(GameplayScreenRuntime &runtime, const Character *pMember);
 
 private:
     static bool isSameActivationTarget(const GameplayWorldHit &lhs, const GameplayWorldHit &rhs);

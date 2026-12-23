@@ -717,7 +717,7 @@ private:
     bool tryCastSpellRequest(const PartySpellCastRequest &request, const std::string &spellName) override;
     bool beginSaveWithPreview(const std::filesystem::path &path, const std::string &saveName, bool closeUiOnSuccess);
     void clearWorldInteractionInputLatches();
-    void syncGameplayMouseLookMode(SDL_Window *pWindow, bool enabled);
+    void syncGameplayMouseLookMode(SDL_Window *pWindow, bool enabled, bool screenOpen);
     void syncCursorToGameplayCrosshair(SDL_Window *pWindow = nullptr);
     void refreshViewDistanceCache();
     const BillboardTextureHandle *findBillboardTexture(const std::string &textureName, int16_t paletteId) const;

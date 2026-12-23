@@ -165,12 +165,12 @@ steps:
   - walk_to: {x: -2032, y: -200, z: 1920, radius: 64, timeout_seconds: 30, clear_hostiles: 1500}
   - clear_hostiles: {radius: 2000}
   - walk_to: {x: -1720, y: -460, z: 1920, radius: 48, timeout_seconds: 30, clear_hostiles: 1000}
-  - play_lua: {source: "click(6); wait(13)"}
+  - play_lua: {source: "click(6); wait(16)"}
   - walk_to: {x: -1680, y: -880, z: 1920, radius: 48, timeout_seconds: 30, clear_hostiles: 1000}
-  - play_lua: {source: "click(12); wait(13)"}
+  - play_lua: {source: "click(12); wait(16)"}
   - walk_to: {x: -1680, y: -608, z: 1920, radius: 48, timeout_seconds: 30, clear_hostiles: 1000}
   - walk_to: {x: -1312, y: -608, z: 1922, radius: 64, timeout_seconds: 30, clear_hostiles: 1000}
-  - play_lua: {source: "click(29); wait(13)"}
+  - play_lua: {source: "click(29); wait(16)"}
   - assert: {party_position: {x: -1312, y: -608, radius: 160, z_min: -6, z_max: 12}}
   - walk_to: {x: -900, y: -528, z: 0, radius: 64, timeout_seconds: 30, clear_hostiles: 1200}
   - clear_hostiles: {radius: 1500}

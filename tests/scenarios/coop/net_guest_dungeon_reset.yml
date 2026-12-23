@@ -1,0 +1,117 @@
+id: coop.net_guest_dungeon_reset
+title: "Co-op - a guest at a cleared dungeon's entrance: Close works after Cancel, and its Reset waits for the host (OY-1254)"
+world: mm6
+mode: faithful
+tags: [coop, maw, regression]
+steps:
+  - note:
+      text: >-
+        The host has cleared the Free Haven Sewer (MAW). At its house entrance a guest is offered the reset too.
+        Cancel closes the popup in the guest's game only, and the question's Close still closes it: the guest names
+        its choice to the host by its place in the list. The guest then chooses Reset with the party and the host
+        stays: nothing is reset. The next time the guest enters with OK, the host agrees, and the sewer is still
+        cleared.
+  - new_game_flow:
+      start_map: sewer.blv
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - {name: Ann, class: Knight, level: 60, skills: [], equipment: {}}
+          - {name: Bob, class: Cleric, level: 60, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, amount: 1000000000}
+  - advance_runtime: {seconds: 2}
+  - assert: {ruleset: {id: maw, map_cleared: true}}
+  - load_map: {map: outc2.odm}
+  - clear_hostiles: {radius: 90000}
+  # A day-time arrival, so the houses are open.
+  - advance_game_time: {hours: 4}
+  - advance_runtime: {seconds: 0.5}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: outb2.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - {name: Cid, class: Knight, level: 60, skills: [], equipment: {}}
+          - {name: Dot, class: Cleric, level: 60, skills: [], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - lua_event: {player: 1, source: "evt.EnterHouse(1266)"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {kind: house_extra_exit, action_id: 1266}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Enter"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, action_label_present: "Reset"}}
+    game: guest
+  - gamepad: {seconds: 0.1}
+    game: guest
+  - gamepad: {buttons: [b]}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - gamepad: {seconds: 0.1}
+    game: guest
+  - assert: {dialog: {active: true, action_label_absent: "Reset", action_label_present: "OK"}}
+    game: guest
+  - select_topic: {match_label: "Close"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert: {dialog: {active: false}}
+    game: guest
+  - lua_event: {player: 1, source: "evt.EnterHouse(1266)"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {kind: house_extra_exit, action_id: 1266}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Enter"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, action_label_present: "Reset"}}
+    game: guest
+  - select_topic: {match_label: "Reset"}
+    game: guest
+  - advance_runtime: {seconds: 1, follow_map_move: true, present_dialogs: true}
+  - select_topic: {match_label: "Travel with the Party"}
+    game: guest
+  - advance_runtime: {seconds: 1, follow_map_move: true, present_dialogs: true}
+  - select_topic: {match_label: "Stay Here"}
+  - advance_runtime: {seconds: 1, follow_map_move: true, present_dialogs: true}
+  - assert: {map: outc2.odm}
+  - lua_event: {player: 1, source: "evt.EnterHouse(1266)"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {kind: house_extra_exit, action_id: 1266}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Enter"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, action_label_present: "Reset"}}
+    game: guest
+  - gamepad: {seconds: 0.1}
+    game: guest
+  - gamepad: {buttons: [b]}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - gamepad: {seconds: 0.1}
+    game: guest
+  - assert: {dialog: {active: true, action_label_absent: "Reset", action_label_present: "OK"}}
+    game: guest
+  - select_topic: {match_label: "OK"}
+    game: guest
+  - advance_runtime: {seconds: 1, follow_map_move: true, present_dialogs: true}
+  - select_topic: {match_label: "Travel with the Party"}
+    game: guest
+  - advance_runtime: {seconds: 1, follow_map_move: true, present_dialogs: true}
+  - select_topic: {match_label: "Travel"}
+  - advance_runtime: {seconds: 3, follow_map_move: true}
+  - assert: {map: sewer.blv, ruleset: {id: maw, map_cleared: true}}
+  - console: {line: "actor remaining", expect_contains: "slain, 0 left"}

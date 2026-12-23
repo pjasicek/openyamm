@@ -1,12 +1,16 @@
 #include "game/app/KeyboardBindings.h"
 
 #include "engine/Localization.h"
+#include "engine/Utf8Text.h"
 
 #include <algorithm>
 #include <array>
 #include <cctype>
 #include <cstdlib>
+#include <set>
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace OpenYAMM::Game
 {
@@ -556,27 +560,162 @@ std::string keyboardBindingName(SDL_Scancode scancode)
     return "Scancode_" + std::to_string(static_cast<int>(scancode));
 }
 
-std::string keyboardBindingDisplayName(SDL_Scancode scancode)
+namespace
 {
-    static const std::array<std::string, SDL_SCANCODE_COUNT> DisplayNames =
-        []()
-        {
-            std::array<std::string, SDL_SCANCODE_COUNT> names = {};
+// The saved names' own words for signs ("Comma"), by the character: the US layout.
+constexpr std::array<std::pair<SDL_Scancode, char>, 11> SignKeys = {{
+    {SDL_SCANCODE_GRAVE, '`'}, {SDL_SCANCODE_MINUS, '-'}, {SDL_SCANCODE_EQUALS, '='},
+    {SDL_SCANCODE_LEFTBRACKET, '['}, {SDL_SCANCODE_RIGHTBRACKET, ']'}, {SDL_SCANCODE_BACKSLASH, '\\'},
+    {SDL_SCANCODE_SEMICOLON, ';'}, {SDL_SCANCODE_APOSTROPHE, '\''}, {SDL_SCANCODE_COMMA, ','},
+    {SDL_SCANCODE_PERIOD, '.'}, {SDL_SCANCODE_SLASH, '/'}}};
+} // namespace
 
-            for (size_t index = 0; index < names.size(); ++index)
-            {
-                names[index] = keyboardBindingName(static_cast<SDL_Scancode>(index));
-            }
+std::array<std::string, SDL_SCANCODE_COUNT> keyboardDisplayNames(
+    const std::function<uint32_t(SDL_Scancode)> &layoutCharacter,
+    const std::function<bool(uint32_t)> &fontDraws)
+{
+    std::array<std::string, SDL_SCANCODE_COUNT> names = {};
 
-            return names;
-        }();
-
-    if (scancode >= 0 && static_cast<size_t>(scancode) < DisplayNames.size())
+    for (size_t index = 0; index < names.size(); ++index)
     {
-        return DisplayNames[static_cast<size_t>(scancode)];
+        names[index] = keyboardBindingName(static_cast<SDL_Scancode>(index));
     }
 
-    return keyboardBindingName(scancode);
+    std::vector<SDL_Scancode> layoutKeys;
+    bool latinLayout = false;
+
+    for (int scancode = SDL_SCANCODE_A; scancode <= SDL_SCANCODE_Z; ++scancode)
+    {
+        const uint32_t point = Engine::Utf8::upper(layoutCharacter(static_cast<SDL_Scancode>(scancode)));
+        latinLayout = latinLayout || (point >= 'A' && point <= 'Z');
+        layoutKeys.push_back(static_cast<SDL_Scancode>(scancode));
+    }
+
+    if (!latinLayout)
+    {
+        return names;
+    }
+
+    for (const auto &[scancode, sign] : SignKeys)
+    {
+        layoutKeys.push_back(scancode);
+    }
+
+    // The name of what a key prints, empty where the fonts have no such letter or sign, for a dead accent (no
+    // character) and for a digit, which the digit row's names hold.
+    const auto printedName = [&layoutCharacter, &fontDraws](SDL_Scancode scancode) -> std::string
+    {
+        const uint32_t point = Engine::Utf8::upper(layoutCharacter(scancode));
+        const auto signKey = std::find_if(SignKeys.begin(), SignKeys.end(),
+            [point](const std::pair<SDL_Scancode, char> &key) { return uint32_t(key.second) == point; });
+
+        if (signKey != SignKeys.end())
+        {
+            return keyboardBindingName(signKey->first);
+        }
+
+        const bool ascii = point > ' ' && point < 0x7f && !(point >= '0' && point <= '9');
+        const bool latin = point > 0xa0 && point < 0x250 && point != 0xad;
+        std::string name;
+
+        if (ascii || (latin && fontDraws(point)))
+        {
+            Engine::Utf8::append(name, point);
+        }
+
+        return name;
+    };
+
+    // A key that prints something showable always has its name. Of two keys that print the same, the one whose saved
+    // name it is has it. Every other key is marked by its place on the US keyboard, so that it never reads like the
+    // key that prints that sign (Czech: Ů on Semicolon, the sign ; on Grave).
+    std::stable_partition(layoutKeys.begin(), layoutKeys.end(),
+        [&printedName](SDL_Scancode scancode) { return printedName(scancode) == keyboardBindingName(scancode); });
+    std::set<std::string> given;
+
+    for (const SDL_Scancode scancode : layoutKeys)
+    {
+        const std::string name = printedName(scancode);
+        names[scancode] = !name.empty() && given.insert(name).second
+            ? name
+            : Engine::tr("{key} (US)", {{"key", keyboardBindingName(scancode)}});
+    }
+
+    return names;
+}
+
+namespace
+{
+struct DisplayNameCache
+{
+    std::array<std::string, SDL_SCANCODE_COUNT> names;
+    std::string languageId;
+    bool current = false;
+};
+
+DisplayNameCache &displayNameCache()
+{
+    static DisplayNameCache cache;
+    return cache;
+}
+} // namespace
+
+void refreshKeyboardDisplayNames()
+{
+    displayNameCache().current = false;
+}
+
+std::string keyboardBindingDisplayName(SDL_Scancode scancode)
+{
+    if (scancode < 0 || scancode >= SDL_SCANCODE_COUNT)
+    {
+        return keyboardBindingName(scancode);
+    }
+
+    DisplayNameCache &cache = displayNameCache();
+
+    if (!cache.current || cache.languageId != Engine::activeLanguageId())
+    {
+        cache.languageId = Engine::activeLanguageId();
+        cache.current = true;
+        // The letters and signs every font of the game and of the language packs has: Windows-1252's, except that the
+        // Korean pack's fonts hold no accented ones (languages/ko/engine/fonts/truetype/korean.charset.txt).
+        const bool accentsDrawn = cache.languageId != "ko";
+        cache.names = keyboardDisplayNames(
+            [](SDL_Scancode key) -> uint32_t
+            {
+#if defined(__ANDROID__) || defined(OPENYAMM_IOS)
+                // A phone's on-screen keyboard has no layout to follow.
+                return 0;
+#else
+                return SDL_GetKeyFromScancode(key, SDL_KMOD_NONE, false);
+#endif
+            },
+            [accentsDrawn](uint32_t point) { return accentsDrawn && Engine::Utf8::toCp1252(point).has_value(); });
+    }
+
+    return cache.names[static_cast<size_t>(scancode)];
+}
+
+std::string shortKeyName(std::string name, size_t longest)
+{
+    if (name.size() <= longest)
+    {
+        return name;
+    }
+
+    for (const auto &[scancode, sign] : SignKeys)
+    {
+        const std::string word = keyboardBindingName(scancode);
+        const size_t place = name.find(word);
+
+        if (place != std::string::npos)
+        {
+            return name.replace(place, word.size(), 1, sign);
+        }
+    }
+
+    return name;
 }
 
 std::string inputBindingName(const InputBinding &binding)

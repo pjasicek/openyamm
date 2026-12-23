@@ -320,6 +320,12 @@ def chedian_promotions(class_by_name: dict[str, dict]) -> list[dict]:
     return result
 
 
+def counted_bits(rule: dict, column: str) -> set[int]:
+    """Every quest bit a kind counts in a column of MAW's promotions.yml; a list among them is a group that counts with
+    all of its bits."""
+    return {bit for item in rule.get(column) or [] for bit in (item if isinstance(item, list) else [item])}
+
+
 def build(xeen: dict | None = None) -> dict:
     """xeen: the Xeen guide's data (tools/maw_site/build_site.py loads it); its promotions are added when given."""
     rows = class_rows()
@@ -335,7 +341,7 @@ def build(xeen: dict | None = None) -> dict:
     quests = promotion_quests(by_name)
     world_promotions = chedian_promotions(by_name)
     if xeen:
-        counted = {bit for rule in maw_kinds.values() for bit in (rule.get('xeen') or []) + (rule.get('mid') or [])}
+        counted = {bit for rule in maw_kinds.values() for column in ('xeen', 'mid') for bit in counted_bits(rule, column)}
         world_promotions += xeen_promotions(by_name, xeen, counted)
     for quest in quests + world_promotions:
         quest['promotes'].update(layer_promotions(quest['promotes'].items()))
@@ -388,7 +394,7 @@ def build(xeen: dict | None = None) -> dict:
                         (quest['award'] and quest['award'] == rule.get('mm8_award'))
                 else:
                     counts_final = bool(bits & set(rule[world]))
-                counts_mid = bool(bits & set(rule.get('mid') or []))
+                counts_mid = bool(bits & counted_bits(rule, 'mid'))
             own = any(source in names for source in quest['promotes'])
             own_mid = own and any(r['step'] == 1 and r['name'] in quest['promotes'].values() for r in members) \
                 and not any(r['step'] == 2 and r['name'] in quest['promotes'].values() for r in members)
@@ -409,8 +415,8 @@ def build(xeen: dict | None = None) -> dict:
             promotions.append(entry)
         for promotion in world_promotions:
             mine = {s: t for s, t in promotion['promotes'].items() if s in names}
-            counts_final = bool(rule) and bool(set(promotion['bits']) & set(rule.get(promotion['column']) or []))
-            counts_mid = bool(rule) and bool(set(promotion['bits']) & set(rule.get('mid') or []))
+            counts_final = bool(rule) and bool(set(promotion['bits']) & counted_bits(rule, promotion['column']))
+            counts_mid = bool(rule) and bool(set(promotion['bits']) & counted_bits(rule, 'mid'))
             if not (mine or counts_final or counts_mid):
                 continue
             if counts_final:

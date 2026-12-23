@@ -12,6 +12,9 @@ with their skins; `level_generation/creatures/xeen_tiers_claude/check_tour_xd21.
 LOD0 reduced post-install on 2026-12-01 by `xeen_toad_reduce_claude`; a rebuild from this project must re-run that
 reduction (body 9,491 -> 7,795, tongue and mouth unchanged; rollback `../xeen_toad_reduce_claude/work/before/xeen_toad.glb`).
 
+The eyes (OY-1315, 2026-12-23): the installed source also carries `scripts/patch_eye_weights.py`; after any rebuild or
+reduction run `scripts/eye_drift_gate.py <glb>` (exit 1 when an eyeball leaves its socket).
+
 ## Deliverables
 
 | File | What |
@@ -32,7 +35,7 @@ two forearms, two upper-arm lobes, two eye domes, a brow gland strip) plus the t
 
 `prep.py` (scale to a 0.85 m sitting height, 1.95 x 1.91 m), `slices.py` (joints from per-piece slices),
 `rig_toad.py` (Body, Chest, Head, Throat; UpperArm/ForeArm/Hand and Thigh/Shin/Foot/Toes per side; Tongue1-4;
-heat weights, eye pieces rigid on Head, a smooth throat weight, the tongue a tapered tube on its own chain),
+heat weights, eye pieces on the weights of the skin around them (`skin_follow.py`), a smooth throat weight, the tongue a tapered tube on its own chain),
 `stress.py`, `uv_toad.py` (reduction, `uv_atlas.unwrap`, upload), `anim_toad.py` (30 fps, every frame floor-checked:
 the core lifted out of the floor, planted or swinging hands and feet raised until they clear it).
 
@@ -155,3 +158,15 @@ row with one u at the tip, and ran one face per ring backwards across the whole 
   the D-118 maps, which had none).
 - Checks: viewer shots of the strike head-on, side and three-quarter (`review/shots/ta_*.png`); in game at X1 p22
   (`output/xeen_fb/p3_toad/tongue/ingame/`). Before/after: `output/xeen_fb/p3_toad/tongue_before_after.jpg`.
+
+### 2026-12-23, OY-1315 doubled eyes (no Meshy)
+
+Each eye is a loose ball with its own painted lid, weighted wholly to Head, while the skin around it follows Head by a
+third only. The head look (30/20 degrees) and the clips turned the balls out of their sockets, up to 18.7 cm.
+- `scripts/skin_follow.py` (new): the balls and the brow strip take the distance-weighted weights of the nearest body
+  skin. Used by `rig_toad.py`, again at the end of `repair_toad.py` (which changes the skin's weights), and by
+  `scripts/patch_eye_weights.py` (new), which patched the installed, reduced GLB in all LODs and shadow LODs. Only joint
+  and weight bytes differ (`--compare`). One constant weight per ball was tried first and let a patch of the ball
+  through the right lid on the Swamp Toad.
+- `scripts/eye_drift_gate.py` (new; run by `build_runtime.sh`): all clips, the look at its limits, limit 4 cm:
+  before 18.7 cm, FAIL; after 3.5 cm, PASS. `--world xeen` surveys the other creatures with a head look.

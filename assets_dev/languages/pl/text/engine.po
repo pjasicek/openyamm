@@ -136994,3 +136994,68 @@ msgstr "Kupiec"
 #~ "Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
 #~ msgstr ""
 #~ "Arcyprzywoływacz to drugi i ostatni awans przywoływacza. Arcyprzywoływacze mogą zostać arcymistrzami przywoływania i alchemii oraz mistrzami czterech szkół żywiołów i przywołać dwóch towarzyszy naraz."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1535
+msgid ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Ten loch został już oczyszczony. Zresetowanie go przywróci wszystkie potwory silniejsze o {levels} poz. niż na początku, bez ponownej nagrody za ukończenie."
+msgstr[1] ""
+"Ten loch został już oczyszczony. Zresetowanie go przywróci wszystkie potwory silniejsze o {levels} poz. niż na początku, bez ponownej nagrody za ukończenie."
+msgstr[2] ""
+"Ten loch został już oczyszczony. Zresetowanie go przywróci wszystkie potwory silniejsze o {levels} poz. niż na początku, bez ponownej nagrody za ukończenie."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1546
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger than at first, with no second completion reward."
+msgstr ""
+"Ten loch został już oczyszczony. Zresetowanie go przywróci jego zwykłe potwory niewiele silniejsze niż na początku, bez ponownej nagrody za ukończenie."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1527
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back no stronger than now, with no second completion reward."
+msgstr ""
+"Ten loch został już oczyszczony. Zresetowanie go przywróci jego zwykłe potwory nie silniejsze niż teraz, bez ponownej nagrody za ukończenie."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1550
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Ten loch został już oczyszczony. Zresetowanie go przywróci jego zwykłe potwory silniejsze średnio o {levels} poz. niż na początku, bez ponownej nagrody za ukończenie."
+msgstr[1] ""
+"Ten loch został już oczyszczony. Zresetowanie go przywróci jego zwykłe potwory silniejsze średnio o {levels} poz. niż na początku, bez ponownej nagrody za ukończenie."
+msgstr[2] ""
+"Ten loch został już oczyszczony. Zresetowanie go przywróci jego zwykłe potwory silniejsze średnio o {levels} poz. niż na początku, bez ponownej nagrody za ukończenie."
+
+# machine translation (Claude), review
+#: game/rules/ClassWeapons.cpp:595
+msgid "A blaster counts as a bow for the {class}."
+msgstr "{class}: miotacz liczy się jako łuk."
+
+# machine translation (Claude), review
+#: game/ui/GameplaySoloTalentsPage.cpp:527
+msgid "Right click: put on the action bar."
+msgstr "Prawy przycisk: umieść na pasku akcji."
+
+# machine translation (Claude), review
+#: game/party/PartySpellSystem.cpp:57
+msgid "This character is not dead"
+msgstr "Ta postać nie jest martwa"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplaySpellService.cpp:866
+msgid "  {select} cast  {cancel} cancel"
+msgstr "  {select}: rzuć  {cancel}: anuluj"
+
+# machine translation (Claude), review
+#: game/app/KeyboardBindings.cpp:640
+msgid "{key} (US)"
+msgstr "{key} (US)"

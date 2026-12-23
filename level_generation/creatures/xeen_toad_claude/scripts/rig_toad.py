@@ -1,10 +1,12 @@
 """Giant Toad rig: a skeleton on joints read from mesh slices (scripts/slices.py; numbers in this file), Blender
-automatic (heat) weights, then fixes: eye domes and the brow gland piece rigid on Head; a Throat bone for the throat
-pulse with a smooth geometric weight under the jaw; a Tongue chain (its own mesh, built here, rigid per segment) hidden
+automatic (heat) weights, then fixes: eye domes and the brow gland piece follow the skin around them (skin_follow.py;
+rigid on Head until OY-1315, 2026-12-23); a Throat bone for the throat pulse with a smooth geometric weight under the jaw; a Tongue chain (its own mesh, built here, rigid per segment) hidden
 inside the mouth at rest by animation (Tongue1 scale). Forward -Y, up +Z, character left +X.
 Reads work/clean_v1.blend, writes work/rig_v1.blend."""
 import bpy, os, sys, math, bmesh
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from skin_follow import EYEBALL, RIDGE, follow
 from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, 'work', 'clean_v1.blend'))
@@ -73,13 +75,6 @@ assert len(co) == len(lab)
 groups = {g.name: g for g in mesh.vertex_groups}
 
 
-def set_rigid(indices, name):
-    for g in mesh.vertex_groups:
-        g.remove(list(map(int, indices)))
-    groups[name].add(list(map(int, indices)), 1.0, 'REPLACE')
-
-
-set_rigid(np.where(np.isin(lab, (5, 6, 9)))[0], 'Head')        # eye domes, brow gland strip
 # throat: smooth ellipsoid falloff under the jaw, blended into whatever is there
 c = np.array([0.0, -0.66, 0.40]); r = np.array([0.30, 0.26, 0.13])
 q = (((co - c) / r) ** 2).sum(1)
@@ -90,6 +85,23 @@ for i in idx:
     for ge in v.groups:
         ge.weight *= (1 - w[i])
     groups['Throat'].add([int(i)], float(w[i]), 'REPLACE')
+
+# eye domes and the brow gland strip follow the skin around them: the sockets follow Head by a third only, so pieces
+# rigid on Head leave them whenever the head turns to the party (OY-1315). Last, on the skin's final weights.
+W = np.zeros((len(co), len(mesh.vertex_groups)))
+for v in mesh.data.vertices:
+    for ge in v.groups:
+        W[v.index, ge.group] = ge.weight
+W /= np.maximum(W.sum(1, keepdims=True), 1e-9)
+skin = lab == 0
+for label in (5, 6, 9):
+    rows = np.where(lab == label)[0]
+    rule = EYEBALL if np.ptp(co[rows], axis=0).max() < 0.2 else RIDGE
+    for g in mesh.vertex_groups:
+        g.remove(rows.tolist())
+    for i, w in zip(rows.tolist(), follow(co[rows], co[skin], W[skin], **rule)):
+        for k in np.flatnonzero(w):
+            mesh.vertex_groups[int(k)].add([i], float(w[k]), 'REPLACE')
 
 # ---- tongue mesh: a tapered tube with a bulb tip, its own object joined later at export
 bm = bmesh.new()

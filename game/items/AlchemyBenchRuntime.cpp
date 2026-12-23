@@ -417,13 +417,32 @@ bool isNoteUnlocked(
     return autonoteId.has_value() && isAutonoteUnlocked(*autonoteId);
 }
 
-// The result potion's power requirement and drinks per bottle.
-void describeResultRules(AlchemyPreview &preview, const AlchemyBenchTables &tables)
+// The drinks in a potion's bottle; one that names none is full.
+int drinksInBottle(const InventoryItem &bottle, const PotionDefinition &potion)
+{
+    return potion.charges > 1 && bottle.currentCharges > 0 ? int(bottle.currentCharges) : potion.charges;
+}
+
+// The result potion's power requirement and the drinks its bottle will hold. A single drink is told when it is
+// fewer than usual or than a mixed bottle held, so that nobody pours those away unawares.
+void describeResultRules(
+    AlchemyPreview &preview,
+    const InventoryItem &target,
+    const InventoryItem &held,
+    const InventoryItem &result,
+    const AlchemyBenchTables &tables)
 {
     if (const PotionDefinition *pPotion = tables.potionSettingTable.effects().find(preview.resultItemId))
     {
         preview.minimumPower = pPotion->minimumPower;
-        preview.charges = pPotion->charges;
+        preview.charges = drinksInBottle(result, *pPotion);
+        preview.tellsCharges = preview.charges > 1 || pPotion->charges > 1;
+    }
+
+    for (const InventoryItem *pMixed : {&target, &held})
+    {
+        const PotionDefinition *pPotion = tables.potionSettingTable.effects().find(pMixed->objectDescriptionId);
+        preview.tellsCharges = preview.tellsCharges || (pPotion != nullptr && drinksInBottle(*pMixed, *pPotion) > 1);
     }
 }
 
@@ -1016,7 +1035,7 @@ AlchemyPreview AlchemyBenchRuntime::preview(
         preview.resultItemId = result.objectDescriptionId;
         preview.resultPower = result.standardEnchantPower;
         preview.returnsBottle = mixResult.returnsBottle;
-        describeResultRules(preview, tables);
+        describeResultRules(preview, *pTarget, *pHeld, result, tables);
         return preview;
     }
 
@@ -1049,7 +1068,7 @@ AlchemyPreview AlchemyBenchRuntime::preview(
 
     preview.outcome = AlchemyPreviewOutcome::Known;
     preview.resultPower = result.standardEnchantPower;
-    describeResultRules(preview, tables);
+    describeResultRules(preview, *pTarget, *pHeld, result, tables);
     return preview;
 }
 

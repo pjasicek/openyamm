@@ -113745,3 +113745,60 @@ msgstr "{date} 클리어"
 #~ "Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
 #~ msgstr ""
 #~ "대소환사는 소환사의 2차이자 최종 승급 직업입니다. 대소환사는 소환 마법과 연금술 그랜드마스터, 4대 원소 마법 마스터에 도달할 수 있으며, 소환수 둘을 동시에 부를 수 있습니다."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1535
+msgid ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"이 던전을 이미 소탕했습니다. 던전을 초기화하면 모든 몬스터가 처음보다 {levels}레벨 강해져 되살아나며, 재완료 보상은 주어지지 않습니다."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1546
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger than at first, with no second completion reward."
+msgstr ""
+"이 던전을 이미 소탕했습니다. 던전을 초기화하면 일반 몬스터가 처음과 거의 같은 강함으로 되살아나며, 재완료 보상은 주어지지 않습니다."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1527
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back no stronger than now, with no second completion reward."
+msgstr ""
+"이 던전을 이미 소탕했습니다. 던전을 초기화하면 일반 몬스터가 지금보다 강해지지 않은 채 되살아나며, 재완료 보상은 주어지지 않습니다."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1550
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"이 던전을 이미 소탕했습니다. 던전을 초기화하면 일반 몬스터가 처음보다 평균 {levels}레벨 강해져 되살아나며, 재완료 보상은 주어지지 않습니다."
+
+# machine translation (Claude), review
+#: game/rules/ClassWeapons.cpp:595
+msgid "A blaster counts as a bow for the {class}."
+msgstr "{class}: 블래스터를 활로 취급합니다."
+
+# machine translation (Claude), review
+#: game/ui/GameplaySoloTalentsPage.cpp:527
+msgid "Right click: put on the action bar."
+msgstr "우클릭: 행동 바에 등록."
+
+# machine translation (Claude), review
+#: game/party/PartySpellSystem.cpp:57
+msgid "This character is not dead"
+msgstr "이 캐릭터는 죽지 않았습니다"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplaySpellService.cpp:866
+msgid "  {select} cast  {cancel} cancel"
+msgstr "  {select}: 시전  {cancel}: 취소"
+
+# machine translation (Claude), review
+#: game/app/KeyboardBindings.cpp:640
+msgid "{key} (US)"
+msgstr "{key} (US)"

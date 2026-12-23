@@ -20,6 +20,8 @@
 #include <algorithm>
 #include <cmath>
 #include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <optional>
 #include <random>
 #include <string>
@@ -554,6 +556,62 @@ TEST_CASE("MAW counts Xeen's promotion quests as a fifth world, Supreme from any
     classRules.updatePromotions(party);
     CHECK_EQ(rules.promotionWorlds(2), 5);
     CHECK_EQ(perLevel(), 7);
+}
+
+TEST_CASE("MAW counts a Xeen promotion quest when it is done, not when it is accepted")
+{
+    std::ifstream input(
+        std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/rulesets/maw/data/promotions.yml");
+    const std::string text{std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>()};
+    MawPromotionData promotions;
+    std::string error;
+    REQUIRE_MESSAGE(promotions.loadFromYaml(text, error), error);
+    const auto worlds = [&promotions](uint32_t kind, const std::vector<uint32_t> &bits)
+    {
+        return mawPromotionWorlds(
+            promotions.kinds.at(kind),
+            [&bits](uint32_t bit) { return std::find(bits.begin(), bits.end(), bit) != bits.end(); },
+            [](uint32_t) { return false; });
+    };
+
+    // Rangers, Sharla's Sprites (q-d10): "Certainly" 113201, the mercenary answer 113202, Sharla paid 113207; Kramer's
+    // bounty 113228.
+    CHECK_EQ(worlds(10, {113201}), 0);
+    CHECK_EQ(worlds(10, {113202, 113207}), 0);
+    CHECK_EQ(worlds(10, {113201, 113207}), 1);
+    CHECK_EQ(worlds(10, {113228}), 1);
+    CHECK_EQ(worlds(10, {113201, 113207, 113228}), 1);
+
+    // Archers and thieves, the Southern Tower (q-d19): the inner circle joined 113385; the Master Thief dead 113384.
+    for (uint32_t kind : {1u, 11u})
+    {
+        CHECK_EQ(worlds(kind, {113384}), 0);
+        CHECK_EQ(worlds(kind, {113385}), 1);
+    }
+}
+
+TEST_CASE("MAW refuses a malformed group of Xeen promotion bits")
+{
+    const auto loads = [](const std::string &xeen)
+    {
+        MawPromotionData promotions;
+        std::string error;
+        const bool loaded = promotions.loadFromYaml(
+            "kinds:\n  10: {mm6: [1657], mm7: [1580], mm8: 1537, xeen: " + xeen + "}\n", error);
+        CHECK_EQ(loaded, error.empty());
+        return loaded;
+    };
+
+    CHECK(loads("[113228]"));
+    CHECK(loads("[[113207, 113201], 113228]"));
+    CHECK_FALSE(loads("113228"));
+    CHECK_FALSE(loads("[[]]"));
+    CHECK_FALSE(loads("[[113207]]"));
+    CHECK_FALSE(loads("[[113207, polite], 113228]"));
+    CHECK_FALSE(loads("[[113207, [113201]], 113228]"));
+    CHECK_FALSE(loads("[{all: [113207, 113201]}]"));
+    CHECK_FALSE(loads("[0]"));
+    CHECK_FALSE(loads("[[113207, 0]]"));
 }
 
 TEST_CASE("MAW Death Knights and Assassins know their own spells at fixed costs")

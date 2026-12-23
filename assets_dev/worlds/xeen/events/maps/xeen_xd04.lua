@@ -6,6 +6,7 @@ SetMapMetadata({onLoad = {44, 2, 53}, onLeave = {}, openedChestIds = {[45] = {0}
     { eventId = 26, sourceEventId = 26, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 2 },
     { eventId = 28, sourceEventId = 28, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 2 },
     { eventId = 39, sourceEventId = 39, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 2 },
+    { eventId = 58, sourceEventId = 58, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 1 },
 }})
 
 -- evt:alacorn_taken
@@ -70,7 +71,6 @@ RegisterEvent(6, "Hoist brake", function()
         evt.SetDoorState(23, DoorAction.Close)
         return
     end
-    evt.SetDoorState(6, DoorAction.Open)
     evt.SetDoorState(22, DoorAction.Close)
     evt.SetDoorState(7, DoorAction.Close)
     evt.SetDoorState(23, DoorAction.Open)
@@ -134,11 +134,15 @@ RegisterEvent(11, "Hoist call", function()
         evt.SetDoorState(24, DoorAction.Close)
         return
     end
-    evt.SetDoorState(6, DoorAction.Open)
-    evt.SetDoorState(22, DoorAction.Close)
-    evt.SetDoorState(7, DoorAction.Close)
     evt.SetDoorState(24, DoorAction.Open)
-    evt.StatusText("The cage comes down the slot.")
+    if evt.GetDoorState(22) == 2 then
+        evt.SetDoorState(6, DoorAction.Open) -- the cage is here
+    else
+        evt.SetDoorState(6, DoorAction.Close)
+        evt.SetDoorState(7, DoorAction.Close)
+        evt.SetDoorState(22, DoorAction.Close)
+        evt.StatusText("The cage comes down the slot.", 4)
+    end
 end, "Hoist call")
 
 -- evt:call_top
@@ -148,11 +152,15 @@ RegisterEvent(12, "Hoist call", function()
         evt.SetDoorState(25, DoorAction.Close)
         return
     end
-    evt.SetDoorState(22, DoorAction.Open)
-    evt.SetDoorState(7, DoorAction.Open)
-    evt.SetDoorState(6, DoorAction.Close)
     evt.SetDoorState(25, DoorAction.Open)
-    evt.StatusText("The cage comes up the slot.")
+    if evt.GetDoorState(22) == 0 then
+        evt.SetDoorState(7, DoorAction.Open) -- the cage is here
+    else
+        evt.SetDoorState(7, DoorAction.Close)
+        evt.SetDoorState(6, DoorAction.Close)
+        evt.SetDoorState(22, DoorAction.Open)
+        evt.StatusText("The cage comes up the slot.", 4)
+    end
 end, "Hoist call")
 
 -- evt:cauldron
@@ -280,9 +288,16 @@ RegisterEvent(29, "Hoist cage", function()
         evt.SimpleMessage("The hoist cage is held fast by its brake. The brake lever is on the hoist room's north wall.")
         return
     end
-    evt.SetDoorState(22, DoorAction.Trigger)
-    evt.SetDoorState(7, DoorAction.Trigger)
-    evt.SetDoorState(6, DoorAction.Trigger)
+    local cage = evt.GetDoorState(22)
+    if cage == 1 or cage == 3 then return end -- it moves (1 down, 3 up)
+    local gate = cage == 0 and 7 or 6 -- the gate where the cage stands
+    if evt.GetDoorState(gate) == 2 then
+        evt.SetDoorState(gate, DoorAction.Open)
+        return
+    end
+    evt.SetDoorState(7, DoorAction.Close)
+    evt.SetDoorState(6, DoorAction.Close)
+    evt.SetDoorState(22, cage == 0 and DoorAction.Close or DoorAction.Open)
     evt.StatusText("The winch creaks and the cage moves.", 4)
 end, "Hoist cage")
 
@@ -522,10 +537,14 @@ RegisterEvent(52, "Hoist gate", function()
         evt.SimpleMessage("A plank gate closes the witches' hoist. Far above, something clanks - but nothing moves: the hoist's rope is held fast somewhere above. (The hoist's brake must be in the hoist room, by the coven's sanctum.)")
         return
     end
-    evt.SetDoorState(6, DoorAction.Open)
-    evt.SetDoorState(22, DoorAction.Close)
-    evt.SetDoorState(7, DoorAction.Close)
-    evt.StatusText("The cage comes down the slot.")
+    if evt.GetDoorState(22) == 2 then
+        evt.SetDoorState(6, DoorAction.Open) -- the cage is here
+    else
+        evt.SetDoorState(6, DoorAction.Close)
+        evt.SetDoorState(7, DoorAction.Close)
+        evt.SetDoorState(22, DoorAction.Close)
+        evt.StatusText("The cage comes down the slot.", 4)
+    end
 end, "Hoist gate")
 
 -- evt:studio_relations
@@ -631,3 +650,13 @@ end, "Talking skull")
 RegisterEvent(57, "Talking skull", function()
     evt.SimpleMessage("\"You are the most beautiful creature in all the land,\" the skull says.")
 end, "Talking skull")
+
+-- evt:hoist_gates
+RegisterEvent(58, nil, function()
+    local cage = evt.GetDoorState(22)
+    local top, bottom = evt.GetDoorState(7), evt.GetDoorState(6)
+    if cage == 0 and top == 2 then evt.SetDoorState(7, DoorAction.Open) end
+    if cage ~= 0 and top == 0 then evt.SetDoorState(7, DoorAction.Close) end
+    if cage == 2 and bottom == 2 then evt.SetDoorState(6, DoorAction.Open) end
+    if cage ~= 2 and bottom == 0 then evt.SetDoorState(6, DoorAction.Close) end
+end, nil)

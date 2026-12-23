@@ -15,6 +15,7 @@
 #include "game/gameplay/GameplayItemService.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/gameplay/AwardRuntime.h"
+#include "game/gameplay/PartyMemberCycle.h"
 #include "game/gameplay/PlayerCommands.h"
 #include "game/app/KeyboardBindings.h"
 #include "game/items/InventoryBags.h"
@@ -2762,7 +2763,14 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
     {
         if (pParty != nullptr && !pParty->members().empty())
         {
-            const size_t nextMemberIndex = (selectedPartyMemberIndex + 1) % pParty->members().size();
+            // Every member's page can be looked at, so none is passed over.
+            const bool backward = partyCycleGoesBackward(
+                input.isScancodeHeld(SDL_SCANCODE_LSHIFT),
+                input.isScancodeHeld(SDL_SCANCODE_RSHIFT),
+                context.settingsSnapshot().keyboard.binding(KeyboardAction::CharCycle),
+                false);
+            const size_t nextMemberIndex = stepPartyMember(
+                selectedPartyMemberIndex, pParty->members().size(), backward, [](size_t) { return true; }).value_or(0);
             context.characterScreen().source = GameplayUiController::CharacterScreenSource::Party;
             context.characterScreen().sourceIndex = nextMemberIndex;
 

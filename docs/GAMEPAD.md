@@ -63,6 +63,10 @@ so the pad sets actions directly, as the mobile touch controls do, instead of fa
 - The Use button (LT) on the character page uses or equips the pack item under the pointer, as the keyboard's Use
   key does (`GameplayInputFrame::gamepadActions`, the pad's own actions); over a worn item it takes it off into the
   pack. The bank's amount: the left stick adds or takes 100, X puts in the whole sum, A confirms.
+- While a spell waits for its target in play (`GamepadMapperInput::targeting`) the pad works as on a screen: A chooses,
+  B cancels, the D-pad steps among the portraits and hirelings when the spell can take one, and the right stick moves
+  the pointer instead of the camera. The party stands still meanwhile, as with the movement keys. The prompt names the
+  pad's buttons (`GameplaySpellService::gamepadTargetControlsText`).
 
 ## D-pad targets
 

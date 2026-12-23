@@ -944,6 +944,68 @@ TEST_CASE("invisibility uses OpenEnroth mastery duration")
     }
 }
 
+TEST_CASE("invisibility is refused near any living hostile, seen by it or not, as the alert gem shows (OY-473)")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    const auto casts = [&gameData](SkillMastery mastery, const std::optional<GameplayRuntimeActorState> &actor)
+    {
+        Party party = OpenYAMM::Tests::makeSpellRegressionParty(gameData);
+        OpenYAMM::Tests::PartySpellTestWorldRuntime worldRuntime = {};
+        worldRuntime.bindParty(&party);
+
+        if (actor)
+        {
+            worldRuntime.addActor(*actor);
+        }
+
+        Character *pCaster = party.member(0);
+        REQUIRE(pCaster != nullptr);
+        pCaster->skills["AirMagic"] = {"AirMagic", 10, mastery};
+        const int spellPoints = pCaster->spellPoints;
+        PartySpellCastRequest request = {};
+        request.casterMemberIndex = 0;
+        request.spellId = spellIdValue(SpellId::Invisibility);
+        const PartySpellCastResult result =
+            PartySpellSystem::castSpell(party, worldRuntime, gameData.spellTable, request);
+        CHECK_EQ(result.succeeded(), party.hasPartyBuff(PartyBuffId::Invisibility));
+        CHECK_EQ(result.succeeded(), partyHasGreenAlert(worldRuntime));
+
+        if (!result.succeeded())
+        {
+            CHECK_EQ(result.statusText, "There are hostile creatures nearby!");
+            CHECK_EQ(pCaster->spellPoints, spellPoints);
+        }
+
+        return result.succeeded();
+    };
+    GameplayRuntimeActorState unaware = {};
+    unaware.preciseX = 5000.0f;
+    unaware.radius = 48;
+    unaware.hostileToParty = true;
+    unaware.hasDetectedParty = false;
+
+    for (const SkillMastery mastery : {SkillMastery::Master, SkillMastery::Grandmaster})
+    {
+        CHECK(casts(mastery, std::nullopt));
+        CHECK_FALSE(casts(mastery, unaware));
+    }
+
+    GameplayRuntimeActorState actor = unaware;
+    actor.hasDetectedParty = true;
+    CHECK_FALSE(casts(SkillMastery::Master, actor));
+    // Out of the yellow range, dead or friendly: the gem is green.
+    actor = unaware;
+    actor.preciseX = 5300.0f;
+    CHECK(casts(SkillMastery::Master, actor));
+    actor = unaware;
+    actor.isDead = true;
+    CHECK(casts(SkillMastery::Master, actor));
+    actor = unaware;
+    actor.hostileToParty = false;
+    CHECK(casts(SkillMastery::Master, actor));
+}
+
 TEST_CASE("water walk lasts 10 minutes per point at Expert and an hour per point from Master")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();

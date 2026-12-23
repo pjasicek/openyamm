@@ -26,6 +26,7 @@ sectors:
 events:
   evt:arrive: 1
   evt:cage: 2
+  evt:cage_gates: 37
   evt:call_bottom: 3
   evt:call_top: 4
   evt:chest_barracks: 5

@@ -94,7 +94,8 @@ bool handleSellTrashClick(GameplayScreenRuntime &view, const HouseEntry &houseEn
     };
 
     // Sell trash starts the pick; the same button is Cancel while picking. On the loot pouch's tab all of it is
-    // trash: the pick is everything there the shop buys. On the shared pouch's tab it is what would be trash in the bags.
+    // trash: the pick is everything there the shop buys. On the shared pouch's tab it is what would be trash in the
+    // bags.
     if (pointerOnLayoutElement(view, "DialogueShopSellTrashButton", screenWidth, screenHeight, mouseX, mouseY))
     {
         const std::optional<ItemPouch> tab = GameplayHudOverlaySupport::nestedPouchShown(view);
@@ -291,6 +292,13 @@ void latchGameplayMenuEscape(GameplayScreenRuntime &view)
 void latchControlsEscape(GameplayScreenRuntime &view)
 {
     view.interactionState().controlsToggleLatch = true;
+}
+
+// The dungeon reset popup's Cancel: the ordinary entrance question is left, its OK selected.
+void cancelTransitionResetPopup(GameplayScreenRuntime &view)
+{
+    dismissTransitionResetPopup(view.activeEventDialog());
+    view.eventDialogSelectionIndex() = 0;
 }
 
 constexpr float HudFontIntegerSnapThreshold = 0.1f;
@@ -1160,16 +1168,7 @@ bool GameplayOverlayInputController::handleRestOverlayInput(
                 return 8.0f * 60.0f;
             }
 
-            constexpr float DawnMinuteOfDay = 6.0f * 60.0f;
-            const float minutesOfDay = std::fmod(std::max(0.0f, view.worldRuntime()->gameMinutes()), 1440.0f);
-            float targetMinuteOfDay = DawnMinuteOfDay;
-
-            if (targetMinuteOfDay <= minutesOfDay)
-            {
-                targetMinuteOfDay += 1440.0f;
-            }
-
-            return targetMinuteOfDay - minutesOfDay;
+            return minutesUntilNextDawn(view.worldRuntime()->gameMinutes());
         };
 
     if (pKeyboardState != nullptr && pKeyboardState[SDL_SCANCODE_ESCAPE])
@@ -3973,7 +3972,8 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
         return;
     }
 
-    // The reset popup takes no keys but Esc (its Cancel).
+    // Of the keys, Space, Enter and Esc press the reset popup's Cancel and none its Reset: an accidental press never
+    // refills a cleared dungeon (OY-1151).
     const bool resetPopupOpen = transitionResetPopupOpen(view.activeEventDialog());
 
     if (mm9Talk && !view.activeEventDialog().actions.empty())
@@ -4028,11 +4028,15 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
 
     const bool acceptPressed = pKeyboardState[SDL_SCANCODE_RETURN] || pKeyboardState[SDL_SCANCODE_SPACE];
 
-    if (acceptPressed && !isResidentSelectionMode && !resetPopupOpen)
+    if (acceptPressed && !isResidentSelectionMode)
     {
         if (!view.interactionState().eventDialogAcceptLatch)
         {
-            if (view.activeEventDialog().actions.empty())
+            if (resetPopupOpen)
+            {
+                cancelTransitionResetPopup(view);
+            }
+            else if (view.activeEventDialog().actions.empty())
             {
                 view.handleDialogueCloseRequest();
             }
@@ -4936,8 +4940,7 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
             }
             else if (target.type == GameplayDialoguePointerTargetType::ResetPopupCancel)
             {
-                dismissTransitionResetPopup(view.activeEventDialog());
-                view.eventDialogSelectionIndex() = 0;
+                cancelTransitionResetPopup(view);
             }
         });
 
@@ -4953,8 +4956,7 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
 
             if (transitionResetPopupOpen(view.activeEventDialog()))
             {
-                dismissTransitionResetPopup(view.activeEventDialog());
-                view.eventDialogSelectionIndex() = 0;
+                cancelTransitionResetPopup(view);
             }
             else if (exitAction)
             {

@@ -246,6 +246,7 @@ public:
 
     bool trySelectPartyMember(size_t memberIndex, bool requireGameplayReady);
     size_t selectedCharacterScreenSourceIndex() const;
+    bool autoWalkActive() const;
     const Character *selectedCharacterScreenCharacter() const;
     bool isAdventurersInnCharacterSourceActive() const;
     bool isAdventurersInnScreenActive() const;

@@ -1408,7 +1408,8 @@ std::string GameplaySoloHud::barKeyName(const GameplayScreenRuntime &context, si
     switch (binding.kind)
     {
     case InputBindingKind::Keyboard:
-        return keyboardBindingDisplayName(binding.scancode);
+        // "Grave (US)" is the longest that a slot holds.
+        return shortKeyName(keyboardBindingDisplayName(binding.scancode), 10);
     case InputBindingKind::MouseButton:
         return binding.mouseButton == SDL_BUTTON_LEFT ? "LMB"
             : binding.mouseButton == SDL_BUTTON_MIDDLE ? "MMB"

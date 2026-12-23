@@ -336,21 +336,28 @@ steps:
       source: |
         if not close() then error("the call button before the brake opened no message window") end
         if door_state(22) ~= "open" then error("the call button moved the cage before the brake") end
-        click(6); wait(13)
+        click(6); wait(16)
         if door_state(22) ~= "closed" then error("the brake did not send the cage down: " .. door_state(22)) end
         if door_state(7) ~= "closed" or door_state(6) ~= "open" then error("the gates did not follow the cage") end
   - assert: {state_dump_map_var: {index: 5, value: 1}}
   - walk_to: {x: -1680, y: -880, z: 1920, radius: 48, timeout_seconds: 30, clear_hostiles: 1000}
   - play_lua:
       source: |
-        click(12); wait(13)
+        click(12); wait(16)
         if door_state(22) ~= "open" or door_state(7) ~= "open" then error("the call button did not bring the cage up") end
   - walk_to: {x: -1680, y: -608, z: 1920, radius: 48, timeout_seconds: 30, clear_hostiles: 1000}
   - walk_to: {x: -1312, y: -608, z: 1922, radius: 64, timeout_seconds: 30, clear_hostiles: 1000}
   - play_lua:
       source: |
+        click(29); wait(5)
+  # Half way down; a second click changes nothing (OY-873: it left the upper gate open over the drop).
+  - assert: {party_position: {x: -1312, y: -608, radius: 160, z_min: 640, z_max: 1280}}
+  - clear_hostiles: {radius: 3000}
+  - play_lua:
+      source: |
         click(29); wait(13)
         if door_state(22) ~= "closed" then error("the cage did not ride down: " .. door_state(22)) end
+        if door_state(7) ~= "closed" or door_state(6) ~= "open" then error("the gates did not follow the cage down: " .. door_state(7) .. " " .. door_state(6)) end
   - assert: {party_position: {x: -1312, y: -608, radius: 160, z_min: -6, z_max: 12}}
   - walk_to: {x: -900, y: -528, z: 0, radius: 64, timeout_seconds: 30, clear_hostiles: 1200}
   - clear_hostiles: {radius: 1500}

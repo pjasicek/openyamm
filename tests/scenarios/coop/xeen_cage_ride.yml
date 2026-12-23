@@ -1,0 +1,51 @@
+id: coop.xeen_cage_ride
+title: "Co-op: the cage of the Tomb of a Thousand Terrors carries both players, whoever clicks (OY-873)"
+world: xeen
+mode: faithful
+steps:
+  - new_game_flow: {start_map: xeen_xd08.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - clear_hostiles: {radius: 60000}
+  - coop_guest: {}
+  - new_game_flow: {start_map: xeen_x3.odm}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_xd08.blv, x: 4600, y: 3850, z: 2, yaw_degrees: 180, pitch: 0}
+  - console: {line: "coop pose 1 4740 3950 2", expect_contains: "player 1 at 4740 3950"}
+  # Ten seconds at rest: the timer runs on the host; no door message.
+  - console: {line: coop net, expect_contains: "mechanisms 0"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: coop net, expect_contains: "mechanisms 0"}
+  # The host's click: both ride down.
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 2}
+  - assert: {mechanism: {id: 12, moving: true}}
+    game: guest
+  - advance_runtime: {seconds: 7}
+  - console: {line: coop net, expect_contains: "mechanisms"}
+  - assert: {mechanism: {id: 12, state: closed}}
+    game: guest
+  - assert: {mechanism: {id: 6, state: closed}}
+    game: guest
+  - assert: {mechanism: {id: 5, state: open}}
+    game: guest
+  - assert: {party_position: {x: 4600, y: 3850, radius: 96, z_min: -646, z_max: -628}}
+  - assert: {party_position: {x: 4740, y: 3950, radius: 120, z_min: -646, z_max: -628}}
+    game: guest
+  # The guest's click: both ride up.
+  - press_interact: {pose: {map: xeen_xd08.blv, x: 4740, y: 3950, z: -638, yaw: 0, pitch: 0}, expect: {kind: event_target}}
+    game: guest
+  - advance_runtime: {seconds: 9}
+  - assert: {mechanism: {id: 12, state: open}}
+  - assert: {mechanism: {id: 12, state: open}}
+    game: guest
+  - assert: {mechanism: {id: 6, state: open}}
+    game: guest
+  - assert: {mechanism: {id: 5, state: closed}}
+    game: guest
+  - assert: {party_position: {x: 4600, y: 3850, radius: 96, z_min: -6, z_max: 12}}
+  - assert: {party_position: {x: 4740, y: 3950, radius: 120, z_min: -6, z_max: 12}}
+    game: guest

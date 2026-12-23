@@ -206,6 +206,8 @@ struct PartySpellCastResult
     uint32_t skillLevel = 0;
     SkillMastery skillMastery = SkillMastery::None;
     float recoverySeconds = 0.0f;
+    // Failed because the spell does nothing for the chosen target; it cost nothing, and a scroll goes back.
+    bool targetRefused = false;
     bool hasSourcePoint = false;
     float sourceX = 0.0f;
     float sourceY = 0.0f;

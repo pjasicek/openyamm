@@ -1,0 +1,126 @@
+# Xeen side quest Q-D10 in the Temple of Bark (DD-09), by the captives' own bodies (OY-687): once a cage gate has sunk,
+# the Use key on the person inside talks as the click on the gate's rim does (before, the body picked and stayed
+# silent: its scene actor had no npc id). While the gate stands, the key reaches the gate only, never the person. The
+# princess is rescued once, each prisoner thanks the party once. Every talk here goes through the crosshair (interact()
+# returns the face event it ran: 0 for a person); hover() names what is under it.
+# Quest logic: source/quests/q-d10.yml; bodies: docs/xeen/briefs/dd09/L4/objects.yml (`npc`).
+id: xeen.side_quests.q-d10.captives_bodies
+title: "Xeen Q-D10: Sheewana and the four prisoners talk by their own bodies once their gates have sunk, never before"
+world: xeen
+mode: faithful
+tags: [xeen, side_quest, regression, dd09]
+steps:
+  - new_game_flow:
+      start_map: xeen_dd09.blv
+      party:
+        gold: 200
+        food: 20
+        members:
+          - {name: Ivar, class: Hunter, level: 23, skills: [], equipment: {}}
+          - {name: Hild, class: Cleric, level: 23, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  # The gates stand: the key runs the gate's event (its locked line), the person cannot be reached.
+  - set_pose: {map: xeen_dd09.blv, x: -6814, y: -1344, z: -499, yaw_degrees: 180, pitch: -0.3}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "local used, event = interact(); if not used or event ~= 45 then error('Nathan behind the gate: used ' .. tostring(used) .. ', event ' .. event) end; if close() then error('Nathan talked through the shut gate') end; if not string.find(status(), 'Locked', 1, true) then error('Nathan: no locked line') end"}
+  - set_pose: {map: xeen_dd09.blv, x: -6814, y: -2176, z: -499, yaw_degrees: 180, pitch: -0.3}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "local used, event = interact(); if not used or event ~= 46 then error('Sky behind the gate: used ' .. tostring(used) .. ', event ' .. event) end; if close() then error('Sky talked through the shut gate') end; if not string.find(status(), 'Locked', 1, true) then error('Sky: no locked line') end"}
+  - set_pose: {map: xeen_dd09.blv, x: 5952, y: 2590, z: 642, yaw_degrees: 90, pitch: -0.3}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "local used, event = interact(); if not used or event ~= 47 then error('Snog behind the gate: used ' .. tostring(used) .. ', event ' .. event) end; if close() then error('Snog talked through the shut gate') end; if not string.find(status(), 'Locked', 1, true) then error('Snog: no locked line') end"}
+  - set_pose: {map: xeen_dd09.blv, x: 7104, y: 2590, z: 642, yaw_degrees: 90, pitch: -0.3}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "local used, event = interact(); if not used or event ~= 44 then error('Alicia behind the gate: used ' .. tostring(used) .. ', event ' .. event) end; if close() then error('Alicia talked through the shut gate') end; if not string.find(status(), 'Locked', 1, true) then error('Alicia: no locked line') end"}
+  - set_pose: {map: xeen_dd09.blv, x: 8512, y: 1054, z: 642, yaw_degrees: 90, pitch: -0.3}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "if hover() ~= 'Cage' then error('at the shut cage the hover says ' .. hover()) end; local used, event = interact(); if not used or event ~= 11 then error('Sheewana behind the gate: used ' .. tostring(used) .. ', event ' .. event) end; wait(0.3)"}
+  - assert: {dialog: {text_contains: "The princess inside waves politely", action_label_absent: "Home"}}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - assert: {qbit_clear: [113205, 113206]}
+  # Shaalth dies; his key sinks the gate (event 11). Now the key finds the princess herself.
+  - set_pose: {map: xeen_dd09.blv, x: 6528, y: 1300, z: 640, yaw_degrees: -90, pitch: 0}
+  - clear_hostiles: {radius: 4000}
+  - advance_runtime: {seconds: 4}
+  - play_lua: {source: "close(); click(11); wait(1); for _ = 1, 3 do if not close() then break end end; wait(3); for _ = 1, 3 do if not close() then break end end; if not qbit(113205) then error('cage_opened not set') end; if door_state(9) ~= 'open' then error('the gate is ' .. door_state(9)) end; remember('xp', experience(0))"}
+  - set_pose: {map: xeen_dd09.blv, x: 8512, y: 1054, z: 642, yaw_degrees: 90, pitch: -0.3}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "if hover() ~= 'Princess Sheewana' then error('in the open cage the hover says ' .. hover()) end; local used, event = interact(); if not used or event ~= 0 then error('the princess: used ' .. tostring(used) .. ', event ' .. event) end; wait(0.3)"}
+  - assert: {dialog: {active: true, action_label_present: "Home"}}
+  - assert: {qbit_clear: [113206]}
+  - select_topic: {match_label: Home}
+  - assert: {dialog: {text_contains: "Thank you for freeing me"}}
+  - assert: {qbit_set: [113206]}
+  # The same talk again before she is gone: her afterword, no second reward.
+  - play_lua: {source: "local gain = experience(0) - recall('xp'); if gain < 6000 then error('the rescue paid ' .. gain) end; remember('xp', experience(0))"}
+  - select_topic: {match_label: Home}
+  - assert: {dialog: {text_contains: "Oh, you did."}}
+  - press_action: {action: cancel_dialog}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; wait(2.5); for _ = 1, 3 do if not close() then break end end; if experience(0) ~= recall('xp') then error('rescued twice: ' .. (experience(0) - recall('xp'))) end"}
+  # She has gone home: her body cannot be used, and the gate says the cage is empty.
+  - interact_actor: {actor_index: 51, activated: false}
+  - play_lua: {source: "interact(); wait(0.3); for _ = 1, 3 do if not close() then break end end; click(11); wait(0.3)"}
+  - assert: {dialog: {text_contains: "The cage is open and empty."}}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; if experience(0) ~= recall('xp') then error('rescued twice: ' .. (experience(0) - recall('xp'))) end"}
+  # The lever sinks the prisoners' four gates.
+  - play_lua: {source: "click(43); wait(1); for _ = 1, 3 do if not close() then break end end; wait(3); if not qbit(117121) then error('prisoners_freed not set') end"}
+  - set_pose: {map: xeen_dd09.blv, x: -6814, y: -1344, z: -499, yaw_degrees: 180, pitch: -0.3}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "remember('xp', experience(0)); if not string.find(hover(), 'Nathan', 1, true) then error('hover ' .. hover()) end; local used, event = interact(); if not used or event ~= 0 then error('Nathan: used ' .. tostring(used) .. ', event ' .. event) end; wait(0.3)"}
+  - select_topic: {match_label: Thanks}
+  - assert: {dialog: {text_contains: "foul orcs"}}
+  - play_lua: {source: "local gain = experience(0) - recall('xp'); if gain < 500 then error('Nathan paid ' .. gain) end; remember('xp', experience(0))"}
+  - select_topic: {match_label: Thanks}
+  - press_action: {action: cancel_dialog}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; if experience(0) ~= recall('xp') then error('Nathan paid twice') end"}
+  - set_pose: {map: xeen_dd09.blv, x: -6814, y: -2176, z: -499, yaw_degrees: 180, pitch: -0.3}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "remember('xp', experience(0)); if not string.find(hover(), 'Sky', 1, true) then error('hover ' .. hover()) end; local used, event = interact(); if not used or event ~= 0 then error('Sky: used ' .. tostring(used) .. ', event ' .. event) end; wait(0.3)"}
+  - select_topic: {match_label: Thanks}
+  - assert: {dialog: {text_contains: "seen the sun in days"}}
+  - play_lua: {source: "local gain = experience(0) - recall('xp'); if gain < 500 then error('Sky paid ' .. gain) end; remember('xp', experience(0))"}
+  - select_topic: {match_label: Thanks}
+  - press_action: {action: cancel_dialog}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; if experience(0) ~= recall('xp') then error('Sky paid twice') end"}
+  - set_pose: {map: xeen_dd09.blv, x: 5952, y: 2590, z: 642, yaw_degrees: 90, pitch: -0.3}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "remember('xp', experience(0)); if not string.find(hover(), 'Snog', 1, true) then error('hover ' .. hover()) end; local used, event = interact(); if not used or event ~= 0 then error('Snog: used ' .. tostring(used) .. ', event ' .. event) end; wait(0.3)"}
+  - select_topic: {match_label: Thanks}
+  - assert: {dialog: {text_contains: "refusing to do evil"}}
+  - play_lua: {source: "local gain = experience(0) - recall('xp'); if gain < 500 then error('Snog paid ' .. gain) end; remember('xp', experience(0))"}
+  - select_topic: {match_label: Thanks}
+  - press_action: {action: cancel_dialog}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; if experience(0) ~= recall('xp') then error('Snog paid twice') end"}
+  - set_pose: {map: xeen_dd09.blv, x: 7104, y: 2590, z: 642, yaw_degrees: 90, pitch: -0.3}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "remember('xp', experience(0)); if not string.find(hover(), 'Alicia', 1, true) then error('hover ' .. hover()) end; local used, event = interact(); if not used or event ~= 0 then error('Alicia: used ' .. tostring(used) .. ', event ' .. event) end; wait(0.3)"}
+  - select_topic: {match_label: Thanks}
+  - assert: {dialog: {text_contains: "his tea is poisonous"}}
+  - play_lua: {source: "local gain = experience(0) - recall('xp'); if gain < 500 then error('Alicia paid ' .. gain) end; remember('xp', experience(0))"}
+  - select_topic: {match_label: Thanks}
+  - press_action: {action: cancel_dialog}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; if experience(0) ~= recall('xp') then error('Alicia paid twice') end"}
+  # The lever raises the gates again: the prisoners are out of reach again.
+  - play_lua: {source: "click(43); wait(1); for _ = 1, 3 do if not close() then break end end; wait(3); status()"}
+  - set_pose: {map: xeen_dd09.blv, x: -6814, y: -1344, z: -499, yaw_degrees: 180, pitch: -0.3}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "local used, event = interact(); if not used or event ~= 45 then error('Nathan behind the gate: used ' .. tostring(used) .. ', event ' .. event) end; if close() then error('Nathan talked through the shut gate') end; if not string.find(status(), 'Locked', 1, true) then error('Nathan: no locked line') end"}
+  - set_pose: {map: xeen_dd09.blv, x: -6814, y: -2176, z: -499, yaw_degrees: 180, pitch: -0.3}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "local used, event = interact(); if not used or event ~= 46 then error('Sky behind the gate: used ' .. tostring(used) .. ', event ' .. event) end; if close() then error('Sky talked through the shut gate') end; if not string.find(status(), 'Locked', 1, true) then error('Sky: no locked line') end"}
+  - set_pose: {map: xeen_dd09.blv, x: 5952, y: 2590, z: 642, yaw_degrees: 90, pitch: -0.3}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "local used, event = interact(); if not used or event ~= 47 then error('Snog behind the gate: used ' .. tostring(used) .. ', event ' .. event) end; if close() then error('Snog talked through the shut gate') end; if not string.find(status(), 'Locked', 1, true) then error('Snog: no locked line') end"}
+  - set_pose: {map: xeen_dd09.blv, x: 7104, y: 2590, z: 642, yaw_degrees: 90, pitch: -0.3}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - play_lua: {source: "local used, event = interact(); if not used or event ~= 44 then error('Alicia behind the gate: used ' .. tostring(used) .. ', event ' .. event) end; if close() then error('Alicia talked through the shut gate') end; if not string.find(status(), 'Locked', 1, true) then error('Alicia: no locked line') end"}

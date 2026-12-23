@@ -3417,7 +3417,17 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
             if (action.kind == EventDialogActionKind::MapTransitionReset
                 && context.eventRuntimeState.pendingMapMove->mapName)
             {
-                gameRulesFor(context.pParty).monsters.resetMap(*context.eventRuntimeState.pendingMapMove->mapName);
+                EventRuntimeState::PendingMapMove &move = *context.eventRuntimeState.pendingMapMove;
+
+                // The other players may still refuse the trip: then the dungeon stays as it is.
+                if (paidOnDeparture)
+                {
+                    move.resetMapOnDeparture = move.mapName;
+                }
+                else
+                {
+                    gameRulesFor(context.pParty).monsters.resetMap(*move.mapName);
+                }
             }
 
             result.shouldCloseActiveDialog = true;
@@ -3623,11 +3633,6 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 return result;
             }
 
-            if (context.pScreenRuntime != nullptr)
-            {
-                context.pScreenRuntime->stopAllAudioPlayback();
-            }
-
             GAMEPLAY_DEBUG_TRACE(
                 "house_extra_exit source_id=" + std::to_string(pHouseEntry->id)
                 + " action_id=" + std::to_string(action.id)
@@ -3654,6 +3659,11 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 action.id,
                 0,
                 extraExit.destinationName);
+            // A dungeon the rules have a reset answer for (MAW: cleared since its last refill) asks a door's entrance
+            // question first, with the offer or why there is none (OY-1254); any other is entered at once.
+            const MonsterRules &monsterRules = gameRulesFor(context.pParty).monsters;
+            const bool asksFirst = monsterRules.mapResetOffer(extraExit.destinationMapFileName).has_value()
+                || monsterRules.mapResetRefusal(extraExit.destinationMapFileName).has_value();
             logMapTransitionRequested(
                 context.eventRuntimeState,
                 "house_extra_exit",
@@ -3661,7 +3671,23 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 action.id,
                 0,
                 pendingMapMove,
-                false);
+                asksFirst);
+
+            if (asksFirst)
+            {
+                // The party has left the house: Close goes back to the street, as at a door.
+                context.eventRuntimeState.dialogueState = {};
+                setPendingDialogueContext(context.eventRuntimeState, DialogueContextKind::MapTransition, 0, 0);
+                context.eventRuntimeState.pendingDialogueContext->transitionMapMove = std::move(pendingMapMove);
+                result.shouldOpenPendingEventDialog = true;
+                return result;
+            }
+
+            if (context.pScreenRuntime != nullptr)
+            {
+                context.pScreenRuntime->stopAllAudioPlayback();
+            }
+
             context.eventRuntimeState.pendingMapMove = std::move(pendingMapMove);
             result.shouldCloseActiveDialog = true;
             return result;

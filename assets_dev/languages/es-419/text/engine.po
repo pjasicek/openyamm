@@ -136483,3 +136483,64 @@ msgstr "Completado el {date}"
 #~ "Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
 #~ msgstr ""
 #~ "Archiinvocador es el segundo y último ascenso del Invocador. Los Archiinvocadores pueden llegar a Gran Maestro en Invocación y Alquimia, a Maestro en las cuatro escuelas elementales y llamar a dos criaturas a la vez."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1535
+msgid ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Ya despejaron esta mazmorra. Al reiniciarla, todos los monstruos vuelven {levels} nivel más fuertes que al principio, sin una segunda recompensa por completarla."
+msgstr[1] ""
+"Ya despejaron esta mazmorra. Al reiniciarla, todos los monstruos vuelven {levels} niveles más fuertes que al principio, sin una segunda recompensa por completarla."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1546
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger than at first, with no second completion reward."
+msgstr ""
+"Ya despejaron esta mazmorra. Al reiniciarla, sus monstruos comunes vuelven apenas más fuertes que al principio, sin una segunda recompensa por completarla."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1527
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back no stronger than now, with no second completion reward."
+msgstr ""
+"Ya despejaron esta mazmorra. Al reiniciarla, sus monstruos comunes no vuelven más fuertes que ahora, sin una segunda recompensa por completarla."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1550
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Ya despejaron esta mazmorra. Al reiniciarla, sus monstruos comunes vuelven en promedio {levels} nivel más fuertes que al principio, sin una segunda recompensa por completarla."
+msgstr[1] ""
+"Ya despejaron esta mazmorra. Al reiniciarla, sus monstruos comunes vuelven en promedio {levels} niveles más fuertes que al principio, sin una segunda recompensa por completarla."
+
+# machine translation (Claude), review
+#: game/rules/ClassWeapons.cpp:595
+msgid "A blaster counts as a bow for the {class}."
+msgstr "{class}: el bláster cuenta como arco."
+
+# machine translation (Claude), review
+#: game/ui/GameplaySoloTalentsPage.cpp:527
+msgid "Right click: put on the action bar."
+msgstr "Clic derecho: poner en la barra de acciones."
+
+# machine translation (Claude), review
+#: game/party/PartySpellSystem.cpp:57
+msgid "This character is not dead"
+msgstr "Este personaje no está muerto"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplaySpellService.cpp:866
+msgid "  {select} cast  {cancel} cancel"
+msgstr "  {select}: lanzar  {cancel}: cancelar"
+
+# machine translation (Claude), review
+#: game/app/KeyboardBindings.cpp:640
+msgid "{key} (US)"
+msgstr "{key} (EE. UU.)"

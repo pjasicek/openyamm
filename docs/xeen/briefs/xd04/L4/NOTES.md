@@ -850,3 +850,14 @@ still meets the hoisted cage's bars at their rest place ("Locked cage"), so the 
   their tops) and the short sides are 172 long, 2 short of the long sides' inner faces. Findings 16 -> 0; audit 0
   errors (26 warnings as before), drops 0, monster fit 0 stuck, playtest, playtest_m4, playtest_hostility pass;
   installed, baked. Pictures `output/xeen_fb/p7_fb7_dungeon/a/xd04/before|after/`.
+
+## The hoist's click by state (OY-873, 2026-12-23)
+
+`evt:hoist` toggled the cage (door 22) and its two gates (7, 6), so a gate that had met a body, or a click under way,
+left them out of step for good. The click now reads the cage's state and does nothing while it moves. A ride, a call and
+the brake only shut gates; `evt:hoist_gates` (a one-second map timer) opens a gate once the cage rests at it, up to a
+second after it arrives, and shuts one that stands open anywhere else, which also puts older saves right. (The gates used
+to open at the start of the ride: a party that called the cage and walked in dropped into the shaft.) Turn-based mode
+stops the clock, and the timer with it, until the turn ends; a click on the cage, the lower gate or a call button opens
+the gate the cage stands at when it is still shut. Only the event script changed, so saved games keep the map's state. `playtest.yml` checks the ride half
+way, a second click and the gates; `tests/scenarios/xeen/xd04_hoist_ride.yml` is the short form.

@@ -170,6 +170,8 @@ HouseShopGoodbyeResult resolveHouseShopGoodbyeResult(
     bool shopBanned,
     int partyGold);
 bool isHouseOpenAtGameMinute(const HouseEntry &houseEntry, float currentGameMinutes);
+// To the next 5:00, a whole day when it is 5:00 now, as in the originals.
+float minutesUntilNextDawn(float currentGameMinutes);
 float innRestDurationMinutes(uint32_t houseId, float currentGameMinutes);
 std::string buildClosedStatusText(const HouseEntry &houseEntry);
 bool isBoatHouse(const HouseEntry &houseEntry);

@@ -59,7 +59,6 @@ events:
     source: switch:brake
     title: Hoist brake
     condition: {not: {map_var: hoist_released}}
-    opens: [door:gate_bottom]
     closes: [mover:hoist, door:gate_top]
     sets: {map_var: hoist_released}
     else_effects:
@@ -128,21 +127,33 @@ events:
     source: switch:call_bottom
     title: Hoist call
     condition: {map_var: hoist_released}
-    opens: [door:gate_bottom]
-    closes: [mover:hoist, door:gate_top]
+    lua: |-
+      if evt.GetDoorState(22) == 2 then
+          evt.SetDoorState(6, DoorAction.Open) -- the cage is here
+      else
+          evt.SetDoorState(6, DoorAction.Close)
+          evt.SetDoorState(7, DoorAction.Close)
+          evt.SetDoorState(22, DoorAction.Close)
+          evt.StatusText("The cage comes down the slot.", 4)
+      end
     else_effects:
       - message: "You press the button. Far above, something clanks - but nothing moves: the hoist's rope is held fast somewhere above. (The hoist's brake must be in the hoist room, by the coven's sanctum.)"
-    text: The cage comes down the slot.
   - id: evt:call_top
     preset: switch
     source: switch:call_top
     title: Hoist call
     condition: {map_var: hoist_released}
-    opens: [mover:hoist, door:gate_top]
-    closes: [door:gate_bottom]
+    lua: |-
+      if evt.GetDoorState(22) == 0 then
+          evt.SetDoorState(7, DoorAction.Open) -- the cage is here
+      else
+          evt.SetDoorState(7, DoorAction.Close)
+          evt.SetDoorState(6, DoorAction.Close)
+          evt.SetDoorState(22, DoorAction.Open)
+          evt.StatusText("The cage comes up the slot.", 4)
+      end
     else_effects:
       - message: "The cage is here, held fast by its brake. The brake lever is on this room's north wall."
-    text: The cage comes up the slot.
   - id: evt:cauldron
     preset: script
     source: platform:cauldron
@@ -282,21 +293,50 @@ events:
     source: mover:hoist
     title: Hoist cage
     condition: {map_var: hoist_released}
-    toggles: [mover:hoist, door:gate_top, door:gate_bottom]
+    lua: |-
+      local cage = evt.GetDoorState(22)
+      if cage == 1 or cage == 3 then return end -- it moves (1 down, 3 up)
+      local gate = cage == 0 and 7 or 6 -- the gate where the cage stands
+      if evt.GetDoorState(gate) == 2 then
+          evt.SetDoorState(gate, DoorAction.Open)
+          return
+      end
+      evt.SetDoorState(7, DoorAction.Close)
+      evt.SetDoorState(6, DoorAction.Close)
+      evt.SetDoorState(22, cage == 0 and DoorAction.Close or DoorAction.Open)
+      evt.StatusText("The winch creaks and the cage moves.", 4)
     else_effects:
       - message: The hoist cage is held fast by its brake. The brake lever is on the hoist room's north wall.
-    text: The winch creaks and the cage moves.
+    notes: "Both gates shut and the cage goes to its other stop, where evt:hoist_gates opens the gate; no answer while it moves (OY-873). At rest behind a gate that is still shut the click opens that gate. Doors 22 mover:hoist, 7 door:gate_top, 6 door:gate_bottom (ids.lock.yml)."
   - id: evt:hoist_gate
     preset: switch
     source: door:gate_bottom
     title: Hoist gate
     condition: {map_var: hoist_released}
-    opens: [door:gate_bottom]
-    closes: [mover:hoist, door:gate_top]
+    lua: |-
+      if evt.GetDoorState(22) == 2 then
+          evt.SetDoorState(6, DoorAction.Open) -- the cage is here
+      else
+          evt.SetDoorState(6, DoorAction.Close)
+          evt.SetDoorState(7, DoorAction.Close)
+          evt.SetDoorState(22, DoorAction.Close)
+          evt.StatusText("The cage comes down the slot.", 4)
+      end
     else_effects:
       - message: "A plank gate closes the witches' hoist. Far above, something clanks - but nothing moves: the hoist's rope is held fast somewhere above. (The hoist's brake must be in the hoist room, by the coven's sanctum.)"
-    text: The cage comes down the slot.
     notes: "Pass two: the lower hoist gate names itself and calls the cage like the button beside it."
+  - id: evt:hoist_gates
+    preset: script
+    trigger: timer
+    every: 1
+    lua: |-
+      local cage = evt.GetDoorState(22)
+      local top, bottom = evt.GetDoorState(7), evt.GetDoorState(6)
+      if cage == 0 and top == 2 then evt.SetDoorState(7, DoorAction.Open) end
+      if cage ~= 0 and top == 0 then evt.SetDoorState(7, DoorAction.Close) end
+      if cage == 2 and bottom == 2 then evt.SetDoorState(6, DoorAction.Open) end
+      if cage ~= 2 and bottom == 0 then evt.SetDoorState(6, DoorAction.Close) end
+    notes: "Opens a gate once the cage rests at it (up to a second later) and shuts one that stands open anywhere else (a body in its way opened it again). It waits while turn-based mode stops the clock: a click on the cage, the lower gate or a call button opens the gate then."
   - id: evt:pier_off
     preset: script
     source: room:coven_sanctum

@@ -3,6 +3,7 @@
 #include <SDL3/SDL.h>
 
 #include <array>
+#include <functional>
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -228,7 +229,21 @@ std::array<InputBinding, KeyboardActionCount> createDefaultKeyboardBindings();
 SDL_Scancode parseKeyboardBindingName(const std::string &name);
 InputBinding parseInputBindingName(const std::string &name);
 std::string keyboardBindingName(SDL_Scancode scancode);
+// The name shown for a key: the letter or sign the player's keyboard layout prints on it, else its saved name.
 std::string keyboardBindingDisplayName(SDL_Scancode scancode);
+// The keyboard layout changed (SDL_EVENT_KEYMAP_CHANGED): the shown names are read again.
+void refreshKeyboardDisplayNames();
+// The shown names for a layout. layoutCharacter gives the character a key types without modifiers (0 for none);
+// fontDraws says whether the interface's fonts have a letter or sign beyond ASCII. Letter and punctuation keys take the
+// layout's Latin letter or sign; one that prints a dead accent or a letter the fonts lack is named by its US place,
+// "Equals (US)". Digits, named keys and every key of a layout without Latin letters (Russian, Greek) keep the saved
+// name. No two keys read the same.
+std::array<std::string, SDL_SCANCODE_COUNT> keyboardDisplayNames(
+    const std::function<uint32_t(SDL_Scancode)> &layoutCharacter,
+    const std::function<bool(uint32_t)> &fontDraws);
+// A shown name for a narrow place: one longer than `longest` has the sign itself for the sign's word, "[" for
+// "Left_Bracket" and "; (US)" for "Semicolon (US)".
+std::string shortKeyName(std::string name, size_t longest);
 std::string inputBindingName(const InputBinding &binding);
 std::string inputBindingDisplayName(const InputBinding &binding);
 }

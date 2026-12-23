@@ -34,6 +34,7 @@
 #include "game/items/PriceCalculator.h"
 #include "game/party/CampaignState.h"
 #include "game/party/LloydsBeaconRuntime.h"
+#include "game/rules/ArcaneSpellRules.h"
 #include "game/rules/ClassResources.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/MonsterInspect.h"
@@ -56,10 +57,13 @@
 #include "game/party/SpellCooldowns.h"
 #include "game/party/WorldSpells.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
+#include "game/gameplay/GameplaySpellService.h"
 #include "game/ui/SpellbookUiLayout.h"
 #include "game/StringUtils.h"
 #include "game/ui/KeyboardScreenLayout.h"
+#include "game/gameplay/ActorActiveEffects.h"
 #include "game/gameplay/ActorNameText.h"
+#include "game/gameplay/GameplayActorService.h"
 
 #include <SDL3/SDL.h>
 #include <bx/math.h>
@@ -11611,7 +11615,10 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
         promptRect.width = uiViewport.width;
         promptRect.height = std::round(24.0f * overlayScale);
         promptRect.scale = overlayScale;
-        context.renderLayoutLabel(promptLayout, promptRect, Engine::tr("Select item target  LMB cast  Esc cancel"));
+        const std::optional<std::string> gamepadControls = GameplaySpellService::gamepadTargetControlsText(context);
+        context.renderLayoutLabel(promptLayout, promptRect,
+            gamepadControls ? Engine::tr("Select item target") + *gamepadControls
+                            : Engine::tr("Select item target  LMB cast  Esc cancel"));
     }
 
     const auto renderSkillGroup =
@@ -12291,17 +12298,6 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
             return std::max<size_t>(1, lineCount);
         };
     std::vector<std::string> activeEffects;
-    const auto addTimedEffect =
-        [&activeEffects](std::string_view name, float remainingSeconds)
-        {
-            if (remainingSeconds <= 0.0f)
-            {
-                return;
-            }
-
-            activeEffects.push_back(Engine::tr("{effect} {duration}", {{"effect", Engine::tr(name)},
-                {"duration", GameplayHudOverlaySupport::formatRemainingDuration(std::ceil(remainingSeconds))}}));
-        };
 
     if (actorState.isDead)
     {
@@ -12309,64 +12305,34 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
     }
     else
     {
-        addTimedEffect(Engine::trNoop("Stunned"), actorState.stunRemainingSeconds);
+        ActorEffectSurroundings surroundings;
+        surroundings.gameMinutes = pWorldRuntime->gameMinutes();
 
-        addTimedEffect(Engine::trNoop("Paralyzed"), actorState.paralyzeRemainingSeconds);
+        if (pParty != nullptr && runtimeActorState.actorId != 0)
+        {
+            for (const Character &member : pParty->members())
+            {
+                if (member.talentState.markActorId == runtimeActorState.actorId)
+                {
+                    surroundings.markPreySeconds =
+                        std::max(surroundings.markPreySeconds, member.talentState.markSeconds);
+                }
+            }
+        }
 
-        addTimedEffect(Engine::trNoop("Slow"), actorState.slowRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Afraid"), actorState.fearRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Shrunk"), actorState.shrinkRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Dark Grasp"), actorState.darkGraspRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Day of Protection"), actorState.dayOfProtectionRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Hour of Power"), actorState.hourOfPowerRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Pain Reflection"), actorState.painReflectionRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Hammerhands"), actorState.hammerhandsRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Haste"), actorState.hasteRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Shield"), actorState.shieldRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Stoneskin"), actorState.stoneskinRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Bless"), actorState.blessRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Fate"), actorState.fateRemainingSeconds);
-
-        addTimedEffect(Engine::trNoop("Heroism"), actorState.heroismRemainingSeconds);
+        for (const ActorActiveEffect &effect : actorActiveEffects(actorState, surroundings))
+        {
+            activeEffects.push_back(effect.remainingSeconds <= 0.0f ? Engine::tr(effect.name)
+                : Engine::tr("{effect} {duration}", {{"effect", Engine::tr(effect.name)},
+                    {"duration",
+                        GameplayHudOverlaySupport::formatRemainingDuration(std::ceil(effect.remainingSeconds))}}));
+        }
 
         if (!actorState.pendingSelfBuffName.empty())
         {
             activeEffects.push_back(
                 Engine::tr("Casting {spell}",
                     {{"spell", actorInspectSpellDisplayName(actorState.pendingSelfBuffName)}}));
-        }
-
-        switch (actorState.controlMode)
-        {
-            case GameplayActorControlMode::Charm:
-                activeEffects.push_back(Engine::tr("Charmed"));
-                break;
-            case GameplayActorControlMode::Berserk:
-                activeEffects.push_back(Engine::tr("Berserk"));
-                break;
-            case GameplayActorControlMode::Enslaved:
-                activeEffects.push_back(Engine::tr("Enslaved"));
-                break;
-            case GameplayActorControlMode::ControlUndead:
-                activeEffects.push_back(Engine::tr("Controlled"));
-                break;
-            case GameplayActorControlMode::Reanimated:
-                activeEffects.push_back(Engine::tr("Reanimated"));
-                break;
-            case GameplayActorControlMode::None:
-                break;
         }
     }
 
@@ -12431,8 +12397,31 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
     const size_t extraAttackLines = visualLineCountForLayout("ActorInspectAttackValue", attackRows) - 1;
     const size_t extraDamageLines = visualLineCountForLayout("ActorInspectDamageValue", damageRows) - 1;
     const size_t extraSpellLines = visualLineCountForLayout("ActorInspectSpellValue", spellRows) - 1;
-    // The effects box holds four lines before the panel grows.
-    const size_t effectLines = visualLineCountForLayout("ActorInspectEffectsBody", effectRows);
+    // The effects box holds four lines before the panel grows, at most to the height of the screen: a list too long
+    // for it is written on, comma after comma, and then loses its last effects: the monster's own buffs, then those
+    // the party laid on it that have an icon under its health bar (ActorActiveEffects.cpp).
+    const size_t growthLines = size_t(std::max(0.0f,
+        (uiViewport.height / popupScale - pRootLayout->height) / compactStatLineAdvance));
+    size_t effectLines = visualLineCountForLayout("ActorInspectEffectsBody", effectRows);
+
+    if (effectLines > 4 + growthLines && reveal.spellsAndEffects && activeEffects.size() > 1)
+    {
+        const std::string listed = joinNonEmptyTexts(activeEffects);
+        // Under a ruleset the effects are rows of their own, after the ruleset's lines.
+        const size_t firstRow = rulesNumbers ? rulesNumbers->effectLines.size() : 0;
+        const size_t rowCount = rulesNumbers ? activeEffects.size() : 1;
+        effectRows.erase(effectRows.begin() + firstRow, effectRows.begin() + firstRow + rowCount);
+        effectRows.insert(effectRows.begin() + firstRow, listed);
+        effectLines = visualLineCountForLayout("ActorInspectEffectsBody", effectRows);
+
+        while (effectLines > 4 + growthLines && activeEffects.size() > 1)
+        {
+            activeEffects.pop_back();
+            effectRows[firstRow] = joinNonEmptyTexts(activeEffects) + ", ...";
+            effectLines = visualLineCountForLayout("ActorInspectEffectsBody", effectRows);
+        }
+    }
+
     // An energy shield takes a row under the hit points and a meter above the health bar.
     const GameplayActorShieldView &shield = runtimeActorState.shield;
     const size_t extraRightLines = extraAttackLines + extraDamageLines + extraSpellLines + (showsLevel ? 1 : 0)
@@ -12451,7 +12440,7 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
 
     rootX = std::clamp(rootX, uiViewport.x, uiViewport.x + uiViewport.width - rootWidth);
     float rootY = actorInspect.sourceY + (actorInspect.sourceHeight - rootHeight) * 0.5f;
-    rootY = std::clamp(rootY, uiViewport.y, uiViewport.y + uiViewport.height - rootHeight);
+    rootY = std::max(uiViewport.y, std::min(rootY, uiViewport.y + uiViewport.height - rootHeight));
     const GameplayResolvedHudLayoutElement rootRect = {
         std::round(rootX),
         std::round(rootY),
@@ -12914,10 +12903,18 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
     renderMultilineTextForLayout("ActorInspectEffectsBody", effectRows, 0.0f);
 
     const MonsterRules &monsterRules = gameRulesFor(context.partyReadOnly()).monsters;
-    // Show the same mastery and active protections that apply to the pet in combat.
+    // Show the same mastery and active protections that apply to the pet in combat, and the magic resistances that
+    // count half under Spell Reaver (resolveDamageToMonster).
+    const bool reaved = GameplayActorService::arcaneHitModifiers(actorState.arcane).magicResistancesHalved;
     const auto resistanceText =
-        [&reveal, &unknownValueText, &monsterRules, &actorState, &runtimeActorState](int value, CombatDamageType type)
+        [&reveal, &unknownValueText, &monsterRules, &actorState, &runtimeActorState, reaved](
+            int value, CombatDamageType type)
         {
+            if (reaved && type != CombatDamageType::Physical)
+            {
+                value = ArcaneSpell::reavedResistance(value);
+            }
+
             return reveal.resistances
                 ? monsterRules.monsterResistanceText(
                       petBodyResistance(value, runtimeActorState.petNumbers, type), actorState.rulesetFacts)

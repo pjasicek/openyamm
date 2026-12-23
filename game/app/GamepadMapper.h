@@ -44,6 +44,9 @@ struct GamepadMapperInput
     // Play itself with no screen over it: the sticks walk and look, and every button does its binding. Elsewhere the
     // right stick moves a pointer, A clicks, X right-clicks, B closes and the D-pad moves between buttons.
     bool inPlay = false;
+    // Play with a spell waiting for its target: the buttons, the D-pad and the right stick are a screen's, to choose
+    // it (A casts, B cancels). The party stands still meanwhile, as with the movement keys (OY-1150).
+    bool targeting = false;
     // A screen takes the pad's buttons itself (the settings page assigning one): nothing is pressed.
     bool buttonsCaptured = false;
     int screenWidth = 0;
@@ -52,6 +55,11 @@ struct GamepadMapperInput
     float mousePointerX = 0.0f;
     float mousePointerY = 0.0f;
     float deltaSeconds = 0.0f;
+
+    bool pointerDriven() const
+    {
+        return !inPlay || targeting;
+    }
 };
 
 // What the pads did this frame, in the terms of the keyboard and mouse.

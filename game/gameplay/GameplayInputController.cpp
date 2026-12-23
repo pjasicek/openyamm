@@ -16,6 +16,7 @@
 #include "game/app/GameSettings.h"
 #include "game/gameplay/GameplayHudInputController.h"
 #include "game/gameplay/GameplayInputFrame.h"
+#include "game/gameplay/GameplayInteractionController.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayItemService.h"
 #include "game/gameplay/GameplayPartyOverlayInputController.h"
@@ -23,6 +24,7 @@
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/gameplay/GameplaySpellActionController.h"
 #include "game/gameplay/GameplaySpellService.h"
+#include "game/gameplay/PartyMemberCycle.h"
 #include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/party/Party.h"
 #include "game/party/SpeechIds.h"
@@ -132,23 +134,6 @@ bool closeActiveLootViewFromEscape(GameplayScreenRuntime &context, IGameplayWorl
     context.interactionState().menuToggleLatch = true;
     context.interactionState().closeOverlayLatch = true;
     return true;
-}
-
-std::optional<size_t> nextSelectableMemberIndex(const Party &party, bool requireGameplayReady)
-{
-    const size_t memberCount = party.members().size();
-
-    for (size_t offset = 1; offset <= memberCount; ++offset)
-    {
-        const size_t memberIndex = (party.activeMemberIndex() + offset) % memberCount;
-
-        if (!requireGameplayReady || party.canSelectMemberInGameplay(memberIndex))
-        {
-            return memberIndex;
-        }
-    }
-
-    return std::nullopt;
 }
 
 GameplaySpellActionController::TargetQueries buildSpellActionTargetQueries(
@@ -331,6 +316,14 @@ void GameplayInputController::handleStandardUiHotkeys(
         // talk here skipped that row's keys, so a promotion's "Thank you." paid nothing and promoted no one.
         if (activeEventDialog && context.activeEventDialog().presentation == EventDialogPresentation::Mm9Rude
             && GameplayMm9TalkBar::exitAction(context.activeEventDialog()))
+        {
+            context.interactionState().menuToggleLatch = true;
+            return;
+        }
+
+        // The dungeon reset popup's Escape is its Cancel (the dialogue overlay's input takes it): closing the dialogue
+        // here also closed the entrance question behind it (OY-1151).
+        if (activeEventDialog && transitionResetPopupOpen(context.activeEventDialog()))
         {
             context.interactionState().menuToggleLatch = true;
             return;
@@ -682,7 +675,24 @@ void GameplayInputController::handleStandardUiHotkeys(
         && !activeEventDialog
         && !hasActiveLootView
         && !houseShopActive;
-    const std::optional<size_t> nextMemberIndex = nextSelectableMemberIndex(*pParty, requireGameplayReady);
+    const auto actionHeld = [&context, &config](KeyboardAction action)
+    {
+        return isActionHeld(context, action, config.pInputFrame, config.pKeyboardState);
+    };
+    const bool partyWalksInPlay = context.currentHudScreenState() == GameplayHudScreenState::Gameplay
+        && (context.autoWalkActive() || actionHeld(KeyboardAction::Forward) || actionHeld(KeyboardAction::Backward)
+            || actionHeld(KeyboardAction::Left) || actionHeld(KeyboardAction::Right));
+    const bool backward = partyCycleGoesBackward(
+        isScancodeHeld(SDL_SCANCODE_LSHIFT, config.pInputFrame, config.pKeyboardState),
+        isScancodeHeld(SDL_SCANCODE_RSHIFT, config.pInputFrame, config.pKeyboardState),
+        context.settingsSnapshot().keyboard.binding(KeyboardAction::CharCycle),
+        partyWalksInPlay);
+    const std::optional<size_t> nextMemberIndex = stepPartyMember(
+        pParty->activeMemberIndex(), pParty->members().size(), backward,
+        [pParty, requireGameplayReady](size_t memberIndex)
+        {
+            return !requireGameplayReady || pParty->canSelectMemberInGameplay(memberIndex);
+        });
 
     if (nextMemberIndex.has_value())
     {
@@ -1074,12 +1084,19 @@ GameplaySharedInputFrameResult GameplayInputController::updateSharedGameplayInpu
             KeyboardAction::QuickSpell1, KeyboardAction::QuickSpell2, KeyboardAction::QuickSpell3,
             KeyboardAction::QuickSpell4};
         std::optional<size_t> heldExtraSlot;
+        // A click with a job of its own is not a quick cast: on the quick item ring, on a portrait, or the one that
+        // chose a spell's target.
+        const auto pointerTakesAction = [&context, &screenState](KeyboardAction action)
+        {
+            return GameplayInteractionController::spellTargetClickTakesAction(context, screenState, action)
+                || GameplayQuickItems::takesPointerAction(context, action)
+                || GameplayHudInputController::portraitTakesPointerAction(context, action);
+        };
 
         for (size_t slot = 0; slot < ExtraQuickSpellActions.size() && !heldExtraSlot; ++slot)
         {
             if (isActionHeld(context, ExtraQuickSpellActions[slot], config.pInputFrame, config.pKeyboardState)
-                && !GameplayQuickItems::takesPointerAction(context, ExtraQuickSpellActions[slot])
-                && !GameplayHudInputController::portraitTakesPointerAction(context, ExtraQuickSpellActions[slot]))
+                && !pointerTakesAction(ExtraQuickSpellActions[slot]))
             {
                 heldExtraSlot = slot;
             }
@@ -1144,8 +1161,7 @@ GameplaySharedInputFrameResult GameplayInputController::updateSharedGameplayInpu
         const bool mainQuickCastPressed =
             quickCastButtonRequested
             || (isActionHeld(context, KeyboardAction::CastReady, config.pInputFrame, config.pKeyboardState)
-                && !GameplayQuickItems::takesPointerAction(context, KeyboardAction::CastReady)
-                && !GameplayHudInputController::portraitTakesPointerAction(context, KeyboardAction::CastReady));
+                && !pointerTakesAction(KeyboardAction::CastReady));
         const bool isQuickCastPressed = mainQuickCastPressed || heldExtraSlot.has_value() || !heldBarSpell.empty();
 
         if (isQuickCastPressed && !quickSpellState.castLatch)
@@ -1320,7 +1336,9 @@ GameplaySharedInputFrameResult GameplayInputController::updateSharedGameplayInpu
                 screenState.upkeepActionState(),
                 canRunStandardGameplayAction
                     && (heldBarUpkeep
-                        || isActionHeld(context, KeyboardAction::Upkeep, config.pInputFrame, config.pKeyboardState)),
+                        || (isActionHeld(context, KeyboardAction::Upkeep, config.pInputFrame, config.pKeyboardState)
+                            && !GameplayInteractionController::spellTargetClickTakesAction(
+                                context, screenState, KeyboardAction::Upkeep))),
                 turnBased);
 
         if (upkeepDecision.shouldAttemptUpkeep && config.canBeginQuickCast)

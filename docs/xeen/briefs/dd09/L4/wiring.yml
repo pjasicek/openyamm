@@ -116,7 +116,7 @@ events:
           return
       end
       XeenQuests.hook("q-d10.cage")
-    notes: "goal:sheewana: A3's q-d10.cage (needs shaalth_slain; its fail and else texts); once open, Princess Sheewana talks (NPC 5107, topic Home). Words needed: an indoor monster with an npc id."
+    notes: "goal:sheewana: A3's q-d10.cage (needs shaalth_slain; its fail and else texts); once open, Princess Sheewana talks (NPC 5107, topic Home)."
   - id: evt:cage_opens
     preset: switch
     trigger: timer
@@ -467,7 +467,7 @@ events:
           return
       end
       evt.SpeakNPC(5114)
-    notes: "poi:prisoners: NPC 5114 talks through the opened cage (A3's topic: thanks, 500 XP once). Words needed: an indoor monster with an npc id."
+    notes: "poi:prisoners: NPC 5114 talks through the opened cage (A3's topic: thanks, 500 XP once)."
   - id: evt:prisoner_nathan
     preset: script
     source: mover:gate_nathan
@@ -482,7 +482,7 @@ events:
           return
       end
       evt.SpeakNPC(5111)
-    notes: "poi:prisoners: NPC 5111 talks through the opened cage (A3's topic: thanks, 500 XP once). Words needed: an indoor monster with an npc id."
+    notes: "poi:prisoners: NPC 5111 talks through the opened cage (A3's topic: thanks, 500 XP once)."
   - id: evt:prisoner_sky
     preset: script
     source: mover:gate_sky
@@ -497,7 +497,7 @@ events:
           return
       end
       evt.SpeakNPC(5112)
-    notes: "poi:prisoners: NPC 5112 talks through the opened cage (A3's topic: thanks, 500 XP once). Words needed: an indoor monster with an npc id."
+    notes: "poi:prisoners: NPC 5112 talks through the opened cage (A3's topic: thanks, 500 XP once)."
   - id: evt:prisoner_snog
     preset: script
     source: mover:gate_snog
@@ -512,7 +512,7 @@ events:
           return
       end
       evt.SpeakNPC(5113)
-    notes: "poi:prisoners: NPC 5113 talks through the opened cage (A3's topic: thanks, 500 XP once). Words needed: an indoor monster with an npc id."
+    notes: "poi:prisoners: NPC 5113 talks through the opened cage (A3's topic: thanks, 500 XP once)."
   - id: evt:prisoners_gone
     preset: script
     trigger: load

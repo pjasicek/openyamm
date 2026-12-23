@@ -80,7 +80,9 @@ Each copy also carries a `PlaythroughTrackingInfo`: the date tracking began, *pa
   - `time`, `saves`, `combat`, `spells`, `experience`, `losses`, `services`, `travel`, `exploration`, `gold`,
     `artifacts_found` and `members`.
   - The sidecar adds `playthrough`, `created_utc`, `last_played_utc`, `start: {world, ruleset, difficulty}` and
-    `party`: the current members' keys in order (`setParty`, set when the roster changes).
+    `party`: the current members' keys in order (`setParty`, set when the roster changes). `start` also has `mode`
+    (`doom`, `austerity`, ...) when the game has a challenge mode; a file from before it was kept takes it from the
+    next save loaded.
 - **Writing.** The sidecar is written on a worker thread: a `.tmp` file, then a rename over the old one. The main
   thread only builds and seals the text, which takes microseconds. It is written:
   - at a new game;
@@ -226,7 +228,8 @@ its saves of that ruleset.
   the party, each member as "Name (Class)" (a file from before `party` was kept lists every member who joined). The
   rules and difficulty are those of its newest save. The playthrough being played shows the game's own time and
   party.
-- **Names.** The automatic name is start continent, rules and difficulty ("Enroth · MAW Nightmare"). A name the player
+- **Names.** The automatic name is start continent, rules and difficulty ("Enroth · MAW Nightmare"), the difficulty
+  named with its challenge mode as on certificates ("MAW Doom", `rulesetDifficultyLabel`). A name the player
   types is kept in `saves/playthroughs/names.yml` (`game/party/PlaythroughNames.h`), apart from the sealed statistics.
   Typing the automatic name, or nothing, removes it.
 - **Time played.** A heading shows the lifetime (reloaded stretches included); a save shows the timeline up to it.

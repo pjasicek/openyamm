@@ -157,7 +157,7 @@ treasure level. "Level" is the party level the quest is set for (MAPS §0).
 | Q-D7 | The Gemsmiths | Linus, Simon, Toby, Hector (D1) | Five rocks of their gem plus gems → gem-material weapon or armour (repeatable) | Linus's Ruby Broadsword (12540), Simon's Emerald Leather (12541), Toby's Sapphire Staff (12542), Hector's Diamond Plate (12543): one per five rocks of the gem and 2/4/6/10 gems (`q-d7.yml`, items.yml `crafted`) | 20–45 |
 | Q-D8 | Vespar's Staff | Vespar the Wizard (D1) | Find the emerald handle in the east | **Pass to Sandcaster** | 21 |
 | Q-D9 | Nibbler's Melons | Nibbler the monkeydog (D2) | Feed him Monga melons | Key to the Temple of Bark | 22 |
-| Q-D10 | Princess Sheewana | Sharla of the Sprites (D2) | Rescue her from the orcs of the Temple of Bark (polite, mercenary or robbery route) | 2 Disks | 23 |
+| Q-D10 | Princess Sheewana | Sharla of the Sprites (D2) | Rescue her from the orcs of the Temple of Bark (polite, mercenary or robbery route; rescued before Sharla asked counts as polite) | 2 Disks | 23 |
 | Q-D11 | Graalg's Ogres | Graalg (D2) / Kramer the caravan owner (D1) | Make peace for 2 disks, **or** burn both ogre forts for Kramer's bounty | 2 Disks / BountyHunter promotion (Dark) | 24 |
 | Q-D12 | Yog's Barbarians | Yog (D1) | Talk or fight | Friends of the giants (easier Q-D16) | 20 |
 | Q-D13 | Hobstadt's Trolls | Hobstadt (Troll Holes) | Give gold, sacrifice, or fight; the Thieves' Guild hunts its stolen gold | WarTroll promotion (racial) | 24 |

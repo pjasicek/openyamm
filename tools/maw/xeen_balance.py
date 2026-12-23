@@ -305,7 +305,9 @@ def check(balance, world_maps, monsters):
     for kind, entry in promotions.items():
         if not entry.get("xeen"):
             errors.append(f"promotions.yml kind {kind} has no xeen bits")
-        for bit in (entry.get("xeen") or []) + [bit for bit in entry.get("mid") or [] if bit >= QBITS[0]]:
+        # A list among the bits is a group that counts with all of its bits.
+        counted = [bit for item in entry.get("xeen") or [] for bit in (item if isinstance(item, list) else [item])]
+        for bit in counted + [bit for bit in entry.get("mid") or [] if bit >= QBITS[0]]:
             if bit not in bits:
                 errors.append(f"promotions.yml kind {kind}: {bit} is no Xeen quest bit")
     return errors

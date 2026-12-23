@@ -55,6 +55,8 @@ constexpr float RowHeight = 17.0f;
 constexpr float RowScale = 15.0f / 17.0f;
 constexpr float HeadingScale = 15.0f / 19.0f;
 constexpr float SmallScale = 13.0f / 14.0f;
+// The header's detail beside the title shrinks to its room; below this share of its size it leaves out the start world.
+constexpr float HeaderDetailMinimumShrink = 0.8f;
 
 constexpr std::array<uint32_t, StatDamageSchoolCount> SchoolColors = {
     0xff8ab5c9u, 0xff4f81d8u, 0xffd8c49fu, 0xffc08f5eu, 0xff5c8a9bu, 0xffa0c0c8u,
@@ -376,11 +378,12 @@ void renderHeader(GameplayScreenRuntime &context, const Rect &root, const Playth
     const PlaythroughStatistics::Header &header = statistics.header();
     const PlaythroughTrackingInfo &info = statistics.lifetimeInfo();
     std::string title = Engine::tr("Begun {date}", {{"date", dateText(header.createdUtc)}});
+    std::string start;
     std::string detail;
 
     if (!header.startWorld.empty())
     {
-        detail = Engine::tr("{world} start", {{"world", worldText(header.startWorld)}});
+        start = Engine::tr("{world} start", {{"world", worldText(header.startWorld)}});
     }
 
     if (!header.ruleset.empty() && header.ruleset != StandardRulesetId)
@@ -388,7 +391,14 @@ void renderHeader(GameplayScreenRuntime &context, const Rect &root, const Playth
         detail += (detail.empty() ? "" : "  -  ") + upperText(header.ruleset);
     }
 
-    if (!header.difficulty.empty())
+    const std::optional<RulesetDifficulty> difficulty = parseRulesetDifficulty(header.difficulty);
+    const std::optional<RulesetChallengeMode> mode = parseRulesetChallengeMode(header.challengeMode);
+
+    if (difficulty && mode && *mode != RulesetChallengeMode::None)
+    {
+        detail += (detail.empty() ? "" : "  -  ") + rulesetDifficultyLabel(*difficulty, *mode);
+    }
+    else if (!header.difficulty.empty())
     {
         // The difficulty's id ("normal") capitalized is its English name.
         detail += (detail.empty() ? "" : "  -  ") + Engine::tr(capitalizedText(header.difficulty));
@@ -397,21 +407,38 @@ void renderHeader(GameplayScreenRuntime &context, const Rect &root, const Playth
     if (info.partial)
     {
         title = Engine::tr("Statistics");
+        start.clear();
         detail = Engine::tr("Tracked since {date}: earlier play predates them",
             {{"date", dateText(info.trackingSinceUtc)}});
     }
 
-    drawText(context, root, "Create", 1.0f, IvoryColor, title, 22.0f, 14.0f, 260.0f);
     const float titleWidth = textWidth(context, "Create", title, 1.0f);
-    drawText(context, root, "SMALLNUM", SmallScale, info.partial ? LowColor : MutedColor, detail,
-        22.0f + titleWidth + 10.0f, 17.0f, 600.0f - titleWidth - 150.0f);
-
+    drawText(context, root, "Create", 1.0f, IvoryColor, title, 22.0f, 14.0f, titleWidth + 1.0f);
     const std::string played = formatDuration(statistics.lifetime().playedSeconds);
     drawText(context, root, "Create", 1.0f, GoldColor, played, 470.0f, 14.0f, 150.0f, UiLayoutManager::TextAlignX::Right);
     const float playedWidth = textWidth(context, "Create", played, 1.0f);
-    drawText(context, root, "Create", 1.0f, IvoryColor, Engine::tr("Played"), 470.0f, 14.0f,
+    const std::string playedLabel = Engine::tr("Played");
+    drawText(context, root, "Create", 1.0f, IvoryColor, playedLabel, 470.0f, 14.0f,
         150.0f - playedWidth - 7.0f,
         UiLayoutManager::TextAlignX::Right);
+
+    // The detail has the room between the title and "Played", and is never cut: it shrinks, and where that makes it
+    // too small (German, Spanish) it goes without the start world, so that the difficulty's name stays whole.
+    const float detailX = 22.0f + titleWidth + 10.0f;
+    const float detailWidth =
+        620.0f - playedWidth - 7.0f - textWidth(context, "Create", playedLabel, 1.0f) - 10.0f - detailX;
+    const auto shrinkToFit = [&context, detailWidth](const std::string &text)
+    {
+        const float width = textWidth(context, "SMALLNUM", text, SmallScale);
+        return std::min(1.0f, std::max(1.0f, detailWidth - 1.0f) / std::max(1.0f, width));
+    };
+    const std::string full = start + (start.empty() || detail.empty() ? "" : "  -  ") + detail;
+    const std::string &shown =
+        !detail.empty() && shrinkToFit(full) < HeaderDetailMinimumShrink ? detail : full;
+    const float detailScale = SmallScale * shrinkToFit(shown);
+    const float baselineDrop = 11.0f * (SmallScale - detailScale);
+    drawText(context, root, "SMALLNUM", detailScale, info.partial ? LowColor : MutedColor, shown, detailX,
+        17.0f + baselineDrop, detailWidth);
 }
 
 void renderOverview(GameplayScreenRuntime &context, const Rect &root, const PlaythroughStatistics &statistics,

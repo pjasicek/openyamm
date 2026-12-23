@@ -1890,30 +1890,8 @@ uint32_t defaultActorAttributes(bool hostileToParty)
 
 bool hasActiveActorSpellEffectOverride(const GameplayActorSpellEffectState &state)
 {
-    return state.slowRemainingSeconds > 0.0f
-        || state.stunRemainingSeconds > 0.0f
-        || state.paralyzeRemainingSeconds > 0.0f
-        || state.fearRemainingSeconds > 0.0f
-        || state.blindRemainingSeconds > 0.0f
-        || state.controlRemainingSeconds > 0.0f
+    return GameplayActorService::hasRunningSpellEffectTimer(state)
         || state.controlMode != GameplayActorControlMode::None
-        || state.shrinkRemainingSeconds > 0.0f
-        || state.armorClassHalvedRemainingSeconds > 0.0f
-        || state.darkGraspRemainingSeconds > 0.0f
-        || state.silenceRemainingSeconds > 0.0f
-        || state.moveSlowRemainingSeconds > 0.0f
-        || state.demoralizeRemainingSeconds > 0.0f
-        || state.dayOfProtectionRemainingSeconds > 0.0f
-        || state.hourOfPowerRemainingSeconds > 0.0f
-        || state.painReflectionRemainingSeconds > 0.0f
-        || state.hammerhandsRemainingSeconds > 0.0f
-        || state.hasteRemainingSeconds > 0.0f
-        || state.shieldRemainingSeconds > 0.0f
-        || state.stoneskinRemainingSeconds > 0.0f
-        || state.blessRemainingSeconds > 0.0f
-        || state.fateRemainingSeconds > 0.0f
-        || state.heroismRemainingSeconds > 0.0f
-        || GameplayActorService::hasRunningArcaneTimer(state.arcane)
         || state.slowMoveMultiplier != 1.0f
         || state.slowRecoveryMultiplier != 1.0f
         || state.shrinkDamageMultiplier != 1.0f
@@ -18585,6 +18563,8 @@ bool IndoorWorldRuntime::actorInspectState(
         state.fearRemainingSeconds = pEffectState->fearRemainingSeconds;
         state.shrinkRemainingSeconds = pEffectState->shrinkRemainingSeconds;
         state.darkGraspRemainingSeconds = pEffectState->darkGraspRemainingSeconds;
+        state.blindRemainingSeconds = pEffectState->blindRemainingSeconds;
+        state.armorClassHalvedRemainingSeconds = pEffectState->armorClassHalvedRemainingSeconds;
         state.silenceRemainingSeconds = pEffectState->silenceRemainingSeconds;
         state.moveSlowRemainingSeconds = pEffectState->moveSlowRemainingSeconds;
         state.demoralizeRemainingSeconds = pEffectState->demoralizeRemainingSeconds;
@@ -22769,7 +22749,8 @@ uint64_t IndoorWorldRuntime::replicaActorSignature(size_t actorIndex) const
         | (effects.arcane.markRemainingSeconds > 0.0f ? 2 : 0) | (effects.arcane.reaverRemainingSeconds > 0.0f ? 4 : 0)
         | (effects.arcane.cageRemainingSeconds > 0.0f ? 8 : 0) | (effects.arcane.powerDrawn ? 16 : 0)
         | (effects.arcane.rootRemainingSeconds > 0.0f ? 32 : 0)
-        | (effects.arcane.timeStopRemainingSeconds > 0.0f ? 64 : 0)));
+        | (effects.arcane.timeStopRemainingSeconds > 0.0f ? 64 : 0)
+        | (effects.arcane.tauntRemainingSeconds > 0.0f ? 128 : 0)));
     return signature;
 }
 

@@ -13044,7 +13044,7 @@ TEST_CASE("party yellow alert counts only detected hostile actors within the ori
     actor.preciseX = 5000.0f;
     CHECK(OpenYAMM::Game::actorRaisesPartyYellowAlert(actor, 0.0f, 0.0f, 0.0f));
 
-    // A hostile that once detected the party but was left far behind must not block Town Portal or Invisibility.
+    // A hostile that once detected the party but was left far behind must not block Town Portal.
     actor.preciseX = 20000.0f;
     CHECK_FALSE(OpenYAMM::Game::actorRaisesPartyYellowAlert(actor, 0.0f, 0.0f, 0.0f));
 

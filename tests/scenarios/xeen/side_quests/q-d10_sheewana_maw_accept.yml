@@ -1,0 +1,72 @@
+# Xeen side quest Q-D10 under MAW (OY-687): the Ranger Lord comes when Sharla pays, not with "Certainly". MAW's class
+# rule reads the quest bits of rulesets/maw/data/promotions.yml (kind 10: 113207 with 113201), in the middle of any
+# quest, so an accept bit in that list promoted on the spot. Quest logic: source/quests/q-d10.yml.
+id: xeen.side_quests.q-d10.maw_accept
+title: "Xeen Q-D10 (MAW): accepting politely promotes nobody; Sharla's pay makes the Hunter and the Ranger Ranger Lords"
+world: xeen
+mode: faithful
+tags: [xeen, side_quest, regression, maw]
+steps:
+  - new_game_flow:
+      start_map: xeen_d2.odm
+      ruleset: "maw:nightmare"
+      party:
+        gold: 200
+        food: 20
+        members:
+          - {name: Ivar, class: Hunter, level: 23, skills: [], equipment: {}}
+          - {name: Rolf, class: Ranger, level: 23, skills: [], equipment: {}}
+          - {name: Hild, class: Cleric, level: 23, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 4, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; if classes() ~= 'Hunter Ranger Cleric' then error('party: ' .. classes()) end"}
+  - set_pose: {map: xeen_d2.odm, x: -19300, y: -10839, z: 992, yaw: 2.2513, pitch: 0.0}
+  - advance_runtime: {seconds: 0.5}
+  - clear_hostiles: {radius: 3000}
+  - press_interact: {expect: {kind: event_target}}
+  - select_topic: {action_id: 44501, match_label: "Quest"}
+  - select_topic: {match_label: "Certainly"}
+  - press_action: {action: cancel_dialog}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - assert: {qbit_set: [113200, 113201]}
+  - advance_runtime: {seconds: 3, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; if classes() ~= 'Hunter Ranger Cleric' then error('accepting promoted: ' .. classes()) end"}
+  # The Temple of Bark: Shaalth dies, his key opens the cage (event 11), Sheewana's "Home" sends her to 4553.
+  - load_map: {map: xeen_dd09.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - set_pose: {map: xeen_dd09.blv, x: 6528, y: 1300, z: 640, yaw_degrees: -90, pitch: 0}
+  - clear_hostiles: {radius: 4000}
+  - advance_runtime: {seconds: 4}
+  - play_lua: {source: "close(); click(11); wait(4); if not qbit(113205) then error('cage_opened not set') end"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - play_lua: {source: "close()"}
+  - lua_event: {source: "evt.SpeakNPC(5107)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: Home}
+  - assert: {dialog: {text_contains: "Thank you for freeing me"}}
+  - press_action: {action: cancel_dialog}
+  - play_lua: {source: "close()"}
+  - assert: {qbit_set: [113206]}
+  - assert: {autonote: {id: 4501}}
+  - load_map: {map: xeen_d2.odm}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - play_lua: {source: "if classes() ~= 'Hunter Ranger Cleric' then error('the rescue promoted: ' .. classes()) end; remember('disks', item_count(12334))"}
+  - set_pose: {map: xeen_d2.odm, x: -19300, y: -10839, z: 992, yaw: 2.2513, pitch: 0.0}
+  - advance_runtime: {seconds: 0.5}
+  - clear_hostiles: {radius: 3000}
+  - press_interact: {expect: {kind: event_target}}
+  - select_topic: {action_id: 5101, match_label: "Sharla"}
+  - select_topic: {action_id: 44501, match_label: "Quest"}
+  - assert: {dialog: {text_contains: "the forest has taught you all it can"}}
+  - press_action: {action: cancel_dialog}
+  - press_action: {action: cancel_dialog}
+  - play_lua:
+      source: |
+        for _ = 1, 3 do if not close() then break end end
+        while held() ~= 0 do if not stow() then error("cannot stow " .. held()) end end
+        if item_count(12334) - recall("disks") ~= 2 then error("Sharla's disks: " .. (item_count(12334) - recall("disks"))) end
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; if classes() ~= 'RangerLord RangerLord Cleric' and classes() ~= 'RangerLord BountyHunter Cleric' then error('after Sharla: ' .. classes()) end"}

@@ -19847,6 +19847,8 @@ bool OutdoorWorldRuntime::actorInspectState(
     state.fearRemainingSeconds = pActor->fearRemainingSeconds;
     state.shrinkRemainingSeconds = pActor->shrinkRemainingSeconds;
     state.darkGraspRemainingSeconds = pActor->darkGraspRemainingSeconds;
+    state.blindRemainingSeconds = pActor->blindRemainingSeconds;
+    state.armorClassHalvedRemainingSeconds = pActor->armorClassHalvedRemainingSeconds;
     state.silenceRemainingSeconds = pActor->silenceRemainingSeconds;
     state.moveSlowRemainingSeconds = pActor->moveSlowRemainingSeconds;
     state.demoralizeRemainingSeconds = pActor->demoralizeRemainingSeconds;
@@ -21352,7 +21354,8 @@ uint64_t OutdoorWorldRuntime::replicaActorSignature(size_t actorIndex) const
         | (actor.arcane.markRemainingSeconds > 0.0f ? 2 : 0) | (actor.arcane.reaverRemainingSeconds > 0.0f ? 4 : 0)
         | (actor.arcane.cageRemainingSeconds > 0.0f ? 8 : 0) | (actor.arcane.powerDrawn ? 16 : 0)
         | (actor.arcane.rootRemainingSeconds > 0.0f ? 32 : 0)
-        | (actor.arcane.timeStopRemainingSeconds > 0.0f ? 64 : 0)));
+        | (actor.arcane.timeStopRemainingSeconds > 0.0f ? 64 : 0)
+        | (actor.arcane.tauntRemainingSeconds > 0.0f ? 128 : 0)));
     return signature;
 }
 

@@ -1,5 +1,7 @@
 #include "doctest/doctest.h"
 
+#include "game/gameplay/ActorActiveEffects.h"
+#include "game/gameplay/ActorEffectTime.h"
 #include "game/gameplay/GameplayActorService.h"
 #include "game/maps/SaveSections.h"
 #include "game/party/Party.h"
@@ -17,6 +19,7 @@
 #include <cmath>
 #include <numbers>
 #include <random>
+#include <vector>
 
 // Arcane Magic's phase 2A spells (docs/plans/arcane_implementation/PHASE2A_SPELLS.md): the numbers and pure rules of
 // game/rules/ArcaneSpellRules.h, the Mark and Reaver stages of both damage pipelines, Power Draw's once-only refund,
@@ -351,6 +354,192 @@ TEST_CASE("spell reaver's effect never shortens and strips a monster's buffs at 
     CHECK_EQ(state.heroismPower, 0);
     CHECK_EQ(state.stunRemainingSeconds, doctest::Approx(2.0f));
     CHECK(GameplayActorService::arcaneHitModifiers(state.arcane).magicResistancesHalved);
+}
+
+TEST_CASE("the monster popup's table names every effect on a monster (OY-908)")
+{
+    GameplayActorInspectState actor;
+    CHECK(actorActiveEffects(actor, {}).empty());
+    // The refund flag of Power Draw does nothing to the monster.
+    actor.arcane.powerDrawn = true;
+    CHECK(actorActiveEffects(actor, {}).empty());
+
+    float seconds = 1.0f;
+    for (float *pSeconds : {&actor.slowRemainingSeconds, &actor.stunRemainingSeconds,
+             &actor.paralyzeRemainingSeconds, &actor.fearRemainingSeconds, &actor.shrinkRemainingSeconds,
+             &actor.darkGraspRemainingSeconds, &actor.blindRemainingSeconds, &actor.armorClassHalvedRemainingSeconds,
+             &actor.silenceRemainingSeconds, &actor.moveSlowRemainingSeconds, &actor.demoralizeRemainingSeconds,
+             &actor.dayOfProtectionRemainingSeconds, &actor.hourOfPowerRemainingSeconds,
+             &actor.painReflectionRemainingSeconds, &actor.hammerhandsRemainingSeconds, &actor.hasteRemainingSeconds,
+             &actor.shieldRemainingSeconds, &actor.stoneskinRemainingSeconds, &actor.blessRemainingSeconds,
+             &actor.fateRemainingSeconds, &actor.heroismRemainingSeconds, &actor.arcane.silenceRemainingSeconds,
+             &actor.arcane.markRemainingSeconds, &actor.arcane.reaverRemainingSeconds,
+             &actor.arcane.rootRemainingSeconds, &actor.arcane.timeStopRemainingSeconds,
+             &actor.arcane.tauntRemainingSeconds})
+    {
+        *pSeconds = seconds;
+        const std::vector<ActorActiveEffect> one = actorActiveEffects(actor, {});
+        REQUIRE_EQ(one.size(), 1u);
+        CHECK_FALSE(one.front().name.empty());
+        CHECK_EQ(one.front().remainingSeconds, seconds);
+        *pSeconds = 0.0f;
+        seconds += 1.0f;
+    }
+
+    // A new field in either state changes its size: give a timed effect its row in ActorActiveEffects.cpp and its
+    // line in the list above, then the new size here.
+    CHECK_EQ(sizeof(GameplayActorArcaneState), 44u);
+    CHECK_EQ(sizeof(GameplayActorSpellEffectState), 188u);
+
+    // Arcane Cage goes by its own name, not by the paralysis that holds the monster; a longer paralysis shows too.
+    actor.paralyzeRemainingSeconds = 5.0f;
+    actor.arcane.cageRemainingSeconds = 5.0f;
+    REQUIRE_EQ(actorActiveEffects(actor, {}).size(), 1u);
+    CHECK(actorActiveEffects(actor, {}).front().name == "Arcane Cage");
+    actor.paralyzeRemainingSeconds = 9.0f;
+    CHECK_EQ(actorActiveEffects(actor, {}).size(), 2u);
+    actor = {};
+
+    // A charm has its time; one for good has none to show.
+    actor.controlMode = GameplayActorControlMode::Charm;
+    actor.controlRemainingSeconds = 12.0f;
+    REQUIRE_EQ(actorActiveEffects(actor, {}).size(), 1u);
+    CHECK_EQ(actorActiveEffects(actor, {}).front().remainingSeconds, 12.0f);
+    actor.controlMode = GameplayActorControlMode::Enslaved;
+    actor.controlRemainingSeconds = TurnedForGoodSeconds;
+    REQUIRE_EQ(actorActiveEffects(actor, {}).size(), 1u);
+    CHECK_EQ(actorActiveEffects(actor, {}).front().remainingSeconds, 0.0f);
+}
+
+TEST_CASE("the monster popup shows no time for a control that lasts until the party leaves the map (OY-908)")
+{
+    constexpr uint32_t Charm = uint32_t(SpellId::Charm);
+    constexpr uint32_t ControlUndead = uint32_t(SpellId::ControlUndead);
+    constexpr uint32_t Berserk = uint32_t(SpellId::Berserk);
+    // Beyond any skill a character reaches: the longest real time of each spell is still a time.
+    constexpr uint32_t HighestSkill = 200;
+    GameplayActorService service = {};
+    service.bindTables(&gameData().monsterTable, &gameData().spellTable);
+
+    const auto shownSeconds = [&service](uint32_t spellId, uint32_t skill, SkillMastery mastery, float ran)
+    {
+        GameplayActorSpellEffectState state;
+        const GameplayActorService::SharedSpellEffectResult result =
+            service.tryApplySharedSpellEffect(spellId, skill, mastery, true, true, 0, state);
+        CHECK(result.disposition == GameplayActorService::SharedSpellDisposition::Applied);
+        service.updateSpellEffectTimers(state, ran, true);
+        GameplayActorInspectState actor;
+        actor.controlMode = state.controlMode;
+        actor.controlRemainingSeconds = state.controlRemainingSeconds;
+        const std::vector<ActorActiveEffect> effects = actorActiveEffects(actor, {});
+        REQUIRE_EQ(effects.size(), 1u);
+        return effects.front().remainingSeconds;
+    };
+
+    // Hours after the cast too: the stand-in for "until the party leaves the map" runs down.
+    for (const float ran : {0.5f, 12.0f, 4.0f * 3600.0f})
+    {
+        CHECK_EQ(shownSeconds(Charm, 10, SkillMastery::Grandmaster, ran), 0.0f);
+        CHECK_EQ(shownSeconds(ControlUndead, 10, SkillMastery::Grandmaster, ran), 0.0f);
+    }
+
+    CHECK_EQ(shownSeconds(Charm, HighestSkill, SkillMastery::Master, 1.0f), doctest::Approx(3999.0f));
+    CHECK_EQ(shownSeconds(ControlUndead, HighestSkill, SkillMastery::Master, 1.0f), doctest::Approx(1999.0f));
+    // The longest of all controls, 120 seconds a point.
+    CHECK_EQ(shownSeconds(Berserk, HighestSkill, SkillMastery::Grandmaster, 1.0f), doctest::Approx(23999.0f));
+
+    // A reanimated ally stays for good whatever its time says.
+    GameplayActorInspectState reanimated;
+    reanimated.controlMode = GameplayActorControlMode::Reanimated;
+    reanimated.controlRemainingSeconds = 60.0f;
+    CHECK_EQ(actorActiveEffects(reanimated, {}).front().remainingSeconds, 0.0f);
+}
+
+TEST_CASE("the monster popup lists the party's effects first and two talents the actor does not time (OY-908)")
+{
+    GameplayActorInspectState actor;
+    actor.heroismRemainingSeconds = 100.0f;
+    actor.dayOfProtectionRemainingSeconds = 100.0f;
+    actor.slowRemainingSeconds = 100.0f;
+    actor.arcane.markRemainingSeconds = 100.0f;
+    actor.arcane.reaverRemainingSeconds = 100.0f;
+    actor.rulesetFacts.exposedPercent = 9.0f;
+    actor.rulesetFacts.exposedUntilGameMinutes = 1005.0f;
+    ActorEffectSurroundings surroundings;
+    surroundings.gameMinutes = 1002.0f;
+    surroundings.markPreySeconds = 8.0f;
+
+    const std::vector<ActorActiveEffect> effects = actorActiveEffects(actor, surroundings);
+    std::vector<std::string> names;
+    for (const ActorActiveEffect &effect : effects)
+    {
+        names.emplace_back(effect.name);
+    }
+    CHECK(names == std::vector<std::string>{"Expose Weakness", "Mark Prey", "Arcane Mark", "Spell Reaver", "Slow",
+        "Day of Protection", "Heroism"});
+    // Three game minutes are six seconds.
+    CHECK_EQ(effects[0].remainingSeconds, doctest::Approx(6.0f));
+    CHECK_EQ(effects[1].remainingSeconds, 8.0f);
+
+    // Past its minute the talent is over, though the percent stays on the actor.
+    surroundings.gameMinutes = 1005.0f;
+    CHECK(actorActiveEffects(actor, surroundings).front().name == "Mark Prey");
+}
+
+TEST_CASE("every timer of a monster's effects keeps the world's countdown going (OY-908)")
+{
+    using State = GameplayActorSpellEffectState;
+    using Arcane = GameplayActorArcaneState;
+    const GameplayActorService service;
+    CHECK_FALSE(GameplayActorService::hasRunningSpellEffectTimer(State{}));
+
+    const auto runsOut = [&service](const char *pName, const auto &timer)
+    {
+        CAPTURE(pName);
+        State state;
+        // The cage is a mark on the paralysis that holds the monster and ends with it.
+        const bool cage = &timer(state) == &state.arcane.cageRemainingSeconds;
+        timer(state) = 10.0f;
+        // Alone, it must be enough for the outdoor world to run the timers down.
+        CHECK(GameplayActorService::hasRunningSpellEffectTimer(state));
+        state.paralyzeRemainingSeconds = cage ? 10.0f : state.paralyzeRemainingSeconds;
+        service.updateSpellEffectTimers(state, 4.0f, true);
+        CHECK_EQ(timer(state), doctest::Approx(6.0f));
+        service.updateSpellEffectTimers(state, 7.0f, true);
+        CHECK_EQ(timer(state), 0.0f);
+        CHECK_FALSE(GameplayActorService::hasRunningSpellEffectTimer(state));
+    };
+
+    // The sizes checked in the popup's test above also guard these lists: a new timer takes its line here.
+    const std::vector<std::pair<const char *, float State::*>> timers = {
+        {"slow", &State::slowRemainingSeconds}, {"stun", &State::stunRemainingSeconds},
+        {"paralyze", &State::paralyzeRemainingSeconds}, {"fear", &State::fearRemainingSeconds},
+        {"blind", &State::blindRemainingSeconds}, {"control", &State::controlRemainingSeconds},
+        {"shrink", &State::shrinkRemainingSeconds}, {"armor halved", &State::armorClassHalvedRemainingSeconds},
+        {"dark grasp", &State::darkGraspRemainingSeconds}, {"challenge", &State::silenceRemainingSeconds},
+        {"hamstring", &State::moveSlowRemainingSeconds}, {"demoralize", &State::demoralizeRemainingSeconds},
+        {"day of protection", &State::dayOfProtectionRemainingSeconds},
+        {"hour of power", &State::hourOfPowerRemainingSeconds},
+        {"pain reflection", &State::painReflectionRemainingSeconds},
+        {"hammerhands", &State::hammerhandsRemainingSeconds}, {"haste", &State::hasteRemainingSeconds},
+        {"shield", &State::shieldRemainingSeconds}, {"stoneskin", &State::stoneskinRemainingSeconds},
+        {"bless", &State::blessRemainingSeconds}, {"fate", &State::fateRemainingSeconds},
+        {"heroism", &State::heroismRemainingSeconds}};
+    // Without Time Stop, which the world itself runs down.
+    const std::vector<std::pair<const char *, float Arcane::*>> arcaneTimers = {
+        {"silence", &Arcane::silenceRemainingSeconds}, {"mark", &Arcane::markRemainingSeconds},
+        {"reaver", &Arcane::reaverRemainingSeconds}, {"cage", &Arcane::cageRemainingSeconds},
+        {"root", &Arcane::rootRemainingSeconds}, {"taunt", &Arcane::tauntRemainingSeconds}};
+
+    for (const auto &[pName, pTimer] : timers)
+    {
+        runsOut(pName, [pTimer = pTimer](State &state) -> float & { return state.*pTimer; });
+    }
+
+    for (const auto &[pName, pTimer] : arcaneTimers)
+    {
+        runsOut(pName, [pTimer = pTimer](State &state) -> float & { return state.arcane.*pTimer; });
+    }
 }
 
 TEST_CASE("the arcane actor state survives the actor records of both worlds")

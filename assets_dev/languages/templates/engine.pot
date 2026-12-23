@@ -93324,9 +93324,34 @@ msgstr ""
 msgid "You need to clear {place} COMPLETELY first."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:1522
+#: game/rules/maw/MawMonsterRules.cpp:1535
 msgid ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
 "You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+msgstr[1] ""
+
+#: game/rules/maw/MawMonsterRules.cpp:1546
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger than at first, with no second completion reward."
+msgstr ""
+
+#: game/rules/maw/MawMonsterRules.cpp:1527
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back no stronger than now, with no second completion reward."
+msgstr ""
+
+#: game/rules/maw/MawMonsterRules.cpp:1550
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+msgstr[1] ""
+
+#: game/rules/ClassWeapons.cpp:595
+msgid "A blaster counts as a bow for the {class}."
 msgstr ""
 
 #: game/rules/maw/MawMonsterRules.cpp:1536
@@ -96999,6 +97024,22 @@ msgstr ""
 
 #: game/ui/GameplayPartyOverlayRenderer.cpp:10605
 msgid "Share loot"
+msgstr ""
+
+#: game/ui/GameplaySoloTalentsPage.cpp:527
+msgid "Right click: put on the action bar."
+msgstr ""
+
+#: game/party/PartySpellSystem.cpp:57
+msgid "This character is not dead"
+msgstr ""
+
+#: game/gameplay/GameplaySpellService.cpp:866
+msgid "  {select} cast  {cancel} cancel"
+msgstr ""
+
+#: game/app/KeyboardBindings.cpp:640
+msgid "{key} (US)"
 msgstr ""
 
 #: game/ui/GameplayPartyOverlayRenderer.cpp:10638

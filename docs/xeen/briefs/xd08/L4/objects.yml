@@ -75,7 +75,7 @@ movers:
     room: room:shaft
     at: [4672, 3904]
     size: [504, 504]
-    bottom: -654
+    bottom: -14
     height: 16
     travel: [0, 0, 640]
     speed: 160
@@ -83,18 +83,18 @@ movers:
     surface: {texture: xwiron, size: [128, 128]}
     top_surface: {texture: xwiron, size: [128, 128]}
     parts:
-      - {at: [4428, 3904], size: [8, 488], bottom: -638, height: 320, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars, west side"}
-      - {at: [4916, 3904], size: [8, 488], bottom: -638, height: 320, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars, east side"}
-      - {at: [4428, 3660], size: [16, 16], bottom: -638, height: 336, surface: {texture: xwiron, size: [128, 128]}, notes: Corner post}
-      - {at: [4428, 4148], size: [16, 16], bottom: -638, height: 336, surface: {texture: xwiron, size: [128, 128]}, notes: Corner post}
-      - {at: [4916, 3660], size: [16, 16], bottom: -638, height: 336, surface: {texture: xwiron, size: [128, 128]}, notes: Corner post}
-      - {at: [4916, 4148], size: [16, 16], bottom: -638, height: 336, surface: {texture: xwiron, size: [128, 128]}, notes: Corner post}
-      - {at: [4672, 3660], size: [472, 16], bottom: -318, height: 16, surface: {texture: xwiron, size: [128, 128]}, notes: Top rail}
-      - {at: [4672, 4148], size: [472, 16], bottom: -318, height: 16, surface: {texture: xwiron, size: [128, 128]}, notes: Top rail}
-      - {at: [4428, 3904], size: [16, 456], bottom: -318, height: 16, surface: {texture: xwiron, size: [128, 128]}, notes: Top rail}
-      - {at: [4916, 3904], size: [16, 456], bottom: -318, height: 16, surface: {texture: xwiron, size: [128, 128]}, notes: Top rail}
-      - {at: [4672, 3904], size: [472, 8], bottom: -302, height: 16, surface: {texture: xwiron, size: [128, 128]}, notes: Hanger bar}
-      - {at: [4672, 3904], size: [8, 8], bottom: -286, height: 920, surface: {texture: xwiron, size: [128, 128]}, notes: "The chain, up to the shaft's roof"}
+      - {at: [4428, 3904], size: [8, 488], bottom: 2, height: 320, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars, west side"}
+      - {at: [4916, 3904], size: [8, 488], bottom: 2, height: 320, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars, east side"}
+      - {at: [4428, 3660], size: [16, 16], bottom: 2, height: 336, surface: {texture: xwiron, size: [128, 128]}, notes: Corner post}
+      - {at: [4428, 4148], size: [16, 16], bottom: 2, height: 336, surface: {texture: xwiron, size: [128, 128]}, notes: Corner post}
+      - {at: [4916, 3660], size: [16, 16], bottom: 2, height: 336, surface: {texture: xwiron, size: [128, 128]}, notes: Corner post}
+      - {at: [4916, 4148], size: [16, 16], bottom: 2, height: 336, surface: {texture: xwiron, size: [128, 128]}, notes: Corner post}
+      - {at: [4672, 3660], size: [472, 16], bottom: 322, height: 16, surface: {texture: xwiron, size: [128, 128]}, notes: Top rail}
+      - {at: [4672, 4148], size: [472, 16], bottom: 322, height: 16, surface: {texture: xwiron, size: [128, 128]}, notes: Top rail}
+      - {at: [4428, 3904], size: [16, 456], bottom: 322, height: 16, surface: {texture: xwiron, size: [128, 128]}, notes: Top rail}
+      - {at: [4916, 3904], size: [16, 456], bottom: 322, height: 16, surface: {texture: xwiron, size: [128, 128]}, notes: Top rail}
+      - {at: [4672, 3904], size: [472, 8], bottom: 338, height: 16, surface: {texture: xwiron, size: [128, 128]}, notes: Hanger bar}
+      - {at: [4672, 3904], size: [8, 8], bottom: 354, height: 920, surface: {texture: xwiron, size: [128, 128]}, notes: "The chain, up to the shaft's roof"}
     notes: "The hanging cage (D-4.4): an iron floor that fills the shaft, bars on its two closed sides, corner posts, a frame and its chain, all riding as one; at the top when the map is first entered. Click it to ride; call it with the button beside either gate."
 sounds:
   - {id: sound:braziers, room: room:terror_hall, at: [-128, 12864], sound: torch loop, radius: 1800, inner_radius: 500, volume: 0.5}

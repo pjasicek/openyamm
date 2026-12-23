@@ -138006,3 +138006,68 @@ msgstr "obchodník"
 #~ "Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
 #~ msgstr ""
 #~ "Arcivyvolávač je druhé a poslední povýšení vyvolávače. Arcivyvolávači se mohou stát velmistry vyvolávání a alchymie a mistry čtyř živelných škol a přivolat dva pomocníky naráz."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1535
+msgid ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Tuto kobku jste vyčistili. Její obnovení vrátí všechny nestvůry s úrovní o {levels} vyšší než napoprvé, bez druhé odměny za dokončení."
+msgstr[1] ""
+"Tuto kobku jste vyčistili. Její obnovení vrátí všechny nestvůry s úrovní o {levels} vyšší než napoprvé, bez druhé odměny za dokončení."
+msgstr[2] ""
+"Tuto kobku jste vyčistili. Její obnovení vrátí všechny nestvůry s úrovní o {levels} vyšší než napoprvé, bez druhé odměny za dokončení."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1546
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger than at first, with no second completion reward."
+msgstr ""
+"Tuto kobku jste vyčistili. Její obnovení vrátí běžné nestvůry sotva silnější než napoprvé, bez druhé odměny za dokončení."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1527
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back no stronger than now, with no second completion reward."
+msgstr ""
+"Tuto kobku jste vyčistili. Její obnovení vrátí běžné nestvůry o nic silnější než nyní, bez druhé odměny za dokončení."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1550
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Tuto kobku jste vyčistili. Její obnovení vrátí běžné nestvůry s úrovní průměrně o {levels} vyšší než napoprvé, bez druhé odměny za dokončení."
+msgstr[1] ""
+"Tuto kobku jste vyčistili. Její obnovení vrátí běžné nestvůry s úrovní průměrně o {levels} vyšší než napoprvé, bez druhé odměny za dokončení."
+msgstr[2] ""
+"Tuto kobku jste vyčistili. Její obnovení vrátí běžné nestvůry s úrovní průměrně o {levels} vyšší než napoprvé, bez druhé odměny za dokončení."
+
+# machine translation (Claude), review
+#: game/rules/ClassWeapons.cpp:595
+msgid "A blaster counts as a bow for the {class}."
+msgstr "{class}: blaster se počítá jako luk."
+
+# machine translation (Claude), review
+#: game/ui/GameplaySoloTalentsPage.cpp:527
+msgid "Right click: put on the action bar."
+msgstr "Pravý klik: dát na akční lištu."
+
+# machine translation (Claude), review
+#: game/party/PartySpellSystem.cpp:57
+msgid "This character is not dead"
+msgstr "Tato postava není mrtvá"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplaySpellService.cpp:866
+msgid "  {select} cast  {cancel} cancel"
+msgstr "  {select} sešle  {cancel} zruší"
+
+# machine translation (Claude), review
+#: game/app/KeyboardBindings.cpp:640
+msgid "{key} (US)"
+msgstr "{key} (US)"

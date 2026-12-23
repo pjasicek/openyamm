@@ -101,6 +101,7 @@ add_library(openyamm_game STATIC
     gameplay/MonsterDeathExplosion.cpp
     gameplay/ChestRuntime.cpp
     gameplay/BountyHuntRuntime.cpp
+    gameplay/ActorActiveEffects.cpp
     gameplay/ActorNameText.cpp
     gameplay/ArenaRuntime.cpp
     gameplay/ArmageddonSpell.cpp
@@ -134,6 +135,7 @@ add_library(openyamm_game STATIC
     gameplay/GameplayInputController.cpp
     gameplay/GameplayInteractionController.cpp
     gameplay/GameplayItemService.cpp
+    gameplay/GameplayMouseLookPointer.cpp
     gameplay/PlayerCommands.cpp
     gameplay/GameplayWorldItemInteraction.cpp
     gameplay/InteractiveDecorationRules.cpp

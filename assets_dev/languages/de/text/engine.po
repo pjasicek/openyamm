@@ -137747,3 +137747,64 @@ msgstr "Kaufmann"
 #~ "Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
 #~ msgstr ""
 #~ "Der Erzbeschwörer ist die zweite und letzte Beförderung des Beschwörers. Erzbeschwörer können in Beschwörung und Alchemie den Großmeisterrang und in den vier Elementarschulen den Meisterrang erreichen und zwei Begleiter zugleich rufen."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1535
+msgid ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Ihr habt diesen Dungeon gesäubert. Setzt Ihr ihn zurück, kehrt jedes Monster {levels} Stufe stärker als beim ersten Mal zurück, ohne erneute Abschlussbelohnung."
+msgstr[1] ""
+"Ihr habt diesen Dungeon gesäubert. Setzt Ihr ihn zurück, kehrt jedes Monster {levels} Stufen stärker als beim ersten Mal zurück, ohne erneute Abschlussbelohnung."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1546
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger than at first, with no second completion reward."
+msgstr ""
+"Ihr habt diesen Dungeon gesäubert. Setzt Ihr ihn zurück, kehren seine gewöhnlichen Monster kaum stärker als beim ersten Mal zurück, ohne erneute Abschlussbelohnung."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1527
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back no stronger than now, with no second completion reward."
+msgstr ""
+"Ihr habt diesen Dungeon gesäubert. Setzt Ihr ihn zurück, kehren seine gewöhnlichen Monster nicht stärker als jetzt zurück, ohne erneute Abschlussbelohnung."
+
+# machine translation (Claude), review
+#: game/rules/maw/MawMonsterRules.cpp:1550
+msgid ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} level stronger than at first, with no second completion reward."
+msgid_plural ""
+"You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} levels stronger than at first, with no second completion reward."
+msgstr[0] ""
+"Ihr habt diesen Dungeon gesäubert. Setzt Ihr ihn zurück, kehren seine gewöhnlichen Monster im Schnitt {levels} Stufe stärker als beim ersten Mal zurück, ohne erneute Abschlussbelohnung."
+msgstr[1] ""
+"Ihr habt diesen Dungeon gesäubert. Setzt Ihr ihn zurück, kehren seine gewöhnlichen Monster im Schnitt {levels} Stufen stärker als beim ersten Mal zurück, ohne erneute Abschlussbelohnung."
+
+# machine translation (Claude), review
+#: game/rules/ClassWeapons.cpp:595
+msgid "A blaster counts as a bow for the {class}."
+msgstr "{class}: Ein Blaster zählt als Bogen."
+
+# machine translation (Claude), review
+#: game/ui/GameplaySoloTalentsPage.cpp:527
+msgid "Right click: put on the action bar."
+msgstr "Rechtsklick: auf die Aktionsleiste legen."
+
+# machine translation (Claude), review
+#: game/party/PartySpellSystem.cpp:57
+msgid "This character is not dead"
+msgstr "Dieser Charakter ist nicht tot"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplaySpellService.cpp:866
+msgid "  {select} cast  {cancel} cancel"
+msgstr "  {select}: zaubern  {cancel}: abbrechen"
+
+# machine translation (Claude), review
+#: game/app/KeyboardBindings.cpp:640
+msgid "{key} (US)"
+msgstr "{key} (US)"

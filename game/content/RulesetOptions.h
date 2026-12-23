@@ -255,6 +255,9 @@ std::optional<RulesetProgression> rulesetChallengeModeProgression(RulesetChallen
 // The difficulty a challenge mode sets: Doom, Road to Insanity and Beyond Madness play at Nightmare (MAW's bolster 600,
 // above Nightmare's 300, so every rule of the harder difficulties applies); Austerity keeps the chosen one.
 std::optional<RulesetDifficulty> rulesetChallengeModeDifficulty(RulesetChallengeMode challengeMode);
+// How a game's difficulty reads on certificates, in the statistics and in the save lists: the mode first, then the
+// difficulty unless the mode sets it ("Hell", "Doom", "Austerity, Hard").
+std::string rulesetDifficultyLabel(RulesetDifficulty difficulty, RulesetChallengeMode challengeMode);
 std::string_view rulesetLootFilterPresetId(RulesetLootFilterPreset preset);
 std::string_view rulesetLootFilterPresetName(RulesetLootFilterPreset preset);
 std::optional<RulesetLootFilterPreset> parseRulesetLootFilterPreset(std::string_view id);

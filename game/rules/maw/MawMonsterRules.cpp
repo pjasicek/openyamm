@@ -1518,10 +1518,41 @@ std::optional<std::string> MawMonsterRules::mapResetOffer(const std::string &map
         return std::nullopt;
     }
 
-    const int resets = m_rules.state().resetCount(fileName);
-    return Engine::tr("You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger "
-                      "than at first, with no second completion reward.",
-        {{"levels", 20 * (resets + 1)}});
+    const MawRules::ResetGain gain = m_rules.mapResetGain(fileName);
+
+    // Only the map's native families are known here; a lone stranger among them may gain more (the Red Dragon of the
+    // Dragon's Lair), so a sentence that does not count him says "common monsters".
+    if (!gain.strongerThanNow)
+    {
+        return Engine::tr("You have cleared this dungeon. Resetting it brings its common monsters back no stronger "
+                          "than now, with no second completion reward.");
+    }
+
+    const uint64_t levels = uint64_t(std::max(gain.levelsOverFirst, 0));
+
+    if (gain.everyMonster)
+    {
+        return Engine::trn(
+            "You have cleared this dungeon. Resetting it brings every monster back {levels} level stronger than at "
+            "first, with no second completion reward.",
+            "You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at "
+            "first, with no second completion reward.",
+            levels, {{"levels", gain.levelsOverFirst}});
+    }
+
+    // Under MAW's cap each monster gains by its own level (a Bat 5, a Queen Cobra 21).
+    if (levels == 0)
+    {
+        return Engine::tr("You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger "
+                          "than at first, with no second completion reward.");
+    }
+
+    return Engine::trn(
+        "You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} level "
+        "stronger than at first, with no second completion reward.",
+        "You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} levels "
+        "stronger than at first, with no second completion reward.",
+        levels, {{"levels", gain.levelsOverFirst}});
 }
 
 std::optional<std::string> MawMonsterRules::mapResetRefusal(const std::string &mapFileName) const

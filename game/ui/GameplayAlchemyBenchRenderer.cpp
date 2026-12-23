@@ -82,7 +82,7 @@ std::string statusBody(const GameplayAlchemyBenchModel &model)
                 body += " " + Engine::tr("The empty bottle is returned.");
             }
 
-            if (model.preview.charges > 1)
+            if (model.preview.tellsCharges)
             {
                 body += " " + Engine::trn("{count} drink.", "{count} drinks.", uint64_t(model.preview.charges),
                     {{"count", int64_t(model.preview.charges)}});

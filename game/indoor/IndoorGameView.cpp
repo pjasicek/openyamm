@@ -1165,7 +1165,10 @@ void IndoorGameView::render(int width, int height, const GameplayInputFrame &inp
     updateItemInspectOverlayState(width, height, input);
 
     const GameplaySharedInputFrameResult &sharedInputFrameResult = m_gameSession.sharedInputFrameResult();
-    syncGameplayMouseLookMode(pWindow, sharedInputFrameResult.mouseLookPolicy.mouseLookActive);
+    syncGameplayMouseLookMode(
+        pWindow,
+        sharedInputFrameResult.mouseLookPolicy.mouseLookActive,
+        m_gameSession.gameplayScreenRuntime().currentHudScreenState() != GameplayHudScreenState::Gameplay);
 
     if (m_pIndoorRenderer != nullptr)
     {
@@ -1318,7 +1321,8 @@ GameplayWorldUiRenderState IndoorGameView::gameplayUiRenderState(int width, int 
 
 void IndoorGameView::shutdown()
 {
-    syncGameplayMouseLookMode(SDL_GetMouseFocus(), false);
+    // Which screen is open is not asked here: after a fatal error the world it depends on is gone already.
+    syncGameplayMouseLookMode(SDL_GetMouseFocus(), false, false);
 
     if (m_pIndoorSceneRuntime != nullptr)
     {
@@ -1994,10 +1998,11 @@ const GameSettings &IndoorGameView::settingsSnapshot() const
     return m_settings;
 }
 
-void IndoorGameView::syncGameplayMouseLookMode(SDL_Window *pWindow, bool enabled)
+void IndoorGameView::syncGameplayMouseLookMode(SDL_Window *pWindow, bool enabled, bool screenOpen)
 {
     const bool windowFocused = windowHasInputFocus(pWindow);
     const bool effectiveEnabled = enabled && windowFocused;
+    GameplayMouseLookPointer &pointer = m_gameSession.gameplayScreenState().gameplayMouseLookState().pointer;
 
     if (pWindow != nullptr && SDL_GetWindowRelativeMouseMode(pWindow) != effectiveEnabled)
     {
@@ -2008,18 +2013,7 @@ void IndoorGameView::syncGameplayMouseLookMode(SDL_Window *pWindow, bool enabled
         }
         else if (windowFocused)
         {
-            int windowWidth = 0;
-            int windowHeight = 0;
-            SDL_GetWindowSizeInPixels(pWindow, &windowWidth, &windowHeight);
-
-            if (windowWidth > 0 && windowHeight > 0)
-            {
-                SDL_WarpMouseInWindow(
-                    pWindow,
-                    static_cast<float>(windowWidth) * 0.5f,
-                    static_cast<float>(windowHeight) * 0.5f);
-            }
-
+            placePointerAfterMouseLook(pointer, pWindow, screenOpen);
             m_lastGameplayMouseLookCursorSyncTicks = 0;
         }
 
@@ -2040,6 +2034,11 @@ void IndoorGameView::syncGameplayMouseLookMode(SDL_Window *pWindow, bool enabled
     }
     else
     {
+        if (screenOpen && windowFocused)
+        {
+            rememberPointerOverScreen(pointer, pWindow);
+        }
+
         m_lastGameplayMouseLookCursorSyncTicks = 0;
     }
 

@@ -12,10 +12,14 @@
 #include "tests/PartySpellTestHarness.h"
 
 #include <algorithm>
+#include <cmath>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <unordered_map>
+#include <vector>
 
 // The Journal's Progress tab (MAW, level_generation/ui/maw_loot_progress_20261025 B).
 using namespace OpenYAMM::Game;
@@ -259,4 +263,220 @@ TEST_CASE("MAW's map table gives every listed map's level under each progression
         CHECK(std::any_of(rows.begin(), rows.end(),
             [continent](const MawRules::MapLevelRow &row) { return row.continentId == continent; }));
     }
+}
+
+TEST_CASE("the Progress tab promises no reset of a dungeon no entrance of which asks (OY-1254)")
+{
+    ProgressData data;
+    std::string error;
+    REQUIRE_MESSAGE(data.mapLevels.loadWorldBalance(
+                        "maps:\n  xeen_asked.blv: {band: [1, 2, 3]}\n"
+                        "  xeen_unasked.blv: {band: [1, 2, 3], reset_unasked: true}\n", error), error);
+    CHECK_FALSE(data.mapLevels.entersUnasked("xeen_asked.blv"));
+    CHECK(data.mapLevels.entersUnasked("XEEN_UNASKED.blv"));
+    MawRules rules(RulesetOptions{}, data.mapLevels);
+    rules.setMapTable(&data.maps);
+    rules.setMonsterTable(&data.monsters);
+    const MonsterRules &monsters = rules.gameRules().monsters;
+    RulesetProgressQuery query;
+    query.pMonsterTable = &data.monsters;
+
+    // Barrow VII is entered from the Barrow Downs, Barrow IV only from other Barrows.
+    for (const char *pFile : {"mdk01.blv", "mdk02.blv"})
+    {
+        CAPTURE(pFile);
+        rules.state().clearedSinceRefill.insert(pFile);
+        CHECK(monsters.mapResetOffer(pFile).has_value());
+        const std::optional<RulesetProgressSummary> summary = monsters.progressSummary(query);
+        REQUIRE(summary);
+        const RulesetProgressMap *pMap = nullptr;
+
+        for (const auto &continent : summary->continents)
+        {
+            pMap = pMap != nullptr ? pMap : findMap(continent, pFile);
+        }
+
+        REQUIRE(pMap != nullptr);
+        CHECK(pMap->clearedSinceRefill);
+        CHECK_EQ(pMap->resetOffer.has_value(), std::string(pFile) == "mdk01.blv");
+    }
+}
+
+TEST_CASE("MAW's reset offer names only the levels the monsters gain (OY-1187)")
+{
+    const ProgressData data;
+    const auto offerAfter = [&data](RulesetProgression progression, const std::string &file, int resets, double banked)
+    {
+        RulesetOptions options;
+        options.progression = progression;
+        MawRules rules(options, data.mapLevels);
+        rules.setMapTable(&data.maps);
+        rules.setMonsterTable(&data.monsters);
+        // Levels banked on another continent (Jadame) raise Enroth's maps.
+        rules.state().continentLevels[*MawGameState::continentIndex(1)] = banked;
+        rules.state().clearedSinceRefill.insert(file);
+        rules.state().mapResetCounts[file] = resets;
+        const MonsterRules &monsters = rules.gameRules().monsters;
+        const std::optional<std::string> offer = monsters.mapResetOffer(file);
+        REQUIRE(offer.has_value());
+
+        // The Progress tab says the same.
+        RulesetProgressQuery query;
+        query.pMonsterTable = &data.monsters;
+        const std::optional<RulesetProgressSummary> summary = monsters.progressSummary(query);
+        REQUIRE(summary);
+        const RulesetProgressMap *pMap = nullptr;
+
+        for (const RulesetProgressContinent &continent : summary->continents)
+        {
+            pMap = pMap != nullptr ? pMap : findMap(continent, file);
+        }
+
+        REQUIRE(pMap != nullptr);
+        CHECK_EQ(pMap->resetOffer, offer);
+        return *offer;
+    };
+    const auto promises = [](const std::string &offer, int levels)
+    {
+        return offer.find("back " + std::to_string(levels) + " levels stronger than at first") != std::string::npos;
+    };
+    constexpr RulesetProgression Free = RulesetProgression::Free;
+    constexpr RulesetProgression Horizontal = RulesetProgression::Horizontal;
+
+    for (int resets = 0; resets < 4; ++resets)
+    {
+        CAPTURE(resets);
+        // Uncapped: 20 a reset, in Free on every map and in Horizontal past its starter maps.
+        CHECK(promises(offerAfter(Free, "6d02.blv", resets, 0), 20 * (resets + 1)));
+        CHECK(promises(offerAfter(Horizontal, "6d03.blv", resets, 0), 20 * (resets + 1)));
+    }
+
+    // Horizontal's starter maps stop at 2.5 times their first level: the first reset gains part of the 20, and the
+    // next ones nothing.
+    const std::string first = offerAfter(Horizontal, "6d02.blv", 0, 0);
+    CHECK_NE(first.find("levels stronger than at first"), std::string::npos);
+    CHECK_FALSE(promises(first, 20));
+    CHECK_FALSE(promises(first, 0));
+    const std::string second = offerAfter(Horizontal, "6d02.blv", 1, 0);
+    CHECK_NE(second.find("back no stronger than now"), std::string::npos);
+    CHECK_EQ(second.find("levels stronger"), std::string::npos);
+    // With enough levels banked elsewhere the cap already holds at the first visit.
+    CHECK_NE(offerAfter(Horizontal, "6d02.blv", 0, 100).find("back no stronger than now"), std::string::npos);
+
+    // In between only the higher monsters still have room under the cap: at 18 banked levels the Queen Cobra goes from
+    // 28 to 35 while the bats stay, in the Dragon's Lair at 60 the Great Wyrm alone from 106 to 125.
+    const auto average = [](const std::string &offer, const std::string &levels)
+    {
+        return offer.find("common monsters back on average " + levels + " stronger than at first")
+            != std::string::npos;
+    };
+    CHECK(average(offerAfter(Horizontal, "6d02.blv", 0, 16), "2 levels"));
+    CHECK(average(offerAfter(Horizontal, "6d02.blv", 0, 18), "1 level"));
+    CHECK(average(offerAfter(Horizontal, "7d28.blv", 0, 0), "22 levels"));
+    CHECK(average(offerAfter(Horizontal, "7d28.blv", 0, 60), "3 levels"));
+}
+
+TEST_CASE("MAW's reset offer matches the levels of every native monster on Horizontal's starter maps (OY-1187)")
+{
+    const ProgressData data;
+    RulesetOptions options;
+    options.progression = RulesetProgression::Horizontal;
+    MawRules rules(options, data.mapLevels);
+    rules.setMapTable(&data.maps);
+    rules.setMonsterTable(&data.monsters);
+    int maps = 0;
+
+    for (const MapStatsEntry &map : data.maps.getEntries())
+    {
+        const std::string &file = map.fileName;
+
+        if (!file.ends_with(".blv") || !data.mapLevels.isHorizontalStarterMap(file))
+        {
+            continue;
+        }
+
+        ++maps;
+        rules.state().continentLevels = {};
+        rules.state().clearedSinceRefill.insert(file);
+
+        for (int banked = 0; banked <= 120; banked += 4)
+        {
+            // Banked on another continent, so the map counts them.
+            rules.state().continentLevels[*MawGameState::continentIndex(map.mergedContinentId == 1 ? 2 : 1)] = banked;
+
+            for (int resets = 0; resets < 3; ++resets)
+            {
+                CAPTURE(file);
+                CAPTURE(banked);
+                CAPTURE(resets);
+                rules.state().mapResetCounts[file] = resets;
+                const std::string offer = rules.gameRules().monsters.mapResetOffer(file).value_or("");
+                CAPTURE(offer);
+                const auto levelsAt = [&](int resetCount)
+                {
+                    MawMonsterLevelInputs inputs;
+                    inputs.mapFileName = file;
+                    inputs.encounterPictures =
+                        {map.encounter1.pictureName, map.encounter2.pictureName, map.encounter3.pictureName};
+                    inputs.horizontalProgression = true;
+                    inputs.partyLevel = banked;
+                    inputs.resetCount = resetCount;
+                    const std::unordered_map<int, int> resolved =
+                        resolveMawMonsterLevels(data.monsters, data.mapLevels, inputs);
+                    std::vector<int> levels;
+
+                    for (const std::string &picture : inputs.encounterPictures)
+                    {
+                        for (const char *pTier : {" A", " B", " C"})
+                        {
+                            const MonsterTable::MonsterStatsEntry *pStats = picture.empty()
+                                ? nullptr : data.monsters.findStatsByPictureName(picture + pTier);
+
+                            if (pStats != nullptr)
+                            {
+                                levels.push_back(resolved.at(pStats->id));
+                            }
+                        }
+                    }
+
+                    return levels;
+                };
+                const std::vector<int> first = levelsAt(0);
+                const std::vector<int> now = levelsAt(resets);
+                const std::vector<int> after = levelsAt(resets + 1);
+                REQUIRE_FALSE(first.empty());
+                const bool grows = after != now;
+                double sum = 0;
+
+                for (size_t index = 0; index < first.size(); ++index)
+                {
+                    sum += after[index] - first[index];
+                }
+
+                const int mean = int(std::lround(sum / double(first.size())));
+                const std::string count = std::to_string(mean) + (mean == 1 ? " level " : " levels ");
+                CHECK_EQ(offer.find("back no stronger than now") != std::string::npos, !grows);
+
+                if (grows && mean == 0)
+                {
+                    CHECK_NE(offer.find("back hardly stronger than at first"), std::string::npos);
+                }
+                else if (grows && offer.find("every monster") != std::string::npos)
+                {
+                    CHECK_NE(offer.find("back " + count + "stronger than at first"), std::string::npos);
+
+                    for (size_t index = 0; index < first.size(); ++index)
+                    {
+                        CHECK_LE(std::abs(after[index] - first[index] - mean), mean / 10);
+                    }
+                }
+                else if (grows)
+                {
+                    CHECK_NE(offer.find("back on average " + count + "stronger than at first"), std::string::npos);
+                }
+            }
+        }
+    }
+
+    CHECK_GE(maps, 6);
 }

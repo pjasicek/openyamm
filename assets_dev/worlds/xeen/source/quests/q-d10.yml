@@ -2,7 +2,8 @@
 # Sharla's three answers: polite ("Certainly."), mercenary ("What will you give us?": more gold), robbery ("This is a
 # stick up!": the sprites attack). Orcs under Shaalth hold Sheewana in the Temple of Bark (DD-09; Nibbler's key, Q-D9).
 # Freeing her (her topic in DD-09) is the common step on every route: the quest's experience, and she moves to Sharla's
-# treehouse (4553). Sharla then pays: polite 2 disks + promotion, mercenary 2 disks + more gold; robbers nothing.
+# treehouse (4553). Sharla then pays: polite 2 disks + promotion, mercenary 2 disks + more gold; robbers nothing. A
+# party that brings Sheewana home without having answered asked for nothing: that is the polite route (OY-687).
 # Energy Disks (M18: 2 + 2): Sharla's 2 (topic); the robbery route's alternative is the same 2 in her treehouse chest
 # after the sprites are dead (map_gives, barred once she has paid), as the source's "In this treehouse there once
 # lived many sprites..."; and 2 in the temple's root alcoves ("Feed me! Give gem?", one gem each, map_gives).
@@ -72,9 +73,9 @@ npcs:
           - when: {qbit: done}
             afterword: true
             text: "We are always pleased to see heroes such as yourselves. You are welcome in our forest."
-          - when: {all: [{qbit: sheewana_freed}, {qbit: polite}]}
+          - when: {all: [{qbit: sheewana_freed}, {not: {qbit: mercenary}}]}
             text: "Thank you! It is good to see her back. Here is your reward. And those of you who hunt: the forest has taught you all it can. Walk it now as its lords."
-            do: [{set: done}, {give: energy_disk, count: 2}, {gold: 1000}, {promote: sprites}]
+            do: [{set: started}, {set: polite}, {set: done}, {give: energy_disk, count: 2}, {gold: 1000}, {promote: sprites}]
           - when: {qbit: sheewana_freed}
             text: "Thank you! It is good to see her back. Here is your reward: two Energy Disks and a LOT of gold, as agreed."
             do: [{set: done}, {give: energy_disk, count: 2}, {gold: 3000}]

@@ -233,3 +233,23 @@ word for a chest item's power (asked of A1); meanwhile the check stays at 30 (DE
 ### Texture fit exceptions
 
 - `textures.tile_seams` `xwiron`: the cage's bars, posts and rails, the iron maiden's case and its folding leaf (a folding leaf takes pictures at one texel a unit); the plate edges read as the iron's joints.
+
+## The shaft cage ran one storey too low (OY-873, 2026-12-23)
+
+- The cage's parts had `top = -638`, an absolute height, while a mover's `bottom` counts from the room's floor (-640), so
+  the whole cage ran 640 too low: its "up" stop was the pit's floor, and the party walking in fell there. The playtest
+  passed because it only looked for the party in the pit. Now `top = 2` in `gen.py`.
+- The click toggled the cage and both gates, and a door that still moves ignores a toggle: a second click under way left
+  the top gate open over the drop. It now reads the cage's state (`cage_ride_lua`) and does nothing while the cage moves.
+- A ride or a call only shuts gates. `evt:cage_gates` (a one-second map timer) opens a gate once the cage rests at it, up
+  to a second after it arrives, and shuts one that stands open anywhere else (a gate that met a body opens again by
+  itself, `bodies: reverse`). Until then the gate opened while the cage was still far away: a party that called it and
+  walked in dropped into the shaft onto the rising cage, or stepped under the coming one.
+- Turn-based mode stops the clock, and the timer with it, until the turn ends. So nobody is locked in, a click on the
+  cage, a gate or a call button opens the gate the cage stands at when it is still shut; the next click rides.
+- Rebuilt and re-baked. The BLV has 14 faces fewer than the one of 2026-11-27: D-213's covered contact faces (12 backs
+  of the dais steps, 2 of the iron pillars), none of them visible or named by an event.
+- The audit's new warning `ride.no_switch` on door 12 is accepted, as for XD-04's hoist: a rider clicks the cage's own
+  bars, floor or chain ("Hanging cage"); the call buttons are outside.
+- `playtest.yml` checks the ride's height at the top, half way and at the bottom, and a second click under way;
+  `tests/scenarios/xeen/xd08_cage_ride.yml` is the short form.

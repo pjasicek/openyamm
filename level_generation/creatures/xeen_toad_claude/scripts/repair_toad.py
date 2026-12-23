@@ -18,8 +18,10 @@ work/anim_repair.blend, which anim_toad.py keys the clips on. Mesh, UV layout an
    lower lip about by up to 12 cm.
 3. (anim_toad.py) the lower rear in Attack, limited heel lift in the hops, the tongue and throat kept in in Death.
 """
-import bpy, bmesh, os, json, math
+import bpy, bmesh, os, json, math, sys
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from skin_follow import EYEBALL, RIDGE, follow
 from mathutils import Vector
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(HERE, 'work'); TEX = os.path.join(HERE, 'textures')
@@ -251,6 +253,16 @@ for v in region:
     Wt[v, head] += to_head
     Wt[v, jaw] += to_jaw
 smooth(region[dl[region] > 0.012], list(range(len(names))), 2)
+
+# ---------------------------------------------------------------- 3. eyeballs and the ridge strip follow the skin
+# (OY-1315; the loose pieces above z 0.55, on the skin's final weights)
+Wt /= np.maximum(Wt.sum(1, keepdims=True), 1e-9)
+for k in range(nc):
+    rows = np.where(comp == k)[0]
+    if k != body_piece and co[rows, 2].min() > 0.55:
+        rule = EYEBALL if np.ptp(co[rows], axis=0).max() < 0.2 else RIDGE
+        Wt[rows] = follow(co[rows], co[inbody], Wt[inbody], **rule)
+        print('FOLLOW piece', k, 'verts', len(rows), 'Head', round(float(Wt[rows, head].mean()), 2))
 
 # ---------------------------------------------------------------- write groups
 Wt[Wt < 1e-3] = 0

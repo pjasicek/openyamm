@@ -1,0 +1,50 @@
+id: rulesets.maw_solo_marksman_blaster_talents
+title: "Ruleset - solo run: a Marksman's blaster counts as a bow for Chaining Arrows and Multishot (OY-696)"
+world: mm6
+mode: faithful
+tags: [rulesets, maw, solo, combat]
+steps:
+  - note:
+      text: >-
+        The Marksman line shoots a blaster or a bow, never both, so the solo bow talents take his blaster for his bow
+        (ClassWeapons::shootsAsBow): Multishot rank 1 fans two bolts, an ordinary shot that hits takes one second off
+        its cooldown, and Chaining Arrows rank 3 leaps on to the two other Captains, off the shot's line. The numbers are
+        those of maw_solo_multishot_cooldown_per_hit.yml. Before: one bolt, no leap and no second off.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Hero
+            class: Marksman
+            level: 60
+            accuracy: 500
+            skills:
+              - {name: Bow, level: 20, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 866}
+  - equip_item: {item_id: 866, member_index: 0, slot: main_hand, expect: applied}
+  - console: {line: "talent piercing_arrows 3", expect_contains: "piercing_arrows"}
+  - console: {line: "talent multishot 1", expect_contains: "multishot"}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 90000}
+  - advance_runtime: {seconds: 0.1}
+  - console: {line: "talent use multishot", expect_contains: "using"}
+  - advance_runtime: {seconds: 0.05}
+  - assert:
+      projectiles: {source: party, min_count: 2, max_count: 2, report: true}
+  - advance_runtime: {seconds: 4.95}
+  - console: {line: "talent list", expect_contains: "multishot=1 (cooldown 4.9"}
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11319, z: 200}
+  - spawn_actor: {monster_id: 195, x: -8928, y: -10969, z: 200}
+  - spawn_actor: {monster_id: 195, x: -8928, y: -10619, z: 200}
+  - assert:
+      recovering_members: 0
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.5}
+  # None is left unhurt: a critical hit may kill all three.
+  - assert:
+      actor_count: {name: Mercenary Captain, hurt: false, max: 0}
+  - console: {line: "talent list", expect_contains: "multishot=1 (cooldown 2.6 s)"}

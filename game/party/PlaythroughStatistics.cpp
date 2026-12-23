@@ -852,6 +852,7 @@ std::optional<PlaythroughStatistics::StoredSummary> PlaythroughStatistics::readS
                 summary.header.startWorld = start["world"].as<std::string>("");
                 summary.header.ruleset = start["ruleset"].as<std::string>("");
                 summary.header.difficulty = start["difficulty"].as<std::string>("");
+                summary.header.challengeMode = start["mode"].as<std::string>("");
             }
 
             if (const YAML::Node time = root["time"]; time && time.IsMap())
@@ -923,7 +924,8 @@ std::string PlaythroughStatistics::memberKey(uint64_t statsMemberId)
 void PlaythroughStatistics::beginNewPlaythrough(
     const std::string &startWorld,
     const std::string &ruleset,
-    const std::string &difficulty)
+    const std::string &difficulty,
+    const std::string &challengeMode)
 {
     if (m_active)
     {
@@ -936,6 +938,7 @@ void PlaythroughStatistics::beginNewPlaythrough(
     m_header.startWorld = startWorld;
     m_header.ruleset = ruleset;
     m_header.difficulty = difficulty;
+    m_header.challengeMode = challengeMode;
     m_timeline = {};
     m_lifetime = {};
     m_timelineInfo = {};
@@ -955,7 +958,8 @@ void PlaythroughStatistics::attachLoadedSave(
     StatLoadKind loadKind,
     const std::string &startWorld,
     const std::string &ruleset,
-    const std::string &difficulty)
+    const std::string &difficulty,
+    const std::string &challengeMode)
 {
     std::string playthroughId = playthroughIdOfSave(savedPlaythroughId, randomRootSeed);
 
@@ -1021,6 +1025,11 @@ void PlaythroughStatistics::attachLoadedSave(
         m_active = true;
         m_wipeAwaitingLoad = false;
         startSession();
+    }
+
+    if (m_header.challengeMode.empty())
+    {
+        m_header.challengeMode = challengeMode;
     }
 
     // Both copies carry every flag: what helped one part of the playthrough marks all of it.
@@ -1828,8 +1837,14 @@ std::string PlaythroughStatistics::serializeFile() const
         << YAML::Key << "start" << YAML::Value << YAML::Flow << YAML::BeginMap
         << YAML::Key << "world" << YAML::Value << m_header.startWorld
         << YAML::Key << "ruleset" << YAML::Value << m_header.ruleset
-        << YAML::Key << "difficulty" << YAML::Value << m_header.difficulty
-        << YAML::EndMap
+        << YAML::Key << "difficulty" << YAML::Value << m_header.difficulty;
+
+    if (!m_header.challengeMode.empty())
+    {
+        out << YAML::Key << "mode" << YAML::Value << m_header.challengeMode;
+    }
+
+    out << YAML::EndMap
         << YAML::Key << "party" << YAML::Value << YAML::Flow << m_header.party;
     emitTracking(out, m_lifetimeInfo);
     emitCounters(out, m_lifetime);
@@ -1877,6 +1892,7 @@ bool PlaythroughStatistics::loadFile(const std::filesystem::path &path, bool &fa
             m_header.startWorld = start["world"].as<std::string>("");
             m_header.ruleset = start["ruleset"].as<std::string>("");
             m_header.difficulty = start["difficulty"].as<std::string>("");
+            m_header.challengeMode = start["mode"].as<std::string>("");
         }
 
         m_header.party = readParty(root);

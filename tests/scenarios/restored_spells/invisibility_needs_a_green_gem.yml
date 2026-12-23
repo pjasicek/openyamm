@@ -1,0 +1,28 @@
+id: restored_spells.invisibility_needs_a_green_gem
+title: "Invisibility is refused while a hostile monster is near, whether or not it has noticed the party (OY-473)"
+world: mm6
+mode: faithful
+tags: [spells, regression]
+steps:
+  - note:
+      text: >-
+        Goblinwatch's entrance: the nearest rat, about 1800 away, has not noticed the party and the alert gem is yellow. The
+        original refuses Invisibility there ("There are hostile creatures nearby!"); before OY-473 the cast worked.
+        With the monsters gone the gem is green and the spell works.
+  - new_game_flow:
+      start_map: 6d01.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Sor, class: Lich, level: 60, skills: [{name: AirMagic, level: 10, mastery: 3}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - cast_spell: {member_index: 0, spell_id: 19, skill: 10, mastery: 3, expect: refused,
+        expect_status_text: "There are hostile creatures nearby!"}
+  - assert:
+      buff: {spell_id: 19, present: false}
+  - clear_hostiles: {radius: 90000}
+  - advance_runtime: {seconds: 5}
+  - cast_spell: {member_index: 0, spell_id: 19, skill: 10, mastery: 3, expect_status: succeeded}
+  - assert:
+      buff: {spell_id: 19, present: true}

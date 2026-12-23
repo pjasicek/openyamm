@@ -64,6 +64,11 @@ bool MawMapLevels::loadFromYaml(const std::string &text, std::string &errorMessa
             m_rangedFreeMaps.insert(lowerCopy(map.as<std::string>()));
         }
 
+        for (const YAML::Node &map : root["reset_unasked_maps"])
+        {
+            m_unaskedMaps.insert(lowerCopy(map.as<std::string>()));
+        }
+
         for (const YAML::Node &map : root["madness"]["starting_maps"])
         {
             m_madnessStartingMaps.insert(lowerCopy(map.as<std::string>()));
@@ -250,6 +255,11 @@ bool MawMapLevels::loadWorldBalance(const std::string &text, std::string &errorM
             if (map["ranged_free"].as<bool>(false))
             {
                 m_rangedFreeMaps.insert(mapFileName);
+            }
+
+            if (map["reset_unasked"].as<bool>(false))
+            {
+                m_unaskedMaps.insert(mapFileName);
             }
 
             if (const int level = map["madness_level"].as<int>(0); level > 0)
@@ -470,6 +480,11 @@ bool MawMapLevels::isMadnessStartingMap(const std::string &mapFileName) const
 bool MawMapLevels::isRangedFreeMap(const std::string &mapFileName) const
 {
     return m_rangedFreeMaps.contains(lowerCopy(mapFileName));
+}
+
+bool MawMapLevels::entersUnasked(const std::string &mapFileName) const
+{
+    return m_unaskedMaps.contains(lowerCopy(mapFileName));
 }
 
 bool MawMapLevels::usesMadnessMapLevel(int familyB) const

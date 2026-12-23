@@ -189,11 +189,15 @@ Xeen gets a `xeen` column by MM9's rule: the quest bits of the closest Xeen prom
 them. Xeen's promotions (`Xeen.Promotions`, QUESTS.md 3) are tier 1 on Cloudside and tier 2 on Darkside with MM7's
 Light or Dark choice, plus five racial ones, so each line takes **both** its Light and its Dark tier-2 quest (either
 counts) and the racial lines their racial quest. The bit is the one each later promoter's topic waits for
-(`RegisterCanShowTopic(... IsQBitSet(QBit(n)) and Xeen.canPromote(key))`), i.e. the quest done, whoever was promoted.
+(`RegisterCanShowTopic(... IsQBitSet(QBit(n)) and Xeen.canPromote(key))`), i.e. the quest done, whoever was promoted;
+never a bit set when the quest is only accepted. Where the done bit does not tell which way the quest ended, the entry is
+a list and counts with all of its bits: `[[113207, 113201], 113228]` (OY-687; until 2026-12-23 113201 alone made a party
+Ranger Lords for saying "Certainly", and the Sniper and Assassin counted 113384, the Master Thief's death, which loses
+that promotion, in place of 113385).
 
 | MAW kind | Xeen bits (Light / Dark) | Quests |
 |---|---|---|
-| 1 Archer | 113407 / 113384 | Luna's Statuettes (Master Archer) / the Southern Tower (Sniper) |
+| 1 Archer | 113407 / 113385 | Luna's Statuettes (Master Archer) / the Southern Tower's inner circle (Sniper) |
 | 2 Cleric | 113127 / 113462 | the Heretics of Mok (Priest of Light) / Sandro's Heart (Priest of Dark) |
 | 3 Dark Elf | 112341 | the Wand of Faery Magic (Patriarch, racial) |
 | 4 Dragon | 112507 | the Dragon Tax's Great Wyrm (racial; set when a dragon rises) |
@@ -202,8 +206,8 @@ counts) and the racial lines their racial quest. The bit is the one each later p
 | 7 Minotaur | 113500 | the Minotaur's Labyrinth (racial) |
 | 8 Monk | 113066 / 114540 | the Drawkcab Way (Master) / the Ninja Pagoda's clan (Ninja) |
 | 9 Paladin | 113127 / 113344 | the Heretics of Mok (Hero) / the Voweless Knights (Villain) |
-| 10 Ranger | 113201 / 113228 | Sharla's Sprites, polite (Ranger Lord) / Kramer's Bounty (Bounty Hunter) |
-| 11 Thief | 113281 / 113384 | the Wizard Quarter (Spy) / the Southern Tower (Assassin) |
+| 10 Ranger | 113207 with 113201 / 113228 | Sharla's Sprites, paid and polite (Ranger Lord) / Kramer's Bounty (Bounty Hunter) |
+| 11 Thief | 113281 / 113385 | the Wizard Quarter (Spy) / the Southern Tower's inner circle (Assassin) |
 | 12 Troll | 113262 | Hobstadt's trial (War Troll, racial) |
 | 13 Vampire | 112141 | the Count of Nightshadow (Nosferatu, racial) |
 | 14 Sorcerer | 113365 / 113462 | the Jewel of Ages (Archmage) / Sandro's Heart (Lich) |

@@ -474,6 +474,19 @@ bool rulesetOptionsValid(const RulesetOptions &options)
         && lootFilterRulesValid(options.preferences.lootFilter);
 }
 
+std::string rulesetDifficultyLabel(RulesetDifficulty difficulty, RulesetChallengeMode challengeMode)
+{
+    const std::string difficultyName = Engine::tr(rulesetDifficultyName(difficulty));
+
+    if (challengeMode == RulesetChallengeMode::None)
+    {
+        return difficultyName;
+    }
+
+    const std::string modeName = Engine::tr(rulesetChallengeModeName(challengeMode));
+    return rulesetChallengeModeDifficulty(challengeMode) ? modeName : modeName + ", " + difficultyName;
+}
+
 std::string describeRulesetSelection(const RulesetSelection &selection, const std::string &rulesetName)
 {
     std::string badge;

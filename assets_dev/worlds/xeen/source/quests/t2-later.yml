@@ -29,9 +29,14 @@ npcs:
     topics:
       - n: 2
         role: promotion
-        show: {all: [{qbit: q-d10.done}, {qbit: q-d10.polite}, {promotable: sprites}]}
+        # Saves from before 2026-12-23 (OY-687): Sharla then paid a party that had never answered her as mercenaries,
+        # with neither answer's bit. She offers it the promotion once; the click sets the polite bit. No new game gets
+        # there: her hand-in (q-d10) leaves the polite or the mercenary bit set.
+        show: {any: [{all: [{qbit: q-d10.done}, {qbit: q-d10.polite}, {promotable: sprites}]},
+                     {all: [{qbit: q-d10.done}, {not: {qbit: q-d10.polite}}, {not: {qbit: q-d10.mercenary}},
+                            {not: {qbit: q-d10.robbery}}]}]}
         text: "Another hunter the forest has not met? It has now. Walk it as its lord."
-        do: [{promote: sprites}]
+        do: [{set: q-d10.polite}, {promote: sprites}]
   4952:              # Luna (Q-D20: Warrior Mage -> Master Archer)
     topics:
       - n: 3

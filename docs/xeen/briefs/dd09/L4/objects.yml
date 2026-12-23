@@ -356,7 +356,8 @@ monsters:
     hostile: false
     group: 20
     immobile: true
-    notes: "Alicia the Just (row 11904, NPC 5114), in her cell. Peaceful; talked to through the cage gate; hidden on the next entry (not a reload) once freed."
+    npc: 5114
+    notes: "Alicia the Just (row 11904, NPC 5114), in her cell. Peaceful; talks once the cage gate has sunk (the gate's rim and the body); hidden on the next entry (not a reload) once freed."
   - id: monster:barkman
     room: room:barkman
     monster: 11633
@@ -570,7 +571,8 @@ monsters:
     hostile: false
     group: 20
     immobile: true
-    notes: "Nathan the Prisoner (row 11902, NPC 5111), in his pen. Peaceful; talked to through the cage gate; hidden on the next entry (not a reload) once freed."
+    npc: 5111
+    notes: "Nathan the Prisoner (row 11902, NPC 5111), in his pen. Peaceful; talks once the cage gate has sunk (the gate's rim and the body); hidden on the next entry (not a reload) once freed."
   - id: monster:pens_elite_1
     room: room:pens
     monster: 11040
@@ -720,7 +722,8 @@ monsters:
     hostile: false
     group: 21
     immobile: true
-    notes: "Princess Sheewana (row 11905, her own friendly faction; NPC 5107) in her cage; hidden once she has gone home (sheewana_freed)."
+    npc: 5107
+    notes: "Princess Sheewana (row 11905, her own friendly faction; NPC 5107) in her cage: talks once its gate has sunk (the gate's rim and her body, OY-687); hidden once she has gone home (sheewana_freed)."
   - id: monster:sky
     room: room:pens
     monster: 11903
@@ -729,7 +732,8 @@ monsters:
     hostile: false
     group: 20
     immobile: true
-    notes: "Sky the Prisoner (row 11903, NPC 5112), in his pen. Peaceful; talked to through the cage gate; hidden on the next entry (not a reload) once freed."
+    npc: 5112
+    notes: "Sky the Prisoner (row 11903, NPC 5112), in his pen. Peaceful; talks once the cage gate has sunk (the gate's rim and the body); hidden on the next entry (not a reload) once freed."
   - id: monster:snog
     room: room:cells
     monster: 11044
@@ -738,7 +742,8 @@ monsters:
     hostile: false
     group: 20
     immobile: true
-    notes: "Snog the Orc (row 11044, NPC 5113: his own friendly faction), in his cell. Peaceful; talked to through the cage gate; hidden on the next entry (not a reload) once freed."
+    npc: 5113
+    notes: "Snog the Orc (row 11044, NPC 5113: his own friendly faction), in his cell. Peaceful; talks once the cage gate has sunk (the gate's rim and the body); hidden on the next entry (not a reload) once freed."
   - id: monster:treasure_shaman_1
     room: room:treasure
     monster: 11041

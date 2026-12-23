@@ -491,6 +491,8 @@ struct GameplayActorInspectState
     float fearRemainingSeconds = 0.0f;
     float shrinkRemainingSeconds = 0.0f;
     float darkGraspRemainingSeconds = 0.0f;
+    float blindRemainingSeconds = 0.0f;
+    float armorClassHalvedRemainingSeconds = 0.0f;
     // A solo run's talents (GameplayActorSpellEffectState): cannot shoot or cast, movement alone slowed, deals less.
     float silenceRemainingSeconds = 0.0f;
     float moveSlowRemainingSeconds = 0.0f;
@@ -523,6 +525,7 @@ struct GameplayWorldObjectInspectState
     int maxHp = 0;
 };
 
+// A new timed effect also takes a row in the monster popup's table (ActorActiveEffects.cpp).
 struct GameplayActorSpellEffectState
 {
     float slowRemainingSeconds = 0.0f;

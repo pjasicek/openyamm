@@ -38,6 +38,9 @@ public:
     // Whether the next frames are of play itself (no screen over it): there a right button bound to an action is that
     // action's and the Inspect key inspects (issue #85). Screens keep the right button's right clicks.
     void setRightButtonInPlay(bool inPlay);
+    // Whether a spell waits for its target in play. Of the gamepad only: it chooses the target as on a screen
+    // (GamepadMapperInput::targeting); the mouse has its own way.
+    void setGamepadTargeting(bool targeting);
     void applyPetMoveShortcut(bool available);
     // Holds an action for the next frame only, so it reads as pressed there: an on-screen command for a key (the
     // touch menu ring's Quick Save, Game Speed, Unstuck).
@@ -113,6 +116,7 @@ private:
     // What the open screen can click, collected during the last frame for this frame's D-pad.
     GamepadNavigationTargets m_gamepadTargets;
     bool m_gamepadButtonsCaptured = false;
+    bool m_gamepadTargeting = false;
     std::optional<std::array<float, 2>> m_gamepadPointer;
     std::array<bool, KeyboardActionCount> m_previousGamepadActionHeld = {};
     uint64_t m_lastGamepadFrameNanoseconds = 0;

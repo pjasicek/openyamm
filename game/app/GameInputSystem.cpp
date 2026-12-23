@@ -82,6 +82,11 @@ void GameInputSystem::handleSdlEvent(const SDL_Event &event)
     // Pads work on every platform: Android handhelds (Odin, Retroid, AYN) have one built in (issue #192).
     m_gamepadDevices.handleSdlEvent(event);
 
+    if (event.type == SDL_EVENT_KEYMAP_CHANGED)
+    {
+        refreshKeyboardDisplayNames();
+    }
+
     if (event.type == SDL_EVENT_GAMEPAD_REMOVED)
     {
         m_gamepadMapper.padRemoved();
@@ -1170,6 +1175,11 @@ void GameInputSystem::setRightButtonInPlay(bool inPlay)
     m_rightButtonInPlay = inPlay;
 }
 
+void GameInputSystem::setGamepadTargeting(bool targeting)
+{
+    m_gamepadTargeting = targeting;
+}
+
 void GameInputSystem::applyPetMoveShortcut(bool available)
 {
     if (m_frame.rightMouseButton.pressed && m_rightButtonInPlay && available
@@ -1252,6 +1262,7 @@ GamepadFrameOutput GameInputSystem::updateGamepad(
     input.pState = &state;
     input.pBindings = &settings.gamepad.bindings;
     input.inPlay = m_rightButtonInPlay;
+    input.targeting = m_gamepadTargeting;
     input.buttonsCaptured = m_gamepadButtonsCaptured || blockGameplayInput;
     input.screenWidth = screenWidth;
     input.screenHeight = screenHeight;

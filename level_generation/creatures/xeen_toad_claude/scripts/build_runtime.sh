@@ -21,4 +21,5 @@ python3 ../claude_shared/region_variants.py export/xeen_toad_lods_shadowfix.glb 
   --extra Tongue openyamm_specular=0.5
 rm -f export/xeen_toad_lods.geometry.glb
 python3 "$repo/level_generation/decorations/mm8_3d/animated/scripts/check_winding.py" export/xeen_toad.glb | tail -1
+../claude_shared/gltf_venv/bin/python scripts/eye_drift_gate.py export/xeen_toad.glb | tail -1   # OY-1315: exit 1 when an eyeball leaves its socket
 ls -la export/xeen_toad.glb

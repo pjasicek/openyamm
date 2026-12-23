@@ -2270,9 +2270,11 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
     };
     finishAttack(attack);
 
+    // The solo bow talents take the class's own blaster for its bow (the Marksman's).
+    const bool shotAsBow = ClassWeapons::shootsAsBow(*pAttacker, attack.mode, config.pItemTable);
     // Multishot's fan: as many headings as its arrows, each shot as the bow shoots (a Master bow's two arrows).
     uint8_t arrowsPerHeading = 1;
-    if (config.talentFanArrows > 1 && attack.mode == CharacterAttackMode::Bow)
+    if (config.talentFanArrows > 1 && shotAsBow)
     {
         arrowsPerHeading = std::max<uint8_t>(1, attack.projectileCount);
         attack.projectileCount = config.talentFanArrows;
@@ -2634,11 +2636,11 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
                     attack.projectileSpreadArcRadians > 0.0f ? std::nullopt : result.targetActorIndex,
                 .homing = attack.homing,
                 .critical = attack.criticalDamage,
-                .chainCount = attack.mode == CharacterAttackMode::Bow ? config.chainCount : uint8_t(0),
+                .chainCount = shotAsBow ? config.chainCount : uint8_t(0),
                 .chainShare = config.chainShare,
                 .chainRadius = config.chainRadius,
                 // A solo run's ordinary bow attack: all its arrows share one cooldown_per_hit credit.
-                .hitCredit = attack.mode == CharacterAttackMode::Bow && !config.talentBlow && config.pRuntime != nullptr
+                .hitCredit = shotAsBow && !config.talentBlow && config.pRuntime != nullptr
                         && config.pRuntime->soloTalents()
                     ? std::make_shared<bool>(true)
                     : nullptr,

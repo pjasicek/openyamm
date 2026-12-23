@@ -80,7 +80,10 @@ void OutdoorGameplayInputController::updateCameraFromInput(
         pWindow = SDL_GetKeyboardFocus();
     }
 
-    view.syncGameplayMouseLookMode(pWindow, sharedInputFrameResult.mouseLookPolicy.mouseLookActive);
+    view.syncGameplayMouseLookMode(
+        pWindow,
+        sharedInputFrameResult.mouseLookPolicy.mouseLookActive,
+        overlayContext.currentHudScreenState() != GameplayHudScreenState::Gameplay);
 
     if (localScreenHoldsInput && !worldRunsUnderScreens)
     {

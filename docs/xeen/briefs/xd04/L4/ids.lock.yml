@@ -70,6 +70,7 @@ events:
   evt:head_witch_dead: 28
   evt:hoist: 29
   evt:hoist_gate: 52
+  evt:hoist_gates: 58
   evt:pier_off: 30
   evt:pier_on: 31
   evt:recipe: 32

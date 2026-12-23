@@ -4503,6 +4503,12 @@ std::optional<CharacterEquipPlan> GameMechanics::resolveCharacterEquipPlan(
     const ItemRules &itemRules = boundGameRules().items;
     const bool hasTwoHandedMain = pMainHand != nullptr ? itemRules.wield(character, *pMainHand).twoHanded : false;
     const ItemWield wield = itemRules.wield(character, itemDefinition);
+    // A spear below Master leaves no hand free, except a two-handed one its wielder holds in one hand by the rules (a
+    // Minotaur's halberd in MAW goes by Axe, OY-1216).
+    const bool mainSpearNeedsBothHands = pMainHand != nullptr
+        && isSpearItem(*pMainHand)
+        && skillMastery(character, "Spear") < SkillMastery::Master
+        && (pMainHand->equipStat != "Weapon2" || hasTwoHandedMain);
     const auto finishPlan =
         [&](const CharacterEquipPlan &candidate) -> std::optional<CharacterEquipPlan>
         {
@@ -4678,9 +4684,7 @@ std::optional<CharacterEquipPlan> GameMechanics::resolveCharacterEquipPlan(
 
     else if (itemDefinition.equipStat == "Shield")
     {
-        if (pMainHand != nullptr
-            && isSpearItem(*pMainHand)
-            && skillMastery(character, "Spear") < SkillMastery::Master)
+        if (mainSpearNeedsBothHands)
         {
             return std::nullopt;
         }
@@ -4759,9 +4763,7 @@ std::optional<CharacterEquipPlan> GameMechanics::resolveCharacterEquipPlan(
 
         if (preferOffHand && canUseOffHand)
         {
-            if (pMainHand != nullptr
-                && isSpearItem(*pMainHand)
-                && skillMastery(character, "Spear") < SkillMastery::Master)
+            if (mainSpearNeedsBothHands)
             {
                 return std::nullopt;
             }

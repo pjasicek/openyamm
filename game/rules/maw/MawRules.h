@@ -311,6 +311,17 @@ public:
     // A map's monster level as the Journal's Progress tab shows it: the mean level of its own B-tier families at the
     // current banks, and the part of it the map's resets add (0 for a map without native families).
     std::pair<int, int> mapLevelSummary(const MonsterTable &monsterTable, const MapStatsEntry &map) const;
+    // What one more reset of the map does to its native families' monsters, every tier of them: the levels they then
+    // stand above their first state on average, whether each gains about that many, and whether any outgrows today's.
+    // MAW's cap on Horizontal's starter maps swallows part or all of the 20 a reset, by the monster's own level
+    // (OY-1187). The full 20 for a map without native families or without the session's tables.
+    struct ResetGain
+    {
+        int levelsOverFirst = 0;
+        bool everyMonster = true;
+        bool strongerThanNow = true;
+    };
+    ResetGain mapResetGain(const std::string &mapFileName) const;
 
     // MAW's map table with every world's maps (map_levels.yml and the worlds' balance files), each map's level as the
     // Progress tab counts it under each progression, whatever this game's options (`ruleset maplevels`): free with no

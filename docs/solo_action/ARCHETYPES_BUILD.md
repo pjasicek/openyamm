@@ -214,6 +214,5 @@ Forgetting the talents reopens the tabs. Captures: `level_generation/ui/summoner
 ## Not done
 
 - Overload on the spells that strike everything in view: left as it is by the user's decision (2026-11-18).
-- The monster inspect popup does not list the three new states.
 - Passive talents and Phase have no sound; Arc's leaps use the spell's own.
 - Play: none of the numbers has been played. The research's parity checks (§6 there) are the next step.

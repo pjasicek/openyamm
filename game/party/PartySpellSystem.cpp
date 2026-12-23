@@ -54,6 +54,7 @@ constexpr float PermanentWispSeconds = 1.0e9f;
 
 constexpr std::string_view SpellFailedText = Engine::trNoop("Spell failed");
 constexpr std::string_view NoValidTargetText = Engine::trNoop("No valid target exists!");
+constexpr std::string_view TargetNotDeadText = Engine::trNoop("This character is not dead");
 constexpr std::string_view HostileCreaturesNearbyText = Engine::trNoop("There are hostile creatures nearby!");
 constexpr std::string_view SummonLimitText = Engine::trNoop("This character can't summon any more monsters!");
 constexpr std::string_view WandAlreadyChargedText = Engine::trNoop("Wand already charged!");
@@ -1554,6 +1555,49 @@ std::optional<FingerOfDeathOdds> resolveFingerOfDeath(
     return odds;
 }
 
+// Why Raise Dead or Resurrection does nothing for the target: both bring back the dead and the eradicated (Raise Dead
+// as far as the rules let its mastery) and wake the unconscious. Anyone else keeps their hit points, stone and zombies
+// included, as in the original. A ruleset's Resurrection that heals (MAW's from the book) also takes the living.
+// onlyWorstConditionKnown: a guest's try on another player's character, of which it knows the hit points and the one
+// condition shown (GameMechanics::displayedCondition). Stone hides death there: the host decides on one with no hit
+// points left.
+std::optional<std::string> revivalRefusal(
+    const Party &casterParty,
+    SpellId spellId,
+    SkillMastery mastery,
+    bool healsTheLiving,
+    bool onlyWorstConditionKnown,
+    const Character &target)
+{
+    const auto has = [&target](CharacterCondition condition)
+    {
+        return target.conditions.test(size_t(condition));
+    };
+
+    if (spellId != SpellId::RaiseDead && spellId != SpellId::Resurrection)
+    {
+        return std::nullopt;
+    }
+
+    if (has(CharacterCondition::Eradicated))
+    {
+        return spellId == SpellId::RaiseDead && mastery < SkillMastery::Grandmaster
+                && !casterParty.rules().spells.raiseDeadLiftsEradication(mastery)
+            ? std::optional<std::string>(Engine::tr("Not skilled enough"))
+            : std::nullopt;
+    }
+
+    const bool unconscious = has(CharacterCondition::Unconscious) || target.health <= 0;
+
+    if (healsTheLiving || has(CharacterCondition::Dead)
+        || (unconscious && (!has(CharacterCondition::Petrified) || onlyWorstConditionKnown)))
+    {
+        return std::nullopt;
+    }
+
+    return Engine::tr(TargetNotDeadText);
+}
+
 PartySpellCastResult makeFailure(
     uint32_t spellId,
     PartySpellCastStatus status,
@@ -1768,7 +1812,8 @@ PartySpellCastResult PartySpellSystem::castSpell(
     };
 
     const bool deferInvisibility = isSpellId(request.spellId, SpellId::CreateFood) || isSpellId(request.spellId, SpellId::FingerOfDeath)
-        || isSpellId(request.spellId, SpellId::MoonRay);
+        || isSpellId(request.spellId, SpellId::MoonRay) || isSpellId(request.spellId, SpellId::RaiseDead)
+        || isSpellId(request.spellId, SpellId::Resurrection);
 
     if (!deferInvisibility && party.hasPartyBuff(PartyBuffId::Invisibility))
     {
@@ -2235,6 +2280,17 @@ PartySpellCastResult PartySpellSystem::castSpell(
                 rule->effectKind,
                 Engine::tr("Need character target"));
         }
+
+        // Refused at no cost: no spell points, no recovery, and a scroll goes back (targetRefused).
+        if (const std::optional<std::string> refusal = revivalRefusal(party, spellId, skillMastery,
+                rulesetHeal.has_value(), request.guestPreview && request.pTargetParty != nullptr,
+                *targetParty.combatant(*request.targetCharacterIndex)))
+        {
+            PartySpellCastResult refused = makeFailure(
+                request.spellId, PartySpellCastStatus::Failed, rule->targetKind, rule->effectKind, *refusal);
+            refused.targetRefused = true;
+            return refused;
+        }
     }
     else if (rule->targetKind == PartySpellCastTargetKind::CharacterOrWorldTarget)
     {
@@ -2476,7 +2532,9 @@ PartySpellCastResult PartySpellSystem::castSpell(
 
     if (rule->effectKind == PartySpellCastEffectKind::PartyBuff)
     {
-        if (spellId == SpellId::Invisibility && partyHasYellowAlert(worldRuntime))
+        // As in the original, a hostile that keeps the alert gem from green refuses it, whether or not it has seen the
+        // party (OY-473).
+        if (spellId == SpellId::Invisibility && !partyHasGreenAlert(worldRuntime))
         {
             return makeFailureWithRecovery(
                 PartySpellCastStatus::Failed,
@@ -2716,20 +2774,6 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     rule->targetKind,
                     rule->effectKind,
                     Engine::tr("Need character target"));
-            }
-
-            // Below Grandmaster, Raise Dead leaves the eradicated under rules that keep the engine's limit (MAW).
-            const Character *pRestored = targetParty.combatant(*request.targetCharacterIndex);
-
-            if (spellId == SpellId::RaiseDead && skillMastery < SkillMastery::Grandmaster && pRestored != nullptr
-                && pRestored->conditions.test(size_t(CharacterCondition::Eradicated))
-                && !party.rules().spells.raiseDeadLiftsEradication(skillMastery))
-            {
-                return makeFailureWithRecovery(
-                    PartySpellCastStatus::Failed,
-                    rule->targetKind,
-                    rule->effectKind,
-                    Engine::tr(SpellFailedText));
             }
 
             castSucceeded = true;

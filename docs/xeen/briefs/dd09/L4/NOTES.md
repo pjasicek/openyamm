@@ -87,7 +87,7 @@ member** (graph target about 7.1k: −9 %; Barkman's 4,200 not counted, D-1.2).
   cages say "The cage is empty."
 - **Shaalth** (`monster:shaalth`): a timer runs A3's `q-d10.shaalth` at his death (shaalth_slain 113204).
 - **Sheewana's cage** (`mover:cage_sheewana`, hover "Cage"): A3's `q-d10.cage` (fail text while Shaalth lives; sets
-  cage_opened 113205); `evt:cage_opens` (timer) lowers the gate; then the cage talks: `evt.SpeakNPC(5107)`, topic Home
+  cage_opened 113205); `evt:cage_opens` (timer) lowers the gate; then the cage, or she herself (`npc: 5107`), talks: topic Home
   (A3: sheewana_freed 113206, her move home); `evt:sheewana_gone` hides group 21; then the hook's else text "The cage is
   open and empty."
 - **The kettle** (tea room): A3's `q-d10.kettle` (the source's invitation, aaze0075:17), then the typed question
@@ -197,7 +197,9 @@ Xeen world (row 11633, "reuse MM6 demons") is not checked in a picture.
 
 ## Words needed
 
-1. **A talking monster indoors** (objects.yml `monsters` take no `npc`; the build writes `npc_id: 0`). Workaround: each
+1. **A talking monster indoors**: done 2026-12-23 (OY-687). The five captives have `npc`, so the Use key on the person
+   talks once the gate has sunk, as the gate's rim does; the shut gate takes the key before the body
+   (`tests/scenarios/xeen/side_quests/q-d10_captives_bodies.yml`). Before that the gates were the only way: each
    prisoner talks through his cage gate and Sheewana through hers (clicked movers running `evt.SpeakNPC(id)`), the
    bodies stand peaceful and immobile behind the bars (DD-01's and DD-04's finding). Checked first: XD-12's Crodo (row
    11900) is a peaceful placed body whose words are a step message, not a talk, and XD-25's townsfolk say their line

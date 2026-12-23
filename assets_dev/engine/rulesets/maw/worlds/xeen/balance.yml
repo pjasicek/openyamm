@@ -17,6 +17,8 @@
 #                    (a burnt lair, a clan at peace), so MAW offers no reset of it: the refill would bring nothing
 #                    back to clear (DEVIATIONS 209). xeen_balance.py finds these maps in the installed map Lua and
 #                    scenes and fails when this file and they disagree
+#   reset_unasked    no way in asks the entrance question (the griffins' flights to Castle Blackfang, the planes'
+#                    mirrors), so none offers a reset and the Progress tab promises none (DEVIATIONS 229)
 # Bands: `xeen_balance.py --draft` suggests each from the map's Standard party level on MAW's MM7 stages (the curve
 # MM9's acts were put on) and the spread of its natives: the curve's value is where the natives meet the party (one
 # native: the band's low; two or three: the mean of low and high, D-84); the comments name each map's act, Standard
@@ -167,7 +169,7 @@ maps:
   # DD-19 Wizard Quarter: act IV, Standard party 38-41, monsters 32-55, Xenoc 60; natives B [40, 40].
   xeen_dd19.blv: {band: [34, 39, 44], madness_level: 289}
   # DD-14 Castle Blackfang: act IV, Standard party 39-42, monsters 36-58, Count Blackfang 70; natives B [40].
-  xeen_dd14.blv: {band: [41, 49, 57], madness_level: 296}
+  xeen_dd14.blv: {band: [41, 49, 57], madness_level: 296, reset_unasked: true}
   # D5 Desert of Doom: act V, Standard party 42-45, monsters 32-55; natives B [38, 50, 50].
   xeen_d5.odm: {band: [39, 45, 51], madness_level: 303}
   # DD-15 Great Pyramid: act V, Standard party 44-47, monsters 42-65; natives B [52].
@@ -207,13 +209,13 @@ maps:
   # DD-26 Olympus Sewer: act VI, Standard party 56-60, monsters 48-65; natives B [70].
   xeen_dd26.blv: {band: [70, 84, 98], madness_level: 425}
   # P1 Plane of Fire of Xeen: act VI, Standard party 56-60, monsters 55-70, guardians 75; natives B -.
-  xeen_p1.blv: {band: [47, 70, 93], natives: [Xeen Elemental Golem, Xeen Elemental], madness_level: 432}
+  xeen_p1.blv: {band: [47, 70, 93], natives: [Xeen Elemental Golem, Xeen Elemental], madness_level: 432, reset_unasked: true}
   # P2 Plane of Air of Xeen: act VI, Standard party 56-60, monsters 55-70, guardians 75; natives B -.
-  xeen_p2.blv: {band: [61, 70, 79], natives: [Xeen Elemental, Xeen Air Elemental], madness_level: 440}
+  xeen_p2.blv: {band: [61, 70, 79], natives: [Xeen Elemental, Xeen Air Elemental], madness_level: 440, reset_unasked: true}
   # P3 Plane of Earth of Xeen: act VI, Standard party 56-60, monsters 55-70, guardians 75; natives B -.
-  xeen_p3.blv: {band: [61, 70, 79], natives: [Xeen Elemental, Xeen Earth Elemental], madness_level: 447}
+  xeen_p3.blv: {band: [61, 70, 79], natives: [Xeen Elemental, Xeen Earth Elemental], madness_level: 447, reset_unasked: true}
   # P4 Plane of Water of Xeen: act VI, Standard party 56-60, monsters 55-70, guardians 75; natives B -.
-  xeen_p4.blv: {band: [61, 70, 79], natives: [Xeen Elemental, Xeen Water Elemental], madness_level: 455}
+  xeen_p4.blv: {band: [61, 70, 79], natives: [Xeen Elemental, Xeen Water Elemental], madness_level: 455, reset_unasked: true}
   # FD-01 Alamar Depths: act VI, Standard party 58-61, monsters 55-80; natives B -.
   xeen_fd01.blv: {band: [74, 88, 103], natives: [Xeen Robot], madness_level: 462}
   # FD-02 Southern Sphinx: act VI, Standard party 58-61, monsters 55-75; natives B -.
