@@ -112,6 +112,9 @@ struct PartySpellCastRequest
     bool bypassRequiredMastery = false;
     // Read from a scroll: the party's rules may hold its buff as a fixed aura (SpellRules::castSourceBuff).
     bool fromScroll = false;
+    // A co-op guest's cast that a scroll pays for: the scroll's item id (0: none). The host takes one with the cast
+    // (CoopSession), out of that player's hand or bags. Kept through the choice of a target, where fromScroll is not.
+    uint32_t scrollItemId = 0;
     // NPC and scripted casts can use a party member as the UI speaker without requiring that member to be ready.
     bool bypassGameplayCasterValidation = false;
     bool turnBasedPendingAction = false;

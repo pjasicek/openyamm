@@ -86980,6 +86980,22 @@ msgstr ""
 msgid "{name} joined the game"
 msgstr ""
 
+#: game/coop/CoopSession.cpp:2958 game/gameplay/SharedPouch.cpp:306
+msgid "Sold {count} shared item: {gold} gold for each player."
+msgid_plural "Sold {count} shared items: {gold} gold for each player."
+msgstr[0] ""
+msgstr[1] ""
+
+#: game/coop/CoopSession.cpp:2961
+msgid "Took {item} from the shared pouch."
+msgstr ""
+
+#: game/coop/CoopSession.cpp:2962
+msgid "Took {count} item from the shared pouch."
+msgid_plural "Took {count} items from the shared pouch."
+msgstr[0] ""
+msgstr[1] ""
+
 #: game/coop/CoopSession.cpp:2975
 msgid "The scroll is no longer in hand."
 msgstr ""
@@ -87379,6 +87395,24 @@ msgstr ""
 
 #: game/events/EventRuntime.cpp:3848
 msgid "You find {food} food"
+msgstr ""
+
+#: game/events/EventRuntime.cpp:5628
+msgid "{stat} +{amount} (Temporary)"
+msgstr ""
+
+#: game/events/EventRuntime.cpp:5646
+msgid "+{count} skill point"
+msgid_plural "+{count} skill points"
+msgstr[0] ""
+msgstr[1] ""
+
+#: game/events/EventRuntime.cpp:5789
+msgid "{name} shares a blessing."
+msgstr ""
+
+#: game/events/EventRuntime.cpp:5790
+msgid "{name} shares a blessing: {gift}"
 msgstr ""
 
 #: game/gameplay/ActorNameText.cpp:46
@@ -88546,6 +88580,10 @@ msgstr ""
 msgid "Save name already exists."
 msgstr ""
 
+#: game/gameplay/GameplayOverlayInputController.cpp:4319
+msgid "Take it from the shared pouch into your bags first"
+msgstr ""
+
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:1073
 msgid "Dimension Door to {destination}"
 msgstr ""
@@ -88621,6 +88659,10 @@ msgstr ""
 
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:2317
 msgid "Stored with the new loot"
+msgstr ""
+
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2323
+msgid "Shared with all players"
 msgstr ""
 
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:2325
@@ -89786,6 +89828,66 @@ msgstr ""
 msgid "You found {gold} gold!"
 msgstr ""
 
+#: game/gameplay/SharedPouch.cpp:111
+msgid "That is no longer in hand"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:126
+msgid "The shared pouch is full"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:133
+msgid "{item} is in the shared pouch now"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:164
+msgid "The new loot pouch is empty"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:165
+msgid "Nothing of the new loot could go into the shared pouch"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:166
+msgid "{count} item of the new loot is in the shared pouch now"
+msgid_plural "{count} items of the new loot are in the shared pouch now"
+msgstr[0] ""
+msgstr[1] ""
+
+#: game/gameplay/SharedPouch.cpp:180 game/gameplay/SharedPouch.cpp:220
+msgid "Another player was quicker: it is gone"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:196
+msgid "You took {item} from the shared pouch"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:231
+msgid "Your party lacks the skill for this item: another player may have it"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:285
+msgid "Nothing of it could be sold here"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:304
+msgid "Sold {count} shared item for {gold} gold."
+msgid_plural "Sold {count} shared items for {gold} gold."
+msgstr[0] ""
+msgstr[1] ""
+
+#: game/gameplay/SharedPouch.cpp:143 game/gameplay/SharedPouch.cpp:89
+msgid "The shared pouch is closed: things can only be taken out"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:94
+msgid "Quest items are every player's already"
+msgstr ""
+
+#: game/gameplay/SharedPouch.cpp:99
+msgid "This cannot be given to another player"
+msgstr ""
+
 #: game/gameplay/StoryTextFormatter.cpp:46
 msgid "{month}/{day}/{year}"
 msgstr ""
@@ -89943,6 +90045,10 @@ msgstr ""
 
 #: game/items/CraftingRuntime.cpp:293
 msgid "The item is gone"
+msgstr ""
+
+#: game/items/InventoryBags.cpp:423
+msgid "The shared pouch cannot be sorted: it is every player's"
 msgstr ""
 
 #: game/items/InventoryBags.cpp:426
@@ -95798,6 +95904,11 @@ msgid ""
 "Skill added to Attack Bonus (quintuple effect); +1 damage per skill point"
 msgstr ""
 
+#: game/ui/GameplayHudOverlaySupport.cpp:1163
+msgid ""
+"Co-op: when nobody of their own party does, the character also covers other players nearby, and takes the whole blow."
+msgstr ""
+
 #: game/ui/GameplayHudOverlaySupport.cpp:1172
 msgid "Normal: {effect}"
 msgstr ""
@@ -95944,6 +96055,14 @@ msgstr ""
 
 #: game/ui/GameplayHudOverlaySupport.cpp:2934
 msgid "New loot: what you leave here is trash"
+msgstr ""
+
+#: game/ui/GameplayHudOverlaySupport.cpp:2956
+msgid "Shared with all players; it stays in the host's world"
+msgstr ""
+
+#: game/ui/GameplayHudOverlaySupport.cpp:2957
+msgid "Shared with all players: closed, things can only be taken out"
 msgstr ""
 
 #: game/ui/GameplayHudOverlaySupport.cpp:2985 game/ui/GameplayPartyOverlayRenderer.cpp:11780
@@ -96876,6 +96995,10 @@ msgstr ""
 
 #: game/ui/GameplayPartyOverlayRenderer.cpp:10599
 msgid "Drop"
+msgstr ""
+
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10605
+msgid "Share loot"
 msgstr ""
 
 #: game/ui/GameplayPartyOverlayRenderer.cpp:10638

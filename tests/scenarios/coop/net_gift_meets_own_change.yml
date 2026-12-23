@@ -1,0 +1,43 @@
+id: coop.net_gift_meets_own_change
+title: "A resistance and a bonus the host's game gives while a guest's own change is under way are not lost"
+world: mm7
+mode: faithful
+tags: [coop]
+steps:
+  - new_game_flow:
+      start_map: 7out03.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Hal, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - coop_network: {delay_ms: 120, jitter_ms: 0}
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Gerd, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "gold add -1"}
+    game: guest
+  - advance_runtime: {seconds: 0.05}
+  - lua_event: {player: 1, source: 'AddValue(FireResistance, 10) AddValue(BaseLuck, 10) SetValue(MightBonus, 20)'}
+  - advance_runtime: {seconds: 2}
+  - lua_event: {player: 1, source: 'assert(IsAtLeast(FireResistance, 10) and not IsAtLeast(FireResistance, 11), "host copy: FireResistance is not 10")'}
+  - lua_event: {source: 'assert(IsAtLeast(FireResistance, 10) and not IsAtLeast(FireResistance, 11), "guest: FireResistance is not 10")'}
+    game: guest
+  - lua_event: {player: 1, source: 'assert(IsAtLeast(BaseLuck, 25) and not IsAtLeast(BaseLuck, 26), "host copy: BaseLuck is not 25")'}
+  - lua_event: {source: 'assert(IsAtLeast(BaseLuck, 25) and not IsAtLeast(BaseLuck, 26), "guest: BaseLuck is not 25")'}
+    game: guest
+  - lua_event: {player: 1, source: 'assert(IsAtLeast(MightBonus, 20) and not IsAtLeast(MightBonus, 21), "host copy: MightBonus is not 20")'}
+  - lua_event: {source: 'assert(IsAtLeast(MightBonus, 20) and not IsAtLeast(MightBonus, 21), "guest: MightBonus is not 20")'}
+    game: guest

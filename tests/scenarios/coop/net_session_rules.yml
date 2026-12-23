@@ -1,0 +1,49 @@
+id: coop.net_session_rules
+title: "a session shares skills, Cover and the pouch from the start, a game alone nothing; coop rule, for tests, is the host's"
+world: mm8
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      party: {gold: 200, food: 10, members: [{name: Host, class: Knight, level: 10, skills: [], equipment: {}}]}
+  # Alone nothing is shared, and there is nothing to turn off.
+  - console: {line: "coop rule", expect_contains: "skills off, cover off, pouch off"}
+  - console: {line: "coop rule cover off", expect_refusal: "no session is on"}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out01.odm
+      party: {gold: 200, food: 10, members: [{name: Guest, class: Knight, level: 10, skills: [], equipment: {}}]}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  # In the session everything is, in both games.
+  - console: {line: "coop rule", expect_contains: "skills on, cover on, pouch on"}
+  - console: {line: "coop rule", expect_contains: "skills on, cover on, pouch on"}
+    game: guest
+  - console: {line: "coop rule skills off", expect_contains: "skills off, cover on, pouch on"}
+  - console: {line: "coop rule pouch off", expect_contains: "skills off, cover on, pouch off"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop rule", expect_contains: "skills off, cover on, pouch off"}
+    game: guest
+  # A guest's own game refuses, and nothing changes.
+  - console: {line: "coop rule skills on", expect_refusal: "the host's to change"}
+    game: guest
+  # Nor does it start a session of its own inside the host's, with its own rules.
+  - console: {line: "coop on", expect_refusal: "the session is the host's"}
+    game: guest
+  - console: {line: "coop off", expect_refusal: "the session is the host's"}
+    game: guest
+  - console: {line: "coop rule", expect_contains: "skills off, cover on, pouch off"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop rule", expect_contains: "skills off, cover on, pouch off"}
+  - console: {line: "coop rule skills on", expect_contains: "skills on, cover on, pouch off"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop rule", expect_contains: "skills on, cover on, pouch off"}
+    game: guest
+  # Alone again, the guest's game has none.
+  - console: {line: "coop leave"}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - console: {line: "coop rule", expect_contains: "skills off, cover off, pouch off"}
+    game: guest

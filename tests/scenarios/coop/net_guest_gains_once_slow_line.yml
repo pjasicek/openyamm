@@ -29,7 +29,8 @@ steps:
       start_map: out02.odm
       ruleset: "maw:solo"
       party:
-        gold: 50000
+        # The map cleared below pays every player 1000 more (MAW's "Map Completed!").
+        gold: 49000
         food: 10
         members:
           - {name: B, class: Knight, level: 60, skills: [{name: Sword, level: 10, mastery: 3}], equipment: {}}

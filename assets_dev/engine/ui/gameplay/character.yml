@@ -1595,6 +1595,21 @@ elements:
         selected: obsidian_button_tab_selected
       notes: 'The last pouch slot (see CharacterInventoryPouch1). The tab buttons and the item search start after it; the
         gold and food were tightened to make room for four slots.'
+    - id: CharacterInventoryPouch5
+      anchor: top_left
+      offset_x: 608
+      offset_y: -22
+      width: 24
+      height: 20
+      z_index: 300
+      interactive: true
+      asset:
+        default: obsidian_button_tab_normal
+        highlighted: obsidian_button_tab_hover
+        pressed: obsidian_button_tab_pressed
+        selected: obsidian_button_tab_selected
+      notes: 'The players'' shared pouch (open chest), in a co-op session whose host allows it or while it still holds
+        things. It has the end of the row, apart from the party''s own pouches; the item search ends before it then.'
     - id: CharacterInventoryTab1
       anchor: top_left
       offset_x: 392

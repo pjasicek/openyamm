@@ -19,6 +19,7 @@
 #include "game/items/InventoryBags.h"
 #include "game/items/ItemGenerator.h"
 #include "game/maps/MapIdentity.h"
+#include "game/party/LentSkills.h"
 #include "game/party/WorldSpells.h"
 #include "game/rules/RandomStreams.h"
 #include "game/rules/maw/MawRulesFactory.h"
@@ -428,6 +429,44 @@ void GameSession::setCoopSession(bool coopSession)
 {
     m_coopSession = coopSession;
     setQuestPouchShared(coopSession);
+
+    setCoopRules(coopSession ? SessionCoopRules : CoopRules{});
+}
+
+void GameSession::setCoopRules(const CoopRules &rules)
+{
+    m_coopRules = rules;
+    // The loaded map's party may still have a campaign of its own (setQuestPouchShared).
+    bindLoadedPartyToCampaign();
+    Party *pLocalParty = partyOfPlayer(LocalPlayer);
+
+    for (CampaignState *pCampaign : {&m_campaign, pLocalParty != nullptr ? &pLocalParty->campaign() : &m_campaign,
+             m_partyState ? &m_partyState->campaign() : &m_campaign})
+    {
+        pCampaign->setSharedPouchOpen(rules.sharedPouch);
+    }
+
+    // At once, not with the auras: those stand still while the world does (a travel vote, or a shop left open when
+    // the session ends).
+    updateLentSkills();
+}
+
+void GameSession::noteSharedPouchUse(SharedPouchUse use)
+{
+    if (!m_guestPlayers.empty())
+    {
+        m_sharedPouchUses.push_back(std::move(use));
+    }
+}
+
+std::vector<GameSession::SharedPouchUse> GameSession::takeSharedPouchUses()
+{
+    return std::exchange(m_sharedPouchUses, {});
+}
+
+const CoopRules &GameSession::coopRules() const
+{
+    return m_coopRules;
 }
 
 void GameSession::bindLoadedPartyToCampaign()
@@ -473,12 +512,15 @@ void GameSession::setQuestPouchShared(bool shared)
 
     // Shared, the quest items go to the world's pouch and the alchemy pouch of the Party pouches setting into the
     // bags; ended, they come back out of them where the setting is on, else the quest items go back into the bags.
+    // What is no quest item in a session only (a horseshoe, Party::pouchFor) goes the other way each time.
+    pLocalParty->gatherPouchItems();
+    pLocalParty->sortPouchItems();
+
     if (shared)
     {
-        pLocalParty->gatherPouchItems();
+        pLocalParty->gatherLooseQuestItems();
+        pLocalParty->takeOwnItemsFromQuestPouch();
     }
-
-    pLocalParty->sortPouchItems();
 }
 
 void GameSession::setLootPouch(bool enabled)
@@ -611,6 +653,18 @@ bool GameSession::removeGuestPlayer(PlayerId player)
         if (EventRuntimeState *pEventRuntimeState = m_pActiveWorldRuntime->eventRuntimeState())
         {
             pEventRuntimeState->coopParties.clear();
+            pEventRuntimeState->coopNotices.clear();
+        }
+    }
+
+    // A quest item in the leaver's hand is the world's, and stays in it.
+    if (GuestPlayer *pGuest = guestPlayer(player))
+    {
+        const GameplayUiController::HeldInventoryItemState &held = pGuest->ui.heldInventoryItem();
+
+        if (held.active && pGuest->party.pouchFor(held.item) == ItemPouch::Quest)
+        {
+            pGuest->party.addToPouch(ItemPouch::Quest, held.item);
         }
     }
 
@@ -737,6 +791,39 @@ bool GameSession::playersInAidSight(PlayerId first, PlayerId second)
     return firstBody && secondBody
         && m_pActiveWorldRuntime->hasClearLineBetween({firstBody->x, firstBody->y, firstBody->footZ + eye},
             {secondBody->x, secondBody->y, secondBody->footZ + eye});
+}
+
+std::vector<PlayerId> GameSession::playersWhoMayCover(PlayerId struck)
+{
+    std::vector<PlayerId> players;
+
+    if (!m_coopRules.coverOthers)
+    {
+        return players;
+    }
+
+    const auto consider = [&](PlayerId player)
+    {
+        const Party *pParty = player != struck ? partyOfPlayer(player) : nullptr;
+
+        // The clear line last: it is a walk through the map for each blow, and most parties have nobody who covers.
+        if (pParty != nullptr && pParty->inTheFight() && pParty->rules().combat.mayCover(*pParty)
+            && playersInAidSight(player, struck))
+        {
+            players.push_back(player);
+        }
+    };
+    consider(LocalPlayer);
+
+    for (const std::unique_ptr<GuestPlayer> &pGuest : m_guestPlayers)
+    {
+        if (!pGuest->loadingMap)
+        {
+            consider(pGuest->id);
+        }
+    }
+
+    return players;
 }
 
 void GameSession::notePendingMoveProposer(PlayerId player)
@@ -1184,6 +1271,22 @@ void GameSession::updateGuestPlayers(IGameplayWorldRuntime &worldRuntime, float 
 
     if (EventRuntimeState *pEventRuntimeState = worldRuntime.eventRuntimeState())
     {
+        // What the others were told since the last frame (a shrine's gift, a cleared map).
+        for (const auto &[pParty, text] : std::exchange(pEventRuntimeState->coopNotices, {}))
+        {
+            const auto guest = std::find_if(m_guestPlayers.begin(), m_guestPlayers.end(),
+                [pParty](const std::unique_ptr<GuestPlayer> &pGuest) { return &pGuest->party == pParty; });
+
+            if (guest != m_guestPlayers.end())
+            {
+                (*guest)->outcome.statusTexts.emplace_back(text, 4.0f);
+            }
+            else if (pParty == worldRuntime.party())
+            {
+                pEventRuntimeState->statusMessages.push_back(text);
+            }
+        }
+
         pEventRuntimeState->coopParties.clear();
 
         if (!m_guestPlayers.empty())
@@ -1227,12 +1330,19 @@ void GameSession::bindPartyStateCampaign()
     const bool questPouchShared = m_campaign.questPouchShared();
     m_campaign = m_partyState->campaign();
     m_campaign.setQuestPouchShared(questPouchShared);
+    m_campaign.setSharedPouchOpen(m_coopRules.sharedPouch);
     m_partyState->bindCampaign(&m_campaign);
 
     if (questPouchShared)
     {
         m_partyState->gatherPouchItems();
         m_partyState->sortPouchItems();
+
+        // A guest's game loads the host's world: what lies in that pouch is not its player's to take.
+        if (m_coopRole != CoopRole::Guest)
+        {
+            m_partyState->takeOwnItemsFromQuestPouch();
+        }
     }
 }
 
@@ -1566,7 +1676,72 @@ void GameSession::updateLentAuras(float deltaSeconds)
     }
 
     setRulesPartyInPlay(LocalPlayer);
+    updateLentSkills();
     m_aurasLent = !m_guestPlayers.empty();
+}
+
+void GameSession::updateLentSkills()
+{
+    Party *pLocalParty = partyOfPlayer(LocalPlayer);
+
+    if (coopReplica())
+    {
+        // The host's message brings a guest's (CoopSession::guestHandleSessionRules).
+        if (pLocalParty != nullptr && !m_coopRules.sharedSkills)
+        {
+            pLocalParty->setLentSkills({});
+        }
+
+        return;
+    }
+
+    std::vector<std::pair<PlayerId, std::vector<LentSkill>>> lenders;
+
+    if (m_coopRules.sharedSkills)
+    {
+        if (pLocalParty != nullptr)
+        {
+            lenders.emplace_back(LocalPlayer, skillsToLend(*pLocalParty));
+        }
+
+        for (const std::unique_ptr<GuestPlayer> &pGuest : m_guestPlayers)
+        {
+            // A party whose game is loading the map is not in the map yet.
+            if (!pGuest->loadingMap)
+            {
+                lenders.emplace_back(pGuest->id, skillsToLend(pGuest->party));
+            }
+        }
+    }
+
+    // No distance counts: a player is alone in a shop.
+    const auto lentTo = [&lenders](PlayerId player, const Party &borrower)
+    {
+        std::vector<LentSkill> lent;
+
+        for (const auto &[lender, skills] : lenders)
+        {
+            for (size_t index = 0; lender != player && index < skills.size(); ++index)
+            {
+                addLentSkill(lent, skills[index], borrower);
+            }
+        }
+
+        std::sort(lent.begin(), lent.end(),
+            [](const LentSkill &left, const LentSkill &right) { return left.skill < right.skill; });
+        return lent;
+    };
+
+    if (pLocalParty != nullptr)
+    {
+        pLocalParty->setLentSkills(lentTo(LocalPlayer, *pLocalParty));
+    }
+
+    for (const std::unique_ptr<GuestPlayer> &pGuest : m_guestPlayers)
+    {
+        pGuest->lentSkills = lentTo(pGuest->id, pGuest->party);
+        pGuest->party.setLentSkills(pGuest->lentSkills);
+    }
 }
 
 void GameSession::setRulesPartyInPlay(PlayerId player)
@@ -2579,7 +2754,15 @@ void GameSession::updateGameplay(
                         return partyOfPlayer(player);
                     },
                     pWorldRuntime,
-                    &m_gameplayScreenRuntime);
+                    &m_gameplayScreenRuntime,
+                    {[this](PlayerId player) { return playersWhoMayCover(player); },
+                        [this](PlayerId player, const std::string &text)
+                        {
+                            if (GuestPlayer *pGuest = guestPlayer(player))
+                            {
+                                pGuest->outcome.statusTexts.emplace_back(text, 2.0f);
+                            }
+                        }});
                 setRulesPartyInPlay(LocalPlayer);
             }
         }
@@ -3802,6 +3985,7 @@ void GameSession::captureOutdoorRuntimeState(
     {
         // A kept state names no party: the list is the running map's (EventRuntimeState::coopParties).
         normalizedWorldSnapshot.eventRuntimeState->coopParties.clear();
+        normalizedWorldSnapshot.eventRuntimeState->coopNotices.clear();
         mergeNamedGlobalVarsFromRuntime(*normalizedWorldSnapshot.eventRuntimeState);
         applyNamedGlobalVarsToRuntime(*normalizedWorldSnapshot.eventRuntimeState);
     }
@@ -3833,6 +4017,7 @@ void GameSession::captureIndoorRuntimeState(
     if (normalizedSnapshot.eventRuntimeState)
     {
         normalizedSnapshot.eventRuntimeState->coopParties.clear();
+        normalizedSnapshot.eventRuntimeState->coopNotices.clear();
         mergeNamedGlobalVarsFromRuntime(*normalizedSnapshot.eventRuntimeState);
         applyNamedGlobalVarsToRuntime(*normalizedSnapshot.eventRuntimeState);
     }

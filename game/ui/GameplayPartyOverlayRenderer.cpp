@@ -10601,7 +10601,13 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
 #else
                 const std::string *pLabel = nullptr;
 #endif
-                GameplayUiSkin::renderButton(context, pLayout->id, width, height, false, true, pLabel);
+                // Nobody sorts the players' shared pouch: on its tab the button puts all new loot in.
+                const std::string shareLabel = Engine::tr("Share loot");
+                const bool share = pLabel == nullptr
+                    && GameplayHudOverlaySupport::inventoryPouchShown(context) == ItemPouch::Shared;
+                GameplayUiSkin::renderButton(context, pLayout->id, width, height, false,
+                    !share || (party.campaign().sharedPouchOpen() && !party.pouchItems(ItemPouch::Loot).empty()),
+                    share ? &shareLabel : pLabel);
             }
 
             continue;
@@ -10678,7 +10684,9 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
         {
             const size_t slot = size_t(normalizedLayoutId.back() - '1');
             const std::optional<ItemPouch> pouch =
-                slot < 4 ? GameplayHudOverlaySupport::pouchButtons(party)[slot] : std::nullopt;
+                slot < GameplayHudOverlaySupport::PouchButtonCount
+                    ? GameplayHudOverlaySupport::pouchButtons(party)[slot]
+                    : std::nullopt;
 
             if (!context.isAdventurersInnCharacterSourceActive() && pCharacter != nullptr && pouch)
             {

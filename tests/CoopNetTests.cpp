@@ -14,6 +14,7 @@
 #include "game/coop/CoopCodec.h"
 #include "game/gameplay/TravelRuntime.h"
 #include "game/maps/SaveSections.h"
+#include "tests/RegressionGameData.h"
 
 #include <algorithm>
 #include <array>
@@ -175,6 +176,75 @@ TEST_CASE("co-op net: the world's change to a guest's character goes on top of w
     CHECK(merged.food == 7);
 }
 
+TEST_CASE("co-op net: a shrine's gift in the host's game and the guest's own potion for good both count")
+{
+    Party::Snapshot base = oneCharacter(60, 0);
+    base.members[0].might = 15;
+    base.members[0].baseResistances.fire = 5;
+    base.members[0].temporaryEventBonuses.luck = 10;
+    Party::Snapshot host = base;
+    host.members[0].might = 25;
+    host.members[0].baseResistances.fire = 15;
+    host.members[0].baseResistances.magic = 10;
+    host.members[0].temporaryEventBonuses.might = 20;
+    host.members[0].armorClassModifier = 10;
+    Party::Snapshot put = base;
+    put.members[0].might = 65;
+    put.members[0].luck = base.members[0].luck + 5;
+    put.members[0].baseResistances.fire = 6;
+
+    const Character merged = mergeGuestCharacter(base, host, put).members[0];
+    CHECK(merged.might == 75);
+    CHECK(merged.luck == base.members[0].luck + 5);
+    CHECK(merged.baseResistances.fire == 16);
+    CHECK(merged.baseResistances.magic == 10);
+    CHECK(merged.temporaryEventBonuses.might == 20);
+    CHECK(merged.temporaryEventBonuses.luck == 10);
+    CHECK(merged.armorClassModifier == 10);
+
+    // Where the host changed no bonus, the guest's is kept.
+    put.members[0].temporaryEventBonuses.luck = 0;
+    CHECK(mergeGuestCharacter(base, base, put).members[0].temporaryEventBonuses.luck == 0);
+}
+
+TEST_CASE("co-op net: a member both games changed has the maximums of what it now is, and keeps the host's levels")
+{
+    PartySeed seed = {};
+    seed.members.resize(1);
+    seed.members[0].className = "Knight";
+    seed.members[0].level = 20;
+    seed.members[0].endurance = 15;
+    Party party = {};
+    party.seed(seed);
+    party.refreshMemberResources(0);
+    const Party::Snapshot base = party.snapshot();
+    const auto withEndurance = [&party, &base](int endurance)
+    {
+        party.applyMirror(base);
+        party.member(0)->endurance = endurance;
+        party.refreshMemberResources(0);
+        return party.snapshot();
+    };
+    Party::Snapshot host = withEndurance(115);
+    host.members[0].levelModifier = 30;
+    const Party::Snapshot put = withEndurance(115);
+    const int both = withEndurance(215).members[0].maxHealth;
+    REQUIRE(both > host.members[0].maxHealth);
+
+    party.applyMirror(mergeGuestCharacter(base, host, put));
+    refreshMergedResources(base, host, put, party);
+    CHECK(party.member(0)->endurance == 215);
+    CHECK(party.member(0)->maxHealth == both);
+    CHECK(party.member(0)->levelModifier == 30);
+
+    // Where one game alone changed the character, its maximums are as that game has them.
+    Party::Snapshot own = base;
+    own.members[0].maxHealth += 7;
+    party.applyMirror(mergeGuestCharacter(base, base, own));
+    refreshMergedResources(base, base, own, party);
+    CHECK(party.member(0)->maxHealth == own.members[0].maxHealth);
+}
+
 TEST_CASE("co-op net: what the host put into a guest's bags is kept; what only the guest moved is the guest's")
 {
     Party::Snapshot base = oneCharacter(60, 0);
@@ -201,6 +271,185 @@ TEST_CASE("co-op net: what the host put into a guest's bags is kept; what only t
         REQUIRE(merged.members[0].inventory.size() == 2);
         CHECK(merged.members[0].inventory[1].objectDescriptionId == 3);
     }
+}
+
+TEST_CASE("co-op net: a horseshoe used while the host changed the guest's things does not come back")
+{
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    const ItemTable &items = OpenYAMM::Tests::regressionGameData().itemTable;
+    constexpr uint32_t HorseshoeId = 1448;
+    constexpr uint32_t SwordId = 1;
+    const std::optional<InventoryItem> none;
+    const std::optional<InventoryItem> shoe = itemOf(HorseshoeId);
+    Party::Snapshot base = oneCharacter(50, 0);
+    base.members[0].inventory = {itemOf(HorseshoeId), itemOf(SwordId), itemOf(HorseshoeId)};
+    Party::Snapshot host = base;
+    // The host's world broke the sword, or gave something: all that is carried is the host's in the merge.
+    host.members[0].inventory[1].broken = true;
+    REQUIRE(hostChangedWhatIsCarried(base, host));
+    const auto settled = [&](const Party::Snapshot &from, const std::optional<InventoryItem> &fromHand,
+                             const Party::Snapshot &world, const Party::Snapshot &put,
+                             const std::optional<InventoryItem> &putHand, std::optional<InventoryItem> &hand)
+    {
+        Party::Snapshot merged = mergeGuestCharacter(from, world, put);
+        settleItemsUsedForGood(from, fromHand, world, fromHand, put, putHand, items, merged, hand);
+        return merged;
+    };
+    const auto shoes = [](const Party::Snapshot &party)
+    {
+        size_t count = 0;
+
+        for (const InventoryItem &item : party.members[0].inventory)
+        {
+            count += item.objectDescriptionId == HorseshoeId ? 1 : 0;
+        }
+
+        for (const auto &[bag, stored] : party.members[0].rulesetState.storedBags)
+        {
+            count += stored.size();
+        }
+
+        return count;
+    };
+
+    // Used out of the bags: one is gone, its points are there, and the broken sword stays.
+    Party::Snapshot put = base;
+    put.members[0].inventory.erase(put.members[0].inventory.begin());
+    put.members[0].skillPoints += 2;
+    std::optional<InventoryItem> hand;
+    Party::Snapshot merged = settled(base, none, host, put, none, hand);
+    CHECK(shoes(merged) == 1);
+    CHECK(merged.members[0].skillPoints == base.members[0].skillPoints + 2);
+    CHECK(merged.members[0].inventory.size() == 2);
+    CHECK(std::any_of(merged.members[0].inventory.begin(), merged.members[0].inventory.end(),
+        [](const InventoryItem &item) { return item.objectDescriptionId == SwordId && item.broken; }));
+    CHECK_FALSE(hand.has_value());
+
+    // Lifted into the hand: it is there, and not in the bags as well.
+    put = base;
+    put.members[0].inventory.erase(put.members[0].inventory.begin());
+    hand = shoe;
+    merged = settled(base, none, host, put, shoe, hand);
+    CHECK(shoes(merged) == 1);
+    CHECK(hand.has_value());
+
+    // Only moved to another bag: none is lost.
+    put = base;
+    put.members[0].inventory.erase(put.members[0].inventory.begin());
+    put.members[0].rulesetState.storedBags[1].push_back(itemOf(HorseshoeId));
+    hand.reset();
+    CHECK(shoes(settled(base, none, host, put, none, hand)) == 2);
+
+    // Used out of the hand, while the guest's game is told the host's hand still holds it.
+    Party::Snapshot handBase = base;
+    handBase.members[0].inventory.erase(handBase.members[0].inventory.begin());
+    Party::Snapshot handHost = handBase;
+    handHost.members[0].inventory[0].broken = true;
+    put = handBase;
+    put.members[0].skillPoints += 2;
+    hand = shoe;
+    merged = settled(handBase, shoe, handHost, put, none, hand);
+    CHECK_FALSE(hand.has_value());
+    CHECK(shoes(merged) == 1);
+
+    // Used out of the bags with another in the hand: the hand keeps its own.
+    put = handBase;
+    std::erase_if(put.members[0].inventory,
+        [](const InventoryItem &item) { return item.objectDescriptionId == HorseshoeId; });
+    hand = shoe;
+    merged = settled(handBase, shoe, handHost, put, shoe, hand);
+    CHECK(hand.has_value());
+    CHECK(shoes(merged) == 0);
+
+    // Put from the hand into the bags, which are the host's in the merge: still in the hand.
+    put = base;
+    hand.reset();
+    merged = settled(handBase, shoe, handHost, put, none, hand);
+    CHECK(shoes(merged) == 1);
+    CHECK(hand.has_value());
+
+    // One the host's world gave meanwhile stays.
+    Party::Snapshot given = host;
+    given.members[0].inventory.push_back(itemOf(HorseshoeId));
+    put = base;
+    std::erase_if(put.members[0].inventory,
+        [](const InventoryItem &item) { return item.objectDescriptionId == HorseshoeId; });
+    hand.reset();
+    CHECK(shoes(settled(base, none, given, put, none, hand)) == 1);
+
+    // Anything else follows the host's bags as it did.
+    put = base;
+    put.members[0].inventory.erase(put.members[0].inventory.begin() + 1);
+    CHECK(settled(base, none, host, put, none, hand).members[0].inventory == host.members[0].inventory);
+}
+
+TEST_CASE("co-op net: a timed enchantment that counts down on the host leaves the guest's bags its own")
+{
+    InventoryItem sword = itemOf(1);
+    sword.specialEnchantId = 10;
+    sword.temporaryBonusRemainingSeconds = 600.0f;
+    Party::Snapshot base = oneCharacter(50, 0);
+    base.members[0].inventory = {sword, itemOf(2)};
+    base.members[0].equipmentRuntime.bow.temporaryBonusRemainingSeconds = 300.0f;
+    Party::Snapshot host = base;
+    host.members[0].inventory[0].temporaryBonusRemainingSeconds = 590.0f;
+    host.members[0].equipmentRuntime.bow.temporaryBonusRemainingSeconds = 290.0f;
+    CHECK_FALSE(hostChangedWhatIsCarried(base, host));
+
+    // The guest moved the sword, gave the other thing away and got a third: so it stays, with the host's time left.
+    Party::Snapshot put = base;
+    put.members[0].inventory = {itemOf(3), sword};
+    put.members[0].inventory[1].gridX = 5;
+    Party::Snapshot merged = mergeGuestCharacter(base, host, put);
+    REQUIRE(merged.members[0].inventory.size() == 2);
+    CHECK(merged.members[0].inventory[0].objectDescriptionId == 3);
+    CHECK(merged.members[0].inventory[1].gridX == 5);
+    CHECK(merged.members[0].inventory[1].temporaryBonusRemainingSeconds == 590.0f);
+    CHECK(merged.members[0].equipmentRuntime.bow.temporaryBonusRemainingSeconds == 290.0f);
+
+    // One the guest's game has just begun keeps its own time.
+    put.members[0].inventory[0].temporaryBonusRemainingSeconds = 100.0f;
+    merged = mergeGuestCharacter(base, host, put);
+    CHECK(merged.members[0].inventory[0].temporaryBonusRemainingSeconds == 100.0f);
+
+    // Run out, renewed or begun on the host, or anything else beside the time: the host changed things.
+    Party::Snapshot other = host;
+    other.members[0].inventory[0].temporaryBonusRemainingSeconds = 0.0f;
+    other.members[0].inventory[0].specialEnchantId = 0;
+    CHECK(hostChangedWhatIsCarried(base, other));
+    other = host;
+    other.members[0].inventory[0].temporaryBonusRemainingSeconds = 900.0f;
+    CHECK(hostChangedWhatIsCarried(base, other));
+    other = host;
+    other.members[0].inventory[1].temporaryBonusRemainingSeconds = 60.0f;
+    CHECK(hostChangedWhatIsCarried(base, other));
+    other = host;
+    other.members[0].inventory[1].broken = true;
+    CHECK(hostChangedWhatIsCarried(base, other));
+}
+
+TEST_CASE("co-op net: an item that waits for room is there once when the host changed the guest's things")
+{
+    constexpr uint32_t KeyId = 620;
+    const std::optional<InventoryItem> none;
+    const std::optional<InventoryItem> key = itemOf(KeyId);
+    Party::Snapshot host = oneCharacter(50, 0);
+    host.waitingGivenItems = {itemOf(KeyId), itemOf(1)};
+
+    // The guest's game took it into its hand. Its own side goes back to the host's hand and bags: it waits again.
+    Party::Snapshot merged = oneCharacter(50, 0);
+    merged.waitingGivenItems = {itemOf(1)};
+    settleWaitingItems(host, none, none, merged);
+    CHECK(merged.waitingGivenItems == host.waitingGivenItems);
+
+    // The host's side keeps the guest's hand: it waits no more.
+    settleWaitingItems(host, none, key, merged);
+    REQUIRE(merged.waitingGivenItems.size() == 1);
+    CHECK(merged.waitingGivenItems[0].objectDescriptionId == 1);
+
+    // Another of its kind that was in the hand all along changes nothing.
+    settleWaitingItems(host, key, key, merged);
+    CHECK(merged.waitingGivenItems.size() == 2);
 }
 
 TEST_CASE("co-op net: what only the host's clock runs is the host's, unless the guest's game began it")
@@ -747,6 +996,96 @@ TEST_CASE("co-op net: Assassin combo points earned on both games add up once and
     vitals.members[0].comboHalves = 11;
     CHECK_FALSE(applyCharacterVitals(guest, vitals));
     CHECK(guest.members[0].rulesetState.runtime.comboPoints == 3.5);
+}
+
+TEST_CASE("co-op net: a guest's Retaliation stacks come from the host's covers and its own blow spends them")
+{
+    const auto runtime = [](Party::Snapshot &party) -> CharacterRulesRuntime &
+    {
+        return party.members[0].rulesetState.runtime;
+    };
+    Party::Snapshot base = oneCharacter(60, 500);
+    Party::Snapshot host = base;
+    runtime(host).retaliationStacks = 1;
+    runtime(host).retaliationSeconds = 10;
+    Party::Snapshot guest = base;
+
+    // The host's cover stores a stack; a change of the guest's under way does not lose it.
+    Party::Snapshot merged = mergeGuestCharacter(base, host, guest);
+    CHECK_EQ(runtime(merged).retaliationStacks, 1);
+    CHECK_EQ(runtime(merged).retaliationSeconds, 10.0f);
+
+    // The guest spends it while the host stores another: one is left.
+    base = merged;
+    host = merged;
+    runtime(host).retaliationStacks = 2;
+    guest = merged;
+    runtime(guest).retaliationStacks = 0;
+    runtime(guest).retaliationSeconds = 0;
+    CHECK_EQ(runtime(merged = mergeGuestCharacter(base, host, guest)).retaliationStacks, 1);
+
+    // Its seconds are the guest's to count, and spent stacks stay spent.
+    host = base;
+    runtime(guest).retaliationStacks = 1;
+    runtime(guest).retaliationSeconds = 6;
+    CHECK_EQ(runtime(merged = mergeGuestCharacter(base, host, guest)).retaliationSeconds, 6.0f);
+    runtime(guest).retaliationStacks = 0;
+    CHECK_EQ(runtime(merged = mergeGuestCharacter(base, host, guest)).retaliationStacks, 0);
+
+    // A cover that only renews a full stack leaves one, though the guest's had just run out.
+    runtime(base).retaliationSeconds = 2;
+    runtime(host).retaliationSeconds = 10;
+    merged = mergeGuestCharacter(base, host, guest);
+    CHECK_EQ(runtime(merged).retaliationStacks, 1);
+    CHECK_EQ(runtime(merged).retaliationSeconds, 10.0f);
+}
+
+TEST_CASE("co-op net: a guest's blow earns the Cover bonus and the host's roll uses it up")
+{
+    const Party::Snapshot without = oneCharacter(60, 500);
+    Party::Snapshot with = without;
+    with.members[0].rulesetState.runtime.coverBonus = true;
+    CHECK(mergeGuestCharacter(without, without, with).members[0].rulesetState.runtime.coverBonus);
+    CHECK_FALSE(mergeGuestCharacter(with, without, with).members[0].rulesetState.runtime.coverBonus);
+}
+
+TEST_CASE("co-op net: the Cover counters travel in one byte and in the vitals")
+{
+    Party::Snapshot party = oneCharacter(60, 500);
+    CharacterRulesRuntime &runtime = party.members[0].rulesetState.runtime;
+    CHECK_EQ(coverCounters(party.members[0]), 0);
+    runtime.retaliationStacks = 3;
+    runtime.retaliationSeconds = 7.25f;
+    runtime.coverBonus = true;
+    const CharacterVitals vitals = takeCharacterVitals(party);
+    Party::Snapshot other = oneCharacter(60, 500);
+    REQUIRE(applyCharacterVitals(other, vitals));
+    CHECK_EQ(other.members[0].rulesetState.runtime.retaliationStacks, 3);
+    CHECK_EQ(other.members[0].rulesetState.runtime.retaliationSeconds, 8.0f);
+    CHECK(other.members[0].rulesetState.runtime.coverBonus);
+    CHECK_FALSE((takeCharacterVitals(oneCharacter(60, 500)) == vitals));
+
+    // The stacks' seconds alone mean nothing, and a byte this game never writes is refused.
+    runtime.retaliationStacks = 0;
+    CHECK_EQ(coverCounters(party.members[0]), 4);
+    CHECK_FALSE(setCoverCounters(party.members[0], 11 << 3));
+
+    // A mirror takes what the message says and keeps the part of a second it is in.
+    PartySeed seed;
+    seed.members = other.members;
+    Party mirror;
+    mirror.seed(seed);
+    mirror.member(0)->rulesetState.runtime.retaliationStacks = 1;
+    mirror.member(0)->rulesetState.runtime.retaliationSeconds = 4.5f;
+    Party::Snapshot told = characterForWire(mirror.characterSnapshot());
+    CHECK_EQ(told.members[0].rulesetState.runtime.retaliationSeconds, 5.0f);
+    mirror.applyMirror(told);
+    CHECK_EQ(mirror.member(0)->rulesetState.runtime.retaliationSeconds, 4.5f);
+    told.members[0].rulesetState.runtime.retaliationStacks = 2;
+    told.members[0].rulesetState.runtime.retaliationSeconds = 10;
+    mirror.applyMirror(told);
+    CHECK_EQ(mirror.member(0)->rulesetState.runtime.retaliationStacks, 2);
+    CHECK_EQ(mirror.member(0)->rulesetState.runtime.retaliationSeconds, 10.0f);
 }
 
 TEST_CASE("co-op net: a character's vitals travel alone and go back into the same character")

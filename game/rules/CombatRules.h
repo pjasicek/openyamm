@@ -320,7 +320,8 @@ struct CharacterDamageHit
 // A monster's single-target attack about to land on a party member, before anyone covers it.
 struct MonsterAttackCover
 {
-    size_t targetIndex = 0;
+    // The member of the asked party it is aimed at; none when it is aimed at another player's party (co-op).
+    std::optional<size_t> targetIndex = 0;
     bool spell = false;
     CombatDamageType type = CombatDamageType::Physical;
     std::mt19937 *pRng = nullptr;
@@ -489,8 +490,16 @@ public:
     virtual float reviveRecoverySeconds(CharacterCondition worstCured) const;
     // The damage type of a party member's spell missile, from the spell table's (Standard keeps it).
     virtual CombatDamageType partySpellDamageType(uint32_t spellId, CombatDamageType tableType) const;
-    // Who takes a single-target monster attack instead of its target (MAW's Cover). Standard: nobody.
-    virtual std::optional<CoverOutcome> coverMonsterAttack(Party &party, const MonsterAttackCover &attack) const;
+    // Who takes a single-target monster attack instead of its target (MAW's Cover): the roll below, and what taking it
+    // brings.
+    std::optional<CoverOutcome> coverMonsterAttack(Party &party, const MonsterAttackCover &attack) const;
+    // The roll alone. In co-op several parties roll for one blow and only one of their members takes it. Standard:
+    // nobody covers.
+    virtual std::optional<CoverOutcome> rollCover(const Party &party, const MonsterAttackCover &attack) const;
+    // Whether anyone of the party could cover a blow now: co-op asks before it looks for a clear line. Standard: no.
+    virtual bool mayCover(const Party &party) const;
+    // What a member gains by taking a covered blow (MAW: legendary 23's healing, a Retaliation stack); Standard none.
+    virtual void coverTaken(Party &party, size_t memberIndex, std::mt19937 &rng) const;
     // The part of a hit that reaches the member's HP after the rules' own shields, which may spend the member's
     // spell points (MAW's Mana Shield). Standard: all of it.
     virtual int absorbCharacterDamage(Party &party, size_t memberIndex, int damage) const;
@@ -508,6 +517,8 @@ public:
     // A condition landed on a member (again or for the first time). Standard: nothing.
     virtual void characterConditionApplied(Party &party, size_t memberIndex, CharacterCondition condition) const;
     // Effects after monster damage lands. Boss powers use the attacker's actor id to find it in the world.
+    // pStruckParty: in co-op the party the blow was aimed at, when this party's member covered it. What moves a body
+    // moves that one's, where the boss struck; everything else is the member's who took the blow. Null: this party.
     virtual void applyMonsterHitEffects(
         Party &party,
         IGameplayWorldRuntime *pWorld,
@@ -515,7 +526,8 @@ public:
         const ActorRulesetFacts &attacker,
         uint32_t attackerActorId,
         int appliedDamage,
-        CombatDamageType type) const;
+        CombatDamageType type,
+        const Party *pStruckParty = nullptr) const;
     // The status line of a party member's hit (MAW: the spell named as the attacker, "(CRIT!)", an area spell's
     // total). Standard: none, the engine's own line.
     virtual std::optional<std::string> partyHitStatusText(const PartyHitStatus &status) const;

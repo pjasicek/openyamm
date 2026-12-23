@@ -1,0 +1,37 @@
+id: coop.net_shared_skills_host_stops
+title: "a host in a shop loses the guest's Merchant the moment it switches the sharing off or stops hosting, a travel vote or the open shop notwithstanding"
+world: mm7
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: 7out03.odm
+      party: {gold: 100000, food: 10, members: [{name: Host, class: Thief, level: 60, skills: [{name: Dagger, level: 4, mastery: 1}], equipment: {}}]}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out02.odm
+      party: {gold: 100000, food: 10, members: [{name: Guest, class: Thief, level: 60, skills: [{name: Dagger, level: 4, mastery: 1}], equipment: {}}]}
+    game: guest
+  - console: {line: "skill Merchant 10 grandmaster", expect_contains: "10"}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - lua_event: {source: "evt.EnterHouse(10)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Buy Standard"}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "local id, price = shop_slot(0) remember('price', price) log('lent: ' .. price)"}
+  # A vote holds the world, and with it what the parties lend each other by the clock.
+  - console: {line: "coop propose 7out02.odm"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop rule skills off", expect_contains: "skills off"}
+  - advance_runtime: {seconds: 0.2}
+  - play_lua: {source: "local id, price = shop_slot(0) assert(price > recall('price') * 1.5, 'rule off in a vote: ' .. price)"}
+  - console: {line: "coop rule skills on", expect_contains: "skills on"}
+  - advance_runtime: {seconds: 0.2}
+  - play_lua: {source: "local id, price = shop_slot(0) assert(price == tonumber(recall('price')), 'on again in a vote: ' .. price)"}
+  # The session over, the open shop stops the world of the game that is alone again.
+  - console: {line: "coop leave"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop rule", expect_contains: "session rules: skills off"}
+  - play_lua: {source: "local id, price = shop_slot(0) assert(price > recall('price') * 1.5, 'the session is over: ' .. price)"}

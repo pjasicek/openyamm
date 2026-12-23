@@ -1,5 +1,7 @@
 #include "game/coop/CoopCodec.h"
 
+#include "game/maps/SaveSections.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -17,6 +19,12 @@ constexpr size_t MaxDialogueTextLength = 8192;
 constexpr size_t MaxDialogueLabelLength = 1024;
 // A Lloyd's Beacon's picture of where it was set.
 constexpr size_t MaxPreviewBytes = 4u * 1024u * 1024u;
+// One item as a save writes it (SaveSections::encode), a crafted one with all its bonuses included.
+constexpr size_t MaxItemBytes = 16u * 1024u;
+// The rules of a session as one byte (Coop::Message::SessionRules).
+constexpr uint8_t SharedSkillsFlag = 1;
+constexpr uint8_t CoverOthersFlag = 2;
+constexpr uint8_t SharedPouchFlag = 4;
 
 void writeVec3(Engine::ByteWriter &writer, const bx::Vec3 &value)
 {
@@ -404,6 +412,119 @@ bool readFaceAttributes(Engine::ByteReader &reader, std::vector<ReplicaFaceAttri
     return reader.ok();
 }
 
+void writeSharedPouchRequest(Engine::ByteWriter &writer, const SharedPouch::Request &request)
+{
+    const size_t count = std::min(request.items.size(), SharedPouch::MaxRequestItems);
+    writer.u8(uint8_t(request.operation));
+    writer.u16(uint16_t(count));
+
+    for (size_t index = 0; index < count; ++index)
+    {
+        writer.block(SaveSections::encode(request.items[index]));
+    }
+}
+
+bool readSharedPouchRequest(Engine::ByteReader &reader, SharedPouch::Request &request)
+{
+    const uint8_t operation = reader.u8();
+    const size_t count = reader.u16();
+
+    if (operation >= SharedPouch::OperationCount || count > SharedPouch::MaxRequestItems)
+    {
+        reader.fail();
+        return false;
+    }
+
+    request.operation = SharedPouch::Operation(operation);
+    request.items.clear();
+
+    for (size_t index = 0; index < count && reader.ok(); ++index)
+    {
+        const std::vector<uint8_t> bytes = reader.block(MaxItemBytes);
+        InventoryItem item;
+
+        if (!reader.ok() || !SaveSections::decode(bytes, item))
+        {
+            reader.fail();
+            return false;
+        }
+
+        request.items.push_back(std::move(item));
+    }
+
+    return reader.ok();
+}
+
+void writeSessionRules(Engine::ByteWriter &writer, const CoopRules &rules, std::span<const LentSkill> skills)
+{
+    writer.u8(uint8_t((rules.sharedSkills ? SharedSkillsFlag : 0) | (rules.coverOthers ? CoverOthersFlag : 0)
+        | (rules.sharedPouch ? SharedPouchFlag : 0)));
+    writer.u8(uint8_t(std::min<size_t>(skills.size(), SharedSkillCount)));
+
+    for (size_t index = 0; index < skills.size() && index < SharedSkillCount; ++index)
+    {
+        const LentSkill &skill = skills[index];
+        writer.u8(uint8_t(skill.skill));
+        writer.u16(skill.level);
+        writer.u8(skill.mastery);
+        writer.i16(skill.bonus);
+
+        if (skill.skill == SharedSkill::Merchant)
+        {
+            writer.i32(skill.merchantBonus);
+            writer.i32(skill.glamourPower);
+            writer.u8(skill.glamourMastery);
+        }
+    }
+}
+
+bool readSessionRules(Engine::ByteReader &reader, CoopRules &rules, std::vector<LentSkill> &skills)
+{
+    const uint8_t flags = reader.u8();
+    const size_t count = reader.u8();
+    skills.clear();
+
+    if ((flags & ~(SharedSkillsFlag | CoverOthersFlag | SharedPouchFlag)) != 0 || count > SharedSkillCount)
+    {
+        reader.fail();
+        return false;
+    }
+
+    rules.sharedSkills = (flags & SharedSkillsFlag) != 0;
+    rules.coverOthers = (flags & CoverOthersFlag) != 0;
+    rules.sharedPouch = (flags & SharedPouchFlag) != 0;
+
+    for (size_t index = 0; index < count && reader.ok(); ++index)
+    {
+        LentSkill skill;
+        skill.skill = SharedSkill(reader.u8());
+        skill.level = reader.u16();
+        skill.mastery = reader.u8();
+        skill.bonus = reader.i16();
+
+        if (skill.skill == SharedSkill::Merchant)
+        {
+            skill.merchantBonus = reader.i32();
+            skill.glamourPower = reader.i32();
+            skill.glamourMastery = reader.u8();
+        }
+
+        const bool known = std::any_of(skills.begin(), skills.end(),
+            [&skill](const LentSkill &other) { return other.skill == skill.skill; });
+
+        if (uint8_t(skill.skill) >= SharedSkillCount || known || skill.mastery > uint8_t(SkillMastery::Grandmaster)
+            || skill.glamourMastery > uint8_t(SkillMastery::Grandmaster))
+        {
+            reader.fail();
+            return false;
+        }
+
+        skills.push_back(skill);
+    }
+
+    return reader.ok();
+}
+
 void writeWorldHit(Engine::ByteWriter &writer, const GameplayWorldHit &hit)
 {
     writer.boolean(hit.hasHit);
@@ -606,6 +727,7 @@ void writeSpellCastRequest(
     writer.u8(uint8_t(request.skillMasteryOverride));
     writer.boolean(request.bypassRequiredMastery);
     writer.boolean(request.fromScroll);
+    writer.u32(request.scrollItemId);
     writer.boolean(request.spendMana);
     writer.boolean(request.applyRecovery);
     writer.boolean(request.hasViewTransform);
@@ -700,6 +822,7 @@ PartySpellCastRequest readSpellCastRequest(Engine::ByteReader &reader, std::opti
     request.skillMasteryOverride = readEnum(reader, SkillMastery::Grandmaster);
     request.bypassRequiredMastery = reader.boolean();
     request.fromScroll = reader.boolean();
+    request.scrollItemId = reader.u32();
     request.spendMana = reader.boolean();
     request.applyRecovery = reader.boolean();
     request.hasViewTransform = reader.boolean();

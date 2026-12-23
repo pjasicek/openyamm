@@ -21,6 +21,7 @@
 #include "game/party/SpellCooldowns.h"
 #include "game/party/SummonerPets.h"
 #include "game/party/SpeechIds.h"
+#include "game/rules/CoopRules.h"
 #include "game/tables/ClassSkillTable.h"
 #include "game/tables/MonsterShields.h"
 #include "game/tables/PortraitEnums.h"
@@ -1027,7 +1028,8 @@ public:
     // Whether the party has this pouch: all of them under a ruleset with pouches (MAW); the alchemy and quest pouches
     // under one without, while the Gameplay setting Party pouches is on (partyPouches); and the quest pouch alone in
     // a world shared with other players, where quest items are the world's under any ruleset
-    // (CampaignState::questPouchShared). A pouch that still holds something is there too, so nothing in it is out of
+    // (CampaignState::questPouchShared). The players' shared pouch while a session's rules open it
+    // (CampaignState::sharedPouchOpen). A pouch that still holds something is there too, so nothing in it is out of
     // reach.
     bool hasPouch(ItemPouch pouch) const;
     bool hasPouches() const;
@@ -1043,7 +1045,10 @@ public:
     // ruleset. Under a ruleset with pouches the loot pouch is there either way; under one without, while the setting is
     // on or it holds something (hasPouch). The setting moves nothing.
     void setLootPouch(bool enabled);
+    bool lootPouch() const { return m_lootPouch; }
     bool lootGoesToPouch(const InventoryItem &item) const;
+    // Whether tryGrantLootItem would find room for the item now.
+    bool canGrantLootItem(const InventoryItem &item) const;
     // An item picked up or looted: into the loot pouch when lootGoesToPouch, else as tryGrantInventoryItem. The pouch
     // it went to, if any, is in pPouch.
     bool tryGrantLootItem(const InventoryItem &item, size_t *pRecipientMemberIndex, std::optional<ItemPouch> *pPouch);
@@ -1052,9 +1057,15 @@ public:
     // hasPouch), then the items of the pouches it keeps come out of the bags (gatherPouchItems). Returns how many
     // moved. A ruleset with pouches is left alone.
     size_t sortPouchItems();
-    // Takes the quest items out of the members' bags for good: a character that comes into another world brings
-    // none of its own world's along (they stayed there). Returns how many went.
+    // Takes the quest items out of the members' bags, the new loot and what waits for room for good: a character that
+    // comes into another world brings none of its own world's along (they stayed there). Returns how many went.
     size_t dropQuestItemsFromBags();
+    // Moves the quest items that lie among the new loot or wait for room into the world's quest pouch, as far as there
+    // is room: gatherPouchItems leaves both alone. In a co-op session only. Returns how many.
+    size_t gatherLooseQuestItems();
+    // Moves what is a character's own in a co-op session (a horseshoe, pouchFor) out of the quest pouch, which every
+    // player shares from now on, into this party's bags, as far as there is room. Returns how many.
+    size_t takeOwnItemsFromQuestPouch();
     // A pouch's items, each at its cell of the pouch's grid (InventoryBags::PouchColumns). While a member has the
     // pouch open for an operation (InventoryBags::withBagOpen) they are that member's inventory.
     const std::vector<InventoryItem> &pouchItems(ItemPouch pouch) const;
@@ -1242,6 +1253,18 @@ public:
         bool requireCanAct = true) const;
     const Character *bestPartyWideUtilitySkillMember(std::string_view skillName, bool requireCanAct = true) const;
     int bestPartyWideUtilitySkillValue(std::string_view skillName, bool requireCanAct = true) const;
+    // The skills other players' parties lend this one in a co-op session (CoopRules::sharedSkills, LentSkills.h).
+    // GameSession sets them on the host, the host's message in a guest's game; no snapshot or save has them.
+    void setLentSkills(const std::vector<LentSkill> &skills);
+    const std::vector<LentSkill> &lentSkills() const;
+    // The holder of the skill another party lends, null when none does.
+    const Character *lentSkillMember(SharedSkill skill) const;
+    // The best member at the skill who can act, or the lent holder where he is better. With nothing lent it is
+    // bestPartyWideUtilitySkillMember, which stays the party's own for all that is not shared (chests, crafting,
+    // scripts).
+    const Character *bestSharedSkillMember(SharedSkill skill) const;
+    // How good a character is at the skill by this party's rules; 0 without it.
+    int sharedSkillScore(SharedSkill skill, const Character &member) const;
     bool canIdentifyItem(const ItemDefinition &itemDefinition) const;
     bool canRepairItem(const ItemDefinition &itemDefinition) const;
     bool tryIdentifyMemberInventoryItem(
@@ -1557,6 +1580,9 @@ private:
     PartyRulesetState m_rulesetState;
     bool m_mirror = false;
     bool m_watchingCinematic = false;
+    // Each lent skill and, at the same place, its holder.
+    std::vector<LentSkill> m_lentSkills;
+    std::vector<Character> m_lentSkillHolders;
     // The snapshot's fields that are the party's own, as they are: what restoreSnapshot and applyMirror share.
     void assignSnapshotFields(const Snapshot &snapshot);
     // Where each pouch's items are kept, in ItemPouch order.

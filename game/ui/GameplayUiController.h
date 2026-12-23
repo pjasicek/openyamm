@@ -320,6 +320,8 @@ public:
         // Read on releasing the right button over a portrait (Modern controls): open until the next click, which only
         // closes it.
         bool staysUntilClick = false;
+        // The click that opened it is still held: letting go of that one does not close it.
+        bool openingClickHeld = false;
         bool closeClickStarted = false;
         std::string title;
         std::string body;
@@ -767,6 +769,9 @@ public:
         // the pick.
         bool sellTrashPicking = false;
         std::vector<BagItemRef> sellTrashItems;
+        // The picked items of the players' shared pouch as they were picked: another player may have put something
+        // else in the place since.
+        std::vector<InventoryItem> sellTrashShared;
     };
 
     struct HouseShopOverlayState
@@ -840,6 +845,8 @@ public:
         bool applyRecovery = true;
         bool bypassRequiredMastery = false;
         bool bypassGameplayCasterValidation = false;
+        // PartySpellCastRequest::scrollItemId
+        uint32_t scrollItemId = 0;
         bool lloydRecallMode = false;
         // The Town Portal map shown (a `town_portal_switch.txt` group); empty: the current map's continent.
         std::string townPortalContinent;

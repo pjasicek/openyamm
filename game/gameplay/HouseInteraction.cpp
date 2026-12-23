@@ -502,7 +502,7 @@ const Character *partyMerchantMember(const Party *pParty)
         return pRulesMerchant;
     }
 
-    const Character *pMerchant = pParty != nullptr ? pParty->bestPartyWideUtilitySkillMember("Merchant") : nullptr;
+    const Character *pMerchant = pParty != nullptr ? pParty->bestSharedSkillMember(SharedSkill::Merchant) : nullptr;
     return pMerchant != nullptr ? pMerchant : selectedMember(pParty);
 }
 

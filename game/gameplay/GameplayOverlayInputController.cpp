@@ -6,6 +6,7 @@
 #include "engine/Utf8Text.h"
 #include "game/debug/GameplayDebugTrace.h"
 #include "game/gameplay/GameplayInputFrame.h"
+#include "game/gameplay/GameplayItemService.h"
 #include "game/gameplay/GameplayPartyOverlayInputController.h"
 #include "game/gameplay/GameplaySaveLoadUiSupport.h"
 #include "game/gameplay/GameplayWorldItemPolicy.h"
@@ -93,19 +94,32 @@ bool handleSellTrashClick(GameplayScreenRuntime &view, const HouseEntry &houseEn
     };
 
     // Sell trash starts the pick; the same button is Cancel while picking. On the loot pouch's tab all of it is
-    // trash: the pick is everything there the shop buys.
+    // trash: the pick is everything there the shop buys. On the shared pouch's tab it is what would be trash in the bags.
     if (pointerOnLayoutElement(view, "DialogueShopSellTrashButton", screenWidth, screenHeight, mouseX, mouseY))
     {
-        const bool lootTab = GameplayHudOverlaySupport::nestedPouchShown(view) == ItemPouch::Loot;
+        const std::optional<ItemPouch> tab = GameplayHudOverlaySupport::nestedPouchShown(view);
+        const bool lootTab = tab == ItemPouch::Loot || tab == ItemPouch::Shared;
         overlay.sellTrashPicking = !overlay.sellTrashPicking;
         overlay.sellTrashItems = !overlay.sellTrashPicking ? std::vector<BagItemRef>()
-            : lootTab ? HouseServiceRuntime::findLootPouchTrash(*pParty, *view.itemTable(), houseEntry)
+            : lootTab ? HouseServiceRuntime::findLootPouchTrash(*pParty, *view.itemTable(), houseEntry, *tab)
                       : HouseServiceRuntime::findSellTrash(*pParty, *view.itemTable(), houseEntry);
+        overlay.sellTrashShared.clear();
+
+        for (const BagItemRef &ref : overlay.sellTrashItems)
+        {
+            const InventoryItem *pPicked =
+                ref.bag == InventoryBags::SharedPouchBag ? HouseServiceRuntime::sellTrashItem(*pParty, ref) : nullptr;
+
+            if (pPicked != nullptr)
+            {
+                overlay.sellTrashShared.push_back(*pPicked);
+            }
+        }
 
         if (overlay.sellTrashPicking && overlay.sellTrashItems.empty())
         {
-            view.setStatusBarEvent(lootTab ? Engine::tr("This shop buys nothing of the new loot.")
-                                           : Engine::tr("Nothing here counts as trash; click items to add them."));
+            view.setStatusBarEvent(tab == ItemPouch::Loot ? Engine::tr("This shop buys nothing of the new loot.")
+                                               : Engine::tr("Nothing here counts as trash; click items to add them."));
         }
 
         return true;
@@ -124,6 +138,10 @@ bool handleSellTrashClick(GameplayScreenRuntime &view, const HouseEntry &houseEn
             return true;
         }
 
+        // The shared pouch is sold from in the game that runs the world, and its gold is every player's.
+        std::erase_if(overlay.sellTrashItems,
+            [](const BagItemRef &ref) { return ref.bag == InventoryBags::SharedPouchBag; });
+
         std::string statusText;
         const size_t sold = HouseServiceRuntime::trySellTrash(*pParty, *view.itemTable(),
             *view.standardItemEnchantTable(), *view.specialItemEnchantTable(), houseEntry, overlay.sellTrashItems,
@@ -136,6 +154,15 @@ bool handleSellTrashClick(GameplayScreenRuntime &view, const HouseEntry &houseEn
             view.markHouseShopTransactionPerformed(houseEntry.id);
             view.playSpeechReaction(pParty->activeMemberIndex(), SpeechId::ItemSold, true);
             view.setStatusBarEvent(statusText);
+        }
+
+        // After the player's own things: a guest's change of its character from before the host's answer to a command
+        // counts, one made while the answer is on its way does not.
+        if (!overlay.sellTrashShared.empty())
+        {
+            view.playerCommands().sharedPouch(
+                LocalPlayer, {SharedPouch::Operation::Sell, std::move(overlay.sellTrashShared)});
+            overlay.sellTrashShared.clear();
         }
 
         return true;
@@ -158,10 +185,21 @@ bool handleSellTrashClick(GameplayScreenRuntime &view, const HouseEntry &houseEn
     if (picked != overlay.sellTrashItems.end())
     {
         overlay.sellTrashItems.erase(picked);
+
+        if (ref.bag == InventoryBags::SharedPouchBag)
+        {
+            std::erase_if(overlay.sellTrashShared,
+                [&ref](const InventoryItem &item) { return item.gridX == ref.gridX && item.gridY == ref.gridY; });
+        }
     }
     else if (HouseServiceRuntime::canSellTrashItem(*pParty, *view.itemTable(), houseEntry, *pItem))
     {
         overlay.sellTrashItems.push_back(ref);
+
+        if (ref.bag == InventoryBags::SharedPouchBag)
+        {
+            overlay.sellTrashShared.push_back(*pItem);
+        }
     }
     else
     {
@@ -4258,14 +4296,42 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
             GameplayHudOverlaySupport::nestedInventoryCellAt(view, screenWidth, screenHeight, dialogMouseX,
                 dialogMouseY);
 
-        const bool clickStarted =
-            isLeftMousePressed && !view.interactionState().inventoryNestedOverlayItemClickLatch;
+        // Until the host has answered about the shared pouch the shop does nothing for a guest: a sale in this moment
+        // would be told and then undone.
+        const IPlayerCommandRemote *pRemote = view.playerCommands().remote();
+        const bool clickStarted = isLeftMousePressed && !view.interactionState().inventoryNestedOverlayItemClickLatch
+            && (pRemote == nullptr || !pRemote->sharedPouchWaits());
 
         if (clickStarted
             && view.inventoryNestedOverlay().mode == GameplayUiController::InventoryNestedOverlayMode::ShopSell
             && handleSellTrashClick(view, *pDialogueHouseEntry, cell, screenWidth, screenHeight, dialogMouseX,
                 dialogMouseY))
         {
+            view.interactionState().inventoryNestedOverlayItemClickLatch = true;
+        }
+        else if (cell && clickStarted && cell->bag == InventoryBags::SharedPouchBag)
+        {
+            // The shared pouch is sold from in the game that runs the world; a shop's other services are for what a
+            // player carries.
+            const InventoryItem *pItem = InventoryBags::itemInBagAt(
+                *view.party(), view.party()->activeMemberIndex(), cell->bag, cell->gridX, cell->gridY);
+
+            if (pItem != nullptr
+                && view.inventoryNestedOverlay().mode != GameplayUiController::InventoryNestedOverlayMode::ShopSell)
+            {
+                view.setStatusBarEvent(Engine::tr("Take it from the shared pouch into your bags first"));
+            }
+            else if (pItem != nullptr
+                && !HouseServiceRuntime::canSellTrashItem(
+                    *view.party(), *view.itemTable(), *pDialogueHouseEntry, *pItem))
+            {
+                view.setStatusBarEvent(Engine::tr("That item cannot be sold here."));
+            }
+            else if (pItem != nullptr)
+            {
+                view.playerCommands().sharedPouch(LocalPlayer, {SharedPouch::Operation::Sell, {*pItem}});
+            }
+
             view.interactionState().inventoryNestedOverlayItemClickLatch = true;
         }
         else if (cell && clickStarted)
@@ -4936,6 +5002,12 @@ void GameplayOverlayInputController::handleLootOverlayInput(
         return;
     }
 
+    // A letter opened by a click in the look-only pouch beside the chest: the next click closes it and takes nothing.
+    if (view.itemService().keepScrollUntilClick(input.leftMouseButton.held || input.rightMouseButton.held))
+    {
+        return;
+    }
+
     const GameplayChestViewState *pChestView =
         view.worldRuntime() != nullptr ? view.worldRuntime()->activeChestView() : nullptr;
     const GameplayCorpseViewState *pCorpseView =
@@ -5046,7 +5118,11 @@ void GameplayOverlayInputController::handleLootOverlayInput(
                     ? InventoryBags::itemInBagAt(party, memberIndex, cell->bag, cell->gridX, cell->gridY)
                     : nullptr;
 
-                if (cell && view.heldInventoryItem().active)
+                if (cell && cell->bag == InventoryBags::SharedPouchBag)
+                {
+                    GameplayPartyOverlayInputController::clickSharedPouch(view, pItem);
+                }
+                else if (cell && view.heldInventoryItem().active)
                 {
                     std::optional<InventoryItem> replacedItem;
 
@@ -5080,8 +5156,11 @@ void GameplayOverlayInputController::handleLootOverlayInput(
                     }
                     else if (const std::optional<std::string> refusal = InventoryBags::lookOnlyText(party, cell->bag))
                     {
-                        // A pouch this game only shows says why its item stays.
-                        view.setStatusBarEvent(*refusal);
+                        // A pouch this game only shows says why its item stays; a letter opens to read there.
+                        if (!view.itemService().readLetterInPlace(view, memberIndex, *pItem))
+                        {
+                            view.setStatusBarEvent(*refusal);
+                        }
                     }
                 }
 

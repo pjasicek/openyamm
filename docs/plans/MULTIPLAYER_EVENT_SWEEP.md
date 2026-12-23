@@ -517,6 +517,8 @@ the code does; "inferred" is what follows for the players.
 
 ### H4. Requests that land in the host's game instead of the acting player's
 
+**Partly closed 2026-12-23:** the Dimension Door and the Town Portal window open for the player who asked (CO-251).
+
 - **A launch pad and a push throw the host.** Read: `specialJump` and `dashParty` call the host's own party runtime
   with no test for an acting player (`OutdoorWorldRuntime.cpp:23331`, `7876`; `IndoorWorldRuntime.cpp:16215`,
   `15446`), while a jump from a spell does test it (`requestPartyJump`, `OutdoorWorldRuntime.cpp:23320`). Examples:
@@ -558,6 +560,9 @@ the code does; "inferred" is what follows for the players.
   warns; a move inside the map from a hook or timer moves every player it was meant for.
 
 ### H6. A one-time gift for "the party" reaches the acting player only
+
+**Closed 2026-12-23 for permanent attributes, resistances and skill points** (CO-250: MM6-MM8 and Xeen by the mark the event sets, MM9's
+wells and cauldrons by `evt.ShareGift`). Open: promotions, food, the arena, Hesper's relay.
 
 - **Read:** only experience, gold and an added award are passed to the other players. Permanent attributes and
   resistances (`EventRuntime.cpp:3997`), skill points (`:4172`), food (`:3720`), a class (`:3022`,
@@ -748,9 +753,9 @@ Each would be a row of the open items; none is started.
    command. Removes H3.
 5. **Route a body's requests to the acting body.** `specialJump`, `dashParty` and the flight test follow the acting
    player as a same-map move already does (`takeActingBodyOrder`). Removes the jump half of H4.
-6. **Make `pendingDimensionDoorOverlay` a per-player request,** with the other fields of
+6. Done 2026-12-23 (CO-251): **make `pendingDimensionDoorOverlay` a per-player request,** with the other fields of
    `swapTransientEventRuntimeState`. One line and a message to the guest's game.
-7. **One rule for what an event gives.** Either pass skill points, food, permanent attributes under
+7. Done 2026-12-23 for attributes, resistances and skill points (CO-250): **one rule for what an event gives.** Either pass skill points, food, permanent attributes under
    `ForPlayer(All)` and a class change to every player as experience is, or say in the architecture that they are
    the acting player's. Today the code and the plan differ on promotions. Removes H6 and, with a "once per
    character" bit kept per player, H11.

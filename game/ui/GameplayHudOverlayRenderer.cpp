@@ -210,7 +210,7 @@ void renderPartyBagButtons(GameplayScreenRuntime &view, int width, int height)
     // its tab shows.
     if (pParty != nullptr && view.inventoryNestedOverlay().active)
     {
-        const std::array<std::optional<ItemPouch>, 4> slots = GameplayHudOverlaySupport::pouchButtons(*pParty);
+        const auto slots = GameplayHudOverlaySupport::pouchButtons(*pParty);
 
         for (size_t slot = 0; slot < slots.size(); ++slot)
         {

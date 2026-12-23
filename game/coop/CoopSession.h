@@ -90,14 +90,27 @@ public:
     // has it now, into the game's Autosave file, so that what the character gained outlives this game closing.
     // False with the reason when there is nothing to write or it cannot be written.
     bool writeGuestOwnGame(std::string &error);
+    // A guest's character as its own game or its file gets it: with what the player holds in the hand, which is no
+    // part of a party and was lost with the session, among the items that wait for a place (Party::waitingGivenItems).
+    // What a request to the shared pouch gives away is left out until the host has answered: the host may have it
+    // already, and an item is rather lost with a line that dies than in both games.
+    Party::Snapshot guestCharacterGoingHome(const Party &party) const;
+    // The same of the character as this game knows it now: the mirror of the host's while its map is loaded, else, once
+    // a map of the session was, the one it had when that map went. None before.
+    std::optional<Party::Snapshot> guestCharacterToKeep() const;
     // A guest asks the host for its whole world, to keep as a save of its own named `name` (saves/<name>.oysav): the
     // host's quests and maps as they are now, with this guest's character in the party. The old game of this guest
     // is not touched. The save is written when the host's answer arrives; a save of that name is kept unless
     // `replace` says otherwise. False with the reason when it cannot ask.
     bool keepWorldCopy(const std::string &name, bool replace, std::string &error);
     // Ends hosting, or leaves the host: a guest's game goes back to the game it had before it joined, with its
-    // character as the session left it.
+    // character as the session left it. A guest whose request to the shared pouch the host has not answered yet stays
+    // for the answer, LeaveAnswerWaitSeconds at most: only then do both games agree who has the item.
     void leave();
+    // A guest's leave before this game does something else at once (a load, a new game): waits for that answer here.
+    void leaveAtOnce();
+    // For testing (the console's `coop refuse_map`): the next map the host sends does not load in this guest's game.
+    void refuseNextMap();
 
     // How a guest's game reached its host, for joining it again.
     struct JoinRoute
@@ -164,6 +177,8 @@ public:
     void houseBankAmount(uint32_t amount) override;
     void stepOutToTravel(const EventRuntimeState::PendingMapMove &move) override;
     void stepOutOfSession() override;
+    void sharedPouch(const SharedPouch::Request &request) override;
+    bool sharedPouchWaits() const override;
     // A host's game: tells the guests that the agreed travel begins, before the map load holds this game.
     void hostTravelDeparting();
     // Whether a host is ending its session: the guests are being sent its world, and it closes when they have it.
@@ -347,6 +362,9 @@ private:
         // Counts what the host did for the peer's player on its command (a cast, an event, a purchase): a change the
         // peer's game made before it knew of that is dropped.
         uint32_t commandEpoch = 0;
+        // The last command of the peer's game that came here, whatever became of it: the character's whole state
+        // says so, for a game that waits to know (CoopSession::PendingPouchRequest).
+        uint32_t handledCommandSerial = 0;
         // How long nothing came from the peer, and how long since the host's player was last told so.
         float silentSeconds = 0.0f;
         float silenceToldSeconds = 0.0f;
@@ -372,6 +390,8 @@ private:
         // The lent auras its game was last told, and the map it was told them on (its game's rules start anew
         // with each map it loads).
         std::optional<std::pair<uint16_t, std::vector<LentAura>>> sentLentAuras;
+        // The session's rules and the lent skills its game was last told, and the map it was told them on.
+        std::optional<std::pair<uint16_t, std::vector<uint8_t>>> sentSessionRules;
         // What changed on the map while the peer's game was loading it, in order, for when it is ready.
         std::vector<std::vector<uint8_t>> waitingMapMessages;
         size_t waitingMapBytes = 0;
@@ -462,6 +482,22 @@ private:
     void hostSendCampaign();
     void hostHandleCharacterPut(HostPeer &peer, Engine::ByteReader &reader);
     void hostHandleCommand(HostPeer &peer, Engine::ByteReader &reader);
+    // Where an item the host gave a guest's party lies: with a member (in the bags, or the pouch that takes its kind)
+    // or, the bags full, in the player's hand.
+    struct GivenItem
+    {
+        size_t memberIndex = 0;
+        bool inHand = false;
+    };
+    // Gives an item the world has let go of, or is about to, to the peer's party, in the host's copy of it: the one
+    // way for that, so that the item is never only in a message (a guest that did something else within the same
+    // round trip lost it, or had it twice). The peer's next state, owed from here on, brings it; a change of its
+    // character the guest's game sent before it knew is dropped (commandEpoch). None, and nothing changed, when the
+    // bags are full and the hand is taken. newLoot: into the loot pouch rather than the bags (a find, where the
+    // player's setting says so).
+    std::optional<GivenItem> hostGiveItem(HostPeer &peer, const InventoryItem &item, bool newLoot);
+    // Whether hostGiveItem would find a place, for a caller that must take the item out of somewhere first.
+    bool hostCanGiveItem(const HostPeer &peer, const InventoryItem &item, bool newLoot);
     // What the host did for the peer's player that its game has to show, and where the host put its party.
     void hostSendOutcome(HostPeer &peer, const PartySpellCastResult *pSpellHud = nullptr);
     void hostSendMoveOrders();
@@ -475,6 +511,11 @@ private:
     // What the ruleset remembers of the game (MAW's banked levels, cleared maps, pity counters), when it changed.
     void hostSendRulesState();
     void hostSendLentAuras();
+    void hostSendSessionRules();
+    // Tells every player, in the chat, what one took out of the shared pouch and what one sold from it. What a player
+    // takes in one go is one line, said once it has taken nothing for a moment.
+    void hostTellSharedPouchUses(float deltaSeconds);
+    void hostSay(PlayerId player, const std::string &text);
     // whole: every player's record made anew (ten times a second, and when the players changed); else only where
     // each stands and what it does, which is what changes between.
     void hostRefreshOtherPlayers(bool whole);
@@ -522,6 +563,7 @@ private:
     void guestHandleTravelProposal(Engine::ByteReader &reader);
     void guestHandleRulesState(Engine::ByteReader &reader);
     void guestHandleLentAuras(Engine::ByteReader &reader);
+    void guestHandleSessionRules(Engine::ByteReader &reader);
     // What this game's player took out of the open chest or corpse or put in, or closed, since the host last knew.
     void guestSendLootChanges(std::vector<uint8_t> chest, std::vector<uint8_t> corpse);
     std::vector<uint8_t> guestChestBytes() const;
@@ -567,6 +609,8 @@ private:
     void guestSendPosition();
     // Back to the game this one had before it joined.
     void guestReturnToOwnGame(const std::string &notice);
+    // Leaves or steps out once nothing of the shared pouch is under way any more, or the wait is over.
+    void guestFinishLeaving(float deltaSeconds);
 
     GameApplication &m_application;
     GameSession &m_session;
@@ -722,6 +766,37 @@ private:
     std::optional<CharacterFile> m_guestCharacterFile;
     std::filesystem::path m_guestCharacterPath;
     float m_guestCharacterWriteSeconds = 0.0f;
+    // A request to the shared pouch that the host has not answered: its command's serial, and what it gives away. It is
+    // answered when this game has taken a state of the character from after the command. The last command serial any
+    // state named, also one this game could not take, tells a host that stops from having done it or not.
+    struct PendingPouchRequest
+    {
+        uint32_t commandSerial = 0;
+        std::vector<InventoryItem> given;
+    };
+    std::optional<PendingPouchRequest> m_guestPouchRequest;
+    uint32_t m_guestHeardCommandSerial = 0;
+    // The host said it ends the game: it does no command that came after its last state of the character.
+    bool m_guestHostStopped = false;
+    // Leaving, as soon as the host has answered that request or this long passed; stepping out waits for it too.
+    std::optional<float> m_guestLeavingSeconds;
+    bool m_guestStepOutAnswered = false;
+    // The character while no map of the session is loaded (guestCharacterToKeep).
+    std::optional<Party::Snapshot> m_guestCharacterBetweenMaps;
+    bool m_guestRefuseNextMap = false;
+    // The shared pouch and this character exchange something: both games' files should say so before either ends.
+    bool m_guestWriteAfterPouch = false;
+    // What a player took out of the shared pouch, or sold from it, in one go: told as one line of chat.
+    struct SharedPouchGo
+    {
+        PlayerId player = LocalPlayer;
+        SharedPouch::Operation operation = SharedPouch::Operation::Take;
+        size_t count = 0;
+        std::string itemName;
+        int64_t goldEach = 0;
+        float quietSeconds = 0.0f;
+    };
+    std::vector<SharedPouchGo> m_hostPouchGoes;
     // The world's quest pouch as the host has it by what this game knows: what the host last sent, and what this
     // game told it of since (guestSendQuestPouchAdditions).
     std::vector<InventoryItem> m_guestHostQuestPouch;

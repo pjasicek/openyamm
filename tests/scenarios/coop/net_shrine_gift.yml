@@ -1,0 +1,63 @@
+id: coop.net_shrine_gift
+title: "A shrine's gift is every player's, and so is its month (MM6 Shrine of Might)"
+world: mm6
+mode: faithful
+tags: [coop]
+steps:
+  - new_game_flow:
+      start_map: outd2.odm
+      ruleset: "standard"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Hal, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Hugo, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Gerd, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  # The guest prays first: the host's two characters get the gift too, and is told.
+  - console: {line: "coop pose 1 -18720 19540 140"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: outd2.odm, x: -18720, y: 19540, z: 140, yaw_degrees: 90, pitch_degrees: 0}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - press_interact:
+      expect: {kind: event_target, triggered_event: 261}
+    game: guest
+  - advance_runtime: {seconds: 1.5}
+  - lua_event: {source: 'assert(IsAtLeast(BaseMight, 25) and not IsAtLeast(BaseMight, 26), "guest: BaseMight is not 25")'}
+    game: guest
+  - lua_event: {player: 1, source: 'assert(IsAtLeast(BaseMight, 25) and not IsAtLeast(BaseMight, 26), "host copy: BaseMight is not 25")'}
+  - lua_event: {source: 'evt.ForPlayer(0) assert(IsAtLeast(BaseMight, 25) and not IsAtLeast(BaseMight, 26), "host 1: BaseMight is not 25")'}
+  - lua_event: {source: 'evt.ForPlayer(1) assert(IsAtLeast(BaseMight, 25) and not IsAtLeast(BaseMight, 26), "host 2: BaseMight is not 25")'}
+  - play_lua: {source: 'assert(status():find("Gerd shares a blessing: Might +", 1, true), "the host is not told: " .. status())'}
+  # The month's prayer is spent for everyone.
+  - set_pose: {map: outd2.odm, x: -18720, y: 19520, z: 140, yaw_degrees: 90, pitch_degrees: 0}
+  - advance_runtime: {seconds: 1}
+  - press_interact:
+      expect: {kind: event_target, triggered_event: 261}
+  - advance_runtime: {seconds: 1.5}
+  - lua_event: {source: 'evt.ForPlayer(0) assert(IsAtLeast(BaseMight, 25) and not IsAtLeast(BaseMight, 26), "host 1: BaseMight is not 25")'}
+  - lua_event: {source: 'assert(IsAtLeast(BaseMight, 25) and not IsAtLeast(BaseMight, 26), "guest: BaseMight is not 25")'}
+    game: guest
+  # The next month the host prays: it is the guest's gift too.
+  - lua_event: {source: 'ClearQBit(QBit(1230)) ClearQBit(QBit(1231))'}
+  - press_interact:
+      expect: {kind: event_target, triggered_event: 261}
+  - advance_runtime: {seconds: 1.5}
+  - play_lua: {source: 'assert(status():find("Hal shares a blessing: Might +", 1, true), "the guest is not told: " .. status())'}
+    game: guest
+  - lua_event: {source: 'assert(IsAtLeast(BaseMight, 26), "the guest got nothing of the hosts prayer")'}
+    game: guest

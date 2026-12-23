@@ -410,6 +410,7 @@ function MM9.useWell(index, stat, statType, amount, seconds, perDay)
             for _, name in ipairs(BONUS_STATS[statType]) do AddValue(VarTag["Base" .. name], amount) end
             evt.ForPlayer(Players.Current)
             evt.SetMapVar(bonusVar(index, "Spent"), 1)
+            evt.ShareGift()
             bonusDone(tr("The party gains +{amount} {stat}!", {amount = amount, stat = tr(BONUS_STAT_NAMES[statType])}))
         else
             temporaryBonus(BONUS_STATS[statType], "Bonus", amount)
@@ -433,6 +434,7 @@ end
 function MM9.useCauldron(index, school, amount)
     if evt.GetMapVar(bonusVar(index, "Used"), 0) ~= 0 or BONUS_SCHOOLS[school] == nil then return end
     evt.SetMapVar(bonusVar(index, "Used"), 1)
+    evt.ShareGift()
     evt.ForPlayer(Players.All)
     for _, name in ipairs(BONUS_SCHOOLS[school]) do AddValue(VarTag[name .. "Resistance"], amount) end
     evt.ForPlayer(Players.Current)

@@ -261,8 +261,15 @@ bool conscious(const Character &member)
         && !member.conditions.test(size_t(CharacterCondition::Eradicated));
 }
 
+// Able to step in front of a blow, whatever the blow is.
+bool coversNow(const Character &member)
+{
+    return member.hasSkill("Cover") && !member.rulesetState.coverDisabled && conscious(member);
+}
+
 // Auto-repair: the best Repair skill x mastery of the members who can act; it mends every broken item whose repair
-// difficulty it reaches (S:1314-1333).
+// difficulty it reaches (S:1314-1333). In a co-op session that shares the skill, another player's counts too, as for a
+// click.
 int autoRepairLevel(const Party &party)
 {
     int repair = 0;
@@ -274,6 +281,11 @@ int autoRepairLevel(const Party &party)
         {
             repair = std::max(repair, skillLevel(member, "RepairItem") * int(skillMastery(member, "RepairItem")));
         }
+    }
+
+    if (const Character *pLent = party.lentSkillMember(SharedSkill::RepairItem))
+    {
+        repair = std::max(repair, skillLevel(*pLent, "RepairItem") * int(skillMastery(*pLent, "RepairItem")));
     }
 
     return repair;
@@ -3273,9 +3285,14 @@ void MawCombatRules::applyRetaliation(CharacterAttackResult &attack, const Chara
     attack.recoverySeconds *= float(std::max(1 - 0.3 * stacks, 0.0));
 }
 
-std::optional<CoverOutcome> MawCombatRules::coverMonsterAttack(Party &party, const MonsterAttackCover &attack) const
+bool MawCombatRules::mayCover(const Party &party) const
 {
-    const bool solo = party.members().size() == 1;
+    return std::any_of(party.members().begin(), party.members().end(), coversNow);
+}
+
+std::optional<CoverOutcome> MawCombatRules::rollCover(const Party &party, const MonsterAttackCover &attack) const
+{
+    const bool solo = attack.targetIndex && party.members().size() == 1;
     const SkillMastery required = mawCoverRequiredMastery(attack.spell, attack.type == CombatDamageType::Physical);
     std::uniform_real_distribution<double> unit(0.0, 1.0);
     std::optional<size_t> coverer;
@@ -3284,8 +3301,8 @@ std::optional<CoverOutcome> MawCombatRules::coverMonsterAttack(Party &party, con
     {
         const Character &member = party.members()[memberIndex];
 
-        if ((memberIndex == attack.targetIndex) != solo || !member.hasSkill("Cover")
-            || member.rulesetState.coverDisabled || skillMastery(member, "Cover") < required || !conscious(member))
+        if ((memberIndex == attack.targetIndex) != solo || !coversNow(member)
+            || skillMastery(member, "Cover") < required)
         {
             continue;
         }
@@ -3301,20 +3318,21 @@ std::optional<CoverOutcome> MawCombatRules::coverMonsterAttack(Party &party, con
         }
     }
 
-    if (!coverer)
-    {
-        return std::nullopt;
-    }
+    return coverer ? std::optional<CoverOutcome>(CoverOutcome {*coverer, solo}) : std::nullopt;
+}
 
-    const Character &member = party.members()[*coverer];
+void MawCombatRules::coverTaken(Party &party, size_t memberIndex, std::mt19937 &rng) const
+{
+    std::uniform_real_distribution<double> unit(0.0, 1.0);
+    const Character &member = party.members()[memberIndex];
 
     // Legendary 23: covering an ally restores 3 % of full HP (zzMAW-Skills.lua:1294-1296).
     if (mawWearsLegendaryAffix(member, LegendaryCoverHeal))
     {
-        party.healMember(*coverer, int(Party::effectiveMaximumHealth(member) * 0.03));
+        party.healMember(memberIndex, int(Party::effectiveMaximumHealth(member) * 0.03));
     }
 
-    if (member.hasSkill("Retaliation") && unit(*attack.pRng) <= skillLevel(member, "Retaliation") / 100.0)
+    if (member.hasSkill("Retaliation") && unit(rng) <= skillLevel(member, "Retaliation") / 100.0)
     {
         CharacterRulesRuntime &state = member.rulesetState.runtime;
         const int maximum = skillMastery(member, "Retaliation") >= SkillMastery::Grandmaster ? 3 : 1;
@@ -3322,8 +3340,6 @@ std::optional<CoverOutcome> MawCombatRules::coverMonsterAttack(Party &party, con
         // Five game minutes.
         state.retaliationSeconds = 10;
     }
-
-    return CoverOutcome {*coverer, solo};
 }
 
 int MawCombatRules::absorbCharacterDamage(Party &party, size_t memberIndex, int damage) const

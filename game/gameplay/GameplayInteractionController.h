@@ -14,15 +14,19 @@ namespace OpenYAMM::Game
 {
 class GameplayScreenRuntime;
 class GameplaySpellService;
+struct FoundGold;
 struct GameplayInputFrame;
 struct GameplaySharedInputFrameResult;
 
 class GameplayInteractionController
 {
 public:
-    // A guest's game: the lying item its player asked the host for (IPlayerCommandRemote::takeWorldItem) arrived.
-    // It goes where a picked-up item goes: its gold counted, into the bags, into the hand.
-    static void receiveTakenWorldItem(GameplayScreenRuntime &runtime, const GameplayWorldItemInspectState &takenItem);
+    // A guest's game: the host gave its party the lying item or gold its player asked for
+    // (IPlayerCommandRemote::takeWorldItem), and its next state of the party has it. Told here as any find is; the
+    // item is nothing's to put anywhere.
+    static void announceTakenWorldItem(
+        GameplayScreenRuntime &runtime, const InventoryItem &item, size_t memberIndex, bool inHand);
+    static void announceTakenWorldGold(GameplayScreenRuntime &runtime, const FoundGold &foundGold);
 
     struct HoverStateInput
     {

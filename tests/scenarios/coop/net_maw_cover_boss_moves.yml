@@ -1,0 +1,153 @@
+id: coop.net_maw_cover_boss_moves
+title: "Co-op under MAW - a boss that strikes a guest moves nobody when the host's tank covers"
+world: mm7
+mode: faithful
+tags: [coop, regression, maw]
+steps:
+  - note:
+      text: >-
+        A Swapper boss trades places with the party it strikes, a Puller jumps it at itself and a Doomfall Ironram throws
+        it away. The blow is aimed at the guest 4000 units off; the host's tank takes its damage, but it does not stand
+        there. net_maw_boss_moves_struck_player.yml with a tank.
+  - new_game_flow:
+      start_map: 7out03.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Hosttank, class: Champion, level: 200, endurance: 400, speed: 0, skills: [{name: Cover, level: 30, mastery: 3}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Guestsoft, class: Champion, level: 200, endurance: 400, speed: 0, skills: [{name: Staff, level: 1, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 4000 0 545"}
+  - advance_runtime: {seconds: 1}
+  - assert: {party_position: {x: 0, y: 0, radius: 1}}
+  # A Swapper.
+  - spawn_actor: {monster_id: 172, near_player: 1, boss_affix: 9}
+  - console: {line: "actor immobile last on"}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  # Both games write one combat log here, the last one made.
+  - assert: {combat_log: {cover_min: 3}}
+    game: guest
+  - assert: {party_position: {x: 0, y: 0, radius: 1}}
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - advance_runtime: {seconds: 0.5}
+  # A Puller.
+  - spawn_actor: {monster_id: 172, near_player: 1, boss_affix: 11}
+  - console: {line: "actor immobile last on"}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  # Both games write one combat log here, the last one made.
+  - assert: {combat_log: {cover_min: 6}}
+    game: guest
+  - assert: {party_position: {x: 0, y: 0, radius: 1}}
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - advance_runtime: {seconds: 0.5}
+  # Doomfall's Ironram.
+  - spawn_actor: {monster_id: 172, near_player: 1, boss_affix: 77}
+  - console: {line: "actor immobile last on"}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor last attack1 4000 0 805"}
+  - advance_runtime: {seconds: 0.4}
+  # Both games write one combat log here, the last one made.
+  - assert: {combat_log: {cover_min: 9}}
+    game: guest
+  - assert: {party_position: {x: 0, y: 0, radius: 1}}
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - advance_runtime: {seconds: 0.5}

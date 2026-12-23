@@ -6,14 +6,17 @@
 #include "game/gameplay/ArcaneWorldEffects.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayHeldItemController.h"
+#include "game/gameplay/NpcFollowerRuntime.h"
 #include "game/events/EventDialogContent.h"
 #include "game/gameplay/GameplayItemService.h"
 #include "game/gameplay/GameplayOverlayInputController.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/gameplay/GameplaySpellService.h"
 #include "game/gameplay/HouseServiceRuntime.h"
+#include "game/gameplay/ReputationRuntime.h"
 #include "game/rules/ArcaneSpellRules.h"
 
+#include <algorithm>
 #include <cmath>
 
 namespace OpenYAMM::Game
@@ -161,6 +164,14 @@ private:
             statusBar.eventText.clear();
             statusBar.eventRemainingSeconds = 0.0f;
         }
+
+        // The windows a travel pedestal or a gate stone opens are for the player who used it. Its choice comes back as
+        // a cast (CoopSession), and the trip is its proposal to the others.
+        outcome.dimensionDoor = outcome.dimensionDoor || eventState.pendingDimensionDoorOverlay;
+        outcome.townPortal = outcome.townPortal || eventState.pendingTownPortalOverlay;
+        m_pGuest->dimensionDoorOffered = m_pGuest->dimensionDoorOffered || eventState.pendingDimensionDoorOverlay;
+        eventState.pendingDimensionDoorOverlay = false;
+        eventState.pendingTownPortalOverlay = false;
 
         // What an event asked of the whole game stays with the map's state: a move to another map (the players'
         // vote), a movie, a cinematic. So do the sounds placed in the world, which every player hears from where it
@@ -1056,7 +1067,8 @@ bool PlayerCommands::houseBankAmount(PlayerId player, uint32_t amount)
     return true;
 }
 
-bool PlayerCommands::takeWorldItem(PlayerId player, size_t worldItemIndex, GameplayWorldItemInspectState &taken)
+bool PlayerCommands::takeWorldItem(
+    PlayerId player, size_t worldItemIndex, GameplayWorldItemInspectState &taken, FoundGold &foundGold)
 {
     IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
     Party *pParty = party(player);
@@ -1067,7 +1079,136 @@ bool PlayerCommands::takeWorldItem(PlayerId player, size_t worldItemIndex, Gamep
     }
 
     const ActingPartyScope acting(m_session, player, pParty);
-    return pWorldRuntime->takeWorldItemInspectState(worldItemIndex, taken);
+
+    if (!pWorldRuntime->takeWorldItemInspectState(worldItemIndex, taken))
+    {
+        return false;
+    }
+
+    if (taken.isGold)
+    {
+        const EventRuntimeState *pEventRuntimeState = pWorldRuntime->eventRuntimeState();
+        foundGold = resolveFoundGold(taken.goldAmount, pEventRuntimeState, pParty);
+        creditFoundGold(*pParty, int(foundGold.partyAmount), GoldReason::LootGround, pEventRuntimeState);
+    }
+
+    return true;
+}
+
+void PlayerCommands::sharedPouch(
+    PlayerId player, const SharedPouch::Request &request, const SharedPouch::Give &give)
+{
+    if (m_pRemote != nullptr)
+    {
+        m_pRemote->sharedPouch(request);
+        return;
+    }
+
+    IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
+    Party *pParty = party(player);
+
+    if (pParty == nullptr || pWorldRuntime == nullptr
+        || (request.items.empty() && request.operation != SharedPouch::Operation::PutNewLoot))
+    {
+        return;
+    }
+
+    const ActingPartyScope acting(m_session, player, pParty);
+    GameplayScreenRuntime &screenRuntime = m_session.gameplayScreenRuntime();
+    GameplayUiController::HeldInventoryItemState &held = screenRuntime.heldInventoryItem();
+    std::optional<InventoryItem> hand = held.active ? std::optional<InventoryItem>(held.item) : std::nullopt;
+    SharedPouch::Result result;
+
+    switch (request.operation)
+    {
+        case SharedPouch::Operation::Put:
+            result = SharedPouch::put(*pParty, hand, request.items.front());
+
+            if (result.count > 0)
+            {
+                GameplayHeldItemController::clearHeldInventoryItem(held);
+                pParty->clearHeldItemForQueries();
+            }
+
+            break;
+
+        case SharedPouch::Operation::PutNewLoot:
+            result = SharedPouch::putNewLoot(*pParty);
+            break;
+
+        case SharedPouch::Operation::Take:
+            result = SharedPouch::take(*pParty, request.items.front(),
+                give ? give
+                     : [pParty, &held](const InventoryItem &item)
+                {
+                    if (pParty->tryGrantInventoryItem(item))
+                    {
+                        return true;
+                    }
+
+                    if (held.active)
+                    {
+                        return false;
+                    }
+
+                    GameplayHeldItemController::setHeldInventoryItem(held, item);
+                    pParty->setHeldItemForQueries(item);
+                    return true;
+                });
+            break;
+
+        case SharedPouch::Operation::LookOver:
+            result = SharedPouch::lookOver(*pParty, request.items.front());
+            break;
+
+        case SharedPouch::Operation::Sell:
+        {
+            // To the shop whose Sell screen this game has open for the player, and no other.
+            const GameplayUiController::InventoryNestedOverlayState &overlay = screenRuntime.inventoryNestedOverlay();
+            const HouseEntry *pHouseEntry = overlay.active
+                    && overlay.mode == GameplayUiController::InventoryNestedOverlayMode::ShopSell
+                    && screenRuntime.houseTable() != nullptr
+                ? screenRuntime.houseTable()->get(overlay.houseId)
+                : nullptr;
+
+            if (pHouseEntry == nullptr)
+            {
+                return;
+            }
+
+            const EventRuntimeState *pEventRuntimeState = pWorldRuntime->eventRuntimeState();
+            std::vector<Party *> parties =
+                pEventRuntimeState != nullptr ? pEventRuntimeState->coopParties : std::vector<Party *>();
+
+            if (std::find(parties.begin(), parties.end(), pParty) == parties.end())
+            {
+                parties.push_back(pParty);
+            }
+
+            result = SharedPouch::sell(*pParty, parties, *pHouseEntry,
+                effectivePartyReputation(pWorldRuntime->currentLocationReputation(), pEventRuntimeState),
+                request.items);
+
+            if (result.count > 0)
+            {
+                screenRuntime.markHouseShopTransactionPerformed(pHouseEntry->id);
+                screenRuntime.playSpeechReaction(pParty->activeMemberIndex(), SpeechId::ItemSold, true);
+            }
+
+            break;
+        }
+    }
+
+    if (!result.status.empty())
+    {
+        screenRuntime.setStatusBarEvent(result.status);
+    }
+
+    if (result.count > 0
+        && (request.operation == SharedPouch::Operation::Take || request.operation == SharedPouch::Operation::Sell))
+    {
+        m_session.noteSharedPouchUse({player, request.operation, result});
+    }
 }
 
 bool PlayerCommands::runReplicaWorldCall(PlayerId player, std::span<const uint8_t> call)

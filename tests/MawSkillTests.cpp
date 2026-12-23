@@ -385,6 +385,66 @@ TEST_CASE("MAW Cover moves a hit to a covering member, or halves it alone")
     CHECK_EQ(standardGameRules().combat.absorbCharacterDamage(solo, 0, 100), 100);
 }
 
+TEST_CASE("MAW Cover rolls for another player's party: anyone of the asked one, whole, and only the taker gains")
+{
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    const CombatRules &combat = rules.gameRules().combat;
+    Character coverer = characterWith("Knight", {{"Cover", 30}, {"Retaliation", 50}});
+    coverer.skills["Retaliation"].mastery = SkillMastery::Grandmaster;
+    coverer.health = coverer.maxHealth = 300;
+    PartySeed seed;
+    seed.members = {coverer};
+    Party party;
+    party.seed(seed);
+    std::mt19937 rng(7);
+    const auto covers = [&](bool spell)
+    {
+        int count = 0;
+
+        for (int trial = 0; trial < 2000; ++trial)
+        {
+            if (const std::optional<CoverOutcome> outcome = combat.rollCover(
+                    party, MonsterAttackCover {std::nullopt, spell, CombatDamageType::Physical, &rng}))
+            {
+                // A party of one takes the blow whole when it is another player's.
+                CHECK_FALSE(outcome->halved);
+                CHECK_EQ(outcome->memberIndex, 0u);
+                ++count;
+            }
+        }
+
+        return count / 2000.0;
+    };
+    CHECK(covers(false) == doctest::Approx(0.40).epsilon(0.1));
+    CHECK(covers(true) == doctest::Approx(0));
+
+    // The roll alone brings nothing; taking the blow does.
+    CHECK_EQ(party.member(0)->rulesetState.runtime.retaliationStacks, 0);
+
+    for (int blow = 0; blow < 100; ++blow)
+    {
+        combat.coverTaken(party, 0, rng);
+    }
+
+    CHECK_EQ(party.member(0)->rulesetState.runtime.retaliationStacks, 3);
+    CHECK_EQ(party.member(0)->rulesetState.runtime.retaliationSeconds, 10.0f);
+
+    // Asked before the line of sight: whether anyone here covers at all. The Standard rules have nobody who does.
+    CHECK(combat.mayCover(party));
+    CHECK_FALSE(standardGameRules().combat.mayCover(party));
+    party.member(0)->conditions.set(size_t(CharacterCondition::Unconscious));
+    CHECK_FALSE(combat.mayCover(party));
+    party.member(0)->conditions.reset();
+    party.member(0)->rulesetState.coverDisabled = true;
+    CHECK_FALSE(combat.mayCover(party));
+    CHECK(covers(false) == doctest::Approx(0));
+    party.member(0)->rulesetState.coverDisabled = false;
+    party.member(0)->conditions.set(size_t(CharacterCondition::Unconscious));
+    CHECK(covers(false) == doctest::Approx(0));
+    CHECK_FALSE(standardGameRules().combat.rollCover(
+        party, MonsterAttackCover {std::nullopt, false, CombatDamageType::Physical, &rng}).has_value());
+}
+
 TEST_CASE("MAW Cover and Mana Shield have skills page switches once learned")
 {
     MawRules rules(RulesetOptions{}, MawMapLevels{});

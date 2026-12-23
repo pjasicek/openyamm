@@ -1,0 +1,55 @@
+id: coop.net_guest_scroll_maw_solo
+title: "Co-op - a scroll MAW leaves to a lone traveller stays with a guest that reads it, once"
+world: mm7
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        In MAW a party of one keeps its travel scrolls (Fly, 320): the guest's game puts the scroll back into the bags
+        and so does the host, which takes it with the cast (2026-12-23). Cast from the hand, it is there once in both
+        games and the spell works; any other scroll (Torch Light, 300) is used up.
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - coop_network: {delay_ms: 40, jitter_ms: 10}
+  - new_game_flow:
+      start_map: 7out01.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "local n = item_count(320) + (held() == 320 and 1 or 0) if n ~= 1 then error('MAW hands one out at the start: ' .. n) end"}
+    game: guest
+  - use_item: {item_id: 320, member_index: 0}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "local n = item_count(320) + (held() == 320 and 1 or 0) if n ~= 1 then error('after Fly: ' .. n) end"}
+    game: guest
+  - advance_runtime: {seconds: 6}
+  - use_item: {item_id: 320, member_index: 0}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "local n = item_count(320) + (held() == 320 and 1 or 0) if n ~= 1 then error('after Fly again: ' .. n) end"}
+    game: guest
+  - grant_item: {item_id: 300, member_index: 0, count: 1}
+    game: guest
+  - advance_runtime: {seconds: 6}
+  - use_item: {item_id: 300, member_index: 0}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "local n = item_count(300) + (held() == 300 and 1 or 0) if n ~= 0 then error('after Torch Light: ' .. n) end"}
+    game: guest

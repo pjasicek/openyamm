@@ -28,7 +28,7 @@ const Character *merchantMember(const Party &party)
         return pRulesMerchant;
     }
 
-    const Character *pMerchant = party.bestPartyWideUtilitySkillMember("Merchant");
+    const Character *pMerchant = party.bestSharedSkillMember(SharedSkill::Merchant);
     return pMerchant != nullptr ? pMerchant : party.activeMember();
 }
 

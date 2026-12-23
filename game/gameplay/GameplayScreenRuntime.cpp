@@ -24,6 +24,7 @@
 #include "game/mm9/Mm9HirelingHud.h"
 #include "game/gameplay/GameplayFxService.h"
 #include "game/gameplay/GameplayHeldItemController.h"
+#include "game/gameplay/GameplayPartyOverlayInputController.h"
 #include "game/gameplay/HouseInteraction.h"
 #include "game/gameplay/GameplaySaveLoadUiSupport.h"
 #include "game/gameplay/GameplaySpellService.h"
@@ -2220,6 +2221,11 @@ const std::vector<CoopHudPlayer> &GameplayScreenRuntime::coopHudPlayers() const
 const std::vector<CoopHudPing> &GameplayScreenRuntime::coopHudPings() const
 {
     return m_session.coopHudPings();
+}
+
+bool GameplayScreenRuntime::coversOtherPlayers() const
+{
+    return m_session.coopRules().coverOthers;
 }
 
 bool GameplayScreenRuntime::itemRarityGlowShown() const
@@ -5666,6 +5672,22 @@ bool GameplayScreenRuntime::ensureTownPortalDestinationsLoaded()
 bool GameplayScreenRuntime::ensureDimensionDoorDestinationsLoaded()
 {
     return uiRuntime().ensureDimensionDoorDestinationsLoaded();
+}
+
+bool GameplayScreenRuntime::chooseDimensionDoor(PartySpellCastRequest &request, const Party &party) const
+{
+    const std::vector<GameplayTownPortalDestination> doors = uiRuntime().dimensionDoorDestinations();
+    const auto door = std::find_if(doors.begin(), doors.end(),
+        [&request](const GameplayTownPortalDestination &candidate) { return candidate.id == request.utilityActionId; });
+
+    if (door == doors.end())
+    {
+        return false;
+    }
+
+    request.spellId = spellIdValue(SpellId::TownPortal);
+    GameplayPartyOverlayInputController::applyDimensionDoor(request, &party, *door);
+    return true;
 }
 
 const std::string &GameplayScreenRuntime::townPortalBackgroundTextureName() const

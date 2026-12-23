@@ -3725,6 +3725,113 @@ TEST_CASE("incoming monster hits do not add character recovery")
     CHECK_EQ(pMember->recoverySecondsRemaining, doctest::Approx(0.0f));
 }
 
+TEST_CASE("another player's tank takes a hit whole, nobody takes it twice, and without one the hits stay as they are")
+{
+    using namespace OpenYAMM::Game;
+    constexpr uint32_t ActorId = 64;
+    constexpr PlayerId Guest = 1;
+    constexpr int Hits = 200;
+    const MawRules rules(RulesetOptions{}, MawMapLevels{});
+    MonsterSpecialAttackTestWorldRuntime world = {};
+    world.actorInfo = GameplayCombatActorInfo{
+        .actorId = ActorId, .monsterLevel = 1, .attackBonus = 1000, .displayName = "Cover Test Striker"};
+    std::vector<std::string> told;
+
+    // The guest is hit; the host has the tank. Returns what each lost, hit by hit.
+    const auto fight = [&](bool withCover, std::vector<PlayerId> coverers, bool guestCovers)
+    {
+        Party host = makeMonsterSpecialAttackTestParty();
+        Party guest = makeMonsterSpecialAttackTestParty();
+        const CharacterSkill cover{"Cover", 30, SkillMastery::Master};
+        host.member(0)->skills["Cover"] = cover;
+        host.member(0)->name = "Tank";
+        guest.member(0)->name = "Friend";
+
+        if (guestCovers)
+        {
+            guest.member(0)->skills["Cover"] = cover;
+        }
+
+        std::vector<std::pair<int, int>> lost;
+
+        for (int hit = 0; hit < Hits; ++hit)
+        {
+            for (Party *pParty : {&host, &guest})
+            {
+                pParty->setRules(&rules.gameRules());
+                pParty->member(0)->health = pParty->member(0)->maxHealth = 10000;
+                pParty->member(0)->conditions.reset();
+            }
+
+            GameplayCombatController controller;
+            controller.setRecordingPlayer(Guest);
+            controller.recordMonsterMeleeImpact(
+                ActorId, 100 + hit, 1000, CombatDamageType::Irresistible, GameplayActorAttackAbility::Attack1);
+            GameplayCombatController::CoverBetweenPlayers cover;
+
+            if (withCover)
+            {
+                cover.coverersFor = [&](PlayerId struck)
+                {
+                    CHECK_EQ(struck, Guest);
+                    return coverers;
+                };
+                cover.tell = [&](PlayerId player, const std::string &text)
+                {
+                    CHECK_EQ(player, Guest);
+                    told.push_back(text);
+                };
+            }
+
+            controller.handleAndClearPendingCombatEvents(
+                [&](PlayerId player) { return player == Guest ? &guest : &host; }, &world, nullptr, cover);
+            lost.emplace_back(10000 - host.member(0)->health, 10000 - guest.member(0)->health);
+        }
+
+        return lost;
+    };
+    const auto covers = [](const std::vector<std::pair<int, int>> &lost)
+    {
+        return std::count_if(lost.begin(), lost.end(), [](const auto &hit) { return hit.first > 0; });
+    };
+
+    const std::vector<std::pair<int, int>> alone = fight(false, {}, false);
+    CHECK_EQ(covers(alone), 0);
+    CHECK_EQ(fight(true, {}, false), alone);
+    CHECK(told.empty());
+
+    const std::vector<std::pair<int, int>> covered = fight(true, {LocalPlayer}, false);
+    CHECK_GT(covers(covered), 50);
+    CHECK_LT(covers(covered), 110);
+    REQUIRE_EQ(told.size(), size_t(covers(covered)));
+    CHECK_EQ(told.front(), "Tank covers Friend");
+
+    for (size_t hit = 0; hit < covered.size(); ++hit)
+    {
+        // One of the two takes it, and the coverer all of it: the two characters are alike.
+        CHECK_EQ(std::min(covered[hit].first, covered[hit].second), 0);
+        CHECK_EQ(covered[hit].first + covered[hit].second, alone[hit].second);
+    }
+
+    // A guest that covers itself does so exactly as often as without the tank, which is asked only about the rest.
+    told.clear();
+    const std::vector<std::pair<int, int>> own = fight(false, {}, true);
+    const std::vector<std::pair<int, int>> both = fight(true, {LocalPlayer}, true);
+    int halved = 0;
+
+    for (size_t hit = 0; hit < own.size(); ++hit)
+    {
+        if (own[hit].second < alone[hit].second)
+        {
+            CHECK_EQ(both[hit], own[hit]);
+            ++halved;
+        }
+    }
+
+    CHECK_GT(halved, 50);
+    CHECK_GT(covers(both), 20);
+}
+
 TEST_CASE("nothing hurts a party whose player watches a cinematic and its buffs keep their time (OY-866)")
 {
     constexpr uint32_t ActorId = 65;

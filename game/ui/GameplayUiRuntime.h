@@ -217,6 +217,8 @@ public:
         const std::string &currentMapFileName,
         const std::string &continentGroupName);
     bool ensureDimensionDoorDestinationsLoaded();
+    // The doors this installation and ruleset offer, whatever the window shows now.
+    std::vector<GameplayTownPortalDestination> dimensionDoorDestinations() const;
     const std::string &townPortalBackgroundTextureName() const;
     const std::vector<GameplayTownPortalDestination> &townPortalDestinations() const;
     const std::vector<GameplayTownPortalContinent> &townPortalContinents() const;

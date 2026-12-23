@@ -1873,7 +1873,8 @@ int32_t readCharacterActualStatValue(const Character &member, uint32_t rawId, co
 
 void writeCharacterVariableValue(Character &member, uint32_t rawId, int32_t value)
 {
-    const int clampedValue = std::clamp(value, 0, 255);
+    // An event raises nothing above 255. What stands higher already (MAW's potions for good) it does not lower.
+    const int clampedValue = std::clamp(value, 0, std::max(255, readCharacterVariableValue(member, rawId)));
 
     switch (static_cast<EvtVariable>(rawId & 0xFFFFu))
     {
@@ -5423,11 +5424,394 @@ int luaForPlayer(lua_State *pLuaState)
     return 0;
 }
 
+// The running handler's gifts where another player could share them: null in a game of one party.
+EventRuntimeState::HandlerGifts *sharedHandlerGifts(lua_State *pLuaState)
+{
+    EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
+    return pRuntimeState != nullptr && !pRuntimeState->coopParties.empty() ? &pRuntimeState->handlerGifts : nullptr;
+}
+
+void keepHandlerGiftsPersonal(lua_State *pLuaState)
+{
+    if (EventRuntimeState::HandlerGifts *pGifts = sharedHandlerGifts(pLuaState))
+    {
+        pGifts->personal = true;
+    }
+}
+
+enum class HandlerWrite
+{
+    Add,
+    Set,
+    Subtract,
+};
+
+bool isTemporaryBonus(EventRuntime::VariableKind kind)
+{
+    return kind == EventRuntime::VariableKind::ActualStat || kind == EventRuntime::VariableKind::StatBonus
+        || kind == EventRuntime::VariableKind::ResistanceBonus
+        || kind == EventRuntime::VariableKind::ArmorClassBonus;
+}
+
+// Notes a variable a handler is about to write, for shareHandlerGifts.
+void noteHandlerWrite(
+    lua_State *pLuaState,
+    const EventRuntime::VariableRef &variable,
+    int32_t value,
+    HandlerWrite write,
+    const std::vector<size_t> &targetMemberIndices)
+{
+    EventRuntimeState::HandlerGifts *pGifts = sharedHandlerGifts(pLuaState);
+    const Party *pParty = readableParty(pLuaState);
+
+    if (pGifts == nullptr || pParty == nullptr)
+    {
+        return;
+    }
+
+    using Kind = EventRuntime::VariableKind;
+    const EvtVariable variableId = static_cast<EvtVariable>(variable.tag);
+    const bool raises = write != HandlerWrite::Subtract && value > 0;
+    const bool lowers = write == HandlerWrite::Subtract ? value > 0 : write == HandlerWrite::Add && value < 0;
+
+    switch (variable.kind)
+    {
+        case Kind::QBits:
+        case Kind::MapPersistent:
+            if (variable.kind == Kind::MapPersistent
+                && std::find(pGifts->doseCounters.begin(), pGifts->doseCounters.end(), variable.index)
+                    != pGifts->doseCounters.end())
+            {
+                return;
+            }
+
+            pGifts->usedUp = pGifts->usedUp
+                || (raises
+                    && EventRuntime::getVariableValue(
+                        *readableRuntimeState(pLuaState), variable, pParty, std::nullopt) == 0);
+            return;
+
+        case Kind::Condition:
+            pGifts->personal = pGifts->personal || write != HandlerWrite::Subtract;
+            return;
+
+        case Kind::ClassId:
+            pGifts->personal = true;
+            return;
+
+        case Kind::Age:
+            pGifts->personal = pGifts->personal || raises;
+            return;
+
+        case Kind::Gold:
+        case Kind::GoldInBank:
+        case Kind::Food:
+        case Kind::Experience:
+        case Kind::CurrentHealth:
+        case Kind::CurrentSpellPoints:
+            // An item handed over is not a price here: a quest's reward is everyone's (its experience is).
+            pGifts->personal = pGifts->personal || lowers;
+            return;
+
+        case Kind::PartyState:
+            if (variableId == EvtVariable::PlayerBits)
+            {
+                pGifts->personal = pGifts->personal || raises;
+                return;
+            }
+
+            if (variableId != EvtVariable::NumSkillPoints)
+            {
+                return;
+            }
+
+            break;
+
+        case Kind::BaseStat:
+        case Kind::BaseResistance:
+            break;
+
+        default:
+            if (!isTemporaryBonus(variable.kind))
+            {
+                return;
+            }
+
+            break;
+    }
+
+    if (lowers)
+    {
+        pGifts->personal = true;
+        return;
+    }
+
+    // SetValue of a bonus raises it to the value. No event sets a permanent stat, and AddValue of an armour class
+    // bonus does nothing.
+    const bool raisedTo = write == HandlerWrite::Set;
+
+    if (!raises || (raisedTo && !isTemporaryBonus(variable.kind))
+        || (!raisedTo && variable.kind == Kind::ArmorClassBonus))
+    {
+        return;
+    }
+
+    const auto found = std::find_if(pGifts->gifts.begin(), pGifts->gifts.end(),
+        [&](const EventRuntimeState::HandlerGifts::Gift &gift)
+        { return gift.rawId == variable.rawId && gift.raisedTo == raisedTo; });
+    EventRuntimeState::HandlerGifts::Gift &gift =
+        found != pGifts->gifts.end() ? *found : pGifts->gifts.emplace_back();
+    gift.rawId = variable.rawId;
+    gift.raisedTo = raisedTo;
+    gift.amounts.resize(pParty->memberCount());
+    // Players.All, or a script's own loop over a party of one.
+    const PartySelectorKind selector = executionContextFromLua(pLuaState)->selector.kind;
+    gift.everyMember = gift.everyMember || selector == PartySelectorKind::All
+        || (selector == PartySelectorKind::Member && pParty->memberCount() == 1);
+
+    for (const size_t memberIndex : targetMemberIndices)
+    {
+        if (memberIndex < gift.amounts.size())
+        {
+            int32_t &amount = gift.amounts[memberIndex];
+            amount = raisedTo ? std::max(amount, value) : amount + value;
+        }
+    }
+}
+
+int luaShareGift(lua_State *pLuaState)
+{
+    if (EventRuntimeState::HandlerGifts *pGifts = sharedHandlerGifts(pLuaState))
+    {
+        pGifts->usedUp = true;
+    }
+
+    return 0;
+}
+
+// The variable for good that a bonus until rest is one of, for its name.
+std::optional<EvtVariable> variableOfTemporaryBonus(uint32_t rawId)
+{
+    switch (static_cast<EvtVariable>(rawId & 0xFFFFu))
+    {
+        case EvtVariable::MightBonus:
+        case EvtVariable::ActualMight: return EvtVariable::BaseMight;
+        case EvtVariable::IntellectBonus:
+        case EvtVariable::ActualIntellect: return EvtVariable::BaseIntellect;
+        case EvtVariable::PersonalityBonus:
+        case EvtVariable::ActualPersonality: return EvtVariable::BasePersonality;
+        case EvtVariable::EnduranceBonus:
+        case EvtVariable::ActualEndurance: return EvtVariable::BaseEndurance;
+        case EvtVariable::SpeedBonus:
+        case EvtVariable::ActualSpeed: return EvtVariable::BaseSpeed;
+        case EvtVariable::AccuracyBonus:
+        case EvtVariable::ActualAccuracy: return EvtVariable::BaseAccuracy;
+        case EvtVariable::LuckBonus:
+        case EvtVariable::ActualLuck: return EvtVariable::BaseLuck;
+        case EvtVariable::FireResistanceBonus: return EvtVariable::FireResistance;
+        case EvtVariable::AirResistanceBonus: return EvtVariable::AirResistance;
+        case EvtVariable::WaterResistanceBonus: return EvtVariable::WaterResistance;
+        case EvtVariable::EarthResistanceBonus: return EvtVariable::EarthResistance;
+        case EvtVariable::SpiritResistanceBonus: return EvtVariable::SpiritResistance;
+        case EvtVariable::MindResistanceBonus: return EvtVariable::MindResistance;
+        case EvtVariable::BodyResistanceBonus: return EvtVariable::BodyResistance;
+        case EvtVariable::LightResistanceBonus: return EvtVariable::LightResistance;
+        case EvtVariable::DarkResistanceBonus: return EvtVariable::DarkResistance;
+        case EvtVariable::PhysicalResistanceBonus: return EvtVariable::PhysicalResistance;
+        case EvtVariable::MagicResistanceBonus: return EvtVariable::MagicResistance;
+        default: return std::nullopt;
+    }
+}
+
+std::string temporaryBonusText(const std::string &englishStat, int32_t amount)
+{
+    return Engine::tr("{stat} +{amount} (Temporary)", {{"stat", Engine::tr(englishStat)}, {"amount", amount}});
+}
+
+std::string sharedGiftText(uint32_t rawId, int32_t amount)
+{
+    if (const std::optional<std::string> text = formatPermanentVariableStatusText(rawId, amount))
+    {
+        return *text;
+    }
+
+    if (const std::optional<EvtVariable> variable = variableOfTemporaryBonus(rawId))
+    {
+        return temporaryBonusText(permanentVariableDisplayName(static_cast<uint32_t>(*variable)).value_or(""), amount);
+    }
+
+    switch (static_cast<EvtVariable>(rawId & 0xFFFFu))
+    {
+        case EvtVariable::NumSkillPoints:
+            return Engine::trn(
+                "+{count} skill point", "+{count} skill points", uint64_t(amount), {{"count", amount}});
+
+        case EvtVariable::ArmorClassBonus:
+            return temporaryBonusText(std::string(Engine::trNoop("Armor Class")), amount);
+
+        default:
+            return std::string();
+    }
+}
+
+// Whether it raised anything (nothing goes above 255).
+bool giveSharedGift(
+    Party &party,
+    const EventRuntime::VariableRef &variable,
+    bool raisedTo,
+    int32_t amount,
+    const std::vector<size_t> &memberIndices)
+{
+    bool raised = false;
+
+    for (const size_t memberIndex : memberIndices)
+    {
+        Character *pMember = party.member(memberIndex);
+
+        if (pMember == nullptr)
+        {
+            continue;
+        }
+
+        if (variable.kind == EventRuntime::VariableKind::PartyState)
+        {
+            pMember->skillPoints += amount;
+            raised = true;
+            continue;
+        }
+
+        if (variable.kind == EventRuntime::VariableKind::ArmorClassBonus)
+        {
+            raised = raised || pMember->armorClassModifier < amount;
+            pMember->armorClassModifier = std::max(pMember->armorClassModifier, amount);
+            continue;
+        }
+
+        const int32_t current = readCharacterVariableValue(*pMember, variable.rawId);
+        writeCharacterVariableValue(
+            *pMember, variable.rawId, raisedTo ? std::max(current, amount) : current + amount);
+        raised = raised || readCharacterVariableValue(*pMember, variable.rawId) > current;
+
+        if (variable.kind == EventRuntime::VariableKind::BaseStat)
+        {
+            GameMechanics::refreshCharacterBaseResources(*pMember, false, party.classMultiplierTable());
+        }
+    }
+
+    if (isTemporaryBonus(variable.kind))
+    {
+        party.rebuildMagicalBonusesFromBuffs();
+    }
+
+    return raised;
+}
+
+// Co-op: a shrine or an altar the running handler used up for the whole world gives every player what it gave the
+// acting one. What the whole party got every member of the others gets; what one character got, their active member.
+// A bonus until rest is shared only where it was the whole party's. A bonus for a while (MM9's stat stones) always is
+// and always goes to every party: the stone's mark is the map's.
+void shareHandlerGifts(EventRuntimeState &runtimeState, const Party &giver)
+{
+    const EventRuntimeState::HandlerGifts &given = runtimeState.handlerGifts;
+
+    const std::vector<EventRuntimeState::HandlerGifts::Gift> gifts =
+        given.usedUp && !given.personal ? given.gifts : std::vector<EventRuntimeState::HandlerGifts::Gift>();
+
+    if (gifts.empty() && given.statBuffs.empty())
+    {
+        return;
+    }
+
+    for (Party *pParty : runtimeState.coopParties)
+    {
+        if (pParty == &giver)
+        {
+            continue;
+        }
+
+        std::string texts;
+        bool shared = false;
+
+        for (const EventRuntimeState::HandlerGifts::StatBuff &buff : given.statBuffs)
+        {
+            // Party::applyTemporaryPrimaryStatBonus's order.
+            static constexpr std::array<EvtVariable, 6> Stats = {EvtVariable::BaseMight,
+                EvtVariable::BaseIntellect, EvtVariable::BasePersonality, EvtVariable::BaseEndurance,
+                EvtVariable::BaseSpeed, EvtVariable::BaseAccuracy};
+
+            if (buff.statIndex >= Stats.size() || buff.power <= 0 || buff.seconds <= 0.0f)
+            {
+                continue;
+            }
+
+            pParty->applyTemporaryPrimaryStatBonus(buff.statIndex, buff.power, buff.seconds);
+            texts += (texts.empty() ? "" : ", ") + temporaryBonusText(
+                permanentVariableDisplayName(static_cast<uint32_t>(Stats[buff.statIndex])).value_or(""), buff.power);
+            shared = true;
+        }
+
+        for (const EventRuntimeState::HandlerGifts::Gift &gift : gifts)
+        {
+            const auto [least, most] = std::minmax_element(gift.amounts.begin(), gift.amounts.end());
+
+            if (most == gift.amounts.end() || *most <= 0)
+            {
+                continue;
+            }
+
+            // A script's loop over the members gave each of them the gift, not one of them all of it.
+            const bool everyMember = gift.everyMember || (gift.amounts.size() > 1 && *least > 0);
+            const EventRuntime::VariableRef variable = EventRuntime::decodeVariable(gift.rawId);
+
+            if (isTemporaryBonus(variable.kind) && !everyMember)
+            {
+                continue;
+            }
+
+            const int32_t amount = everyMember && *least > 0 ? *least : *most;
+
+            if (!giveSharedGift(*pParty, variable, gift.raisedTo, amount, resolveTargetMemberIndices(
+                    {everyMember ? PartySelectorKind::All : PartySelectorKind::Current, 0}, pParty)))
+            {
+                continue;
+            }
+
+            const std::string text = sharedGiftText(gift.rawId, amount);
+            texts += (texts.empty() || text.empty() ? "" : ", ") + text;
+            shared = true;
+        }
+
+        const Character *pGiver = giver.activeMember();
+
+        if (shared && pGiver != nullptr)
+        {
+            runtimeState.coopNotices.emplace_back(pParty, texts.empty()
+                ? Engine::tr("{name} shares a blessing.", {{"name", pGiver->name}})
+                : Engine::tr("{name} shares a blessing: {gift}", {{"name", pGiver->name}, {"gift", texts}}));
+        }
+    }
+}
+
 int luaCompare(lua_State *pLuaState)
 {
     const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
     const uint64_t rawVariableId = static_cast<uint64_t>(luaL_checkinteger(pLuaState, 1));
     const int32_t compareValue = static_cast<int32_t>(luaL_checkinteger(pLuaState, 2));
+
+    const EventRuntime::VariableRef compared = EventRuntime::decodeVariable(rawVariableId);
+
+    if (compared.kind == EventRuntime::VariableKind::ClassId)
+    {
+        keepHandlerGiftsPersonal(pLuaState);
+    }
+    else if (compared.kind == EventRuntime::VariableKind::MapPersistent && compareValue > 1)
+    {
+        if (EventRuntimeState::HandlerGifts *pGifts = sharedHandlerGifts(pLuaState))
+        {
+            pGifts->doseCounters.push_back(compared.index);
+        }
+    }
+
     lua_pushboolean(
         pLuaState,
         evaluateCompareValue(
@@ -5473,6 +5857,13 @@ int luaSetQuestBit(lua_State *pLuaState)
 
     if (pParty != nullptr && pRuntimeState != nullptr)
     {
+        EventRuntimeState::HandlerGifts *pGifts = sharedHandlerGifts(pLuaState);
+
+        if (pGifts != nullptr && !pParty->campaign().hasQuestBit(qbitId))
+        {
+            pGifts->usedUp = true;
+        }
+
         EventRuntime::setQuestBitValue(
             *pRuntimeState,
             *pParty,
@@ -7687,6 +8078,7 @@ int luaDamagePlayer(lua_State *pLuaState)
         return 0;
     }
 
+    keepHandlerGiftsPersonal(pLuaState);
     const PartySelector selector = decodePartySelector(static_cast<uint32_t>(luaL_checkinteger(pLuaState, 1)));
     const int damage = static_cast<int>(luaL_checkinteger(pLuaState, 3));
     std::vector<size_t> targets = resolveTargetMemberIndices(selector, pParty);
@@ -9447,6 +9839,7 @@ int luaGetClassDisplayName(lua_State *pLuaState)
 
 int luaGetPlayerClass(lua_State *pLuaState)
 {
+    keepHandlerGiftsPersonal(pLuaState);
     const Party *pParty = readableParty(pLuaState);
     const std::optional<size_t> memberIndex = luaMemberIndexArgument(pLuaState, 1);
     const Character *pMember = pParty != nullptr && memberIndex ? pParty->member(*memberIndex) : nullptr;
@@ -9464,6 +9857,7 @@ int luaGetPlayerClass(lua_State *pLuaState)
 
 int luaGetPlayerClassName(lua_State *pLuaState)
 {
+    keepHandlerGiftsPersonal(pLuaState);
     const Party *pParty = readableParty(pLuaState);
     const std::optional<size_t> memberIndex = luaMemberIndexArgument(pLuaState, 1);
     const Character *pMember = pParty != nullptr && memberIndex ? pParty->member(*memberIndex) : nullptr;
@@ -10273,12 +10667,17 @@ int luaAdd(lua_State *pLuaState)
 {
     EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
     const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
+    const EventRuntime::VariableRef variable =
+        EventRuntime::decodeVariable(static_cast<uint64_t>(luaL_checkinteger(pLuaState, 1)));
+    const int32_t value = static_cast<int32_t>(luaL_checkinteger(pLuaState, 2));
+    const std::vector<size_t> targetMemberIndices = selectedTargetMemberIndices(pLuaState);
+    noteHandlerWrite(pLuaState, variable, value, HandlerWrite::Add, targetMemberIndices);
     EventRuntime::addVariableValue(
         *pRuntimeState,
-        EventRuntime::decodeVariable(static_cast<uint64_t>(luaL_checkinteger(pLuaState, 1))),
-        static_cast<int32_t>(luaL_checkinteger(pLuaState, 2)),
+        variable,
+        value,
         writableParty(pLuaState),
-        selectedTargetMemberIndices(pLuaState),
+        targetMemberIndices,
         readonlySceneEventContext(pExecutionContext));
     return 0;
 }
@@ -10288,6 +10687,8 @@ int luaSubtract(lua_State *pLuaState)
     EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
     const EventRuntime::VariableRef variable =
         EventRuntime::decodeVariable(static_cast<uint64_t>(luaL_checkinteger(pLuaState, 1)));
+    noteHandlerWrite(
+        pLuaState, variable, static_cast<int32_t>(luaL_checkinteger(pLuaState, 2)), HandlerWrite::Subtract, {});
     EventRuntime::subtractVariableValue(
         *pRuntimeState,
         variable,
@@ -10305,12 +10706,16 @@ int luaSet(lua_State *pLuaState)
     const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
     const EventRuntime::VariableRef variable =
         EventRuntime::decodeVariable(static_cast<uint64_t>(luaL_checkinteger(pLuaState, 1)));
+    const int32_t value = static_cast<int32_t>(luaL_checkinteger(pLuaState, 2));
+    const std::vector<size_t> targetMemberIndices =
+        selectedTargetMemberIndices(pLuaState, variable.kind == EventRuntime::VariableKind::Inventory);
+    noteHandlerWrite(pLuaState, variable, value, HandlerWrite::Set, targetMemberIndices);
     EventRuntime::setVariableValue(
         *pRuntimeState,
         variable,
-        static_cast<int32_t>(luaL_checkinteger(pLuaState, 2)),
+        value,
         writableParty(pLuaState),
-        selectedTargetMemberIndices(pLuaState, variable.kind == EventRuntime::VariableKind::Inventory),
+        targetMemberIndices,
         readonlySceneEventContext(pExecutionContext));
     return 0;
 }
@@ -10855,6 +11260,11 @@ int luaApplyPartyPrimaryStatBuff(lua_State *pLuaState)
     if (pParty != nullptr)
     {
         pParty->applyTemporaryPrimaryStatBonus(statIndex, power, durationSeconds);
+
+        if (EventRuntimeState::HandlerGifts *pGifts = sharedHandlerGifts(pLuaState))
+        {
+            pGifts->statBuffs.push_back({statIndex, power, durationSeconds});
+        }
     }
     return 0;
 }
@@ -12191,6 +12601,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "SetOutdoorModelMechanismState", luaSetOutdoorModelMechanismState);
     registerLuaFunction(pLuaState, "Add", luaAdd);
     registerLuaFunction(pLuaState, "Subtract", luaSubtract);
+    registerLuaFunction(pLuaState, "ShareGift", luaShareGift);
     registerLuaFunction(pLuaState, "Set", luaSet);
     registerLuaFunction(pLuaState, "SummonMonsters", luaSummonMonsters);
     registerLuaFunction(pLuaState, "SummonMonstersById", luaSummonMonstersById);
@@ -12653,6 +13064,13 @@ bool invokeLuaHandler(
     const size_t statusMessageBegin = pAwardState != nullptr ? pAwardState->statusMessages.size() : 0u;
     const int64_t outerExperienceAward =
         pAwardState != nullptr ? std::exchange(pAwardState->handlerExperienceAward, 0) : 0;
+    EventRuntimeState::HandlerGifts outerGifts;
+
+    if (pAwardState != nullptr)
+    {
+        std::swap(outerGifts, pAwardState->handlerGifts);
+    }
+
     const auto finishExperienceAward =
         [pAwardState, statusMessageBegin, outerExperienceAward]()
         {
@@ -12706,6 +13124,16 @@ bool invokeLuaHandler(
 
     session.pExecutionContext = pOuterExecutionContext;
     finishExperienceAward();
+
+    if (pAwardState != nullptr)
+    {
+        if (executionContext.pParty != nullptr)
+        {
+            shareHandlerGifts(*pAwardState, *executionContext.pParty);
+        }
+
+        std::swap(outerGifts, pAwardState->handlerGifts);
+    }
 
     if (!ok && executionContext.handlerEndedByScript)
     {
@@ -12832,6 +13260,8 @@ void clearTransientEventRuntimeState(EventRuntimeState &runtimeState)
     runtimeState.cameraShakeRequests.clear();
     runtimeState.lightningFlashRequests.clear();
     runtimeState.pendingReturnToMainMenu = false;
+    runtimeState.pendingDimensionDoorOverlay = false;
+    runtimeState.pendingTownPortalOverlay = false;
     runtimeState.pendingInputPrompt.reset();
     runtimeState.pendingArcomageGame.reset();
     runtimeState.pendingSounds.clear();
@@ -12873,6 +13303,8 @@ void keepTransientEventRuntimeState(EventRuntimeState &runtimeState, const Event
     runtimeState.cameraShakeRequests = source.cameraShakeRequests;
     runtimeState.lightningFlashRequests = source.lightningFlashRequests;
     runtimeState.pendingReturnToMainMenu = source.pendingReturnToMainMenu;
+    runtimeState.pendingDimensionDoorOverlay = source.pendingDimensionDoorOverlay;
+    runtimeState.pendingTownPortalOverlay = source.pendingTownPortalOverlay;
     runtimeState.pendingInputPrompt = source.pendingInputPrompt;
     runtimeState.pendingArcomageGame = source.pendingArcomageGame;
     runtimeState.pendingSounds = source.pendingSounds;
@@ -12914,6 +13346,8 @@ void swapTransientEventRuntimeState(EventRuntimeState &first, EventRuntimeState 
     std::swap(first.cameraShakeRequests, second.cameraShakeRequests);
     std::swap(first.lightningFlashRequests, second.lightningFlashRequests);
     std::swap(first.pendingReturnToMainMenu, second.pendingReturnToMainMenu);
+    std::swap(first.pendingDimensionDoorOverlay, second.pendingDimensionDoorOverlay);
+    std::swap(first.pendingTownPortalOverlay, second.pendingTownPortalOverlay);
     std::swap(first.pendingInputPrompt, second.pendingInputPrompt);
     std::swap(first.pendingArcomageGame, second.pendingArcomageGame);
     std::swap(first.pendingSounds, second.pendingSounds);

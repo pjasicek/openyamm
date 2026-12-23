@@ -102,6 +102,7 @@ add_executable(openyamm_unit_tests
     MawAuditCombatSpellTests.cpp
     MawMonsterItemAuditTests.cpp
     MawContentUiTests.cpp
+    SharedPouchTests.cpp
     MawProgressTests.cpp
     MawMapProgressTests.cpp
     MawSpecExampleTests.cpp
@@ -170,6 +171,7 @@ add_executable(openyamm_unit_tests
     IndoorRenderRevisionTests.cpp
     InventoryEquipRegressionTests.cpp
     LegacyLuaExportTests.cpp
+    CoopSharedGiftTests.cpp
     EventScriptingTests.cpp
     LuaSandboxTests.cpp
     ContentModBehaviorTests.cpp
@@ -336,6 +338,8 @@ add_executable(openyamm_unit_tests
     ../game/content/RulesetDefinition.cpp
     ../game/content/RulesetOptions.cpp
     ../game/coop/CoopCharacter.cpp
+    ../game/coop/CoopCodec.cpp
+    ../engine/net/ByteStream.cpp
     ../game/data/ActorNameResolver.cpp
     ../game/data/GameDataLoader.cpp
     ../game/data/GameDataRepository.cpp
@@ -391,6 +395,7 @@ add_executable(openyamm_unit_tests
     ../game/gameplay/GenericActorDialog.cpp
     ../game/gameplay/HouseInteraction.cpp
     ../game/gameplay/HouseServiceRuntime.cpp
+    ../game/gameplay/SharedPouch.cpp
     ../game/gameplay/JournalArcomageRuntime.cpp
     ../game/gameplay/JournalQuestRuntime.cpp
     ../game/gameplay/MasteryTeacherDialog.cpp
@@ -456,6 +461,7 @@ add_executable(openyamm_unit_tests
     ../game/items/PriceCalculator.cpp
     ../game/items/ItemRuntime.cpp
     ../game/items/WorldItemShape.cpp
+    ../game/party/LentSkills.cpp
     ../game/party/Party.cpp
     ../game/party/SpellCooldowns.cpp
     ../game/party/SummonerPets.cpp
@@ -699,6 +705,7 @@ add_executable(openyamm_runtime_tests
     MapStateResetRuntimeTests.cpp
     MawMm9ShopRuntimeTests.cpp
     CoopNetTests.cpp
+    CoopSharedSkillsTests.cpp
     HeldKeyRepeatTests.cpp
 )
 

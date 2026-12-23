@@ -4,6 +4,7 @@
 #include "game/gameplay/GameplayActionController.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/PlayerId.h"
+#include "game/gameplay/SharedPouch.h"
 #include "game/party/PartySpellSystem.h"
 
 #include <array>
@@ -18,6 +19,7 @@
 namespace OpenYAMM::Game
 {
 class GameSession;
+struct FoundGold;
 class GameplayScreenRuntime;
 class ItemTable;
 class SpellTable;
@@ -60,7 +62,7 @@ public:
     virtual void restVote(bool accept) = 0;
     virtual void returnDowned() = 0;
     // A lying item, by its key (IGameplayWorldRuntime::worldItemKey): the host takes it out of its world and this
-    // game is given it (GameplayInteractionController::receiveTakenWorldItem).
+    // game's party is given it there (CoopSession::hostGiveItem).
     virtual void takeWorldItem(uint32_t itemKey) = 0;
     // The player walked into the map's edge and agreed to go where it leads: its proposal to the other players.
     virtual void proposeTravel(const EventRuntimeState::PendingMapMove &move) = 0;
@@ -71,6 +73,11 @@ public:
     virtual void stepOutToTravel(const EventRuntimeState::PendingMapMove &move) = 0;
     // The player leaves the session for now without a trip of its own (it does not go where the others travel).
     virtual void stepOutOfSession() = 0;
+    // The players' shared pouch is the host's: what this game's player does with it is asked of the host, and nothing
+    // moves here until the host's answer. Not heard while the last request waits for its answer.
+    virtual void sharedPouch(const SharedPouch::Request &request) = 0;
+    // Whether such a request waits for its answer. What this game changes of its party meanwhile the answer undoes.
+    virtual bool sharedPouchWaits() const = 0;
 };
 
 // What a player does to the world: every attack, cast, activation of something in the world and use of a held item
@@ -148,8 +155,14 @@ public:
     // stepped on.
     bool runReplicaWorldCall(PlayerId player, std::span<const uint8_t> call);
     // Takes a lying item out of the world for a player (a guest's request): what its taking sets off in the map
-    // (a placed pickup's event) is that player's doing.
-    bool takeWorldItem(PlayerId player, size_t worldItemIndex, GameplayWorldItemInspectState &taken);
+    // (a placed pickup's event) is that player's doing. Gold is shared out at once, as the host's own finds are
+    // (creditFoundGold); an item is for the caller to give.
+    bool takeWorldItem(
+        PlayerId player, size_t worldItemIndex, GameplayWorldItemInspectState &taken, FoundGold &foundGold);
+    // Puts something into the players' shared pouch, takes something out or sells from it (SharedPouch.h): done here in
+    // the game that runs the world, asked of the host in a guest's. The player is told on its status bar.
+    // `give` hands a guest what it takes (CoopSession::hostGiveItem); without it the item goes to the party here.
+    void sharedPouch(PlayerId player, const SharedPouch::Request &request, const SharedPouch::Give &give = {});
     // The amount a guest typed at the bank, which asked that player for it (its Deposit or Withdraw choice).
     bool houseBankAmount(PlayerId player, uint32_t amount);
     bool touchPositionTrigger(PlayerId player, const ReplicaPositionTrigger &trigger);

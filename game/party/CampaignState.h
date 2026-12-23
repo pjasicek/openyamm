@@ -116,6 +116,8 @@ public:
         std::unordered_set<uint32_t> unavailableNpcIds;
         // Saved where the party's pouches are, as the third of them (SaveGame.cpp, readPouches).
         std::vector<InventoryItem> questPouch;
+        // At the end of the party's record in a save.
+        std::vector<InventoryItem> sharedPouch;
         std::optional<TempleVisit> lastTemple;
     };
 
@@ -189,6 +191,15 @@ public:
     bool questPouchShared() const;
     void setQuestPouchShared(bool shared);
 
+    // The players' shared pouch (ItemPouch::Shared): what one player of a co-op session put there for the others. It
+    // stays in the host's world when players leave. SharedPouch.h moves its items, in the host's game alone.
+    const std::vector<InventoryItem> &sharedPouch() const;
+    std::vector<InventoryItem> &sharedPouch();
+    // Whether a session is on, so that players may put things in (CoopRules::sharedPouch); no part of a save. Closed,
+    // what lies in it can still be taken out and sold.
+    bool sharedPouchOpen() const;
+    void setSharedPouchOpen(bool open);
+
     bool hasFoundArtifactItem(uint32_t itemId) const;
     void markArtifactItemFound(uint32_t itemId);
     void clearFoundArtifactItems();
@@ -228,5 +239,7 @@ private:
     std::unordered_set<uint32_t> m_unavailableNpcIds;
     std::vector<InventoryItem> m_questPouch;
     bool m_questPouchShared = false;
+    std::vector<InventoryItem> m_sharedPouch;
+    bool m_sharedPouchOpen = false;
 };
 }

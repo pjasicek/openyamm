@@ -1254,6 +1254,113 @@ TEST_CASE("Standard's party pouches: potions and quest items go to the party's p
     CHECK_EQ(maw.pouchItems(ItemPouch::Alchemy).size(), 1u);
 }
 
+TEST_CASE("A horseshoe is the finder's in a co-op session, and a quest item is the world's")
+{
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    const ItemTable &itemTable = OpenYAMM::Tests::regressionGameData().itemTable;
+    constexpr uint32_t HorseshoeId = 1448;
+    constexpr uint32_t KeyId = 620;
+    InventoryItem horseshoe = {};
+    horseshoe.objectDescriptionId = HorseshoeId;
+    Character member = {};
+    member.name = "Member";
+    member.birthYear = CharacterAgeReferenceYear - 30;
+    PartySeed seed = {};
+    seed.members.assign(1, member);
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+
+    for (const bool maw : {false, true})
+    {
+        CAPTURE(maw);
+        Party party = maw ? mawParty(rules, 1) : Party{};
+
+        if (!maw)
+        {
+            party.seed(seed);
+        }
+
+        party.setItemTable(&itemTable);
+
+        // Alone, as ever: MAW's quest pouch, Standard's bags.
+        CHECK_EQ(party.pouchFor(horseshoe), maw ? std::optional<ItemPouch>(ItemPouch::Quest) : std::nullopt);
+        REQUIRE(party.tryGrantItem(HorseshoeId));
+        REQUIRE(party.tryGrantItem(KeyId));
+        CHECK_EQ(party.pouchItems(ItemPouch::Quest).size(), maw ? 2u : 0u);
+
+        // In a session the key is the world's, the horseshoe its owner's: into the bags, by the host's hand alone.
+        party.campaign().setQuestPouchShared(true);
+        party.gatherPouchItems();
+        party.sortPouchItems();
+        CHECK_EQ(party.pouchItems(ItemPouch::Quest).size(), maw ? 2u : 1u);
+        CHECK_EQ(party.takeOwnItemsFromQuestPouch(), maw ? 1u : 0u);
+        REQUIRE_EQ(party.pouchItems(ItemPouch::Quest).size(), 1u);
+        CHECK_EQ(party.pouchItems(ItemPouch::Quest)[0].objectDescriptionId, KeyId);
+        REQUIRE_EQ(party.member(0)->inventory.size(), 1u);
+        CHECK_EQ(party.member(0)->inventory[0].objectDescriptionId, HorseshoeId);
+        CHECK_FALSE(party.pouchFor(horseshoe).has_value());
+        CHECK_EQ(party.takeOwnItemsFromQuestPouch(), 0u);
+
+        // A find goes to the bags, or to the loot pouch where the player has it so; there is room for it there.
+        CHECK(party.canGrantLootItem(horseshoe));
+        party.setLootPouch(true);
+        CHECK(party.canGrantLootItem(horseshoe));
+        REQUIRE(party.tryGrantLootItem(horseshoe, nullptr, nullptr));
+        CHECK_EQ(party.pouchItems(ItemPouch::Loot).size(), 1u);
+        party.setLootPouch(false);
+        REQUIRE(party.tryGrantLootItem(horseshoe, nullptr, nullptr));
+        CHECK_EQ(party.member(0)->inventory.size(), 2u);
+
+        // The session over, MAW gathers them again; Standard has them in the bags as before.
+        party.campaign().setQuestPouchShared(false);
+        party.gatherPouchItems();
+        CHECK_EQ(party.member(0)->inventory.size(), maw ? 0u : 2u);
+        CHECK_EQ(party.inventoryItemCount(HorseshoeId), 3);
+    }
+
+    // Quest items among the new loot, or waiting for room, are a world's too: they stay with it when a session starts,
+    // and a character that brings some along all the same leaves them.
+    for (const bool stays : {true, false})
+    {
+        CAPTURE(stays);
+        Party party = {};
+        party.seed(seed);
+        party.setItemTable(&itemTable);
+        InventoryItem key = {};
+        key.objectDescriptionId = KeyId;
+        InventoryItem sword = {};
+        sword.objectDescriptionId = 1;
+        REQUIRE(party.addToPouch(ItemPouch::Loot, key));
+        REQUIRE(party.addToPouch(ItemPouch::Loot, sword));
+        party.waitingGivenItems() = {key, sword, horseshoe};
+        CHECK_EQ(party.gatherLooseQuestItems(), 0u);
+        party.campaign().setQuestPouchShared(true);
+        CHECK_EQ(stays ? party.gatherLooseQuestItems() : party.dropQuestItemsFromBags(), 2u);
+        CHECK_EQ(party.pouchItems(ItemPouch::Quest).size(), stays ? 2u : 0u);
+        REQUIRE_EQ(party.pouchItems(ItemPouch::Loot).size(), 1u);
+        CHECK_EQ(party.pouchItems(ItemPouch::Loot)[0].objectDescriptionId, 1u);
+        CHECK_EQ(party.waitingGivenItems().size(), 2u);
+    }
+
+    // With no room it stays in the pouch rather than get lost.
+    Party full = {};
+    full.seed(seed);
+    full.setItemTable(&itemTable);
+    full.campaign().setQuestPouchShared(true);
+    full.campaign().questPouch().push_back(horseshoe);
+
+    while (full.tryGrantItem(1))
+    {
+    }
+
+    while (full.tryGrantItem(HorseshoeId))
+    {
+    }
+
+    CHECK_FALSE(full.canGrantLootItem(horseshoe));
+    CHECK_EQ(full.takeOwnItemsFromQuestPouch(), 0u);
+    CHECK_EQ(full.campaign().questPouch().size(), 1u);
+}
+
 TEST_CASE("MAW's pouches survive a save (saves 192 and 193)")
 {
     GameSaveData save;
@@ -1277,6 +1384,34 @@ TEST_CASE("MAW's pouches survive a save (saves 192 and 193)")
     CHECK(restored->party.pouches[size_t(ItemPouch::Alchemy)][0] == potion);
     CHECK_EQ(restored->party.pouches[size_t(ItemPouch::Crafting)].size(), 2u);
     CHECK_EQ(restored->party.campaign.questPouch.size(), 3u);
+}
+
+TEST_CASE("Sell trash on the players' shared pouch's tab picks only what it would pick in the bags")
+{
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    const OpenYAMM::Tests::RegressionGameData &data = OpenYAMM::Tests::regressionGameData();
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    Party party = mawParty(rules, 2);
+    party.setItemTable(&data.itemTable);
+    const HouseEntry *pShop = data.houseTable.get(1);
+    REQUIRE(pShop != nullptr);
+
+    // A plain sword is trash. An artifact, and a sword nobody has identified, wait there for another player.
+    InventoryItem unidentified = packItem(2, 1, 3);
+    unidentified.identified = false;
+    std::vector<InventoryItem> &shared = party.campaign().sharedPouch();
+    shared = {packItem(1, 1, 3), packItem(500, 1, 3), unidentified};
+    shared[1].gridX = 2;
+    shared[2].gridX = 4;
+    const std::vector<BagItemRef> pick =
+        HouseServiceRuntime::findLootPouchTrash(party, data.itemTable, *pShop, ItemPouch::Shared);
+    REQUIRE_EQ(pick.size(), 1u);
+    CHECK_EQ(pick.front().bag, InventoryBags::SharedPouchBag);
+    CHECK_EQ(pick.front().gridX, 0);
+
+    // The same three as one player's new loot all go.
+    party.pouchItemsMutable(ItemPouch::Loot) = shared;
+    CHECK_EQ(HouseServiceRuntime::findLootPouchTrash(party, data.itemTable, *pShop).size(), 3u);
 }
 
 TEST_CASE("the loot pouch takes the party's loot while its setting is on; Sell trash on its tab picks all of it")

@@ -422,7 +422,7 @@ std::optional<SkillRaiseCost> SkillRules::skillRaiseCostDetail(const Character &
 
 IdentifyMonsterReveal SkillRules::identifyMonsterReveal(const Party &party, int monsterLevel) const
 {
-    const Character *pIdentifier = party.bestPartyWideUtilitySkillMember("IdentifyMonster");
+    const Character *pIdentifier = party.bestSharedSkillMember(SharedSkill::IdentifyMonster);
     return pIdentifier != nullptr ? GameMechanics::resolveIdentifyMonsterReveal(*pIdentifier, monsterLevel)
                                   : IdentifyMonsterReveal {};
 }

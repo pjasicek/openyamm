@@ -13,7 +13,7 @@ namespace OpenYAMM::Game
 struct InventoryPouchViewState
 {
     std::optional<ItemPouch> shown;
-    std::array<int, ItemPouchCount> firstRow = {};
+    std::array<int, ItemPouchCount + 1> firstRow = {};
     std::optional<float> thumbDragOffset;
 };
 }

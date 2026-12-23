@@ -1,0 +1,175 @@
+id: coop.net_maw_cover_limits
+title: Cover protects another player only with the session rule on and within reach
+world: mm7
+mode: faithful
+tags: [coop, maw, regression]
+steps:
+  # The host has the tank and the guest is shot at: nobody may cover it with the rule off, nor from 7000 away with it on.
+  # The same fight near with the rule on comes last: there the tank covers, so the zeros before it mean something.
+  - new_game_flow:
+      start_map: 7out03.odm
+      ruleset: "maw:solo"
+      party:
+        members:
+          - {name: Hosttank, class: Champion, level: 200, endurance: 400, might: 60, accuracy: 500, speed: 0,
+             skills: [{name: Sword, level: 10, mastery: 2}, {name: Cover, level: 30, mastery: 3}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: "maw:solo"
+      party:
+        members:
+          - {name: Guestsoft, class: Champion, level: 200, endurance: 400, speed: 0,
+             skills: [{name: Staff, level: 1, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 1200 0 545"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop rule cover off"}
+  - spawn_actor: {monster_id: 172, near_player: 1}
+  - console: {line: "actor immobile last on"}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  # Both games write one combat log here, the last one made.
+  - assert: {combat_log: {cover_max: 0, taken_min: 20}}
+    game: guest
+  # The first archer would turn on the tank, who covers itself.
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - console: {line: "coop rule cover on"}
+  - console: {line: "coop pose 1 7000 0 545"}
+  - advance_runtime: {seconds: 1}
+  - spawn_actor: {monster_id: 172, near_player: 1}
+  - console: {line: "actor immobile last on"}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 7000 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  # Both games write one combat log here, the last one made.
+  - assert: {combat_log: {cover_max: 0, taken_min: 20}}
+    game: guest
+  # Near again, and the rule still on.
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - console: {line: "coop pose 1 1200 0 545"}
+  - advance_runtime: {seconds: 1}
+  - spawn_actor: {monster_id: 172, near_player: 1}
+  - console: {line: "actor immobile last on"}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.5}
+  # Both games write one combat log here, the last one made.
+  - assert: {combat_log: {cover_min: 3}}
+    game: guest

@@ -909,6 +909,22 @@ float InventoryItemUseRuntime::potionDurationSeconds(const Party &party, const P
         + effects.grandmasterAlchemySecondsPerSkill() * static_cast<float>(bestGrandmasterSkill);
 }
 
+bool InventoryItemUseRuntime::usedForGood(const InventoryItem &item, const ItemTable &itemTable)
+{
+    switch (classifyItemUse(item, itemTable))
+    {
+        case InventoryItemUseAction::UseHorseshoe:
+        case InventoryItemUseAction::UseGenieLamp:
+        case InventoryItemUseAction::UseDeckOfFate:
+        case InventoryItemUseAction::GrantTechPoints:
+        case InventoryItemUseAction::GrantSkillPoints:
+            return true;
+
+        default:
+            return false;
+    }
+}
+
 InventoryItemUseAction InventoryItemUseRuntime::classifyItemUse(
     const InventoryItem &item,
     const ItemTable &itemTable,

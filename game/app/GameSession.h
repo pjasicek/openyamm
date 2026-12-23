@@ -19,6 +19,7 @@
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/gameplay/GameplayDialogController.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
+#include "game/gameplay/SharedPouch.h"
 #include "game/gameplay/SummonerPetRuntime.h"
 #include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/maps/SaveGame.h"
@@ -26,6 +27,7 @@
 #include "game/party/WorldSpells.h"
 #include "game/gameplay/QuestHandInMarkers.h"
 #include "game/mm9/Mm9QuestMarkers.h"
+#include "game/rules/CoopRules.h"
 #include "game/rules/LentAura.h"
 #include "game/rules/maw/MawRules.h"
 #include "game/scene/SceneKind.h"
@@ -149,6 +151,20 @@ public:
     // the game, set by whoever hosts or joins (today the console's `coop`).
     void setCoopSession(bool coopSession);
     bool coopSession() const;
+    // What the session's players share: everything, and nothing outside a session (setCoopSession). Set apart from that
+    // only by the host's `coop rule` and, in a guest's game, by the host's message.
+    void setCoopRules(const CoopRules &rules);
+    // What the players took out of the shared pouch and sold from it since the last call, in the game that runs the
+    // world: the session tells every player of it (CoopSession::hostTellSharedPouchUses). Kept with guests alone.
+    struct SharedPouchUse
+    {
+        PlayerId player = LocalPlayer;
+        SharedPouch::Operation operation = SharedPouch::Operation::Take;
+        SharedPouch::Result result;
+    };
+    void noteSharedPouchUse(SharedPouchUse use);
+    std::vector<SharedPouchUse> takeSharedPouchUses();
+    const CoopRules &coopRules() const;
     // Whose simulation a co-op session's world is (game/coop/CoopSession.h): this game's, which other games joined, or
     // another game's, whose world this one shows as a replica. A replica runs no monster AI, no map scripts and no
     // loot rolls: its map's state comes from the host, and what its player does goes to the host as commands.
@@ -188,6 +204,8 @@ public:
         uint32_t bodyOrderSerial = 0;
         // The auras the other players' parties near it lend it now (updateLentAuras), which its game is told.
         std::vector<LentAura> lentAuras;
+        // The same of the shared skills (CoopRules::sharedSkills).
+        std::vector<LentSkill> lentSkills;
         // The player's screens as the host keeps them: while the host does something for the player, this is the
         // session's UI state (gameplayUiController), so a dialogue that opens, a status line and what the cursor
         // holds are this player's and not the host's own. The player's game shows its own copy of them.
@@ -213,12 +231,18 @@ public:
             bool dialogueClosed = false;
             std::vector<std::pair<std::string, float>> statusTexts;
             std::vector<EventRuntimeState::PendingSound> sounds;
+            // An event opened the Dimension Door's or the free Town Portal's window for the player.
+            bool dimensionDoor = false;
+            bool townPortal = false;
             bool any() const
             {
-                return dialogue.has_value() || dialogueClosed || !statusTexts.empty() || !sounds.empty();
+                return dialogue.has_value() || dialogueClosed || !statusTexts.empty() || !sounds.empty()
+                    || dimensionDoor || townPortal;
             }
         };
         Outcome outcome;
+        // An event on this map opened a Dimension Door for the player and it has not gone through one since.
+        bool dimensionDoorOffered = false;
         // The chest and the corpse the player has open, as they stood when the host last did something for the
         // player: the player's game shows them and sends back what its player took out or put in.
         std::optional<GameplayChestViewState> chestView;
@@ -260,6 +284,9 @@ public:
     bool playersWithinAidRadius(PlayerId first, PlayerId second);
     // That, and nothing of the map between them: what a heal, cure or raising of one character needs.
     bool playersInAidSight(PlayerId first, PlayerId second);
+    // The players whose parties may take a monster's hit aimed at this one's (CoopRules::coverOthers): those in the
+    // fight who could heal it from where they stand.
+    std::vector<PlayerId> playersWhoMayCover(PlayerId struck);
     // The height of a party's eyes over its feet in the loaded map, for such a line.
     float partyEyeHeight() const;
     // Whether any player's party can still act. The game is lost only when none can ("Everyone is down").
@@ -739,6 +766,9 @@ private:
     // Twice a second in a host's game with other players: every party is lent the auras of the parties within the
     // aid reach of it (no line of sight needed; the user, 2026-11-21), the strongest of each.
     void updateLentAuras(float deltaSeconds);
+    // On the host, with them and whenever the rules change: every party is lent the best of the other players' shared
+    // skills, wherever they are (LentSkills.h), or none when the host does not share them.
+    void updateLentSkills();
     // The pets of the local party and of every guest in the map (SummonerPetRuntime).
     void updateSummonerPets(IGameplayWorldRuntime &worldRuntime, float deltaSeconds);
     // MM9's Fleet Foot: the speed the local party moves at, by the hostile creatures near it.
@@ -746,6 +776,8 @@ private:
     FleetFootPace m_fleetFootPace;
     float m_lentAuraSeconds = 0.0f;
     bool m_aurasLent = false;
+    CoopRules m_coopRules;
+    std::vector<SharedPouchUse> m_sharedPouchUses;
 
     // Notes where the players arrived when the loaded map has changed, and puts the guests there.
     void updateMapArrival(IGameplayWorldRuntime &worldRuntime);

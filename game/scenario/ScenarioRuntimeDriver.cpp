@@ -3829,6 +3829,21 @@ void ScenarioRuntimeDriver::clickHud(float x, float y)
     session.bindCurrentGameplayInputFrame(nullptr);
 }
 
+void ScenarioRuntimeDriver::pressEscape()
+{
+    GameSession &session = ScenarioGameApplicationAccess::gameSession(m_application);
+    GameplayInputFrame input = {};
+    input.screenWidth = ScenarioViewWidth;
+    input.screenHeight = ScenarioViewHeight;
+    input.pointerX = ScenarioViewWidth * 0.5f;
+    input.pointerY = ScenarioViewHeight * 0.5f;
+    input.keyboardHeld[SDL_SCANCODE_ESCAPE] = true;
+    session.updateGameplay(input, RuntimeStepSeconds, false);
+    input.keyboardHeld[SDL_SCANCODE_ESCAPE] = false;
+    session.updateGameplay(input, RuntimeStepSeconds, false);
+    session.bindCurrentGameplayInputFrame(nullptr);
+}
+
 bool ScenarioRuntimeDriver::clickPetOrder(size_t order, std::string &failure)
 {
     GameSession &session = ScenarioGameApplicationAccess::gameSession(m_application);
@@ -4079,6 +4094,41 @@ bool ScenarioRuntimeDriver::shopSlot(size_t slot, uint32_t &itemId, int &price, 
     price = HouseServiceRuntime::buyPrice(*pParty, data.getItemTable(), data.getStandardItemEnchantTable(),
         data.getSpecialItemEnchantTable(), *pHouseEntry, item, reputation);
     return true;
+}
+
+bool ScenarioRuntimeDriver::readLookOnlyLetter(uint32_t itemId)
+{
+    GameplayScreenRuntime &runtime =
+        ScenarioGameApplicationAccess::gameSession(m_application).gameplayScreenRuntime();
+    Party *pParty = runtime.party();
+
+    for (size_t memberIndex = 0; pParty != nullptr && memberIndex < pParty->members().size(); ++memberIndex)
+    {
+        const std::optional<BagItemRef> found = findCarriedItem(*pParty, memberIndex, itemId);
+
+        if (!found || !InventoryBags::lookOnlyText(*pParty, found->bag))
+        {
+            continue;
+        }
+
+        const InventoryItem *pItem =
+            InventoryBags::itemInBagAt(*pParty, memberIndex, found->bag, found->gridX, found->gridY);
+
+        if (pItem == nullptr || !runtime.itemService().readLetterInPlace(runtime, memberIndex, *pItem))
+        {
+            return false;
+        }
+
+        // The click that opened it is let go, and a second one closes it.
+        const bool stayed = runtime.itemService().keepScrollUntilClick(true)
+            && runtime.itemService().keepScrollUntilClick(false)
+            && runtime.readableScrollOverlayReadOnly().active && !runtime.readableScrollOverlayReadOnly().body.empty();
+        runtime.itemService().keepScrollUntilClick(true);
+        runtime.itemService().keepScrollUntilClick(false);
+        return stayed && !runtime.readableScrollOverlayReadOnly().active;
+    }
+
+    return false;
 }
 
 bool ScenarioRuntimeDriver::liftCarriedItem(uint32_t itemId, std::string &refusal)

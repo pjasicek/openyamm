@@ -152,6 +152,7 @@ add_library(openyamm_game STATIC
     gameplay/GenericActorDialog.cpp
     gameplay/HouseInteraction.cpp
     gameplay/HouseServiceRuntime.cpp
+    gameplay/SharedPouch.cpp
     gameplay/JournalArcomageRuntime.cpp
     gameplay/JournalQuestRuntime.cpp
     gameplay/NpcFollowerRuntime.cpp
@@ -343,6 +344,7 @@ add_library(openyamm_game STATIC
     outdoor/WeatherAudio.cpp
     outdoor/WeatherModel.cpp
     outdoor/WeatherPresentation.cpp
+    party/LentSkills.cpp
     party/Party.cpp
     party/SpellCooldowns.cpp
     party/SummonerPets.cpp

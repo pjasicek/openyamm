@@ -115,7 +115,7 @@ const std::vector<NestedKeys> AssertBlockKeys = {
     {"mechanism", MechanismKeys},
     {"runtime_event_variable", {"id", "value", "min", "max", "member_index"}},
     {"combat_log", {"min_entries", "dealt_min", "taken_min", "with_stages_min", "loot_min", "critical_min",
-        "heal_min", "cover_min"}},
+        "heal_min", "cover_min", "cover_max"}},
     {"ruleset", {"id", "scenario", "difficulty", "progression", "challenge_mode", "rolled_items_min", "report_items",
         "crafted_items_min", "potion_effects_min", "potion_effects_max", "member_classes", "dimension_run",
         "dimension_quest", "madness_pending", "madness_deaths", "map_cleared", "map_slain_min",

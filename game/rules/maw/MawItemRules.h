@@ -164,6 +164,8 @@ public:
     // cost; 7 more, no reputation term
     // (GetMerchantTotalSkill, zzMAW-Skills.lua).
     std::optional<int> merchantValue(const Character &member) const override;
+    // Austerity's: what a seller gets over what a repair costs with this member, in thousandths.
+    int shopServiceMerchantValue(const Character &member) const override;
     std::optional<int> shopRerollCost(const Party &party, const HouseEntry &house) const override;
     // Magic shops and alchemists (CRAFTING.md §6.2, all alchemists by decision): every gem and three in ten other
     // non-equipment items become a crafting material: a special with chance min((gold / 20,000,000)^0.7, 1), else a

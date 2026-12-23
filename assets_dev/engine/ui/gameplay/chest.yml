@@ -154,8 +154,8 @@ elements:
         selected: obsidian_button_tab_selected
       notes: 'Over a shop''s or chest''s party inventory: the party''s pouches in four slots, filled as
         CharacterInventoryPouch1-4 (GameplayHudOverlaySupport::pouchButtons). A slot shows its pouch in the grid
-        below, one scrolling grid; again, the bags. On a shop''s Sell screen, Sell trash on the new loot (leather pouch) tab picks
-        every item of it the shop buys.'
+        below, one scrolling grid; again, the bags. On a shop''s Sell screen, Sell trash on the new loot (leather
+        pouch) tab picks every item of it the shop buys.'
     - id: ChestInventoryPouch2
       anchor: top_left
       offset_x: 336
@@ -198,6 +198,21 @@ elements:
         pressed: obsidian_button_tab_pressed
         selected: obsidian_button_tab_selected
       notes: 'A pouch slot (see ChestInventoryPouch1).'
+    - id: ChestInventoryPouch5
+      anchor: top_left
+      offset_x: 422
+      offset_y: -22
+      width: 24
+      height: 20
+      z_index: 300
+      interactive: true
+      asset:
+        default: obsidian_button_tab_normal
+        highlighted: obsidian_button_tab_hover
+        pressed: obsidian_button_tab_pressed
+        selected: obsidian_button_tab_selected
+      notes: 'The players'' shared pouch (see CharacterInventoryPouch5). On a shop''s Sell screen its things are sold
+        for all players, and Sell trash picks what would be trash in the bags.'
     - id: ChestInventoryBagTab1
       anchor: top_left
       offset_x: 7

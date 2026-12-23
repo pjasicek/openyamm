@@ -4625,6 +4625,12 @@ int scenarioPlayHudClick(lua_State *pLuaState)
     return 0;
 }
 
+int scenarioPlayEscape(lua_State *pLuaState)
+{
+    scenarioPlayContext(pLuaState).pContext->runtimeDriver->pressEscape();
+    return 0;
+}
+
 int scenarioPlayStatus(lua_State *pLuaState)
 {
     ScenarioPlayContext &play = scenarioPlayContext(pLuaState);
@@ -5004,6 +5010,15 @@ int scenarioPlayTake(lua_State *pLuaState)
     return 2;
 }
 
+// A player clicking a letter in a pouch its game only shows (a guest's quest pouch): true when it opened to read.
+int scenarioPlayReadLetter(lua_State *pLuaState)
+{
+    ScenarioPlayContext &play = scenarioPlayContext(pLuaState);
+    lua_pushboolean(pLuaState,
+        play.pContext->runtimeDriver->readLookOnlyLetter(uint32_t(luaL_checkinteger(pLuaState, 1))));
+    return 1;
+}
+
 std::string scenarioMechanismStateText(uint16_t state);
 
 int scenarioPlayDoorState(lua_State *pLuaState)
@@ -5192,18 +5207,20 @@ bool runPlayLua(
     luaL_requiref(pLuaState, LUA_TABLIBNAME, luaopen_table, 1);
     luaL_requiref(pLuaState, LUA_MATHLIBNAME, luaopen_math, 1);
     lua_settop(pLuaState, 0);
-    const std::array<std::pair<const char *, lua_CFunction>, 35> functions = {{
+    const std::array<std::pair<const char *, lua_CFunction>, 37> functions = {{
         {"shop_slot", scenarioPlayShopSlot},
         {"clear_hostiles", scenarioPlayClearHostiles}, {"hostiles", scenarioPlayHostiles}, {"party", scenarioPlayParty},
         {"held", scenarioPlayHeld},
         {"hover", scenarioPlayHover},
-        {"stow", scenarioPlayStow}, {"take", scenarioPlayTake}, {"conditions", scenarioPlayConditions},
+        {"stow", scenarioPlayStow}, {"take", scenarioPlayTake},
+        {"read_letter", scenarioPlayReadLetter}, {"conditions", scenarioPlayConditions},
         {"item_count", scenarioPlayItemCount}, {"item_identified", scenarioPlayItemIdentified},
         {"pack_items", scenarioPlayPackItems},
         {"classes", scenarioPlayClasses}, {"experience", scenarioPlayExperience}, {"gold", scenarioPlayGold},
         {"remember", scenarioPlayRemember}, {"recall", scenarioPlayRecall},
         {"discard", scenarioPlayDiscard}, {"door_state", scenarioPlayDoorState},
         {"click", scenarioPlayClick}, {"hud_click", scenarioPlayHudClick}, {"wait", scenarioPlayWait},
+        {"escape", scenarioPlayEscape},
         {"status", scenarioPlayStatus},
         {"qbit", scenarioPlayQBit}, {"journal_quest", scenarioPlayJournalQuest}, {"has_item", scenarioPlayHasItem},
         {"initiative", scenarioPlayInitiative},
@@ -6536,8 +6553,9 @@ bool runDetonateActor(
 
 // assert charges: {started, hits, misses, frenzies, detonations, blasts, cancels and min_ of each}: the map's charges,
 // frenzies and detonations (charges started, blasts, charges cancelled) so far (exact or at least).
-// combat_log: {min_entries, dealt_min, taken_min, with_stages_min, loot_min, critical_min}: the combat log's entries
-// so far (loot: the loot filter's "Filtered: ... -> N gold" lines; critical: the party's critical hits).
+// combat_log: {min_entries, dealt_min, taken_min, with_stages_min, loot_min, critical_min, heal_min, cover_min,
+// cover_max}: the combat log's entries so far (loot: the loot filter's "Filtered: ... -> N gold" lines; critical: the
+// party's critical hits).
 bool assertCombatLog(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -6588,6 +6606,13 @@ bool assertCombatLog(
                 + ", found " + std::to_string(count));
             return false;
         }
+    }
+
+    if (node["cover_max"] && covers > node["cover_max"].as<size_t>())
+    {
+        failures.push_back(stepLocation(step) + ": combat_log cover_max " + node["cover_max"].as<std::string>()
+            + ", found " + std::to_string(covers));
+        return false;
     }
 
     return true;

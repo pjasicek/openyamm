@@ -1,0 +1,42 @@
+id: coop.net_shared_pouch_host_stops
+title: "Co-op - the host ends the game while a request to the shared pouch is under way"
+world: mm8
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        Every message takes 300 ms. The host ends the game before the guest's request reaches it: it does nothing
+        more for its guests, and the guest, told so, goes home with its sword.
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 100
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 200
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - damage_actor: {all: true, amount: 1000000}
+  - grant_item: {item_id: 1, member_index: 0}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - coop_network: {delay_ms: 300}
+  - console: {line: "coop pouch put 1"}
+    game: guest
+  - advance_runtime: {seconds: 0.1}
+  - console: {line: "coop leave"}
+  - advance_runtime: {seconds: 4}
+  - console: {line: "coop check 0 shared_items = 0"}
+  - play_lua: {source: "local n = item_count(1) + (held() == 1 and 1 or 0) if n ~= 1 then error('swords at home: ' .. n) end"}
+    game: guest

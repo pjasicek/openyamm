@@ -657,6 +657,7 @@ bool GameplayItemService::tryUseHeldItemOnPartyMember(
             request.skillMasteryOverride = useResult.spellSkillMasteryOverride;
             request.bypassRequiredMastery = useResult.spellBypassRequiredMastery;
             request.fromScroll = true;
+            request.scrollItemId = m_session.coopReplica() ? heldItem.item.objectDescriptionId : 0;
             request.spendMana = false;
             request.applyRecovery = true;
 
@@ -668,10 +669,15 @@ bool GameplayItemService::tryUseHeldItemOnPartyMember(
             // The party's rules may hand the scroll back (MAW: a solo traveller's): it goes back to the caster's bag,
             // or stays in hand when the bag is full. The character screen closes below either way, so a click on the
             // spell's destination map cannot reach the inventory under it (Sort, Drop).
+            // In a co-op guest's game so does one whose spell still waits for its target: the host takes it with the
+            // cast, and a choice called off or a cast refused leaves it.
             Character *pCaster = pParty->member(memberIndex);
+            const bool paidAtTheCast = m_session.coopReplica()
+                && (m_session.gameplayScreenState().pendingSpellTarget().active
+                    || runtime.utilitySpellOverlayReadOnly().active);
 
-            if (!pParty->rules().spells.keepsScroll(*pParty, useResult.spellId)
-                || (pCaster != nullptr && pCaster->addInventoryItem(heldItem.item)))
+            if (heldItem.active && ((!paidAtTheCast && !pParty->rules().spells.keepsScroll(*pParty, useResult.spellId))
+                || (pCaster != nullptr && pCaster->addInventoryItem(heldItem.item))))
             {
                 heldItem = {};
                 pParty->clearHeldItemForQueries();
@@ -1879,6 +1885,50 @@ bool GameplayItemService::showReadableScroll(
     overlay.title = useResult.readableTitle;
     overlay.body = useResult.readableBody;
     learnRecipeScroll(runtime, *pParty, memberIndex, item.objectDescriptionId);
+    return true;
+}
+
+bool GameplayItemService::readLetterInPlace(
+    GameplayScreenRuntime &runtime,
+    size_t memberIndex,
+    const InventoryItem &item)
+{
+    if (!showReadableScroll(runtime, memberIndex, item))
+    {
+        return false;
+    }
+
+    GameplayUiController::ReadableScrollOverlayState &overlay =
+        m_session.gameplayUiController().readableScrollOverlay();
+    overlay.staysUntilClick = true;
+    overlay.openingClickHeld = true;
+    runtime.triggerPortraitFaceAnimation(memberIndex, FaceAnimationId::ReadScroll);
+    return true;
+}
+
+bool GameplayItemService::keepScrollUntilClick(bool mouseButtonHeld)
+{
+    GameplayUiController::ReadableScrollOverlayState &overlay =
+        m_session.gameplayUiController().readableScrollOverlay();
+
+    if (!overlay.active || !overlay.staysUntilClick)
+    {
+        return false;
+    }
+
+    if (overlay.openingClickHeld)
+    {
+        overlay.openingClickHeld = mouseButtonHeld;
+    }
+    else if (mouseButtonHeld)
+    {
+        overlay.closeClickStarted = true;
+    }
+    else if (overlay.closeClickStarted)
+    {
+        closeReadableScrollOverlay();
+    }
+
     return true;
 }
 

@@ -745,6 +745,31 @@ bool GameplayUiRuntime::ensureDimensionDoorDestinationsLoaded()
         return false;
     }
 
+    const MergedDimensionDoorScreen *pScreen = m_pDataRepository->mergedDimensionDoorTable().screen();
+
+    if (pScreen == nullptr)
+    {
+        return false;
+    }
+
+    GameplayTownPortalContinent continent = {};
+    continent.groupName = "DimensionDoor";
+    continent.backgroundTextureName = pScreen->backdrop;
+    continent.destinations = dimensionDoorDestinations();
+    m_townPortalContinents.push_back(std::move(continent));
+    m_townPortalDestinationsLoaded = true;
+    return !townPortalDestinations().empty();
+}
+
+std::vector<GameplayTownPortalDestination> GameplayUiRuntime::dimensionDoorDestinations() const
+{
+    std::vector<GameplayTownPortalDestination> destinations;
+
+    if (m_pDataRepository == nullptr || !m_pDataRepository->isBound())
+    {
+        return destinations;
+    }
+
     // One door per continent (dimension_doors.yml and the worlds' own) on the screen with a place for each; a door
     // into a world this installation or ruleset lacks stays dark.
     const MergedDimensionDoorTable &doorTable = m_pDataRepository->mergedDimensionDoorTable();
@@ -752,13 +777,10 @@ bool GameplayUiRuntime::ensureDimensionDoorDestinationsLoaded()
 
     if (pScreen == nullptr)
     {
-        return false;
+        return destinations;
     }
 
     const uint32_t doorCount = uint32_t(pScreen->places.size());
-    GameplayTownPortalContinent continent = {};
-    continent.groupName = "DimensionDoor";
-    continent.backgroundTextureName = pScreen->backdrop;
 
     // The doors take the screen's places in their order (the new-game card order); a dark door keeps its place.
     for (size_t doorIndex = 0; doorIndex < doorTable.doors().size() && doorIndex < doorCount; ++doorIndex)
@@ -788,7 +810,7 @@ bool GameplayUiRuntime::ensureDimensionDoorDestinationsLoaded()
         };
         const GameplayTownPortalDestination::QBitLanding homeLanding = toLanding(home);
         GameplayTownPortalDestination destination = {};
-        destination.id = "DimensionDoor:" + door.key;
+        destination.id = DimensionDoorActionPrefix + door.key;
         destination.label = door.label;
         destination.iconTextureName = toLowerCopy(picture->second);
         destination.mapName = pMap->fileName;
@@ -819,12 +841,10 @@ bool GameplayUiRuntime::ensureDimensionDoorDestinationsLoaded()
             destination.qbitLandings.push_back(toLanding(door.landings[index]));
         }
 
-        continent.destinations.push_back(std::move(destination));
+        destinations.push_back(std::move(destination));
     }
 
-    m_townPortalContinents.push_back(std::move(continent));
-    m_townPortalDestinationsLoaded = true;
-    return !townPortalDestinations().empty();
+    return destinations;
 }
 
 const std::string &GameplayUiRuntime::townPortalBackgroundTextureName() const

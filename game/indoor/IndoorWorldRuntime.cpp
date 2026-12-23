@@ -23624,8 +23624,9 @@ void IndoorWorldRuntime::rewardRulesetMapProgress()
         return;
     }
 
-    const std::string message = m_pParty->rules().experience.rewardMapProgress(*m_pParty, progress);
     EventRuntimeState *pEventRuntimeState = eventRuntimeState();
+    const std::string message =
+        m_pParty->rules().experience.rewardMapProgress(*m_pParty, progress, pEventRuntimeState);
 
     if (!message.empty() && pEventRuntimeState != nullptr)
     {

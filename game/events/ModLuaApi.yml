@@ -57,9 +57,9 @@ api: "1.1"
 # A change a script may depend on raises its feature's revision, or adds a feature at revision 1; `since` stays the
 # API version. Revisions: observers 2 adds map_enter's `cause`; questions 1 is evt.AskQuestion; player_bits 1 is
 # PlayerBit, IsPlayerBitSet, SetPlayerBit and ClearPlayerBit; party 1 is evt.QuestCompleteFeedback,
-# evt.FaceAnimation, evt.PartyMemberKnowsSpell and evt.RulesetInfo; map_objects 3 is evt.GetMapActorPosition,
-# evt.IsMapActorHostile and evt.SetMapActorPosition; behaviors 1 is a mod's own actor behaviours, with
-# evt.SetActorBehavior and evt.TriggerActor; event_replacement 1 is mod.replaceEvent and mod.original.
+# evt.FaceAnimation, evt.PartyMemberKnowsSpell and evt.RulesetInfo, party 2 evt.ShareGift; map_objects 3 is
+# evt.GetMapActorPosition, evt.IsMapActorHostile and evt.SetMapActorPosition; behaviors 1 is a mod's own actor
+# behaviours, with evt.SetActorBehavior and evt.TriggerActor; event_replacement 1 is mod.replaceEvent and mod.original.
 features:
   - {name: observers, revision: 3}
   - {name: settings, revision: 1}
@@ -75,7 +75,7 @@ features:
   - {name: map_timers, revision: 1}
   - {name: map_objects, revision: 3}
   - {name: behaviors, revision: 1}
-  - {name: party, revision: 1}
+  - {name: party, revision: 2}
   - {name: event_replacement, revision: 1}
   - {name: summons, revision: 1}
 library: [assert, error, ipairs, next, pairs, pcall, select, tonumber, tostring, type, xpcall, string, table, math]
@@ -1063,6 +1063,18 @@ entries:
     stability: stable
     queued: true
     doc: "The quest sound and the sparkle on every portrait; changes no quest state (party 1)."
+    signatures:
+      - params: []
+  - name: evt.ShareGift
+    kind: action
+    since: "1.1"
+    stability: stable
+    doc: >-
+      Co-op: what this handler gives characters for good (AddValue of a base stat, a resistance or skill points), and a
+      bonus until rest given to the whole party, every other player gets too (party 2). For a thing one player uses up
+      for everyone and a named map variable marks; a handler that sets a QBit or a MapVar(n) for the first time shares
+      by itself, except by a MapVar(n) it compares with more than 1 (a count of doses). Nothing is shared when the handler also sets a player bit, asks for a class, does damage, sets a
+      condition or takes a payment. Alone it does nothing.
     signatures:
       - params: []
   - name: evt.FaceAnimation

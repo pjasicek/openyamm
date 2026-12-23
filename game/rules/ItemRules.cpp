@@ -334,6 +334,11 @@ std::optional<int> ItemRules::merchantValue(const Character &) const
     return std::nullopt;
 }
 
+int ItemRules::shopServiceMerchantValue(const Character &) const
+{
+    return 0;
+}
+
 std::optional<int> ItemRules::shopRerollCost(const Party &, const HouseEntry &) const
 {
     return std::nullopt;

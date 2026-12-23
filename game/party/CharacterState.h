@@ -96,6 +96,8 @@ struct CharacterResistanceSet
     int dark = 0;
     int physical = 0;
     int magic = 0;
+
+    bool operator==(const CharacterResistanceSet &) const = default;
 };
 
 struct CharacterResistanceImmunitySet
@@ -130,6 +132,8 @@ struct CharacterStatBonuses
     int meleeDamage = 0;
     int rangedDamage = 0;
     CharacterResistanceSet resistances = {};
+
+    bool operator==(const CharacterStatBonuses &) const = default;
 };
 
 struct CharacterEquipment

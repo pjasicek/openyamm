@@ -537,6 +537,8 @@ end
 
 function Xeen.markToday(key)
     evt.SetMapVar(key, Xeen.today() + 1)
+    -- In co-op the day's blessing of the whole party is every player's.
+    evt.ShareGift()
 end
 
 -- ---------------------------------------------------------------------------------------------------------------------

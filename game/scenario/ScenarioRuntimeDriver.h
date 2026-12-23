@@ -485,6 +485,9 @@ public:
     // that carries one, or out of the party's pouch it lies in. False when nobody carries one, the cursor holds
     // something or the game refuses the lift: `refusal` then has the status line of a pouch it only shows.
     bool liftCarriedItem(uint32_t itemId, std::string &refusal);
+    // A click on a letter in a pouch this game only shows: whether it opened to read (then closed again). An item
+    // that can be lifted, or is no letter, is false.
+    bool readLookOnlyLetter(uint32_t itemId);
     // The open stock screen's slot as the player sees it: the item on it (0 for an empty slot) and the price a click
     // on it charges. False when no stock screen is open.
     bool shopSlot(size_t slot, uint32_t &itemId, int &price, std::string &failure);
@@ -496,6 +499,8 @@ public:
     bool runConsoleLine(const std::string &line, std::string &output, std::string &failure);
     // A left press and release in the scenario's 640 x 480 gameplay viewport.
     void clickHud(float x, float y);
+    // Escape pressed and let go over play: calls off a spell that waits for its target, or closes the open window.
+    void pressEscape();
     // Clicks the pet order's button (GameplayPetHud: the compartment or the solo row) and runs the order it gives.
     bool clickPetOrder(size_t order, std::string &failure);
     // The launch directives debug.startup_console_file and debug.exit_pose_path, done as the game does them; output

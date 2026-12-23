@@ -38,6 +38,8 @@ public:
         uint32_t skillLevelOverride = 0;
         SkillMastery skillMasteryOverride = SkillMastery::None;
         bool bypassRequiredMastery = false;
+        // PartySpellCastRequest::scrollItemId
+        uint32_t scrollItemId = 0;
         bool spendMana = true;
         bool applyRecovery = true;
         PartySpellCastTargetKind targetKind = PartySpellCastTargetKind::None;

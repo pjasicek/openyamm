@@ -142,6 +142,10 @@ public:
     // One entry per party member, in portrait order; empty for items that are not spellbooks.
     static std::vector<SpellbookKnowledge> spellbookKnowledge(const Party &party, const ItemDefinition &itemDefinition);
 
+    // Whether using the item up gives the character something for good that is counted (skill or tech points, a lamp's
+    // or a deck's gift): a horseshoe, Hesper's Engrams, MM9's Clover. In a co-op session such an item must be gone
+    // where its gift is kept (CoopCharacter.h).
+    static bool usedForGood(const InventoryItem &item, const ItemTable &itemTable);
     static InventoryItemUseAction classifyItemUse(
         const InventoryItem &item,
         const ItemTable &itemTable,

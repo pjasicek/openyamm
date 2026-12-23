@@ -39,6 +39,40 @@ Party::Snapshot mergeGuestCharacter(
     const Party::Snapshot &host,
     const Party::Snapshot &put);
 
+// The merge above keeps the host's bags whole when the host changed them, and adds up skill points: a horseshoe the
+// guest's player used meanwhile came back beside the points it gave. For the items that give something for good
+// (InventoryItemUseRuntime::usedForGood) the count is settled here, after the merge and only when
+// hostChangedWhatIsCarried: what the guest's game no longer has of them (used, dropped, put into a chest) is taken out
+// of the merged party, and one that only moved between the bags and the hand is there once.
+// Each party comes with what its player's hand holds.
+void settleItemsUsedForGood(
+    const Party::Snapshot &base,
+    const std::optional<InventoryItem> &baseHand,
+    const Party::Snapshot &host,
+    const std::optional<InventoryItem> &hostHand,
+    const Party::Snapshot &put,
+    const std::optional<InventoryItem> &putHand,
+    const ItemTable &itemTable,
+    Party::Snapshot &merged,
+    std::optional<InventoryItem> &mergedHand);
+
+// Likewise after the merge and only then: the items that wait for room (Party::waitingGivenItems) are the host's with
+// the bags, as what the guest's game put from there into its bags is not there. One it took into the hand waits no
+// more where that hand is kept.
+void settleWaitingItems(
+    const Party::Snapshot &host,
+    const std::optional<InventoryItem> &hostHand,
+    const std::optional<InventoryItem> &mergedHand,
+    Party::Snapshot &merged);
+
+// After the merge went into its party: a member both games changed (an altar's Endurance in the host's, a barrel's in
+// the guest's) has the maximum hit and spell points of what it now is, which are neither game's.
+void refreshMergedResources(
+    const Party::Snapshot &base,
+    const Party::Snapshot &host,
+    const Party::Snapshot &put,
+    Party &mergedParty);
+
 // Whether the host changed what the party carries or wears since the base: then all of it is the host's in the
 // merge, and what a guest's game holds in its hand goes with it.
 bool hostChangedWhatIsCarried(const Party::Snapshot &base, const Party::Snapshot &host);
@@ -95,6 +129,8 @@ struct CharacterVitals
         float whirlwindSeconds = 0.0f;
         // An Assassin's arrow earns half a point.
         uint8_t comboHalves = 0;
+        // What a Cover brought and what helps the next one (coverCounters).
+        uint8_t coverCounters = 0;
 
         bool operator==(const Member &) const = default;
     };
@@ -128,6 +164,16 @@ struct CharacterVitals
 
     bool operator==(const CharacterVitals &) const = default;
 };
+
+// MAW's Retaliation stacks (0-3), the whole seconds they last (0-10) and the Grandmaster's bonus to the next Cover
+// roll in one byte: the host rolls Cover and stores the stacks, the guest's game spends and lapses them and earns the
+// bonus with its blows. False when the byte is none of these.
+uint8_t coverCounters(const Character &member);
+bool setCoverCounters(Character &member, uint8_t counters);
+
+// Takes each of `items` out of a character that goes home, once each: from the things that wait for a place, the bags,
+// the pouches or, when it is in none of them, from what is worn. An item that is nowhere is no matter.
+void leaveOutItems(Party::Snapshot &character, const std::vector<InventoryItem> &items);
 
 CharacterVitals takeCharacterVitals(const Party::Snapshot &party);
 // The clocks withoutCharacterVitals sets aside that are no vitals (the timed stat bonuses, a ruleset's potion effects

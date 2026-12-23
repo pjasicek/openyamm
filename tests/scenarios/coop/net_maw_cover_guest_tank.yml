@@ -1,0 +1,114 @@
+id: coop.net_maw_cover_guest_tank
+title: A guest's Cover also protects the host, without Solo Run
+world: mm7
+mode: faithful
+tags: [coop, maw, regression]
+steps:
+  # OY-1348, the other way round and with Solo Run off: the host is shot at and the guest has the tank.
+  - new_game_flow:
+      start_map: 7out03.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        members:
+          - {name: Hostsoft, class: Champion, level: 200, endurance: 400, speed: 0,
+             skills: [{name: Staff, level: 1, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        members:
+          - {name: Guesttank, class: Champion, level: 200, endurance: 400, might: 60, accuracy: 500, speed: 0,
+             skills: [{name: Sword, level: 10, mastery: 2}, {name: Cover, level: 30, mastery: 3}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 1200 0 545"}
+  - advance_runtime: {seconds: 1}
+  - spawn_actor: {monster_id: 172, near_party: true}
+  - console: {line: "actor immobile last on"}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor last attack1 at_party"}
+  - advance_runtime: {seconds: 0.5}
+  # Both games write one combat log here, the last one made.
+  - assert: {combat_log: {cover_min: 8, taken_min: 40}}
+    game: guest

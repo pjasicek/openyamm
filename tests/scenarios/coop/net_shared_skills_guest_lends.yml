@@ -1,0 +1,75 @@
+id: coop.net_shared_skills_guest_lends
+title: "the guest's Merchant serves the host, under MAW with Solo Run; when the guest leaves, the host pays its own price"
+world: mm7
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: 7out03.odm
+      ruleset: "maw:solo"
+      party: {gold: 100000, food: 10, members: [{name: Host, class: Thief, level: 60, skills: [{name: Dagger, level: 4, mastery: 1}], equipment: {}}]}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: "maw:solo"
+      party: {gold: 100000, food: 10, members: [{name: Guest, class: Thief, level: 60, skills: [{name: Dagger, level: 4, mastery: 1}], equipment: {}}]}
+    game: guest
+  - console: {line: "skill Merchant 10 grandmaster", expect_contains: "10"}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - lua_event: {player: 1, source: "evt.EnterHouse(10)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Buy Standard"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        for slot = 0, 5 do
+            local id, price = shop_slot(slot)
+            remember('id' .. slot, id)
+            remember('price' .. slot, price)
+            log('skilled: slot ' .. slot .. ' item ' .. id .. ' price ' .. price)
+        end
+    game: guest
+  - press_action: {action: escape}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "evt.EnterHouse(10)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Buy Standard"}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        for slot = 0, 5 do
+            local id, price = shop_slot(slot)
+            log('shared: slot ' .. slot .. ' item ' .. id .. ' price ' .. price)
+            assert(id == recall('id' .. slot), 'another stock')
+            assert(price == recall('price' .. slot), 'shared: price ' .. price .. ' beside ' .. recall('price' .. slot))
+        end
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop leave", expect_contains: "left the network session"}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - lua_event: {source: "evt.EnterHouse(10)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Buy Standard"}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        for slot = 0, 5 do
+            local id, price = shop_slot(slot)
+            log('alone: slot ' .. slot .. ' item ' .. id .. ' price ' .. price)
+            assert(id == recall('id' .. slot), 'another stock')
+            assert(price > recall('price' .. slot) * 1.5, 'alone: price ' .. price .. ' beside ' .. recall('price' .. slot))
+        end
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}

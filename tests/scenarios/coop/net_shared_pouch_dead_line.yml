@@ -1,0 +1,45 @@
+id: coop.net_shared_pouch_dead_line
+title: "Co-op - the line dies with a request to the shared pouch under way: the item is lost rather than doubled"
+world: mm8
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        No message arrives any more. The guest puts its sword into the pouch and leaves: it goes home without it
+        after a few seconds, because the host may have it. What the pouch already gave it stays its own. A host that
+        ends the game before the request came says so, and the guest keeps the sword.
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 100
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 200
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - damage_actor: {all: true, amount: 1000000}
+  - grant_item: {item_id: 1, member_index: 0}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - coop_network: {delay_ms: 100000}
+  - console: {line: "coop pouch put 1"}
+    game: guest
+  - advance_runtime: {seconds: 0.3}
+  - console: {line: "coop leave"}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "local n = item_count(1) + (held() == 1 and 1 or 0) if n ~= 0 then error('swords at home: ' .. n) end"}
+    game: guest
+  - console: {line: "coop check 0 shared_items = 0"}

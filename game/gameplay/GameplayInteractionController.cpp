@@ -769,6 +769,35 @@ GameplayWorldItemPickupDecision decideWorldItemPickup(
         });
 }
 
+// What the player is told of a find: the text, the sound, the finder's words.
+void announceFoundGold(GameplayScreenRuntime &runtime, IGameplayWorldRuntime &worldRuntime, const FoundGold &foundGold)
+{
+    if (Party *pParty = runtime.party())
+    {
+        pParty->requestSound(SoundId::Gold);
+    }
+
+    runtime.setStatusBarEvent(foundGoldStatusText(foundGold));
+    recordWorldItemActivationResult(worldRuntime, "picked up " + std::to_string(foundGold.partyAmount) + " gold");
+}
+
+void announceFoundItem(
+    GameplayScreenRuntime &runtime,
+    IGameplayWorldRuntime &worldRuntime,
+    const std::string &itemName,
+    size_t memberIndex,
+    bool inHand)
+{
+    if (Party *pParty = runtime.party())
+    {
+        pParty->requestSound(SoundId::Gold);
+    }
+
+    runtime.playSpeechReaction(memberIndex, SpeechId::FoundItem, true);
+    runtime.setStatusBarEvent(formatFoundItemStatusText(itemName));
+    recordWorldItemActivationResult(worldRuntime, "picked up " + itemName + (inHand ? " into hand" : ""));
+}
+
 // The taken item to the party: its gold counted, the item into the bags or the hand.
 bool giveTakenWorldItem(
     GameplayScreenRuntime &runtime,
@@ -796,11 +825,7 @@ bool giveTakenWorldItem(
             static_cast<int>(foundGold.partyAmount),
             GoldReason::LootGround,
             worldRuntime.eventRuntimeState());
-        pParty->requestSound(SoundId::Gold);
-        runtime.setStatusBarEvent(foundGoldStatusText(foundGold));
-        recordWorldItemActivationResult(
-            worldRuntime,
-            "picked up " + std::to_string(foundGold.partyAmount) + " gold");
+        announceFoundGold(runtime, worldRuntime, foundGold);
         return true;
     }
 
@@ -823,10 +848,7 @@ bool giveTakenWorldItem(
             + std::to_string(removedItemState.item.objectDescriptionId)
             + gameplayDebugTraceItemSummary(removedItemState.item.objectDescriptionId, runtime.itemTable())
             + " member_index=" + std::to_string(stored->memberIndex));
-        pParty->requestSound(SoundId::Gold);
-        runtime.playSpeechReaction(stored->memberIndex, SpeechId::FoundItem, true);
-        runtime.setStatusBarEvent(formatFoundItemStatusText(itemName));
-        recordWorldItemActivationResult(worldRuntime, "picked up " + itemName);
+        announceFoundItem(runtime, worldRuntime, itemName, stored->memberIndex, false);
         return true;
     }
 
@@ -836,10 +858,7 @@ bool giveTakenWorldItem(
         "item_received destination=held source=world_item item_id="
         + std::to_string(removedItemState.item.objectDescriptionId)
         + gameplayDebugTraceItemSummary(removedItemState.item.objectDescriptionId, runtime.itemTable()));
-    pParty->requestSound(SoundId::Gold);
-    runtime.playSpeechReaction(pParty->activeMemberIndex(), SpeechId::FoundItem, true);
-    runtime.setStatusBarEvent(formatFoundItemStatusText(itemName));
-    recordWorldItemActivationResult(worldRuntime, "picked up " + itemName + " into hand");
+    announceFoundItem(runtime, worldRuntime, itemName, pParty->activeMemberIndex(), true);
     return true;
 }
 
@@ -877,8 +896,8 @@ bool tryActivateWorldItem(
         return false;
     }
 
-    // A guest's game asks the host for the item, whose world it lies in; it comes back through
-    // receiveTakenWorldItem, or not at all when another player was quicker.
+    // A guest's game asks the host for the item, whose world it lies in: the host gives it to this game's party, or
+    // does nothing when another player was quicker.
     if (IPlayerCommandRemote *pRemote = runtime.playerCommands().remote(); pRemote != nullptr)
     {
         const std::optional<uint32_t> itemKey = worldRuntime.worldItemKey(worldItemIndex);
@@ -3766,34 +3785,24 @@ bool GameplayInteractionController::isSameActivationTarget(
 
     return false;
 }
-void GameplayInteractionController::receiveTakenWorldItem(
-    GameplayScreenRuntime &runtime,
-    const GameplayWorldItemInspectState &takenItem)
+
+void GameplayInteractionController::announceTakenWorldItem(
+    GameplayScreenRuntime &runtime, const InventoryItem &item, size_t memberIndex, bool inHand)
 {
-    IGameplayWorldRuntime *pWorldRuntime = runtime.worldRuntime();
-    Party *pParty = runtime.party();
-
-    if (pWorldRuntime == nullptr || pParty == nullptr)
+    if (IGameplayWorldRuntime *pWorldRuntime = runtime.worldRuntime())
     {
-        return;
+        GameplayWorldItemInspectState taken;
+        taken.item = item;
+        announceFoundItem(
+            runtime, *pWorldRuntime, worldItemDisplayName(taken, runtime.itemTable()), memberIndex, inHand);
     }
+}
 
-    bool canStoreInInventory = false;
-    const GameplayWorldItemPickupDecision pickupDecision =
-        decideWorldItemPickup(runtime, *pParty, takenItem, canStoreInInventory);
-
-    if (pickupDecision.destination != GameplayWorldItemPickupDestination::None)
+void GameplayInteractionController::announceTakenWorldGold(GameplayScreenRuntime &runtime, const FoundGold &foundGold)
+{
+    if (IGameplayWorldRuntime *pWorldRuntime = runtime.worldRuntime())
     {
-        giveTakenWorldItem(runtime, *pWorldRuntime, takenItem, pickupDecision);
-        return;
-    }
-
-    // The bags filled and the hand was taken between the asking and the answer: the item goes back to the ground
-    // at the party's feet, as a dropped one.
-    if (std::optional<GameplayHeldItemDropRequest> dropRequest = pWorldRuntime->buildHeldItemDropRequest())
-    {
-        dropRequest->item = takenItem.item;
-        pWorldRuntime->dropHeldItemToWorld(*dropRequest);
+        announceFoundGold(runtime, *pWorldRuntime, foundGold);
     }
 }
 } // namespace OpenYAMM::Game

@@ -1,0 +1,45 @@
+id: coop.net_gift_keeps_high_resistance
+title: "A shrine lowers nobody's resistance that stands above 255 (MAW's potions for good)"
+world: mm6
+mode: faithful
+tags: [coop]
+steps:
+  - new_game_flow:
+      start_map: outb1.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Hal, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Gerd, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - grant_item: {item_id: 261, member_index: 0, power: 500}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - use_item: {item_id: 261, member_index: 0}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - lua_event: {player: 1, source: 'assert(IsAtLeast(FireResistance, 300) and not IsAtLeast(FireResistance, 301), "host copy before: FireResistance is not 300")'}
+  # The Shrine of Fire, by the host and, the next month, by the guest itself.
+  - execute_event: {id: 262}
+  - advance_runtime: {seconds: 1.5}
+  - lua_event: {source: 'assert(IsAtLeast(FireResistance, 300) and not IsAtLeast(FireResistance, 301), "guest: FireResistance is not 300")'}
+    game: guest
+  - lua_event: {player: 1, source: 'assert(IsAtLeast(FireResistance, 300) and not IsAtLeast(FireResistance, 301), "host copy: FireResistance is not 300")'}
+  - lua_event: {player: 1, source: 'AddValue(FireResistance, 10)'}
+  - advance_runtime: {seconds: 1}
+  - lua_event: {source: 'assert(IsAtLeast(FireResistance, 300) and not IsAtLeast(FireResistance, 301), "guest after its own: FireResistance is not 300")'}
+    game: guest

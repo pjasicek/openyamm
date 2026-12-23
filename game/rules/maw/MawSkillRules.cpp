@@ -1543,20 +1543,31 @@ IdentifyMonsterReveal MawSkillRules::identifyMonsterReveal(const Party &party, i
     int bestScore = 0;
     SkillMastery bestMastery = SkillMastery::None;
 
-    // Every member counts, able or not; skill bonuses add to the level but a member needs the skill itself.
-    for (const Character &member : party.members())
+    const auto countSkill = [&bestScore, &bestMastery](const Character &member)
     {
-        levelSum += int(member.level);
         const CharacterSkill *pSkill = member.findSkill("IdentifyMonster");
 
         if (pSkill == nullptr || pSkill->level == 0)
         {
-            continue;
+            return;
         }
 
         const int level = int(pSkill->level) + member.skillBonus("IdentifyMonster");
         bestScore = std::max(bestScore, level * int(pSkill->mastery));
         bestMastery = std::max(bestMastery, pSkill->mastery);
+    };
+
+    // Every member counts, able or not; skill bonuses add to the level but a member needs the skill itself.
+    for (const Character &member : party.members())
+    {
+        levelSum += int(member.level);
+        countSkill(member);
+    }
+
+    // Another player's skill counts, his level does not: the party meets the monster at its own.
+    if (const Character *pLent = party.lentSkillMember(SharedSkill::IdentifyMonster))
+    {
+        countSkill(*pLent);
     }
 
     reveal.hasSkill = bestMastery != SkillMastery::None;

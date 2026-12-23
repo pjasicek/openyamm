@@ -431,6 +431,7 @@ PartySpellCastRequest GameplayUiController::UtilitySpellOverlayState::castReques
     request.applyRecovery = applyRecovery;
     request.bypassRequiredMastery = bypassRequiredMastery;
     request.bypassGameplayCasterValidation = bypassGameplayCasterValidation;
+    request.scrollItemId = scrollItemId;
     return request;
 }
 
@@ -531,6 +532,7 @@ void GameplayUiController::openInventoryNestedOverlay(InventoryNestedOverlayMode
     state.inventoryNestedOverlay.bagZoomed = false;
     state.inventoryNestedOverlay.sellTrashPicking = false;
     state.inventoryNestedOverlay.sellTrashItems.clear();
+    state.inventoryNestedOverlay.sellTrashShared.clear();
 }
 
 void GameplayUiController::closeInventoryNestedOverlay()
@@ -658,6 +660,7 @@ void GameplayUiController::openUtilitySpellOverlay(
     state.utilitySpellOverlay.applyRecovery = true;
     state.utilitySpellOverlay.bypassRequiredMastery = false;
     state.utilitySpellOverlay.bypassGameplayCasterValidation = false;
+    state.utilitySpellOverlay.scrollItemId = 0;
     state.utilitySpellOverlay.lloydRecallMode = lloydRecallMode;
     state.utilitySpellOverlay.townPortalContinent.clear();
 }

@@ -6,6 +6,7 @@
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemEnchantTables.h"
 #include "game/events/EventRuntime.h"
+#include "game/gameplay/GameplayCombatController.h"
 #include "game/gameplay/GameplayMonsterSpawn.h"
 #include "game/gameplay/InteractiveDecorationRules.h"
 #include "game/gameplay/ReputationRuntime.h"
@@ -19,6 +20,7 @@
 #include "game/party/SpellIds.h"
 #include "game/rules/CorpseLoot.h"
 #include "game/rules/CraftingRules.h"
+#include "game/rules/DoomfallAffixes.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/MonsterRules.h"
 #include "game/rules/maw/MawAuras.h"
@@ -2999,6 +3001,103 @@ TEST_CASE("MAW Swapper bosses swap places and turn hits aside; Pullers jump the 
     CHECK(world.launches[0][0] == doctest::Approx(0.0f));
     CHECK(world.launches[0][1] == doctest::Approx(923.88f).epsilon(0.001));
     CHECK(world.launches[0][2] == doctest::Approx(382.68f).epsilon(0.001));
+}
+
+TEST_CASE("a boss's blow covered for another player moves the body it was aimed at, and harms the coverer alone")
+{
+    class StrikingWorld : public BossTestWorld
+    {
+    public:
+        std::optional<GameplayCombatActorInfo> combatActorInfoById(uint32_t actorId) const override
+        {
+            return info.actorId == actorId ? std::optional<GameplayCombatActorInfo>(info) : std::nullopt;
+        }
+
+        GameplayCombatActorInfo info;
+    };
+
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData());
+    constexpr PlayerId Guest = 1;
+    constexpr int Hits = 60;
+
+    // One of the two is struck and the other has the tank. The host's own body is the only one this game moves.
+    const auto movedBodies = [&](uint8_t affix, PlayerId struck)
+    {
+        int covers = 0;
+        int moves = 0;
+
+        for (int hit = 0; hit < Hits; ++hit)
+        {
+            PartySeed seed;
+            seed.members.resize(1);
+            seed.members[0].maxHealth = seed.members[0].health = 100000;
+            Party host;
+            Party guest;
+
+            for (Party *pParty : {&host, &guest})
+            {
+                pParty->seed(seed);
+                pParty->setRules(&rules.gameRules());
+            }
+
+            Party &aimedAt = struck == Guest ? guest : host;
+            Party &tank = struck == Guest ? host : guest;
+            tank.member(0)->skills["Cover"] = CharacterSkill{"Cover", 30, SkillMastery::Master};
+            StrikingWorld world;
+            world.bindParty(&host);
+            GameplayRuntimeActorState boss = bossActor(1, 195, MawBossAffix::None, 1000);
+            boss.rulesetFacts.bossAffix = affix;
+            boss.rulesetFacts.attack1Damage = 100;
+            world.addActor(boss);
+            world.info = GameplayCombatActorInfo{.actorId = 1, .monsterLevel = 1, .attackBonus = 1000};
+            world.info.rulesetFacts = boss.rulesetFacts;
+
+            GameplayCombatController controller;
+            controller.setRecordingPlayer(struck);
+            controller.recordMonsterMeleeImpact(
+                1, 100 + hit, 1000, CombatDamageType::Irresistible, GameplayActorAttackAbility::Attack1);
+            GameplayCombatController::CoverBetweenPlayers cover;
+            cover.coverersFor = [&](PlayerId player)
+            {
+                return std::vector<PlayerId>{player == Guest ? LocalPlayer : Guest};
+            };
+            controller.handleAndClearPendingCombatEvents(
+                [&](PlayerId player) { return player == Guest ? &guest : &host; }, &world, nullptr, cover);
+
+            const bool covered = tank.member(0)->health < 100000;
+            CHECK_NE(covered, aimedAt.member(0)->health < 100000);
+            covers += covered ? 1 : 0;
+            moves += int(world.swaps.size() + world.launches.size());
+
+            if (affix == uint8_t(MawBossAffix::Venomous))
+            {
+                const auto poisoned = [](Party &party)
+                {
+                    return party.member(0)->conditions.test(size_t(CharacterCondition::PoisonSevere));
+                };
+                CHECK_EQ(poisoned(tank), covered);
+                CHECK_EQ(poisoned(aimedAt), !covered);
+            }
+        }
+
+        CHECK_GT(covers, 5);
+        CHECK_LT(covers, Hits - 5);
+        return moves;
+    };
+
+    for (const uint8_t affix : {uint8_t(MawBossAffix::Swapper), uint8_t(MawBossAffix::Puller),
+             uint8_t(DoomfallAffix::Puller), uint8_t(DoomfallAffix::Ironram), uint8_t(DoomfallAffix::Skyshaker)})
+    {
+        CAPTURE(int(affix));
+        CHECK_EQ(movedBodies(affix, LocalPlayer), Hits);
+        CHECK_EQ(movedBodies(affix, Guest), 0);
+    }
+
+    // Doomfall's Swapper trades places on half its hits.
+    CHECK_GT(movedBodies(uint8_t(DoomfallAffix::Swapper), LocalPlayer), Hits / 5);
+    CHECK_EQ(movedBodies(uint8_t(DoomfallAffix::Swapper), Guest), 0);
+    CHECK_EQ(movedBodies(uint8_t(MawBossAffix::Venomous), LocalPlayer), 0);
+    CHECK_EQ(movedBodies(uint8_t(MawBossAffix::Venomous), Guest), 0);
 }
 
 TEST_CASE("MAW Venomous, Plagueborn and Fixator hits go past Protection from Magic")

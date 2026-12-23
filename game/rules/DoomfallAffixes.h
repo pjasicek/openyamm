@@ -115,9 +115,10 @@ void applyDoomfallWards(MonsterDamageHit &hit);
 void applyDoomfallBlow(CharacterDamageHit &hit);
 
 // A Doomfall boss's attack hurt a member (CombatRules::applyMonsterHitEffects). The actor is the boss on the map.
+// ownBodyStruck: the blow reached this game's own party on the map, which the powers that move a body then move.
 void applyDoomfallHitEffects(Party &party, IGameplayWorldRuntime *pWorld, size_t memberIndex,
     const ActorRulesetFacts &facts, size_t actorIndex, const GameplayRuntimeActorState &actor, CombatDamageType type,
-    bool specialAttacksLand, std::mt19937 &rng);
+    bool specialAttacksLand, bool ownBodyStruck, std::mt19937 &rng);
 // A party member's hit landed on a Doomfall boss: a Puller jumps the party at itself.
 void applyDoomfallStruckEffects(Party &party, const PartyHitOnMonster &hit);
 }

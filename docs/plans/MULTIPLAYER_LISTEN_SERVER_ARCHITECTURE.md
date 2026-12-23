@@ -108,7 +108,7 @@ a world-owned record; the rest stays and becomes the player's.
 | `m_gameMinutes` (the calendar), `m_itemWeeklyEffectSequence` | Movement and hazard counters (`m_waterDamageTicks`, `m_burningDamageTicks`, `m_lastFallDamageDistance`, `m_floorBurnType`) |
 | `m_continentReputations`, `m_worldCompletions`, `m_foundArtifactItems` | `m_hiredNpcFollowers` and the hireling state |
 | `m_journalMapNotes` | `m_activeMemberIndex`, `m_lastStatus`, `m_selfTextEvents`, `m_pendingAudioRequests` |
-| The quest pouch of `m_pouches` | `m_adventurersInnMembers`, the other pouches, `m_everOwnedItemIds`, `m_explosiveMixes`, `m_teacherLedgers`, `m_daysWithoutRest`, `m_awakeDayIndex` |
+| The quest pouch of `m_pouches`, the shared pouch (`CampaignState::sharedPouch`) | `m_adventurersInnMembers`, the other pouches, `m_everOwnedItemIds`, `m_explosiveMixes`, `m_teacherLedgers`, `m_daysWithoutRest`, `m_awakeDayIndex` |
 | `m_arcomageWonHouseIds` | `m_arcomageWinCount`, `m_arcomageLossCount` |
 
 - **The table is a first sorting** by what each field is for. Slice B settles every field against its uses.
@@ -230,6 +230,7 @@ it has.
 | Trading | Dropping an item for the other player works from the first version; a trade window is a later comfort |
 | Party buffs | Reach the caster and every player within the aid reach at the cast, each for the normal duration. The aid reach is the party's spell reach (`IGameplayWorldRuntime::partyHitReach`: 5120 map units, 3800 in MM9); no line of sight is needed (the user, 2026-11-21) |
 | Auras (MAW) | An aura in effect reaches the other players' parties within the aid reach, without line of sight: they have its buff while they stand there, hold nothing and reserve nothing. The stronger of an own and a lent aura counts. Immolation is not lent. See "Auras lent between parties" below |
+| Repair, Identify Item, Identify Monster, Merchant | A party uses the better of its own best member and the best able member of the other players, wherever on the map they are; see "What a session shares" below. Every other skill is the party's own |
 | Healing and cures on another player | Aimed at the body in the world, or chosen from the players who need it; within the aid reach and with a clear line between the two parties' eyes (`GameSession::playersInAidSight`) |
 | Fly, Water Walk, Invisibility | As party buffs: granted at the cast to those in the radius, then each player's own |
 | Town Portal, Lloyd's Beacon recall | A map travel vote. The caster pays the mana when the vote passes |
@@ -364,6 +365,22 @@ Seven reports of 2026-11-27 (Discord), each reproduced by a scenario before it w
   model's face travel the same way; the guest keeps its own seen-by-party bit.
 - **The quest pouch** (CO-193, CO-194): a guest knows the host's pouch from the world it loads at joining, compares
   without regard to an item's place, and cannot lift, move or sort what lies in it.
+- **What the host gives a guest, it gives itself** (CO-258). A lying item a guest takes, and one it takes out of the
+  shared pouch, go into the guest's party in the host's game (`CoopSession::hostGiveItem`: bags, else an empty hand,
+  else refused and left where it was). That raises the peer's command epoch, and the next state brings it. The guest's
+  game predicts nothing; `Message::TakenWorldItem` only lets it say what was found. A thing that is only in a message
+  gets lost when the guest does something else in the same round trip.
+- **A quest item a guest's game puts into the world's pouch goes with the character's half** (CO-257), as the chest it
+  came out of does: `Command::QuestItem` names the change, and a refused one makes the host send the campaign again.
+- **A scroll is used up by the host, with the spell** (CO-262). The guest's cast names the scroll it reads
+  (`scrollItemId`); the host takes it from that guest's hand or bags, casts with the scroll's own skill, and puts it
+  back if the cast fails. A spell that wants a target first sends nothing until the target is chosen: meanwhile the
+  scroll is back in the reader's bags, and a choice called off keeps it (alone, the choice costs the scroll as it
+  always did).
+- **An item whose use gives something for good is settled by count** (`settleItemsUsedForGood`, CO-260). The merge keeps
+  the host's bags whole when the host changed them and adds up skill points, so a horseshoe used in that moment came
+  back beside its points. What the guest's game no longer has of such items
+  (`InventoryItemUseRuntime::usedForGood`: horseshoes, lamps, the Deck of Fate, Engrams, Clover) is taken out.
 - **A guest's character, one change at a time** (CO-202, CO-203). A guest's game sends what it did to its character
   and refuses the host's states until that is answered. Under MAW the game changes the character many times a second
   (regeneration, talent timers), so with any delay the answer never caught up: the host's states, which alone count a
@@ -373,7 +390,9 @@ Seven reports of 2026-11-27 (Discord), each reproduced by a scenario before it w
   against it, and what the guest's game did meanwhile is merged onto the answer
   (`mergeGuestCharacter`). The host's clocks (recovery, buff and potion seconds, regeneration) are the host's unless
   the guest began them. A mirror keeps what no message carries (`keepUnsavedCharacterState`), among it the recovery's
-  whole length, which the solo HUD's marks need. A guest's recovery still ends about a round trip late (CO-209: 31
+  whole length, which the solo HUD's marks need. MAW's Retaliation stacks, their seconds and the Cover bonus travel in
+  one byte a member (`coverCounters`, protocol 39): the host stores the stacks, the guest's game spends and lapses them.
+  A guest's recovery still ends about a round trip late (CO-209: 31
   swings to the host's 40 at 60 ms each way).
 - **The hold on a monster** (CO-192, above).
 
@@ -400,6 +419,35 @@ MAW: every aura in effect but Immolation) and the strongest of each spell goes t
 aura like a scroll's or temple's: no holder in the party, nothing reserved. A guest's game runs the rules for its own
 character, so the host tells it what its party is lent (`Message::LentAuras`, protocol 15), again after every map it
 loads. The aura report lists only what the party holds itself. Checked by `coop/net_maw_auras.yml`.
+
+### What a session shares
+
+A session's players share skills, Cover and a pouch, always: no setting and no menu (the user, 2026-12-23: "have this
+built-in"). `CoopRules` (`game/rules/CoopRules.h`) says so to the rules that ask: all on in a session
+(`GameSession::setCoopSession`), all off outside one, so a game alone never asks further. For tests the host's console
+turns one off for the session, `coop rule [skills|cover|pouch on|off]`; a guest's refuses. The host sends them with the
+lent skills when a player is ready on the map and when either changes (`Message::SessionRules`, protocol 39). No save
+has them.
+
+Shared Skills: every party is a `Party`, and each rule picked the best member of one, so in a session of single
+characters a player without Merchant paid the full price beside a Grandmaster. Twice a second, with the auras, the
+host works out what each party can lend (`skillsToLend`: its best member at Repair, Identify Item, Identify Monster
+and Merchant who can act) and gives every party the best of the others' (`Party::setLentSkills`); a player who loads a
+map or has stepped out lends nothing. Distance does not count: a player is alone in a shop. The borrower's rules meet
+the lender as one more character (`Party::lentSkillMember`, `bestSharedSkillMember`), so every price and check is that
+of one party of both; MAW's auto-repair (the regeneration tick, a solo hero's held weapon) counts the lent Repair as a
+click does. Of the lender only the skill, its bonuses and the Glamour travel. In MAW the mean level Identify Monster
+compares with stays the borrower's own; in Austerity the lender is one more roller of the regeneration tick and
+nothing can be identified or repaired with a click, as before. Austerity's repair prices and sales count Merchant
+without Glamour, its other prices with it, so there two Merchants are lent, the best at each
+(`SharedSkill::ServiceMerchant`). **Where it is not quite one party of both:** a party lends one member of a skill,
+while MAW's Identify Monster takes the best score and the best mastery from different members and lets each member of
+an Austerity party roll. A borrower then gets less than one party would, never more. The session ended (or the
+rule switched off in a test) ends the loans at once, also while a vote or an open shop holds the world
+(`GameSession::updateLentSkills`). Not shared: Disarm Trap, Perception, Alchemy, Learning, Stealing and what a script
+asks (`evt.CheckSkill`). Lent skills are in no save and in no snapshot, and the host's state of a guest's party leaves
+them alone; with none lent the rules run as in single player. Checked by `coop/net_session_rules.yml`,
+`coop/net_shared_skills.yml`, `_guest_lends`, `_map` and `_host_stops`, `tests/CoopSharedSkillsTests.cpp`.
 
 ### A guest's console
 
@@ -677,9 +725,40 @@ empty and the single-party code paths run as before.
   by the killing party's share (`MonsterKillReward::banksExperience`).
 - **What an event gives** (experience, gold, an award) goes to every party (`EventRuntimeState::coopParties`, which
   the session fills while it has other players). What an event takes, the acting party pays.
+- **A shrine's gift is every player's.** What a handler gives characters for good (a base stat, a resistance, skill
+  points), and a bonus until rest given to the whole party, every other party gets too, once the handler used the
+  thing up for the world: a QBit or a numbered map variable went from unset to set, or the script called
+  `evt.ShareGift()` (MM9's cauldrons and wells for good, Xeen's blessings of the day). What the whole party got,
+  every member of the others gets once, a loop over the members included; what one character got, their active member
+  gets. Nothing is shared by a handler that also set a player bit, asked for a class, did damage, set a condition,
+  aged somebody or took gold, food, experience, hit points or spell points, or by a map variable the handler compares
+  with more than 1 (doses that are counted are each their drinker's). An item handed over is no price: a quest's
+  reward is everyone's. (`noteHandlerWrite` and `shareHandlerGifts` in `EventRuntime.cpp`; the others are told by
+  `EventRuntimeState::coopNotices`.) A whole party's bonus for a while (`evt.ApplyPartyPrimaryStatBuff`: MM9's stat
+  stones) is always every party's.
+- **A travel window is the player's who opened it.** `evt.OpenDimensionDoor` and `evt.OpenTownPortal` in a guest's
+  event open in that guest's game (`GuestPlayer::Outcome`). Its choice comes back as a cast. The host lets a
+  Dimension Door through only where an event of its own offered one on this map, once, and takes the landing from its
+  own list of doors (`chooseDimensionDoor`). The trip is then the guest's proposal, asked and voted on like any other.
+- **MAW's "Map Completed!"** pays every party its gold and experience in full; the crafting materials are one find.
 - **Found gold** from chests, corpses and the ground goes to every party (`creditFoundGold`). Things go to the party
   that took them.
 - **Quest bits, the journal, shop stock and NPC state** are the campaign's, so they change once for everyone.
+
+**Cover between players** (MAW, `CoopRules::coverOthers`)
+
+- A monster's blow at one member is first the struck party's own to cover, exactly as without other players. Only when nobody
+  there did, the other players' parties are asked (`GameplayCombatController::CoverBetweenPlayers`, `GameSession::playersWhoMayCover`): those in
+  the fight, not loading, within the reach and clear line of a heal. Each able member rolls once (`CombatRules::rollCover`), the
+  one with the most HP among all who succeed takes the whole blow by its own armour, and only it gains by it (`coverTaken`). Nobody
+  covers a cover. The rolls have a random stream of their own. Parties in which nobody covers (`CombatRules::mayCover`) are
+  passed over before the line of sight is walked.
+- The coverer takes all that harms: damage, conditions, broken gear, drained spell points, an Exploding boss's share, and its
+  own reflection answers. What moves a body moves the one the blow was aimed at: a Swapper's swap, a Puller's jump, a
+  Doomfall Ironram's or Skyshaker's throw (`PendingCombatEventContext::pStruckParty`). So the host is still moved when a guest
+  covers it, and a struck guest stays where it is, as without Cover (CO-139). What a boss does for itself (Lifedrinker, Summoner)
+  and a charge's knock-back do not ask who took the blow.
+- The host alone does this. The line "{name} covers {covered}" is shown to both players.
 
 **Travel, defeat and return**
 
@@ -861,8 +940,9 @@ Slice F without its last step: everything here ran on one PC. Two machines have 
   downed player, with the offer to return.
 - **A guest's own save.** Loading one leaves the session first. The host's load is every guest's next map.
 - **A lying item is the host's to give.** A guest's taking asks the host by the item's lasting key
-  (`Coop::Command::TakeWorldItem`); the host takes it out of its world and gives it
-  (`Coop::Message::TakenWorldItem`), or gives nothing when another player was quicker.
+  (`Coop::Command::TakeWorldItem`); the host takes it out of its world into that guest's party (`hostGiveItem`), leaves it where it lies when the bags are
+  full and the hand is taken, and does nothing when another player was quicker. The asking says whether that player's new
+  loot goes to the loot pouch. Gold is shared out by the host (`creditFoundGold`), so every party has it.
 - **`coop net` shows the line** as the transport measures it: the round trip, the loss, the send window.
 
 **The screens after the first look at them** (2026-11-20)
@@ -1219,14 +1299,24 @@ The user's question: what does a guest take home, and what stays with the host? 
   and the inventory shows its tab.
 - **What a quest item is:** what is worth nothing and is no gear, bottle or reagent (`ItemRules::questItem`, the
   rule MAW's pouch already used).
+  A horseshoe is worth nothing too, but it is its finder's: in a session `Party::pouchFor` gives none for a quest item
+  whose use gives a character something for good, unless items.txt flags it QuestItem. It lies in the bags, and is handed
+  on by the ground or the shared pouch.
 - **When a session starts,** the host's quest items leave its bags for the pouch. When it ends under Standard they
   go back into the host's bags; what finds no room stays in the pouch, whose tab then stays.
+  Horseshoes go the other way: out of MAW's quest pouch into the bags (`Party::takeOwnItemsFromQuestPouch`; no room: they
+  stay in the pouch, for the host to take), and back into it when the session ends.
 - **A guest's own world's quest items stay at home.** They leave the character's bags before it is sent
   (`CoopSession::joinOn`), wait in the guest's own game, and are in its bags again when it comes back. The host
   drops any quest item an arriving character still carries (a character file made earlier).
+  Horseshoes are the character's own and come along. What the player holds in the hand goes home too
+  (`CoopSession::guestCharacterGoingHome`, among the items that wait for a place); a quest item in it stays with the
+  host's world, in the pouch (`GameSession::removeGuestPlayer`).
 - **A quest item a guest's own game gains** (its player takes one out of a chest, which a guest's game does
   itself) is told to the host, which puts it into the world's pouch (`Coop::Command::QuestItem`). Before this the
   item was gone with the host's next news.
+- **A letter in the look-only pouch opens to read when a guest clicks on it** (`GameplayItemService::readLetterInPlace`)
+  and stays until the next click. Nothing is lifted or sent. (Holding the Use key over it worked before.)
 - **Also fixed on the way:** the loaded map's party and the other players' parties could each have a campaign of
   their own until the session first took the map's party's state. A shared game now binds them at once
   (`GameSession::bindLoadedPartyToCampaign`).
@@ -1254,6 +1344,53 @@ The user's question: what does a guest take home, and what stays with the host? 
 - **Not built:** a button for it (it is a console line until the lobby's screens exist), the host's consent, and a
   mark in the statistics that the world came from a co-op session.
 - **Checked by** `coop/net_world_copy.yml`.
+
+### The shared pouch as built (2026-12-23, protocol 39, save 241)
+
+- **What it is.** A pouch of the world (`CampaignState::sharedPouch`, `ItemPouch::Shared`), filled by hand and by
+  "Share loot" (all of a player's new loot pouch). Every player of the session sees it as one more tab, over the
+  bags, a chest's and a shop's party inventory. It stays in the host's world and save. A session opens it (`CoopRules::sharedPouch`).
+- **One authority.** Items move in the game that runs the world and nowhere else (`game/gameplay/SharedPouch.h`,
+  called by `PlayerCommands::sharedPouch`): each operation takes the item out of one place that game holds and puts it
+  into another in one step. A guest's game asks (`Command::SharedPouch`, the operation and the items it means), moves
+  nothing itself, and hears no second click until the answer; nor does a shop, whose sale the answer would undo. It sends its character first, so the host has the hand
+  the player sees. Whatever comes of the request the host raises the guest's `commandEpoch` and owes it its character:
+  a change the guest made meanwhile with the old hand is measured against the new one.
+- **The item is named, not its place.** Put needs the host's hand to hold the item named; Take needs one like it in
+  the pouch (the one at the place seen first), Sell the very one at that place: another may be one to keep. So of two players who take one item the first gets it, and a
+  request that comes twice does nothing the second time.
+- **Take** goes through `CoopSession::hostGiveItem`, as picking up from the ground does: the bags, else the empty hand,
+  else the item stays.
+- **Put** asks what dropping asks (`ItemRules::canDropToWorld`); quest items are the world's already. The putter's
+  party identifies and repairs the item on the way, lent skills included.
+- **Sell** needs a shop's Sell screen open on the host for that player. The price is the seller's; the gold is split
+  evenly between the players, the odd coins are the seller's. Sell trash on the tab picks what it would pick in the
+  bags, not everything as on the new loot's tab: things wait there for another player.
+- **LookOver.** A right click on an unidentified or broken thing in the pouch identifies and repairs it there, by the
+  skills and hirelings of the player who looks (lent skills included), or says that the party lacks the skill. A shop's
+  other services say to take the thing out first.
+- **Takes and sales are told in the chat,** one line for what one player took, or sold, in one go (until 3 seconds
+  without another).
+- **Nothing of a party's own reaches it.** Events, crafting, potions and the counts of carried items read
+  `InventoryBags::carriedBags`, which leaves it out; `InventoryBags::withBagOpen` refuses it, so no ordinary path can
+  lift, sell, sort or enchant what lies there.
+- **After the session** the host alone still takes and sells what lies in it; nothing goes in, and the tab goes when it is
+  empty.
+- **A world copy** (`Message::WorldCopy`) has none of it: every copy would double it.
+- **When a request is answered.** The character's whole state (`Message::PartyState`) names the last command of that
+  game the host has dealt with, also one it dropped. A guest's request is answered when its game has taken a state from
+  after it (`CoopSession::PendingPouchRequest`), however late; until then it makes no other.
+- **Leaving with a request under way.** Leave and step out wait for the answer, 3 seconds at most
+  (`guestFinishLeaving`); a load or a new game waits for it in place (`leaveAtOnce`). Where no answer comes, and in
+  every file the guest's game writes meanwhile, what the request gives away is left out of the character
+  (`guestCharacterGoingHome`, `leaveOutItems`): the host may have it, and an item is rather lost with a dead line than
+  doubled. A host that ends the game sends each guest its last state and does no command after it, so a guest told so
+  keeps what a request too late would have given.
+- **A map that does not load** in a guest's game sends the character home as it was on the last one
+  (`guestCharacterToKeep`), not as it joined.
+- **What is left.** A line that dies during a put or a take can lose that item, and never doubles it. A host who loads
+  an older save has the pouch of that save. A guest's game that ends by itself (a crash) comes back with its last file,
+  which it writes right after a request that gives something away, at most 2 seconds after the write before.
 
 ### The replica as built (2026-11-19)
 
@@ -1322,8 +1459,9 @@ Nothing is tuned yet.
 **A guest's character has two writers.** The host keeps the true copy and the world changes that (a monster's hit,
 a reward, loot, another player's heal). The guest's game keeps a mirror (`Party::setMirror`: its timers do not run)
 and changes it by what its player does (a blow's recovery, a potion, the bags, skill points), then sends the result.
-The host puts the two together (`mergeGuestCharacter`): numbers such as health, gold and experience take the world's
-change on top of the guest's; a condition, a buff, an award or the bags that the world changed are the world's; the
+The host puts the two together (`mergeGuestCharacter`): numbers such as health, gold, experience, the base stats and the resistances take the world's change on top of the
+guest's; a condition, a buff, a bonus until rest (of levels too), an award or the bags that the world changed are the
+world's. A member both games changed gets its maximum hit and spell points reckoned anew (`refreshMergedResources`); the
 rest is the guest's. A result that was made before the host's last command for that player is dropped and the
 guest's game gets the character again.
 

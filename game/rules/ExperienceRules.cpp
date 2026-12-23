@@ -58,7 +58,7 @@ uint64_t ExperienceRules::maximumExperience() const
     return 4000000000ull;
 }
 
-std::string ExperienceRules::rewardMapProgress(Party &, const MapKillProgress &) const
+std::string ExperienceRules::rewardMapProgress(Party &, const MapKillProgress &, EventRuntimeState *) const
 {
     return {};
 }

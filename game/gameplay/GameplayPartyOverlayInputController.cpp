@@ -384,6 +384,20 @@ bool isDimensionDoorOverlayMode(GameplayUiController::UtilitySpellOverlayMode mo
     return mode == GameplayUiController::UtilitySpellOverlayMode::DimensionDoor;
 }
 
+void applyTownPortalDestination(PartySpellCastRequest &request, const GameplayTownPortalDestination &destination)
+{
+    request.utilityAction = PartySpellUtilityActionKind::TownPortalDestination;
+    request.hasUtilityMapMove = true;
+    request.utilityActionId = destination.id;
+    request.utilityMapMoveMapName = destination.mapName;
+    request.utilityMapMoveX = destination.x;
+    request.utilityMapMoveY = destination.y;
+    request.utilityMapMoveZ = destination.z;
+    request.utilityMapMoveDirectionDegrees = destination.directionDegrees;
+    request.utilityMapMoveUseMapStartPosition = destination.useMapStartPosition;
+    request.utilityStatusText = destination.label;
+}
+
 void applyDimensionDoorCastOverrides(PartySpellCastRequest &request)
 {
     request.skillLevelOverride = 10;
@@ -820,6 +834,21 @@ void handlePointerClickRelease(
 
 } // namespace
 
+void GameplayPartyOverlayInputController::applyDimensionDoor(
+    PartySpellCastRequest &request,
+    const Party *pParty,
+    const GameplayTownPortalDestination &door)
+{
+    applyTownPortalDestination(request, door);
+    applyDimensionDoorCastOverrides(request);
+    applyDimensionDoorLandingOverride(request, pParty, door);
+}
+
+bool GameplayPartyOverlayInputController::isDimensionDoorRequest(const PartySpellCastRequest &request)
+{
+    return request.utilityActionId.starts_with(DimensionDoorActionPrefix);
+}
+
 void GameplayPartyOverlayInputController::handleUtilitySpellOverlayInput(
     GameplayScreenRuntime &context,
     const GameplayInputFrame &input)
@@ -1133,21 +1162,16 @@ void GameplayPartyOverlayInputController::handleUtilitySpellOverlayInput(
 
                 const GameplayTownPortalDestination &destination = context.townPortalDestinations()[target.index];
                 PartySpellCastRequest request = context.utilitySpellOverlayReadOnly().castRequest();
-                request.utilityAction = PartySpellUtilityActionKind::TownPortalDestination;
-                request.hasUtilityMapMove = true;
-                request.utilityActionId = destination.id;
-                request.utilityMapMoveMapName = destination.mapName;
-                request.utilityMapMoveX = destination.x;
-                request.utilityMapMoveY = destination.y;
-                request.utilityMapMoveZ = destination.z;
-                request.utilityMapMoveDirectionDegrees = destination.directionDegrees;
-                request.utilityMapMoveUseMapStartPosition = destination.useMapStartPosition;
-                request.utilityStatusText = destination.label;
+
                 if (isDimensionDoorOverlayMode(context.utilitySpellOverlayReadOnly().mode))
                 {
-                    applyDimensionDoorCastOverrides(request);
-                    applyDimensionDoorLandingOverride(request, pParty, destination);
+                    applyDimensionDoor(request, pParty, destination);
                 }
+                else
+                {
+                    applyTownPortalDestination(request, destination);
+                }
+
                 context.tryCastSpellRequest(request, resolveSpellName());
             });
         return;
@@ -1975,6 +1999,13 @@ void activateBagOverviewTarget(
         return;
     }
 
+    if (target.bag == InventoryBags::SharedPouchBag)
+    {
+        GameplayPartyOverlayInputController::clickSharedPouch(
+            context, InventoryBags::itemInBagAt(party, memberIndex, target.bag, target.gridX, target.gridY));
+        return;
+    }
+
     const int bagCount = gameRulesFor(&party).items.bagCount(party);
     // A pouch's tab is one slot of its own, at its scroll position.
     const bool pouchTab = InventoryBags::isPouchBag(target.bag);
@@ -2056,10 +2087,16 @@ void activateBagOverviewTarget(
 
     if (!InventoryBags::takeFromBag(party, memberIndex, target.bag, bagCount, target.gridX, target.gridY, item))
     {
-        // A pouch this game only shows says why its item stays.
+        // A pouch this game only shows says why its item stays; a letter opens to read there.
         if (const std::optional<std::string> refusal = InventoryBags::lookOnlyText(party, target.bag))
         {
-            context.setStatusBarEvent(*refusal);
+            const InventoryItem *pItem =
+                InventoryBags::itemInBagAt(party, memberIndex, target.bag, target.gridX, target.gridY);
+
+            if (pItem == nullptr || !context.itemService().readLetterInPlace(context, memberIndex, *pItem))
+            {
+                context.setStatusBarEvent(*refusal);
+            }
         }
 
         return;
@@ -2283,8 +2320,23 @@ bool GameplayPartyOverlayInputController::togglePouchTab(GameplayScreenRuntime &
     context.setStatusBarEvent(pouch == ItemPouch::Crafting  ? Engine::tr("Crafting materials")
             : pouch == ItemPouch::Alchemy ? Engine::tr("Potions and reagents")
             : pouch == ItemPouch::Quest   ? Engine::tr("Quest items")
+            : pouch == ItemPouch::Shared  ? Engine::tr("Shared with all players")
                                           : Engine::tr("New loot"));
     return true;
+}
+
+void GameplayPartyOverlayInputController::clickSharedPouch(GameplayScreenRuntime &context, const InventoryItem *pItem)
+{
+    const GameplayUiController::HeldInventoryItemState &held = context.heldInventoryItem();
+
+    if (held.active)
+    {
+        context.playerCommands().sharedPouch(LocalPlayer, {SharedPouch::Operation::Put, {held.item}});
+    }
+    else if (pItem != nullptr)
+    {
+        context.playerCommands().sharedPouch(LocalPlayer, {SharedPouch::Operation::Take, {*pItem}});
+    }
 }
 
 bool GameplayPartyOverlayInputController::putHeldItemInPouch(GameplayScreenRuntime &context)
@@ -2295,6 +2347,23 @@ bool GameplayPartyOverlayInputController::putHeldItemInPouch(GameplayScreenRunti
         || (context.characterScreenReadOnly().open
             && context.characterScreenReadOnly().page == GameplayUiController::CharacterPage::Inventory
             && !context.isAdventurersInnCharacterSourceActive());
+
+    // On the shared pouch's tab the key is for that pouch: the held item, or with an empty hand all new loot.
+    if (pParty != nullptr && inventoryShown
+        && (GameplayHudOverlaySupport::inventoryPouchShown(context) == ItemPouch::Shared
+            || GameplayHudOverlaySupport::nestedPouchShown(context) == ItemPouch::Shared))
+    {
+        if (held.active)
+        {
+            clickSharedPouch(context, nullptr);
+        }
+        else
+        {
+            context.playerCommands().sharedPouch(LocalPlayer, {SharedPouch::Operation::PutNewLoot, {}});
+        }
+
+        return true;
+    }
 
     if (pParty == nullptr || !held.active || !inventoryShown || !pParty->hasPouch(ItemPouch::Loot))
     {
@@ -2437,6 +2506,12 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
         pParty != nullptr && !context.isAdventurersInnCharacterSourceActive()
             ? context.selectedCharacterScreenSourceIndex()
             : (pParty != nullptr ? pParty->activeMemberIndex() : 0);
+
+    // A letter opened by a click in a pouch this game only shows: the next click closes it and does nothing else.
+    if (context.itemService().keepScrollUntilClick(input.leftMouseButton.held || input.rightMouseButton.held))
+    {
+        return;
+    }
 
     // A MAW solo run's Skills / Talents switch and Talents page take their own clicks.
     if (!isReadOnlyAdventurersInnView && GameplaySoloTalentsPage::handleInput(context, input))
@@ -3206,9 +3281,10 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
 #endif
 
 
-                const std::array<std::optional<ItemPouch>, 4> pouchSlots = pParty != nullptr
-                    ? GameplayHudOverlaySupport::pouchButtons(*pParty)
-                    : std::array<std::optional<ItemPouch>, 4>{};
+                const std::array<std::optional<ItemPouch>, GameplayHudOverlaySupport::PouchButtonCount> pouchSlots =
+                    pParty != nullptr ? GameplayHudOverlaySupport::pouchButtons(*pParty)
+                                      : std::array<std::optional<ItemPouch>,
+                                            GameplayHudOverlaySupport::PouchButtonCount>{};
 
                 for (size_t slot = 0; slot < pouchSlots.size(); ++slot)
                 {
@@ -3821,8 +3897,8 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
             ? Engine::tr("Tab {tab} (Shift+{key})",
                 {{"tab", InventoryBagOverview::tabNumeral(hoveredCharacterTarget.bagButton)},
                   {"key", int64_t(hoveredCharacterTarget.bagButton + 1)}})
-        : hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::InventoryPouchButton
-            ? GameplayHudOverlaySupport::pouchHoverText(ItemPouch(hoveredCharacterTarget.bagButton))
+        : hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::InventoryPouchButton && pParty != nullptr
+            ? GameplayHudOverlaySupport::pouchHoverText(*pParty, ItemPouch(hoveredCharacterTarget.bagButton))
         : hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::ImplantsButton
             ? Engine::localize(displaySkillName("Implants"), "skill")
         : hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::ImplantSocket
@@ -4226,6 +4302,13 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 if (const std::optional<ItemPouch> shownPouch =
                         GameplayHudOverlaySupport::inventoryPouchShown(context))
                 {
+                    // The shared pouch's button is Share loot.
+                    if (*shownPouch == ItemPouch::Shared)
+                    {
+                        context.playerCommands().sharedPouch(LocalPlayer, {SharedPouch::Operation::PutNewLoot, {}});
+                        return;
+                    }
+
                     if (!InventoryBags::sortPouch(*pParty, *shownPouch))
                     {
                         context.setStatusBarEvent(

@@ -1,0 +1,49 @@
+id: coop.net_guest_reads_letter
+title: "Co-op - a guest reads a letter of the world's quest pouch where it lies"
+world: mm7
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        The quest pouch is the host's world's: a guest's game shows it and lifts nothing out of it. A letter is
+        read by clicking on it: it opens in the pouch, stays until the next click, and lies there as before, for
+        the host too. A quest item that is no letter says why it stays.
+  - new_game_flow:
+      start_map: 7out02.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out01.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "local id = held() if id ~= 0 then stow() discard(id) end"}
+  - grant_item: {item_id: 1502, member_index: 0}
+  - grant_item: {item_id: 620, member_index: 0}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 2"}
+  - console: {line: "coop check 0 quest_items = 2"}
+    game: guest
+  - play_lua: {source: "if take(1502) then error('lifted') end"}
+    game: guest
+  - play_lua: {source: "if not read_letter(1502) then error('the letter did not open') end"}
+    game: guest
+  - play_lua: {source: "if read_letter(620) then error('no letter opened') end"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 2"}
+  - console: {line: "coop check 0 quest_items = 2"}
+    game: guest
+  - right_click_portrait: {item_id: 1502, member_index: 0, inventory: true}

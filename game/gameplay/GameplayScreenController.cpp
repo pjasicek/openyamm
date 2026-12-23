@@ -14,6 +14,8 @@
 #include "game/gameplay/GameplayInputController.h"
 #include "game/gameplay/GameplayItemService.h"
 #include "game/gameplay/GameplayPartyOverlayInputController.h"
+#include "game/gameplay/PlayerCommands.h"
+#include "game/gameplay/SharedPouch.h"
 #include "game/items/InventoryBags.h"
 #include "game/ui/InventoryBagOverview.h"
 #include "game/items/ItemRuntime.h"
@@ -232,7 +234,7 @@ void handleNestedInventoryBagButtons(GameplayScreenRuntime &context, const Gamep
     // The party's pouches, over a party inventory: the pouch's tab in the bags' place, its button again the bags.
     GameplayUiController::InventoryNestedOverlayState &overlay = context.inventoryNestedOverlay();
 
-    const std::array<std::optional<ItemPouch>, 4> slots = GameplayHudOverlaySupport::pouchButtons(*pParty);
+    const auto slots = GameplayHudOverlaySupport::pouchButtons(*pParty);
 
     for (size_t slot = 0; slot < slots.size(); ++slot)
     {
@@ -258,14 +260,14 @@ void handleNestedPouchHover(GameplayScreenRuntime &context, const GameplayInputF
         return;
     }
 
-    const std::array<std::optional<ItemPouch>, 4> slots = GameplayHudOverlaySupport::pouchButtons(*pParty);
+    const auto slots = GameplayHudOverlaySupport::pouchButtons(*pParty);
     std::string hoverText;
 
     for (size_t slot = 0; slot < slots.size() && hoverText.empty(); ++slot)
     {
         if (slots[slot] && pointerOverLayout(context, input, "ChestInventoryPouch" + std::to_string(slot + 1)))
         {
-            hoverText = GameplayHudOverlaySupport::pouchHoverText(*slots[slot]);
+            hoverText = GameplayHudOverlaySupport::pouchHoverText(*pParty, *slots[slot]);
         }
     }
 
@@ -790,6 +792,23 @@ void GameplayScreenController::applySharedItemInspectSkillInteraction(
         {
             return context.itemService().tryRepairInspectedItem(overlay, activeMemberIndex, statusText);
         };
+
+    // What lies in the players' shared pouch is the running world's: the game that runs it does what the look would.
+    if (overlay.sourceType == GameplayUiController::ItemInspectSourceType::Inventory
+        && overlay.sourceBag == InventoryBags::SharedPouchBag)
+    {
+        if (SharedPouch::needsLook(*pParty, overlay.itemState))
+        {
+            const bool able = SharedPouch::canLookOver(*pParty, overlay.itemState);
+            playSingleReaction(overlay.itemState.broken ? (able ? SpeechId::RepairSuccess : SpeechId::RepairFail)
+                    : able ? SpeechId::IdentifyWeakItem : SpeechId::IdentifyFailItem);
+            context.playerCommands().sharedPouch(
+                LocalPlayer, {SharedPouch::Operation::LookOver, {overlay.itemState}});
+            refreshOverlayItemState();
+        }
+
+        return;
+    }
 
     // A sealed spellbook (MAW) opens for an inspector with the mastery its book asks.
     if (context.itemService().tryOpenInspectedItem(overlay, activeMemberIndex))
@@ -1466,23 +1485,10 @@ GameplayStandardWorldInputGateResult GameplayScreenController::gateStandardWorld
         return {.blocked = true};
     }
 
-    GameplayUiController::ReadableScrollOverlayState &readableScroll = context.readableScrollOverlay();
-
     // A scroll left open until a click keeps the world paused; the click (press and release) only closes it.
-    if (readableScroll.active && readableScroll.staysUntilClick)
+    if (context.itemService().keepScrollUntilClick(config.pInputFrame != nullptr
+            && (config.pInputFrame->leftMouseButton.held || config.pInputFrame->rightMouseButton.held)))
     {
-        const bool buttonHeld = config.pInputFrame != nullptr
-            && (config.pInputFrame->leftMouseButton.held || config.pInputFrame->rightMouseButton.held);
-
-        if (buttonHeld)
-        {
-            readableScroll.closeClickStarted = true;
-        }
-        else if (readableScroll.closeClickStarted)
-        {
-            context.itemService().closeReadableScrollOverlay();
-        }
-
         return {.blocked = true};
     }
 

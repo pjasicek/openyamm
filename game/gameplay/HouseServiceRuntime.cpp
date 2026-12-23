@@ -1333,7 +1333,7 @@ const Character *partyMerchantMember(const Party &party)
         return pRulesMerchant;
     }
 
-    const Character *pMerchant = party.bestPartyWideUtilitySkillMember("Merchant");
+    const Character *pMerchant = party.bestSharedSkillMember(SharedSkill::Merchant);
     return pMerchant != nullptr ? pMerchant : party.activeMember();
 }
 
@@ -2194,9 +2194,28 @@ bool HouseServiceRuntime::tryStealStockItem(
 
 bool HouseServiceRuntime::offersSellTrash(const Party &party, const HouseEntry &houseEntry)
 {
-    // Rulesets with a loot filter (MAW) pick the trash; with the loot pouch (any ruleset) its tab is the trash.
+    // Rulesets with a loot filter (MAW) pick the trash; with the loot pouch (any ruleset) its tab is the trash, and so
+    // is the players' shared pouch.
     return supportsEquipmentSell(houseEntry)
-        && (party.rules().items.lootFilter() != nullptr || party.hasPouch(ItemPouch::Loot));
+        && (party.rules().items.lootFilter() != nullptr || party.hasPouch(ItemPouch::Loot)
+            || party.hasPouch(ItemPouch::Shared));
+}
+
+namespace
+{
+// Identified, and trash by the rules.
+bool countsAsTrash(const Party &party, const ItemTable &itemTable, const InventoryItem &item)
+{
+    const ItemDefinition *pDefinition = itemTable.get(item.objectDescriptionId);
+
+    if (pDefinition == nullptr || !item.identified)
+    {
+        return false;
+    }
+
+    const std::optional<LootFilterFacts> facts = party.rules().items.lootFilterFacts(item, *pDefinition);
+    return facts && isSellTrash(*facts, meanPartyLevel(&party));
+}
 }
 
 std::vector<BagItemRef> HouseServiceRuntime::findSellTrash(
@@ -2211,9 +2230,7 @@ std::vector<BagItemRef> HouseServiceRuntime::findSellTrash(
         return result;
     }
 
-    const ItemRules &rules = party.rules().items;
-    const int bagCount = rules.bagCount(party);
-    const int partyLevel = meanPartyLevel(&party);
+    const int bagCount = party.rules().items.bagCount(party);
 
     for (size_t memberIndex = 0; memberIndex < party.members().size(); ++memberIndex)
     {
@@ -2224,16 +2241,7 @@ std::vector<BagItemRef> HouseServiceRuntime::findSellTrash(
         {
             for (const InventoryItem &item : InventoryBags::itemsInBag(member, uint8_t(bag)))
             {
-                const ItemDefinition *pDefinition = itemTable.get(item.objectDescriptionId);
-
-                if (pDefinition == nullptr || !item.identified || !canSellTrashItem(party, itemTable, houseEntry, item))
-                {
-                    continue;
-                }
-
-                const std::optional<LootFilterFacts> facts = rules.lootFilterFacts(item, *pDefinition);
-
-                if (facts && isSellTrash(*facts, partyLevel))
+                if (countsAsTrash(party, itemTable, item) && canSellTrashItem(party, itemTable, houseEntry, item))
                 {
                     result.push_back({memberIndex, uint8_t(bag), item.gridX, item.gridY});
                 }
@@ -2247,7 +2255,8 @@ std::vector<BagItemRef> HouseServiceRuntime::findSellTrash(
 std::vector<BagItemRef> HouseServiceRuntime::findLootPouchTrash(
     const Party &party,
     const ItemTable &itemTable,
-    const HouseEntry &houseEntry)
+    const HouseEntry &houseEntry,
+    ItemPouch pouch)
 {
     std::vector<BagItemRef> result;
 
@@ -2259,11 +2268,13 @@ std::vector<BagItemRef> HouseServiceRuntime::findLootPouchTrash(
     // The pouch is the party's; its items are named as the active member's, as a click on the tab names them.
     const size_t memberIndex = std::min(party.activeMemberIndex(), party.members().size() - 1);
 
-    for (const InventoryItem &item : party.pouchItems(ItemPouch::Loot))
+    for (const InventoryItem &item : party.pouchItems(pouch))
     {
-        if (canSellTrashItem(party, itemTable, houseEntry, item))
+        const bool trash = pouch != ItemPouch::Shared || countsAsTrash(party, itemTable, item);
+
+        if (trash && canSellTrashItem(party, itemTable, houseEntry, item))
         {
-            result.push_back({memberIndex, InventoryBags::LootPouchBag, item.gridX, item.gridY});
+            result.push_back({memberIndex, InventoryBags::pouchBag(pouch), item.gridX, item.gridY});
         }
     }
 

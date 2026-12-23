@@ -44,6 +44,7 @@ CampaignState::Snapshot CampaignState::snapshot() const
     snapshot.npcItemOverrides = m_npcItemOverrides;
     snapshot.unavailableNpcIds = m_unavailableNpcIds;
     snapshot.questPouch = m_questPouch;
+    snapshot.sharedPouch = m_sharedPouch;
     snapshot.lastTemple = m_lastTemple;
 
     for (const auto &[houseId, state] : m_houseStockStates)
@@ -76,6 +77,7 @@ void CampaignState::restoreSnapshot(const Snapshot &snapshot)
     m_npcItemOverrides = snapshot.npcItemOverrides;
     m_unavailableNpcIds = snapshot.unavailableNpcIds;
     m_questPouch = snapshot.questPouch;
+    m_sharedPouch = snapshot.sharedPouch;
     m_lastTemple = snapshot.lastTemple;
     m_houseStockStates.clear();
 
@@ -105,6 +107,7 @@ void CampaignState::resetForNewParty()
     m_npcItemOverrides.clear();
     m_unavailableNpcIds.clear();
     m_questPouch.clear();
+    m_sharedPouch.clear();
     m_lastTemple.reset();
     m_houseStockStates.clear();
     ++m_questRevision;
@@ -495,6 +498,26 @@ bool CampaignState::questPouchShared() const
 void CampaignState::setQuestPouchShared(bool shared)
 {
     m_questPouchShared = shared;
+}
+
+const std::vector<InventoryItem> &CampaignState::sharedPouch() const
+{
+    return m_sharedPouch;
+}
+
+std::vector<InventoryItem> &CampaignState::sharedPouch()
+{
+    return m_sharedPouch;
+}
+
+bool CampaignState::sharedPouchOpen() const
+{
+    return m_sharedPouchOpen;
+}
+
+void CampaignState::setSharedPouchOpen(bool open)
+{
+    m_sharedPouchOpen = open;
 }
 
 bool CampaignState::hasFoundArtifactItem(uint32_t itemId) const

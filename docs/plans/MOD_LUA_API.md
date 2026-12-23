@@ -76,8 +76,8 @@ prints it in full.
   [Options and endings](../modding/OPTIONS_AND_ENDINGS.md) documents `settings` 1 and `endings` 1.
 - **Feature revisions**: `mod.supports("observers"[, revision])` (2: `map_enter`'s cause), `aliases` 1,
   `questions` 1, `player_bits` 1, `followers` 1 `arcomage` 1, `npc_dialogue` 1, `map_timers` 1,
-  `map_objects` 3 (2: group damage in a box; 3: an actor's position and hostility), `summons` 1, `party` 1 and
-  `behaviors` 1. Keep existing stable forms callable throughout 1.x.
+  `map_objects` 3 (2: group damage in a box; 3: an actor's position and hostility), `summons` 1,
+  `party` 2 (2: `evt.ShareGift`) and `behaviors` 1. Keep existing stable forms callable throughout 1.x.
   Add a feature or raise its revision for additions a mod can depend on. See the
   [examples](../modding/LUA.md#stock-event-functions-in-a-mod).
 - **Typed questions** (`questions` 1, package DF): `evt.AskQuestion(event, wrongStep, 0, rightStep, question,
@@ -757,6 +757,12 @@ evt.QuestCompleteFeedback()
 ```
 
 *action, stable.* The quest sound and the sparkle on every portrait; changes no quest state (party 1).
+
+```lua
+evt.ShareGift()
+```
+
+*action, stable.* Co-op: what this handler gives characters for good (AddValue of a base stat, a resistance or skill points), and a bonus until rest given to the whole party, every other player gets too (party 2). For a thing one player uses up for everyone and a named map variable marks; a handler that sets a QBit or a MapVar(n) for the first time shares by itself, except by a MapVar(n) it compares with more than 1 (a count of doses). Nothing is shared when the handler also sets a player bit, asks for a class, does damage, sets a condition or takes a payment. Alone it does nothing.
 
 ```lua
 evt.FaceAnimation(animation: FaceAnimation)

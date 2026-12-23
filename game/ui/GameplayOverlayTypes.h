@@ -394,6 +394,9 @@ struct GameplaySpellbookPointerTarget
     bool operator==(const GameplaySpellbookPointerTarget &other) const = default;
 };
 
+// Begins the id of a Dimension Door's destination (its door's key follows).
+inline const std::string DimensionDoorActionPrefix = "DimensionDoor:";
+
 struct GameplayTownPortalDestination
 {
     std::string id;

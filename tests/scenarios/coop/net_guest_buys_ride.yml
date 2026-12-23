@@ -13,6 +13,7 @@ steps:
   - new_game_flow:
       start_map: out01.odm
   - advance_runtime: {seconds: 1}
+  # The host's cleric knows Merchant: the guest pays its own price here, not the one of shared skills.
   - coop_guest: {}
   - new_game_flow:
       start_map: out02.odm
@@ -23,6 +24,7 @@ steps:
           - {name: G, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
     game: guest
   - coop_join: {expect: joined}
+  - console: {line: "coop rule skills off"}
   - advance_runtime: {seconds: 0.5}
   - lua_event:
       player: 1

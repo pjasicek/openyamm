@@ -34,7 +34,10 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 239;
+constexpr uint32_t SaveVersion = 241;
+// The players' shared pouch of a co-op world (CampaignState::sharedPouch), at the end of the party's record. 240 is the
+// quest history's.
+constexpr uint32_t SaveVersionSharedPouch = 241;
 constexpr uint32_t SaveVersionProjectileAttribution = 239;
 constexpr uint32_t SaveVersionModState = 238;
 constexpr uint32_t SaveVersionAttackSpell = 19;
@@ -2744,6 +2747,7 @@ void writeValue(BinaryWriter &writer, const Party::Snapshot &value)
     writeValue(writer, value.pouches[size_t(ItemPouch::Loot)]);
     writeValue(writer, value.summonedPets);
     writeValue(writer, value.petMode);
+    writeValue(writer, value.campaign.sharedPouch);
 }
 
 bool readValue(BinaryReader &reader, Party::Snapshot &value)
@@ -2808,6 +2812,7 @@ bool readValue(BinaryReader &reader, Party::Snapshot &value)
         && (reader.version() < SaveVersionLootPouch || readValue(reader, value.pouches[size_t(ItemPouch::Loot)]))
         && (reader.version() < SaveVersionSummonerPets
             || (readValue(reader, value.summonedPets) && readValue(reader, value.petMode)))
+        && (reader.version() < SaveVersionSharedPouch || readValue(reader, value.campaign.sharedPouch))
         && migrateMm9HirelingStats(reader, value);
 }
 
@@ -6619,6 +6624,11 @@ std::vector<uint32_t> persistentSaveItemIds(const GameSaveData &data, bool legac
     }
 
     for (const InventoryItem &item : data.party.campaign.questPouch)
+    {
+        appendInventoryItem(item);
+    }
+
+    for (const InventoryItem &item : data.party.campaign.sharedPouch)
     {
         appendInventoryItem(item);
     }

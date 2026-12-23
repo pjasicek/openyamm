@@ -3737,10 +3737,12 @@ void GameApplication::registerDebugConsoleCommands()
                  " | check <player> <hp|max_hp|hurt|xp|skill_points|gold|down|members> <op> <value>"
                  " | damage <player> <amount>"
                  " | chest <player> [show|take|close] | dialog <player> [<choice>|close] | shop [buy <slot>]"
+                 " | pouch show|hold|put|loot|take|look|sell|find [item id]"
                  " | rest [<player> yes|no]"
                  " | return <player>"
-                 " | vote <player> yes|no | vote force | stepout | stepback | away | sync [player] | propose <map file>"
-                 " | avatar [member] | targets [radius] [most switches]]",
+                 " | vote <player> yes|no | vote force | stepout | stepback | away | sync [player] | refuse_map"
+                 " | propose <map file>"
+                 " | avatar [member] | rule [skills|cover|pouch on|off] | targets [radius] [most switches]]",
         .callback = [this, activeGameplayWorld, commandResult](const DebugConsole::CommandContext &context)
         {
             const std::string action = context.args.empty() ? std::string() : toLowerCopy(context.args[0]);
@@ -4029,6 +4031,47 @@ void GameApplication::registerDebugConsoleCommands()
                     + (pMember != nullptr ? ": " + pMember->name + " (" + pMember->className + ")" : std::string()));
             }
 
+            // coop rule: what the players share, as this game has it. coop rule <name> on|off, for tests: the host's game
+            // turns one off or on for this session.
+            if (action == "rule")
+            {
+                if (context.args.size() != 1)
+                {
+                    const std::string name = context.args.size() == 3 ? toLowerCopy(context.args[1]) : std::string();
+                    const std::string value = context.args.size() == 3 ? toLowerCopy(context.args[2]) : std::string();
+                    CoopRules rules = m_gameSession.coopRules();
+                    bool *pRule = name == "skills" ? &rules.sharedSkills
+                        : name == "cover" ? &rules.coverOthers
+                        : name == "pouch" ? &rules.sharedPouch : nullptr;
+
+                    if (pRule == nullptr || (value != "on" && value != "off"))
+                    {
+                        return commandResult(false, "Usage: coop rule [skills|cover|pouch on|off]");
+                    }
+
+                    if (m_gameSession.coopReplica())
+                    {
+                        return commandResult(false, "the session's rules are the host's to change");
+                    }
+
+                    if (!m_gameSession.coopSession())
+                    {
+                        return commandResult(false, "no session is on");
+                    }
+
+                    *pRule = value == "on";
+                    m_gameSession.setCoopRules(rules);
+                }
+
+                const auto shown = [](const CoopRules &rules)
+                {
+                    const auto state = [](bool on) { return std::string(on ? "on" : "off"); };
+                    return "skills " + state(rules.sharedSkills) + ", cover " + state(rules.coverOthers) + ", pouch "
+                        + state(rules.sharedPouch);
+                };
+                return commandResult(true, "session rules: " + shown(m_gameSession.coopRules()));
+            }
+
             if (action == "say")
             {
                 std::string text;
@@ -4209,6 +4252,18 @@ void GameApplication::registerDebugConsoleCommands()
                 return commandResult(done, message);
             }
 
+            // coop refuse_map: for testing. The next map the host sends does not load in this guest's game.
+            if (action == "refuse_map")
+            {
+                if (!m_pCoopSession->joined())
+                {
+                    return commandResult(false, "only a guest can refuse the host's next map");
+                }
+
+                m_pCoopSession->refuseNextMap();
+                return commandResult(true, "the host's next map will not load here");
+            }
+
             if (action == "away")
             {
                 if (const std::optional<CoopSession::AwayFrom> &away = m_pCoopSession->awayFrom())
@@ -4227,7 +4282,9 @@ void GameApplication::registerDebugConsoleCommands()
                 }
 
                 m_pCoopSession->leave();
-                return commandResult(true, "left the network session");
+                return commandResult(true, m_pCoopSession->joined()
+                    ? "leaving the network session once the host has answered about the shared pouch"
+                    : "left the network session");
             }
 
             if (action == "net")
@@ -4240,6 +4297,11 @@ void GameApplication::registerDebugConsoleCommands()
                 if (context.args.size() != 1)
                 {
                     return commandResult(false, "coop takes on or off");
+                }
+
+                if (m_gameSession.coopReplica())
+                {
+                    return commandResult(false, "the session is the host's: coop leave leaves it");
                 }
 
                 if (action == "on" && m_gameSession.turnBasedCombatRuntime().active())
@@ -4449,6 +4511,11 @@ void GameApplication::registerDebugConsoleCommands()
                     // The world's quest pouch, which every party of the game shares.
                     actual = static_cast<long long>(pParty->campaign().questPouch().size());
                 }
+                else if (field == "shared_items")
+                {
+                    // The players' shared pouch, as this game has it.
+                    actual = static_cast<long long>(pParty->campaign().sharedPouch().size());
+                }
                 else if (field == "bag_items")
                 {
                     for (const Character &member : pParty->members())
@@ -4478,7 +4545,7 @@ void GameApplication::registerDebugConsoleCommands()
                 {
                     return commandResult(false,
                         "coop check knows hp, max_hp, hp_lost, hurt, xp, skill_points, actions, gold, food, down, day, "
-                        "auras, followers, quest_items, bag_items and pouch_items");
+                        "auras, followers, quest_items, shared_items, bag_items and pouch_items");
                 }
 
                 const bool holds = op == "<" ? actual < expected
@@ -4632,6 +4699,108 @@ void GameApplication::registerDebugConsoleCommands()
                 }
 
                 return commandResult(true, text);
+            }
+
+            // This game's player and the players' shared pouch, as clicks on its tab do: an item of the bags goes into
+            // the hand and from there into the pouch, all new loot goes in, an item comes out, things are sold.
+            if (action == "pouch" && context.args.size() >= 2)
+            {
+                static constexpr const char *Usage =
+                    "Usage: coop pouch show | hold <item id> | put [item id] | loot | take <item id> | "
+                    "look <item id> | sell <item id>|all | find <item id> [unidentified]";
+                const std::string pouchAction = toLowerCopy(context.args[1]);
+                const uint32_t itemId =
+                    context.args.size() >= 3 ? uint32_t(std::atoi(context.args[2].c_str())) : 0;
+                Party *pParty = m_gameSession.partyOfPlayer(LocalPlayer);
+
+                if (pParty == nullptr || pWorldRuntime == nullptr)
+                {
+                    return commandResult(false, "no active map");
+                }
+
+                // For testing: a thing as if found just now, in this player's new loot pouch.
+                if (pouchAction == "find")
+                {
+                    InventoryItem found;
+                    found.objectDescriptionId = itemId;
+                    found.identified = context.args.size() != 4;
+                    const bool stored = pParty->addToPouch(ItemPouch::Loot, found);
+                    return commandResult(stored, stored ? "in the new loot pouch" : "no such item, or no room");
+                }
+
+                GameplayUiController::HeldInventoryItemState &held =
+                    m_gameSession.gameplayScreenRuntime().heldInventoryItem();
+
+                if ((pouchAction == "hold" || pouchAction == "put") && itemId != 0 && !held.active)
+                {
+                    InventoryItem lifted;
+
+                    for (size_t index = 0; index < pParty->members().size() && !held.active; ++index)
+                    {
+                        const std::vector<InventoryItem> &items = pParty->members()[index].inventory;
+                        const auto found = std::find_if(items.begin(), items.end(),
+                            [itemId](const InventoryItem &item) { return item.objectDescriptionId == itemId; });
+
+                        if (found != items.end()
+                            && pParty->takeItemFromMemberInventoryCell(index, found->gridX, found->gridY, lifted))
+                        {
+                            GameplayHeldItemController::setHeldInventoryItem(held, lifted);
+                            pParty->setHeldItemForQueries(lifted);
+                        }
+                    }
+
+                    if (!held.active)
+                    {
+                        return commandResult(false, "no such item in the bags");
+                    }
+                }
+
+                SharedPouch::Request request;
+
+                for (const InventoryItem &item : pParty->campaign().sharedPouch())
+                {
+                    const bool wanted = item.objectDescriptionId == itemId
+                        || (pouchAction == "sell" && context.args.size() == 3 && context.args[2] == "all");
+
+                    const bool wantsOne = pouchAction == "take" || pouchAction == "look";
+
+                    if (wanted && (pouchAction == "sell" || (wantsOne && request.items.empty())))
+                    {
+                        request.items.push_back(item);
+                    }
+                }
+
+                if (pouchAction == "put" && held.active)
+                {
+                    request.items = {held.item};
+                }
+
+                request.operation = pouchAction == "take" ? SharedPouch::Operation::Take
+                    : pouchAction == "sell"               ? SharedPouch::Operation::Sell
+                    : pouchAction == "loot"               ? SharedPouch::Operation::PutNewLoot
+                    : pouchAction == "look"               ? SharedPouch::Operation::LookOver
+                                                          : SharedPouch::Operation::Put;
+
+                if (pouchAction == "loot" || (!request.items.empty() && pouchAction != "hold"))
+                {
+                    m_gameSession.playerCommands().sharedPouch(LocalPlayer, request);
+                }
+                else if (pouchAction != "show" && pouchAction != "hold")
+                {
+                    return commandResult(false, std::string("nothing to do it with. ") + Usage);
+                }
+
+                std::ostringstream out;
+                out << "shared pouch " << (pParty->campaign().sharedPouchOpen() ? "open" : "closed") << ", "
+                    << pParty->campaign().sharedPouch().size() << " item(s):";
+
+                for (const InventoryItem &item : pParty->campaign().sharedPouch())
+                {
+                    out << ' ' << item.objectDescriptionId << (item.identified ? "" : "?") << (item.broken ? "!" : "");
+                }
+
+                out << "; hand " << (held.active ? int(held.item.objectDescriptionId) : 0);
+                return commandResult(true, out.str());
             }
 
             if (action == "chest" && (context.args.size() == 2 || context.args.size() == 3))
@@ -17130,7 +17299,7 @@ bool GameApplication::quickLoadFromPath(const std::filesystem::path &path, bool 
             return false;
         }
 
-        m_pCoopSession->leave();
+        m_pCoopSession->leaveAtOnce();
     }
 
     return loadSaveData(*saveData, initializeView, &path, approvedDigest);
@@ -18599,7 +18768,7 @@ bool GameApplication::startNewSessionFromCharacterCreation(
     // the new party into the old game's save).
     if (m_pCoopSession != nullptr && (m_pCoopSession->joined() || m_pCoopSession->joining()))
     {
-        m_pCoopSession->leave();
+        m_pCoopSession->leaveAtOnce();
     }
 
     std::string rulesetError;

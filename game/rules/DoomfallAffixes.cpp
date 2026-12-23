@@ -374,7 +374,7 @@ void applyDoomfallBlow(CharacterDamageHit &hit)
 
 void applyDoomfallHitEffects(Party &party, IGameplayWorldRuntime *pWorld, size_t memberIndex,
     const ActorRulesetFacts &facts, size_t actorIndex, const GameplayRuntimeActorState &actor, CombatDamageType type,
-    bool specialAttacksLand, std::mt19937 &rng)
+    bool specialAttacksLand, bool ownBodyStruck, std::mt19937 &rng)
 {
     Character *pMember = party.combatant(memberIndex);
 
@@ -443,7 +443,7 @@ void applyDoomfallHitEffects(Party &party, IGameplayWorldRuntime *pWorld, size_t
     }
 
     // These move the body of the party that was struck: the local one only (MULTIPLAYER_OPEN_ITEMS.md CO-139).
-    if (pWorld->party() != &party)
+    if (!ownBodyStruck)
     {
         return;
     }

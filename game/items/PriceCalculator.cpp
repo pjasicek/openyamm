@@ -126,6 +126,17 @@ const Character *PriceCalculator::rulesMerchantMember(const Party &party)
         }
     }
 
+    // Another player's Merchant, in a co-op session that shares the skill.
+    if (const Character *pLent = party.lentSkillMember(SharedSkill::Merchant))
+    {
+        const std::optional<int> value = rules.merchantValue(*pLent);
+
+        if (value && *value > bestValue)
+        {
+            pBest = pLent;
+        }
+    }
+
     return pBest;
 }
 

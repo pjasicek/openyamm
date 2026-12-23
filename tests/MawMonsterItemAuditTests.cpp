@@ -1,4 +1,5 @@
 #include "doctest/doctest.h"
+#include "game/events/EventRuntime.h"
 #include "game/gameplay/BountyHuntRuntime.h"
 #include "game/party/Party.h"
 #include "game/tables/MapStats.h"
@@ -39,6 +40,47 @@ MapKillProgress clearedDungeon(const std::string &map)
     progress.slainMonsters = 20;
     return progress;
 }
+}
+
+TEST_CASE("MAW pays a cleared map to every player of a co-op session, each party in full (CO-164)")
+{
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    const RulesetOptions options;
+    MawRules aloneRules(options, MawMapLevels{});
+    Party alone = mawTestParty(aloneRules);
+    const int gold = alone.gold();
+    const uint64_t experience = alone.members().front().experience;
+    const std::string aloneText =
+        aloneRules.gameRules().experience.rewardMapProgress(alone, clearedDungeon("d08.blv"));
+
+    MawRules rules(options, MawMapLevels{});
+    Party completing = mawTestParty(rules);
+    Party other = mawTestParty(rules);
+    EventRuntimeState state;
+    state.coopParties = {&other, &completing};
+    const std::string text =
+        rules.gameRules().experience.rewardMapProgress(completing, clearedDungeon("d08.blv"), &state);
+
+    CHECK(text == aloneText);
+    REQUIRE(alone.gold() > gold);
+    CHECK_EQ(completing.gold(), alone.gold());
+    CHECK_EQ(other.gold(), alone.gold());
+    REQUIRE(alone.members().front().experience > experience);
+
+    for (size_t memberIndex = 0; memberIndex < other.members().size(); ++memberIndex)
+    {
+        CHECK_EQ(completing.members()[memberIndex].experience, alone.members()[memberIndex].experience);
+        CHECK_EQ(other.members()[memberIndex].experience, alone.members()[memberIndex].experience);
+    }
+
+    REQUIRE_EQ(state.coopNotices.size(), 1u);
+    CHECK(state.coopNotices.front().first == &other);
+    CHECK(state.coopNotices.front().second.starts_with("Map Completed!"));
+
+    // Once per game, for all of them.
+    rules.gameRules().experience.rewardMapProgress(other, clearedDungeon("d08.blv"), &state);
+    CHECK_EQ(other.gold(), alone.gold());
+    CHECK_EQ(completing.gold(), alone.gold());
 }
 
 TEST_CASE("MAW keeps a map cleared only until its monsters refill; the reward stays once per game (MON-3)")

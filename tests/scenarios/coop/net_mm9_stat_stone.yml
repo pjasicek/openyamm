@@ -1,0 +1,37 @@
+id: coop.net_mm9_stat_stone
+title: "MM9's stat stone, whose mark is the map's, gives its hour of strength to every player"
+world: mm9
+mode: faithful
+tags: [coop]
+steps:
+  - new_game_flow:
+      start_map: frosgard.blv
+      ruleset: "standard"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Hal, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: frosgard.blv
+      ruleset: "standard"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Gerd, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - lua_event: {source: 'local v = evt.GetPlayerStat(0, "endurance", "actual") assert(v == 15, "host before: endurance " .. v)'}
+  - execute_event: {id: 390}
+  - advance_runtime: {seconds: 1.5}
+  - play_lua: {source: 'assert(status():find("Hal shares a blessing: Endurance +20", 1, true), "the guest is not told: " .. status())'}
+    game: guest
+  - lua_event: {source: 'local v = evt.GetPlayerStat(0, "endurance", "actual") assert(v == 35, "host: endurance " .. v)'}
+  - lua_event: {player: 1, source: 'local v = evt.GetPlayerStat(0, "endurance", "actual") assert(v == 35, "host copy: endurance " .. v)'}
+  - lua_event: {source: 'local v = evt.GetPlayerStat(0, "endurance", "actual") assert(v == 35, "guest: endurance " .. v)'}
+    game: guest

@@ -6,6 +6,7 @@
 #include "game/maps/SaveGame.h"
 #include "game/ui/ModsPageText.h"
 #include "tests/ContentModsTestSupport.h"
+#include "tests/SaveIndoorResetCarryCuts.h"
 
 #include <doctest/doctest.h>
 
@@ -280,6 +281,7 @@ TEST_CASE("content mod saves: the summary of version 237 names the mods, and a s
     const std::filesystem::path plainPath = folder / "plain.oysav";
     REQUIRE_MESSAGE(saveGameDataToPath(plainPath, plain, error), error);
     std::vector<uint8_t> bytes = readBytes(path);
+    SaveIndoorResetCarryCuts::eraseSharedPouch(save, bytes);
     // Remove the v238 fixed owner count and the two pairs of map signatures.
     bytes.resize(bytes.size() - sizeof(uint32_t) - 4 * sizeof(uint64_t));
     const uint32_t previous = 237;

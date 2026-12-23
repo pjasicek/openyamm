@@ -8,6 +8,7 @@
 #include "game/items/ItemEnchantTables.h"
 #include "game/items/ItemGenerator.h"
 #include "game/items/ItemRuntime.h"
+#include "game/party/LentSkills.h"
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
 #include "game/party/SpellIds.h"
@@ -3530,27 +3531,61 @@ float MawItemRules::shopServiceMultiplier(const ItemDefinition &itemDefinition, 
     return identify ? float(difficulty * difficulty) : 5.0f;
 }
 
-MawAusterityMerchant mawAusterityMerchantFactors(const Party &party)
+namespace
+{
+MawAusterityMerchant austerityMerchantFactors(const Character &member)
 {
     static constexpr std::array<double, 5> ServiceDiscount = {0, 0.2, 0.3, 0.4, 0.5};
     static constexpr std::array<double, 5> SaleMultiplier = {1, 1.15, 1.5, 2, 2.5};
     MawAusterityMerchant factors;
+    const CharacterSkill *pSkill = member.findSkill("Merchant");
+    const int mastery = pSkill != nullptr ? std::min(int(pSkill->mastery), 4) : 0;
+    const int level = pSkill != nullptr ? int(pSkill->level) + member.skillBonus("Merchant") : 0;
 
-    for (const Character &member : party.members())
+    if (mastery > 0 && level > 0)
     {
-        const CharacterSkill *pSkill = member.findSkill("Merchant");
-        const int mastery = pSkill != nullptr ? std::min(int(pSkill->mastery), 4) : 0;
-        const int level = pSkill != nullptr ? int(pSkill->level) + member.skillBonus("Merchant") : 0;
-
-        if (mastery > 0 && level > 0)
-        {
-            factors.service =
-                std::min(factors.service, (1 - ServiceDiscount[size_t(mastery)]) * std::pow(0.99, level));
-            factors.sale = std::max(factors.sale, SaleMultiplier[size_t(mastery)] * std::pow(1.01, level));
-        }
+        factors.service = (1 - ServiceDiscount[size_t(mastery)]) * std::pow(0.99, level);
+        factors.sale = SaleMultiplier[size_t(mastery)] * std::pow(1.01, level);
     }
 
     return factors;
+}
+}
+
+MawAusterityMerchant mawAusterityMerchantFactors(const Party &party)
+{
+    MawAusterityMerchant factors;
+    const auto countMerchant = [&factors](const Character &member)
+    {
+        const MawAusterityMerchant own = austerityMerchantFactors(member);
+        factors.service = std::min(factors.service, own.service);
+        factors.sale = std::max(factors.sale, own.sale);
+    };
+
+    for (const Character &member : party.members())
+    {
+        countMerchant(member);
+    }
+
+    if (const Character *pLent = party.lentSkillMember(SharedSkill::ServiceMerchant))
+    {
+        countMerchant(*pLent);
+    }
+
+    return factors;
+}
+
+int MawItemRules::shopServiceMerchantValue(const Character &member) const
+{
+    const CharacterSkill *pSkill = member.findSkill("Merchant");
+
+    if (m_rules.options().challengeMode != RulesetChallengeMode::Austerity || pSkill == nullptr || pSkill->level == 0)
+    {
+        return 0;
+    }
+
+    const MawAusterityMerchant factors = austerityMerchantFactors(member);
+    return int(std::min(1000.0 * factors.sale / factors.service, 1e9));
 }
 
 std::optional<int> MawItemRules::shopServicePrice(const Party &party, const HouseEntry &, bool) const
@@ -3644,11 +3679,12 @@ namespace
 {
 // The skill x mastery, items included, of every member who is up (not dead, eradicated, stoned, paralysed, unconscious
 // or asleep) and has the skill (rollers, zzzzzzMaw_RepairIdentify.lua:97-115).
-std::vector<int> repairIdentifyRollers(const Party &party, const std::string &skillName)
+// A skill another player's party lends is one roller more.
+std::vector<int> repairIdentifyRollers(const Party &party, SharedSkill skill)
 {
+    const std::string &skillName = sharedSkillName(skill);
     std::vector<int> rollers;
-
-    for (const Character &member : party.members())
+    const auto addRoller = [&rollers, &skillName](const Character &member)
     {
         const CharacterSkill *pSkill = member.findSkill(skillName);
         const int level = (pSkill != nullptr ? int(pSkill->level) : 0) + member.skillBonus(skillName);
@@ -3658,6 +3694,16 @@ std::vector<int> repairIdentifyRollers(const Party &party, const std::string &sk
         {
             rollers.push_back(expertise);
         }
+    };
+
+    for (const Character &member : party.members())
+    {
+        addRoller(member);
+    }
+
+    if (const Character *pLent = party.lentSkillMember(skill))
+    {
+        addRoller(*pLent);
     }
 
     return rollers;
@@ -3785,7 +3831,7 @@ std::optional<bool> MawItemRules::identifyOutsideBags(
     }
 
     // An identify hireling always identifies; without one, nobody with the skill uses up nothing.
-    const std::vector<int> identifiers = repairIdentifyRollers(party, "IdentifyItem");
+    const std::vector<int> identifiers = repairIdentifyRollers(party, SharedSkill::IdentifyItem);
     bool identified = party.canIdentifyItem(definition);
 
     if (!identified && identifiers.empty())
@@ -3831,8 +3877,8 @@ std::vector<std::string> MawItemRules::rollRepairIdentify(Party &party, uint64_t
     }
 
     RepairIdentifyRollers rollers;
-    rollers.repairers = repairIdentifyRollers(party, "RepairItem");
-    rollers.identifiers = repairIdentifyRollers(party, "IdentifyItem");
+    rollers.repairers = repairIdentifyRollers(party, SharedSkill::RepairItem);
+    rollers.identifiers = repairIdentifyRollers(party, SharedSkill::IdentifyItem);
     rollers.totalLevel = m_rules.state().totalLevel();
     bool wornRepaired = false;
 

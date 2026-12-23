@@ -1,0 +1,55 @@
+id: coop.net_hand_comes_home
+title: "Co-op - what a guest holds in its hand goes home with it"
+world: mm8
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        A guest that left with a thing on the cursor lost it: the hand is no part of the party its own game gets
+        back. It is in the hand again at home, and there once when it has joined with it in the hand and left
+        again. A quest item in the hand is the host's world's and stays there, in its pouch.
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - lua_event: {player: 1, source: "GiveItem(1)"}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "if held() ~= 1 then error('the guest holds ' .. held()) end"}
+    game: guest
+  - console: {line: "coop leave", expect_contains: "left the network session"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "if item_count(1) + (held() == 1 and 1 or 0) ~= 1 then error('at home: ' .. item_count(1) .. ' and ' .. held()) end"}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "coop check 0 quest_items = 0"}
+  - lua_event: {player: 1, source: "GiveItem(733)"}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "if held() ~= 733 then error('the guest holds ' .. held()) end"}
+    game: guest
+  - console: {line: "coop leave", expect_contains: "left the network session"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 1"}
+  - play_lua: {source: "if held() == 733 or item_count(733) ~= 0 then error('the key went home') end"}
+    game: guest
+  - play_lua: {source: "local n = item_count(1) + (held() == 1 and 1 or 0) if n ~= 1 then error('swords at home: ' .. n) end"}
+    game: guest

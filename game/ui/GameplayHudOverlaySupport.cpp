@@ -1158,6 +1158,13 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
                     overlay.footer = ruled.footer;
                 }
 
+                if (row.canonicalName == "Cover" && context.coversOtherPlayers())
+                {
+                    overlay.body += "\n\n" + Engine::tr(
+                        "Co-op: when nobody of their own party does, the character also covers other players nearby, "
+                        "and takes the whole blow.");
+                }
+
                 // The class's shot passives (the Marksman's) under its shooting skills.
                 if (row.canonicalName == "Bow" || row.canonicalName == "Blaster")
                 {
@@ -2482,6 +2489,13 @@ std::optional<GameplayResolvedHudLayoutElement> GameplayHudOverlaySupport::inven
 {
     std::optional<GameplayResolvedHudLayoutElement> box =
         context.resolveHudLayoutElement("CharacterInventorySearch", width, height, 0, 0);
+    const Party *pParty = context.partyReadOnly();
+
+    // The players' shared pouch has its button at the row's end, where the box ends without it.
+    if (box && pParty != nullptr && pParty->hasPouch(ItemPouch::Shared))
+    {
+        box->width = std::max(0.0f, box->width - std::round(32.0f * box->scale));
+    }
 
     if (!box || !inventoryTabsShown(context))
     {
@@ -2902,6 +2916,7 @@ void GameplayHudOverlaySupport::renderPouchIcon(
         pouch == ItemPouch::Crafting  ? "obsidian_bag_tag_crafting"
         : pouch == ItemPouch::Alchemy ? "obsidian_bag_tag_alchemy"
         : pouch == ItemPouch::Quest   ? "obsidian_bag_tag_quest"
+        : pouch == ItemPouch::Shared  ? "obsidian_bag_tag_shared"
                                       : "obsidian_bag_tag_loot");
 
     if (icon)
@@ -2910,10 +2925,17 @@ void GameplayHudOverlaySupport::renderPouchIcon(
     }
 }
 
-std::array<std::optional<ItemPouch>, 4> GameplayHudOverlaySupport::pouchButtons(const Party &party)
+std::array<std::optional<ItemPouch>, GameplayHudOverlaySupport::PouchButtonCount>
+GameplayHudOverlaySupport::pouchButtons(const Party &party)
 {
-    std::array<std::optional<ItemPouch>, 4> slots = {};
-    size_t slot = slots.size();
+    std::array<std::optional<ItemPouch>, PouchButtonCount> slots = {};
+    size_t slot = slots.size() - 1;
+
+    // The players' shared pouch has a slot of its own, so the party's own stay where they are without it.
+    if (party.hasPouch(ItemPouch::Shared))
+    {
+        slots[slot] = ItemPouch::Shared;
+    }
 
     for (const ItemPouch pouch : {ItemPouch::Quest, ItemPouch::Alchemy, ItemPouch::Crafting, ItemPouch::Loot})
     {
@@ -2926,8 +2948,15 @@ std::array<std::optional<ItemPouch>, 4> GameplayHudOverlaySupport::pouchButtons(
     return slots;
 }
 
-std::string GameplayHudOverlaySupport::pouchHoverText(ItemPouch pouch)
+std::string GameplayHudOverlaySupport::pouchHoverText(const Party &party, ItemPouch pouch)
 {
+    if (pouch == ItemPouch::Shared)
+    {
+        return party.campaign().sharedPouchOpen()
+            ? Engine::tr("Shared with all players; it stays in the host's world")
+            : Engine::tr("Shared with all players: closed, things can only be taken out");
+    }
+
     return pouch == ItemPouch::Crafting  ? Engine::tr("The party's crafting materials (Shift+B)")
         : pouch == ItemPouch::Alchemy ? Engine::tr("The party's potions, bottles and reagents")
         : pouch == ItemPouch::Quest   ? Engine::tr("The party's quest items")

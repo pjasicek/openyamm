@@ -96,7 +96,11 @@ enum class ItemPouch : uint8_t
     Alchemy,
     Quest,
     Loot,
+    // The players' shared pouch of a co-op world (CampaignState::sharedPouch): nobody's until it is taken out, so no
+    // walk over what a party carries sees it, and only the game that runs the world moves its items (SharedPouch.h).
+    Shared,
 };
+// The pouches a party carries: every one but the shared pouch.
 constexpr size_t ItemPouchCount = 4;
 
 struct CharacterRulesetState

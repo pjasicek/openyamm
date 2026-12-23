@@ -2010,9 +2010,9 @@ void MawMonsterRules::updateMonsters(IGameplayWorldRuntime &world, float deltaSe
 
         if (pCompletingParty != nullptr && world.mapKillProgress(progress))
         {
-            const std::string message = pCompletingParty->rules().experience.rewardMapProgress(*pCompletingParty,
-                progress);
             EventRuntimeState *pRuntimeState = world.eventRuntimeState();
+            const std::string message = pCompletingParty->rules().experience.rewardMapProgress(*pCompletingParty,
+                progress, pRuntimeState);
 
             if (!message.empty() && pRuntimeState != nullptr)
             {

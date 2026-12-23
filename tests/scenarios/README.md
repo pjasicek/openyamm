@@ -544,6 +544,36 @@ needs two guests (one guest's changes not adding to the states another is sent) 
   of each gets the step). The scenarios' waits are written for a good line, so much more than 100 ms each way fails
   them for being late.
 
+**Shared skills, shared pouch, gifts, Cover and horseshoes (2026-12-23).**
+
+- `coop/net_session_rules.yml` (all on in both games of a session, nothing alone; `coop rule`, for tests, is the host's),
+  `coop/net_shared_skills.yml` (a guest without Merchant pays the host's price, its own while the rule is off),
+  `net_shared_skills_guest_lends.yml` (the other way round, MAW with Solo Run, and after the guest left),
+  `net_shared_skills_map.yml` (after a change of the map) and `net_shared_skills_host_stops.yml` (the rule switched during
+  a travel vote, and the session ended, with a shop open). A scenario that checks what a guest pays beside a host with
+  Merchant (the fixtures' cleric knows every skill) turns the sharing off first, `coop rule skills off`, as
+  `net_guest_buys_ride.yml` and `net_guest_house_services*.yml` do.
+- `coop/net_shared_pouch.yml` (and `_maw_solo`, `_maw_party`): one sword from the guest through the pouch to the host
+  and back, counted in both games at every step; the chat's lines; the rule switched off while the pouch holds things.
+- `coop/net_shared_pouch_two_takers.yml`: a 400 ms line; two takers of one item, and requests sent twice.
+- `coop/net_shared_pouch_kept.yml`: the pouch after the guest left and came back, after a save and a load, and not in a
+  world copy.
+- `coop/net_shared_pouch_clicks.yml`: the same by clicks in a guest's game, on the inventory page and beside a chest.
+- `coop/net_shared_pouch_sale.yml`: sales by a guest and by the host at a shop's Sell screen, the gold in both games, one chat line for two sales, and no sale without that screen.
+- `coop/net_shared_pouch_sale_waiting.yml`: a 400 ms line; a sale of the guest's own sword while its shared sale waits.
+- `coop/net_shared_pouch_loot.yml`: a guest's Share loot, and one chat line for two takes.
+- `coop/net_shared_pouch_look.yml`: an unidentified thing in the pouch, looked at without the skill and then with it.
+- `coop/net_shared_pouch_leave_early.yml`, `_dead_line`, `_host_stops`, `_map_refused`: a request under way when the
+  guest leaves or steps out, the line dies, the host ends the game, or the next map does not load.
+- `coop/net_shared_pouch_trash_mixed.yml`: Sell trash with own and shared things in one go.
+- Console, for testing: `coop refuse_map` (the host's next map does not load in this guest's game).
+- Console: `coop pouch show|hold|put|loot|take|look|sell|find [item id]` (`find`: a thing as if picked up, in the new loot pouch), `coop check <player> shared_items`.
+- `combat_log` has a key `cover_max`. `coop/net_maw_cover_*.yml` and `net_maw_guest_retaliation.yml`: Cover between players and what it earns.
+- `read_letter(item_id)` in `play_lua` is a click on a letter in a pouch the game only shows: true when it opened, stayed
+  after the click was let go, and closed with the next one (`net_guest_reads_letter.yml`).
+- `escape()` in `play_lua` presses and releases Escape over play: it calls off a spell that waits for its target, or closes
+  the open window (`net_guest_scroll.yml`).
+
 **Running them all, and the line (2026-11-28).** `tests/scenarios/coop/run.sh [name pattern ...]` runs the folder (or
 the scenarios a pattern names: `'net_mm9_*'`) one after another, each through `tools/heavy.sh` with a user data
 folder of its own, and prints a line each; `OPENYAMM_BIN=<binary>` picks the game, logs go to `output/coop_suite/`.

@@ -1,0 +1,37 @@
+id: coop.net_maw_map_completed
+title: "MAW's Map Completed pays every player in full, gold and experience"
+world: mm7
+mode: faithful
+tags: [coop]
+steps:
+  - new_game_flow:
+      start_map: 7out03.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Hal, class: Knight, level: 20, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Gerd, class: Knight, level: 20, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  # Clearing the map in the steps above gave both parties the same: 1000 gold of their own and the reward.
+  - console: {line: "coop check 0 gold >= 2000"}
+  - console: {line: "coop check 1 gold >= 2000"}
+  # The kills paid about 282000 and 292000 over the 190000 of the start, the cleared map 20000 more.
+  - console: {line: "coop check 0 xp >= 490000"}
+  - console: {line: "coop check 1 xp >= 490000"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 gold >= 2000"}
+    game: guest

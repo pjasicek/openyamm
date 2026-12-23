@@ -418,6 +418,11 @@ bool sortPartyBags(Party &party, const std::vector<size_t> &members, bool allBag
 
 std::optional<std::string> lookOnlyText(const Party &party, uint8_t bag)
 {
+    if (bag == SharedPouchBag)
+    {
+        return Engine::tr("The shared pouch cannot be sorted: it is every player's");
+    }
+
     if (bag != QuestPouchBag || !party.questPouchLookOnly())
     {
         return std::nullopt;
@@ -733,6 +738,11 @@ std::vector<uint8_t> carriedBags(const Party &party, int bagCount, bool withPouc
 bool withBagOpen(Party &party, size_t memberIndex, uint8_t bag, int bagCount, const std::function<bool()> &operation)
 {
     Character *pMember = party.member(memberIndex);
+
+    if (bag == SharedPouchBag)
+    {
+        return false;
+    }
 
     if (pMember != nullptr && isPouchBag(bag))
     {

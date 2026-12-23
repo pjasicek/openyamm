@@ -1,0 +1,33 @@
+id: coop.net_mm9_cauldron_gift
+title: "MM9's cauldron, emptied by a guest, gives the resistance to every player"
+world: mm9
+mode: faithful
+tags: [coop]
+steps:
+  - new_game_flow:
+      start_map: yorwick.blv
+      ruleset: "standard"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Hal, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: yorwick.blv
+      ruleset: "standard"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Gerd, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - lua_event: {player: 1, world_common: true, source: 'MM9.useCauldron(107, 0, 15)'}
+  - advance_runtime: {seconds: 1}
+  - lua_event: {source: 'assert(IsAtLeast(FireResistance, 15), "the host got nothing")'}
+  - lua_event: {source: 'assert(IsAtLeast(FireResistance, 15), "the guest got nothing")'}
+    game: guest

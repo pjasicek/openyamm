@@ -108,7 +108,8 @@ public:
     // The inventory page shows the tab buttons (CharacterInventoryTab1-5): a party of one with more than four bags
     // (InventoryBags::TabBags) and not the Adventurers' Inn roster.
     static bool inventoryTabsShown(const GameplayScreenRuntime &context);
-    // The item search's box (CharacterInventorySearch), starting after the tab buttons while they show.
+    // The item search's box (CharacterInventorySearch), starting after the tab buttons while they show and ending
+    // before the shared pouch's button while that shows.
     static std::optional<GameplayResolvedHudLayoutElement> inventorySearchBox(
         const GameplayScreenRuntime &context,
         int width,
@@ -208,12 +209,13 @@ public:
     // A pouch's icon (the crafting pouch's hammer, the alchemy pouch's potion, the quest pouch's key, the loot pouch's
     // leather pouch) in the square at x, y.
     static void renderPouchIcon(GameplayScreenRuntime &context, ItemPouch pouch, float x, float y, float size);
-    // The pouch each of the inventory's four pouch slots shows (CharacterInventoryPouch1-4, ChestInventoryPouch1-4),
-    // left to right: new loot, crafting, alchemy, quest (user, 2026-11-24). The pouches the party has fill the last
-    // slots, so a missing one (Standard's crafting pouch) leaves no gap.
-    static std::array<std::optional<ItemPouch>, 4> pouchButtons(const Party &party);
+    // The pouch each of the inventory's pouch slots shows (CharacterInventoryPouch1-5, ChestInventoryPouch1-5), left to
+    // right: new loot, crafting, alchemy, quest (user, 2026-11-24). The pouches the party has fill the last of these
+    // four slots, so a missing one (Standard's crafting pouch) leaves no gap. The fifth is the players' shared pouch.
+    static constexpr size_t PouchButtonCount = 5;
+    static std::array<std::optional<ItemPouch>, PouchButtonCount> pouchButtons(const Party &party);
     // What a pouch's button shows on the status bar while hovered (the inventory page's and a chest's or shop's).
-    static std::string pouchHoverText(ItemPouch pouch);
+    static std::string pouchHoverText(const Party &party, ItemPouch pouch);
     // A pouch slot's button: selected while its pouch shows, with the pouch's icon.
     static void renderPouchButton(
         GameplayScreenRuntime &context,

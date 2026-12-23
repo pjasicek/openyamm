@@ -83,8 +83,11 @@ public:
     // Chain Lightning leaps on with one mastery less until Novice: Novice hits once, Grandmaster four times (DM:399-428).
     std::optional<SkillMastery> spellChainMastery(int spellId, SkillMastery mastery) const override;
     // Members with Cover switched on and the mastery the attack needs each roll their chance; of those who succeed,
-    // the one with the most HP takes the hit, and may store a Retaliation stack (COMBAT_SPEC.md §7.3).
-    std::optional<CoverOutcome> coverMonsterAttack(Party &party, const MonsterAttackCover &attack) const override;
+    // the one with the most HP takes the hit, and may store a Retaliation stack (COMBAT_SPEC.md §7.3). For a hit on
+    // another player's party (co-op, not MAW's) every member may roll, one alone too, and the hit is never halved.
+    std::optional<CoverOutcome> rollCover(const Party &party, const MonsterAttackCover &attack) const override;
+    bool mayCover(const Party &party) const override;
+    void coverTaken(Party &party, size_t memberIndex, std::mt19937 &rng) const override;
     // Mana Shield, when switched on, takes its share of the hit from the member's spell points; a Seraphim's Divine
     // Protection turns a killing blow into a heal of a quarter of their HP and leaves them 1 HP, once every five
     // minutes (§7.6).

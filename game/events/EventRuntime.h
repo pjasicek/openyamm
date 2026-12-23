@@ -895,6 +895,43 @@ struct EventRuntimeState
     // has other players and it is empty otherwise). What an event gives as a reward (experience, gold, an award)
     // goes to every one of them: quest rewards are for everyone in the session.
     std::vector<Party *> coopParties;
+    // Status lines for players of the session other than the acting one, by party (not saved): GameSession hands them
+    // over with its next frame.
+    std::vector<std::pair<Party *, std::string>> coopNotices;
+    // What the running handler gave characters in a co-op session, and whether every player gets it (not saved;
+    // shareHandlerGifts in EventRuntime.cpp). An outer handler keeps its own.
+    struct HandlerGifts
+    {
+        struct Gift
+        {
+            uint32_t rawId = 0;
+            // Raised to the amount (a SetValue), else by it.
+            bool raisedTo = false;
+            bool everyMember = false;
+            // By member of the acting party.
+            std::vector<int32_t> amounts;
+        };
+
+        // A bonus for a while given to the whole party (evt.ApplyPartyPrimaryStatBuff).
+        struct StatBuff
+        {
+            uint32_t statIndex = 0;
+            int power = 0;
+            float seconds = 0.0f;
+        };
+
+        std::vector<Gift> gifts;
+        std::vector<StatBuff> statBuffs;
+        // The numbered map variables the handler counts doses in (compared with more than 1): raising one uses up a
+        // dose, not the thing.
+        std::vector<uint32_t> doseCounters;
+        // The handler used the thing up for the whole world: a QBit or a numbered map variable went from unset to set,
+        // or the script said so (evt.ShareGift).
+        bool usedUp = false;
+        // The gift has a price or is meant for its taker: a player bit, a class, damage, a condition, a payment.
+        bool personal = false;
+    };
+    HandlerGifts handlerGifts;
     std::vector<uint32_t> openedChestIds;
     std::vector<OpenedChestRequest> openedChestRequests;
     bool activeEventOpenedByTelekinesis = false;

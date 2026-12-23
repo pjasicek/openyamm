@@ -717,6 +717,7 @@ GameplaySpellService::SpellRequestResolution GameplaySpellService::resolveSpellR
         request.skillMasteryOverride = selection.skillMasteryOverride;
         request.bypassRequiredMastery = selection.bypassRequiredMastery;
         request.bypassGameplayCasterValidation = selection.bypassGameplayCasterValidation;
+        request.scrollItemId = selection.scrollItemId;
         request.spendMana = selection.spendMana;
         request.applyRecovery = selection.applyRecovery;
     }
@@ -768,6 +769,7 @@ GameplaySpellService::SpellRequestResolution GameplaySpellService::resolveSpellR
             overlay.skillMasteryOverride = request.skillMasteryOverride;
             overlay.bypassRequiredMastery = request.bypassRequiredMastery;
             overlay.bypassGameplayCasterValidation = request.bypassGameplayCasterValidation;
+            overlay.scrollItemId = request.scrollItemId;
             overlay.spendMana = request.spendMana;
             overlay.applyRecovery = request.applyRecovery;
         }
@@ -815,6 +817,7 @@ void GameplaySpellService::armPendingTargetSelection(
     pendingTargetState.skillLevelOverride = request.skillLevelOverride;
     pendingTargetState.skillMasteryOverride = request.skillMasteryOverride;
     pendingTargetState.bypassRequiredMastery = request.bypassRequiredMastery;
+    pendingTargetState.scrollItemId = request.scrollItemId;
     pendingTargetState.spendMana = request.spendMana;
     pendingTargetState.applyRecovery = request.applyRecovery;
     pendingTargetState.targetKind = targetKind;
@@ -845,6 +848,7 @@ PartySpellCastRequest GameplaySpellService::makePendingTargetSelectionRequest() 
     request.skillLevelOverride = pendingTargetState.skillLevelOverride;
     request.skillMasteryOverride = pendingTargetState.skillMasteryOverride;
     request.bypassRequiredMastery = pendingTargetState.bypassRequiredMastery;
+    request.scrollItemId = pendingTargetState.scrollItemId;
     request.spendMana = pendingTargetState.spendMana;
     request.applyRecovery = pendingTargetState.applyRecovery;
     return request;

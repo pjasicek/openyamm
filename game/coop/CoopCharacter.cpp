@@ -2,11 +2,16 @@
 
 #include "engine/Localization.h"
 #include "engine/net/RendezvousProtocol.h"
+#include "game/gameplay/SharedPouch.h"
+#include "game/items/InventoryItemUseRuntime.h"
 #include "game/rules/ClassResources.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
+#include <iterator>
 #include <limits>
+#include <map>
 
 namespace OpenYAMM::Game
 {
@@ -41,6 +46,32 @@ const T &hostChangeFirst(const T &base, const T &host, const T &put)
     return host == base ? put : host;
 }
 
+CharacterResistanceSet withHostChange(
+    const CharacterResistanceSet &base,
+    const CharacterResistanceSet &host,
+    const CharacterResistanceSet &put)
+{
+    CharacterResistanceSet merged;
+
+    for (int CharacterResistanceSet::*pResistance : {
+             &CharacterResistanceSet::fire,
+             &CharacterResistanceSet::air,
+             &CharacterResistanceSet::water,
+             &CharacterResistanceSet::earth,
+             &CharacterResistanceSet::mind,
+             &CharacterResistanceSet::body,
+             &CharacterResistanceSet::spirit,
+             &CharacterResistanceSet::light,
+             &CharacterResistanceSet::dark,
+             &CharacterResistanceSet::physical,
+             &CharacterResistanceSet::magic})
+    {
+        merged.*pResistance = withHostChange(base.*pResistance, host.*pResistance, put.*pResistance);
+    }
+
+    return merged;
+}
+
 bool sameBuff(const PartyBuffState &left, const PartyBuffState &right)
 {
     return left.active() == right.active() && left.spellId == right.spellId && left.skillLevel == right.skillLevel
@@ -55,12 +86,137 @@ bool sameBuff(const CharacterBuffState &left, const CharacterBuffState &right)
         && left.casterMemberIndex == right.casterMemberIndex && left.displaySpellId == right.displaySpellId;
 }
 
-// What a character carries and wears.
-bool sameThings(const Character &left, const Character &right)
+// The seconds left of the timed enchantment on each thing a character carries and wears (0: none), in a fixed order.
+template <typename CharacterType>
+auto enchantmentTimes(CharacterType &character)
 {
-    return left.inventory == right.inventory && left.equipment == right.equipment
-        && left.equipmentRuntime == right.equipmentRuntime && left.implants == right.implants
-        && left.rulesetState.storedBags == right.rulesetState.storedBags;
+    std::vector<decltype(&character.equipmentRuntime.offHand.temporaryBonusRemainingSeconds)> times;
+    auto &worn = character.equipmentRuntime;
+
+    for (auto *pWorn : {&worn.offHand, &worn.mainHand, &worn.bow, &worn.armor, &worn.helm, &worn.belt, &worn.cloak,
+             &worn.gauntlets, &worn.boots, &worn.amulet, &worn.ring1, &worn.ring2, &worn.ring3, &worn.ring4,
+             &worn.ring5, &worn.ring6})
+    {
+        times.push_back(&pWorn->temporaryBonusRemainingSeconds);
+    }
+
+    for (auto &item : character.inventory)
+    {
+        times.push_back(&item.temporaryBonusRemainingSeconds);
+    }
+
+    for (auto &[bag, items] : character.rulesetState.storedBags)
+    {
+        for (auto &item : items)
+        {
+            times.push_back(&item.temporaryBonusRemainingSeconds);
+        }
+    }
+
+    return times;
+}
+
+// What a character carries and wears. A timed enchantment that only counted down since `base` changed nothing.
+bool sameThings(const Character &base, const Character &host)
+{
+    const auto same = [&host](const Character &character)
+    {
+        return character.inventory == host.inventory && character.equipment == host.equipment
+            && character.equipmentRuntime == host.equipmentRuntime && character.implants == host.implants
+            && character.rulesetState.storedBags == host.rulesetState.storedBags;
+    };
+
+    if (same(base))
+    {
+        return true;
+    }
+
+    const std::vector<const float *> before = enchantmentTimes(base);
+    const std::vector<const float *> now = enchantmentTimes(host);
+    bool countedDown = false;
+
+    for (size_t index = 0; before.size() == now.size() && index < now.size(); ++index)
+    {
+        countedDown = countedDown || (*now[index] > 0.0f && *now[index] < *before[index]);
+    }
+
+    if (!countedDown)
+    {
+        return false;
+    }
+
+    Character later = base;
+    const std::vector<float *> times = enchantmentTimes(later);
+
+    for (size_t index = 0; index < now.size(); ++index)
+    {
+        if (*now[index] > 0.0f && *now[index] < *times[index])
+        {
+            *times[index] = *now[index];
+        }
+    }
+
+    return same(later);
+}
+
+// The host counts the timed enchantments down, a mirror's stand still: what the guest's game sends back unchanged,
+// wherever it has put the thing meanwhile, gets the host's time. Only where the two sides' things are the same.
+void takeHostsEnchantmentTimes(const Party::Snapshot &base, const Party::Snapshot &host, Party::Snapshot &merged)
+{
+    std::vector<std::pair<float, float>> counted;
+
+    for (size_t member = 0; member < host.members.size(); ++member)
+    {
+        const std::vector<const float *> before = enchantmentTimes(base.members[member]);
+        const std::vector<const float *> now = enchantmentTimes(host.members[member]);
+
+        for (size_t index = 0; before.size() == now.size() && index < now.size(); ++index)
+        {
+            if (*now[index] != *before[index])
+            {
+                counted.emplace_back(*before[index], *now[index]);
+            }
+        }
+    }
+
+    if (counted.empty())
+    {
+        return;
+    }
+
+    for (Character &member : merged.members)
+    {
+        for (float *pTime : enchantmentTimes(member))
+        {
+            const auto found = std::find_if(counted.begin(), counted.end(),
+                [pTime](const std::pair<float, float> &times) { return times.first == *pTime; });
+
+            if (found != counted.end())
+            {
+                *pTime = found->second;
+            }
+        }
+    }
+}
+
+// Retaliation and the Cover bonus (coverCounters). The host stores the stacks and uses the bonus up, the guest's game
+// spends the stacks, counts their seconds and earns the bonus.
+void mergeCoverCounters(
+    const CharacterRulesRuntime &base,
+    const CharacterRulesRuntime &host,
+    CharacterRulesRuntime &merged)
+{
+    merged.retaliationStacks =
+        std::clamp(merged.retaliationStacks + host.retaliationStacks - base.retaliationStacks, 0, 3);
+
+    // A cover that found the stacks full renews their seconds alone; it leaves a stack if they are spent meanwhile.
+    if (host.retaliationSeconds > base.retaliationSeconds)
+    {
+        merged.retaliationStacks = std::max(merged.retaliationStacks, 1);
+        merged.retaliationSeconds = host.retaliationSeconds;
+    }
+
+    merged.coverBonus = hostChangeFirst(base.coverBonus, host.coverBonus, merged.coverBonus);
 }
 
 void mergeMember(const Character &base, const Character &host, Character &merged)
@@ -70,6 +226,7 @@ void mergeMember(const Character &base, const Character &host, Character &merged
     // The guest earns points on melee hits, the host awards them for arrows and spends them on finishers.
     double &combo = merged.rulesetState.runtime.comboPoints;
     combo = std::clamp(combo + host.rulesetState.runtime.comboPoints - base.rulesetState.runtime.comboPoints, 0.0, 5.0);
+    mergeCoverCounters(base.rulesetState.runtime, host.rulesetState.runtime, merged.rulesetState.runtime);
     // A class bar (ClassResources.h): the guest's game fills it with its blows, the host's with hits taken and its
     // drain. The hold before the drain runs on the host's clock, unless the guest's game filled the bar (a fight).
     const float putBar = merged.classResource;
@@ -123,19 +280,27 @@ void mergeMember(const Character &base, const Character &host, Character &merged
     merged.level = hostChangeFirst(base.level, host.level, merged.level);
     merged.className = hostChangeFirst(base.className, host.className, merged.className);
     merged.role = hostChangeFirst(base.role, host.role, merged.role);
-    merged.might = hostChangeFirst(base.might, host.might, merged.might);
-    merged.intellect = hostChangeFirst(base.intellect, host.intellect, merged.intellect);
-    merged.personality = hostChangeFirst(base.personality, host.personality, merged.personality);
-    merged.endurance = hostChangeFirst(base.endurance, host.endurance, merged.endurance);
-    merged.speed = hostChangeFirst(base.speed, host.speed, merged.speed);
-    merged.accuracy = hostChangeFirst(base.accuracy, host.accuracy, merged.accuracy);
-    merged.luck = hostChangeFirst(base.luck, host.luck, merged.luck);
+    // What is given for good adds up: a shrine in the host's game while the guest drank a potion for good in its own.
+    merged.might = withHostChange(base.might, host.might, merged.might);
+    merged.intellect = withHostChange(base.intellect, host.intellect, merged.intellect);
+    merged.personality = withHostChange(base.personality, host.personality, merged.personality);
+    merged.endurance = withHostChange(base.endurance, host.endurance, merged.endurance);
+    merged.speed = withHostChange(base.speed, host.speed, merged.speed);
+    merged.accuracy = withHostChange(base.accuracy, host.accuracy, merged.accuracy);
+    merged.luck = withHostChange(base.luck, host.luck, merged.luck);
+    merged.baseResistances =
+        withHostChange(base.baseResistances, host.baseResistances, merged.baseResistances);
+    merged.temporaryEventBonuses =
+        hostChangeFirst(base.temporaryEventBonuses, host.temporaryEventBonuses, merged.temporaryEventBonuses);
+    merged.armorClassModifier =
+        hostChangeFirst(base.armorClassModifier, host.armorClassModifier, merged.armorClassModifier);
     merged.maxHealth = hostChangeFirst(base.maxHealth, host.maxHealth, merged.maxHealth);
     merged.maxSpellPoints = hostChangeFirst(base.maxSpellPoints, host.maxSpellPoints, merged.maxSpellPoints);
     merged.knownSpellIds = hostChangeFirst(base.knownSpellIds, host.knownSpellIds, merged.knownSpellIds);
     merged.playerBits = hostChangeFirst(base.playerBits, host.playerBits, merged.playerBits);
     merged.eventVariables = hostChangeFirst(base.eventVariables, host.eventVariables, merged.eventVariables);
     merged.ageModifier = hostChangeFirst(base.ageModifier, host.ageModifier, merged.ageModifier);
+    merged.levelModifier = hostChangeFirst(base.levelModifier, host.levelModifier, merged.levelModifier);
     // Spells cast once a day are counted where they are cast, in the host's game; so is an Arcane Missiles channel.
     merged.armageddonCastsToday =
         hostChangeFirst(base.armageddonCastsToday, host.armageddonCastsToday, merged.armageddonCastsToday);
@@ -228,6 +393,75 @@ bool guestBeganBuff(const Buff &base, const Buff &put)
 }
 }
 
+namespace
+{
+std::map<uint32_t, int> countItemsUsedForGood(
+    const Party::Snapshot &party, const std::optional<InventoryItem> &hand, const ItemTable &itemTable)
+{
+    std::map<uint32_t, int> counts;
+    const auto count = [&counts, &itemTable](const std::vector<InventoryItem> &items)
+    {
+        for (const InventoryItem &item : items)
+        {
+            if (InventoryItemUseRuntime::usedForGood(item, itemTable))
+            {
+                ++counts[item.objectDescriptionId];
+            }
+        }
+    };
+
+    for (const Character &member : party.members)
+    {
+        count(member.inventory);
+
+        for (const auto &[bag, items] : member.rulesetState.storedBags)
+        {
+            count(items);
+        }
+    }
+
+    for (const std::vector<InventoryItem> &items : party.pouches)
+    {
+        count(items);
+    }
+
+    if (hand)
+    {
+        count({*hand});
+    }
+
+    return counts;
+}
+}
+
+void refreshMergedResources(
+    const Party::Snapshot &base,
+    const Party::Snapshot &host,
+    const Party::Snapshot &put,
+    Party &mergedParty)
+{
+    // What GameMechanics::refreshCharacterBaseResources reckons a character's maximums from, and the maximums (a
+    // skill shows in them).
+    const auto sameResources = [](const Character &left, const Character &right)
+    {
+        return left.level == right.level && left.className == right.className && left.might == right.might
+            && left.intellect == right.intellect && left.personality == right.personality
+            && left.endurance == right.endurance && left.speed == right.speed && left.accuracy == right.accuracy
+            && left.luck == right.luck && left.maxHealth == right.maxHealth
+            && left.maxSpellPoints == right.maxSpellPoints;
+    };
+    const size_t memberCount = std::min({base.members.size(), host.members.size(), put.members.size()});
+
+    for (size_t member = 0; member < memberCount; ++member)
+    {
+        if (!sameResources(base.members[member], host.members[member])
+            && !sameResources(base.members[member], put.members[member]))
+        {
+            mergedParty.refreshMemberResources(member);
+        }
+    }
+}
+
 bool hostChangedWhatIsCarried(const Party::Snapshot &base, const Party::Snapshot &host)
 {
     // The party's own pouches go with what the characters carry.
@@ -303,6 +537,10 @@ Party::Snapshot mergeGuestCharacter(
     {
         merged.pouches = host.pouches;
     }
+    else
+    {
+        takeHostsEnchantmentTimes(base, host, merged);
+    }
 
     // What the ruleset keeps for the party. Its auras are the host's when the host changed them (a cast, a scroll, a
     // temple: the host does those), else the guest's, whose game ends them (a map left, a time up, a holder down).
@@ -337,6 +575,101 @@ Party::Snapshot mergeGuestCharacter(
     merged.awakeDayIndex = host.awakeDayIndex;
     merged.lastOutdoorMapFileName = host.lastOutdoorMapFileName;
     return merged;
+}
+
+void settleItemsUsedForGood(
+    const Party::Snapshot &base,
+    const std::optional<InventoryItem> &baseHand,
+    const Party::Snapshot &host,
+    const std::optional<InventoryItem> &hostHand,
+    const Party::Snapshot &put,
+    const std::optional<InventoryItem> &putHand,
+    const ItemTable &itemTable,
+    Party::Snapshot &merged,
+    std::optional<InventoryItem> &mergedHand)
+{
+    std::map<uint32_t, int> baseCounts = countItemsUsedForGood(base, baseHand, itemTable);
+    std::map<uint32_t, int> hostCounts = countItemsUsedForGood(host, hostHand, itemTable);
+    std::map<uint32_t, int> putCounts = countItemsUsedForGood(put, putHand, itemTable);
+    std::map<uint32_t, int> mergedCounts = countItemsUsedForGood(merged, mergedHand, itemTable);
+
+    for (const auto &[itemId, baseCount] : baseCounts)
+    {
+        // What the guest's game added in the same moment (a find) goes with the host's bags as everything does.
+        const int left = std::max(0, hostCounts[itemId] + std::min(0, putCounts[itemId] - baseCount));
+        int surplus = mergedCounts[itemId] - left;
+        const auto removeSurplus = [itemId = itemId, &surplus](std::vector<InventoryItem> &items)
+        {
+            for (auto item = items.begin(); surplus > 0 && item != items.end();)
+            {
+                const bool taken = item->objectDescriptionId == itemId;
+                item = taken ? items.erase(item) : std::next(item);
+                surplus -= taken ? 1 : 0;
+            }
+        };
+
+        const auto holds = [itemId = itemId](const std::optional<InventoryItem> &hand)
+        {
+            return hand && hand->objectDescriptionId == itemId;
+        };
+
+        // The one the guest's game no longer holds in its hand is the one that went; those in the bags are others.
+        if (surplus > 0 && holds(mergedHand) && !holds(putHand))
+        {
+            mergedHand.reset();
+            --surplus;
+        }
+
+        for (Character &member : merged.members)
+        {
+            removeSurplus(member.inventory);
+
+            for (auto &[bag, items] : member.rulesetState.storedBags)
+            {
+                removeSurplus(items);
+            }
+        }
+
+        for (std::vector<InventoryItem> &items : merged.pouches)
+        {
+            removeSurplus(items);
+        }
+
+        if (surplus > 0 && holds(mergedHand))
+        {
+            mergedHand.reset();
+        }
+        else if (surplus < 0 && !mergedHand && holds(hostHand))
+        {
+            // Put from the hand into bags that are not taken over: it is still in the hand.
+            mergedHand = hostHand;
+        }
+    }
+}
+
+void settleWaitingItems(
+    const Party::Snapshot &host,
+    const std::optional<InventoryItem> &hostHand,
+    const std::optional<InventoryItem> &mergedHand,
+    Party::Snapshot &merged)
+{
+    merged.waitingGivenItems = host.waitingGivenItems;
+
+    if (!mergedHand || (hostHand && hostHand->objectDescriptionId == mergedHand->objectDescriptionId))
+    {
+        return;
+    }
+
+    const auto taken = std::find_if(merged.waitingGivenItems.begin(), merged.waitingGivenItems.end(),
+        [&mergedHand](const InventoryItem &item)
+        {
+            return item.objectDescriptionId == mergedHand->objectDescriptionId;
+        });
+
+    if (taken != merged.waitingGivenItems.end())
+    {
+        merged.waitingGivenItems.erase(taken);
+    }
 }
 
 std::string coopRulesText(const RulesetSelection &ruleset)
@@ -534,9 +867,95 @@ Party::Snapshot characterForWire(Party::Snapshot party)
         member.portraitDurationTicks = 0;
         member.portraitSequenceCounter = 0;
         member.portraitImageIndex = 0;
+        // Whole seconds, as they travel: the merge then compares like with like.
+        setCoverCounters(member, coverCounters(member));
     }
 
     return party;
+}
+
+uint8_t coverCounters(const Character &member)
+{
+    const CharacterRulesRuntime &runtime = member.rulesetState.runtime;
+    const int stacks = std::clamp(runtime.retaliationStacks, 0, 3);
+    const int seconds = stacks > 0 ? std::clamp(int(std::ceil(runtime.retaliationSeconds)), 0, 10) : 0;
+    return uint8_t(stacks | (runtime.coverBonus ? 4 : 0) | (seconds << 3));
+}
+
+bool setCoverCounters(Character &member, uint8_t counters)
+{
+    if ((counters >> 3) > 10)
+    {
+        return false;
+    }
+
+    CharacterRulesRuntime &runtime = member.rulesetState.runtime;
+    runtime.retaliationStacks = counters & 3;
+    runtime.coverBonus = (counters & 4) != 0;
+    runtime.retaliationSeconds = float(counters >> 3);
+    return true;
+}
+
+void leaveOutItems(Party::Snapshot &character, const std::vector<InventoryItem> &items)
+{
+    using Equipment = CharacterEquipment;
+    using Runtime = CharacterEquipmentRuntimeState;
+    static constexpr std::array<std::pair<uint32_t Equipment::*, EquippedItemRuntimeState Runtime::*>, 16> Worn = {{
+        {&Equipment::offHand, &Runtime::offHand}, {&Equipment::mainHand, &Runtime::mainHand},
+        {&Equipment::bow, &Runtime::bow}, {&Equipment::armor, &Runtime::armor}, {&Equipment::helm, &Runtime::helm},
+        {&Equipment::belt, &Runtime::belt}, {&Equipment::cloak, &Runtime::cloak},
+        {&Equipment::gauntlets, &Runtime::gauntlets}, {&Equipment::boots, &Runtime::boots},
+        {&Equipment::amulet, &Runtime::amulet}, {&Equipment::ring1, &Runtime::ring1},
+        {&Equipment::ring2, &Runtime::ring2}, {&Equipment::ring3, &Runtime::ring3},
+        {&Equipment::ring4, &Runtime::ring4}, {&Equipment::ring5, &Runtime::ring5},
+        {&Equipment::ring6, &Runtime::ring6}}};
+
+    for (const InventoryItem &item : items)
+    {
+        const auto takeFrom = [&item](std::vector<InventoryItem> &place)
+        {
+            const auto found = std::find_if(place.begin(), place.end(),
+                [&item](const InventoryItem &other) { return SharedPouch::sameItem(other, item); });
+
+            if (found == place.end())
+            {
+                return false;
+            }
+
+            place.erase(found);
+            return true;
+        };
+        const auto takeOff = [&item](Character &member)
+        {
+            for (const auto &[pId, pRuntime] : Worn)
+            {
+                const EquippedItemRuntimeState &worn = member.equipmentRuntime.*pRuntime;
+
+                if (member.equipment.*pId == item.objectDescriptionId
+                    && worn.standardEnchantId == item.standardEnchantId
+                    && worn.standardEnchantPower == item.standardEnchantPower
+                    && worn.specialEnchantId == item.specialEnchantId && worn.rulesetFields == item.rulesetFields)
+                {
+                    member.equipment.*pId = 0;
+                    member.equipmentRuntime.*pRuntime = {};
+                    return true;
+                }
+            }
+
+            return false;
+        };
+
+        // The hand's thing waits last (CoopSession::guestCharacterGoingHome).
+        if (takeFrom(character.waitingGivenItems)
+            || std::any_of(character.members.begin(), character.members.end(),
+                [&takeFrom](Character &member) { return takeFrom(member.inventory); })
+            || std::any_of(character.pouches.begin(), character.pouches.end(), takeFrom))
+        {
+            continue;
+        }
+
+        static_cast<void>(std::any_of(character.members.begin(), character.members.end(), takeOff));
+    }
 }
 
 CharacterVitals takeCharacterVitals(const Party::Snapshot &party)
@@ -548,7 +967,7 @@ CharacterVitals takeCharacterVitals(const Party::Snapshot &party)
     {
         vitals.members.push_back({member.health, member.spellPoints, member.recoverySecondsRemaining,
             member.classResource, member.classAbilities.whirlwindSeconds,
-            uint8_t(member.rulesetState.runtime.comboPoints * 2)});
+            uint8_t(member.rulesetState.runtime.comboPoints * 2), coverCounters(member)});
     }
 
     for (size_t buff = 0; buff < party.partyBuffs.size(); ++buff)
@@ -599,6 +1018,7 @@ Party::Snapshot withoutCharacterVitals(Party::Snapshot party)
         member.recoverySecondsRemaining = 0.0f;
         member.classResource = 0.0f;
         member.rulesetState.runtime.comboPoints = 0;
+        setCoverCounters(member, 0);
         // What else runs with the host's clock. A guest's game does not need these between two whole states: the
         // times it shows of them are then a little old.
         member.healthRegenAccumulator = 0.0f;
@@ -732,7 +1152,8 @@ bool applyCharacterVitals(Party::Snapshot &party, const CharacterVitals &vitals)
     // The pets' and Spirit Link's: none from an older host.
     const bool summonerVitals = !vitals.pets.empty() || !vitals.spiritLinkSeconds.empty();
 
-    if (std::ranges::any_of(vitals.members, [](const CharacterVitals::Member &m) { return m.comboHalves > 10; })
+    if (std::ranges::any_of(vitals.members, [](const CharacterVitals::Member &m)
+            { return m.comboHalves > 10 || (m.coverCounters >> 3) > 10; })
         || vitals.members.size() != party.members.size() || vitals.characterBuffSeconds.size() != characterBuffCount * 2
         || vitals.spellCooldownSeconds.size() != spellCooldownCount
         || (summonerVitals && (vitals.pets.size() != party.summonedPets.size()
@@ -749,6 +1170,7 @@ bool applyCharacterVitals(Party::Snapshot &party, const CharacterVitals &vitals)
         party.members[member].classResource = vitals.members[member].classResource;
         party.members[member].classAbilities.whirlwindSeconds = vitals.members[member].whirlwindSeconds;
         party.members[member].rulesetState.runtime.comboPoints = vitals.members[member].comboHalves * 0.5;
+        setCoverCounters(party.members[member], vitals.members[member].coverCounters);
     }
 
     for (size_t buff = 0; buff < party.partyBuffs.size(); ++buff)

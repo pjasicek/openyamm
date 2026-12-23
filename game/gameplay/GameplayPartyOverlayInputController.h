@@ -11,7 +11,11 @@ namespace OpenYAMM::Game
 {
 struct GameplayInputFrame;
 enum class ItemPouch : uint8_t;
+struct InventoryItem;
+struct GameplayTownPortalDestination;
+struct PartySpellCastRequest;
 class GameplayScreenRuntime;
+class Party;
 
 class GameplayPartyOverlayInputController
 {
@@ -19,6 +23,12 @@ public:
     static void handleUtilitySpellOverlayInput(
         GameplayScreenRuntime &context,
         const GameplayInputFrame &input);
+    // The cast that takes the party through a Dimension Door: free, to the door's landing for this party.
+    static void applyDimensionDoor(
+        PartySpellCastRequest &request,
+        const Party *pParty,
+        const GameplayTownPortalDestination &door);
+    static bool isDimensionDoorRequest(const PartySpellCastRequest &request);
     static void handleSpellbookOverlayInput(
         GameplayScreenRuntime &context,
         const GameplayInputFrame &input);
@@ -69,7 +79,11 @@ public:
     // The Held Item to Pouch key (T by default) on the inventory page or a shop's or chest's party inventory, while the
     // party has the loot pouch (the Gameplay setting New loot pouch, or a ruleset with pouches): the held item goes to
     // the loot pouch, or to its own pouch when it has one (Party::pouchFor: potions, reagents, quest items). True
-    // when it acted, with a status line saying where the item went or that the pouch is full.
+    // when it acted, with a status line saying where the item went or that the pouch is full. On the shared pouch's tab
+    // it is for that pouch: the held item, or with an empty hand all new loot.
     static bool putHeldItemInPouch(GameplayScreenRuntime &context);
+    // A click on the players' shared pouch, over one of its items or none: the held item goes in, or the item comes
+    // out into the bags. The game that runs the world does it (PlayerCommands::sharedPouch).
+    static void clickSharedPouch(GameplayScreenRuntime &context, const InventoryItem *pItem);
 };
 } // namespace OpenYAMM::Game

@@ -1,0 +1,75 @@
+id: coop.net_guest_travel_pedestal
+title: "A travel pedestal used by a guest opens in the guest's own game, and its choice is put to the others"
+world: mm7
+mode: faithful
+tags: [coop]
+steps:
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Hal, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out01.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Gerd, class: Knight, level: 20, luck: 15, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  # Harmondale's visitor speaks to the host's party first.
+  - advance_runtime: {seconds: 4, present_dialogs: true}
+  - press_action: {action: escape}
+  # Harmondale's pedestal, pressed by the guest: the choice is the guest's, the host's screen stays as it is.
+  - console: {line: "coop pose 1 -16835 14521 720"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 7out02.odm, x: -16835, y: 14521, z: 720, yaw_degrees: 0, pitch_degrees: 0}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - press_interact: {}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert: {dimension_door: {pending: false}}
+  - assert: {dialog: {active: false}}
+  - assert: {dimension_door: {pending: true}}
+    game: guest
+  # Enroth's portal (the second of five, or the first two of four). The trip is the guest's proposal.
+  - press_action: {action: click, pointer: [192, 200]}
+    game: guest
+  - advance_runtime: {seconds: 1, present_dialogs: true, follow_map_move: true}
+  - console: {line: coop show, expect_contains: "travel to oute3.odm proposed by player 1"}
+  - assert: {map: 7out02.odm}
+  - select_topic: {match_label: "Travel with the Party"}
+    game: guest
+  - advance_runtime: {seconds: 1, present_dialogs: true, follow_map_move: true}
+  - assert: {map: 7out02.odm}
+  - select_topic: {match_label: "Travel"}
+  - advance_runtime: {seconds: 3, follow_map_move: true}
+  - assert: {map: oute3.odm}
+  - assert: {map: oute3.odm}
+    game: guest
+  # A window no event of the host's opened takes nobody anywhere: the guest's game alone asked for this one.
+  - lua_event: {source: 'evt.OpenDimensionDoor()'}
+    game: guest
+  - press_action: {action: click, pointer: [330, 200]}
+    game: guest
+  - advance_runtime: {seconds: 1, present_dialogs: true, follow_map_move: true}
+  - console: {line: coop show, expect_not_contains: "proposed by"}
+  - assert: {map: oute3.odm}
+  - play_lua: {source: 'assert(status():find("Dimension Door destinations unavailable", 1, true), "the guest is not told: " .. status())'}
+    game: guest
+  # The host's own pedestal is the host's as before.
+  - lua_event: {source: 'evt.OpenDimensionDoor()'}
+  - assert: {dimension_door: {pending: true}}
+  - advance_runtime: {seconds: 1}
+  - assert: {dimension_door: {pending: false}}
+    game: guest

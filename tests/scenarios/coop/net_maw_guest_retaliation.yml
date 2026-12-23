@@ -1,0 +1,91 @@
+id: coop.net_maw_guest_retaliation
+title: The covers a guest's tank makes on the host arm its next blow with Retaliation, once
+world: mm7
+mode: faithful
+tags: [coop, maw, regression]
+steps:
+  # The host rolls a guest's Cover and stores the stacks, the guest's game spends them on its blow: they never reached it.
+  # Without a stack this blow does 18.
+  - new_game_flow:
+      start_map: 7out03.odm
+      ruleset: "maw:solo"
+      party:
+        members:
+          - {name: Hostsoft, class: Champion, level: 200, endurance: 400, speed: 0,
+             skills: [{name: Staff, level: 1, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: "maw:solo"
+      party:
+        members:
+          - {name: Guesttank, class: Champion, level: 200, endurance: 400, might: 60, accuracy: 500, speed: 0,
+             skills: [{name: Sword, level: 10, mastery: 2}, {name: Cover, level: 30, mastery: 4}, {name: Retaliation, level: 50, mastery: 4}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 1200 0 545"}
+  - advance_runtime: {seconds: 1}
+  - grant_item: {item_id: 1, equip: mainhand}
+    game: guest
+  - spawn_actor: {monster_id: 172, near_player: 1}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  - console: {line: "projectile actor 130 attack1 1200 0 645"}
+  - advance_runtime: {seconds: 0.4}
+  # No more covers; the last one gets time to arrive over a slow line.
+  - damage_actor: {actor_index: 130, amount: 1000000}
+  # Only now: beside the tank through the shots they knock it out.
+  - spawn_actor: {monster_id: 66, near_player: 1}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 66, near_player: 1}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.5}
+  # A blow may miss and keeps the stacks then. Ten blows without one take under 200 of its 694 HP.
+  - party_attack: {actor_index: 131, member_index: 0, count: 10, kill: true}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_visible: {actor_index: 131, hp: 0}}
+  # The stacks are spent: the other one stands.
+  - party_attack: {actor_index: 132, member_index: 0, count: 10, report: true, max_average: 60}
+    game: guest

@@ -21,7 +21,8 @@ public:
     // Map completion (zzMaw-Monsters.lua checkMapCompletition): the first time 0.99^floor(n / 100) of a map's n
     // monsters are slain, experience, gold, a bank deposit sized by the map's level band, a Crafting Cube and gems;
     // a dimension run on a completed map gives its next map instead.
-    std::string rewardMapProgress(Party &party, const MapKillProgress &progress) const override;
+    std::string rewardMapProgress(
+        Party &party, const MapKillProgress &progress, EventRuntimeState *pEventRuntimeState = nullptr) const override;
     // EventExperience (zzzMaw_Experience.lua:93-138): value x (1 + L / 100) + 500 L for the levels L banked outside
     // the continent (all of them in Beyond Madness), x 5 / party size for each member; each member's share / party
     // size goes to the bank. MAW banks every member's share on the next tick, so all of them are scaled by the level

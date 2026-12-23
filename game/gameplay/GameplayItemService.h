@@ -77,6 +77,12 @@ public:
     // Shows a message scroll's text for this frame (the Use key held over it in the pack); false when the item is not
     // a readable message scroll.
     bool showReadableScroll(GameplayScreenRuntime &runtime, size_t memberIndex, const InventoryItem &item);
+    // A click on an item of a pouch this game only shows (a guest's quest pouch, InventoryBags::lookOnlyText): a letter
+    // is opened to read where it lies, until the next click. False when the item is nothing to read.
+    bool readLetterInPlace(GameplayScreenRuntime &runtime, size_t memberIndex, const InventoryItem &item);
+    // A scroll that stays open until a click (ReadableScrollOverlayState::staysUntilClick) takes the frame's mouse:
+    // true while it does, the frame of the click that closes it included.
+    bool keepScrollUntilClick(bool mouseButtonHeld);
     // A message scroll read with a right click on a portrait stays open until that button is released.
     bool readableScrollOverlayHeldByRightButton(bool isRightMousePressed) const;
 

@@ -111690,6 +111690,26 @@ msgstr "{name} volvió"
 msgid "{name} joined the game"
 msgstr "{name} se unió a la partida"
 
+# machine translation (Claude), review
+#: game/coop/CoopSession.cpp:2958 game/gameplay/SharedPouch.cpp:306
+msgid "Sold {count} shared item: {gold} gold for each player."
+msgid_plural "Sold {count} shared items: {gold} gold for each player."
+msgstr[0] "Vendido {count} objeto compartido: {gold} monedas para cada jugador."
+msgstr[1] ""
+"Vendidos {count} objetos compartidos: {gold} monedas para cada jugador."
+
+# machine translation (Claude), review
+#: game/coop/CoopSession.cpp:2961
+msgid "Took {item} from the shared pouch."
+msgstr "Sacado de la bolsa compartida: {item}."
+
+# machine translation (Claude), review
+#: game/coop/CoopSession.cpp:2962
+msgid "Took {count} item from the shared pouch."
+msgid_plural "Took {count} items from the shared pouch."
+msgstr[0] "Sacado {count} objeto de la bolsa compartida."
+msgstr[1] "Sacados {count} objetos de la bolsa compartida."
+
 # machine translation (Claude, Latin American Spanish), review
 #: game/coop/CoopSession.cpp:2975
 msgid "The scroll is no longer in hand."
@@ -112178,6 +112198,28 @@ msgstr "+{experience} de experiencia"
 #: game/events/EventRuntime.cpp:3848
 msgid "You find {food} food"
 msgstr "Encuentran {food} de comida"
+
+# machine translation (Claude), review
+#: game/events/EventRuntime.cpp:5628
+msgid "{stat} +{amount} (Temporary)"
+msgstr "{stat} +{amount} (Temporal)"
+
+# machine translation (Claude), review
+#: game/events/EventRuntime.cpp:5646
+msgid "+{count} skill point"
+msgid_plural "+{count} skill points"
+msgstr[0] "+{count} punto de habilidad"
+msgstr[1] "+{count} puntos de habilidad"
+
+# machine translation (Claude), review
+#: game/events/EventRuntime.cpp:5789
+msgid "{name} shares a blessing."
+msgstr "{name} comparte una bendición."
+
+# machine translation (Claude), review
+#: game/events/EventRuntime.cpp:5790
+msgid "{name} shares a blessing: {gift}"
+msgstr "{name} comparte una bendición: {gift}"
 
 # machine translation (Claude), review
 #: game/gameplay/ActorNameText.cpp:46
@@ -113597,6 +113639,11 @@ msgid "Save name already exists."
 msgstr "Ya existe una partida con ese nombre."
 
 # machine translation (Claude), review
+#: game/gameplay/GameplayOverlayInputController.cpp:4319
+msgid "Take it from the shared pouch into your bags first"
+msgstr "Primero pásenlo de la bolsa compartida a sus bolsas"
+
+# machine translation (Claude), review
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:1073
 msgid "Dimension Door to {destination}"
 msgstr "Puerta Dimensional: {destination}"
@@ -113691,6 +113738,11 @@ msgstr "Guardado con los objetos de misión"
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:2317
 msgid "Stored with the new loot"
 msgstr "Guardado con los objetos recogidos"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2323
+msgid "Shared with all players"
+msgstr "Compartido con todos los jugadores"
 
 # Latin American Spanish interface rewrite (Claude), review
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:2325
@@ -115150,6 +115202,81 @@ msgid "You found {gold} gold!"
 msgstr "¡Encuentran {gold} monedas!"
 
 # machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:111
+msgid "That is no longer in hand"
+msgstr "Eso ya no está en la mano"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:126
+msgid "The shared pouch is full"
+msgstr "La bolsa compartida está llena"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:133
+msgid "{item} is in the shared pouch now"
+msgstr "Ahora en la bolsa compartida: {item}"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:164
+msgid "The new loot pouch is empty"
+msgstr "La bolsa de botín está vacía"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:165
+msgid "Nothing of the new loot could go into the shared pouch"
+msgstr "Ninguno de los objetos recogidos cabía en la bolsa compartida"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:166
+msgid "{count} item of the new loot is in the shared pouch now"
+msgid_plural "{count} items of the new loot are in the shared pouch now"
+msgstr[0] "{count} objeto recogido está ahora en la bolsa compartida"
+msgstr[1] "{count} objetos recogidos están ahora en la bolsa compartida"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:180 game/gameplay/SharedPouch.cpp:220
+msgid "Another player was quicker: it is gone"
+msgstr "Otro jugador fue más rápido: ya no está"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:196
+msgid "You took {item} from the shared pouch"
+msgstr "Sacaron de la bolsa compartida: {item}"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:231
+msgid "Your party lacks the skill for this item: another player may have it"
+msgstr ""
+"A su grupo le falta la habilidad para este objeto: quizás otro jugador la tenga"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:285
+msgid "Nothing of it could be sold here"
+msgstr "Aquí no se pudo vender nada de eso"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:304
+msgid "Sold {count} shared item for {gold} gold."
+msgid_plural "Sold {count} shared items for {gold} gold."
+msgstr[0] "Venden {count} objeto compartido por {gold} monedas."
+msgstr[1] "Venden {count} objetos compartidos por {gold} monedas."
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:143 game/gameplay/SharedPouch.cpp:89
+msgid "The shared pouch is closed: things can only be taken out"
+msgstr "La bolsa compartida está cerrada: solo se pueden sacar cosas"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:94
+msgid "Quest items are every player's already"
+msgstr "Los objetos de misión ya son de todos los jugadores"
+
+# machine translation (Claude), review
+#: game/gameplay/SharedPouch.cpp:99
+msgid "This cannot be given to another player"
+msgstr "Esto no se puede dar a otro jugador"
+
+# machine translation (Claude), review
 #: game/gameplay/StoryTextFormatter.cpp:46
 msgid "{month}/{day}/{year}"
 msgstr "{day}/{month}/{year}"
@@ -115351,6 +115478,11 @@ msgstr "Otro jugador está usando esto"
 #: game/items/CraftingRuntime.cpp:293
 msgid "The item is gone"
 msgstr "El objeto ya no está"
+
+# machine translation (Claude), review
+#: game/items/InventoryBags.cpp:423
+msgid "The shared pouch cannot be sorted: it is every player's"
+msgstr "La bolsa compartida no se puede ordenar: es de todos los jugadores"
 
 # machine translation (Claude, Latin American Spanish), review
 #: game/items/InventoryBags.cpp:426
@@ -122651,6 +122783,13 @@ msgstr ""
 "Habilidad agregada a los Bonos de Ataque (efecto quíntuple); +1 de daño por punto de habilidad"
 
 # machine translation (Claude), review
+#: game/ui/GameplayHudOverlaySupport.cpp:1163
+msgid ""
+"Co-op: when nobody of their own party does, the character also covers other players nearby, and takes the whole blow."
+msgstr ""
+"Cooperativo: cuando nadie de su propio grupo lo hace, el personaje también cubre a otros jugadores cercanos y recibe todo el golpe."
+
+# machine translation (Claude), review
 #: game/ui/GameplayHudOverlaySupport.cpp:1172
 msgid "Normal: {effect}"
 msgstr "Normal: {effect}"
@@ -122833,6 +122972,18 @@ msgstr "Los objetos de misión del grupo"
 #: game/ui/GameplayHudOverlaySupport.cpp:2934
 msgid "New loot: what you leave here is trash"
 msgstr "Objetos recogidos: lo que quede es basura"
+
+# machine translation (Claude), review
+#: game/ui/GameplayHudOverlaySupport.cpp:2956
+msgid "Shared with all players; it stays in the host's world"
+msgstr ""
+"Compartido con todos los jugadores; se queda en el mundo del anfitrión"
+
+# machine translation (Claude), review
+#: game/ui/GameplayHudOverlaySupport.cpp:2957
+msgid "Shared with all players: closed, things can only be taken out"
+msgstr ""
+"Compartido con todos los jugadores: cerrado, solo se pueden sacar cosas"
 
 # machine translation (Claude), review
 #: game/ui/GameplayHudOverlaySupport.cpp:2985 game/ui/GameplayPartyOverlayRenderer.cpp:11780
@@ -123989,6 +124140,11 @@ msgstr "Clic derecho en el mapa para agregar una nota"
 #: game/ui/GameplayPartyOverlayRenderer.cpp:10599
 msgid "Drop"
 msgstr "Soltar"
+
+# machine translation (Claude), review
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10605
+msgid "Share loot"
+msgstr "Compartir"
 
 # Latin American Spanish, shortened to fit (Claude), review
 #: game/ui/GameplayPartyOverlayRenderer.cpp:10638

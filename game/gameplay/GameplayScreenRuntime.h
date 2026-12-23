@@ -571,6 +571,8 @@ public:
     const std::vector<QuestMarkerDoor> &questMarkerDoors() const;
     bool ensureTownPortalDestinationsLoaded();
     bool ensureDimensionDoorDestinationsLoaded();
+    // Makes the request the door it names, as this game's list has it for the party. False: no such door here.
+    bool chooseDimensionDoor(PartySpellCastRequest &request, const Party &party) const;
     const std::string &townPortalBackgroundTextureName() const;
     const std::vector<GameplayTownPortalDestination> &townPortalDestinations() const;
     const std::vector<GameplayTownPortalContinent> &townPortalContinents() const;
@@ -708,6 +710,8 @@ public:
     // A co-op session's other players and pointed-at places, for the HUD (GameSession::coopHudPlayers).
     const std::vector<CoopHudPlayer> &coopHudPlayers() const;
     const std::vector<CoopHudPing> &coopHudPings() const;
+    // Whether a Cover skill also protects the other players of the session (CoopRules::coverOthers).
+    bool coversOtherPlayers() const;
     ViewModelLink &viewModelLink()
     {
         return m_viewModelLink;

@@ -180,11 +180,13 @@ public:
         const ItemTable &itemTable,
         const HouseEntry &houseEntry);
     // The pick on the loot pouch's tab: everything left there is trash, so every item of it this shop buys
-    // and the rules let go, identified or not.
+    // and the rules let go, identified or not. On the players' shared pouch's tab only what the bags' pick would take:
+    // things wait there for another player.
     static std::vector<BagItemRef> findLootPouchTrash(
         const Party &party,
         const ItemTable &itemTable,
-        const HouseEntry &houseEntry);
+        const HouseEntry &houseEntry,
+        ItemPouch pouch = ItemPouch::Loot);
     // Whether the player can add the item to the pick: the shop buys it and the rules let it go.
     static bool canSellTrashItem(
         const Party &party,

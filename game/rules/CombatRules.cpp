@@ -463,9 +463,30 @@ std::optional<size_t> CombatRules::monsterAttackTarget(const Party &party, const
     return target;
 }
 
-std::optional<CoverOutcome> CombatRules::coverMonsterAttack(Party &, const MonsterAttackCover &) const
+std::optional<CoverOutcome> CombatRules::coverMonsterAttack(Party &party, const MonsterAttackCover &attack) const
+{
+    const std::optional<CoverOutcome> cover = rollCover(party, attack);
+
+    if (cover)
+    {
+        coverTaken(party, cover->memberIndex, *attack.pRng);
+    }
+
+    return cover;
+}
+
+std::optional<CoverOutcome> CombatRules::rollCover(const Party &, const MonsterAttackCover &) const
 {
     return std::nullopt;
+}
+
+bool CombatRules::mayCover(const Party &) const
+{
+    return false;
+}
+
+void CombatRules::coverTaken(Party &, size_t, std::mt19937 &) const
+{
 }
 
 int CombatRules::absorbCharacterDamage(Party &, size_t, int damage) const
@@ -500,7 +521,8 @@ void CombatRules::applyMonsterHitEffects(
     const ActorRulesetFacts &attacker,
     uint32_t attackerActorId,
     int appliedDamage,
-    CombatDamageType type) const
+    CombatDamageType type,
+    const Party *pStruckParty) const
 {
     if (attacker.bossAffix == 0 || party.combatant(memberIndex) == nullptr)
     {
@@ -525,8 +547,12 @@ void CombatRules::applyMonsterHitEffects(
         }
     }
 
+    // Whose body the blow reached: not the coverer's, who took it for another player.
+    const Party *pBodyParty = pStruckParty != nullptr ? pStruckParty : &party;
+    const bool ownBodyStruck = pWorld != nullptr && pWorld->party() == pBodyParty;
+
     applyDoomfallHitEffects(party, attackerIndex ? pWorld : nullptr, memberIndex, attacker, attackerIndex.value_or(0),
-        attackerState, type, special, rng);
+        attackerState, type, special, ownBodyStruck, rng);
 
     // An Omnipotent boss's hit does all of these (Damage.lua:1787-1825).
     // Every physical hit of a Summoner, and 40 % of the others, calls a weaker one of the family (75 % A, 25 % B).
@@ -569,8 +595,6 @@ void CombatRules::applyMonsterHitEffects(
     // turn, speed 1000).
     // Both move the body of the party that was struck. In a co-op host's game that is the host's own body only:
     // another player's is its own game's to move, and struck there the host's party is not moved in its place.
-    const bool ownBodyStruck = pWorld != nullptr && pWorld->party() == &party;
-
     if (mawHasBossAffix(attacker, MawBossAffix::Swapper) && attackerIndex && ownBodyStruck)
     {
         pWorld->swapActorPlaces(*attackerIndex, std::nullopt);

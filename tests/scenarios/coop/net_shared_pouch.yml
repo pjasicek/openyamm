@@ -1,0 +1,106 @@
+id: coop.net_shared_pouch
+title: "Co-op - the shared pouch: an item goes from one player to the other through it, once"
+world: mm8
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        A guest's player asks, the host moves the item: at every step the sword is in one place, in both games.
+        Before there was no pouch the players share; things were passed on over the ground.
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 100
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 200
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - grant_item: {item_id: 1, member_index: 0}
+    game: guest
+  - console: {line: "coop check 0 shared_items = 0"}
+  - note: {text: "The guest puts its sword in; the host takes it out."}
+  - console: {line: "coop pouch put 1"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 shared_items = 1"}
+  - console: {line: "coop check 0 shared_items = 1"}
+    game: guest
+  - play_lua: {source: "if item_count(1) ~= 0 then error('host has ' .. item_count(1)) end"}
+  - play_lua: {source: "if item_count(1) ~= 0 then error('guest has ' .. item_count(1)) end"}
+    game: guest
+  - console: {line: "coop pouch show", expect_contains: "hand 0"}
+    game: guest
+  - console: {line: "coop pouch take 1"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 shared_items = 0"}
+  - console: {line: "coop check 0 shared_items = 0"}
+    game: guest
+  - play_lua: {source: "if item_count(1) ~= 1 then error('host has ' .. item_count(1)) end"}
+  - play_lua: {source: "if item_count(1) ~= 0 then error('guest has ' .. item_count(1)) end"}
+    game: guest
+  - note: {text: "The other way round."}
+  - console: {line: "coop pouch put 1"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 shared_items = 1"}
+  - console: {line: "coop check 0 shared_items = 1"}
+    game: guest
+  - play_lua: {source: "if item_count(1) ~= 0 then error('host has ' .. item_count(1)) end"}
+  - play_lua: {source: "if item_count(1) ~= 0 then error('guest has ' .. item_count(1)) end"}
+    game: guest
+  - console: {line: "coop pouch take 1"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 shared_items = 0"}
+  - console: {line: "coop check 0 shared_items = 0"}
+    game: guest
+  - play_lua: {source: "if item_count(1) ~= 0 then error('host has ' .. item_count(1)) end"}
+  - play_lua: {source: "if item_count(1) ~= 1 then error('guest has ' .. item_count(1)) end"}
+    game: guest
+  - note: {text: "What was taken out is told to every player, once the taker is done."}
+  - advance_runtime: {seconds: 4}
+  - console: {line: "coop chat", expect_contains: "B: Took"}
+  - console: {line: "coop chat", expect_contains: "A: Took"}
+    game: guest
+  - note: {text: "Switched off: nothing goes in, what is there comes out, and then the pouch is gone."}
+  - console: {line: "coop pouch put 1"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop rule pouch off", expect_contains: "pouch off"}
+  - advance_runtime: {seconds: 1}
+  - grant_item: {item_id: 2, member_index: 0}
+  - console: {line: "coop pouch put 2"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 shared_items = 1"}
+  - console: {line: "coop check 0 shared_items = 1"}
+    game: guest
+  - play_lua: {source: "if item_count(1) ~= 0 then error('host has ' .. item_count(1)) end"}
+  - play_lua: {source: "if item_count(1) ~= 0 then error('guest has ' .. item_count(1)) end"}
+    game: guest
+  - console: {line: "coop pouch show", expect_contains: "closed, 1 item"}
+  - console: {line: "coop pouch show", expect_contains: "closed, 1 item"}
+    game: guest
+  - console: {line: "coop pouch take 1"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 shared_items = 0"}
+  - console: {line: "coop check 0 shared_items = 0"}
+    game: guest
+  - play_lua: {source: "if item_count(1) ~= 0 then error('host has ' .. item_count(1)) end"}
+  - play_lua: {source: "if item_count(1) ~= 1 then error('guest has ' .. item_count(1)) end"}
+    game: guest
+  - console: {line: "coop rule pouch on", expect_contains: "pouch on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pouch show", expect_contains: "open, 0 item"}
+    game: guest

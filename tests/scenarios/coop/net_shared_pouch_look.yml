@@ -1,0 +1,63 @@
+id: coop.net_shared_pouch_look
+title: "Co-op - an unidentified thing in the shared pouch is identified there by the player who can"
+world: mm8
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        The host's knight puts in an unidentified sword: nobody there can identify it, and the guest's look changes
+        nothing and says why. Then the guest learns Identify Item and looks again: both games show the sword
+        identified, still once and still in the pouch. Before, a look at a thing in the pouch did nothing and said
+        nothing (review, 2026-12-23).
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 100
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 200
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "coop rule skills off"}
+  - console: {line: "coop pouch find 1 unidentified"}
+  - console: {line: "coop pouch loot"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pouch show", expect_contains: "1 item(s): 1?"}
+    game: guest
+  - play_lua: {source: "status()"}
+    game: guest
+  - console: {line: "coop pouch look 1"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pouch show", expect_contains: "1 item(s): 1?"}
+    game: guest
+  - play_lua: {source: "local s = status() if not s:find('lacks the skill') then error('said: ' .. s) end"}
+    game: guest
+  - console: {line: "skill set IdentifyItem 10 grandmaster"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pouch look 1"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pouch show", expect_contains: "1 item(s): 1;"}
+    game: guest
+  - console: {line: "coop pouch show", expect_contains: "1 item(s): 1;"}
+  - console: {line: "coop pouch take 1"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 shared_items = 0"}
+  - console: {line: "coop check 0 shared_items = 0"}
+    game: guest
+  - play_lua: {source: "if item_count(1) ~= 1 then error('host has ' .. item_count(1)) end"}
+  - play_lua: {source: "if item_count(1) ~= 0 then error('guest has ' .. item_count(1)) end"}
+    game: guest

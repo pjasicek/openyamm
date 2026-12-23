@@ -17,7 +17,8 @@ namespace OpenYAMM::Game::Coop
 // their displaySpellId.
 // 36: a guest's Ice Blast ball carries its shards' damages (GameplayPartySpellProjectileRequest::falloutDamages).
 // 38: a guest's position says whether its game shows a cinematic, so the host spares its party meanwhile (CO-247).
-constexpr uint32_t ProtocolVersion = 38;
+// 39: the session's rules and the skills the players lend each other (Message::SessionRules), and what the rules need.
+constexpr uint32_t ProtocolVersion = 39;
 
 // A message of PackFromBytes or more is sent packed when that makes it smaller: its kind's byte with PackedFlag set,
 // then the rest of it packed (Engine::packBytes). The three messages of the admission are never packed, so that a
@@ -110,7 +111,8 @@ enum class Message : uint8_t
     // A line another player said, and a place another player points at.
     Chat = 56,
     Ping = 57,
-    // The lying item the guest asked for (Command::TakeWorldItem), out of the host's world and now the guest's.
+    // What the guest's player picked up off the ground (Command::TakeWorldItem), for its game to say so: the host has
+    // given it to the guest's party already, whose next state has it.
     TakenWorldItem = 58,
     // The host saved its game: a guest's game writes what its character has now (its file, or its own game).
     HostSaved = 59,
@@ -131,6 +133,9 @@ enum class Message : uint8_t
     // What a guest's pets gave their summoners' bond meters in the host's world since the last (MAW solo's Command
     // path, MawSoloTalents::gainBondFromPetHit): the meter is the guest's game's. An older guest skips the message.
     BondGains = 65,
+    // What the players share (CoopRules) and the skills the other players' parties lend this one now
+    // (LentSkill): when the guest's game has loaded a map, and whenever either changes.
+    SessionRules = 66,
 };
 
 // What a guest's player does that the host has to do (Message::Command). Each carries a number of its own, which the
@@ -152,12 +157,16 @@ enum class Command : uint8_t
     Rest = 10,
     // A quest item the guest's own game put into the world's quest pouch (out of a chest or corpse it looted).
     QuestItem = 11,
-    // A lying item the guest's player takes, by its key. The world is the host's: it gives the item
-    // (Message::TakenWorldItem) or, the item gone, nothing.
+    // A lying item the guest's player takes, by its key, and whether that player's new loot goes to the loot pouch.
+    // The world is the host's: it gives the item to the guest's party (Message::TakenWorldItem says so) or, the item
+    // gone, nothing.
     TakeWorldItem = 12,
     // The guest's player answered OK to its own game's question at the map's edge: the place it leads to, which
     // the host proposes to the others in that player's name.
     ProposeTravel = 13,
+    // What the guest's player does with the players' shared pouch (SharedPouch::Request): the operation, then the
+    // items it means. Whatever comes of it the host answers with the guest's whole character.
+    SharedPouch = 14,
 };
 
 // A part of a map's state that travels by itself when it changes (Message::MapSection).

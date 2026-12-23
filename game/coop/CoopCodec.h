@@ -7,6 +7,8 @@
 #include "game/gameplay/GameplayWorldInteraction.h"
 #include "game/gameplay/PlayerId.h"
 #include "game/party/PartySpellSystem.h"
+#include "game/gameplay/SharedPouch.h"
+#include "game/rules/CoopRules.h"
 
 #include <optional>
 #include <span>
@@ -41,6 +43,15 @@ bool readDialoguePage(Engine::ByteReader &reader, EventDialogContent &page);
 // face is the map's to say (IGameplayWorldRuntime::applyReplicaFaceAttributes).
 void writeFaceAttributes(Engine::ByteWriter &writer, std::span<const ReplicaFaceAttributes> faces);
 bool readFaceAttributes(Engine::ByteReader &reader, std::vector<ReplicaFaceAttributes> &faces);
+
+// What a guest's player does with the players' shared pouch (Coop::Command::SharedPouch).
+void writeSharedPouchRequest(Engine::ByteWriter &writer, const SharedPouch::Request &request);
+bool readSharedPouchRequest(Engine::ByteReader &reader, SharedPouch::Request &request);
+
+// The session's rules and the skills lent to one player (Coop::Message::SessionRules). A flag, a skill or a mastery no
+// game knows, or a skill named twice, fails the whole.
+void writeSessionRules(Engine::ByteWriter &writer, const CoopRules &rules, std::span<const LentSkill> skills);
+bool readSessionRules(Engine::ByteReader &reader, CoopRules &rules, std::vector<LentSkill> &skills);
 
 // What a player pointed at in the world.
 void writeWorldHit(Engine::ByteWriter &writer, const GameplayWorldHit &hit);

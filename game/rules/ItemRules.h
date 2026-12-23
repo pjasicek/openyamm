@@ -216,6 +216,9 @@ public:
     // A member's merchant value (the percent off house prices, up to 100) when the rules compute it themselves (MAW:
     // skill x mastery plus Glamour, no reputation); nothing for Standard's skill, bonus and reputation.
     virtual std::optional<int> merchantValue(const Character &member) const;
+    // How good a member's Merchant is where shopServicePrice and shopSellPrice count it another way than
+    // merchantValue, for comparing members; 0 without the skill, and always where they do not (Standard).
+    virtual int shopServiceMerchantValue(const Character &member) const;
     // What rerolling a shop's stock costs, or nothing when its stock cannot be rerolled (Standard).
     virtual std::optional<int> shopRerollCost(const Party &party, const HouseEntry &house) const;
     // Whether a vendor's fixed stock (a world's vendor_stock: MM9's shops) is rolled by the rules as shop stock: the

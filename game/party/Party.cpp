@@ -1,4 +1,5 @@
 #include "game/party/Party.h"
+#include "game/party/LentSkills.h"
 #include "engine/Localization.h"
 
 #include "game/events/EventRuntime.h"
@@ -9,6 +10,7 @@
 #include "game/gameplay/ReputationRuntime.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/InventoryBags.h"
+#include "game/items/InventoryItemUseRuntime.h"
 #include "game/items/ItemEnchantTables.h"
 #include "game/items/ItemGenerator.h"
 #include "game/items/ItemRuntime.h"
@@ -3242,10 +3244,19 @@ void keepUnsavedCharacterState(Character &member, const Character &before)
     // The length of the recovery under way, for the solo HUD: the longest seen since the member was last ready.
     member.recoveryTotalSeconds = member.recoverySecondsRemaining > 0.0f
         ? std::max(before.recoveryTotalSeconds, member.recoverySecondsRemaining) : 0.0f;
-    // Combo points are shared by the two games. The remaining runtime state stays local.
-    const double comboPoints = member.rulesetState.runtime.comboPoints;
-    member.rulesetState.runtime = before.rulesetState.runtime;
-    member.rulesetState.runtime.comboPoints = comboPoints;
+    // Combo points and what Cover keeps (coverCounters) are shared by the two games. The remaining runtime state stays
+    // local, and so does the part of a second of the Retaliation stacks, which travel in whole ones.
+    const CharacterRulesRuntime told = member.rulesetState.runtime;
+    CharacterRulesRuntime &runtime = member.rulesetState.runtime;
+    runtime = before.rulesetState.runtime;
+    runtime.comboPoints = told.comboPoints;
+    runtime.retaliationStacks = told.retaliationStacks;
+    runtime.coverBonus = told.coverBonus;
+
+    if (std::ceil(runtime.retaliationSeconds) != told.retaliationSeconds)
+    {
+        runtime.retaliationSeconds = told.retaliationSeconds;
+    }
     // A class bar's hold after its last fight.
     member.classResourceIdleSeconds = before.classResourceIdleSeconds;
     member.classResourceSecondGained = before.classResourceSecondGained;
@@ -4635,24 +4646,37 @@ std::optional<ItemPouch> Party::pouchFor(const InventoryItem &item) const
         return std::nullopt;
     }
 
-    if (const std::optional<ItemPouch> pouch = rules().items.pouch(*pDefinition))
-    {
-        return pouch;
-    }
+    std::optional<ItemPouch> pouch = rules().items.pouch(*pDefinition);
 
-    if (partyPouches())
+    if (!pouch && partyPouches())
     {
-        return ItemRules::alchemyOrQuestPouch(*pDefinition);
+        pouch = ItemRules::alchemyOrQuestPouch(*pDefinition);
     }
 
     // In a world shared with other players a quest item is the world's whatever the ruleset.
-    return campaign().questPouchShared() && ItemRules::questItem(*pDefinition)
-        ? std::optional<ItemPouch>(ItemPouch::Quest)
-        : std::nullopt;
+    if (!pouch && campaign().questPouchShared() && ItemRules::questItem(*pDefinition))
+    {
+        pouch = ItemPouch::Quest;
+    }
+
+    // But a horseshoe, worth nothing and so counted among them, is for whoever finds it to use: in the shared pouch,
+    // which only the host uses items from, the guests' finds were the host's.
+    if (pouch == ItemPouch::Quest && campaign().questPouchShared() && !pDefinition->hasContentFlag("QuestItem")
+        && InventoryItemUseRuntime::usedForGood(item, *m_pItemTable))
+    {
+        return std::nullopt;
+    }
+
+    return pouch;
 }
 
 bool Party::hasPouch(ItemPouch pouch) const
 {
+    if (pouch == ItemPouch::Shared)
+    {
+        return campaign().sharedPouchOpen() || !campaign().sharedPouch().empty();
+    }
+
     if (pouch == ItemPouch::Loot)
     {
         return rules().items.hasPouches() || m_lootPouch || !pouchItems(pouch).empty();
@@ -4680,6 +4704,23 @@ void Party::setLootPouch(bool enabled)
 bool Party::lootGoesToPouch(const InventoryItem &item) const
 {
     return m_lootPouch && !pouchFor(item);
+}
+
+bool Party::canGrantLootItem(const InventoryItem &item) const
+{
+    // At the size of its row, as addToPouch and the bags take it.
+    const ItemDefinition *pDefinition = m_pItemTable != nullptr ? m_pItemTable->get(item.objectDescriptionId) : nullptr;
+    InventoryItem placed = item;
+    placed.width = std::max<uint8_t>(1, pDefinition != nullptr ? pDefinition->inventoryWidth : item.width);
+    placed.height = std::max<uint8_t>(1, pDefinition != nullptr ? pDefinition->inventoryHeight : item.height);
+
+    if (!lootGoesToPouch(item))
+    {
+        return canGrantInventoryItem(placed);
+    }
+
+    return item.objectDescriptionId != 0 && item.quantity != 0 && !m_members.empty()
+        && findFirstFreeInventorySlot(pouchItems(ItemPouch::Loot), placed.width, placed.height, PouchGrid).has_value();
 }
 
 bool Party::tryGrantLootItem(
@@ -4748,6 +4789,12 @@ size_t Party::sortPouchItems()
             continue;
         }
 
+        // Every player's in a session: nobody's party empties it by itself (takeOwnItemsFromQuestPouch).
+        if (pStorage == &campaign().questPouch() && campaign().questPouchShared())
+        {
+            continue;
+        }
+
         // Taken out first: a grant puts an item where it belongs, which is a bag for what has no pouch now.
         std::vector<InventoryItem> items = std::move(*pStorage);
         pStorage->clear();
@@ -4774,6 +4821,11 @@ size_t Party::sortPouchItems()
 
 const std::vector<InventoryItem> &Party::pouchItems(ItemPouch pouch) const
 {
+    if (pouch == ItemPouch::Shared)
+    {
+        return campaign().sharedPouch();
+    }
+
     const uint8_t bag = InventoryBags::pouchBag(pouch);
 
     for (const Character &member : m_members)
@@ -4848,7 +4900,41 @@ size_t Party::dropQuestItemsFromBags()
         }
     }
 
+    drop(pouchItemsMutable(ItemPouch::Loot));
+    drop(m_waitingGivenItems);
     return dropped;
+}
+
+size_t Party::gatherLooseQuestItems()
+{
+    if (m_pItemTable == nullptr || !campaign().questPouchShared())
+    {
+        return 0;
+    }
+
+    size_t moved = 0;
+
+    for (std::vector<InventoryItem> *pItems : {&pouchItemsMutable(ItemPouch::Loot), &m_waitingGivenItems})
+    {
+        moved += std::erase_if(*pItems,
+            [this](const InventoryItem &item)
+            {
+                return pouchFor(item) == ItemPouch::Quest && addToPouch(ItemPouch::Quest, item);
+            });
+    }
+
+    return moved;
+}
+
+size_t Party::takeOwnItemsFromQuestPouch()
+{
+    if (m_pItemTable == nullptr || !campaign().questPouchShared())
+    {
+        return 0;
+    }
+
+    return std::erase_if(campaign().questPouch(),
+        [this](const InventoryItem &item) { return !pouchFor(item) && tryGrantInventoryItem(item); });
 }
 
 size_t Party::gatherPouchItems()
@@ -8138,6 +8224,66 @@ int Party::bestPartyWideUtilitySkillValue(std::string_view skillName, bool requi
     return partyWideUtilitySkillScore(*pMember, canonicalPartyWideUtilitySkillName(skillName));
 }
 
+void Party::setLentSkills(const std::vector<LentSkill> &skills)
+{
+    if (skills == m_lentSkills)
+    {
+        return;
+    }
+
+    m_lentSkills = skills;
+    m_lentSkillHolders.clear();
+
+    for (const LentSkill &skill : m_lentSkills)
+    {
+        m_lentSkillHolders.push_back(lentSkillHolder(skill));
+    }
+}
+
+const std::vector<LentSkill> &Party::lentSkills() const
+{
+    return m_lentSkills;
+}
+
+const Character *Party::lentSkillMember(SharedSkill skill) const
+{
+    for (size_t index = 0; index < m_lentSkills.size(); ++index)
+    {
+        if (m_lentSkills[index].skill == skill)
+        {
+            return &m_lentSkillHolders[index];
+        }
+    }
+
+    return nullptr;
+}
+
+const Character *Party::bestSharedSkillMember(SharedSkill skill) const
+{
+    const Character *pOwn = bestPartyWideUtilitySkillMember(sharedSkillName(skill));
+    const Character *pLent = lentSkillMember(skill);
+
+    if (pLent == nullptr)
+    {
+        return pOwn;
+    }
+
+    return pOwn == nullptr || sharedSkillScore(skill, *pLent) > sharedSkillScore(skill, *pOwn) ? pLent : pOwn;
+}
+
+int Party::sharedSkillScore(SharedSkill skill, const Character &member) const
+{
+    if (skill == SharedSkill::ServiceMerchant)
+    {
+        return rules().items.shopServiceMerchantValue(member);
+    }
+
+    const int score = partyWideUtilitySkillScore(member, sharedSkillName(skill));
+
+    // What a ruleset's Merchant is worth is its own reckoning (PriceCalculator::rulesMerchantMember).
+    return skill == SharedSkill::Merchant && score > 0 ? rules().items.merchantValue(member).value_or(score) : score;
+}
+
 bool Party::canIdentifyItem(const ItemDefinition &itemDefinition) const
 {
     // MM9's Cleirach A'Lyrae: Identify Item never fails for lack of skill (cshell@0x10011970).
@@ -8152,7 +8298,7 @@ bool Party::canIdentifyItem(const ItemDefinition &itemDefinition) const
         return false;
     }
 
-    const Character *pInspector = bestPartyWideUtilitySkillMember("IdentifyItem");
+    const Character *pInspector = bestSharedSkillMember(SharedSkill::IdentifyItem);
     return pInspector != nullptr && ItemRuntime::canCharacterIdentifyItem(*pInspector, itemDefinition);
 }
 
@@ -8170,7 +8316,7 @@ bool Party::canRepairItem(const ItemDefinition &itemDefinition) const
         return false;
     }
 
-    const Character *pInspector = bestPartyWideUtilitySkillMember("RepairItem");
+    const Character *pInspector = bestSharedSkillMember(SharedSkill::RepairItem);
     return pInspector != nullptr && ItemRuntime::canCharacterRepairItem(*pInspector, itemDefinition);
 }
 
@@ -8183,7 +8329,7 @@ bool Party::tryIdentifyMemberInventoryItem(
 {
     statusText.clear();
     Character *pMember = member(memberIndex);
-    const Character *pInspector = bestPartyWideUtilitySkillMember("IdentifyItem");
+    const Character *pInspector = bestSharedSkillMember(SharedSkill::IdentifyItem);
     const Character *pRequestedInspector = member(inspectorMemberIndex);
 
     if (pMember == nullptr || pRequestedInspector == nullptr || m_pItemTable == nullptr)
@@ -8279,7 +8425,7 @@ bool Party::tryRepairMemberInventoryItem(
 {
     statusText.clear();
     Character *pMember = member(memberIndex);
-    const Character *pInspector = bestPartyWideUtilitySkillMember("RepairItem");
+    const Character *pInspector = bestSharedSkillMember(SharedSkill::RepairItem);
     const Character *pRequestedInspector = member(inspectorMemberIndex);
 
     if (pMember == nullptr || pRequestedInspector == nullptr || m_pItemTable == nullptr)
@@ -8506,7 +8652,7 @@ bool Party::tryIdentifyEquippedItem(
 {
     statusText.clear();
     Character *pMember = member(memberIndex);
-    const Character *pInspector = bestPartyWideUtilitySkillMember("IdentifyItem");
+    const Character *pInspector = bestSharedSkillMember(SharedSkill::IdentifyItem);
     const Character *pRequestedInspector = member(inspectorMemberIndex);
 
     if (pMember == nullptr || pRequestedInspector == nullptr || m_pItemTable == nullptr)
@@ -8602,7 +8748,7 @@ bool Party::tryRepairEquippedItem(
 {
     statusText.clear();
     Character *pMember = member(memberIndex);
-    const Character *pInspector = bestPartyWideUtilitySkillMember("RepairItem");
+    const Character *pInspector = bestSharedSkillMember(SharedSkill::RepairItem);
     const Character *pRequestedInspector = member(inspectorMemberIndex);
 
     if (pMember == nullptr || pRequestedInspector == nullptr || m_pItemTable == nullptr)

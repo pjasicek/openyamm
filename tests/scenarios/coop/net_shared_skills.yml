@@ -1,0 +1,98 @@
+id: coop.net_shared_skills
+title: "a player without Merchant buys at the skilled player's price; with the rule off at his own, and with it on again at the skilled one's"
+world: mm7
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: 7out03.odm
+      party: {gold: 100000, food: 10, members: [{name: Host, class: Thief, level: 60, skills: [{name: Dagger, level: 4, mastery: 1}], equipment: {}}]}
+  - console: {line: "skill Merchant 10 grandmaster", expect_contains: "10"}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out02.odm
+      party: {gold: 100000, food: 10, members: [{name: Guest, class: Thief, level: 60, skills: [{name: Dagger, level: 4, mastery: 1}], equipment: {}}]}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - lua_event: {source: "evt.EnterHouse(10)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Buy Standard"}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        for slot = 0, 5 do
+            local id, price = shop_slot(slot)
+            remember('id' .. slot, id)
+            remember('price' .. slot, price)
+            log('skilled: slot ' .. slot .. ' item ' .. id .. ' price ' .. price)
+        end
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  # The guest has no Merchant; the host's serves it.
+  - lua_event: {player: 1, source: "evt.EnterHouse(10)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Buy Standard"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        for slot = 0, 5 do
+            local id, price = shop_slot(slot)
+            log('shared: slot ' .. slot .. ' item ' .. id .. ' price ' .. price)
+            assert(id == recall('id' .. slot), 'another stock')
+            assert(price == recall('price' .. slot), 'shared: price ' .. price .. ' beside ' .. recall('price' .. slot))
+        end
+    game: guest
+  - press_action: {action: escape}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop rule skills off", expect_contains: "skills off"}
+  - advance_runtime: {seconds: 1}
+  - lua_event: {player: 1, source: "evt.EnterHouse(10)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Buy Standard"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        for slot = 0, 5 do
+            local id, price = shop_slot(slot)
+            log('rule off: slot ' .. slot .. ' item ' .. id .. ' price ' .. price)
+            assert(id == recall('id' .. slot), 'another stock')
+            assert(price > recall('price' .. slot) * 1.5, 'rule off: price ' .. price .. ' beside ' .. recall('price' .. slot))
+        end
+    game: guest
+  - press_action: {action: escape}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop rule skills on", expect_contains: "skills on"}
+  - advance_runtime: {seconds: 1}
+  - lua_event: {player: 1, source: "evt.EnterHouse(10)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Buy Standard"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        for slot = 0, 5 do
+            local id, price = shop_slot(slot)
+            log('on again: slot ' .. slot .. ' item ' .. id .. ' price ' .. price)
+            assert(id == recall('id' .. slot), 'another stock')
+            assert(price == recall('price' .. slot), 'on again: price ' .. price .. ' beside ' .. recall('price' .. slot))
+        end
+    game: guest
+  - press_action: {action: escape}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+    game: guest
+  - advance_runtime: {seconds: 0.5}

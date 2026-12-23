@@ -76,6 +76,24 @@ public:
         Party &party;
         IGameplayWorldRuntime *pWorldRuntime = nullptr;
         GameplayScreenRuntime *pRuntime = nullptr;
+        // Co-op: the member of this party who takes a hit meant for another player's. It is not covered again.
+        std::optional<size_t> coveringMember;
+        // The party that hit was aimed at: its body is the one a boss's blow moves.
+        const Party *pStruckParty = nullptr;
+        // Co-op: offers a hit that nobody of this party covered to the other players' parties, `target` being the
+        // member it is aimed at. True when one of them took it; it is dealt with then.
+        std::function<bool(const CombatEvent &, const Character &target)> coverByOthers;
+        // Co-op: shows a line to this party's player where that is not this game's.
+        std::function<void(const std::string &)> tellPlayer;
+    };
+
+    // How the players of a co-op session protect each other, for the several-player form below.
+    struct CoverBetweenPlayers
+    {
+        // The players whose parties may take a hit aimed at this one's.
+        std::function<std::vector<PlayerId>(PlayerId)> coverersFor;
+        // Shows a line to a player of another game.
+        std::function<void(PlayerId, const std::string &)> tell;
     };
 
     struct PartyAttackPresentation
@@ -201,11 +219,13 @@ public:
     void handleAndClearPendingCombatEvents(PendingCombatEventContext &context);
     // The same for a game of several players' parties: each player's events are handled with that player's party
     // (partyOf; a player it does not know has its events dropped), in the order the players first appear. Only the
-    // local player's are shown on this game's screen (pLocalRuntime).
+    // local player's are shown on this game's screen (pLocalRuntime). With `cover`, a hit that nobody of its own party
+    // covered may be taken by another player's; the one with the most HP of those whose roll succeeds takes it.
     void handleAndClearPendingCombatEvents(
         const std::function<Party *(PlayerId)> &partyOf,
         IGameplayWorldRuntime *pWorldRuntime,
-        GameplayScreenRuntime *pLocalRuntime);
+        GameplayScreenRuntime *pLocalRuntime,
+        const CoverBetweenPlayers &cover = {});
     // The player the events recorded from now on are about (CombatEvent::player); the recorder sets it back to
     // LocalPlayer when it is done.
     void setRecordingPlayer(PlayerId player);

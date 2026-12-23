@@ -123,8 +123,38 @@ inline std::vector<size_t> sixthMemberBuffOffsets(const OpenYAMM::Game::GameSave
     return cuts;
 }
 
+// Version 241 added the co-op players' shared pouch at the end of the party's record: an empty list in a test's save,
+// its zero length.
+inline std::vector<size_t> sharedPouchOffsets(const OpenYAMM::Game::GameSaveData &save)
+{
+    REQUIRE(save.party.campaign.sharedPouch.empty());
+    OpenYAMM::Game::GameSaveData withItem = save;
+    withItem.party.campaign.sharedPouch.emplace_back();
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> changed = serialize(withItem);
+    const auto difference = std::mismatch(plain.begin(), plain.end(), changed.begin(), changed.end()).first;
+    const size_t first = size_t(difference - plain.begin());
+    REQUIRE(first + sizeof(uint64_t) <= plain.size());
+    std::vector<size_t> cuts;
+
+    for (size_t offset = first; offset < first + sizeof(uint64_t); ++offset)
+    {
+        REQUIRE_EQ(plain[offset], 0);
+        cuts.push_back(offset);
+    }
+
+    return cuts;
+}
+
+inline void eraseSharedPouch(const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes)
+{
+    REQUIRE_EQ(serialize(save).size(), bytes.size());
+    const std::vector<size_t> cuts = sharedPouchOffsets(save);
+    bytes.erase(bytes.begin() + std::ptrdiff_t(cuts.front()), bytes.begin() + std::ptrdiff_t(cuts.back() + 1));
+}
+
 // Version 231 added every buff's display spell (PartyBuffState::displaySpellId; zero in a test's save): the party's
-// buffs, the members' and the MM9 hirelings'. A save older than it lacks version 234's row too.
+// buffs, the members' and the MM9 hirelings'. A save older than it lacks version 234's row and 241's pouch too.
 inline std::vector<size_t> buffDisplaySpellOffsets(const OpenYAMM::Game::GameSaveData &save)
 {
     using namespace OpenYAMM::Game;
@@ -163,6 +193,8 @@ inline std::vector<size_t> buffDisplaySpellOffsets(const OpenYAMM::Game::GameSav
     REQUIRE_EQ(cuts.size(), sizeof(uint32_t) * buffCount);
     const std::vector<size_t> rowCuts = sixthMemberBuffOffsets(save);
     cuts.insert(cuts.end(), rowCuts.begin(), rowCuts.end());
+    const std::vector<size_t> pouchCuts = sharedPouchOffsets(save);
+    cuts.insert(cuts.end(), pouchCuts.begin(), pouchCuts.end());
     std::sort(cuts.begin(), cuts.end());
     return cuts;
 }
