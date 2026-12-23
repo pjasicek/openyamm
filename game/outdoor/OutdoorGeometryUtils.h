@@ -121,6 +121,9 @@ OutdoorBModel transformOutdoorBModel(
     float fraction);
 float sampleOutdoorTerrainHeight(const OutdoorMapData &outdoorMapData, float x, float y);
 float sampleOutdoorRenderedTerrainHeight(const OutdoorMapData &outdoorMapData, float x, float y);
+// The same over another height map of the map's size (OutdoorMapData::oldHeightMap).
+float sampleOutdoorTerrainHeight(
+    const OutdoorMapData &outdoorMapData, const std::vector<uint8_t> &heightMap, float x, float y);
 // Terrain heights at fractional grid coordinates: the native triangles, and the materials-style smoothed surface
 // (bicubic through every native vertex, departing at most a few dozen units from the native triangles).
 float outdoorNativeTerrainHeight(const OutdoorMapData &map, float gridX, float gridY);

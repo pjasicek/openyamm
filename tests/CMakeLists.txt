@@ -50,6 +50,7 @@ add_executable(openyamm_unit_tests
     SaveReaderHardeningTests.cpp
     AssetReaderHardeningTests.cpp
     MapLayoutIdentityTests.cpp
+    OutdoorOldGroundTests.cpp
     WorldScriptSourcesTests.cpp
     PlaythroughStatisticsTests.cpp
     BattleOrdersTests.cpp
@@ -608,6 +609,7 @@ add_executable(openyamm_unit_tests
     ../game/outdoor/OutdoorLightingData.cpp
     ../game/render/lighting/BakedLightingFormat.cpp
     ../game/outdoor/OutdoorNavigationData.cpp
+    ../game/outdoor/OutdoorOldGround.cpp
     ../game/outdoor/OutdoorRenderData.cpp
     ../game/outdoor/OutdoorMechanismRuntime.cpp
     ../game/outdoor/OutdoorMovementDriver.cpp

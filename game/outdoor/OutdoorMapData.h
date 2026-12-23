@@ -99,6 +99,9 @@ struct OutdoorEntity
     uint16_t variableSecondary = 0;
     uint16_t specialTrigger = 0;
     std::string name;
+    // The height before the ground under it was smoothed (the scene's layout_z): the saved map identity and overlay
+    // removals go by it, so both hold across the change (docs/TERRAIN_SMOOTHING.md). Absent: z.
+    std::optional<int> layoutZ;
 
     uint16_t scriptEventId() const
     {
@@ -121,6 +124,8 @@ struct OutdoorSpawn
     uint16_t index = 0;
     uint16_t attributes = 0;
     uint32_t group = 0;
+    // As OutdoorEntity::layoutZ.
+    std::optional<int> layoutZ;
 };
 
 struct OutdoorTerrainFootstepSoundOverride
@@ -342,6 +347,9 @@ struct OutdoorMapData
     uint8_t masterTile = 0;
     std::array<uint16_t, 4> tileSetLookupIndices = {};
     std::vector<uint8_t> heightMap;
+    // The heights before the map's ground was smoothed (<map>.oldheights, docs/TERRAIN_SMOOTHING.md); empty for every
+    // other map. Saved states from before the change are put on the new ground by them (OutdoorOldGround.h).
+    std::vector<uint8_t> oldHeightMap;
     std::vector<uint8_t> tileMap;
     // Tileset of each of the 256 tile ids (applyTerrainTileDescriptorAttributes); empty when the table was not read.
     std::vector<uint8_t> tileTilesets;

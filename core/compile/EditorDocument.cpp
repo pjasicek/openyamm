@@ -1594,6 +1594,12 @@ void emitOutdoorEntity(YAML::Emitter &emitter, const Game::OutdoorSceneEntity &e
     emitter << YAML::Key << "ai_attributes" << YAML::Value << entity.entity.aiAttributes;
     emitter << YAML::Key << "position" << YAML::Value;
     emitPositionMap(emitter, entity.entity.x, entity.entity.y, entity.entity.z);
+
+    if (entity.entity.layoutZ)
+    {
+        emitter << YAML::Key << "layout_z" << YAML::Value << *entity.entity.layoutZ;
+    }
+
     emitter << YAML::Key << "facing" << YAML::Value << entity.entity.facing;
     emitter << YAML::Key << "event_id_primary" << YAML::Value << entity.entity.eventIdPrimary;
     emitter << YAML::Key << "event_id_secondary" << YAML::Value << entity.entity.eventIdSecondary;
@@ -1610,6 +1616,12 @@ void emitOutdoorSpawn(YAML::Emitter &emitter, const Game::OutdoorSceneSpawn &spa
     emitter << YAML::Key << "spawn_index" << YAML::Value << spawn.spawnIndex;
     emitter << YAML::Key << "position" << YAML::Value;
     emitPositionMap(emitter, spawn.spawn.x, spawn.spawn.y, spawn.spawn.z);
+
+    if (spawn.spawn.layoutZ)
+    {
+        emitter << YAML::Key << "layout_z" << YAML::Value << *spawn.spawn.layoutZ;
+    }
+
     emitter << YAML::Key << "radius" << YAML::Value << spawn.spawn.radius;
     emitter << YAML::Key << "type_id" << YAML::Value << spawn.spawn.typeId;
     emitter << YAML::Key << "index" << YAML::Value << spawn.spawn.index;

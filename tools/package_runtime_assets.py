@@ -140,6 +140,17 @@ def lighting_archive_dependencies(assets_root):
     return entries
 
 
+def verify_old_heights(assets_root):
+    """Every smoothed map ships its old heights (docs/TERRAIN_SMOOTHING.md): without them old saves leave the party and
+    the monsters at the height of the old ground, and nothing says so."""
+    for scene in sorted((assets_root / "worlds").glob("*/maps/*.scene.yml")):
+        if b"layout_z:" in scene.read_bytes():
+            stem = scene.name[:-len(".scene.yml")]
+            if not any(path.stem == stem or stem.startswith(path.stem + "_")
+                       for path in scene.parent.glob("*.oldheights")):
+                raise ValueError(f"{scene} has moved placements (layout_z) but its map has no .oldheights")
+
+
 def sparse_files(root):
     """Files below root that a sparse checkout leaves out (git's skip-worktree entries), relative to root. The android
     content job checks out none of the desktop-only textures; their names still define what the profile replaces."""
@@ -505,6 +516,7 @@ def main():
                               if args.profile == "android" else installed)
     verify_sprite_profiles(installed, sprites, args.profile, args.cooker.resolve(strict=True))
     dependencies = lighting_archive_dependencies(args.assets_root)
+    verify_old_heights(args.assets_root)
     if not args.engine_only:
         verify_surface_cook(args.assets_root.resolve(), args.profile)
     # Desktop packages use the textures cooked into assets_dev; other profiles overlay their own encodings.

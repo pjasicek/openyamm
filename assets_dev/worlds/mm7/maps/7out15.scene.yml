@@ -10711,7 +10711,8 @@ entities:
     position:
       x: 20096
       y: -16448
-      z: 2404
+      z: 2428
+    layout_z: 2404
     facing: 1008
     event_id_primary: 0
     event_id_secondary: 0
@@ -10741,7 +10742,8 @@ entities:
     position:
       x: -21184
       y: 21504
-      z: 6560
+      z: 6540
+    layout_z: 6560
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10764,7 +10766,8 @@ spawns:
     position:
       x: -9088
       y: 4192
-      z: 0
+      z: -18
+    layout_z: 0
     radius: 32
     type_id: 2
     index: 5
@@ -10804,7 +10807,8 @@ spawns:
     position:
       x: -6624
       y: 9120
-      z: 0
+      z: 26
+    layout_z: 0
     radius: 32
     type_id: 2
     index: 5
@@ -10904,7 +10908,8 @@ spawns:
     position:
       x: -10560
       y: 9280
-      z: 0
+      z: -12
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -10924,7 +10929,8 @@ spawns:
     position:
       x: -10176
       y: 9600
-      z: 0
+      z: -8
+    layout_z: 0
     radius: 32
     type_id: 2
     index: 5
@@ -10944,7 +10950,8 @@ spawns:
     position:
       x: -3136
       y: 3328
-      z: 0
+      z: -12
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -10954,7 +10961,8 @@ spawns:
     position:
       x: -2368
       y: 9728
-      z: 0
+      z: -52
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -11134,7 +11142,8 @@ spawns:
     position:
       x: -8768
       y: -384
-      z: 0
+      z: -76
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -11325,7 +11334,8 @@ initial_state:
       position:
         x: 18272
         y: -4384
-        z: 1252
+        z: 1264
+      layout_z: 1252
       velocity:
         x: 0
         y: 0
@@ -11356,7 +11366,8 @@ initial_state:
       position:
         x: 17536
         y: -2464
-        z: 1112
+        z: 1184
+      layout_z: 1112
       velocity:
         x: 0
         y: 0
@@ -11449,7 +11460,8 @@ initial_state:
       position:
         x: 16864
         y: -4800
-        z: 1302
+        z: 1322
+      layout_z: 1302
       velocity:
         x: 0
         y: 0
@@ -11480,7 +11492,8 @@ initial_state:
       position:
         x: 15808
         y: -2112
-        z: 1384
+        z: 1380
+      layout_z: 1384
       velocity:
         x: 0
         y: 0

@@ -283,6 +283,12 @@ float sampleOutdoorTerrainHeight(const OutdoorMapData &outdoorMapData, float x, 
 
 float sampleOutdoorRenderedTerrainHeight(const OutdoorMapData &outdoorMapData, float x, float y)
 {
+    return sampleOutdoorTerrainHeight(outdoorMapData, outdoorMapData.heightMap, x, y);
+}
+
+float sampleOutdoorTerrainHeight(
+    const OutdoorMapData &outdoorMapData, const std::vector<uint8_t> &heightMap, float x, float y)
+{
     const float gridX = outdoorWorldToGridXFloat(outdoorMapData, x);
     const float gridY = outdoorWorldToGridYFloat(outdoorMapData, y);
     const int sampleX0 = std::clamp(static_cast<int>(std::floor(gridX)), 0, outdoorMapData.terrainSide - 2);
@@ -297,10 +303,10 @@ float sampleOutdoorRenderedTerrainHeight(const OutdoorMapData &outdoorMapData, f
     const size_t index01 = static_cast<size_t>(sampleY1 * outdoorMapData.terrainSide + sampleX0);
     const size_t index11 = static_cast<size_t>(sampleY1 * outdoorMapData.terrainSide + sampleX1);
 
-    const float height00 = static_cast<float>(outdoorMapData.heightMap[index00]);
-    const float height10 = static_cast<float>(outdoorMapData.heightMap[index10]);
-    const float height01 = static_cast<float>(outdoorMapData.heightMap[index01]);
-    const float height11 = static_cast<float>(outdoorMapData.heightMap[index11]);
+    const float height00 = static_cast<float>(heightMap[index00]);
+    const float height10 = static_cast<float>(heightMap[index10]);
+    const float height01 = static_cast<float>(heightMap[index01]);
+    const float height11 = static_cast<float>(heightMap[index11]);
 
     float heightSample = 0.0f;
 

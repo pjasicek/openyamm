@@ -43,9 +43,9 @@ steps:
   - assert: {actor_visible: {actor_index: last, near: {x: 12032, y: -17664, max_distance: 500}, report_state: true}}
   - assert: {actor_visible: {actor_index: last-1, near: {x: 12032, y: -17664, max_distance: 500}, report_state: true}}
   - assert: {actor_visible: {actor_index: last-2, near: {x: 12032, y: -17664, max_distance: 500}, report_state: true}}
-  # South-east of the hill at (1900, 3000). One of Harmondale's Swordsmen stands by the way round: the goblins
-  # turn on him 13 s after they set out and die there. So this place checks them on the way, past the hill, at 15 s;
-  # the old game's goblins are then still 1650 from there, at the hill's north foot.
+  # South-east of the hill at (1900, 3000). One of Harmondale's Swordsmen stands by the southern way round, so this
+  # place checks the goblins at 15 s; the old game's goblins are then still over 1900 away, at the hill's north foot.
+  # On the ground smoothed in December 2026 (docs/TERRAIN_SMOOTHING.md) they take the shorter way, round its east side.
   - clear_hostiles: {radius: 90000}
   - set_pose: {map: 7out02.odm, x: 2816, y: 2304, z: 20, yaw_degrees: 0}
   - spawn_actor: {monster_id: 271, count: 3, x: -256, y: 4352, z: 20}
@@ -53,9 +53,9 @@ steps:
   - damage_actor: {actor_index: last-1, amount: 1}
   - damage_actor: {actor_index: last-2, amount: 1}
   - advance_runtime: {seconds: 15}
-  - assert: {actor_visible: {actor_index: last, near: {x: 1650, y: 1400, max_distance: 700}, report_state: true}}
-  - assert: {actor_visible: {actor_index: last-1, near: {x: 1650, y: 1400, max_distance: 700}, report_state: true}}
-  - assert: {actor_visible: {actor_index: last-2, near: {x: 1650, y: 1400, max_distance: 700}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last, near: {x: 2816, y: 2304, max_distance: 1000}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: 2816, y: 2304, max_distance: 1000}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-2, near: {x: 2816, y: 2304, max_distance: 1000}, report_state: true}}
   # East of the hill at (-6700, -12400).
   - clear_hostiles: {radius: 90000}
   - set_pose: {map: 7out02.odm, x: -4352, y: -12544, z: 20, yaw_degrees: 0}

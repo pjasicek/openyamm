@@ -11664,7 +11664,8 @@ spawns:
     position:
       x: 3840
       y: -5152
-      z: 0
+      z: 14
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 2
@@ -11694,7 +11695,8 @@ spawns:
     position:
       x: -960
       y: 800
-      z: 0
+      z: -26
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 2
@@ -11704,7 +11706,8 @@ spawns:
     position:
       x: 800
       y: 3872
-      z: 0
+      z: 32
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 2
@@ -11724,7 +11727,8 @@ spawns:
     position:
       x: 3712
       y: 3008
-      z: 0
+      z: 8
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 2
@@ -11744,7 +11748,8 @@ spawns:
     position:
       x: -2336
       y: 2592
-      z: 0
+      z: -16
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 2
@@ -11754,7 +11759,8 @@ spawns:
     position:
       x: -4032
       y: 1088
-      z: 0
+      z: 28
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 2
@@ -11804,7 +11810,8 @@ spawns:
     position:
       x: 2880
       y: -7104
-      z: 0
+      z: -8
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 2
@@ -11834,7 +11841,8 @@ spawns:
     position:
       x: 4128
       y: 224
-      z: 0
+      z: 18
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 2
@@ -11844,7 +11852,8 @@ spawns:
     position:
       x: 15104
       y: -16512
-      z: 0
+      z: -8
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -11854,7 +11863,8 @@ spawns:
     position:
       x: 18400
       y: -15776
-      z: 0
+      z: 58
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -11914,7 +11924,8 @@ spawns:
     position:
       x: 11520
       y: -21088
-      z: 0
+      z: 32
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -11924,7 +11935,8 @@ spawns:
     position:
       x: 12032
       y: -17024
-      z: 0
+      z: -24
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -11934,7 +11946,8 @@ spawns:
     position:
       x: 16960
       y: -16096
-      z: 0
+      z: 32
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -11944,7 +11957,8 @@ spawns:
     position:
       x: 3680
       y: 12416
-      z: 0
+      z: -90
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -11974,7 +11988,8 @@ spawns:
     position:
       x: 11392
       y: 6048
-      z: 0
+      z: 6
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -11984,7 +11999,8 @@ spawns:
     position:
       x: -6688
       y: 13600
-      z: 0
+      z: -16
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -11994,7 +12010,8 @@ spawns:
     position:
       x: -9376
       y: 10688
-      z: 0
+      z: -12
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12004,7 +12021,8 @@ spawns:
     position:
       x: -11904
       y: 8544
-      z: 0
+      z: -20
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12014,7 +12032,8 @@ spawns:
     position:
       x: 96
       y: 19904
-      z: 0
+      z: -34
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12024,7 +12043,8 @@ spawns:
     position:
       x: -192
       y: 15680
-      z: 0
+      z: -32
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12034,7 +12054,8 @@ spawns:
     position:
       x: -11552
       y: -1376
-      z: 0
+      z: -10
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12064,7 +12085,8 @@ spawns:
     position:
       x: 16000
       y: -9472
-      z: 0
+      z: -16
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12094,7 +12116,8 @@ spawns:
     position:
       x: 14240
       y: -416
-      z: 0
+      z: 32
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12104,7 +12127,8 @@ spawns:
     position:
       x: 17216
       y: 1504
-      z: 0
+      z: -44
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12124,7 +12148,8 @@ spawns:
     position:
       x: 12832
       y: 16432
-      z: 0
+      z: 57
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12134,7 +12159,8 @@ spawns:
     position:
       x: 11712
       y: 16688
-      z: 0
+      z: -45
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12234,7 +12260,8 @@ spawns:
     position:
       x: 14688
       y: 6448
-      z: 0
+      z: -50
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12274,7 +12301,8 @@ spawns:
     position:
       x: -22176
       y: 12768
-      z: 0
+      z: -94
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12284,7 +12312,8 @@ spawns:
     position:
       x: -21504
       y: 7072
-      z: 0
+      z: -90
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12294,7 +12323,8 @@ spawns:
     position:
       x: -21056
       y: 7168
-      z: 0
+      z: -68
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12304,7 +12334,8 @@ spawns:
     position:
       x: -16384
       y: 11808
-      z: 0
+      z: -60
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12314,7 +12345,8 @@ spawns:
     position:
       x: -15808
       y: 16160
-      z: 0
+      z: -78
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12324,7 +12356,8 @@ spawns:
     position:
       x: -14880
       y: 15296
-      z: 0
+      z: -28
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12334,7 +12367,8 @@ spawns:
     position:
       x: -10720
       y: 20096
-      z: 0
+      z: -94
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12344,7 +12378,8 @@ spawns:
     position:
       x: -11296
       y: 19648
-      z: 0
+      z: -56
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12354,7 +12389,8 @@ spawns:
     position:
       x: -5248
       y: 20768
-      z: 0
+      z: -62
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12364,7 +12400,8 @@ spawns:
     position:
       x: -5248
       y: 20096
-      z: 0
+      z: -48
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12374,7 +12411,8 @@ spawns:
     position:
       x: -6208
       y: 20192
-      z: 0
+      z: -74
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12384,7 +12422,8 @@ spawns:
     position:
       x: -21440
       y: 17696
-      z: 0
+      z: -14
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12394,7 +12433,8 @@ spawns:
     position:
       x: -19040
       y: 19168
-      z: 0
+      z: -26
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12404,7 +12444,8 @@ spawns:
     position:
       x: -17952
       y: 21280
-      z: 0
+      z: -32
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12454,7 +12495,8 @@ spawns:
     position:
       x: -20352
       y: 3520
-      z: 0
+      z: -32
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12464,7 +12506,8 @@ spawns:
     position:
       x: -7648
       y: 12384
-      z: 0
+      z: -52
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12474,7 +12517,8 @@ spawns:
     position:
       x: -1312
       y: 18464
-      z: 0
+      z: -62
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12544,7 +12588,8 @@ spawns:
     position:
       x: -19808
       y: -11168
-      z: 0
+      z: -96
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12554,7 +12599,8 @@ spawns:
     position:
       x: -18624
       y: -7712
-      z: 0
+      z: -66
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12564,7 +12610,8 @@ spawns:
     position:
       x: -13248
       y: -12224
-      z: 0
+      z: -68
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12584,7 +12631,8 @@ spawns:
     position:
       x: -6688
       y: -18432
-      z: 0
+      z: -2
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12594,7 +12642,8 @@ spawns:
     position:
       x: -18560
       y: -1824
-      z: 0
+      z: 10
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12604,7 +12653,8 @@ spawns:
     position:
       x: -17120
       y: -3712
-      z: 0
+      z: -32
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12614,7 +12664,8 @@ spawns:
     position:
       x: -6048
       y: -7648
-      z: 0
+      z: -56
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12624,7 +12675,8 @@ spawns:
     position:
       x: -4544
       y: -9440
-      z: 0
+      z: -4
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12634,7 +12686,8 @@ spawns:
     position:
       x: -3456
       y: -11904
-      z: 0
+      z: 24
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12644,7 +12697,8 @@ spawns:
     position:
       x: -4128
       y: -10784
-      z: 0
+      z: 58
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12654,7 +12708,8 @@ spawns:
     position:
       x: -17824
       y: -2336
-      z: 0
+      z: 44
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12664,7 +12719,8 @@ spawns:
     position:
       x: -6048
       y: -10592
-      z: 0
+      z: -10
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 1
@@ -12674,7 +12730,8 @@ spawns:
     position:
       x: -10144
       y: -2592
-      z: 0
+      z: 26
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12684,7 +12741,8 @@ spawns:
     position:
       x: -7680
       y: -4800
-      z: 0
+      z: 20
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12714,7 +12772,8 @@ spawns:
     position:
       x: -736
       y: -12160
-      z: 0
+      z: 18
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3
@@ -12744,7 +12803,8 @@ spawns:
     position:
       x: 1632
       y: -17216
-      z: 0
+      z: -12
+    layout_z: 0
     radius: 32
     type_id: 3
     index: 3

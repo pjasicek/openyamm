@@ -20,7 +20,8 @@ bool applySceneActorOverrides(const YAML::Node &node, std::vector<MapDeltaActor>
 bool readSceneRemovalPosition(const YAML::Node &node, int &x, int &y, int &z, std::string &errorMessage);
 
 // removals.spawns: each entry's position (and index, when given) disables the spawn point there (type 0, which no
-// world places), so the other spawn indices stay as they were.
+// world places), so the other spawn indices stay as they were. A spawn point whose ground was smoothed is also found by
+// the height it had before (OutdoorSpawn::layoutZ), as overlays written for the old ground name it.
 template <typename SceneSpawn>
 bool applySceneSpawnRemovals(const YAML::Node &node, std::vector<SceneSpawn> &spawns, std::string &errorMessage)
 {
@@ -46,8 +47,16 @@ bool applySceneSpawnRemovals(const YAML::Node &node, std::vector<SceneSpawn> &sp
 
         for (SceneSpawn &spawn : spawns)
         {
+            int layoutZ = spawn.spawn.z;
+
+            if constexpr (requires { spawn.spawn.layoutZ; })
+            {
+                layoutZ = spawn.spawn.layoutZ.value_or(layoutZ);
+            }
+
             if (spawn.spawn.typeId != 0 && std::abs(spawn.spawn.x - x) <= 1 && std::abs(spawn.spawn.y - y) <= 1
-                && std::abs(spawn.spawn.z - z) <= 1 && (index < 0 || spawn.spawn.index == index))
+                && (std::abs(spawn.spawn.z - z) <= 1 || std::abs(layoutZ - z) <= 1)
+                && (index < 0 || spawn.spawn.index == index))
             {
                 spawn.spawn.typeId = 0;
                 found = true;

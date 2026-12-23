@@ -1,0 +1,17 @@
+# Ground that tools/terrain_smooth.py leaves as it is: per map stem, rectangles of terrain cells [x0, y0, x1, y1]
+# (inclusive; cell x = (world x + 32768) / 512, cell y = (32768 - world y) / 512), each with its reason. For shapes the
+# tool cannot tell from a fault, such as a rock column two vertices across.
+7out05:
+  - {cells: [35, 93, 39, 98], reason: the crest of a wall between two areas; smoothing its foot left a single point}
+outa1:
+  - {cells: [60, 104, 63, 108], reason: a flat-topped mesa}
+outc1:
+  - {cells: [91, 74, 92, 75], reason: a shore rock beside fixed ground; smoothing its foot sharpened it}
+out09:
+  - {cells: [71, 69, 75, 73], reason: the level ground the Bloodmoon Isle mod's ruined arch was set on}
+  - {cells: [81, 78, 83, 80], reason: the slope under the Bloodmoon Isle mod's altar}
+out05:
+  - {cells: [90, 104, 93, 107], reason: a flat-topped tower like its neighbours}
+7out06:
+  - {cells: [22, 57, 31, 63], reason: the edge of a terrace that teleport platforms lead to; lower, a jump reached it}
+  - {cells: [69, 106, 75, 108], reason: as above}

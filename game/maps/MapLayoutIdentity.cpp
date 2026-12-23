@@ -292,7 +292,7 @@ uint64_t computeOutdoorMapLayoutIdentity(
         hasher.add(uint64_t(entity.decorationListId));
         hasher.add(int64_t(entity.x));
         hasher.add(int64_t(entity.y));
-        hasher.add(int64_t(entity.z));
+        hasher.add(int64_t(entity.layoutZ.value_or(entity.z)));
         hasher.add(uint64_t(entity.eventIdPrimary));
         hasher.add(uint64_t(entity.eventIdSecondary));
     }
@@ -303,7 +303,7 @@ uint64_t computeOutdoorMapLayoutIdentity(
     {
         hasher.add(int64_t(spawn.x));
         hasher.add(int64_t(spawn.y));
-        hasher.add(int64_t(spawn.z));
+        hasher.add(int64_t(spawn.layoutZ.value_or(spawn.z)));
         hasher.add(uint64_t(spawn.typeId));
         hasher.add(uint64_t(spawn.index));
     }

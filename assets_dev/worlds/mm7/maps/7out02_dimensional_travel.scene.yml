@@ -8,7 +8,8 @@ authored_content:
     - name: ped06
       decoration_list_id: 12
       ai_attributes: 0
-      position: {x: -16635, y: 14521, z: 711}
+      position: {x: -16635, y: 14521, z: 690}
+      layout_z: 711
       facing: 1514
       event_id_primary: 0
       event_id_secondary: 1777
@@ -19,7 +20,8 @@ authored_content:
     - name: dec57
       decoration_list_id: 300
       ai_attributes: 0
-      position: {x: -16635, y: 14521, z: 871}
+      position: {x: -16635, y: 14521, z: 850}
+      layout_z: 871
       facing: 558
       event_id_primary: 0
       event_id_secondary: 1777

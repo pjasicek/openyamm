@@ -209,6 +209,8 @@ Rendering and world look
 - Ground mist and fog volumes (scene `mist`): [Mist](docs/MIST.md)
 - Rain, snow, wind, lightning, `weather.yml`: [Outdoor weather](level_generation/lighting/WEATHER_PLAN.md)
 - Terrain materials (`tools/terrain_materials.py`): [Terrain materials](level_generation/terrain/materials/README.md)
+- Smoothed MM6–MM8 terrain (`tools/terrain_smooth.py`, `.oldheights`, `layout_z`):
+  [Terrain smoothing](docs/TERRAIN_SMOOTHING.md)
 - Grass level of detail: [Grass LOD](level_generation/terrain/GRASS_LOD.md); grass art, plants, bushes, ground tint:
   [Meadow](level_generation/terrain/MEADOW.md)
 - MM6–MM8 BLV and outdoor BModel faces use the [4× surface texture playbook](level_generation/textures_x4/PLAYBOOK.md)

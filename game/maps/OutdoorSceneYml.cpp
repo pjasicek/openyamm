@@ -1780,6 +1780,25 @@ bool parseIntSequence(
     return true;
 }
 
+// layout_z, beside a position: the placement's height before its ground was smoothed (OutdoorEntity::layoutZ).
+bool parseLayoutZ(const YAML::Node &node, std::optional<int> &layoutZ, std::string &errorMessage)
+{
+    int value = 0;
+
+    if (!node["layout_z"])
+    {
+        return true;
+    }
+
+    if (!readScalarNode(node, "layout_z", value, errorMessage))
+    {
+        return false;
+    }
+
+    layoutZ = value;
+    return true;
+}
+
 // An overlay may leave the index out to append after the scene's last entry (the caller sets it first).
 bool parseOutdoorSpawn(
     const YAML::Node &spawnNode,
@@ -1799,7 +1818,8 @@ bool parseOutdoorSpawn(
         && readScalarNode(spawnNode, "index", spawn.spawn.index, errorMessage)
         && readScalarNode(spawnNode, "attributes", spawn.spawn.attributes, errorMessage)
         && readScalarNode(spawnNode, "group", spawn.spawn.group, errorMessage)
-        && parsePositionNode(spawnNode["position"], spawn.spawn.x, spawn.spawn.y, spawn.spawn.z, errorMessage);
+        && parsePositionNode(spawnNode["position"], spawn.spawn.x, spawn.spawn.y, spawn.spawn.z, errorMessage)
+        && parseLayoutZ(spawnNode, spawn.spawn.layoutZ, errorMessage);
 }
 
 bool parseOutdoorEntity(
@@ -1825,7 +1845,8 @@ bool parseOutdoorEntity(
         && readScalarNode(entityNode, "variable_secondary", entity.entity.variableSecondary, errorMessage)
         && readScalarNode(entityNode, "special_trigger", entity.entity.specialTrigger, errorMessage)
         && readScalarNode(entityNode, "initial_decoration_flag", entity.initialDecorationFlag, errorMessage)
-        && parsePositionNode(entityNode["position"], entity.entity.x, entity.entity.y, entity.entity.z, errorMessage);
+        && parsePositionNode(entityNode["position"], entity.entity.x, entity.entity.y, entity.entity.z, errorMessage)
+        && parseLayoutZ(entityNode, entity.entity.layoutZ, errorMessage);
 }
 
 bool parseOutdoorActor(
@@ -3417,7 +3438,8 @@ bool OutdoorSceneYmlLoader::applyOverlayFromText(
                     {
                         return toLowerCopy(entity.entity.name) == toLowerCopy(name)
                             && std::abs(entity.entity.x - x) <= 1 && std::abs(entity.entity.y - y) <= 1
-                            && std::abs(entity.entity.z - z) <= 1;
+                            && (std::abs(entity.entity.z - z) <= 1
+                                || std::abs(entity.entity.layoutZ.value_or(entity.entity.z) - z) <= 1);
                     });
 
                 if (found == sceneData.entities.end())

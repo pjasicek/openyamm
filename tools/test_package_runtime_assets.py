@@ -7,7 +7,8 @@ import struct
 import tempfile
 import zipfile
 
-from package_runtime_assets import check_model_references, package, released_worlds, share_model_textures
+from package_runtime_assets import (check_model_references, package, released_worlds, share_model_textures,
+                                    verify_old_heights)
 
 
 def check_model_selection():
@@ -164,7 +165,26 @@ def check_on_request_worlds():
             raise AssertionError("A world mounted only on request was packaged")
 
 
+def check_old_heights():
+    """A smoothed map, and an overlay of it, is packaged only with its old heights."""
+    with tempfile.TemporaryDirectory() as directory:
+        maps = Path(directory) / "worlds/mm7/maps"
+        maps.mkdir(parents=True)
+        (maps / "out01.scene.yml").write_text("position: {x: 1, y: 2, z: 3}\n", encoding="utf-8")
+        verify_old_heights(Path(directory))
+        (maps / "out14_travel.scene.yml").write_text("position: {x: 1, y: 2, z: 3}, layout_z: 4\n", encoding="utf-8")
+        try:
+            verify_old_heights(Path(directory))
+        except ValueError as error:
+            assert "no .oldheights" in str(error), error
+        else:
+            raise AssertionError("A smoothed map was packaged without its old heights")
+        (maps / "out14.oldheights").write_bytes(b"")
+        verify_old_heights(Path(directory))
+
+
 if __name__ == "__main__":
+    check_old_heights()
     check_portrait_selection()
     check_on_request_worlds()
     check_model_selection()

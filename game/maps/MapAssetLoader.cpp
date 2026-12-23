@@ -24,6 +24,7 @@
 #include "game/outdoor/OutdoorDecorationMeshCollision.h"
 #include "game/outdoor/OutdoorGeometryUtils.h"
 #include "game/outdoor/OutdoorNavigationData.h"
+#include "game/outdoor/OutdoorOldGround.h"
 #include "game/outdoor/OutdoorRenderData.h"
 #include "game/render/TextureFiltering.h"
 #include "game/SpriteObjectDefs.h"
@@ -4507,10 +4508,11 @@ uint32_t firstContentModChest(size_t mapChests, const MapItemSourceData &itemSou
 }
 
 // An outdoor map's additions: a point without z stands on the ground under it (the terrain, or a floor of a building
-// at the terrain's height), one with z where it says.
+// at the terrain's height), one with z where it says, moved with the ground when it was set on the ground from before
+// the map's smoothing (docs/TERRAIN_SMOOTHING.md).
 void appendContentModAdditions(
     OutdoorSceneData &sceneData,
-    const OutdoorMapData &outdoorMapData,
+    OutdoorMapData &outdoorMapData,
     const std::vector<ContentModMapAdditionSet> &sets,
     const MonsterTable &monsterTable,
     uint32_t &firstChest)
@@ -4521,20 +4523,33 @@ void appendContentModAdditions(
         return;
     }
 
-    const ContentModPointPlacer place =
-        [&outdoorMapData](const ContentModMapAddition &addition, int x, int y) -> std::optional<ContentModPlacedPoint>
+    const auto groundAt = [&outdoorMapData](int x, int y)
     {
-        if (addition.hasZ)
+        const float terrain = sampleOutdoorRenderedTerrainHeight(outdoorMapData, float(x), float(y));
+        return int(std::lround(
+            sampleOutdoorActorPlacementFloorHeight(outdoorMapData, float(x), float(y), terrain)));
+    };
+    const auto oldGroundAt = [&outdoorMapData, &groundAt](int x, int y)
+    {
+        if (outdoorMapData.oldHeightMap.empty())
         {
-            return ContentModPlacedPoint{addition.z, 0};
+            return groundAt(x, y);
         }
 
-        const float terrain = sampleOutdoorRenderedTerrainHeight(outdoorMapData, float(x), float(y));
-        const float ground = sampleOutdoorActorPlacementFloorHeight(outdoorMapData, float(x), float(y), terrain);
-        return ContentModPlacedPoint{int(std::lround(ground)), 0};
+        std::swap(outdoorMapData.heightMap, outdoorMapData.oldHeightMap);
+        const int ground = groundAt(x, y);
+        std::swap(outdoorMapData.heightMap, outdoorMapData.oldHeightMap);
+        return ground;
     };
-    const ContentModEntityAdder addEntity =
-        [&sceneData](const ContentModMapAddition &addition, uint16_t decorationListId, uint16_t eventId, int z)
+    const ContentModPointPlacer place = [&groundAt, &oldGroundAt](
+        const ContentModMapAddition &addition, int x, int y) -> std::optional<ContentModPlacedPoint>
+    {
+        return ContentModPlacedPoint{
+            addition.hasZ ? placedHeightOnNewGround(addition.z, oldGroundAt(x, y), groundAt(x, y)) : groundAt(x, y),
+            0};
+    };
+    const ContentModEntityAdder addEntity = [&sceneData, &oldGroundAt](
+        const ContentModMapAddition &addition, uint16_t decorationListId, uint16_t eventId, int z)
     {
         OutdoorSceneEntity entity;
         entity.entityIndex = sceneData.entities.size();
@@ -4543,6 +4558,13 @@ void appendContentModAdditions(
         entity.entity.x = addition.x;
         entity.entity.y = addition.y;
         entity.entity.z = z;
+
+        // The saved map identity goes by the height it had before.
+        if (const int layoutZ = addition.hasZ ? addition.z : oldGroundAt(addition.x, addition.y); layoutZ != z)
+        {
+            entity.entity.layoutZ = layoutZ;
+        }
+
         entity.entity.facing = contentModFacingDegrees(addition.facingDegrees);
         entity.entity.eventIdSecondary = eventId;
         sceneData.entities.push_back(std::move(entity));
@@ -5066,6 +5088,28 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                         std::cerr << "Failed to parse outdoor scene yml overlay for " << map.fileName
                                   << ": " << overlay.first << ": " << sceneError << '\n';
                         return std::nullopt;
+                    }
+                }
+
+                // The heights before the map's ground was smoothed, for states saved and mod objects placed on them.
+                if (const std::optional<std::string> oldHeightsPath = findMapFile(
+                        assetFileSystem, map, std::filesystem::path(map.fileName).stem().string() + ".oldheights"))
+                {
+                    const std::optional<std::vector<uint8_t>> oldHeightsBytes =
+                        assetFileSystem.readBinaryFile(*oldHeightsPath);
+                    std::optional<std::vector<uint8_t>> oldHeights = parseOldTerrainHeights(
+                        oldHeightsBytes.value_or(std::vector<uint8_t>{}),
+                        assetInfo.outdoorMapData->terrainSide,
+                        sceneError);
+
+                    if (oldHeights)
+                    {
+                        assetInfo.outdoorMapData->oldHeightMap = std::move(*oldHeights);
+                    }
+                    else
+                    {
+                        std::cerr << "Old terrain heights of " << map.fileName << " are not used: " << sceneError
+                                  << '\n';
                     }
                 }
 

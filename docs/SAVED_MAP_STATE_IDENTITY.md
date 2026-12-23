@@ -36,6 +36,10 @@ also checked on real 3.11 saves of Free Haven, Harmondale, the Bracada Desert an
 - both: from the map's initial state (scene or companion), the doors (slot, id, direction, travel, vertex, face and
   sector lists), the chests (count and types), and the counts of placed actors and floor items.
 
+A decoration or spawn that was moved with its ground hashes its original height (`layout_z` in the scene), so smoothing
+the terrain resets no map; what a save has standing on the old ground is moved to the new ground on entry
+([Terrain smoothing](TERRAIN_SMOOTHING.md)).
+
 The identity is computed after the map's scene overlays apply (`<stem>_<name>.scene.yml`, the world's and the active
 ruleset's). An overlay that adds actors or floor items (`authored_content.actors`, `authored_content.sprite_objects`,
 indoors and outdoors; they stand after the base map's, whose indices stay) changes it, so a map state saved without

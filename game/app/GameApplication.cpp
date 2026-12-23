@@ -58,6 +58,7 @@
 #include "game/events/ISceneEventContext.h"
 #include "game/maps/MapIdentity.h"
 #include "game/maps/MapLayoutIdentity.h"
+#include "game/outdoor/OutdoorOldGround.h"
 #include "game/maps/SceneOverlayPaths.h"
 #include "game/tables/CharacterDollTable.h"
 #include "game/tables/ClassMultiplierTable.h"
@@ -1939,6 +1940,30 @@ std::string judgeSavedMapStateOnEntry(
         return Engine::tr("{map} was rebuilt. Its old beacons were removed.", {{"map", mapName}});
     }
     return Engine::tr("{map} has changed since this save: it starts afresh", {{"map", mapName}});
+}
+
+// A map whose ground was smoothed since the save: what its saved state, and a party saved there, held on the old ground
+// stands on the new one (OutdoorOldGround.h). A co-op guest's state comes from its host, which has done it.
+void putSavedStateOnNewGround(GameSession &session, const MapAssetInfo &mapAssetInfo, bool loadingSave)
+{
+    if (!mapAssetInfo.outdoorMapData || mapAssetInfo.outdoorMapData->oldHeightMap.empty() || session.coopReplica())
+    {
+        return;
+    }
+
+    if (OutdoorWorldRuntime::Snapshot *pSnapshot =
+            findSavedMapState(session.outdoorWorldStates(), session, mapAssetInfo))
+    {
+        moveToNewGround(*mapAssetInfo.outdoorMapData, *pSnapshot);
+    }
+
+    if (loadingSave && session.outdoorPartyState()
+        && sameMapFileName(session.currentMapFileName(), mapAssetInfo.map.fileName))
+    {
+        OutdoorPartyRuntime::Snapshot party = *session.outdoorPartyState();
+        moveToNewGround(*mapAssetInfo.outdoorMapData, party);
+        session.setOutdoorPartyState(std::move(party));
+    }
 }
 
 // A saved map state from before MMerge's campfire list or its small stat barrels: renumbers and refills its decoration
@@ -13743,6 +13768,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
     m_mapStateResetNotice = judgeSavedMapStateOnEntry(m_gameSession, *selectedMap, m_loadingSavedGameRuntime,
         mapProgressCarry, revision, placements, m_lastMapLayoutReset);
     m_lastMapLoadResetState = !m_mapStateResetNotice.empty();
+    putSavedStateOnNewGround(m_gameSession, *selectedMap, m_loadingSavedGameRuntime);
     // Check the old layout with the density it was built with. Only a fresh population uses the new sliders.
     const bool refill = !m_gameSession.coopReplica()
         && (savedSelectedMapStateNeedsFreshAssets(

@@ -10141,7 +10141,8 @@ entities:
     position:
       x: 9424
       y: 14240
-      z: 231
+      z: 244
+    layout_z: 231
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10186,7 +10187,8 @@ entities:
     position:
       x: -17616
       y: -15472
-      z: 115
+      z: 77
+    layout_z: 115
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10201,7 +10203,8 @@ entities:
     position:
       x: -16400
       y: -15100
-      z: 128
+      z: 191
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10216,7 +10219,8 @@ entities:
     position:
       x: -15616
       y: -14256
-      z: 159
+      z: 160
+    layout_z: 159
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10231,7 +10235,8 @@ entities:
     position:
       x: -16000
       y: -15904
-      z: 194
+      z: 216
+    layout_z: 194
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10246,7 +10251,8 @@ entities:
     position:
       x: -16672
       y: -17568
-      z: 274
+      z: 238
+    layout_z: 274
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10261,7 +10267,8 @@ entities:
     position:
       x: -14960
       y: -17424
-      z: 181
+      z: 230
+    layout_z: 181
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10276,7 +10283,8 @@ entities:
     position:
       x: -14112
       y: -15920
-      z: 117
+      z: 103
+    layout_z: 117
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10291,7 +10299,8 @@ entities:
     position:
       x: -14448
       y: -14864
-      z: 96
+      z: 72
+    layout_z: 96
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10336,7 +10345,8 @@ entities:
     position:
       x: -7456
       y: -14720
-      z: 96
+      z: 40
+    layout_z: 96
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10351,7 +10361,8 @@ entities:
     position:
       x: -6288
       y: -14368
-      z: 90
+      z: 39
+    layout_z: 90
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10366,7 +10377,8 @@ entities:
     position:
       x: -5712
       y: -11744
-      z: 90
+      z: 60
+    layout_z: 90
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10381,7 +10393,8 @@ entities:
     position:
       x: -4208
       y: -13184
-      z: 103
+      z: 46
+    layout_z: 103
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10396,7 +10409,8 @@ entities:
     position:
       x: 8592
       y: -16352
-      z: 96
+      z: 89
+    layout_z: 96
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10426,7 +10440,8 @@ entities:
     position:
       x: 10880
       y: -16512
-      z: 96
+      z: 88
+    layout_z: 96
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10441,7 +10456,8 @@ entities:
     position:
       x: 15712
       y: -15328
-      z: 118
+      z: 84
+    layout_z: 118
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10456,7 +10472,8 @@ entities:
     position:
       x: 17984
       y: -16080
-      z: 124
+      z: 101
+    layout_z: 124
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10471,7 +10488,8 @@ entities:
     position:
       x: 16624
       y: -17776
-      z: 128
+      z: 120
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10501,7 +10519,8 @@ entities:
     position:
       x: 2592
       y: -12592
-      z: 128
+      z: 109
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10516,7 +10535,8 @@ entities:
     position:
       x: -19280
       y: -8208
-      z: 128
+      z: 118
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10531,7 +10551,8 @@ entities:
     position:
       x: -16608
       y: -8560
-      z: 229
+      z: 179
+    layout_z: 229
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10546,7 +10567,8 @@ entities:
     position:
       x: -17760
       y: -11936
-      z: 116
+      z: 138
+    layout_z: 116
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10561,7 +10583,8 @@ entities:
     position:
       x: 10320
       y: 7472
-      z: 128
+      z: 93
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10576,7 +10599,8 @@ entities:
     position:
       x: 10944
       y: 10000
-      z: 144
+      z: 152
+    layout_z: 144
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10591,7 +10615,8 @@ entities:
     position:
       x: 10832
       y: 8768
-      z: 106
+      z: 116
+    layout_z: 106
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10621,7 +10646,8 @@ entities:
     position:
       x: 14144
       y: 9936
-      z: 297
+      z: 318
+    layout_z: 297
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10636,7 +10662,8 @@ entities:
     position:
       x: 12576
       y: 6592
-      z: 640
+      z: 622
+    layout_z: 640
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10651,7 +10678,8 @@ entities:
     position:
       x: 9520
       y: 12032
-      z: 128
+      z: 131
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10666,7 +10694,8 @@ entities:
     position:
       x: 3792
       y: 13504
-      z: 121
+      z: 132
+    layout_z: 121
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10681,7 +10710,8 @@ entities:
     position:
       x: 6880
       y: 17088
-      z: 256
+      z: 288
+    layout_z: 256
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10696,7 +10726,8 @@ entities:
     position:
       x: 6320
       y: 13472
-      z: 148
+      z: 170
+    layout_z: 148
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10711,7 +10742,8 @@ entities:
     position:
       x: 8544
       y: 16816
-      z: 347
+      z: 342
+    layout_z: 347
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10726,7 +10758,8 @@ entities:
     position:
       x: 12704
       y: 14928
-      z: 123
+      z: 187
+    layout_z: 123
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10756,7 +10789,8 @@ entities:
     position:
       x: 11040
       y: 13728
-      z: 224
+      z: 242
+    layout_z: 224
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10771,7 +10805,8 @@ entities:
     position:
       x: 4304
       y: 15504
-      z: 433
+      z: 472
+    layout_z: 433
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10786,7 +10821,8 @@ entities:
     position:
       x: 14256
       y: 12432
-      z: 165
+      z: 211
+    layout_z: 165
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10801,7 +10837,8 @@ entities:
     position:
       x: 15632
       y: 9648
-      z: 128
+      z: 200
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10816,7 +10853,8 @@ entities:
     position:
       x: 14528
       y: 6400
-      z: 640
+      z: 624
+    layout_z: 640
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10831,7 +10869,8 @@ entities:
     position:
       x: 11024
       y: 6032
-      z: 106
+      z: 62
+    layout_z: 106
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10861,7 +10900,8 @@ entities:
     position:
       x: 6272
       y: 19968
-      z: 128
+      z: 96
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10876,7 +10916,8 @@ entities:
     position:
       x: 9824
       y: 20368
-      z: 128
+      z: 136
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10906,7 +10947,8 @@ entities:
     position:
       x: -576
       y: 15584
-      z: 138
+      z: 170
+    layout_z: 138
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10921,7 +10963,8 @@ entities:
     position:
       x: 688
       y: 17888
-      z: 271
+      z: 335
+    layout_z: 271
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10936,7 +10979,8 @@ entities:
     position:
       x: -1936
       y: 19136
-      z: 116
+      z: 91
+    layout_z: 116
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10951,7 +10995,8 @@ entities:
     position:
       x: 11488
       y: 17792
-      z: 230
+      z: 210
+    layout_z: 230
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10966,7 +11011,8 @@ entities:
     position:
       x: 3616
       y: 17760
-      z: 488
+      z: 466
+    layout_z: 488
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10981,7 +11027,8 @@ entities:
     position:
       x: 4288
       y: 20016
-      z: 140
+      z: 142
+    layout_z: 140
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -10996,7 +11043,8 @@ entities:
     position:
       x: -18208
       y: -6832
-      z: 128
+      z: 107
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11011,7 +11059,8 @@ entities:
     position:
       x: -17872
       y: -9888
-      z: 278
+      z: 246
+    layout_z: 278
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11026,7 +11075,8 @@ entities:
     position:
       x: -6960
       y: -13440
-      z: 128
+      z: 120
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11041,7 +11091,8 @@ entities:
     position:
       x: 1888
       y: -11840
-      z: 128
+      z: 114
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11056,7 +11107,8 @@ entities:
     position:
       x: 3408
       y: -10224
-      z: 127
+      z: 95
+    layout_z: 127
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11071,7 +11123,8 @@ entities:
     position:
       x: 18272
       y: -17888
-      z: 128
+      z: 106
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11086,7 +11139,8 @@ entities:
     position:
       x: -1360
       y: 17184
-      z: 303
+      z: 221
+    layout_z: 303
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11101,7 +11155,8 @@ entities:
     position:
       x: 1840
       y: 16160
-      z: 640
+      z: 582
+    layout_z: 640
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11116,7 +11171,8 @@ entities:
     position:
       x: 13888
       y: 9360
-      z: 604
+      z: 586
+    layout_z: 604
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11131,7 +11187,8 @@ entities:
     position:
       x: 13264
       y: 9392
-      z: 587
+      z: 579
+    layout_z: 587
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11221,7 +11278,8 @@ entities:
     position:
       x: 8816
       y: 9488
-      z: 72
+      z: 38
+    layout_z: 72
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11296,7 +11354,8 @@ entities:
     position:
       x: -992
       y: -7888
-      z: 30
+      z: 0
+    layout_z: 30
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11416,7 +11475,8 @@ entities:
     position:
       x: -17568
       y: -9008
-      z: 288
+      z: 256
+    layout_z: 288
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11566,7 +11626,8 @@ entities:
     position:
       x: -1312
       y: 18208
-      z: 256
+      z: 188
+    layout_z: 256
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11581,7 +11642,8 @@ entities:
     position:
       x: -736
       y: 18208
-      z: 252
+      z: 220
+    layout_z: 252
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11626,7 +11688,8 @@ entities:
     position:
       x: 4912
       y: 16088
-      z: 448
+      z: 442
+    layout_z: 448
     facing: 0
     event_id_primary: 0
     event_id_secondary: 226
@@ -11671,7 +11734,8 @@ entities:
     position:
       x: 8816
       y: -14688
-      z: 96
+      z: 86
+    layout_z: 96
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11716,7 +11780,8 @@ entities:
     position:
       x: -15872
       y: -20032
-      z: 124
+      z: 88
+    layout_z: 124
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11731,7 +11796,8 @@ entities:
     position:
       x: -13712
       y: -18032
-      z: 121
+      z: 82
+    layout_z: 121
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11746,7 +11812,8 @@ entities:
     position:
       x: -18304
       y: -18736
-      z: 128
+      z: 61
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11761,7 +11828,8 @@ entities:
     position:
       x: 16288
       y: 11760
-      z: 128
+      z: 102
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11776,7 +11844,8 @@ entities:
     position:
       x: 14368
       y: 16080
-      z: 113
+      z: 79
+    layout_z: 113
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11791,7 +11860,8 @@ entities:
     position:
       x: 12832
       y: 19200
-      z: 110
+      z: 76
+    layout_z: 110
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11806,7 +11876,8 @@ entities:
     position:
       x: -672
       y: 20240
-      z: 111
+      z: 62
+    layout_z: 111
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11821,7 +11892,8 @@ entities:
     position:
       x: -272
       y: 14272
-      z: 124
+      z: 88
+    layout_z: 124
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11836,7 +11908,8 @@ entities:
     position:
       x: 2368
       y: 19088
-      z: 226
+      z: 270
+    layout_z: 226
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11851,7 +11924,8 @@ entities:
     position:
       x: -1232
       y: 17648
-      z: 320
+      z: 228
+    layout_z: 320
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11866,7 +11940,8 @@ entities:
     position:
       x: 10352
       y: 20112
-      z: 128
+      z: 142
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12346,7 +12421,8 @@ entities:
     position:
       x: 14288
       y: 14448
-      z: 153
+      z: 156
+    layout_z: 153
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12361,7 +12437,8 @@ entities:
     position:
       x: 15712
       y: 13152
-      z: 128
+      z: 106
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12376,7 +12453,8 @@ entities:
     position:
       x: 7952
       y: 13712
-      z: 185
+      z: 210
+    layout_z: 185
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12391,7 +12469,8 @@ entities:
     position:
       x: 6672
       y: 18832
-      z: 167
+      z: 200
+    layout_z: 167
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12406,7 +12485,8 @@ entities:
     position:
       x: 688
       y: 18944
-      z: 160
+      z: 224
+    layout_z: 160
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12421,7 +12501,8 @@ entities:
     position:
       x: 5376
       y: 14736
-      z: 331
+      z: 322
+    layout_z: 331
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12436,7 +12517,8 @@ entities:
     position:
       x: 5360
       y: 18192
-      z: 305
+      z: 303
+    layout_z: 305
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12451,7 +12533,8 @@ entities:
     position:
       x: 3936
       y: 18976
-      z: 314
+      z: 284
+    layout_z: 314
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12466,7 +12549,8 @@ entities:
     position:
       x: 8416
       y: 18528
-      z: 256
+      z: 288
+    layout_z: 256
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12481,7 +12565,8 @@ entities:
     position:
       x: 7856
       y: 20320
-      z: 128
+      z: 127
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12496,7 +12581,8 @@ entities:
     position:
       x: 10528
       y: 18656
-      z: 182
+      z: 224
+    layout_z: 182
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12511,7 +12597,8 @@ entities:
     position:
       x: 9648
       y: 16672
-      z: 385
+      z: 352
+    layout_z: 385
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12526,7 +12613,8 @@ entities:
     position:
       x: 8816
       y: 15200
-      z: 320
+      z: 310
+    layout_z: 320
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12541,7 +12629,8 @@ entities:
     position:
       x: 6096
       y: 15824
-      z: 419
+      z: 355
+    layout_z: 419
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12556,7 +12645,8 @@ entities:
     position:
       x: 3136
       y: 15696
-      z: 640
+      z: 629
+    layout_z: 640
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12571,7 +12661,8 @@ entities:
     position:
       x: 2128
       y: 17136
-      z: 514
+      z: 546
+    layout_z: 514
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12586,7 +12677,8 @@ entities:
     position:
       x: 256
       y: 16720
-      z: 347
+      z: 341
+    layout_z: 347
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12601,7 +12693,8 @@ entities:
     position:
       x: 17568
       y: -18448
-      z: 127
+      z: 95
+    layout_z: 127
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12616,7 +12709,8 @@ entities:
     position:
       x: 15632
       y: -17440
-      z: 111
+      z: 64
+    layout_z: 111
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12646,7 +12740,8 @@ entities:
     position:
       x: 2816
       y: -14224
-      z: 112
+      z: 80
+    layout_z: 112
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12661,7 +12756,8 @@ entities:
     position:
       x: 2944
       y: -11760
-      z: 128
+      z: 104
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12676,7 +12772,8 @@ entities:
     position:
       x: -17424
       y: -7824
-      z: 233
+      z: 179
+    layout_z: 233
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12706,7 +12803,8 @@ entities:
     position:
       x: -13600
       y: -16976
-      z: 114
+      z: 68
+    layout_z: 114
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12721,7 +12819,8 @@ entities:
     position:
       x: -16704
       y: -9344
-      z: 244
+      z: 192
+    layout_z: 244
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12736,7 +12835,8 @@ entities:
     position:
       x: -19328
       y: -9632
-      z: 128
+      z: 94
+    layout_z: 128
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12751,7 +12851,8 @@ entities:
     position:
       x: -18592
       y: -10976
-      z: 118
+      z: 94
+    layout_z: 118
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12766,7 +12867,8 @@ entities:
     position:
       x: -17088
       y: -13232
-      z: 244
+      z: 220
+    layout_z: 244
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12889,7 +12991,8 @@ spawns:
     position:
       x: 10752
       y: 17296
-      z: 0
+      z: -25
+    layout_z: 0
     radius: 0
     type_id: 3
     index: 2
@@ -12979,7 +13082,8 @@ spawns:
     position:
       x: 9504
       y: 19744
-      z: 0
+      z: -6
+    layout_z: 0
     radius: 0
     type_id: 3
     index: 2
@@ -13019,7 +13123,8 @@ spawns:
     position:
       x: -5184
       y: -12800
-      z: 0
+      z: -32
+    layout_z: 0
     radius: 0
     type_id: 3
     index: 2
@@ -13159,7 +13264,8 @@ spawns:
     position:
       x: 11136
       y: 20096
-      z: 0
+      z: -32
+    layout_z: 0
     radius: 0
     type_id: 3
     index: 2
@@ -13199,7 +13305,8 @@ spawns:
     position:
       x: 10128
       y: 20768
-      z: 0
+      z: -43
+    layout_z: 0
     radius: 0
     type_id: 3
     index: 2
@@ -13289,7 +13396,8 @@ spawns:
     position:
       x: 2048
       y: 18384
-      z: 0
+      z: 64
+    layout_z: 0
     radius: 0
     type_id: 3
     index: 2

@@ -330,6 +330,7 @@ add_library(openyamm_game STATIC
     indoor/IndoorBakeSceneExport.cpp
     render/IndoorStaticLighting.cpp
     outdoor/OutdoorNavigationData.cpp
+    outdoor/OutdoorOldGround.cpp
     outdoor/OutdoorRenderData.cpp
     outdoor/OutdoorMechanismRuntime.cpp
     outdoor/OutdoorPresentationController.cpp
