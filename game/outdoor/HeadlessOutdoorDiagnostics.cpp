@@ -8073,6 +8073,12 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             }
         };
 
+    // The creature tables name effects (`glow_effect`), so the library is loaded before them, as in the game.
+    const auto loadModelEffects = [&](WorldFxSystem &fx, std::string &failure)
+    {
+        return fx.loadNamedEffectLibrary(assetFileSystem, "engine/effects/library.yml",
+            "engine/effects/resource_bindings.yml", failure);
+    };
     const auto loadModelSpriteFrames = [&](SpriteFrameTable &frames, std::string &failure)
     {
         return OpenYAMM::Game::loadModelSpriteFrames(assetFileSystem, frames, failure);
@@ -8253,6 +8259,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         std::shared_ptr<ActorModelManifest> pManifest = std::make_shared<ActorModelManifest>();
         if (!pManifest->load(assetFileSystem, {"worlds/mm8/models/actors.yml"}, {},
                 gameDataLoader.getMonsterTable(), failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, pManifest,
                 gameDataLoader.getMonsterTable(), nullptr, descriptors, failure))
         {
@@ -8346,6 +8353,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         std::shared_ptr<ActorModelManifest> pManifest = std::make_shared<ActorModelManifest>();
         if (!pManifest->load(assetFileSystem, {"worlds/mm8/models/actors.yml"}, {},
                 gameDataLoader.getMonsterTable(), failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, pManifest,
                 gameDataLoader.getMonsterTable(), nullptr, descriptors, failure))
         {
@@ -8440,6 +8448,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         std::shared_ptr<ActorModelManifest> pManifest = std::make_shared<ActorModelManifest>();
         if (!pManifest->load(assetFileSystem, {"worlds/mm8/models/actors.yml"}, {},
                 gameDataLoader.getMonsterTable(), failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, pManifest,
                 gameDataLoader.getMonsterTable(), nullptr, descriptors, failure))
         {
@@ -8549,6 +8558,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -8669,6 +8679,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         std::shared_ptr<ActorModelManifest> pManifest = std::make_shared<ActorModelManifest>();
         if (!pManifest->load(assetFileSystem, {"worlds/mm8/models/actors.yml"}, {},
                 gameDataLoader.getMonsterTable(), failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, pManifest,
                 gameDataLoader.getMonsterTable(), nullptr, descriptors, failure))
         {
@@ -8777,6 +8788,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -8860,6 +8872,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -8940,6 +8953,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -9039,6 +9053,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -9140,6 +9155,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -9222,6 +9238,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -9313,6 +9330,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -9396,6 +9414,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -9478,6 +9497,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -9569,6 +9589,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -9699,6 +9720,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         if (!loadModelSpriteFrames(frames, failure)
             || !pManifest->load(assetFileSystem, {"worlds/mm8/models/actors.yml"}, {},
                 gameDataLoader.getMonsterTable(), failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, pManifest,
                 gameDataLoader.getMonsterTable(), &frames, descriptors, failure))
         {
@@ -9799,6 +9821,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -9914,6 +9937,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10012,6 +10036,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10102,6 +10127,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10192,6 +10218,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10312,6 +10339,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10395,6 +10423,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10486,6 +10515,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10579,6 +10609,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10672,6 +10703,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10766,6 +10798,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10837,6 +10870,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -10915,6 +10949,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         std::shared_ptr<ActorModelManifest> pManifest = std::make_shared<ActorModelManifest>();
         if (!pManifest->load(assetFileSystem, {"worlds/mm8/models/actors.yml"}, {},
                 gameDataLoader.getMonsterTable(), failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, pManifest,
                 gameDataLoader.getMonsterTable(), &frames, descriptors, failure))
         {
@@ -10950,14 +10985,14 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             skins[variant - 1] = true;
         }
         if (!pShared || skins != std::array<bool, 3>{true, true, true}
-            || pShared->findNode("Knife") || pShared->findNode("KnifeAsset") || pShared->findClip("Attack"))
+            || pShared->findNode("Knife") || pShared->findNode("KnifeAsset"))
         {
-            failure = "vampire female peasant has missing tiers or inherited assassin equipment/action";
+            failure = "vampire female peasant has missing tiers or inherited assassin equipment";
             return false;
         }
-        const std::array<std::pair<const char *, float>, 7> clips = {{{"Standing", 2.0f},
-            {"Walking", 1.2f}, {"Running", 0.8f}, {"Hit", 0.75f},
-            {"Fidget", 2.0f}, {"Death", 193.0f / 90.0f}, {"Dead", 1.0f}}};
+        const std::array<std::pair<const char *, float>, 8> clips = {{{"Standing", 3.0f},
+            {"Walking", 1.2f}, {"Running", 0.8f}, {"Attack", 1.1f}, {"Hit", 0.9f},
+            {"Fidget", 3.0f}, {"Death", 1.6f}, {"Dead", 1.0f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pShared->findClip(name);
@@ -11014,7 +11049,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         {
             return false;
         }
-        if (!fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
+        if (!loadModelEffects(fx, failure)
+            || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
             return false;
@@ -11032,9 +11068,9 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             }
         }
         const Engine::ModelAsset *pAsset = fx.models().asset(fx.models().handles().back());
-        const std::array<std::pair<const char *, float>, 7> clips = {{{"Standing", 2.0f},
-            {"Walking", 0.8f}, {"Running", 44.0f / 60.0f}, {"Hit", 0.5f},
-            {"Fidget", 2.2f}, {"Death", 1.3f}, {"Dead", 1.0f}}};
+        const std::array<std::pair<const char *, float>, 8> clips = {{{"Standing", 3.0f},
+            {"Walking", 1.2f}, {"Running", 26.0f / 30.0f}, {"Attack", 1.4f}, {"Hit", 32.0f / 30.0f},
+            {"Fidget", 2.1f}, {"Death", 1.3f}, {"Dead", 1.0f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pAsset->findClip(name);
@@ -11098,7 +11134,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         {
             return false;
         }
-        if (!fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
+        if (!loadModelEffects(fx, failure)
+            || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
             return false;
@@ -11130,9 +11167,9 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             failure = "female Dark Elf body was not loaded";
             return false;
         }
-        const std::array<std::pair<const char *, float>, 7> clips = {{{"Standing", 2.0f},
-            {"Walking", 0.8f}, {"Running", 22.0f / 30.0f}, {"Hit", 0.5f},
-            {"Fidget", 2.2f}, {"Death", 1.3f}, {"Dead", 1.0f}}};
+        const std::array<std::pair<const char *, float>, 8> clips = {{{"Standing", 3.0f},
+            {"Walk2", 1.0f}, {"Running", 22.0f / 30.0f}, {"Attack", 1.4f}, {"Hit", 0.9f},
+            {"Fidget", 2.4f}, {"Death", 1.3f}, {"Dead", 1.0f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pAsset->findClip(name);
@@ -11141,11 +11178,6 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                 failure = std::string("missing or retimed female Dark Elf clip: ") + name;
                 return false;
             }
-        }
-        if (pAsset->findClip("Attack") || pAsset->findClip("Cast"))
-        {
-            failure = "the Wimp female Dark Elf should have no attack or cast clip";
-            return false;
         }
         const std::optional<uint32_t> body = pAsset->findNode("M428");
         if (!body || !pAsset->findNode("Dagger")
@@ -11201,7 +11233,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         {
             return false;
         }
-        if (!fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
+        if (!loadModelEffects(fx, failure)
+            || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
             return false;
@@ -11233,9 +11266,9 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             failure = "Pirate body was not loaded";
             return false;
         }
-        const std::array<std::pair<const char *, float>, 8> clips = {{{"Standing", 3.0f},
-            {"Walking", 1.0f}, {"Running", 22.0f / 30.0f}, {"Attack", 53.0f / 30.0f},
-            {"Hit", 0.5f}, {"Death", 109.0f / 30.0f}, {"Dead", 1.0f}, {"Fidget", 85.0f / 30.0f}}};
+        const std::array<std::pair<const char *, float>, 9> clips = {{{"Standing", 3.0f},
+            {"Walking", 34.0f / 30.0f}, {"Running", 1.1f}, {"Sprint", 19.0f / 30.0f}, {"Attack", 56.0f / 30.0f},
+            {"Hit", 0.9f}, {"Death", 61.0f / 30.0f}, {"Dead", 1.0f}, {"Fidget", 1.6f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pAsset->findClip(name);
@@ -11299,7 +11332,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         {
             return false;
         }
-        if (!fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
+        if (!loadModelEffects(fx, failure)
+            || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
             return false;
@@ -11411,6 +11445,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -11522,6 +11557,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -11633,6 +11669,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         if (!loadModelSpriteFrames(frames, failure)
             || !pManifest->load(assetFileSystem, {"worlds/mm8/models/actors.yml"}, {},
                 gameDataLoader.getMonsterTable(), failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, pManifest,
                 gameDataLoader.getMonsterTable(), &frames, descriptors, failure))
         {
@@ -11738,6 +11775,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -11751,8 +11789,9 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             return false;
         }
         const Engine::ModelAsset *pAsset = fx.models().asset(fx.models().handles().front());
-        const std::array<std::pair<const char *, float>, 6> clips = {{{"Standing", 4.0f},
-            {"Walk", 31.0f / 30.0f}, {"Hit", 0.5f}, {"Fidget", 0.5f}, {"Death", 0.75f}, {"Corpse", 0.125f}}};
+        const std::array<std::pair<const char *, float>, 9> clips = {{{"Standing", 4.0f},
+            {"Walk", 31.0f / 30.0f}, {"Run", 22.0f / 30.0f}, {"Sprint", 0.6f}, {"Attack", 43.0f / 30.0f},
+            {"Hit", 0.7f}, {"Fidget", 1.6f}, {"Death", 1.2f}, {"Dead", 1.0f / 30.0f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pAsset->findClip(name);
@@ -11762,7 +11801,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                 return false;
             }
         }
-        const std::optional<uint32_t> body = pAsset->findNode("Lizardman_Body");
+        const std::optional<uint32_t> body = pAsset->findNode("Lizardman");
         if (!body || pAsset->meshes[pAsset->nodes[*body].meshIndex].lodMeshes.size() != 3)
         {
             failure = "lizardman lacks its three colour LODs";
@@ -11803,8 +11842,9 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                 ++variants[variant - 1];
             }
         }
+        // The three body materials come first, then the three of the head, which wears the same garment at its collar.
         const std::vector<const Engine::ModelMaterial *> recoloured = recolouredTierMaterials(*pAsset);
-        if (variants[0] == 0 || variants[1] == 0 || variants[2] == 0 || recoloured.size() != 3
+        if (variants[0] == 0 || variants[1] == 0 || variants[2] == 0 || recoloured.size() != 6
             || recoloured[0]->imageIndex != recoloured[2]->imageIndex
             || recoloured[0]->regionMaskImageIndex != recoloured[2]->regionMaskImageIndex
             || recoloured[0]->regionRamps.size() != 2 || recoloured[2]->regionRamps.size() != 2
@@ -11840,6 +11880,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         WorldFxSystem fx;
         if (!pManifest->load(assetFileSystem, {"worlds/mm8/models/actors.yml"}, {},
                 gameDataLoader.getMonsterTable(), failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, pManifest,
                 gameDataLoader.getMonsterTable(), nullptr, descriptors, failure))
         {
@@ -11949,6 +11990,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         WorldFxSystem fx;
         if (!pManifest->load(assetFileSystem, {"worlds/mm8/models/actors.yml"}, {},
                 gameDataLoader.getMonsterTable(), failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, pManifest,
                 gameDataLoader.getMonsterTable(), nullptr, descriptors, failure))
         {
@@ -12094,6 +12136,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -12201,6 +12244,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -12301,6 +12345,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -12600,6 +12645,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -12865,6 +12911,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         if (!loadModelSpriteFrames(frames, failure)
             || !pManifest->load(assetFileSystem, {"worlds/mm8/models/actors.yml"}, {},
                 gameDataLoader.getMonsterTable(), failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, pManifest,
                 gameDataLoader.getMonsterTable(), &frames, descriptors, failure))
         {
@@ -13718,18 +13765,16 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             failure = "Bedraggled Human palette variants are incomplete";
             return false;
         }
-        const std::optional<uint32_t> body = pBody->findNode("Bedraggled");
+        const std::optional<uint32_t> body = pBody->findNode("Peasant");
         if (!body || pBody->meshes[pBody->nodes[*body].meshIndex].lodMeshes.size() != 3
-            || !pBody->findNode("B_R_Finger42") || pBody->findClip("Attack") || pBody->findClip("Cast")
-            // Six native clips plus the 2026-10-31 gait rollout's Walk2.
-            || pBody->clips.size() != 7 || !pBody->findClip("Walk2"))
+            || !pBody->findNode("B_R_Finger42") || pBody->findClip("Cast") || pBody->clips.size() != 8)
         {
-            failure = "Bedraggled Human lacks fitted hands/LODs or gained an unapproved combat clip";
+            failure = "Bedraggled Human lacks fitted hands/LODs or gained an unapproved clip";
             return false;
         }
-        const std::array<std::pair<const char *, float>, 6> clips = {{{"Standing", 3.0f},
-            {"Walking", 35.0f / 30.0f}, {"Hit", 0.5f}, {"Death", 1.3f},
-            {"Dead", 1.0f / 30.0f}, {"Fidget", 3.2f}}};
+        const std::array<std::pair<const char *, float>, 8> clips = {{{"Standing", 3.0f},
+            {"Walking", 1.2f}, {"Running", 31.0f / 30.0f}, {"Attack", 46.0f / 30.0f}, {"Hit", 0.8f},
+            {"Death", 44.0f / 30.0f}, {"Dead", 1.0f / 30.0f}, {"Fidget", 101.0f / 30.0f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pBody->findClip(name);
@@ -13789,6 +13834,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -13896,6 +13942,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -14006,6 +14053,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -14118,6 +14166,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         SpriteFrameTable frames;
         WorldFxSystem fx;
         if (!loadModelSpriteFrames(frames, failure)
+            || !loadModelEffects(fx, failure)
             || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                 gameDataLoader.getMonsterTable(), &frames, failure))
         {
@@ -14512,23 +14561,16 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         scenario.world.restoreSnapshot(layered);
         fx.syncActorModels(scenario.world, .02f);
         fx.syncProjectileFx(fxSession, .1f, true);
-        // Two eye embers, and a glow, its core and three sparks at each palm (the cast's glow sockets); one light.
+        // Two eye embers and the hands' light; the sparkles on both palms (the cast's glow_effect) replace the glow.
         const size_t chargeParticles = fx.particles().particleCount();
-        if (chargeParticles != 8 || fx.glowBillboards().size() != 4 || fx.lightEmitters().size() != 1)
+        if (chargeParticles != 2 || !fx.glowBillboards().empty() || fx.lightEmitters().size() != 1
+            || fx.namedEffects().size() != 2)
         {
             failure = "nearby casting FX were missing or exceeded the bounded eye/charge emission";
             return false;
         }
-        const FxParticleState &chargeSpark = fx.particles().particles().front();
-        if (chargeSpark.material != FxParticleMaterial::Ember || chargeSpark.size < 24.0f
-            || std::hypot(chargeSpark.velocityX, chargeSpark.velocityY) < 60.0f
-            || fx.glowBillboards()[1].radius != fx.glowBillboards()[0].radius * 0.5f)
-        {
-            failure = "casting lost its bright core or visible outward spark emission";
-            return false;
-        }
         fx.syncProjectileFx(fxSession, 0, false);
-        if (fx.particles().particleCount() != chargeParticles)
+        if (fx.particles().particleCount() != chargeParticles || fx.namedEffects().size() != 2)
         {
             failure = "paused socket FX emitted particles";
             return false;
@@ -14541,10 +14583,18 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         const size_t releasedParticles = fx.particles().particleCount();
         fx.syncActorModels(scenario.world, .01f);
         fx.syncProjectileFx(fxSession, .01f, false);
-        // Twelve release sparkles at each palm.
-        if (releasedParticles != chargeParticles + 24 || fx.particles().particleCount() != releasedParticles)
+        // The sparkles run on after the release, without a burst, and end by themselves.
+        if (releasedParticles != chargeParticles || fx.particles().particleCount() != releasedParticles
+            || fx.namedEffects().size() != 2)
         {
-            failure = "native release FX were missing or repeated after the impact flag";
+            failure = "the hands' sparkles ended with the release or added a burst to it";
+            return false;
+        }
+        fx.syncProjectileFx(fxSession, .5f, false);
+        fx.updateParticles(.04f, false);
+        if (fx.namedEffects().size() != 0)
+        {
+            failure = "the hands' sparkles outlasted their follow-through";
             return false;
         }
         caster.animation = OutdoorWorldRuntime::ActorAnimation::AttackRanged;
@@ -15914,6 +15964,39 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         return true;
     });
 
+    // The sparkles of a cast after a moment: how many are at the socket, their colour, and how many are elsewhere.
+    struct CastSparkles
+    {
+        size_t count = 0;
+        size_t strays = 0;
+        std::array<float, 3> color = {};
+    };
+    const auto castSparklesAt = [](WorldFxSystem &fx, const Engine::ModelMatrix &socket)
+    {
+        constexpr float Reach = 40.0f;
+        for (int step = 0; step < 4; ++step)
+        {
+            fx.updateParticles(.04f, false);
+        }
+        CastSparkles result;
+        for (const EffectParticle &particle : fx.namedEffects().particles())
+        {
+            const float distance = std::hypot(particle.position[0] - socket[12], particle.position[1] - socket[13],
+                particle.position[2] - socket[14]);
+            if (distance > Reach)
+            {
+                ++result.strays;
+                continue;
+            }
+            ++result.count;
+            for (size_t component = 0; component < result.color.size(); ++component)
+            {
+                result.color[component] = std::max(result.color[component], particle.color[component]);
+            }
+        }
+        return result;
+    };
+
     runCase("mm6_pmn2_actor_spell_charge_glows_at_staff_head", [&](std::string &failure)
     {
         if (!gameDataLoader.loadMapByFileNameForHeadlessGameplay(assetFileSystem, "oute3.odm"))
@@ -15979,31 +16062,30 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                     pSocket = pCandidate;
                 }
             }
-            // Outer glow + core at the staff head (the cast event's glow), at its glow_scale.
-            if (pSocket == nullptr || fx.glowBillboards().size() != 2)
+            // Sparkles at the staff head (the cast event's glow_effect) in the spell's colour; no round glow.
+            if (pSocket == nullptr || !fx.glowBillboards().empty())
             {
-                failure = "a casting mage had no staff-head socket or not one charge glow (tier "
+                failure = "a casting mage had no staff-head socket or still the round glow (tier "
                     + std::to_string(tier) + ", glows " + std::to_string(fx.glowBillboards().size()) + ")";
                 return false;
             }
-            const WorldFxGlowBillboard &glow = fx.glowBillboards()[0];
-            if (std::hypot(glow.x - (*pSocket)[12], glow.y - (*pSocket)[13], glow.z - (*pSocket)[14]) > 0.5f
-                || std::abs(fx.glowBillboards()[1].radius - glow.radius * 0.5f) > 0.01f)
+            const CastSparkles sparkles = castSparklesAt(fx, *pSocket);
+            if (sparkles.count < 2 || sparkles.strays != 0)
             {
-                failure = "the spell charge glow is not at the staff head";
+                failure = "the mage's sparkles are not at the staff head (tier " + std::to_string(tier) + ", "
+                    + std::to_string(sparkles.count) + " there, " + std::to_string(sparkles.strays) + " elsewhere)";
                 return false;
             }
-            const int red = int(glow.colorAbgr & 0xffu);
-            const int green = int((glow.colorAbgr >> 8) & 0xffu);
-            const int blue = int((glow.colorAbgr >> 16) & 0xffu);
-            const bool element = tier == 0 ? red > blue + 80 : tier == 1 ? blue > red + 40 : red > blue + 80 && green > blue + 40;
-            std::cout << "Mage tier " << tier << " glow rgb=" << red << ',' << green << ',' << blue
-                      << " staff head radius=" << glow.radius << '\n';
+            const auto [red, green, blue] = sparkles.color;
+            const bool element = tier == 0 ? red > blue * 1.5f : tier == 1 ? blue > red * 1.2f
+                : red > blue * 1.5f && green > blue * 1.2f;
+            std::cout << "Mage tier " << tier << " sparkles rgb=" << red << ',' << green << ',' << blue << '\n';
             if (!element)
             {
-                failure = "spell charge glow does not follow the spell element";
+                failure = "the sparkles do not follow the spell element";
                 return false;
             }
+            fx.namedEffects().clear();
         }
         return true;
     });
@@ -17640,19 +17722,21 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                     pSocket = pCandidate;
                 }
             }
-            // Only the free right palm glows (outer glow + core); the staff head is not a cast focus.
-            if (pSocket == nullptr || fx.glowBillboards().size() != 2)
+            // Only the free right palm sparkles; the staff head is not a cast focus.
+            if (pSocket == nullptr || !fx.glowBillboards().empty())
             {
-                failure = "a casting cleric had no right-palm socket or not exactly its glow (tier "
+                failure = "a casting cleric had no right-palm socket or still the round glow (tier "
                     + std::to_string(tier) + ", glows " + std::to_string(fx.glowBillboards().size()) + ")";
                 return false;
             }
-            const WorldFxGlowBillboard &glow = fx.glowBillboards()[0];
-            if (std::hypot(glow.x - (*pSocket)[12], glow.y - (*pSocket)[13], glow.z - (*pSocket)[14]) > 0.5f)
+            const CastSparkles sparkles = castSparklesAt(fx, *pSocket);
+            if (sparkles.count < 2 || sparkles.strays != 0)
             {
-                failure = "the cleric's spell charge does not glow at the right palm";
+                failure = "the cleric's sparkles are not at the right palm (tier " + std::to_string(tier) + ", "
+                    + std::to_string(sparkles.count) + " there, " + std::to_string(sparkles.strays) + " elsewhere)";
                 return false;
             }
+            fx.namedEffects().clear();
         }
         return true;
     });

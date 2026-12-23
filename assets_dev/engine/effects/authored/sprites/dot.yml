@@ -1,0 +1,7 @@
+schema: openyamm.effectSprite.v2
+id: openyamm:effect-sprite/dot
+framesPerSecond: 1
+logicalWidth: 32
+logicalHeight: 32
+frames:
+- openyamm:texture/fx/dot_00

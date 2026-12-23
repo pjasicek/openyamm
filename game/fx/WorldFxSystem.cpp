@@ -157,6 +157,10 @@ constexpr float MaxParticleUpdateAccumulationSeconds = 0.25f;
 constexpr float DefaultProjectileTrailCooldownSeconds = 1.0f / 30.0f;
 constexpr float HangingProjectileTrailCooldownSeconds = 2.0f / 128.0f;
 constexpr float SparksProjectileTrailCooldownSeconds = 0.10f;
+// Sparkles on a casting creature's hands (actors.yml `glow_effect`), timed as MM9's sorcerers' (0.133 s to 1.266 s of
+// a cast released at 0.833 s): the share of the wind-up before they start and the seconds they last after the release.
+constexpr float ActorChargeSparkleStart = 0.16f;
+constexpr float ActorChargeFollowSeconds = 0.433f;
 constexpr float ProjectileFxVisualSizeScale = 1.25f;
 constexpr float PartySpellFxRingRadius = 28.0f;
 constexpr float ImpactLightRadiusScale = 1.18f;
@@ -207,6 +211,19 @@ constexpr float PartyHitEdgeY = -0.45f;
 constexpr float PartyHitEdgeBlend = 0.5f;
 constexpr float PartyHitScale = 0.6f;
 constexpr float PartyHitEdgeScale = 0.45f;
+
+// A charge colour at full brightness and deeper saturation: additive dots of a pale colour wash out in daylight.
+std::array<float, 3> sparkleTint(uint32_t colorAbgr)
+{
+    std::array<float, 3> tint = {float(colorAbgr & 0xffu), float((colorAbgr >> 8) & 0xffu),
+        float((colorAbgr >> 16) & 0xffu)};
+    const float brightest = std::max(1.0f, *std::max_element(tint.begin(), tint.end()));
+    for (float &component : tint)
+    {
+        component = component / brightest * (component / brightest);
+    }
+    return tint;
+}
 
 // Where an impact on the party plays (see PartyHitReach) and at what scale. fromBody runs from the party's body to the
 // struck point, the hit's direction when the impact does not know the projectile's flight.
@@ -1295,6 +1312,7 @@ bool WorldFxSystem::buildActorModelBinding(const std::string &descriptor, std::s
                     // role may carry socket effects (effect, a list of effects); a map of effects per element is the
                     // ranged attack's.
                     if (name != "impact" && name != "glow" && name != "glow_scale" && name != "color"
+                        && name != "glow_effect"
                         && name != "effect" && (name != "effects" || (key.second.IsMap() && roleIndex != 1))
                         && (roleIndex == 0 || name != "release"))
                     {
@@ -1322,6 +1340,13 @@ bool WorldFxSystem::buildActorModelBinding(const std::string &descriptor, std::s
                 if (!std::isfinite(actionEvent.glowScale) || actionEvent.glowScale <= 0.0f)
                 {
                     throw std::runtime_error("invalid actor animation event glow_scale: " + descriptor + " " + role);
+                }
+                actionEvent.glowEffect = event.second["glow_effect"].as<std::string>("");
+                if (!actionEvent.glowEffect.empty()
+                    && (actionEvent.glowCount == 0 || m_namedEffectLibrary.find(actionEvent.glowEffect) == nullptr))
+                {
+                    throw std::runtime_error("actor glow_effect requires glow sockets and a known effect: "
+                        + descriptor + " " + role);
                 }
                 if (event.second["color"])
                 {
@@ -1723,6 +1748,11 @@ void WorldFxSystem::resolveActorCharge(ActorModelInstance &model) const
     model.chargeGlows = model.chargeEffect.empty() && (model.chargeRole == ActorCharge::Cast || event.colorAbgr != 0
         || (recipe != FxRecipes::ProjectileRecipe::None && recipe != FxRecipes::ProjectileRecipe::Arrow
             && recipe != FxRecipes::ProjectileRecipe::FireArrow && recipe != FxRecipes::ProjectileRecipe::Cannonball));
+    model.chargeSparkles = model.chargeGlows && !event.glowEffect.empty();
+    if (model.chargeSparkles)
+    {
+        model.chargeEffect = event.glowEffect;
+    }
     // The colour of the projectile's flight light when the enhanced style gives it one (a robot's plasma bolt, a
     // dragon's breath), else of its recipe.
     const ProjectileEffectBinding *pProjectile = projectileEffectBinding(recipe, model.monsterId, chargeObjectName);
@@ -2165,6 +2195,7 @@ void WorldFxSystem::syncActorModelRange(const IGameplayWorldRuntime &world, floa
             // The charge builds until the action releases: its end, or its sprite's contact frame (a scripted clip:
             // its impact marker).
             stopActorChargeFx(model, EffectStopMode::Drain);
+            model.chargeFollowSeconds = 0.0f;
             model.chargeDuration = scripted ? scriptedWindup
                 : std::max(0.1f, elapsed + state.actionSeconds - state.attackImpactLeadSeconds);
             model.chargeSpellId = casting ? state.castingSpellId : 0;
@@ -2176,6 +2207,7 @@ void WorldFxSystem::syncActorModelRange(const IGameplayWorldRuntime &world, floa
         const bool charged = chargeRole != ActorCharge::None || model.chargeRole != ActorCharge::None;
         const bool scriptedRelease = scripted && model.scripted && model.chargeRole != ActorCharge::None
             && chargeRole == ActorCharge::None;
+        const ActorCharge releasedRole = chargeRole != ActorCharge::None ? chargeRole : model.chargeRole;
         model.chargeRole = chargeRole;
         model.secondaryAttack = secondaryAttack;
         model.chargeProgress = chargeRole != ActorCharge::None
@@ -2183,12 +2215,18 @@ void WorldFxSystem::syncActorModelRange(const IGameplayWorldRuntime &world, floa
         if ((charged && !scripted && state.attackImpactTriggered && !model.previousImpact) || scriptedRelease)
         {
             model.pendingRelease = model.hasChargeOrigin && model.chargeOriginAge < 0.15f;
+            if (model.pendingRelease && model.chargeSparkles)
+            {
+                model.chargeFollowSeconds = ActorChargeFollowSeconds;
+                model.chargeFollowRole = releasedRole;
+            }
         }
         if (state.animationState == ActorAiAnimationState::GotHit
             || state.animationState == ActorAiAnimationState::Dying || state.isInvisible)
         {
             model.pendingRelease = false;
             model.hasChargeOrigin = false;
+            model.chargeFollowSeconds = 0.0f;
         }
         uint32_t clip = scripted ? scriptClip : casting ? binding.castClip : binding.clips[animationIndex];
         const uint32_t stateClip = clip;
@@ -3700,9 +3738,11 @@ void WorldFxSystem::syncActorModelFx(const IGameplayWorldRuntime &world, float d
     {
         model.fxCooldown = std::max(0.0f, model.fxCooldown - deltaSeconds);
         model.chargeOriginAge += deltaSeconds;
+        model.chargeFollowSeconds = std::max(0.0f, model.chargeFollowSeconds - deltaSeconds);
         if (model.dying || model.previousState == uint8_t(ActorAiAnimationState::Dead)
             || model.pBinding == nullptr
-            || (model.pBinding->eyeColorAbgr == 0 && model.chargeRole == ActorCharge::None && !model.pendingRelease))
+            || (model.pBinding->eyeColorAbgr == 0 && model.chargeRole == ActorCharge::None && !model.pendingRelease
+                && model.chargeFollowSeconds <= 0.0f))
         {
             model.pendingRelease = false;
             model.hasChargeOrigin = false;
@@ -3739,8 +3779,10 @@ void WorldFxSystem::syncActorModelFx(const IGameplayWorldRuntime &world, float d
     }
     for (auto &[index, model] : m_actorModels)
     {
-        // A charge's named effects last until its release, while the actor stays among the nearest.
-        if (model.chargeRole == ActorCharge::None || model.previousImpact || std::none_of(candidates.begin(),
+        // A charge's named effects last until its release (sparkles a moment longer), while the actor stays among the
+        // nearest.
+        if (((model.chargeRole == ActorCharge::None || model.previousImpact) && model.chargeFollowSeconds <= 0.0f)
+            || std::none_of(candidates.begin(),
             candidates.begin() + count, [&](const Candidate &candidate) { return candidate.pModel == &model; }))
         {
             stopActorChargeFx(model, EffectStopMode::Drain);
@@ -3772,18 +3814,38 @@ void WorldFxSystem::syncActorModelFx(const IGameplayWorldRuntime &world, float d
                 model.hasChargeOrigin = true;
                 model.chargeOriginAge = 0.0f;
             }
-            for (size_t origin = 0; !model.chargeEffect.empty() && origin < model.chargeOriginCount; ++origin)
+            // The sparkles start a little into the wind-up, the hands already moving.
+            const bool effectStarted = !model.chargeSparkles || model.chargeProgress >= ActorChargeSparkleStart;
+            const float effectScale = model.fxScale * (model.chargeSparkles ? event.glowScale : 1.0f);
+            for (size_t origin = 0; !model.chargeEffect.empty() && effectStarted && origin < model.chargeOriginCount;
+                 ++origin)
             {
                 const std::array<float, 3> &point = model.chargeOrigins[origin];
                 if (deltaSeconds > 0.0f && !m_namedEffects.contains(model.chargeEffects[origin]))
                 {
                     EffectSpawnParams params;
                     params.position = point;
-                    params.scale = model.fxScale;
-                    params.seed = model.actorId;
+                    params.scale = effectScale;
+                    params.seed = model.actorId * 31u + uint32_t(origin);
+                    if (model.chargeSparkles)
+                    {
+                        params.tint = sparkleTint(model.chargeColor);
+                    }
                     model.chargeEffects[origin] = m_namedEffects.spawn(model.chargeEffect, params);
                 }
-                m_namedEffects.setTransform(model.chargeEffects[origin], point, {0, 0, 0, 1}, model.fxScale);
+                m_namedEffects.setTransform(model.chargeEffects[origin], point, {0, 0, 0, 1}, effectScale);
+            }
+        }
+        else if (model.chargeFollowSeconds > 0.0f)
+        {
+            const ActorModelBinding::ActionEvent &event = binding.actionEvents[size_t(model.chargeFollowRole) - 1];
+            for (size_t origin = 0; origin < event.glowCount; ++origin)
+            {
+                if (const std::optional<std::array<float, 3>> point = actorSocketPoint(model, event.glow[origin]))
+                {
+                    m_namedEffects.setTransform(model.chargeEffects[origin], *point, {0, 0, 0, 1},
+                        model.fxScale * event.glowScale);
+                }
             }
         }
         // The charge goes out with the release (an attack applied at its contact frame keeps its clip until it ends).
@@ -3802,9 +3864,12 @@ void WorldFxSystem::syncActorModelFx(const IGameplayWorldRuntime &world, float d
             for (size_t origin = 0; origin < model.chargeOriginCount; ++origin)
             {
                 const std::array<float, 3> &point = model.chargeOrigins[origin];
-                addGlowBillboard(point[0], point[1], point[2], radius,
-                    (model.chargeColor & 0x00ffffffu) | 0xa0000000u);
-                addGlowBillboard(point[0], point[1], point[2], radius * 0.5f, coreColor);
+                if (!model.chargeSparkles)
+                {
+                    addGlowBillboard(point[0], point[1], point[2], radius,
+                        (model.chargeColor & 0x00ffffffu) | 0xa0000000u);
+                    addGlowBillboard(point[0], point[1], point[2], radius * 0.5f, coreColor);
+                }
                 if (origin == 0)
                 {
                     addLightEmitter(point[0], point[1], point[2], 128.0f * charge * chargeFxScale, model.chargeColor,
@@ -3814,7 +3879,7 @@ void WorldFxSystem::syncActorModelFx(const IGameplayWorldRuntime &world, float d
         }
         if (deltaSeconds > 0.0f && model.pendingRelease && model.hasChargeOrigin)
         {
-            for (size_t origin = 0; origin < model.chargeOriginCount; ++origin)
+            for (size_t origin = 0; !model.chargeSparkles && origin < model.chargeOriginCount; ++origin)
             {
                 const std::array<float, 3> &point = model.chargeOrigins[origin];
                 FxRecipes::spawnBuffSparkles(m_particleSystem, model.actorId, point[0], point[1], point[2], 8.0f,
@@ -3849,7 +3914,7 @@ void WorldFxSystem::syncActorModelFx(const IGameplayWorldRuntime &world, float d
             ember.material = FxParticleMaterial::Ember;
             m_particleSystem.addParticle(ember);
         };
-        if (model.hasChargeOrigin && charge > 0.0f)
+        if (model.hasChargeOrigin && charge > 0.0f && !model.chargeSparkles)
         {
             for (size_t origin = 0; origin < model.chargeOriginCount; ++origin)
             {
@@ -5105,6 +5170,7 @@ void WorldFxSystem::syncProjectileFx(GameSession &session, float deltaSeconds, b
     updatePartyAuraEffects(session);
     emitPersistentImpactLights(refreshSpatialFx);
     cleanupSeenProjectileImpactIds(session);
+    m_namedEffects.followTransforms();
 }
 
 void WorldFxSystem::spawnSpellGeometry(const ReplicaWorldLook &look, const IGameplayWorldRuntime &world)

@@ -594,6 +594,10 @@ private:
             // Ranged attack only (`effects`, element -> named effect): drawn at the glow sockets instead of the glow
             // while the Attack1/Attack2 missile of that element winds up; empty for the plain glow.
             std::array<std::string, 2> effects;
+            // `glow_effect`: a neutral named effect drawn at the glow sockets in the charge's colour instead of the
+            // glow (sparkles on a caster's hands, as MM9's); it runs on for a moment after the release. Empty for the
+            // plain glow.
+            std::string glowEffect;
             std::vector<SocketEffect> socketEffects;
         };
         std::array<ActionEvent, 3> actionEvents;
@@ -728,6 +732,10 @@ private:
         // glow (empty for the glow; none at all for a physical missile such as an arrow).
         bool chargeResolved = false;
         bool chargeGlows = false;
+        // The charge draws its event's glowEffect: seconds it still runs after the release, and the released role.
+        bool chargeSparkles = false;
+        float chargeFollowSeconds = 0.0f;
+        ActorCharge chargeFollowRole = ActorCharge::None;
         uint32_t chargeColor = 0;
         std::string chargeEffect;
         std::array<EffectHandle, 4> chargeEffects;

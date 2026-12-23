@@ -50,9 +50,10 @@ actors:
       attack_ranged:
         impact: 0.5
         glow: [palm_right]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Fire: openyamm:fx/creature_fire_hand
-      cast: {impact: 0.87, glow: [palm_left, palm_right]}
+      cast: {impact: 0.87, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -114,9 +115,10 @@ actors:
       attack_ranged:
         impact: 0.5
         glow: [palm_right]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Fire: openyamm:fx/creature_fire_hand
-      cast: {impact: 0.87, glow: [palm_left, palm_right]}
+      cast: {impact: 0.87, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -178,9 +180,10 @@ actors:
       attack_ranged:
         impact: 0.5
         glow: [palm_right]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Fire: openyamm:fx/creature_fire_hand
-      cast: {impact: 0.87, glow: [palm_left, palm_right]}
+      cast: {impact: 0.87, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -303,8 +306,8 @@ actors:
     # bolts and spells leave the staff head.
     events:
       attack_melee: {impact: 0.8}
-      attack_ranged: {impact: 0.8, glow: [staff_head]}
-      cast: {impact: 0.767, glow: [staff_head], glow_scale: 0.6}
+      attack_ranged: {impact: 0.8, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.767, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -342,8 +345,8 @@ actors:
     # bolts and spells leave the staff head.
     events:
       attack_melee: {impact: 0.8}
-      attack_ranged: {impact: 0.8, glow: [staff_head]}
-      cast: {impact: 0.767, glow: [staff_head], glow_scale: 0.6}
+      attack_ranged: {impact: 0.8, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.767, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -381,8 +384,8 @@ actors:
     # bolts and spells leave the staff head.
     events:
       attack_melee: {impact: 0.8}
-      attack_ranged: {impact: 0.8, glow: [staff_head]}
-      cast: {impact: 0.767, glow: [staff_head], glow_scale: 0.6}
+      attack_ranged: {impact: 0.8, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.767, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -612,7 +615,7 @@ actors:
     # Bolt leaving the left palm 1.0 s into Cast; both play when the billboard's contact frame (4, 0.5 s) appears.
     events:
       attack_melee: {impact: 0.775}
-      cast: {impact: 1, glow: [palm_left]}
+      cast: {impact: 1, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -650,7 +653,7 @@ actors:
     # Bolt leaving the left palm 1.0 s into Cast; both play when the billboard's contact frame (4, 0.5 s) appears.
     events:
       attack_melee: {impact: 0.775}
-      cast: {impact: 1, glow: [palm_left]}
+      cast: {impact: 1, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -688,7 +691,7 @@ actors:
     # Bolt leaving the left palm 1.0 s into Cast; both play when the billboard's contact frame (4, 0.5 s) appears.
     events:
       attack_melee: {impact: 0.775}
-      cast: {impact: 1, glow: [palm_left]}
+      cast: {impact: 1, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -1190,9 +1193,10 @@ actors:
       attack_ranged:
         impact: 0.774
         glow: [palm_right]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Fire: openyamm:fx/creature_fire_hand
-      cast: {impact: 0.961, glow: [palm_left, palm_right]}
+      cast: {impact: 0.961, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Flight
     walking: Flight
@@ -1245,9 +1249,10 @@ actors:
       attack_ranged:
         impact: 0.774
         glow: [palm_right]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Fire: openyamm:fx/creature_fire_hand
-      cast: {impact: 0.961, glow: [palm_left, palm_right]}
+      cast: {impact: 0.961, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Flight
     walking: Flight
@@ -1300,9 +1305,10 @@ actors:
       attack_ranged:
         impact: 0.774
         glow: [palm_right]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Fire: openyamm:fx/creature_fire_hand
-      cast: {impact: 0.961, glow: [palm_left, palm_right]}
+      cast: {impact: 0.961, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Flight
     walking: Flight
@@ -1912,8 +1918,8 @@ actors:
     # spell glow.
     events:
       attack_melee: {impact: 0.87}
-      attack_ranged: {impact: 0.87, glow: [palm_left, palm_right], glow_scale: 2}
-      cast: {impact: 0.87, glow: [palm_left, palm_right], glow_scale: 2}
+      attack_ranged: {impact: 0.87, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 2.6}
+      cast: {impact: 0.87, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 2.6}
   clips:
     standing: Standing
     walking: WalkHeavy
@@ -1949,8 +1955,8 @@ actors:
     # spell glow.
     events:
       attack_melee: {impact: 0.87}
-      attack_ranged: {impact: 0.87, glow: [palm_left, palm_right], glow_scale: 2}
-      cast: {impact: 0.87, glow: [palm_left, palm_right], glow_scale: 2}
+      attack_ranged: {impact: 0.87, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 2.6}
+      cast: {impact: 0.87, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 2.6}
   clips:
     standing: Standing
     walking: WalkHeavy
@@ -1986,8 +1992,8 @@ actors:
     # spell glow.
     events:
       attack_melee: {impact: 0.87}
-      attack_ranged: {impact: 0.87, glow: [palm_left, palm_right], glow_scale: 2}
-      cast: {impact: 0.87, glow: [palm_left, palm_right], glow_scale: 2}
+      attack_ranged: {impact: 0.87, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 2.6}
+      cast: {impact: 0.87, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 2.6}
   clips:
     standing: Standing
     walking: WalkHeavy
@@ -2333,9 +2339,10 @@ actors:
       attack_ranged:
         impact: 0.5333
         glow: [staff_head]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Air: openyamm:fx/creature_air_staff
-      cast: {impact: 0.55, glow: [palm_right], release: palm_right, glow_scale: 0.6}
+      cast: {impact: 0.55, glow: [palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
   clips:
     standing: Standing
     walking: Walking
@@ -2375,9 +2382,10 @@ actors:
       attack_ranged:
         impact: 0.5333
         glow: [staff_head]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Air: openyamm:fx/creature_air_staff
-      cast: {impact: 0.55, glow: [palm_right], release: palm_right, glow_scale: 0.6}
+      cast: {impact: 0.55, glow: [palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
   clips:
     standing: Standing
     walking: Walking
@@ -2417,9 +2425,10 @@ actors:
       attack_ranged:
         impact: 0.5333
         glow: [staff_head]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Air: openyamm:fx/creature_air_staff
-      cast: {impact: 0.55, glow: [palm_right], release: palm_right, glow_scale: 0.6}
+      cast: {impact: 0.55, glow: [palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
   clips:
     standing: Standing
     walking: Walking
@@ -2463,7 +2472,7 @@ actors:
     # Attack: a 0.15 s ready pause, then the source slash at its own speed) lands when the game strikes.
     events:
       attack_melee: {impact: 0.87}
-      attack_ranged: {glow: [l_finger2, r_hand], release: r_hand}
+      attack_ranged: {glow: [l_finger2, r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
   clips:
     standing: Standing
     walking: Walking
@@ -2501,7 +2510,7 @@ actors:
     # Attack: a 0.15 s ready pause, then the source slash at its own speed) lands when the game strikes.
     events:
       attack_melee: {impact: 0.87}
-      attack_ranged: {glow: [l_finger2, r_hand], release: r_hand}
+      attack_ranged: {glow: [l_finger2, r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
   clips:
     standing: Standing
     walking: Walking
@@ -2539,7 +2548,7 @@ actors:
     # Attack: a 0.15 s ready pause, then the source slash at its own speed) lands when the game strikes.
     events:
       attack_melee: {impact: 0.87}
-      attack_ranged: {impact: 0.87, glow: [l_finger2, r_hand], release: r_hand}
+      attack_ranged: {impact: 0.87, glow: [l_finger2, r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
   clips:
     standing: Standing
     walking: Walking
@@ -2681,8 +2690,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 0.700}
-      attack_ranged: {impact: 0.700, glow: [palm_right, palm_left]}
-      cast: {impact: 0.833, glow: [palm_left, palm_right]}
+      attack_ranged: {impact: 0.700, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.833, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -2713,8 +2722,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 0.700}
-      attack_ranged: {impact: 0.700, glow: [palm_right, palm_left]}
-      cast: {impact: 0.833, glow: [palm_left, palm_right]}
+      attack_ranged: {impact: 0.700, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.833, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -2745,8 +2754,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 0.700}
-      attack_ranged: {impact: 0.700, glow: [palm_right, palm_left]}
-      cast: {impact: 0.833, glow: [palm_left, palm_right]}
+      attack_ranged: {impact: 0.700, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.833, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -2966,13 +2975,13 @@ actors:
 # sockets for ranged and Dispel Magic. Native stand 285 px x 0.7 = 199.5 units over the 1.786 m Standing height.
 - descriptor: BLich A
   model: worlds/mm6/models/mm6_lch.glb
-  scale: 111.6
+  scale: 105.42
   yaw_offset: -1.570796327
   animation:
     cast: Cast
-    run: Jog
-    stride_length: 1.588
-    run_stride_length: 2.5016
+    run: Running
+    stride_length: 1.7039
+    run_stride_length: 2.6303
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -2982,14 +2991,14 @@ actors:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
     events:
-      attack_melee: {impact: 0.765}
-      attack_ranged: {impact: 0.765, glow: [palm_right, palm_left]}
-      cast: {impact: 0.723, glow: [palm_left, palm_right], release: palm_left}
+      attack_melee: {impact: 0.633}
+      attack_ranged: {impact: 0.633, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+      cast: {impact: 0.633, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
   clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: Cast
     hit: Hit
     dying: Death
     dead: Dead
@@ -2998,13 +3007,13 @@ actors:
 
 - descriptor: BLich B
   model: worlds/mm6/models/mm6_lch.glb
-  scale: 111.6
+  scale: 105.42
   yaw_offset: -1.570796327
   animation:
     cast: Cast
-    run: Jog
-    stride_length: 1.588
-    run_stride_length: 2.5016
+    run: Running
+    stride_length: 1.7039
+    run_stride_length: 2.6303
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -3014,14 +3023,14 @@ actors:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
     events:
-      attack_melee: {impact: 0.765}
-      attack_ranged: {impact: 0.765, glow: [palm_right, palm_left]}
-      cast: {impact: 0.723, glow: [palm_left, palm_right], release: palm_left}
+      attack_melee: {impact: 0.633}
+      attack_ranged: {impact: 0.633, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+      cast: {impact: 0.633, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
   clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: Cast
     hit: Hit
     dying: Death
     dead: Dead
@@ -3030,13 +3039,13 @@ actors:
 
 - descriptor: BLich C
   model: worlds/mm6/models/mm6_lch.glb
-  scale: 111.6
+  scale: 105.42
   yaw_offset: -1.570796327
   animation:
     cast: Cast
-    run: Jog
-    stride_length: 1.588
-    run_stride_length: 2.5016
+    run: Running
+    stride_length: 1.7039
+    run_stride_length: 2.6303
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -3046,14 +3055,14 @@ actors:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
     events:
-      attack_melee: {impact: 0.765}
-      attack_ranged: {impact: 0.765, glow: [palm_right, palm_left]}
-      cast: {impact: 0.723, glow: [palm_left, palm_right], release: palm_left}
+      attack_melee: {impact: 0.633}
+      attack_ranged: {impact: 0.633, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+      cast: {impact: 0.633, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
   clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: Cast
     hit: Hit
     dying: Death
     dead: Dead
@@ -3199,7 +3208,7 @@ actors:
     events:
       attack_melee:
         impact: 0.854
-      attack_ranged: {impact: 0.854, glow: [sword_tip], glow_scale: 0.8}
+      attack_ranged: {impact: 0.854, glow: [sword_tip], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -3237,7 +3246,7 @@ actors:
     events:
       attack_melee:
         impact: 0.854
-      attack_ranged: {impact: 0.854, glow: [sword_tip], glow_scale: 0.8}
+      attack_ranged: {impact: 0.854, glow: [sword_tip], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -3275,7 +3284,7 @@ actors:
     events:
       attack_melee:
         impact: 0.854
-      attack_ranged: {impact: 0.854, glow: [sword_tip], glow_scale: 0.8}
+      attack_ranged: {impact: 0.854, glow: [sword_tip], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -3307,8 +3316,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 0.757}
-      attack_ranged: {impact: 0.757, glow: [palm_right, palm_left]}
-      cast: {impact: 0.502, glow: [palm_left, palm_right]}
+      attack_ranged: {impact: 0.757, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.502, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -3334,8 +3343,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 0.757}
-      attack_ranged: {impact: 0.757, glow: [palm_right, palm_left]}
-      cast: {impact: 0.502, glow: [palm_left, palm_right]}
+      attack_ranged: {impact: 0.757, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.502, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -3361,8 +3370,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 0.757}
-      attack_ranged: {impact: 0.757, glow: [palm_right, palm_left]}
-      cast: {impact: 0.502, glow: [palm_left, palm_right]}
+      attack_ranged: {impact: 0.757, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.502, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -3399,8 +3408,8 @@ actors:
       staff_head: Socket_Staff_Head
     events:
       attack_melee: {impact: 0.6}
-      attack_ranged: {impact: 0.75, glow: [staff_head, palm_left], release: palm_left}
-      cast: {impact: 0.85, glow: [staff_head, palm_left, palm_right], glow_scale: 0.6, release: staff_head}
+      attack_ranged: {impact: 0.75, glow: [staff_head, palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+      cast: {impact: 0.85, glow: [staff_head, palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
   clips:
     standing: Standing
     walking: Walking
@@ -3435,8 +3444,8 @@ actors:
       staff_head: Socket_Staff_Head
     events:
       attack_melee: {impact: 0.6}
-      attack_ranged: {impact: 0.75, glow: [staff_head, palm_left], release: palm_left}
-      cast: {impact: 0.85, glow: [staff_head, palm_left, palm_right], glow_scale: 0.6, release: staff_head}
+      attack_ranged: {impact: 0.75, glow: [staff_head, palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+      cast: {impact: 0.85, glow: [staff_head, palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
   clips:
     standing: Standing
     walking: Walking
@@ -3471,8 +3480,8 @@ actors:
       staff_head: Socket_Staff_Head
     events:
       attack_melee: {impact: 0.6}
-      attack_ranged: {impact: 0.75, glow: [staff_head, palm_left], release: palm_left}
-      cast: {impact: 0.85, glow: [staff_head, palm_left, palm_right], glow_scale: 0.6, release: staff_head}
+      attack_ranged: {impact: 0.75, glow: [staff_head, palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+      cast: {impact: 0.85, glow: [staff_head, palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
   clips:
     standing: Standing
     walking: Walking
@@ -3599,7 +3608,7 @@ actors:
     fidget: Fidget
   skin: med_c
 
-# MM6 Archer / Master Archer / Sniper (arc1, monster IDs 475-477), Codex batch (mm6_arc1_codex/HANDOFF.md): bow and
+# MM6 Archer / Master Archer / Sniper (arc1, monster IDs 475-477), Opus wave (mm6_arc1_opus/HANDOFF.md): bow and
 # nocked-arrow attachments, arrows launch from Socket_Arrow_Release. Native stand 256 px x 0.7 = 179.2 units.
 - descriptor: BArcher A
   model: worlds/mm6/models/mm6_arc1.glb
@@ -3609,18 +3618,18 @@ actors:
     sockets:
       arrow_release: Socket_Arrow_Release
     cast: Cast
-    run: Jog
-    stride_length: 0.866
-    run_stride_length: 2.1358
+    run: Running
+    stride_length: 1.35
+    run_stride_length: 2.25
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.8}
-      attack_ranged: {impact: 0.8, glow: [arrow_release]}
-      cast: {impact: 0.8, glow: [arrow_release], release: arrow_release}
+      attack_melee: {impact: 1.0}
+      attack_ranged: {impact: 1.0, glow: [arrow_release], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.0, glow: [arrow_release], glow_effect: openyamm:fx/casting_sparkles, release: arrow_release}
   clips:
     standing: Standing
     walking: Walking
@@ -3645,18 +3654,18 @@ actors:
     sockets:
       arrow_release: Socket_Arrow_Release
     cast: Cast
-    run: Jog
-    stride_length: 0.866
-    run_stride_length: 2.1358
+    run: Running
+    stride_length: 1.35
+    run_stride_length: 2.25
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.8}
-      attack_ranged: {impact: 0.8, glow: [arrow_release]}
-      cast: {impact: 0.8, glow: [arrow_release], release: arrow_release}
+      attack_melee: {impact: 1.0}
+      attack_ranged: {impact: 1.0, glow: [arrow_release], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.0, glow: [arrow_release], glow_effect: openyamm:fx/casting_sparkles, release: arrow_release}
   clips:
     standing: Standing
     walking: Walking
@@ -3681,18 +3690,18 @@ actors:
     sockets:
       arrow_release: Socket_Arrow_Release
     cast: Cast
-    run: Jog
-    stride_length: 0.866
-    run_stride_length: 2.1358
+    run: Running
+    stride_length: 1.35
+    run_stride_length: 2.25
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.8}
-      attack_ranged: {impact: 0.8, glow: [arrow_release]}
-      cast: {impact: 0.8, glow: [arrow_release], release: arrow_release}
+      attack_melee: {impact: 1.0}
+      attack_ranged: {impact: 1.0, glow: [arrow_release], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.0, glow: [arrow_release], glow_effect: openyamm:fx/casting_sparkles, release: arrow_release}
   clips:
     standing: Standing
     walking: Walking
@@ -3939,8 +3948,8 @@ actors:
       max_pitch_degrees: 12
     events:
       attack_melee: {impact: 1.121}
-      attack_ranged: {impact: 1.121, glow: [staff_tip], release: staff_tip}
-      cast: {impact: 0.974, glow: [l_hand]}
+      attack_ranged: {impact: 1.121, glow: [staff_tip], glow_effect: openyamm:fx/casting_sparkles, release: staff_tip}
+      cast: {impact: 0.974, glow: [l_hand], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -3977,8 +3986,8 @@ actors:
       max_pitch_degrees: 12
     events:
       attack_melee: {impact: 1.121}
-      attack_ranged: {impact: 1.121, glow: [staff_tip], release: staff_tip}
-      cast: {impact: 0.974, glow: [l_hand]}
+      attack_ranged: {impact: 1.121, glow: [staff_tip], glow_effect: openyamm:fx/casting_sparkles, release: staff_tip}
+      cast: {impact: 0.974, glow: [l_hand], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -4015,8 +4024,8 @@ actors:
       max_pitch_degrees: 12
     events:
       attack_melee: {impact: 1.121}
-      attack_ranged: {impact: 1.121, glow: [staff_tip], release: staff_tip}
-      cast: {impact: 0.974, glow: [l_hand]}
+      attack_ranged: {impact: 1.121, glow: [staff_tip], glow_effect: openyamm:fx/casting_sparkles, release: staff_tip}
+      cast: {impact: 0.974, glow: [l_hand], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -4053,7 +4062,7 @@ actors:
     events:
       attack_melee: {impact: 0.537}
       attack_ranged: {impact: 0.537}
-      cast: {impact: 0.536, glow: [axe_head]}
+      cast: {impact: 0.536, glow: [axe_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -4089,7 +4098,7 @@ actors:
     events:
       attack_melee: {impact: 0.537}
       attack_ranged: {impact: 0.537}
-      cast: {impact: 0.536, glow: [axe_head]}
+      cast: {impact: 0.536, glow: [axe_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -4125,7 +4134,7 @@ actors:
     events:
       attack_melee: {impact: 0.537}
       attack_ranged: {impact: 0.537}
-      cast: {impact: 0.536, glow: [axe_head]}
+      cast: {impact: 0.536, glow: [axe_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -4165,7 +4174,7 @@ actors:
       attack_melee:
         impact: 0.489583333333
       attack_ranged: {impact: 0.489583333333}
-      cast: {impact: 0.489583333333, glow: [arrow]}
+      cast: {impact: 0.489583333333, glow: [arrow], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -4202,7 +4211,7 @@ actors:
       attack_melee:
         impact: 0.489583333333
       attack_ranged: {impact: 0.489583333333}
-      cast: {impact: 0.489583333333, glow: [arrow]}
+      cast: {impact: 0.489583333333, glow: [arrow], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -4239,7 +4248,7 @@ actors:
       attack_melee:
         impact: 0.489583333333
       attack_ranged: {impact: 0.489583333333}
-      cast: {impact: 0.489583333333, glow: [arrow]}
+      cast: {impact: 0.489583333333, glow: [arrow], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -4273,8 +4282,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 1.181}
-      attack_ranged: {impact: 1.181, glow: [palm_right]}
-      cast: {impact: 1.09, glow: [palm_left, palm_right]}
+      attack_ranged: {impact: 1.181, glow: [palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.09, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -4305,8 +4314,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 1.181}
-      attack_ranged: {impact: 1.181, glow: [palm_right]}
-      cast: {impact: 1.09, glow: [palm_left, palm_right]}
+      attack_ranged: {impact: 1.181, glow: [palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.09, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -4337,8 +4346,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 1.181}
-      attack_ranged: {impact: 1.181, glow: [palm_right]}
-      cast: {impact: 1.09, glow: [palm_left, palm_right]}
+      attack_ranged: {impact: 1.181, glow: [palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.09, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -4372,8 +4381,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 0.915}
-      attack_ranged: {impact: 0.915, glow: [palm_left], release: palm_left, color: [104, 100, 100]}
-      cast: {impact: 0.915, glow: [palm_left, palm_right], release: palm_left}
+      attack_ranged: {impact: 0.915, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left, color: [104, 100, 100]}
+      cast: {impact: 0.915, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
   clips:
     standing: Standing
     walking: Walk2
@@ -4406,8 +4415,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 0.915}
-      attack_ranged: {impact: 0.915, glow: [palm_left], release: palm_left, color: [104, 100, 100]}
-      cast: {impact: 0.915, glow: [palm_left, palm_right], release: palm_left}
+      attack_ranged: {impact: 0.915, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left, color: [104, 100, 100]}
+      cast: {impact: 0.915, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
   clips:
     standing: Standing
     walking: Walk2
@@ -4440,8 +4449,8 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee: {impact: 0.915}
-      attack_ranged: {impact: 0.915, glow: [palm_left], release: palm_left, color: [104, 100, 100]}
-      cast: {impact: 0.915, glow: [palm_left, palm_right], release: palm_left}
+      attack_ranged: {impact: 0.915, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left, color: [104, 100, 100]}
+      cast: {impact: 0.915, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
   clips:
     standing: Standing
     walking: Walk2
@@ -4480,7 +4489,7 @@ actors:
         impact: 0.543
       attack_ranged:
         impact: 0.543
-      cast: {impact: 0.43, glow: [hand_right]}
+      cast: {impact: 0.43, glow: [hand_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -4521,7 +4530,7 @@ actors:
         impact: 0.543
       attack_ranged:
         impact: 0.543
-      cast: {impact: 0.43, glow: [hand_right]}
+      cast: {impact: 0.43, glow: [hand_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -4563,7 +4572,7 @@ actors:
         impact: 0.543
       attack_ranged:
         impact: 0.543
-      cast: {impact: 0.43, glow: [hand_right]}
+      cast: {impact: 0.43, glow: [hand_right], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -4609,8 +4618,8 @@ actors:
     events:
       attack_melee:
         impact: 1.053
-      attack_ranged: {impact: 1.053, glow: [staff_head]}
-      cast: {impact: 1.055, glow: [staff_head], glow_scale: 0.6}
+      attack_ranged: {impact: 1.053, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.055, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -4652,8 +4661,8 @@ actors:
     events:
       attack_melee:
         impact: 1.053
-      attack_ranged: {impact: 1.053, glow: [staff_head]}
-      cast: {impact: 1.055, glow: [staff_head], glow_scale: 0.6}
+      attack_ranged: {impact: 1.053, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.055, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -4695,8 +4704,8 @@ actors:
     events:
       attack_melee:
         impact: 1.053
-      attack_ranged: {impact: 1.053, glow: [staff_head]}
-      cast: {impact: 1.055, glow: [staff_head], glow_scale: 0.6}
+      attack_ranged: {impact: 1.053, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.055, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -5014,11 +5023,12 @@ actors:
       attack_ranged:
         impact: 0.78
         glow: [palm_left, palm_right]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Water: openyamm:fx/creature_air_staff
           Air: openyamm:fx/creature_air_staff
           Fire: openyamm:fx/creature_air_staff
-      cast: {impact: 0.78, glow: [palm_left, palm_right], glow_scale: 0.3, color: [235, 245, 255]}
+      cast: {impact: 0.78, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, color: [235, 245, 255]}
   clips:
     standing: Standing
     walking: Walking
@@ -5054,11 +5064,12 @@ actors:
       attack_ranged:
         impact: 0.78
         glow: [palm_left, palm_right]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Water: openyamm:fx/creature_air_staff
           Air: openyamm:fx/creature_air_staff
           Fire: openyamm:fx/creature_air_staff
-      cast: {impact: 0.78, glow: [palm_left, palm_right], glow_scale: 0.3, color: [235, 245, 255]}
+      cast: {impact: 0.78, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, color: [235, 245, 255]}
   clips:
     standing: Standing
     walking: Walking
@@ -5094,11 +5105,12 @@ actors:
       attack_ranged:
         impact: 0.78
         glow: [palm_left, palm_right]
+        glow_effect: openyamm:fx/casting_sparkles
         effects:
           Water: openyamm:fx/creature_air_staff
           Air: openyamm:fx/creature_air_staff
           Fire: openyamm:fx/creature_air_staff
-      cast: {impact: 0.78, glow: [palm_left, palm_right], glow_scale: 0.3, color: [235, 245, 255]}
+      cast: {impact: 0.78, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, color: [235, 245, 255]}
   clips:
     standing: Standing
     walking: Walking
@@ -5135,7 +5147,7 @@ actors:
     events:
       attack_melee: {impact: 0.437}
       attack_ranged: {impact: 0.437}
-      cast: {impact: 0.731, glow: [palm_left]}
+      cast: {impact: 0.731, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -5174,7 +5186,7 @@ actors:
     events:
       attack_melee: {impact: 0.437}
       attack_ranged: {impact: 0.437}
-      cast: {impact: 0.731, glow: [palm_left]}
+      cast: {impact: 0.731, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -5213,7 +5225,7 @@ actors:
     events:
       attack_melee: {impact: 0.437}
       attack_ranged: {impact: 0.437}
-      cast: {impact: 0.731, glow: [palm_left]}
+      cast: {impact: 0.731, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -5485,8 +5497,8 @@ actors:
       trident_head: Socket_Trident_Head
     events:
       attack_melee: {impact: 0.836}
-      attack_ranged: {impact: 0.836, glow: [trident_head]}
-      cast: {impact: 1.02, glow: [trident_head]}
+      attack_ranged: {impact: 0.836, glow: [trident_head], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.02, glow: [trident_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -5523,8 +5535,8 @@ actors:
       trident_head: Socket_Trident_Head
     events:
       attack_melee: {impact: 0.836}
-      attack_ranged: {impact: 0.836, glow: [trident_head]}
-      cast: {impact: 1.02, glow: [trident_head]}
+      attack_ranged: {impact: 0.836, glow: [trident_head], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.02, glow: [trident_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -5561,8 +5573,8 @@ actors:
       trident_head: Socket_Trident_Head
     events:
       attack_melee: {impact: 0.836}
-      attack_ranged: {impact: 0.836, glow: [trident_head]}
-      cast: {impact: 1.02, glow: [trident_head]}
+      attack_ranged: {impact: 0.836, glow: [trident_head], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 1.02, glow: [trident_head], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walking
@@ -6150,10 +6162,12 @@ actors:
     # the right palm at 1.02 s of the Cast.
     events:
       attack_melee: {impact: 1.164}
-      cast: {impact: 1.203, glow: [palm_right]}
+      cast: {impact: 1.203, glow: [palm_right], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 3}
       attack_ranged:
         impact: 1.164
         glow: [palm_right]
+        glow_effect: openyamm:fx/casting_sparkles
+        glow_scale: 3
         effects:
           Fire: openyamm:fx/creature_fire_hand
   clips:

@@ -784,6 +784,14 @@ bindings:
   asset: engine/effects/authored/sprites/arcane.yml
   status: bound
   kind: sprite
+- resource: openyamm:texture/fx/dot_00
+  asset: engine/effects/authored/textures/dot_00.png
+  status: bound
+  kind: texture
+- resource: openyamm:effect-sprite/dot
+  asset: engine/effects/authored/sprites/dot.yml
+  status: bound
+  kind: sprite
 - resource: openyamm:texture/fx/glow_00
   asset: engine/effects/authored/textures/glow_00.png
   status: bound

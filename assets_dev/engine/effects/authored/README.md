@@ -15,6 +15,9 @@ recipe's values, with the same count and lifetime. Stopping emission drains that
 or ribbon geometry. Its imported artwork retains the MM9 resource provenance; it is outside the CC0
 showcase artwork described below.
 
+`openyamm:fx/casting_sparkles` are the sparkles on a casting creature's hands: white dots that the game tints with the
+colour of the spell or missile (`glow_effect` in `actors.yml`), with the count, speed, life and size of MM9's hand dots.
+
 The ground item sparkles (`openyamm:fx/item_sparkle/valuable`, `precious`, `artifact`, `quest`, `coins`: green,
 purple, gold, red and warm white glints, with rising motes on artifacts and quest items) are original recipes on the CC0 glint sprite, looped over valuable
 items lying on the ground (see [ground item behaviour](../../../../docs/GROUND_ITEMS_3D_BEHAVIOUR.md)).

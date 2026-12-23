@@ -114,6 +114,62 @@ effects:
     - {time: 0, rgb: [235, 245, 255], transparency: 60}
     - {time: 1, rgb: [60, 120, 220], transparency: 255}
     motion_keys: []
+- id: openyamm:fx/casting_sparkles
+  display_name: Casting sparkles
+  # actors.yml `glow_effect`: neutral sparkles on one casting hand, tinted by the game with the spell's colour. Size
+  # and rate are those of MM9's hand dots (mm9:greenyeldots, one hand), at MM9's scale. Most of them keep to the hand
+  # (component 1), also in a fast swing; a few stay behind it as a short trail (component 2).
+  duration_seconds: 30
+  compatibility_profile: predictable
+  components:
+  - id: 1
+    type: sprite_system
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/dot
+    particle_space: local
+    blend: additive
+    additive_texture_alpha: false
+    sprites_per_emission: 2
+    emission_interval_seconds: 0.05
+    particle_lifetime_seconds: 0.45
+    emission_shape: point
+    radius: 12.8
+    velocity: 64
+    stretch_u: 0.5
+    stretch_v: 0.5
+    scale_keys:
+    - {time: 0, value: 0}
+    - {time: 0.35, value: 1.745}
+    - {time: 1, value: 0}
+    color_keys:
+    - {time: 0, rgb: [255, 255, 255], transparency: 100}
+    - {time: 1, rgb: [160, 160, 160], transparency: 255}
+    motion_keys: []
+  - id: 2
+    type: sprite_system
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/dot
+    particle_space: world
+    blend: additive
+    additive_texture_alpha: false
+    sprites_per_emission: 1
+    emission_interval_seconds: 0.05
+    particle_lifetime_seconds: 0.35
+    emission_shape: point
+    radius: 6
+    velocity: 24
+    stretch_u: 0.5
+    stretch_v: 0.5
+    scale_keys:
+    - {time: 0, value: 0}
+    - {time: 0.15, value: 1.5}
+    - {time: 1, value: 0}
+    color_keys:
+    - {time: 0, rgb: [255, 255, 255], transparency: 100}
+    - {time: 1, rgb: [160, 160, 160], transparency: 255}
+    motion_keys: []
 - id: openyamm:fx/healing_bloom
   display_name: Healing Bloom
   duration_seconds: 2.8

@@ -155,6 +155,9 @@ conversions:
 - sprite: openyamm:effect-sprite/arcane
   source: arcane
   conversion: 04/Arcane_Effect_5.png; centered on 128 RGBA canvas; static variant
+- sprite: openyamm:effect-sprite/dot
+  source: openyamm
+  conversion: tools/fx/generate_projectile_textures.py; procedural hot core and faint halo
 - sprite: openyamm:effect-sprite/glow
   source: openyamm
   conversion: tools/fx/generate_projectile_textures.py; procedural soft radial glow

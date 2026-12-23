@@ -89,6 +89,57 @@ TEST_CASE("EffectSystem loading dependencies include delayed sprites only for ac
     CHECK(effects.activeSpriteResources().empty());
 }
 
+TEST_CASE("EffectSystem tints an effect's particles at birth and as they age")
+{
+    using namespace OpenYAMM::Game;
+    const EffectLibrary library = makeLibrary();
+    EffectSystem plain(&library);
+    EffectSystem tinted(&library);
+    plain.spawn("test:fire", {.seed = 3});
+    tinted.spawn("test:fire", {.seed = 3, .tint = {0.5f, 0.25f, 1.0f}});
+    for (int step = 0; step < 4; ++step)
+    {
+        plain.update(0.02f);
+        tinted.update(0.02f);
+        REQUIRE(!plain.particles().empty());
+        REQUIRE(tinted.particles().size() == plain.particles().size());
+        for (size_t index = 0; index < plain.particles().size(); ++index)
+        {
+            const std::array<float, 4> &color = plain.particles()[index].color;
+            CHECK(tinted.particles()[index].color[0] == doctest::Approx(color[0] * 0.5f));
+            CHECK(tinted.particles()[index].color[1] == doctest::Approx(color[1] * 0.25f));
+            CHECK(tinted.particles()[index].color[2] == doctest::Approx(color[2]));
+            CHECK(tinted.particles()[index].color[3] == doctest::Approx(color[3]));
+        }
+    }
+}
+
+TEST_CASE("EffectSystem keeps local particles at a moving emitter between ticks")
+{
+    using namespace OpenYAMM::Game;
+    std::shared_ptr<EffectDefinition> definition = makeDefinition();
+    definition->spriteEmitters.front().particleSpace = EffectParticleSpace::Local;
+    EffectLibrary library;
+    std::string error;
+    REQUIRE(library.add(definition, error));
+    EffectSystem effects(&library);
+    const EffectHandle handle = effects.spawn("test:fire");
+    effects.update(0.05f);
+    REQUIRE(!effects.particles().empty());
+    const std::vector<EffectParticle> before = effects.particles();
+    effects.setTransform(handle, {100.0f, -20.0f, 7.0f}, {0.0f, 0.0f, 0.0f, 1.0f}, 1.0f);
+    effects.followTransforms();
+    REQUIRE(effects.particles().size() == before.size());
+    for (size_t index = 0; index < before.size(); ++index)
+    {
+        const EffectParticle &particle = effects.particles()[index];
+        CHECK(particle.position[0] == doctest::Approx(before[index].position[0] + 100.0f));
+        CHECK(particle.position[1] == doctest::Approx(before[index].position[1] - 20.0f));
+        CHECK(particle.position[2] == doctest::Approx(before[index].position[2] + 7.0f));
+        CHECK(particle.ageSeconds == doctest::Approx(before[index].ageSeconds));
+    }
+}
+
 TEST_CASE("EffectSystem preserves world particles when a moving emitter changes transform")
 {
     using namespace OpenYAMM::Game;

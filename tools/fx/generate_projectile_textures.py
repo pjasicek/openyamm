@@ -3,6 +3,7 @@
 
 Writes into assets_dev/engine/effects/authored/textures/:
   glow_00.png            128x128  white, soft radial alpha with a dense centre (heads and halos)
+  dot_00.png             64x64    grey on black, a small hot core in a wide faint halo (sparkles on casting hands)
   trail_noise_00.png     256x64   streaky fractal noise, tileable along U (flame and smoke ribbons)
   trail_electric_00.png  256x64   thin wandering filaments with a faint glow, tileable along U (lightning ribbons)
 
@@ -69,6 +70,15 @@ def glow(size=128):
     return rgba
 
 
+def dot(size=64):
+    # Additive without texture alpha: the brightness is in the colour, tinted by the effect.
+    coords = (np.arange(size) + 0.5) / size * 2.0 - 1.0
+    r = np.sqrt(coords[None, :] ** 2 + coords[:, None] ** 2)
+    light = 0.64 * np.exp(-(r / 0.19) ** 2) + 0.36 * np.clip(1.0 - r, 0.0, 1.0) ** 1.4
+    light = np.clip(light / light.max(), 0.0, 1.0)
+    return np.stack([light, light, light, light], axis=-1)
+
+
 def trail_noise(width=256, height=64, seed=11):
     rng = np.random.default_rng(seed)
     total = np.zeros((height, width))
@@ -114,6 +124,7 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     save(glow(), args.output / "glow_00.png")
+    save(dot(), args.output / "dot_00.png")
     save(trail_noise(), args.output / "trail_noise_00.png")
     save(trail_electric(), args.output / "trail_electric_00.png")
 

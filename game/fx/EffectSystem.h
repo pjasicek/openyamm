@@ -31,6 +31,8 @@ struct EffectSpawnParams
     std::array<float, 4> rotation = {0.0f, 0.0f, 0.0f, 1.0f};
     float scale = 1.0f;
     uint32_t seed = 9;
+    // Multiplies the colour of everything the effect draws (a neutral effect in the colour of the spell it carries).
+    std::array<float, 3> tint = {1.0f, 1.0f, 1.0f};
     // Non-empty: only this body anchor's emitters (and the unanchored ones) emit, as MM9 puts each of an effect's
     // anchored emitters on its own body node (EffectSpriteEmitterDefinition::bodyAnchor).
     std::string bodyAnchor;
@@ -184,6 +186,9 @@ public:
     bool setReferenceUpdateRate(uint32_t updatesPerSecond);
     uint32_t referenceUpdateRate() const;
     void update(float deltaSeconds, bool worldPaused = false);
+    // Puts local particles at their emitters' current transforms. Called after a frame's transforms are set, so that they
+    // keep to a fast mover (a hand swinging a sword) between ticks.
+    void followTransforms();
     void clear();
 
     bool contains(EffectHandle handle) const;
@@ -273,6 +278,10 @@ private:
     EmissionSample createEmissionSample(Slot &slot, const EffectSpriteEmitterDefinition &definition);
     std::array<float, 3> emitterCenter(const Slot &slot, const EffectSpriteEmitterDefinition &definition) const;
     EmissionSample nextEmissionSample(Slot &slot, const EffectSpriteEmitterDefinition &definition, EmitterState &state);
+    void placeLocalParticle(
+        EffectParticle &particle,
+        const Slot &owner,
+        const EffectSpriteEmitterDefinition &definition) const;
     void spawnParticle(
         uint32_t slotIndex,
         Slot &slot,

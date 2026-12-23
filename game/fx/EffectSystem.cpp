@@ -189,6 +189,15 @@ std::array<float, 4> sampleColorTrack(
     return color;
 }
 
+std::array<float, 4> tinted(std::array<float, 4> color, const std::array<float, 3> &tint)
+{
+    for (size_t component = 0; component < tint.size(); ++component)
+    {
+        color[component] *= tint[component];
+    }
+    return color;
+}
+
 bool isFiniteVector(const std::array<float, 3> &value)
 {
     return std::isfinite(value[0]) && std::isfinite(value[1]) && std::isfinite(value[2]);
@@ -767,6 +776,40 @@ void EffectSystem::update(float deltaSeconds, bool worldPaused)
     }
 }
 
+void EffectSystem::followTransforms()
+{
+    for (EffectParticle &particle : m_particles)
+    {
+        if (particle.particleSpace != EffectParticleSpace::Local)
+        {
+            continue;
+        }
+        const Slot *pOwner = find(particle.owner);
+        if (pOwner == nullptr || pOwner->paused)
+        {
+            continue;
+        }
+        for (const EffectSpriteEmitterDefinition &definition : pOwner->definition->spriteEmitters)
+        {
+            if (definition.componentId == particle.componentId)
+            {
+                placeLocalParticle(particle, *pOwner, definition);
+                break;
+            }
+        }
+    }
+}
+
+void EffectSystem::placeLocalParticle(
+    EffectParticle &particle,
+    const Slot &owner,
+    const EffectSpriteEmitterDefinition &definition) const
+{
+    particle.position = add(
+        linkedPosition(owner, definition.link).value_or(owner.transform.position),
+        rotateByQuaternion(multiply(particle.localPosition, owner.transform.scale), owner.transform.rotation));
+}
+
 void EffectSystem::clear()
 {
     m_particles.clear();
@@ -1156,11 +1199,11 @@ void EffectSystem::spawnParticle(
     particle.spriteAnimationSeconds = ageSeconds;
     const float phase = ageSeconds / std::max(particle.lifetimeSeconds, 0.01f);
     particle.scale = sampleScalarTrack(definition.scaleKeys, phase, 0.2f) * slot.transform.scale;
-    particle.color = sampleColorTrack(
+    particle.color = tinted(sampleColorTrack(
         definition.colorKeys,
         phase,
         definition.particleLifetimeSeconds,
-        slot.definition->timingProfile);
+        slot.definition->timingProfile), slot.transform.tint);
     particle.stretchU = definition.stretchU;
     particle.stretchV = definition.stretchV;
     particle.blendMode = definition.blendMode;
@@ -1271,13 +1314,7 @@ void EffectSystem::updateParticles(float stepSeconds, const EffectHandle *pOwner
             particle.localPosition = add(
                 particle.localPosition,
                 multiply(add(particle.localVelocity, localWind), stepSeconds));
-            const std::array<float, 3> basePosition =
-                linkedPosition(*pOwner, definition.link).value_or(pOwner->transform.position);
-            particle.position = add(
-                basePosition,
-                rotateByQuaternion(
-                    multiply(particle.localPosition, pOwner->transform.scale),
-                    pOwner->transform.rotation));
+            placeLocalParticle(particle, *pOwner, definition);
             particle.velocity = rotateByQuaternion(
                 multiply(particle.localVelocity, pOwner->transform.scale),
                 pOwner->transform.rotation);
@@ -1307,11 +1344,11 @@ void EffectSystem::updateParticles(float stepSeconds, const EffectHandle *pOwner
             particle.position = add(particle.position, multiply(add(particle.velocity, wind), stepSeconds));
         }
         const float phase = particle.ageSeconds / std::max(particle.lifetimeSeconds, 0.01f);
-        particle.color = sampleColorTrack(
+        particle.color = tinted(sampleColorTrack(
             definition.colorKeys,
             phase,
             particle.lifetimeSeconds,
-            pOwner->definition->timingProfile);
+            pOwner->definition->timingProfile), pOwner->transform.tint);
         particle.scale = sampleScalarTrack(
             definition.scaleKeys,
             std::fmod(phase, 1.0f),
@@ -1498,11 +1535,11 @@ void EffectSystem::updateFixedSprites(uint32_t slotIndex, Slot &slot)
         sprite.position = add(
             basePosition,
             rotateByQuaternion(multiply(localPosition, slot.transform.scale), slot.transform.rotation));
-        sprite.color = sampleColorTrack(
+        sprite.color = tinted(sampleColorTrack(
             definition.colorKeys,
             phase,
             cycleSeconds,
-            slot.definition->timingProfile);
+            slot.definition->timingProfile), slot.transform.tint);
         sprite.scale = sampleScalarTrack(definition.scaleKeys, phase, 1.0f) * slot.transform.scale;
         sprite.stretchU = definition.stretchU;
         sprite.stretchV = definition.stretchV;
@@ -1577,8 +1614,8 @@ void EffectSystem::updateBeam(EffectRibbon &ribbon, const Slot &slot, const std:
         size_t(std::ceil(beamLength / std::max(1.0f, definition.sampleDistance * slot.transform.scale))), 1u, 512u);
     const uint32_t jitterStep = static_cast<uint32_t>(ribbon.elapsedSeconds * definition.jitterRate);
     const float width = definition.width * slot.transform.scale;
-    const std::array<float, 4> color = sampleColorTrack(definition.colorKeys, 0.0f, definition.lifetimeSeconds,
-        slot.definition->timingProfile);
+    const std::array<float, 4> color = tinted(sampleColorTrack(definition.colorKeys, 0.0f,
+        definition.lifetimeSeconds, slot.definition->timingProfile), slot.transform.tint);
     for (size_t index = 0; index <= segments; ++index)
     {
         const float along = float(index) / float(segments);
@@ -1715,8 +1752,8 @@ void EffectSystem::updateRibbons(uint32_t slotIndex, Slot &slot, float stepSecon
             point.phase = std::clamp(pointPhase(point), 0.0f, 1.0f);
             point.width = definition.width * slot.transform.scale * sampleScalarTrack(definition.widthKeys, point.phase,
                 1.0f);
-            point.color = sampleColorTrack(definition.colorKeys, point.phase, definition.lifetimeSeconds,
-                slot.definition->timingProfile);
+            point.color = tinted(sampleColorTrack(definition.colorKeys, point.phase, definition.lifetimeSeconds,
+                slot.definition->timingProfile), slot.transform.tint);
             point.jitterOffset = 0.0f;
             if (definition.jitter > 0.0f)
             {
