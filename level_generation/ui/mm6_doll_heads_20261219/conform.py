@@ -24,8 +24,8 @@ from scipy import ndimage
 import poses
 
 REPO = poses.REPO
-# The original pieces: main, before this project's dolls were committed (branch mm6-doll-heads).
-BASE = 'main'
+# The original pieces: the last commit before this project's dolls were installed (main has them since PR #228).
+BASE = '57ca766bf1'
 
 
 def original(asset):

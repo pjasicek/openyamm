@@ -626,8 +626,8 @@ def main() -> int:
 
             points = complex_offsets.get(item_id)
             base_offset = points[doll_type_id] if points is not None and doll_type_id < len(points) else None
-            # MMerge's portrait IDs are zero-based; character_data's StatsUI IDs are one-based.
-            portrait_adjustment = portrait_adjustments.get((doll.id - 1, item_id), (0, 0))
+            # The game looks the portrait up by its character_data id (GameplayScreenRuntime.cpp).
+            portrait_adjustment = portrait_adjustments.get((doll.id, item_id), (0, 0))
             preview, diagnostic = render_preview(
                 item,
                 doll,

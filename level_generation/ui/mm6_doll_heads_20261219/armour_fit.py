@@ -57,7 +57,7 @@ def main():
         base, now = points[i][kind], sheet.placement(i, kind)
 
         def total(shift):
-            return [strips(body, moved(mask, [base[k] + shifts.get((row - 1, i), (0, 0))[k] + shift[k]
+            return [strips(body, moved(mask, [base[k] + shifts.get((row, i), (0, 0))[k] + shift[k]
                                               for k in (0, 1)])) for row, body in bodies.items()]
         present = total(now)
         tries = {(now[0] + dx, now[1] + dy): None for dx in range(-REACH, REACH + 1) for dy in range(-REACH, REACH + 1)}

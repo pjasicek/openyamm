@@ -38,7 +38,7 @@ def worn(item, row, layers=None, weapon=True, shift=None):
         roots.insert(0, (Path(layers).resolve(), 2))
     doll = dolls[row]
     base = points[doll.doll_type] if points and doll.doll_type < len(points) else None
-    own = shifts.get((row - 1, item.id), (0, 0))
+    own = shifts.get((row, item.id), (0, 0))
     more = placement(item.id, doll.doll_type) if shift is None else shift
     return rp.render_preview(item, doll, types[doll.doll_type], base, (own[0] + more[0], own[1] + more[1]), weapon,
                              'runtime', rp.AssetIndex(roots))

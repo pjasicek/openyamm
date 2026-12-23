@@ -434,8 +434,13 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
     CHECK_EQ(classStartingStatTable.entries()[0].raceName, "Human");
     CHECK_EQ(classStartingStatTable.entries()[0].maxValue, 25u);
 
-    REQUIRE_EQ(complexItemPictureOffsetTable.entries().size(), 1u);
+    // One cloak, and the 85 helms of all worlds on each MM6 woman whose head sits lower (character_data 39, 41, 43).
+    REQUIRE_EQ(complexItemPictureOffsetTable.entries().size(), 256u);
     CHECK_EQ(complexItemPictureOffsetTable.entries()[0].portraitId, 26u);
+    CHECK_EQ(complexItemPictureOffsetTable.entries()[1].portraitId, 39u);
+    CHECK_EQ(complexItemPictureOffsetTable.entries()[1].itemId, 109u);
+    CHECK_EQ(complexItemPictureOffsetTable.entries()[1].x, 5);
+    CHECK_EQ(complexItemPictureOffsetTable.entries()[1].y, 6);
 
     CHECK_GT(complexItemPictureTable.entries().size(), 10u);
     CHECK_EQ(complexItemPictureTable.entries()[0].itemId, 84u);

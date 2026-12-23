@@ -488,3 +488,17 @@ steer the first painting (input guide and prompt) instead of fixing it afterward
      the bust's curve and A shows the same bust edge as B and C.
    `check_doll.py 45 work/girld_mm6/h6 --grow 124,258,146,292` green (outside 0, pinhole 0, stairs 69, corner 0),
    `all_poses.sh 45`. Final layers: `work/girld_mm6/h6`.
+
+## After the merge: portrait hair and face, helms (maintainer, 2026-12-23)
+
+The maintainer's review of PR #228 wanted the heads closer to the portraits, and helms that fit.
+
+- `python portrait_heads.py <out dir>` makes the installed `grlcbod.png` and `grldbod.png` from the bodies of commit
+  `85ccbb3f2e`, with the portraits' own pixels and no image model. girlc has the portrait's dark brown, full hair
+  instead of MM6's auburn (the long locks are recoloured to match). girld has the portrait's face inside her painted
+  hair and beads, toned to her skin. `check_doll.py`: girld green; girlc as before (stairs 115, corner 9).
+- The heads of girla, girlb and girlc sit lower and further right than the MMMerge heads the helms were fitted to, so
+  helms covered half the face. `complex_item_picture_offsets.txt` shifts all 85 helms (engine, MM9, Xeen, Hesper) for
+  character_data rows 39 (5, 6), 41 (5, 7) and 43 (4, 6). A new helm needs a row for each of the three. girld's head is
+  where the old one was and needs none.
+- `conform.py` takes the original pieces from commit `57ca766bf1`: `main` holds the new dolls since the merge.
