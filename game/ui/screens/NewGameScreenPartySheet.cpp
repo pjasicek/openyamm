@@ -672,7 +672,7 @@ void NewGameScreen::drawStartingAlonePopup()
     };
 
     const std::string none = Engine::tr("None");
-    const std::string normal = Engine::tr("Normal");
+    const std::string normal = Engine::trc("starting alone", "Normal");
     const std::string firstPerson = Engine::tr("First person, action bar");
     std::vector<Row> rows = {
         {Engine::tr("Companions"), {{{Engine::tr("Recruit any time")}, {none}, {none}}}},
@@ -686,7 +686,7 @@ void NewGameScreen::drawStartingAlonePopup()
         rows.push_back({Engine::tr("Training points"), {{{normal}, {normal}, {Engine::tr("Double"), Tone::Gain}}}});
         rows.push_back({Engine::tr("Recovery time"), {{{normal}, {"85 %", Tone::Gain}, {"70 %", Tone::Gain}}}});
         rows.push_back({Engine::tr("Experience"), {{{Engine::tr("Full, split as the party grows")},
-            {Engine::tr("Full")}, {Engine::tr("A fifth, as in a party of five"), Tone::Cost}}}});
+            {Engine::trc("starting alone", "Full")}, {Engine::tr("A fifth, as in a party of five"), Tone::Cost}}}});
     }
 
     rows.push_back({Engine::tr("Later"), {{{maw ? Engine::tr("Can become a solo run while alone")

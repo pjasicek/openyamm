@@ -16436,10 +16436,6 @@ msgid ""
 msgstr ""
 "Cyrano conta l'oro due volte e vi porge una piccola creatura pelosa. Fa le fusa. «Ottima scelta. Si accudiscono praticamente da sole.»"
 
-#: assets_dev/worlds/xeen/data_tables/npc_topic.txt:223 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3909
-msgid "Companions"
-msgstr "Compagni"
-
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1206 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3910
 msgid ""
 "You know TRIBBLES are great companions but you'll be surprised what doors they can open for you!"

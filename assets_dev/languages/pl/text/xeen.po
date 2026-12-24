@@ -19361,11 +19361,6 @@ msgid ""
 msgstr ""
 "Cyrano dwa razy przelicza złoto i podaje wam małe futrzaste stworzonko. Mruczy. „Wspaniały wybór. Właściwie same o siebie dbają”."
 
-# machine translation (Codex), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic.txt:223 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3909
-msgid "Companions"
-msgstr "Towarzysze"
-
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1206 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3910
 msgid ""

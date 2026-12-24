@@ -19535,11 +19535,6 @@ msgstr ""
 "Cyrano cuenta el oro dos veces y os entrega una pequeña criatura peluda. Ronronea. «Una elección magnífica. Prácticamente se cuidan solas»."
 
 # imported from xeen-es-pr49.po
-#: assets_dev/worlds/xeen/data_tables/npc_topic.txt:223 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3909
-msgid "Companions"
-msgstr "Compañeros"
-
-# imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1206 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3910
 msgid ""
 "You know TRIBBLES are great companions but you'll be surprised what doors they can open for you!"

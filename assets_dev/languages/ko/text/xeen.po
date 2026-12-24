@@ -15509,10 +15509,6 @@ msgid ""
 msgstr ""
 "시라노가 금화를 두 번 세고는 조그만 털북숭이 동물을 건넵니다. 녀석이 가르랑거립니다. “훌륭한 선택이에요. 이 녀석들은 거의 알아서 잘 지내거든요.”"
 
-#: assets_dev/worlds/xeen/data_tables/npc_topic.txt:223 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3909
-msgid "Companions"
-msgstr "동료"
-
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1206 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3910
 msgid ""
 "You know TRIBBLES are great companions but you'll be surprised what doors they can open for you!"

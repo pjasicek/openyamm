@@ -14842,10 +14842,6 @@ msgid ""
 "Cyrano counts the gold twice and hands you a small furry creature. It purrs. \"A wonderful choice. They practically look after themselves.\""
 msgstr ""
 
-#: assets_dev/worlds/xeen/data_tables/npc_topic.txt:223 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3909
-msgid "Companions"
-msgstr ""
-
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1206 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3910
 msgid ""
 "You know TRIBBLES are great companions but you'll be surprised what doors they can open for you!"

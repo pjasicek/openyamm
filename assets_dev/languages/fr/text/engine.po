@@ -111117,11 +111117,11 @@ msgstr "En attente de l’arrivée de l’hôte ..."
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:16453 game/events/EventDialogContent.cpp:1406
-#: game/ui/screens/LoadGameScreen.cpp:2318 game/ui/screens/LoadGameScreen.cpp:2380 game/ui/screens/LoadGameScreen.cpp:2404
-#: game/ui/screens/LoadGameScreen.cpp:916 game/ui/screens/MainMenuScreen.cpp:1026 game/ui/screens/MainMenuScreen.cpp:1048
+#: game/ui/screens/LoadGameScreen.cpp:2343 game/ui/screens/LoadGameScreen.cpp:2405 game/ui/screens/LoadGameScreen.cpp:2429
+#: game/ui/screens/LoadGameScreen.cpp:917 game/ui/screens/MainMenuScreen.cpp:1026 game/ui/screens/MainMenuScreen.cpp:1048
 #: game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:788 game/ui/screens/ModsScreen.cpp:2641
 #: game/ui/screens/ModsScreen.cpp:2668 game/ui/screens/ModsScreen.cpp:2691 game/ui/screens/ModsScreen.cpp:317
-#: game/ui/screens/NewGameScreen.cpp:1937
+#: game/ui/screens/NewGameScreen.cpp:1943
 msgid "OK"
 msgstr "OK"
 
@@ -111364,13 +111364,13 @@ msgstr "Sol"
 #: assets_dev/engine/ui/menu/settings_catalog.yml:580 assets_dev/engine/ui/menu/settings_catalog.yml:787 game/app/GameApplication.cpp:18001
 #: game/app/GameApplication.cpp:18012 game/content/RulesetOptions.cpp:53 game/content/RulesetOptions.cpp:74
 #: game/ui/GameplayJournalAuras.cpp:1066 game/ui/screens/MainMenuScreen.cpp:1505 game/ui/screens/MainMenuScreen.cpp:1736
-#: game/ui/screens/ModsScreen.cpp:903 game/ui/screens/NewGameScreen.cpp:2162 game/ui/screens/NewGameScreen.cpp:2312
+#: game/ui/screens/ModsScreen.cpp:903 game/ui/screens/NewGameScreen.cpp:2168 game/ui/screens/NewGameScreen.cpp:2318
 msgid "Off"
 msgstr "Désactivé"
 
 # machine translation (Claude), review
 #: game/app/GameApplication.cpp:18012 game/ui/screens/MainMenuScreen.cpp:1505 game/ui/screens/MainMenuScreen.cpp:1736
-#: game/ui/screens/ModsScreen.cpp:903 game/ui/screens/NewGameScreen.cpp:2162 game/ui/screens/NewGameScreen.cpp:2312
+#: game/ui/screens/ModsScreen.cpp:903 game/ui/screens/NewGameScreen.cpp:2168 game/ui/screens/NewGameScreen.cpp:2318
 msgid "On"
 msgstr "Activé"
 
@@ -111424,53 +111424,53 @@ msgstr "La carte {map} a changé depuis cette sauvegarde : elle repart à zéro"
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:540 assets_dev/engine/ui/gameplay/statistics.yml:50 assets_dev/engine/ui/menu/settings_catalog.yml:326
 #: assets_dev/engine/ui/menu/settings_catalog.yml:332 assets_dev/engine/ui/menu/settings_catalog.yml:338 assets_dev/engine/ui/menu/settings_catalog.yml:344
-#: assets_dev/engine/ui/menu/settings_catalog.yml:354 game/app/GameApplication.cpp:20877 game/ui/screens/LoadGameScreen.cpp:1402
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1486 game/ui/screens/NewGameScreenPartySheet.cpp:2289
+#: assets_dev/engine/ui/menu/settings_catalog.yml:354 game/app/GameApplication.cpp:20881 game/ui/screens/LoadGameScreen.cpp:1411
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1642 game/ui/screens/NewGameScreenPartySheet.cpp:2447
 msgid "Party"
 msgstr "Equipe"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:21210 game/coop/CoopSession.cpp:3405
+#: game/app/GameApplication.cpp:21214 game/coop/CoopSession.cpp:3405
 msgid "Dimension Door destinations unavailable"
 msgstr "Destinations de Porte dimensionnelle indisponibles"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:21221
+#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:21225
 msgid "You feel high magic presence here."
 msgstr "Vous sentez ici la présence d'une puissante magie."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:21240 game/gameplay/GameplaySpellService.cpp:1222
+#: game/app/GameApplication.cpp:21244 game/gameplay/GameplaySpellService.cpp:1223
 msgid "Town Portal data missing"
 msgstr "Données de la Porte de rappel manquantes"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:21258 game/gameplay/GameplaySpellService.cpp:1231
+#: game/app/GameApplication.cpp:21262 game/gameplay/GameplaySpellService.cpp:1232
 msgid "Choose Town Portal destination"
 msgstr "Choisissez la destination de la Porte de rappel"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:21391
+#: game/app/GameApplication.cpp:21395
 msgid "Certificate saved in the certificates folder"
 msgstr "Certificat enregistré dans le dossier certificates"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:21889 game/ui/screens/ArcomageScreen.cpp:1600
+#: game/app/GameApplication.cpp:21893 game/ui/screens/ArcomageScreen.cpp:1600
 msgid "You have won {gold} gold!"
 msgstr "Vous avez gagné {gold} pièces d’or !"
 
 # imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:21890
+#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:21894
 msgid "You won!"
 msgstr "Vous avez gagné!"
 
 # imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:21895
+#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:21899
 msgid "You lost!"
 msgstr "Vous avez perdu!"
 
 # imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:21929
+#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:21933
 msgid "A tie!"
 msgstr "C’est serré !"
 
@@ -111480,7 +111480,7 @@ msgid "debug console"
 msgstr "console de débogage"
 
 # machine translation (Claude), review
-#: game/app/GameSession.cpp:2718 game/gameplay/GameplayScreenRuntime.cpp:3334
+#: game/app/GameSession.cpp:2718 game/gameplay/GameplayScreenRuntime.cpp:3340
 msgid "Realtime mode"
 msgstr "Mode temps réel"
 
@@ -112063,7 +112063,7 @@ msgid "History"
 msgstr "Historique"
 
 # machine translation (Claude), review
-#: game/app/KeyboardBindings.cpp:71 game/gameplay/GameplayInteractionController.cpp:351 game/ui/screens/NewGameScreenPartySheet.cpp:1970
+#: game/app/KeyboardBindings.cpp:71 game/gameplay/GameplayInteractionController.cpp:351 game/ui/screens/NewGameScreenPartySheet.cpp:2128
 msgid "Use"
 msgstr "Utiliser"
 
@@ -112148,85 +112148,102 @@ msgid "Land"
 msgstr "Atterrir"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:701 assets_dev/engine/ui/menu/settings_catalog.yml:966 game/content/CompletionCertificates.cpp:239
-#: game/content/RulesetOptions.cpp:512 game/ui/screens/NewGameScreen.cpp:2003 game/ui/screens/NewGameScreen.cpp:2588
+#: assets_dev/engine/ui/gameplay/settings_game.yml:701 assets_dev/engine/ui/menu/settings_catalog.yml:966 game/content/CompletionCertificates.cpp:240
+#: game/content/RulesetOptions.cpp:512 game/ui/screens/NewGameScreen.cpp:2009 game/ui/screens/NewGameScreen.cpp:2594
 msgid "Randomizer"
 msgstr "Randomiseur"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:275
+#: game/content/CompletionCertificates.cpp:276
 msgid "{years}, {months}, {days}"
 msgstr "{years}, {months}, {days}"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:276
+#: game/content/CompletionCertificates.cpp:277
 msgid "{count} Year"
 msgid_plural "{count} Years"
 msgstr[0] "{count} année"
 msgstr[1] "{count} années"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:277
+#: game/content/CompletionCertificates.cpp:278
 msgid "{count} Month"
 msgid_plural "{count} Months"
 msgstr[0] "{count} mois"
 msgstr[1] "{count} mois"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:278
+#: game/content/CompletionCertificates.cpp:279
 msgid "{count} Day"
 msgid_plural "{count} Days"
 msgstr[0] "{count} jour"
 msgstr[1] "{count} jours"
 
+# machine translation (Claude), review
+#: game/content/CompletionCertificates.cpp:296 game/content/RulesetOptions.cpp:521 game/ui/GameplayHudOverlaySupport.cpp:1352
+#: game/ui/screens/NewGameScreenPartySheet.cpp:590 game/ui/screens/NewGameScreenPartySheet.cpp:700
+msgid "Lone hero"
+msgstr "Héros solitaire"
+
+# machine translation (Claude), review
+#: assets_dev/engine/ui/gameplay/settings_game.yml:747 assets_dev/engine/ui/gameplay/settings_interface.yml:574 assets_dev/engine/ui/menu/settings_catalog.yml:1228
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1232 assets_dev/engine/ui/menu/settings_catalog.yml:1236 assets_dev/engine/ui/menu/settings_catalog.yml:1240
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1244 assets_dev/engine/ui/menu/settings_catalog.yml:1248 assets_dev/engine/ui/menu/settings_catalog.yml:1252
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1256 assets_dev/engine/ui/menu/settings_catalog.yml:1260 assets_dev/engine/ui/menu/settings_catalog.yml:1264
+#: assets_dev/engine/ui/menu/settings_catalog.yml:400 assets_dev/engine/ui/menu/settings_catalog.yml:972 game/content/CompletionCertificates.cpp:296
+#: game/content/RulesetOptions.cpp:521 game/ui/GameplayHudOverlaySupport.cpp:1352 game/ui/screens/NewGameScreenPartySheet.cpp:583
+#: game/ui/screens/NewGameScreenPartySheet.cpp:700
+msgid "Solo run"
+msgstr "Partie solo"
+
 # machine translation (Codex), review
-#: game/content/CompletionCertificates.cpp:305
+#: game/content/CompletionCertificates.cpp:311
 msgid "Doomfall {difficulty} / {density} / {bosses} (full rewards)"
 msgstr "Doomfall {difficulty} / {density} / {bosses} (récompenses intégrales)"
 
 # machine translation (Codex), review
-#: game/content/CompletionCertificates.cpp:306 game/content/RulesetOptions.cpp:540
+#: game/content/CompletionCertificates.cpp:312 game/content/RulesetOptions.cpp:540
 msgid "Doomfall {difficulty} / {density} / {bosses}"
 msgstr "Doomfall {difficulty} / {density} / {bosses}"
 
 # imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/monster_data.txt:409 assets_dev/engine/data_tables/npc_news.txt:589 game/content/CompletionCertificates.cpp:330
+#: assets_dev/engine/data_tables/monster_data.txt:409 assets_dev/engine/data_tables/npc_news.txt:589 game/content/CompletionCertificates.cpp:336
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:4266 game/gameplay/StoryTextFormatter.cpp:25
 msgid "Adventurer"
 msgstr "Aventurier"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:333
+#: game/content/CompletionCertificates.cpp:339
 msgid "{name} the Level {level} {class}"
 msgstr "{name} : niveau {level}, {class}"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:335
+#: game/content/CompletionCertificates.cpp:341
 msgid "{name}, Level {level} {class}"
 msgstr "{name}, {class} de niveau {level}"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:350
+#: game/content/CompletionCertificates.cpp:356
 msgid "{world}: {time}"
 msgstr "{world} : {time}"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:354
+#: game/content/CompletionCertificates.cpp:360
 msgid "{world}: finished"
 msgstr "{world} : terminé"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:360
+#: game/content/CompletionCertificates.cpp:366
 msgid "Total Time: {time}"
 msgstr "Temps total : {time}"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:361
+#: game/content/CompletionCertificates.cpp:367
 msgid "Your score: {score}"
 msgstr "Votre score : {score}"
 
 # machine translation (Claude), review
-#: game/content/CompletionCertificates.cpp:362
+#: game/content/CompletionCertificates.cpp:368
 msgid "Score: {score}"
 msgstr "Score : {score}"
 
@@ -112280,7 +112297,7 @@ msgstr "Lance"
 #: assets_dev/engine/data_tables/english/Global.txt:279 assets_dev/engine/data_tables/items.txt:59 assets_dev/engine/data_tables/items.txt:60
 #: assets_dev/engine/data_tables/items.txt:61 assets_dev/engine/data_tables/items.txt:62 assets_dev/engine/data_tables/items.txt:63
 #: assets_dev/engine/ui/gameplay/settings_game.yml:932 assets_dev/engine/ui/menu/settings_catalog.yml:997 game/content/LootItemTypeNames.h:12
-#: game/rules/SoloTalents.cpp:603 game/ui/screens/NewGameScreen.cpp:2613
+#: game/rules/SoloTalents.cpp:603 game/ui/screens/NewGameScreen.cpp:2619
 msgid "Bow"
 msgstr "Arc"
 
@@ -112329,7 +112346,7 @@ msgstr "Armure articulée"
 #: assets_dev/engine/data_tables/items.txt:319 assets_dev/engine/data_tables/items.txt:419 assets_dev/engine/data_tables/potion_effects.yml:80
 #: assets_dev/engine/data_tables/spells.txt:19 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:34 game/content/LootItemTypeNames.h:13
 #: game/gameplay/ActorActiveEffects.cpp:63 game/rules/maw/MawClassSpells.cpp:44 game/ui/GameplayBuffHud.cpp:22
-#: game/ui/GameplayBuffHud.h:157 game/ui/GameplayPartyOverlayRenderer.cpp:12815 game/ui/GameplayPartyOverlayRenderer.cpp:2793
+#: game/ui/GameplayBuffHud.h:157 game/ui/GameplayPartyOverlayRenderer.cpp:12851 game/ui/GameplayPartyOverlayRenderer.cpp:2793
 msgid "Shield"
 msgstr "Bouclier"
 
@@ -112458,8 +112475,8 @@ msgstr "Facile"
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:434 assets_dev/engine/ui/menu/settings_catalog.yml:936 game/content/RulesetOptions.cpp:27
 #: game/content/RulesetOptions.cpp:37 game/content/RulesetOptions.cpp:45 game/party/SkillData.cpp:402
-#: game/ui/GameplayAlchemyBenchView.cpp:398 game/ui/GameplayHudOverlaySupport.cpp:1967 game/ui/GameplayJournalAuras.cpp:102
-#: game/ui/screens/NewGameScreenPartySheet.cpp:83 game/ui/screens/PartyCreationSheet.cpp:20
+#: game/ui/GameplayAlchemyBenchView.cpp:398 game/ui/GameplayHudOverlaySupport.cpp:1981 game/ui/GameplayJournalAuras.cpp:102
+#: game/ui/screens/NewGameScreenPartySheet.cpp:84 game/ui/screens/PartyCreationSheet.cpp:20
 msgid "Normal"
 msgstr "Novice"
 
@@ -112536,16 +112553,6 @@ msgid "{progression} progression"
 msgstr "Progression {progression}"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:747 assets_dev/engine/ui/gameplay/settings_interface.yml:574 assets_dev/engine/ui/menu/settings_catalog.yml:1228
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1232 assets_dev/engine/ui/menu/settings_catalog.yml:1236 assets_dev/engine/ui/menu/settings_catalog.yml:1240
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1244 assets_dev/engine/ui/menu/settings_catalog.yml:1248 assets_dev/engine/ui/menu/settings_catalog.yml:1252
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1256 assets_dev/engine/ui/menu/settings_catalog.yml:1260 assets_dev/engine/ui/menu/settings_catalog.yml:1264
-#: assets_dev/engine/ui/menu/settings_catalog.yml:400 assets_dev/engine/ui/menu/settings_catalog.yml:972 game/content/RulesetOptions.cpp:521
-#: game/ui/screens/NewGameScreenPartySheet.cpp:554
-msgid "Solo run"
-msgstr "Partie solo"
-
-# machine translation (Claude), review
 #: game/content/RulesetOptions.cpp:54 game/rules/LootFilter.cpp:43 game/rules/maw/MawItemFormulas.cpp:68
 msgid "Rare"
 msgstr "Rare"
@@ -112580,8 +112587,8 @@ msgstr "Horizontal"
 #: assets_dev/engine/data_tables/english/Global.txt:156 assets_dev/engine/data_tables/english/potion.txt:22 assets_dev/engine/data_tables/english/potnotes.txt:22
 #: assets_dev/engine/rulesets/maw/tables/english/potion.txt:22 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:22 assets_dev/engine/ui/menu/settings_catalog.yml:957
 #: game/content/RulesetOptions.cpp:66 game/gameplay/GameMechanics.cpp:2825 game/party/SkillData.cpp:410
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11604 game/ui/GameplayPartyOverlayRenderer.cpp:12291 game/ui/GameplayPartyOverlayRenderer.cpp:12329
-#: game/ui/GameplayPartyOverlayRenderer.cpp:1955 game/ui/GameplayPartyOverlayRenderer.cpp:9216
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11629 game/ui/GameplayPartyOverlayRenderer.cpp:12327 game/ui/GameplayPartyOverlayRenderer.cpp:12365
+#: game/ui/GameplayPartyOverlayRenderer.cpp:1955 game/ui/GameplayPartyOverlayRenderer.cpp:9216 game/ui/screens/NewGameScreenPartySheet.cpp:674
 msgid "None"
 msgstr "Aucun"
 
@@ -112622,6 +112629,7 @@ msgstr "Très strict"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1011 game/content/RulesetOptions.cpp:79 game/ui/GameplayBattleOrders.cpp:2081
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1793
 msgid "Custom"
 msgstr "Personnalisé"
 
@@ -112828,8 +112836,8 @@ msgstr "Vous n’avez plus le parchemin en main."
 #: assets_dev/engine/data_tables/english/Global.txt:566 game/coop/CoopSession.cpp:3554 game/gameplay/CorpseLootRuntime.cpp:678
 #: game/gameplay/GameplayHeldItemController.cpp:307 game/gameplay/GameplayInteractionController.cpp:893 game/gameplay/GameplayPartyOverlayInputController.cpp:2073
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:2426 game/gameplay/GameplayPartyOverlayInputController.cpp:4693 game/gameplay/GameplayPartyOverlayInputController.cpp:4802
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4838 game/gameplay/GameplayPartyOverlayInputController.cpp:4919 game/gameplay/GameplayScreenRuntime.cpp:2010
-#: game/gameplay/GameplayScreenRuntime.cpp:3158 game/gameplay/GameplayScreenRuntime.cpp:3192 game/gameplay/SharedPouch.cpp:188
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4838 game/gameplay/GameplayPartyOverlayInputController.cpp:4919 game/gameplay/GameplayScreenRuntime.cpp:2016
+#: game/gameplay/GameplayScreenRuntime.cpp:3164 game/gameplay/GameplayScreenRuntime.cpp:3198 game/gameplay/SharedPouch.cpp:188
 #: game/indoor/IndoorWorldRuntime.cpp:18451 game/outdoor/OutdoorWorldRuntime.cpp:19749
 msgid "Pack is Full!"
 msgstr "L’inventaire est complet !"
@@ -112999,9 +113007,9 @@ msgstr "Souhaitez-vous quitter cette zone ?"
 #: game/ui/GameplayHiveMind.cpp:451 game/ui/GameplayJournalTrainers.cpp:866 game/ui/GameplayLootSummaryRenderer.cpp:403
 #: game/ui/GameplayMenuRing.cpp:443 game/ui/GameplayQuickItems.cpp:1369 game/ui/GameplayQuickItems.cpp:381
 #: game/ui/GameplayQuickItems.cpp:528 game/ui/GameplaySoloBarSelector.cpp:948 game/ui/GameplayTransportSchedule.cpp:810
-#: game/ui/GameplayWebOfWorlds.cpp:865 game/ui/GameplayWebOfWorlds.cpp:999 game/ui/screens/LoadGameScreen.cpp:2460
-#: game/ui/screens/LoadGameScreen.cpp:676 game/ui/screens/ModsScreen.cpp:1371 game/ui/screens/ModsScreen.cpp:2655
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1561
+#: game/ui/GameplayWebOfWorlds.cpp:865 game/ui/GameplayWebOfWorlds.cpp:999 game/ui/screens/LoadGameScreen.cpp:2485
+#: game/ui/screens/LoadGameScreen.cpp:677 game/ui/screens/ModsScreen.cpp:1371 game/ui/screens/ModsScreen.cpp:2655
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1717
 msgid "Close"
 msgstr "Fermer"
 
@@ -113023,7 +113031,7 @@ msgstr "Nouvelles"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:707 game/events/EventDialogContent.cpp:1749 game/events/EventDialogContent.cpp:1798
-#: game/ui/screens/NewGameScreenPartySheet.cpp:36
+#: game/ui/screens/NewGameScreenPartySheet.cpp:37 game/ui/screens/NewGameScreenPartySheet.cpp:684
 msgid "Yes"
 msgstr "Oui"
 
@@ -113149,49 +113157,49 @@ msgstr "son"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:147 assets_dev/engine/data_tables/standard_item_enchants.txt:5 assets_dev/engine/ui/gameplay/character.yml:308
-#: game/events/EventRuntime.cpp:1037 game/mm9/Mm9PrimaryStats.cpp:26 game/rules/maw/MawAuraReport.cpp:61
+#: game/events/EventRuntime.cpp:1039 game/mm9/Mm9PrimaryStats.cpp:26 game/rules/maw/MawAuraReport.cpp:61
 #: game/tables/ItemTable.cpp:207 game/ui/screens/PartyCreationSheet.cpp:230
 msgid "Might"
 msgstr "Force"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:119 assets_dev/engine/data_tables/standard_item_enchants.txt:6 assets_dev/engine/ui/gameplay/character.yml:336
-#: game/events/EventRuntime.cpp:1038 game/rules/maw/MawAuraReport.cpp:61 game/tables/ItemTable.cpp:208
+#: game/events/EventRuntime.cpp:1040 game/rules/maw/MawAuraReport.cpp:61 game/tables/ItemTable.cpp:208
 #: game/ui/screens/PartyCreationSheet.cpp:230
 msgid "Intellect"
 msgstr "Intelligence"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:166 assets_dev/engine/data_tables/standard_item_enchants.txt:7 assets_dev/engine/ui/gameplay/character.yml:364
-#: game/events/EventRuntime.cpp:1039 game/rules/maw/MawAuraReport.cpp:62 game/tables/ItemTable.cpp:208
+#: game/events/EventRuntime.cpp:1041 game/rules/maw/MawAuraReport.cpp:62 game/tables/ItemTable.cpp:208
 #: game/ui/screens/PartyCreationSheet.cpp:230
 msgid "Personality"
 msgstr "Personnalité"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/Global.txt:78 assets_dev/engine/data_tables/standard_item_enchants.txt:8 assets_dev/engine/ui/gameplay/character.yml:392
-#: game/events/EventRuntime.cpp:1040 game/mm9/Mm9PrimaryStats.cpp:28 game/rules/maw/MawAuraReport.cpp:62
+#: game/events/EventRuntime.cpp:1042 game/mm9/Mm9PrimaryStats.cpp:28 game/rules/maw/MawAuraReport.cpp:62
 #: game/tables/ItemTable.cpp:208 game/ui/screens/PartyCreationSheet.cpp:231
 msgid "Endurance"
 msgstr "Endurance"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:214 assets_dev/engine/data_tables/standard_item_enchants.txt:10 assets_dev/engine/ui/gameplay/character.yml:448
-#: game/events/EventRuntime.cpp:1041 game/mm9/Mm9PrimaryStats.cpp:30 game/rules/maw/MawAuraReport.cpp:62
+#: game/events/EventRuntime.cpp:1043 game/mm9/Mm9PrimaryStats.cpp:30 game/rules/maw/MawAuraReport.cpp:62
 #: game/tables/ItemTable.cpp:209 game/ui/screens/PartyCreationSheet.cpp:231
 msgid "Speed"
 msgstr "Vitesse"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:4 assets_dev/engine/data_tables/standard_item_enchants.txt:9 assets_dev/engine/ui/gameplay/character.yml:420
-#: game/events/EventRuntime.cpp:1042 game/mm9/Mm9PrimaryStats.cpp:29 game/rules/maw/MawAuraReport.cpp:62
+#: game/events/EventRuntime.cpp:1044 game/mm9/Mm9PrimaryStats.cpp:29 game/rules/maw/MawAuraReport.cpp:62
 #: game/tables/ItemTable.cpp:209 game/ui/screens/PartyCreationSheet.cpp:231
 msgid "Accuracy"
 msgstr "Précision"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:139 assets_dev/engine/data_tables/npc_news.txt:795 assets_dev/engine/data_tables/npc_news.txt:918
-#: assets_dev/engine/data_tables/standard_item_enchants.txt:11 assets_dev/engine/ui/gameplay/character.yml:476 game/events/EventRuntime.cpp:1043
+#: assets_dev/engine/data_tables/standard_item_enchants.txt:11 assets_dev/engine/ui/gameplay/character.yml:476 game/events/EventRuntime.cpp:1045
 #: game/mm9/Mm9PrimaryStats.cpp:31 game/rules/maw/MawAuraReport.cpp:63 game/tables/ItemTable.cpp:209
 #: game/ui/screens/PartyCreationSheet.cpp:232
 msgid "Luck"
@@ -113204,7 +113212,7 @@ msgstr "Chance"
 #: assets_dev/engine/data_tables/items.txt:1907 assets_dev/engine/data_tables/items.txt:1908 assets_dev/engine/data_tables/items.txt:259
 #: assets_dev/engine/data_tables/items.txt:305 assets_dev/engine/data_tables/items.txt:405 assets_dev/engine/data_tables/potion_effects.yml:170
 #: assets_dev/engine/data_tables/spells.txt:4 assets_dev/engine/data_tables/standard_item_enchants.txt:15 assets_dev/engine/rulesets/maw/tables/english/potion.txt:168
-#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:167 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:58 game/events/EventRuntime.cpp:1044
+#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:167 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:58 game/events/EventRuntime.cpp:1046
 #: game/ui/GameplayBuffHud.cpp:27 game/ui/GameplayBuffHud.h:145
 msgid "Fire Resistance"
 msgstr "Prot. Feu"
@@ -113216,7 +113224,7 @@ msgstr "Prot. Feu"
 #: assets_dev/engine/data_tables/items.txt:1920 assets_dev/engine/data_tables/items.txt:1921 assets_dev/engine/data_tables/items.txt:260
 #: assets_dev/engine/data_tables/items.txt:316 assets_dev/engine/data_tables/items.txt:416 assets_dev/engine/data_tables/potion_effects.yml:174
 #: assets_dev/engine/data_tables/spells.txt:16 assets_dev/engine/data_tables/standard_item_enchants.txt:16 assets_dev/engine/rulesets/maw/tables/english/potion.txt:169
-#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:168 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:59 game/events/EventRuntime.cpp:1045
+#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:168 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:59 game/events/EventRuntime.cpp:1047
 #: game/ui/GameplayBuffHud.cpp:27 game/ui/GameplayBuffHud.h:149
 msgid "Air Resistance"
 msgstr "Prot. Air"
@@ -113228,7 +113236,7 @@ msgstr "Prot. Air"
 #: assets_dev/engine/data_tables/items.txt:1933 assets_dev/engine/data_tables/items.txt:1934 assets_dev/engine/data_tables/items.txt:261
 #: assets_dev/engine/data_tables/items.txt:327 assets_dev/engine/data_tables/items.txt:427 assets_dev/engine/data_tables/potion_effects.yml:178
 #: assets_dev/engine/data_tables/spells.txt:28 assets_dev/engine/data_tables/standard_item_enchants.txt:17 assets_dev/engine/rulesets/maw/tables/english/potion.txt:170
-#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:169 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:60 game/events/EventRuntime.cpp:1046
+#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:169 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:60 game/events/EventRuntime.cpp:1048
 #: game/ui/GameplayBuffHud.cpp:28 game/ui/GameplayBuffHud.h:147
 msgid "Water Resistance"
 msgstr "Prot. Eau"
@@ -113240,13 +113248,13 @@ msgstr "Prot. Eau"
 #: assets_dev/engine/data_tables/items.txt:1946 assets_dev/engine/data_tables/items.txt:1947 assets_dev/engine/data_tables/items.txt:262
 #: assets_dev/engine/data_tables/items.txt:338 assets_dev/engine/data_tables/items.txt:438 assets_dev/engine/data_tables/potion_effects.yml:182
 #: assets_dev/engine/data_tables/spells.txt:40 assets_dev/engine/data_tables/standard_item_enchants.txt:18 assets_dev/engine/rulesets/maw/tables/english/potion.txt:171
-#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:170 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:61 game/events/EventRuntime.cpp:1047
+#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:170 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:61 game/events/EventRuntime.cpp:1049
 #: game/ui/GameplayBuffHud.cpp:28 game/ui/GameplayBuffHud.h:151
 msgid "Earth Resistance"
 msgstr "Prot. Terre"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:1048
+#: game/events/EventRuntime.cpp:1050
 msgid "Spirit Resistance"
 msgstr "Protection contre le Spiritisme"
 
@@ -113257,7 +113265,7 @@ msgstr "Protection contre le Spiritisme"
 #: assets_dev/engine/data_tables/items.txt:1972 assets_dev/engine/data_tables/items.txt:1973 assets_dev/engine/data_tables/items.txt:263
 #: assets_dev/engine/data_tables/items.txt:360 assets_dev/engine/data_tables/items.txt:460 assets_dev/engine/data_tables/potion_effects.yml:186
 #: assets_dev/engine/data_tables/spells.txt:64 assets_dev/engine/data_tables/standard_item_enchants.txt:19 assets_dev/engine/rulesets/maw/tables/english/potion.txt:172
-#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:171 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:62 game/events/EventRuntime.cpp:1049
+#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:171 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:62 game/events/EventRuntime.cpp:1051
 #: game/ui/GameplayBuffHud.cpp:29 game/ui/GameplayBuffHud.h:153
 msgid "Mind Resistance"
 msgstr "Prot. Esprit"
@@ -113269,63 +113277,63 @@ msgstr "Prot. Esprit"
 #: assets_dev/engine/data_tables/items.txt:1985 assets_dev/engine/data_tables/items.txt:1986 assets_dev/engine/data_tables/items.txt:264
 #: assets_dev/engine/data_tables/items.txt:371 assets_dev/engine/data_tables/items.txt:471 assets_dev/engine/data_tables/potion_effects.yml:190
 #: assets_dev/engine/data_tables/spells.txt:76 assets_dev/engine/data_tables/standard_item_enchants.txt:20 assets_dev/engine/rulesets/maw/tables/english/potion.txt:173
-#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:172 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:63 game/events/EventRuntime.cpp:1050
+#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:172 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:63 game/events/EventRuntime.cpp:1052
 #: game/ui/GameplayBuffHud.cpp:29 game/ui/GameplayBuffHud.h:155
 msgid "Body Resistance"
 msgstr "Prot. Corps"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:1051
+#: game/events/EventRuntime.cpp:1053
 msgid "Light Resistance"
 msgstr "Protection contre la Lumière"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:1052
+#: game/events/EventRuntime.cpp:1054
 msgid "Dark Resistance"
 msgstr "Protection contre l’Ombre"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:1053
+#: game/events/EventRuntime.cpp:1055
 msgid "Magic Resistance"
 msgstr "Protection contre la Magie"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:1054
+#: game/events/EventRuntime.cpp:1056
 msgid "Physical Resistance"
 msgstr "Protection physique"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:1073
+#: game/events/EventRuntime.cpp:1075
 msgid "{stat} +{amount} (Permanent)"
 msgstr "{stat} +{amount} (effet permanent)"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:11641
+#: game/events/EventRuntime.cpp:11660
 msgid "Quest updated"
 msgstr "Quête mise à jour"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:11647
+#: game/events/EventRuntime.cpp:11666
 msgid "{item} handed in"
 msgstr "Remis : {item}"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:13113
+#: game/events/EventRuntime.cpp:13133
 msgid "+{experience} experience"
 msgstr "+{experience} pts d’expérience"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:3849
+#: game/events/EventRuntime.cpp:3851
 msgid "You find {food} food"
 msgstr "Vous trouvez de la nourriture ({food})"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:5629
+#: game/events/EventRuntime.cpp:5633
 msgid "{stat} +{amount} (Temporary)"
 msgstr "{stat} +{amount} (effet temporaire)"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:5647
+#: game/events/EventRuntime.cpp:5651
 msgid "+{count} skill point"
 msgid_plural "+{count} skill points"
 msgstr[0] "+{count} point de compétence"
@@ -113333,17 +113341,17 @@ msgstr[1] "+{count} points de compétence"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:15 assets_dev/engine/data_tables/standard_item_enchants.txt:14 assets_dev/engine/ui/gameplay/actor_inspect.yml:89
-#: assets_dev/engine/ui/gameplay/character.yml:560 game/events/EventRuntime.cpp:5651
+#: assets_dev/engine/ui/gameplay/character.yml:560 game/events/EventRuntime.cpp:5655
 msgid "Armor Class"
 msgstr "Classe d’armure"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:5790
+#: game/events/EventRuntime.cpp:5794
 msgid "{name} shares a blessing."
 msgstr "{name} partage une bénédiction."
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:5791
+#: game/events/EventRuntime.cpp:5795
 msgid "{name} shares a blessing: {gift}"
 msgstr "{name} partage une bénédiction : {gift}"
 
@@ -113586,7 +113594,7 @@ msgstr "{monster} ({affix})"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:431 game/gameplay/ArcaneWorldEffects.cpp:132 game/gameplay/ArmageddonSpell.cpp:43
-#: game/gameplay/ArmageddonSpell.cpp:57 game/gameplay/GameplayScreenRuntime.cpp:4045 game/party/PartySpellSystem.cpp:55
+#: game/gameplay/ArmageddonSpell.cpp:57 game/gameplay/GameplayScreenRuntime.cpp:4051 game/party/PartySpellSystem.cpp:55
 msgid "Spell failed"
 msgstr "Le sort a échoué"
 
@@ -113744,7 +113752,7 @@ msgid "Petrified"
 msgstr "Pétrifié"
 
 # imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1810 game/ui/GameplayPartyOverlayRenderer.cpp:12247
+#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1810 game/ui/GameplayPartyOverlayRenderer.cpp:12283
 msgid "Dead"
 msgstr "Mort"
 
@@ -113844,8 +113852,8 @@ msgid "Wand"
 msgstr "Baguette"
 
 # machine translation (Claude), review
-#: game/gameplay/GameMechanics.cpp:2961 game/ui/GameplayPartyOverlayRenderer.cpp:3589 game/ui/GameplayPartyOverlayRenderer.cpp:9732
-#: game/ui/GameplayPartyOverlayRenderer.cpp:9740
+#: game/gameplay/GameMechanics.cpp:2961 game/ui/GameplayPartyOverlayRenderer.cpp:3589 game/ui/GameplayPartyOverlayRenderer.cpp:9757
+#: game/ui/GameplayPartyOverlayRenderer.cpp:9765
 msgid "N/A"
 msgstr "n.disp."
 
@@ -114047,7 +114055,7 @@ msgid "{name} evades damage"
 msgstr "{name} évite les dégâts"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayCombatController.cpp:510 game/gameplay/GameplaySpellService.cpp:1112
+#: game/gameplay/GameplayCombatController.cpp:510 game/gameplay/GameplaySpellService.cpp:1113
 msgid "a spell"
 msgstr "un sort"
 
@@ -114259,7 +114267,7 @@ msgid "Bounty hunt"
 msgstr "Chasse à la prime"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayDialogController.cpp:2271 game/rules/maw/MawMonsterRules.cpp:1358
+#: game/gameplay/GameplayDialogController.cpp:2271 game/rules/maw/MawMonsterRules.cpp:1365
 msgid "Bounty"
 msgstr "Prime"
 
@@ -114506,7 +114514,7 @@ msgid "You found something ({item})!"
 msgstr "Vous avez trouvé quelque chose ({item}) !"
 
 # imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:481 game/gameplay/GameplayInputController.cpp:403 game/gameplay/GameplayScreenRuntime.cpp:1659
+#: assets_dev/engine/data_tables/english/Global.txt:481 game/gameplay/GameplayInputController.cpp:403 game/gameplay/GameplayScreenRuntime.cpp:1665
 msgid "You can't rest in turn-based mode!"
 msgstr "Vous ne pouvez pas vous reposer en mode tour à tour !"
 
@@ -114767,7 +114775,7 @@ msgstr "Il ne se passe rien."
 
 # machine translation (Claude), review
 #: game/gameplay/GameplayItemService.cpp:130 game/party/Party.cpp:2082 game/party/Party.cpp:2118
-#: game/party/Party.cpp:8538 game/party/Party.cpp:8862
+#: game/party/Party.cpp:8543 game/party/Party.cpp:8867
 msgid "Nothing to repair."
 msgstr "Rien à réparer."
 
@@ -114906,13 +114914,13 @@ msgstr "Les potions d’entretien sont en stock"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:449 game/gameplay/GameplayItemService.cpp:41 game/gameplay/HouseServiceRuntime.cpp:2585
-#: game/party/Party.cpp:8456 game/party/Party.cpp:8780 game/rules/maw/MawItemRules.cpp:3890
+#: game/party/Party.cpp:8461 game/party/Party.cpp:8785 game/rules/maw/MawItemRules.cpp:3890
 msgid "Identify Failed"
 msgstr "L’identification a échoué"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:451 game/gameplay/GameplayItemService.cpp:42 game/gameplay/GameplayScreenController.cpp:863
-#: game/gameplay/HouseServiceRuntime.cpp:2704 game/party/Party.cpp:8552 game/party/Party.cpp:8876
+#: game/gameplay/HouseServiceRuntime.cpp:2704 game/party/Party.cpp:8557 game/party/Party.cpp:8881
 msgid "Repair Failed"
 msgstr "La réparation a échoué"
 
@@ -114927,15 +114935,15 @@ msgid "Unknown scroll spell"
 msgstr "Sort de parchemin inconnu"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayItemService.cpp:75 game/party/Party.cpp:8428 game/party/Party.cpp:8524
-#: game/party/Party.cpp:8618 game/party/Party.cpp:8683 game/party/Party.cpp:8752
-#: game/party/Party.cpp:8848 game/party/Party.cpp:8939 game/party/Party.cpp:9001
+#: game/gameplay/GameplayItemService.cpp:75 game/party/Party.cpp:8433 game/party/Party.cpp:8529
+#: game/party/Party.cpp:8623 game/party/Party.cpp:8688 game/party/Party.cpp:8757
+#: game/party/Party.cpp:8853 game/party/Party.cpp:8944 game/party/Party.cpp:9006
 msgid "Unavailable."
 msgstr "Indisponible."
 
 # machine translation (Claude), review
 #: game/gameplay/GameplayItemService.cpp:84 game/gameplay/GameplayItemService.cpp:96 game/party/Party.cpp:2069
-#: game/party/Party.cpp:2096 game/party/Party.cpp:8442 game/party/Party.cpp:8766
+#: game/party/Party.cpp:2096 game/party/Party.cpp:8447 game/party/Party.cpp:8771
 msgid "Already identified."
 msgstr "Déjà identifié."
 
@@ -115086,17 +115094,17 @@ msgid "New loot"
 msgstr "Nouveau butin"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2432 game/party/Party.cpp:7739
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2432 game/party/Party.cpp:7744
 msgid "Stored with the crafting materials"
 msgstr "Rangé avec les matériaux d’artisanat"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2433 game/party/Party.cpp:7738
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2433 game/party/Party.cpp:7743
 msgid "Stored with the potions and reagents"
 msgstr "Rangé avec les potions et réactifs"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2434 game/party/Party.cpp:7740 game/party/Party.cpp:7768
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2434 game/party/Party.cpp:7745 game/party/Party.cpp:7773
 msgid "Stored with the quest items"
 msgstr "Rangé avec les objets de quête"
 
@@ -115243,7 +115251,7 @@ msgid "Learn Implants to open this socket"
 msgstr "Apprenez Implants pour ouvrir cet emplacement"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4676 game/scenario/ScenarioRuntimeDriver.cpp:4302
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4676 game/scenario/ScenarioRuntimeDriver.cpp:4307
 msgid "Can't equip that item there"
 msgstr "Impossible d’équiper cet objet ici"
 
@@ -115253,7 +115261,7 @@ msgid "Implants are fitted in the implants view"
 msgstr "Les implants se posent dans la vue des implants"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4785 game/party/Party.cpp:7922 game/party/Party.cpp:7936
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4785 game/party/Party.cpp:7927 game/party/Party.cpp:7941
 msgid "Can't equip that item"
 msgstr "Impossible d’équiper cet objet"
 
@@ -115496,7 +115504,7 @@ msgid "You can't rest here!"
 msgstr "Vous ne pouvez pas vous reposer ici !"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1651
+#: game/gameplay/GameplayScreenRuntime.cpp:1657
 msgid "You agreed to rest."
 msgstr "Vous avez accepté de vous reposer."
 
@@ -115506,78 +115514,78 @@ msgid "There are hostile enemies near!"
 msgstr "Des ennemis hostiles rodent dans les parages !"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1705
+#: game/gameplay/GameplayScreenRuntime.cpp:1711
 msgid "You are already resting."
 msgstr "Vous vous reposez déjà."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1729 game/gameplay/PlayerCommands.cpp:892
+#: game/gameplay/GameplayScreenRuntime.cpp:1735 game/gameplay/PlayerCommands.cpp:892
 msgid "You don't have enough food to rest."
 msgstr "Vous n’avez pas assez de nourriture pour vous reposer."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1810
+#: game/gameplay/GameplayScreenRuntime.cpp:1816
 msgid "You asked the others to rest."
 msgstr "Vous avez demandé aux autres de se reposer."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1834
+#: game/gameplay/GameplayScreenRuntime.cpp:1840
 msgid "The rest is off: {reason}"
 msgstr "Le repos est annulé : {reason}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1860
+#: game/gameplay/GameplayScreenRuntime.cpp:1866
 msgid "The party rests."
 msgstr "L’équipe se repose."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1860
+#: game/gameplay/GameplayScreenRuntime.cpp:1866
 msgid "The party waits."
 msgstr "L’équipe attend."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1892
+#: game/gameplay/GameplayScreenRuntime.cpp:1898
 msgid "You are rested."
 msgstr "Vous êtes reposé."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:2027
+#: game/gameplay/GameplayScreenRuntime.cpp:2033
 msgid "Choose an answer: the other players are waiting"
 msgstr "Choisissez une réponse : les autres joueurs attendent"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:2402
+#: game/gameplay/GameplayScreenRuntime.cpp:2408
 msgid "Your rest is interrupted."
 msgstr "Votre repos est interrompu."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:3302
+#: game/gameplay/GameplayScreenRuntime.cpp:3308
 msgid "Turn-based mode is not available in a co-op game."
 msgstr "Le mode tour à tour n’est pas disponible dans une partie en coop."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:3309
+#: game/gameplay/GameplayScreenRuntime.cpp:3315
 msgid "Not while time stands still"
 msgstr "Pas tant que le temps est arrêté"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:3329
+#: game/gameplay/GameplayScreenRuntime.cpp:3335
 msgid "Cannot leave turn-based mode now."
 msgstr "Impossible de quitter le mode tour à tour maintenant."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:3334
+#: game/gameplay/GameplayScreenRuntime.cpp:3340
 msgid "Turn-based mode"
 msgstr "Mode tour à tour"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:4011
+#: game/gameplay/GameplayScreenRuntime.cpp:4017
 msgid "That character is not active"
 msgstr "Ce personnage n’est pas actif"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:618 assets_dev/engine/ui/gameplay/menu.yml:109 assets_dev/engine/ui/gameplay/save_game.yml:94
-#: game/gameplay/GameplayScreenRuntime.cpp:4171
+#: game/gameplay/GameplayScreenRuntime.cpp:4177
 msgid "Save Game"
 msgstr "Sauvegarder"
 
@@ -115592,12 +115600,12 @@ msgid "Spell canceled"
 msgstr "Sort annulé"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:1207
+#: game/gameplay/GameplaySpellService.cpp:1208
 msgid "Select item for {spell}"
 msgstr "Sélectionnez un objet pour {spell}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:1246
+#: game/gameplay/GameplaySpellService.cpp:1247
 msgid "Set or recall beacon"
 msgstr "Positionner ou rappeler une balise"
 
@@ -115607,57 +115615,57 @@ msgid "Unknown quick spell"
 msgstr "Sort Rapide inconnu"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:1333
+#: game/gameplay/GameplaySpellService.cpp:1334
 msgid "Cast {spell}"
 msgstr "Jeter {spell}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:870
+#: game/gameplay/GameplaySpellService.cpp:871
 msgid "  {select} cast  {cancel} cancel"
 msgstr "  {select} : jeter  {cancel} : annuler"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:795 game/gameplay/GameplaySpellService.cpp:88
+#: game/gameplay/GameplaySpellService.cpp:796 game/gameplay/GameplaySpellService.cpp:88
 msgid "Finish current action"
 msgstr "Terminez l’action en cours"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:883
+#: game/gameplay/GameplaySpellService.cpp:884
 msgid "Select actor for {spell}"
 msgstr "Sélectionnez une créature pour {spell}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:885
+#: game/gameplay/GameplaySpellService.cpp:886
 msgid "Select character for {spell}"
 msgstr "Sélectionnez un personnage pour {spell}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:887
+#: game/gameplay/GameplaySpellService.cpp:888
 msgid "Select ground point for {spell}"
 msgstr "Sélectionnez un point au sol pour {spell}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:888
+#: game/gameplay/GameplaySpellService.cpp:889
 msgid "Select target for {spell}"
 msgstr "Sélectionnez la cible pour {spell}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:909
+#: game/gameplay/GameplaySpellService.cpp:910
 msgid "  Drag target  Spell button cast  Pause cancel"
 msgstr "  Glisser : viser  Bouton Sort : jeter  Pause : annuler"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:913
+#: game/gameplay/GameplaySpellService.cpp:914
 msgid "  Tap portrait  Pause cancel"
 msgstr "  Touchez un portrait  Pause : annuler"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:917 game/gameplay/GameplaySpellService.cpp:922 game/gameplay/GameplaySpellService.cpp:926
+#: game/gameplay/GameplaySpellService.cpp:918 game/gameplay/GameplaySpellService.cpp:923 game/gameplay/GameplaySpellService.cpp:927
 msgid "  Tap target  Pause cancel"
 msgstr "  Touchez la cible  Pause : annuler"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:929
+#: game/gameplay/GameplaySpellService.cpp:930
 msgid "  LMB cast  Esc cancel"
 msgstr "  Clic gauche : jeter  Esc : annuler"
 
@@ -115829,7 +115837,7 @@ msgstr "Cet établissement ne peut pas réparer d’objets."
 #: assets_dev/engine/ui/gameplay/settings_controls.yml:260 assets_dev/engine/ui/gameplay/settings_game.yml:260 assets_dev/engine/ui/gameplay/settings_game.yml:299
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:260 assets_dev/engine/ui/gameplay/settings_interface.yml:260 assets_dev/engine/ui/gameplay/settings_keyboard.yml:260
 #: assets_dev/engine/ui/gameplay/settings_updates.yml:260 assets_dev/engine/ui/gameplay/settings_video.yml:260 assets_dev/engine/ui/menu/settings_catalog.yml:27
-#: game/gameplay/HouseInteraction.cpp:1481 game/ui/screens/LoadGameScreen.cpp:1392 game/ui/screens/MainMenuLootFilter.cpp:407
+#: game/gameplay/HouseInteraction.cpp:1481 game/ui/screens/LoadGameScreen.cpp:1401 game/ui/screens/MainMenuLootFilter.cpp:407
 msgid "Rules"
 msgstr "Règles"
 
@@ -116455,9 +116463,9 @@ msgstr[1] "{count} objets vendus pour {gold} pièces d’or."
 
 # machine translation (Claude), review
 #: game/gameplay/HouseServiceRuntime.cpp:2402 game/gameplay/HouseServiceRuntime.cpp:2518 game/gameplay/HouseServiceRuntime.cpp:2637
-#: game/party/Party.cpp:8412 game/party/Party.cpp:8508 game/party/Party.cpp:8602
-#: game/party/Party.cpp:8667 game/party/Party.cpp:8735 game/party/Party.cpp:8831
-#: game/party/Party.cpp:8922 game/party/Party.cpp:8984
+#: game/party/Party.cpp:8417 game/party/Party.cpp:8513 game/party/Party.cpp:8607
+#: game/party/Party.cpp:8672 game/party/Party.cpp:8740 game/party/Party.cpp:8836
+#: game/party/Party.cpp:8927 game/party/Party.cpp:8989
 msgid "No item there."
 msgstr "Aucun objet ici."
 
@@ -117538,14 +117546,14 @@ msgid "Magic"
 msgstr "Magie"
 
 # machine translation (Claude), review
-#: game/outdoor/OutdoorGameView.cpp:684 game/ui/GameplayCraftingBenchRenderer.cpp:58 game/ui/GameplayHudOverlaySupport.cpp:2891
+#: game/outdoor/OutdoorGameView.cpp:684 game/ui/GameplayCraftingBenchRenderer.cpp:58 game/ui/GameplayHudOverlaySupport.cpp:2905
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2825 game/ui/GameplayPartyOverlayRenderer.cpp:6786
 msgid "Not identified"
 msgstr "Non identifié"
 
 # machine translation (Claude), review
 #: game/outdoor/OutdoorGameView.cpp:788 game/outdoor/OutdoorGameView.cpp:803 game/outdoor/OutdoorGameView.cpp:819
-#: game/outdoor/OutdoorGameView.cpp:840 game/outdoor/OutdoorGameView.cpp:843 game/ui/GameplayHudOverlaySupport.cpp:2886
+#: game/outdoor/OutdoorGameView.cpp:840 game/outdoor/OutdoorGameView.cpp:843 game/ui/GameplayHudOverlaySupport.cpp:2900
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2892
 msgid "Broken"
 msgstr "Cassé"
@@ -117657,12 +117665,12 @@ msgid "hard landing"
 msgstr "atterrissage brutal"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:3736 game/party/Party.cpp:3757 game/party/Party.cpp:7375
+#: game/party/Party.cpp:3736 game/party/Party.cpp:3757 game/party/Party.cpp:7380
 msgid "item granted"
 msgstr "objet obtenu"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:3764 game/party/Party.cpp:7421 game/party/Party.cpp:7584
+#: game/party/Party.cpp:3764 game/party/Party.cpp:7426 game/party/Party.cpp:7589
 msgid "item removed"
 msgstr "objet retiré"
 
@@ -117679,9 +117687,9 @@ msgstr "récompense retirée"
 # machine translation (Claude), review
 #: game/party/Party.cpp:4583 game/party/Party.cpp:4596 game/party/Party.cpp:4625
 #: game/party/Party.cpp:4661 game/party/Party.cpp:4777 game/party/Party.cpp:5084
-#: game/party/Party.cpp:5103 game/party/Party.cpp:5131 game/party/Party.cpp:7626
-#: game/party/Party.cpp:7733 game/party/Party.cpp:7763 game/party/Party.cpp:8007
-#: game/party/Party.cpp:8029
+#: game/party/Party.cpp:5103 game/party/Party.cpp:5131 game/party/Party.cpp:7631
+#: game/party/Party.cpp:7738 game/party/Party.cpp:7768 game/party/Party.cpp:8012
+#: game/party/Party.cpp:8034
 msgid "inventory full"
 msgstr "inventaire plein"
 
@@ -117696,114 +117704,114 @@ msgid "{name}'s skills were reset: {points} skill points."
 msgstr "Compétences de {name} réinitialisées : {points} points de compétence."
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:5836 game/party/Party.cpp:5866
+#: game/party/Party.cpp:5841 game/party/Party.cpp:5871
 msgid "party member recruited"
 msgstr "membre recruté"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:5924
+#: game/party/Party.cpp:5929
 msgid "adventurer moved to inn"
 msgstr "aventurier envoyé à l’auberge"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:5940
+#: game/party/Party.cpp:5945
 msgid "adventurer hired from inn"
 msgstr "aventurier engagé à l’auberge"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:6087
+#: game/party/Party.cpp:6092
 msgid "party member dismissed"
 msgstr "membre renvoyé"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:6111
+#: game/party/Party.cpp:6116
 msgid "party member replaced from roster"
 msgstr "membre remplacé depuis la liste"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7609
+#: game/party/Party.cpp:7614
 msgid "item picked up"
 msgstr "objet ramassé"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7631 game/party/Party.cpp:7778
+#: game/party/Party.cpp:7636 game/party/Party.cpp:7783
 msgid "item moved"
 msgstr "objet déplacé"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7699
+#: game/party/Party.cpp:7704
 msgid "not enough room to sort"
 msgstr "pas assez de place pour trier"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7704
+#: game/party/Party.cpp:7709
 msgid "inventory sorted"
 msgstr "inventaire trié"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7749
+#: game/party/Party.cpp:7754
 msgid "Only potions, bottles and reagents go here"
 msgstr "Seuls les potions, flacons et réactifs vont ici"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7750
+#: game/party/Party.cpp:7755
 msgid "Only crafting materials go here"
 msgstr "Seuls les matériaux d’artisanat vont ici"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7751
+#: game/party/Party.cpp:7756
 msgid "Only quest items go here"
 msgstr "Seuls les objets de quête vont ici"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7778 game/party/Party.cpp:8071
+#: game/party/Party.cpp:7783 game/party/Party.cpp:8076
 msgid "item swapped"
 msgstr "objets échangés"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7829
+#: game/party/Party.cpp:7834
 msgid "item unequipped"
 msgstr "objet retiré"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7885 game/party/Party.cpp:7891
+#: game/party/Party.cpp:7890 game/party/Party.cpp:7896
 msgid "cannot equip"
 msgstr "impossible à équiper"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7970
+#: game/party/Party.cpp:7975
 msgid "Level {level} required"
 msgstr "Niveau {level} requis"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:8075
+#: game/party/Party.cpp:8080
 msgid "item equipped"
 msgstr "objet équipé"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:8472 game/party/Party.cpp:8634 game/party/Party.cpp:8796
-#: game/party/Party.cpp:8955
+#: game/party/Party.cpp:8477 game/party/Party.cpp:8639 game/party/Party.cpp:8801
+#: game/party/Party.cpp:8960
 msgid "item identified"
 msgstr "objet identifié"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:8569 game/party/Party.cpp:8700 game/party/Party.cpp:8893
-#: game/party/Party.cpp:9018
+#: game/party/Party.cpp:8574 game/party/Party.cpp:8705 game/party/Party.cpp:8898
+#: game/party/Party.cpp:9023
 msgid "item repaired"
 msgstr "objet réparé"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:9055
+#: game/party/Party.cpp:9060
 msgid "class changed"
 msgstr "classe changée"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:9243
+#: game/party/Party.cpp:9248
 msgid "lich transformation applied"
 msgstr "transformation en liche appliquée"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:9506
+#: game/party/Party.cpp:9511
 msgid "An equipped relic exacts its weekly price"
 msgstr "Une relique équipée exige son tribut hebdomadaire"
 
@@ -117868,7 +117876,7 @@ msgid "Need character target"
 msgstr "Il faut cibler un personnage"
 
 # machine translation (Claude), review
-#: game/party/PartySpellSystem.cpp:2360 game/ui/GameplayPartyOverlayRenderer.cpp:11562
+#: game/party/PartySpellSystem.cpp:2360 game/ui/GameplayPartyOverlayRenderer.cpp:11587
 msgid "Select item target"
 msgstr "Sélectionnez l’objet cible"
 
@@ -118157,8 +118165,8 @@ msgstr "Domination"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/Global.txt:436 game/party/SkillData.cpp:404 game/rules/SoloTalents.cpp:601
-#: game/rules/maw/MawItemRules.cpp:4176 game/ui/GameplayAlchemyBenchView.cpp:400 game/ui/GameplayHudOverlaySupport.cpp:1968
-#: game/ui/GameplayJournalAuras.cpp:102 game/ui/GameplayJournalTrainers.cpp:65 game/ui/screens/NewGameScreenPartySheet.cpp:83
+#: game/rules/maw/MawItemRules.cpp:4176 game/ui/GameplayAlchemyBenchView.cpp:400 game/ui/GameplayHudOverlaySupport.cpp:1982
+#: game/ui/GameplayJournalAuras.cpp:102 game/ui/GameplayJournalTrainers.cpp:65 game/ui/screens/NewGameScreenPartySheet.cpp:84
 #: game/ui/screens/PartyCreationSheet.cpp:20
 msgid "Expert"
 msgstr "Expert"
@@ -118167,14 +118175,14 @@ msgstr "Expert"
 #: assets_dev/engine/data_tables/class_extra.txt:26 assets_dev/engine/data_tables/english/Global.txt:435 assets_dev/engine/data_tables/english/class.txt:26
 #: assets_dev/engine/data_tables/monster_data.txt:310 assets_dev/engine/data_tables/npc_topic.txt:815 assets_dev/engine/data_tables/npc_topic.txt:816
 #: game/party/SkillData.cpp:406 game/rules/SoloTalents.cpp:601 game/rules/maw/MawItemRules.cpp:4176
-#: game/ui/GameplayAlchemyBenchView.cpp:402 game/ui/GameplayHudOverlaySupport.cpp:1969 game/ui/GameplayJournalAuras.cpp:103
-#: game/ui/GameplayJournalTrainers.cpp:65 game/ui/screens/NewGameScreenPartySheet.cpp:84 game/ui/screens/PartyCreationSheet.cpp:21
+#: game/ui/GameplayAlchemyBenchView.cpp:402 game/ui/GameplayHudOverlaySupport.cpp:1983 game/ui/GameplayJournalAuras.cpp:103
+#: game/ui/GameplayJournalTrainers.cpp:65 game/ui/screens/NewGameScreenPartySheet.cpp:85 game/ui/screens/PartyCreationSheet.cpp:21
 msgid "Master"
 msgstr "Maître"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:228 game/party/SkillData.cpp:408 game/rules/maw/MawItemRules.cpp:4176
-#: game/ui/GameplayAlchemyBenchView.cpp:404 game/ui/GameplayJournalAuras.cpp:103 game/ui/screens/NewGameScreenPartySheet.cpp:84
+#: game/ui/GameplayAlchemyBenchView.cpp:404 game/ui/GameplayJournalAuras.cpp:103 game/ui/screens/NewGameScreenPartySheet.cpp:85
 #: game/ui/screens/PartyCreationSheet.cpp:21
 msgid "Grandmaster"
 msgstr "Grand maître"
@@ -118209,127 +118217,127 @@ msgid "Speed +{percent} %, {duration}"
 msgstr "Vitesse +{percent} %, {duration}"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:21 game/rules/DoomfallAffixes.cpp:61
+#: game/rules/BossAffixNames.cpp:19 game/rules/DoomfallAffixes.cpp:61
 msgctxt "monster affix"
 msgid "Summoner"
 msgstr "invocateur"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:22 game/rules/DoomfallAffixes.cpp:67
+#: game/rules/BossAffixNames.cpp:20 game/rules/DoomfallAffixes.cpp:67
 msgctxt "monster affix"
 msgid "Venomous"
 msgstr "venin"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:23 game/rules/DoomfallAffixes.cpp:50
+#: game/rules/BossAffixNames.cpp:21 game/rules/DoomfallAffixes.cpp:50
 msgctxt "monster affix"
 msgid "Plagueborn"
 msgstr "peste"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:24
+#: game/rules/BossAffixNames.cpp:22
 msgctxt "monster affix"
 msgid "Fixator"
 msgstr "traqueur des faibles"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:25
+#: game/rules/BossAffixNames.cpp:23
 msgctxt "monster affix"
 msgid "Exploding"
 msgstr "explosion"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:26 game/rules/DoomfallAffixes.cpp:66
+#: game/rules/BossAffixNames.cpp:24 game/rules/DoomfallAffixes.cpp:66
 msgctxt "monster affix"
 msgid "Thorn"
 msgstr "épines"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:27 game/rules/DoomfallAffixes.cpp:53
+#: game/rules/BossAffixNames.cpp:25 game/rules/DoomfallAffixes.cpp:53
 msgctxt "monster affix"
 msgid "Reflecting"
 msgstr "réflexion"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:28
+#: game/rules/BossAffixNames.cpp:26
 msgctxt "monster affix"
 msgid "Adamantite"
 msgstr "adamantite"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:29 game/rules/DoomfallAffixes.cpp:63
+#: game/rules/BossAffixNames.cpp:27 game/rules/DoomfallAffixes.cpp:63
 msgctxt "monster affix"
 msgid "Swapper"
 msgstr "permutation"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:30 game/rules/DoomfallAffixes.cpp:54
+#: game/rules/BossAffixNames.cpp:28 game/rules/DoomfallAffixes.cpp:54
 msgctxt "monster affix"
 msgid "Regenerating"
 msgstr "régénération"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:31 game/rules/DoomfallAffixes.cpp:51
+#: game/rules/BossAffixNames.cpp:29 game/rules/DoomfallAffixes.cpp:51
 msgctxt "monster affix"
 msgid "Puller"
 msgstr "attraction"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:32 game/rules/DoomfallAffixes.cpp:42
+#: game/rules/BossAffixNames.cpp:30 game/rules/DoomfallAffixes.cpp:42
 msgctxt "monster affix"
 msgid "Leecher"
 msgstr "sangsue"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:33 game/rules/DoomfallAffixes.cpp:64
+#: game/rules/BossAffixNames.cpp:31 game/rules/DoomfallAffixes.cpp:64
 msgctxt "monster affix"
 msgid "Swift"
 msgstr "vitesse"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:34 game/rules/DoomfallAffixes.cpp:55
+#: game/rules/BossAffixNames.cpp:32 game/rules/DoomfallAffixes.cpp:55
 msgctxt "monster affix"
 msgid "Shadow"
 msgstr "ombre"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:35
+#: game/rules/BossAffixNames.cpp:33
 msgctxt "monster affix"
 msgid "Broodlord"
 msgstr "seigneur de la couvée"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:36
+#: game/rules/BossAffixNames.cpp:34
 msgctxt "monster affix"
 msgid "Broodling"
 msgstr "rejeton de la couvée"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:37
+#: game/rules/BossAffixNames.cpp:35
 msgctxt "monster affix"
 msgid "Omnipotent"
 msgstr "omnipotence"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:38
+#: game/rules/BossAffixNames.cpp:36
 msgctxt "monster affix"
 msgid "Unstoppable"
 msgstr "imparable"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:39 game/rules/DoomfallAffixes.cpp:28
+#: game/rules/BossAffixNames.cpp:37 game/rules/DoomfallAffixes.cpp:28
 msgctxt "monster affix"
 msgid "Berserker"
 msgstr "berserker"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:40
+#: game/rules/BossAffixNames.cpp:38
 msgctxt "monster affix"
 msgid "Cryptic"
 msgstr "énigme"
 
 # machine translation (Claude), review
-#: game/rules/BossAffixes.cpp:41
+#: game/rules/BossAffixNames.cpp:39
 msgctxt "monster affix"
 msgid "Skilled"
 msgstr "adresse"
@@ -119500,7 +119508,7 @@ msgid "{name} - Elemental stacks"
 msgstr "{name} - Charges élémentaires"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawClassRules.cpp:413 game/ui/GameplayHudOverlaySupport.cpp:1426
+#: game/rules/maw/MawClassRules.cpp:413 game/ui/GameplayHudOverlaySupport.cpp:1440
 msgid "{count} stack"
 msgid_plural "{count} stacks"
 msgstr[0] "{count} charge"
@@ -120415,7 +120423,7 @@ msgid "Nothing slain yet"
 msgstr "Rien de tué pour l’instant"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawItemRules.cpp:2641 game/ui/GameplayHudOverlaySupport.cpp:1397 game/ui/GameplayHudOverlaySupport.cpp:1540
+#: game/rules/maw/MawItemRules.cpp:2641 game/ui/GameplayHudOverlaySupport.cpp:1411 game/ui/GameplayHudOverlaySupport.cpp:1554
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2941 game/ui/GameplayPartyOverlayRenderer.cpp:2953
 msgid "Power: {power}"
 msgstr "Puissance : {power}"
@@ -120905,7 +120913,7 @@ msgstr "Démon"
 #: assets_dev/engine/data_tables/arcomage_cards.txt:98 assets_dev/engine/data_tables/class_extra.txt:12 assets_dev/engine/data_tables/english/Global.txt:694
 #: assets_dev/engine/data_tables/english/class.txt:12 assets_dev/engine/data_tables/house_data.txt:776 assets_dev/engine/data_tables/monster_data.txt:74
 #: assets_dev/engine/data_tables/npc_topic.txt:1817 assets_dev/engine/data_tables/npc_topic.txt:793 game/rules/maw/MawItemRules.cpp:889
-#: game/ui/screens/NewGameScreenPartySheet.cpp:53
+#: game/ui/screens/NewGameScreenPartySheet.cpp:54
 msgid "Dragon"
 msgstr "Dragon"
 
@@ -120990,24 +120998,24 @@ msgid "Spell drain"
 msgstr "Drain de sort"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:1273
+#: game/rules/maw/MawMonsterRules.cpp:1280
 msgid "You need to clear the area COMPLETELY first."
 msgstr "Vous devez d’abord nettoyer COMPLETEMENT la zone."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:1284
+#: game/rules/maw/MawMonsterRules.cpp:1291
 msgid "You need to clear {place} COMPLETELY first."
 msgstr "Vous devez d’abord nettoyer COMPLETEMENT {place}."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:1527
+#: game/rules/maw/MawMonsterRules.cpp:1534
 msgid ""
 "You have cleared this dungeon. Resetting it brings its common monsters back no stronger than now, with no second completion reward."
 msgstr ""
 "Vous avez nettoyé ce donjon. Le réinitialiser ramène ses monstres ordinaires pas plus forts que maintenant, sans seconde récompense d’achèvement."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:1535
+#: game/rules/maw/MawMonsterRules.cpp:1542
 msgid ""
 "You have cleared this dungeon. Resetting it brings every monster back {levels} level stronger than at first, with no second completion reward."
 msgid_plural ""
@@ -121018,14 +121026,14 @@ msgstr[1] ""
 "Vous avez nettoyé ce donjon. Le réinitialiser ramène tous les monstres avec {levels} niveaux de plus qu’au départ, sans seconde récompense d’achèvement."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:1546
+#: game/rules/maw/MawMonsterRules.cpp:1553
 msgid ""
 "You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger than at first, with no second completion reward."
 msgstr ""
 "Vous avez nettoyé ce donjon. Le réinitialiser ramène ses monstres ordinaires à peine plus forts qu’au départ, sans seconde récompense d’achèvement."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:1550
+#: game/rules/maw/MawMonsterRules.cpp:1557
 msgid ""
 "You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} level stronger than at first, with no second completion reward."
 msgid_plural ""
@@ -121036,112 +121044,112 @@ msgstr[1] ""
 "Vous avez nettoyé ce donjon. Le réinitialiser ramène ses monstres ordinaires avec en moyenne {levels} niveaux de plus qu’au départ, sans seconde récompense d’achèvement."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:1567
+#: game/rules/maw/MawMonsterRules.cpp:1574
 msgid ""
 "No foe will come back here after what happened. This dungeon cannot be reset."
 msgstr ""
 "Aucun ennemi ne reviendra ici après ce qui s’est passé. Ce donjon ne peut pas être réinitialisé."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2064
+#: game/rules/maw/MawMonsterRules.cpp:2071
 msgid "Fly is allowed without restrictions here"
 msgstr "Le sort Vol est autorisé ici sans restriction"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2086
+#: game/rules/maw/MawMonsterRules.cpp:2093
 msgid "Monsters are weakened and can no longer resurrect"
 msgstr "Les monstres sont affaiblis et ne peuvent plus ressusciter"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2134
+#: game/rules/maw/MawMonsterRules.cpp:2141
 msgid "Madness is not a place for cowards"
 msgstr "La Folie n’est pas un lieu pour les lâches"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2235
+#: game/rules/maw/MawMonsterRules.cpp:2242
 msgid "There is no unfinished rift of mine for you to repeat."
 msgstr "Vous n’avez aucune de mes failles inachevées à refaire."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2243
+#: game/rules/maw/MawMonsterRules.cpp:2250
 msgid ""
 "The rift is not open: use the map I gave you. Should you slay {percent}% of its creatures and find no way to finish, I can close the rift and give you its map again."
 msgstr ""
 "La faille n’est pas ouverte : utilisez la carte que je vous ai donnée. Si vous tuez {percent} % de ses créatures sans trouver le moyen d’en finir, je pourrai refermer la faille et vous redonner sa carte."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2268
+#: game/rules/maw/MawMonsterRules.cpp:2275
 msgid ""
 "You have slain {slain} of the {counted} creatures in the rift in {map}. Slay {needed} of them, {percent}%, and I can close the rift and give you its map again."
 msgstr ""
 "Vous avez tué {slain} des {counted} créatures de la faille de {map}. Tuez-en {needed}, soit {percent} %, et je pourrai refermer la faille et vous redonner sa carte."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2276
+#: game/rules/maw/MawMonsterRules.cpp:2283
 msgid "I cannot close a rift you stand in. Leave it, then ask me again."
 msgstr ""
 "Je ne peux pas refermer une faille où vous vous trouvez. Quittez-la, puis revenez me le demander."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2283
+#: game/rules/maw/MawMonsterRules.cpp:2290
 msgid ""
 "You opened the rift in {map} and never set foot in it. I can close it and give you its map again. Type \"yes\" to have it so."
 msgstr ""
 "Vous avez ouvert la faille de {map} sans jamais y mettre les pieds. Je peux la refermer et vous redonner sa carte. Tapez \"yes\" pour qu’il en soit ainsi."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2286
+#: game/rules/maw/MawMonsterRules.cpp:2293
 msgid ""
 "You have slain {slain} of the {counted} creatures in the rift in {map}. I can close this rift unfinished and give you its map again: what you slew and left there is lost. Type \"yes\" to have it so."
 msgstr ""
 "Vous avez tué {slain} des {counted} créatures de la faille de {map}. Je peux refermer cette faille inachevée et vous redonner sa carte : ce que vous y avez tué et laissé sera perdu. Tapez \"yes\" pour qu’il en soit ainsi."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2303 game/rules/maw/MawMonsterRules.cpp:2470
+#: game/rules/maw/MawMonsterRules.cpp:2310 game/rules/maw/MawMonsterRules.cpp:2477
 msgid "Your packs are too full to take the map."
 msgstr "Votre inventaire est trop plein pour prendre la carte."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2310
+#: game/rules/maw/MawMonsterRules.cpp:2317
 msgid ""
 "The rift in {map} is closed. Take this map: it opens {target} anew (Map Level {level}). You will find it among the crafting materials in your inventory."
 msgstr ""
 "La faille de {map} est refermée. Prenez cette carte : elle rouvrira {target} (niveau de carte {level}). Vous la trouverez dans votre inventaire, parmi les matériaux d’artisanat."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2369
+#: game/rules/maw/MawMonsterRules.cpp:2376
 msgid ""
 "The rift leads nowhere but back: use the Dimensional Portal or Town Portal."
 msgstr ""
 "La faille ne mène nulle part, sinon en arrière : utilisez le Portail dimensionnel ou la Porte de rappel."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2380
+#: game/rules/maw/MawMonsterRules.cpp:2387
 msgid ""
 "No road leads out of a rift: use the Dimensional Portal or Town Portal."
 msgstr ""
 "Aucune route ne sort d’une faille : utilisez le Portail dimensionnel ou la Porte de rappel."
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2385
+#: game/rules/maw/MawMonsterRules.cpp:2392
 msgid "Lloyd's Beacon finds no hold in a rift."
 msgstr "La Balise de Lloyd ne trouve aucune prise dans une faille."
 
 # machine translation (Codex), review
-#: game/rules/maw/MawMonsterRules.cpp:2407
+#: game/rules/maw/MawMonsterRules.cpp:2414
 msgid "Come back when everyone in your party has reached level 50."
 msgstr ""
 "Revenez quand tous les membres de votre équipe auront atteint le niveau 50."
 
 # machine translation (Codex), review
-#: game/rules/maw/MawMonsterRules.cpp:2416
+#: game/rules/maw/MawMonsterRules.cpp:2423
 msgid ""
 "I can divide your experience equally. Each of you would have {amount} experience. Type yes to accept."
 msgstr ""
 "Je peux répartir votre expérience à parts égales. Chacun de vous aurait alors {amount} points d’expérience. Tapez yes pour accepter."
 
 # machine translation (Codex), review
-#: game/rules/maw/MawMonsterRules.cpp:2425
+#: game/rules/maw/MawMonsterRules.cpp:2432
 msgid "Your experience is now shared equally."
 msgstr "Votre expérience est maintenant répartie à parts égales."
 
@@ -122099,7 +122107,7 @@ msgid "Alchemy Bench"
 msgstr "Etabli d’alchimie"
 
 # machine translation (Claude), review
-#: game/ui/GameplayAlchemyBenchRenderer.cpp:221 game/ui/GameplayPartyOverlayRenderer.cpp:10545
+#: game/ui/GameplayAlchemyBenchRenderer.cpp:221 game/ui/GameplayPartyOverlayRenderer.cpp:10570
 msgid "Workbench"
 msgstr "Établi"
 
@@ -122356,8 +122364,8 @@ msgstr "toute l’équipe, cliquez ou glissez pour placer"
 #: assets_dev/engine/ui/gameplay/alchemy_bench.yml:388 assets_dev/engine/ui/gameplay/alchemy_bench.yml:509 assets_dev/engine/ui/gameplay/alchemy_bench.yml:756
 #: game/ui/GameplayAlchemyBenchRenderer.cpp:673 game/ui/GameplayCombatLogPanel.cpp:848 game/ui/GameplayCraftingBenchRenderer.cpp:166
 #: game/ui/GameplayCraftingBenchRenderer.cpp:534 game/ui/GameplayJournalProgress.cpp:56 game/ui/GameplaySoloBarSelector.cpp:97
-#: game/ui/HouseShopLedger.cpp:76 game/ui/screens/LoadGameScreen.cpp:2565 game/ui/screens/LoadGameScreen.cpp:2622
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1583
+#: game/ui/HouseShopLedger.cpp:76 game/ui/screens/LoadGameScreen.cpp:2590 game/ui/screens/LoadGameScreen.cpp:2647
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1739
 msgid "All"
 msgstr "Tout"
 
@@ -122386,7 +122394,7 @@ msgid "Needs {mastery} Alchemy. Safe for {alchemist}."
 msgstr "Requiert {mastery} en Alchimie. Sans risque pour {alchemist}."
 
 # machine translation (Claude), review
-#: game/ui/GameplayAlchemyBenchRenderer.cpp:781 game/ui/screens/LoadGameScreen.cpp:1251
+#: game/ui/GameplayAlchemyBenchRenderer.cpp:781 game/ui/screens/LoadGameScreen.cpp:1252
 msgid "Automatic"
 msgstr "Automatique"
 
@@ -123558,7 +123566,7 @@ msgid "Packs"
 msgstr "Inventaire"
 
 # machine translation (Claude), review
-#: game/ui/GameplayCraftingBenchRenderer.cpp:180 game/ui/GameplayPartyOverlayRenderer.cpp:10602
+#: game/ui/GameplayCraftingBenchRenderer.cpp:180 game/ui/GameplayPartyOverlayRenderer.cpp:10627
 msgid "Search items"
 msgstr "Chercher un objet"
 
@@ -123648,10 +123656,10 @@ msgstr "Appliquer x{count}"
 #: assets_dev/engine/ui/gameplay/dialogue.yml:322 assets_dev/engine/ui/gameplay/load_game.yml:443 assets_dev/engine/ui/gameplay/mm9_formation.yml:190
 #: assets_dev/engine/ui/gameplay/save_game.yml:463 game/ui/GameplayCraftingBenchRenderer.cpp:520 game/ui/GameplayDialogueRenderer.cpp:925
 #: game/ui/GameplayDialogueRenderer.cpp:954 game/ui/GameplayFormationBuilder.cpp:454 game/ui/screens/CoopMenuScreen.cpp:461
-#: game/ui/screens/CoopMenuScreen.cpp:478 game/ui/screens/LoadGameScreen.cpp:2283 game/ui/screens/LoadGameScreen.cpp:2451
-#: game/ui/screens/LoadGameScreen.cpp:2467 game/ui/screens/LoadGameScreen.cpp:2512 game/ui/screens/LoadGameScreen.cpp:747
-#: game/ui/screens/LoadGameScreen.cpp:775 game/ui/screens/LoadGameScreen.cpp:840 game/ui/screens/LoadGameScreen.cpp:934
-#: game/ui/screens/LoadGameScreen.cpp:990 game/ui/screens/MainMenuScreen.cpp:1262 game/ui/screens/MainMenuScreen.cpp:1345
+#: game/ui/screens/CoopMenuScreen.cpp:478 game/ui/screens/LoadGameScreen.cpp:2308 game/ui/screens/LoadGameScreen.cpp:2476
+#: game/ui/screens/LoadGameScreen.cpp:2492 game/ui/screens/LoadGameScreen.cpp:2537 game/ui/screens/LoadGameScreen.cpp:748
+#: game/ui/screens/LoadGameScreen.cpp:776 game/ui/screens/LoadGameScreen.cpp:841 game/ui/screens/LoadGameScreen.cpp:935
+#: game/ui/screens/LoadGameScreen.cpp:991 game/ui/screens/MainMenuScreen.cpp:1262 game/ui/screens/MainMenuScreen.cpp:1345
 #: game/ui/screens/MainMenuScreen.cpp:1361 game/ui/screens/MainMenuScreen.cpp:1381 game/ui/screens/MainMenuScreen.cpp:1523
 #: game/ui/screens/MainMenuScreen.cpp:2188 game/ui/screens/MainMenuScreen.cpp:2224 game/ui/screens/MainMenuScreen.cpp:2354
 #: game/ui/screens/MainMenuScreen.cpp:2402 game/ui/screens/MainMenuScreen.cpp:566 game/ui/screens/MainMenuScreen.cpp:585
@@ -124020,7 +124028,7 @@ msgstr "{title}, enseigne à {name}"
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:208 assets_dev/engine/data_tables/npc_news.txt:395 assets_dev/engine/data_tables/npc_news.txt:597
 #: assets_dev/engine/ui/gameplay/character.yml:167 assets_dev/engine/ui/gameplay/character_creation.yml:244 assets_dev/engine/ui/gameplay/quick_reference.yml:182
-#: game/ui/GameplayHiveMind.cpp:761 game/ui/screens/NewGameScreenPartySheet.cpp:859 game/ui/screens/NewGameScreenPartySheet.cpp:861
+#: game/ui/GameplayHiveMind.cpp:761 game/ui/screens/NewGameScreenPartySheet.cpp:1015 game/ui/screens/NewGameScreenPartySheet.cpp:1017
 msgid "Skills"
 msgstr "Compétences"
 
@@ -124264,7 +124272,7 @@ msgid "{count} x {damage}"
 msgstr "{count} x {damage}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1296 game/ui/GameplayHudOverlaySupport.cpp:1509
+#: game/ui/GameplayHudOverlaySupport.cpp:1296 game/ui/GameplayHudOverlaySupport.cpp:1523
 msgid "{buff} - {duration}"
 msgstr "{buff} - {duration}"
 
@@ -124279,47 +124287,66 @@ msgid "Damage: {damage}, average {average}"
 msgstr "Dégâts : {damage}, moyenne {average}"
 
 # machine translation (Claude), review
+#: game/ui/GameplayHudOverlaySupport.cpp:1354
+msgid ""
+"MAW's challenge for one adventurer: double base HP and SP, a fifth of the experience, no companions."
+msgstr ""
+"Le défi de MAW pour un seul aventurier : points de santé et de sort de base doublés, un cinquième de l’expérience, aucun compagnon."
+
+# machine translation (Claude), review
+#: game/ui/GameplayHudOverlaySupport.cpp:1357
+msgid "One adventurer in first person, with talents in place of companions."
+msgstr ""
+"Un seul aventurier à la première personne, avec des talents à la place des compagnons."
+
+# machine translation (Claude), review
+#: game/ui/GameplayHudOverlaySupport.cpp:1358
+#| msgid "One adventurer in first person, with an action bar"
+msgid "One adventurer in first person, without companions."
+msgstr "Un seul aventurier à la première personne, sans compagnons."
+
+# machine translation (Claude), review
 #: game/ui/GameplayHudOverlaySupport.cpp:143
 msgid "Critical hit: {chance} % chance, x{multiplier} damage"
 msgstr "Coup critique : {chance} % de chances, dégâts x{multiplier}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1432
+#: game/ui/GameplayHudOverlaySupport.cpp:1446
 msgid "Protecting: {time}"
 msgstr "Protection : {time}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1437
+#: game/ui/GameplayHudOverlaySupport.cpp:1451
 msgid "Cooldown: {time}"
 msgstr "Recharge : {time}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1442
+#: game/ui/GameplayHudOverlaySupport.cpp:1456
 msgid "Ready"
 msgstr "Prêt"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1467 game/ui/GameplaySoloTalentsPage.cpp:495
+#: game/ui/GameplayHudOverlaySupport.cpp:1481 game/ui/GameplaySoloTalentsPage.cpp:495
 msgid "Active · cooldown {seconds} s"
 msgstr "Actif · recharge {seconds} s"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1469 game/ui/GameplaySoloTalentsPage.cpp:497
+#: game/ui/GameplayHudOverlaySupport.cpp:1483 game/ui/GameplaySoloTalentsPage.cpp:497
 msgid "Passive"
 msgstr "Passif"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1471 game/ui/GameplaySoloTalentsPage.cpp:503
+#: game/ui/GameplayHudOverlaySupport.cpp:1485 game/ui/GameplaySoloTalentsPage.cpp:503
 msgid "Now (rank {rank}): {effect}"
 msgstr "Actuel (rang {rank}) : {effect}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1473 game/ui/GameplaySoloTalentsPage.cpp:510
+#: game/ui/GameplayHudOverlaySupport.cpp:1487 game/ui/GameplaySoloTalentsPage.cpp:510
 msgid "Next (rank {rank}): {effect}"
 msgstr "Suivant (rang {rank}) : {effect}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1482 game/ui/GameplaySoloBarSelector.cpp:194
+#: game/ui/GameplayHudOverlaySupport.cpp:1496 game/ui/GameplaySoloBarSelector.cpp:194
 msgid "Pets: {order}"
 msgstr "Familiers : {order}"
 
@@ -124329,61 +124356,61 @@ msgid "Spells deal {percent} % of their damage here."
 msgstr "Les sorts infligent ici {percent} % de leurs dégâts."
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1501
+#: game/ui/GameplayHudOverlaySupport.cpp:1515
 msgid "Active Party Buffs"
 msgstr "Effets actifs de l’équipe"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1517
+#: game/ui/GameplayHudOverlaySupport.cpp:1531
 msgid "Click: open the aura panel"
 msgstr "Clic : ouvrir le panneau des auras"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1634
+#: game/ui/GameplayHudOverlaySupport.cpp:1648
 msgid "Member"
 msgstr "Membre"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1639
+#: game/ui/GameplayHudOverlaySupport.cpp:1653
 msgid "{name} the {class}"
 msgstr "{name}, {class}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1663 game/ui/GameplayHudOverlaySupport.cpp:1668
+#: game/ui/GameplayHudOverlaySupport.cpp:1677 game/ui/GameplayHudOverlaySupport.cpp:1682
 msgid "({points} held)"
 msgstr "({points} maintenus)"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1722
+#: game/ui/GameplayHudOverlaySupport.cpp:1736
 msgid "{count} spin"
 msgid_plural "{count} spins"
 msgstr[0] "{count} rotation"
 msgstr[1] "{count} rotations"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1724
+#: game/ui/GameplayHudOverlaySupport.cpp:1738
 msgid "{count} blow"
 msgid_plural "{count} blows"
 msgstr[0] "{count} coup"
 msgstr[1] "{count} coups"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1734
+#: game/ui/GameplayHudOverlaySupport.cpp:1748
 msgid "Enraged: +{percent}% damage"
 msgstr "Enragé : +{percent}% de dégâts"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1936 game/ui/GameplayJournalAuras.cpp:830
+#: game/ui/GameplayHudOverlaySupport.cpp:1950 game/ui/GameplayJournalAuras.cpp:830
 msgid "Reserved"
 msgstr "Réservé"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1962
+#: game/ui/GameplayHudOverlaySupport.cpp:1976
 msgid "{mastery}: {text}"
 msgstr "{mastery} : {text}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:1970 game/ui/GameplayJournalTrainers.cpp:66
+#: game/ui/GameplayHudOverlaySupport.cpp:1984 game/ui/GameplayJournalTrainers.cpp:66
 msgid "Grand Master"
 msgstr "Grand maître"
 
@@ -124398,33 +124425,33 @@ msgid "Constant"
 msgstr "Permanent"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:2990
+#: game/ui/GameplayHudOverlaySupport.cpp:3004
 msgid "Shared with all players; it stays in the host's world"
 msgstr "Partagé avec tous les joueurs ; reste dans le monde de l’hôte"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:2991
+#: game/ui/GameplayHudOverlaySupport.cpp:3005
 msgid "Shared with all players: closed, things can only be taken out"
 msgstr ""
 "Partagé avec tous les joueurs : fermé, on peut seulement en retirer des objets"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:2994
+#: game/ui/GameplayHudOverlaySupport.cpp:3008
 msgid "The party's crafting materials (Shift+B)"
 msgstr "Les matériaux d’artisanat de l’équipe (Maj+B)"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:2995
+#: game/ui/GameplayHudOverlaySupport.cpp:3009
 msgid "The party's potions, bottles and reagents"
 msgstr "Les potions, flacons et réactifs de l’équipe"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:2996
+#: game/ui/GameplayHudOverlaySupport.cpp:3010
 msgid "The party's quest items"
 msgstr "Les objets de quête de l’équipe"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:2997
+#: game/ui/GameplayHudOverlaySupport.cpp:3011
 msgid "New loot: what you leave here is trash"
 msgstr "Nouveau butin : ce que vous laissez ici est de la camelote"
 
@@ -124436,7 +124463,7 @@ msgstr[0] "{value} Heure"
 msgstr[1] "{value} Heures"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:3048 game/ui/GameplayPartyOverlayRenderer.cpp:11737
+#: game/ui/GameplayHudOverlaySupport.cpp:3062 game/ui/GameplayPartyOverlayRenderer.cpp:11762
 msgid "Rotation"
 msgstr "Rotation"
 
@@ -124455,7 +124482,7 @@ msgstr[0] "{value} Seconde"
 msgstr[1] "{value} Secondes"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:360 game/ui/GameplayPartyOverlayRenderer.cpp:11931
+#: game/ui/GameplayHudOverlaySupport.cpp:360 game/ui/GameplayPartyOverlayRenderer.cpp:11956
 msgid "Level: {value}"
 msgstr "Niveau : {value}"
 
@@ -125157,7 +125184,7 @@ msgstr[0] "{count} mort"
 msgstr[1] "{count} morts"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/ruleset_rules.yml:128 game/ui/GameplayJournalProgress.cpp:779 game/ui/screens/NewGameScreen.cpp:2341
+#: assets_dev/engine/ui/gameplay/ruleset_rules.yml:128 game/ui/GameplayJournalProgress.cpp:779 game/ui/screens/NewGameScreen.cpp:2347
 msgid "Player's guide"
 msgstr "Guide du joueur"
 
@@ -125194,7 +125221,7 @@ msgstr "Continent"
 #: assets_dev/engine/data_tables/english/Global.txt:134 assets_dev/engine/ui/gameplay/character.yml:1222 assets_dev/engine/ui/gameplay/character.yml:1301
 #: assets_dev/engine/ui/gameplay/character.yml:1315 assets_dev/engine/ui/gameplay/character.yml:1341 assets_dev/engine/ui/gameplay/character.yml:1385
 #: assets_dev/engine/ui/gameplay/character.yml:802 assets_dev/engine/ui/gameplay/quick_reference.yml:65 game/ui/GameplayJournalProgress.cpp:852
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12823 game/ui/screens/NewGameScreen.cpp:2420
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12859 game/ui/screens/NewGameScreen.cpp:2426
 msgid "Level"
 msgstr "Niveau"
 
@@ -125910,12 +125937,12 @@ msgid "Esc leave"
 msgstr "Esc : quitter"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10558
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10583
 msgid "Drop"
 msgstr "Lâcher"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10564
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10589
 msgid "Share loot"
 msgstr "Partager"
 
@@ -125925,27 +125952,27 @@ msgid "Right-click the map to add your own note"
 msgstr "Clic droit sur la carte pour ajouter votre propre note"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10603
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10628
 msgid "Search items (ring might luck|speed)"
 msgstr "Rechercher des objets (anneau force chance|vitesse)"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11117
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11142
 msgid "Death Count: {count}"
 msgstr "Morts : {count}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11121
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11146
 msgid "the {class}"
 msgstr "– {class}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11126
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11151
 msgid "Skill Points: {points}"
 msgstr "Points de compétence : {points}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11146
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11171
 msgid ""
 "HP {health}/{maximumHealth}\n"
 "{bar} {amount}/{maximum}"
@@ -125954,7 +125981,7 @@ msgstr ""
 "{bar} {amount}/{maximum}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11151
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11176
 msgid ""
 "HP {health}/{maximumHealth}\n"
 "SP {spellPoints}/{maximumSpellPoints}"
@@ -125963,82 +125990,94 @@ msgstr ""
 "Pts sort {spellPoints}/{maximumSpellPoints}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11563
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11588
 msgid "Select item target  LMB cast  Esc cancel"
 msgstr "Choisir l’objet cible  Clic G : jeter  Esc : annuler"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11875
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11900
 msgid "Name: {name}"
 msgstr "Nom : {name}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11881
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11906
 msgid "Class: {class}"
 msgstr "Classe : {class}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11888
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11913
 msgid "HP: {value}"
 msgstr "Pts santé : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11894
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11919
 msgid "AC: {value}"
 msgstr "CA : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11900
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11925
 msgid "Attack: {value}"
 msgstr "Attaque : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11906
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11931
 msgid "Shoot: {value}"
 msgstr "Tir : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11912
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11937
 msgid "Skills: {value}"
 msgstr "Compétences : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11918
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11943
 msgid "Cond: {value}"
 msgstr "Cond. : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11924
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11949
 msgid "QSpell: {value}"
 msgstr "Sort Rapide : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11939
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11964
 msgid "{bar}: {value}"
 msgstr "{bar} : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11941
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11966
 msgid "SP: {value}"
 msgstr "Pts sort : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11947 game/ui/GameplayPartyOverlayRenderer.cpp:11953
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11972 game/ui/GameplayPartyOverlayRenderer.cpp:11978
 msgid "Dmg: {value}"
 msgstr "Dgts : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11959
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11984
 msgid "Points: {value}"
 msgstr "Points : {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12008
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12019
+msgid "A Lone hero takes no companions. You can still take their belongings."
+msgstr ""
+"Un Héros solitaire ne prend aucun compagnon. Vous pouvez tout de même prendre leurs affaires."
+
+# machine translation (Claude), review
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12020
+msgid "A solo run takes no companions. You can still take their belongings."
+msgstr ""
+"Une partie solo n’accepte aucun compagnon. Vous pouvez tout de même prendre leurs affaires."
+
+# machine translation (Claude), review
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12044
 msgid "Hit points: {hp} / {max}"
 msgstr "Points de santé : {hp} / {max}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12010
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12046
 msgid ""
 "{text}\n"
 "Hit points: {hp} / {max}"
@@ -126047,24 +126086,19 @@ msgstr ""
 "Points de santé : {hp} / {max}"
 
 # machine translation (Codex), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12114
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12150
 msgid "Monster damage reduced by {percent} %."
 msgstr "Dégâts des monstres réduits de {percent} %."
 
 # machine translation (Codex), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12116
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12152
 msgid "Regenerates {hp} HP every 10 s."
 msgstr "Régénère {hp} PV toutes les 10 s."
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12269
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12305
 msgid "{effect} {duration}"
 msgstr "{effect} {duration}"
-
-# machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12277
-msgid "Casting {spell}"
-msgstr "Incantation : {spell}"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:88 game/ui/GameplayPartyOverlayRenderer.cpp:1231
@@ -126072,14 +126106,9 @@ msgid "Potion Notes"
 msgstr "Notes sur les potions"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12322
-msgid "{source} ({count})"
-msgstr "{source} ({count})"
-
-# machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12327
-msgid "Warded by {sources}"
-msgstr "Protégé par {sources}"
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12313
+msgid "Casting {spell}"
+msgstr "Incantation : {spell}"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:746 assets_dev/engine/data_tables/npc_news.txt:570 assets_dev/engine/ui/gameplay/journal.yml:798
@@ -126091,6 +126120,16 @@ msgstr "Fontaines"
 #: assets_dev/engine/data_tables/english/Global.txt:11 game/ui/GameplayPartyOverlayRenderer.cpp:1235
 msgid "Obelisk Notes"
 msgstr "Notes sur l’obélisque"
+
+# machine translation (Claude), review
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12358
+msgid "{source} ({count})"
+msgstr "{source} ({count})"
+
+# machine translation (Claude), review
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12363
+msgid "Warded by {sources}"
+msgstr "Protégé par {sources}"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:144 game/ui/GameplayPartyOverlayRenderer.cpp:1237
@@ -126423,12 +126462,12 @@ msgid "Not ready to hand in yet"
 msgstr "Pas encore prête à être rendue"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:9686
+#: game/ui/GameplayPartyOverlayRenderer.cpp:9711
 msgid "INF"
 msgstr "INF"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:9749
+#: game/ui/GameplayPartyOverlayRenderer.cpp:9774
 msgid "Awards earned: {count}"
 msgstr "Récompenses obtenues : {count}"
 
@@ -126790,7 +126829,7 @@ msgid "Slot {slot}"
 msgstr "Emplacement {slot}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayQuickItems.cpp:418 game/ui/screens/NewGameScreenPartySheet.cpp:474
+#: game/ui/GameplayQuickItems.cpp:418 game/ui/screens/NewGameScreenPartySheet.cpp:478
 msgid "ready"
 msgstr "prêt"
 
@@ -126820,7 +126859,7 @@ msgid "Nobody carries a potion or a scroll"
 msgstr "Personne ne porte de potion ni de parchemin"
 
 # machine translation (Claude), review
-#: game/ui/GameplayQuickItems.cpp:809 game/ui/screens/LoadGameScreen.cpp:479
+#: game/ui/GameplayQuickItems.cpp:809 game/ui/screens/LoadGameScreen.cpp:480
 msgid "{hours} h {minutes} min"
 msgstr "{hours} h {minutes} min"
 
@@ -126946,12 +126985,12 @@ msgstr "Tapez pour chercher"
 
 # machine translation (Claude), review
 #: game/ui/GameplaySoloBarSelector.cpp:99 game/ui/GameplaySoloTalentsPage.cpp:336 game/ui/GameplaySoloTalentsPage.cpp:350
-#: game/ui/GameplaySoloTalentsPage.cpp:573
+#: game/ui/GameplaySoloTalentsPage.cpp:573 game/ui/screens/NewGameScreenPartySheet.cpp:684
 msgid "Talents"
 msgstr "Talents"
 
 # machine translation (Claude), review
-#: game/ui/GameplaySoloHud.cpp:870
+#: game/ui/GameplaySoloHud.cpp:876
 msgid "{condition} fades"
 msgstr "{condition} se dissipe"
 
@@ -127388,7 +127427,7 @@ msgid "Played"
 msgstr "Joué"
 
 # machine translation (Claude), review
-#: game/ui/GameplayStatisticsScreen.cpp:248 game/ui/screens/LoadGameScreen.cpp:1291
+#: game/ui/GameplayStatisticsScreen.cpp:248 game/ui/screens/LoadGameScreen.cpp:1292
 msgid "Game time"
 msgstr "Heure du jeu"
 
@@ -127405,6 +127444,7 @@ msgstr "Sessions"
 # imported from FR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:86 assets_dev/engine/data_tables/npc_news.txt:857 assets_dev/engine/ui/gameplay/character.yml:830
 #: game/ui/GameplayStatisticsScreen.cpp:251 game/ui/GameplayStatisticsScreen.cpp:532 game/ui/GameplayStatisticsScreen.cpp:641
+#: game/ui/screens/NewGameScreenPartySheet.cpp:688
 msgid "Experience"
 msgstr "Expérience"
 
@@ -127425,7 +127465,7 @@ msgstr "Niveaux gagnés"
 
 # machine translation (Claude), review
 #: game/ui/GameplayStatisticsScreen.cpp:255 game/ui/GameplayStatisticsScreen.cpp:256 game/ui/GameplayStatisticsScreen.cpp:928
-#: game/ui/screens/LoadGameScreen.cpp:1361
+#: game/ui/screens/LoadGameScreen.cpp:1370
 msgid "Saves"
 msgstr "Sauvegardes"
 
@@ -127608,7 +127648,7 @@ msgid "In this timeline"
 msgstr "Dans cette ligne temporelle"
 
 # machine translation (Claude), review
-#: game/ui/GameplayStatisticsScreen.cpp:859 game/ui/screens/LoadGameScreen.cpp:1293 game/ui/screens/LoadGameScreen.cpp:1397
+#: game/ui/GameplayStatisticsScreen.cpp:859 game/ui/screens/LoadGameScreen.cpp:1294 game/ui/screens/LoadGameScreen.cpp:1406
 msgid "Time played"
 msgstr "Temps de jeu"
 
@@ -128339,7 +128379,7 @@ msgid "Replace {mod} {version}?"
 msgstr "Remplacer {mod} {version} ?"
 
 # machine translation (Claude), review
-#: game/ui/ModsPageText.cpp:321 game/ui/screens/LoadGameScreen.cpp:840
+#: game/ui/ModsPageText.cpp:321 game/ui/screens/LoadGameScreen.cpp:841
 msgid "Replace"
 msgstr "Remplacer"
 
@@ -129027,97 +129067,92 @@ msgid "the address"
 msgstr "l’adresse"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:101
-msgid "{weekday} {hour}:{minute}PM"
-msgstr "{weekday} {hour}:{minute} PM"
-
-# machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1014
+#: game/ui/screens/LoadGameScreen.cpp:1015
 msgid "{count} could not be deleted."
 msgstr "{count} n’ont pas pu être supprimées."
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:102
+msgid "{weekday} {hour}:{minute}PM"
+msgstr "{weekday} {hour}:{minute} PM"
+
+# machine translation (Claude), review
+#: game/ui/screens/LoadGameScreen.cpp:103
 msgid "{weekday} {hour}:{minute}AM"
 msgstr "{weekday} {hour}:{minute} AM"
 
 # imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:19 game/ui/screens/LoadGameScreen.cpp:116
+#: assets_dev/engine/data_tables/english/Global.txt:19 game/ui/screens/LoadGameScreen.cpp:117
 msgid "Autosave"
 msgstr "Sauvegarde auto."
 
 # imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:752 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1986 game/ui/screens/LoadGameScreen.cpp:122
+#: assets_dev/engine/data_tables/english/Global.txt:752 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1986 game/ui/screens/LoadGameScreen.cpp:123
 msgid "Quicksave"
 msgstr "Sauvegarde rapide"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:122
+#: game/ui/screens/LoadGameScreen.cpp:123
 msgid "Quicksave {number}"
 msgstr "Sauvegarde rapide {number}"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1249
+#: game/ui/screens/LoadGameScreen.cpp:1250
 msgid "New save"
 msgstr "Nouvelle sauvegarde"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1250
+#: game/ui/screens/LoadGameScreen.cpp:1251
 msgid "Recovery"
 msgstr "Copie de secours"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1252
+#: game/ui/screens/LoadGameScreen.cpp:1253
 msgid "Quick"
 msgstr "Rapide"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1253
+#: game/ui/screens/LoadGameScreen.cpp:1254
 msgid "Manual"
 msgstr "Manuelle"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1284
+#: game/ui/screens/LoadGameScreen.cpp:1285
 msgid "No screenshot available"
 msgstr "Aucune capture d’écran disponible"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1289
+#: game/ui/screens/LoadGameScreen.cpp:1290
 msgid "Game date"
 msgstr "Date du jeu"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1296 game/ui/screens/LoadGameScreen.cpp:1361
+#: game/ui/screens/LoadGameScreen.cpp:1297 game/ui/screens/LoadGameScreen.cpp:1370
 msgid "Playthrough"
 msgstr "Partie"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1307
+#: game/ui/screens/LoadGameScreen.cpp:1308
 msgid "Save name"
 msgstr "Nom de la sauvegarde"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1317
+#: game/ui/screens/LoadGameScreen.cpp:1318
 msgid "Saving here costs {food} food, you carry {carried}"
 msgstr "Sauvegarder ici coûte {food} nourriture ; vous en portez {carried}"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1319
+#: game/ui/screens/LoadGameScreen.cpp:1320
 msgid "Saving here is free now"
 msgstr "Sauvegarder ici est gratuit pour l’instant"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1323
+#: game/ui/screens/LoadGameScreen.cpp:1324
 msgid "With enemies near: {food} food"
 msgstr "Ennemis à proximité : {food} nourriture"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:133
-msgid "Save {number}"
-msgstr "Sauvegarde {number}"
-
-# machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1332
+#: game/ui/screens/LoadGameScreen.cpp:1333
 msgid ""
 "{save}\n"
 "Saved {saved_at}"
@@ -129126,81 +129161,86 @@ msgstr ""
 "Sauvegarde : {saved_at}"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1367
+#: game/ui/screens/LoadGameScreen.cpp:134
+msgid "Save {number}"
+msgstr "Sauvegarde {number}"
+
+# machine translation (Claude), review
+#: game/ui/screens/LoadGameScreen.cpp:1376
 msgid "Playthrough name"
 msgstr "Nom de la partie"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_game.yml:542 assets_dev/engine/ui/gameplay/settings_gameplay.yml:455 assets_dev/engine/ui/menu/settings_catalog.yml:36
-#: assets_dev/engine/ui/menu/settings_catalog.yml:932 game/ui/screens/LoadGameScreen.cpp:1393 game/ui/screens/NewGameScreen.cpp:2416
+#: assets_dev/engine/ui/menu/settings_catalog.yml:932 game/ui/screens/LoadGameScreen.cpp:1402 game/ui/screens/NewGameScreen.cpp:2422
 msgid "Difficulty"
 msgstr "Difficulté"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1394
+#: game/ui/screens/LoadGameScreen.cpp:1403
 msgid "Started in"
 msgstr "Lieu de départ"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1395
+#: game/ui/screens/LoadGameScreen.cpp:1404
 msgid "Started"
 msgstr "Début"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1396
+#: game/ui/screens/LoadGameScreen.cpp:1405
 msgid "Last played"
 msgstr "Dernière session"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1409
+#: game/ui/screens/LoadGameScreen.cpp:1418
 msgid "{count} save"
 msgid_plural "{count} saves"
 msgstr[0] "{count} sauvegarde"
 msgstr[1] "{count} sauvegardes"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1414
+#: game/ui/screens/LoadGameScreen.cpp:1423
 msgid ""
 "These saves name no playthrough. Load one and save again to start its record."
 msgstr ""
 "Ces sauvegardes ne nomment aucune partie. Chargez-en une et sauvegardez à nouveau pour commencer son historique."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1419
+#: game/ui/screens/LoadGameScreen.cpp:1428
 msgid ""
 "This playthrough has no statistics here yet. Its record starts when a save is loaded."
 msgstr ""
 "Cette partie n’a pas encore de statistiques ici. Son historique commence au chargement d’une sauvegarde."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1541
+#: game/ui/screens/LoadGameScreen.cpp:1550
 msgid "Create a new save"
 msgstr "Créer une nouvelle sauvegarde"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1565
+#: game/ui/screens/LoadGameScreen.cpp:1588
 msgid "Update available"
 msgstr "Mise à jour disponible"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1566 game/ui/screens/ModsScreen.cpp:1483 game/ui/screens/ModsScreen.cpp:1876
+#: game/ui/screens/LoadGameScreen.cpp:1589 game/ui/screens/ModsScreen.cpp:1483 game/ui/screens/ModsScreen.cpp:1876
 msgid "{count} mod"
 msgid_plural "{count} mods"
 msgstr[0] "{count} mod"
 msgstr[1] "{count} mods"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1569
+#: game/ui/screens/LoadGameScreen.cpp:1592
 msgid "Mods missing"
 msgstr "Mods manquants"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1570 game/ui/screens/ModsScreen.cpp:1223
+#: game/ui/screens/LoadGameScreen.cpp:1593 game/ui/screens/ModsScreen.cpp:1223
 msgid "Other mods"
 msgstr "Autres mods"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1613
+#: game/ui/screens/LoadGameScreen.cpp:1636
 msgid ""
 "No saved games\n"
 "Start a new game from the main menu."
@@ -129209,27 +129249,27 @@ msgstr ""
 "Commencez une nouvelle partie depuis le menu principal."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1625
+#: game/ui/screens/LoadGameScreen.cpp:1648
 msgid "Delete Playthrough"
 msgstr "Supprimer la partie"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1656
+#: game/ui/screens/LoadGameScreen.cpp:1679
 msgid "Load Newest Save"
 msgstr "Charger la plus récente"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1657
+#: game/ui/screens/LoadGameScreen.cpp:1680
 msgid "Review mods"
 msgstr "Vérifier les mods"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1668
+#: game/ui/screens/LoadGameScreen.cpp:1691
 msgid "Not enough food: saving here costs {food}."
 msgstr "Pas assez de nourriture : sauvegarder ici coûte {food}."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1691
+#: game/ui/screens/LoadGameScreen.cpp:1714
 msgid "{count} save needs a newer version of OpenYAMM and is not listed."
 msgid_plural "{count} saves need a newer version of OpenYAMM and are not listed."
 msgstr[0] ""
@@ -129238,379 +129278,379 @@ msgstr[1] ""
 "{count} sauvegardes nécessitent une version plus récente d’OpenYAMM et ne sont pas listées."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:180 game/ui/screens/LoadGameScreen.cpp:1710
+#: assets_dev/engine/data_tables/english/Global.txt:180 game/ui/screens/LoadGameScreen.cpp:1733
 msgid "Standard"
 msgstr "Standard"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1719
+#: game/ui/screens/LoadGameScreen.cpp:1742
 msgid "{ruleset} (not installed)"
 msgstr "{ruleset} (non installé)"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1800
+#: game/ui/screens/LoadGameScreen.cpp:1823
 msgid "Recovery · {size} KiB · {name}"
 msgstr "Copie · {size} Kio · {name}"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:1887
+#: game/ui/screens/LoadGameScreen.cpp:1912
 msgid "The selected save could not be read."
 msgstr "La sauvegarde sélectionnée n’a pas pu être lue."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2066
+#: game/ui/screens/LoadGameScreen.cpp:2091
 msgid "{name} ({class})"
 msgstr "{name} ({class})"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2076
+#: game/ui/screens/LoadGameScreen.cpp:2101
 msgid "Older saves"
 msgstr "Anciennes sauvegardes"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2156
+#: game/ui/screens/LoadGameScreen.cpp:2181
 msgid "Mods this save needs"
 msgstr "Mods requis par cette sauvegarde"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2164
+#: game/ui/screens/LoadGameScreen.cpp:2189
 msgid "Open Mods"
 msgstr "Ouvrir les mods"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2228
+#: game/ui/screens/LoadGameScreen.cpp:2253
 msgid "and {count} more mod"
 msgid_plural "and {count} more mods"
 msgstr[0] "et {count} autre mod"
 msgstr[1] "et {count} autres mods"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2237
+#: game/ui/screens/LoadGameScreen.cpp:2262
 msgid "Find originals checks this computer and the mod registry."
 msgstr ""
 "« Trouver les originaux » cherche sur cet ordinateur et dans le registre des mods."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2239
+#: game/ui/screens/LoadGameScreen.cpp:2264
 msgid "Install or turn on these mods in Mods, then restart."
 msgstr "Installez ou activez ces mods dans Mods, puis redémarrez."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2240
+#: game/ui/screens/LoadGameScreen.cpp:2265
 msgid "Install or turn on these mods in the main menu's Mods, then restart."
 msgstr ""
 "Installez ou activez ces mods dans Mods, au menu principal, puis redémarrez."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2282 game/ui/screens/LoadGameScreen.cpp:2471
+#: game/ui/screens/LoadGameScreen.cpp:2307 game/ui/screens/LoadGameScreen.cpp:2496
 msgid "Restore the mods this save needs?"
 msgstr "Restaurer les mods requis par cette sauvegarde ?"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2283
+#: game/ui/screens/LoadGameScreen.cpp:2308
 msgid "Checking which versions the mods folder keeps..."
 msgstr "Vérification des versions conservées dans le dossier des mods..."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2317 game/ui/screens/LoadGameScreen.cpp:2364 game/ui/screens/LoadGameScreen.cpp:2402
+#: game/ui/screens/LoadGameScreen.cpp:2342 game/ui/screens/LoadGameScreen.cpp:2389 game/ui/screens/LoadGameScreen.cpp:2427
 msgid "The mods could not be restored"
 msgstr "Les mods n’ont pas pu être restaurés"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2318 game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:728
+#: game/ui/screens/LoadGameScreen.cpp:2343 game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:728
 #: game/ui/screens/ModsScreen.cpp:2641 game/ui/screens/ModsScreen.cpp:2668 game/ui/screens/ModsScreen.cpp:2691
-#: game/ui/screens/NewGameScreen.cpp:1937
+#: game/ui/screens/NewGameScreen.cpp:1943
 msgid "The game's log file, openyamm.log, says why."
 msgstr "Le fichier journal du jeu, openyamm.log, en donne la raison."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2344
+#: game/ui/screens/LoadGameScreen.cpp:2369
 msgid "Downloading {mod} {version}: {done} of {total} MB"
 msgstr "Téléchargement de {mod} {version} : {done} sur {total} Mo"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2365
+#: game/ui/screens/LoadGameScreen.cpp:2390
 msgid ""
 "Not every mod could be put back as it was. The game puts the mods folder right when it starts again: restart before you play."
 msgstr ""
 "Tous les mods n’ont pas pu être remis comme avant. Le jeu remettra le dossier des mods en ordre à son prochain démarrage : redémarrez avant de jouer."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2367 game/ui/screens/LoadGameScreen.cpp:2390 game/ui/screens/LoadGameScreen.cpp:2421
-#: game/ui/screens/MainMenuScreen.cpp:1034 game/ui/screens/MainMenuScreen.cpp:965
+#: game/ui/screens/LoadGameScreen.cpp:2392 game/ui/screens/LoadGameScreen.cpp:2415 game/ui/screens/LoadGameScreen.cpp:2446
+#: game/ui/screens/MainMenuScreen.cpp:1034 game/ui/screens/MainMenuScreen.cpp:965 game/ui/screens/NewGameScreenPartySheet.cpp:692
 msgid "Later"
 msgstr "Plus tard"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/mods.yml:514 game/ui/screens/LoadGameScreen.cpp:2367 game/ui/screens/LoadGameScreen.cpp:2390
-#: game/ui/screens/LoadGameScreen.cpp:2421 game/ui/screens/ModsScreen.cpp:1452
+#: assets_dev/engine/ui/menu/mods.yml:514 game/ui/screens/LoadGameScreen.cpp:2392 game/ui/screens/LoadGameScreen.cpp:2415
+#: game/ui/screens/LoadGameScreen.cpp:2446 game/ui/screens/ModsScreen.cpp:1452
 msgid "Restart now"
 msgstr "Redémarrer maintenant"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2379
+#: game/ui/screens/LoadGameScreen.cpp:2404
 msgid "The mods that were on stay on."
 msgstr "Les mods qui étaient activés le restent."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2379
+#: game/ui/screens/LoadGameScreen.cpp:2404
 msgid "The restore was cancelled"
 msgstr "La restauration a été annulée"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2388 game/ui/screens/LoadGameScreen.cpp:2419
+#: game/ui/screens/LoadGameScreen.cpp:2413 game/ui/screens/LoadGameScreen.cpp:2444
 msgid "The mods this save needs are in place"
 msgstr "Les mods requis par cette sauvegarde sont en place"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2389 game/ui/screens/LoadGameScreen.cpp:2420
+#: game/ui/screens/LoadGameScreen.cpp:2414 game/ui/screens/LoadGameScreen.cpp:2445
 msgid "They load at the next start. Restart now to load the save."
 msgstr ""
 "Ils seront chargés au prochain démarrage. Redémarrez maintenant pour charger la sauvegarde."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2403
+#: game/ui/screens/LoadGameScreen.cpp:2428
 msgid ""
 "The mods that were on stay on. The game's log file, openyamm.log, says why."
 msgstr ""
 "Les mods qui étaient activés le restent. Le fichier journal du jeu, openyamm.log, en donne la raison."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2449
+#: game/ui/screens/LoadGameScreen.cpp:2474
 msgid ""
 "The versions on now are kept, so the saves made with them can be restored the same way. The game restarts to load the save."
 msgstr ""
 "Les versions activées actuellement sont conservées, afin que les sauvegardes faites avec elles puissent être restaurées de la même façon. Le jeu redémarre pour charger la sauvegarde."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2451 game/ui/screens/MainMenuScreen.cpp:1262
+#: game/ui/screens/LoadGameScreen.cpp:2476 game/ui/screens/MainMenuScreen.cpp:1262
 msgid "Restore"
 msgstr "Restaurer"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2459
+#: game/ui/screens/LoadGameScreen.cpp:2484
 msgid ""
 "This game cannot download mods. Install the missing versions by hand, then try again."
 msgstr ""
 "Ce jeu ne peut pas télécharger de mods. Installez les versions manquantes à la main, puis réessayez."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2464
+#: game/ui/screens/LoadGameScreen.cpp:2489
 msgid ""
 "We'll check the registry for the original versions and verify them against the save. If unavailable, you'll need the original mod files."
 msgstr ""
 "Nous chercherons les versions d’origine dans le registre et les comparerons à la sauvegarde. Si elles sont indisponibles, il vous faudra les fichiers d’origine des mods."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2467
+#: game/ui/screens/LoadGameScreen.cpp:2492
 msgid "Download and restore"
 msgstr "Télécharger et restaurer"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2511
+#: game/ui/screens/LoadGameScreen.cpp:2536
 msgid "Putting the versions this save was made with in place..."
 msgstr "Mise en place des versions de cette sauvegarde..."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2511
+#: game/ui/screens/LoadGameScreen.cpp:2536
 msgid "Restoring mods"
 msgstr "Restauration des mods"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2565
+#: game/ui/screens/LoadGameScreen.cpp:2590
 msgid "This playthrough"
 msgstr "Cette partie"
 
 # imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:152 assets_dev/engine/ui/gameplay/quick_reference.yml:52 game/ui/screens/LoadGameScreen.cpp:2644
+#: assets_dev/engine/data_tables/english/Global.txt:152 assets_dev/engine/ui/gameplay/quick_reference.yml:52 game/ui/screens/LoadGameScreen.cpp:2669
 #: game/ui/screens/ModsScreen.cpp:1959
 msgid "Name"
 msgstr "Nom"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2650 game/ui/screens/ModsScreen.cpp:1958 game/ui/screens/ModsScreen.cpp:2383
+#: game/ui/screens/LoadGameScreen.cpp:2675 game/ui/screens/ModsScreen.cpp:1958 game/ui/screens/ModsScreen.cpp:2383
 msgid "Newest"
 msgstr "Plus récentes"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:628
+#: game/ui/screens/LoadGameScreen.cpp:629
 msgid "Unable to save the playthrough's name."
 msgstr "Impossible d’enregistrer le nom de la partie."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:656
+#: game/ui/screens/LoadGameScreen.cpp:657
 msgid "Unable to load this save. Check its required content packages."
 msgstr ""
 "Impossible de charger cette sauvegarde. Vérifiez les paquets de contenu requis."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2179 game/ui/screens/LoadGameScreen.cpp:679
+#: game/ui/screens/LoadGameScreen.cpp:2204 game/ui/screens/LoadGameScreen.cpp:680
 msgid "Find originals"
 msgstr "Trouver les originaux"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:681
+#: game/ui/screens/LoadGameScreen.cpp:682
 msgid "This save needs different mods"
 msgstr "Cette sauvegarde nécessite d’autres mods"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:682
+#: game/ui/screens/LoadGameScreen.cpp:683
 msgid ""
 "Restore the original releases in the saved order from the title menu. If the archive and registry don't have them, you'll need the original files."
 msgstr ""
 "Restaurez les versions d’origine dans l’ordre enregistré depuis le menu principal. Si elles ne sont ni dans l’archive ni dans le registre, il vous faudra les fichiers d’origine."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:701
+#: game/ui/screens/LoadGameScreen.cpp:702
 msgid "The save changed or could not be read. Reopen Load Adventure."
 msgstr ""
 "La sauvegarde a changé ou n’a pas pu être lue. Rouvrez Charger l’aventure."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:710
+#: game/ui/screens/LoadGameScreen.cpp:711
 msgid "{mod} from {old} to {new}"
 msgstr "{mod} de {old} à {new}"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:723
+#: game/ui/screens/LoadGameScreen.cpp:724
 msgid "{map} will reset."
 msgstr "{map} sera réinitialisée."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:739
+#: game/ui/screens/LoadGameScreen.cpp:740
 msgid ""
 "The authors support this update. We'll keep a backup. Maps are checked on entry. Rebuilt maps can lose stored items and beacons. If you're inside, you'll start at the entrance."
 msgstr ""
 "Les auteurs prennent en charge cette mise à jour. Nous garderons une copie de secours. Les cartes sont vérifiées à l’entrée. Les cartes reconstruites peuvent perdre des objets entreposés et des balises. Si vous êtes à l’intérieur, vous commencerez à l’entrée."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:744 game/ui/screens/LoadGameScreen.cpp:773
+#: game/ui/screens/LoadGameScreen.cpp:745 game/ui/screens/LoadGameScreen.cpp:774
 msgid "Unsaved progress in the current adventure will be lost."
 msgstr "La progression non sauvegardée de l’aventure en cours sera perdue."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:747
+#: game/ui/screens/LoadGameScreen.cpp:748
 msgid "Back up and load"
 msgstr "Copier et charger"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:750
+#: game/ui/screens/LoadGameScreen.cpp:751
 msgid "Restore originals"
 msgstr "Restaurer les originaux"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:752
+#: game/ui/screens/LoadGameScreen.cpp:753
 msgid "Continue with updated mods?"
 msgstr "Continuer avec les mods mis à jour ?"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:772
+#: game/ui/screens/LoadGameScreen.cpp:773
 msgid "Load Adventure?"
 msgstr "Charger l’aventure ?"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:775
+#: game/ui/screens/LoadGameScreen.cpp:776
 msgid "Load"
 msgstr "Charger"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:799
+#: game/ui/screens/LoadGameScreen.cpp:800
 msgid "Choose a name other than Autosave or Quicksave."
 msgstr "Choisissez un nom autre que Autosave ou Quicksave."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:825
+#: game/ui/screens/LoadGameScreen.cpp:826
 msgid "A save already uses that name. Select it to replace it."
 msgstr "Une sauvegarde porte déjà ce nom. Sélectionnez-la pour la remplacer."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:833
+#: game/ui/screens/LoadGameScreen.cpp:834
 msgid "Saving failed or is not allowed in this location."
 msgstr "La sauvegarde a échoué ou n’est pas autorisée à cet endroit."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:838
+#: game/ui/screens/LoadGameScreen.cpp:839
 msgid "Replace Saved Adventure?"
 msgstr "Remplacer l’aventure sauvegardée ?"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:839
+#: game/ui/screens/LoadGameScreen.cpp:840
 msgid "Replace {save}?"
 msgstr "Remplacer {save} ?"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:900
+#: game/ui/screens/LoadGameScreen.cpp:901
 msgid "Imported {count} save."
 msgid_plural "Imported {count} saves."
 msgstr[0] "{count} sauvegarde importée."
 msgstr[1] "{count} sauvegardes importées."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:904
+#: game/ui/screens/LoadGameScreen.cpp:905
 msgid ""
 "No saves were found in that folder or in a \"saves\" folder inside it."
 msgstr ""
 "Aucune sauvegarde trouvée dans ce dossier ni dans un dossier « saves » qu’il contient."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:909
+#: game/ui/screens/LoadGameScreen.cpp:910
 msgid "{count} skipped: a save with the same name already exists."
 msgstr "Ignorées : {count} (une sauvegarde du même nom existe déjà)."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:914
+#: game/ui/screens/LoadGameScreen.cpp:915
 msgid "{count} could not be copied."
 msgstr "Copie impossible : {count}."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:916
+#: game/ui/screens/LoadGameScreen.cpp:917
 msgid "Import Saves"
 msgstr "Importer des sauvegardes"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:931
+#: game/ui/screens/LoadGameScreen.cpp:932
 msgid "Delete Save?"
 msgstr "Supprimer la sauvegarde ?"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:932
+#: game/ui/screens/LoadGameScreen.cpp:933
 msgid ""
 "Delete this recovery point? This may release the last archived copy of its mods."
 msgstr ""
 "Supprimer cette copie de secours ? La dernière copie archivée de ses mods peut être perdue."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:933
+#: game/ui/screens/LoadGameScreen.cpp:934
 msgid "Permanently delete \"{save}\"?"
 msgstr "Supprimer définitivement « {save} » ?"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:934 game/ui/screens/LoadGameScreen.cpp:990
+#: game/ui/screens/LoadGameScreen.cpp:935 game/ui/screens/LoadGameScreen.cpp:991
 msgid "Delete"
 msgstr "Supprimer"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:945
+#: game/ui/screens/LoadGameScreen.cpp:946
 msgid "Unable to delete this save: {error}"
 msgstr "Impossible de supprimer cette sauvegarde : {error}"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:946
+#: game/ui/screens/LoadGameScreen.cpp:947
 msgid "This save no longer exists."
 msgstr "Cette sauvegarde n’existe plus."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:985
+#: game/ui/screens/LoadGameScreen.cpp:986
 msgid "Delete Playthrough?"
 msgstr "Supprimer la partie ?"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:986
+#: game/ui/screens/LoadGameScreen.cpp:987
 msgid "This also deletes its recovery points."
 msgstr "Ses copies de secours seront aussi supprimées."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:987
+#: game/ui/screens/LoadGameScreen.cpp:988
 msgid ""
 "Permanently delete \"{playthrough}\", its {count} save and its statistics?"
 msgid_plural ""
@@ -129632,7 +129672,7 @@ msgstr "{levels}+ niveaux en dessous"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_game.yml:978 assets_dev/engine/ui/menu/settings_catalog.yml:1003 game/ui/screens/MainMenuLootFilter.cpp:157
-#: game/ui/screens/NewGameScreen.cpp:2621
+#: game/ui/screens/NewGameScreen.cpp:2627
 msgid "Loot filter"
 msgstr "Filtre de butin"
 
@@ -129801,7 +129841,7 @@ msgid "Leave on the ground"
 msgstr "Laisser au sol"
 
 # machine translation (Claude), review
-#: game/ui/screens/MainMenuLootFilter.cpp:54 game/ui/screens/MainMenuScreen.cpp:1217 game/ui/screens/NewGameScreenPartySheet.cpp:1970
+#: game/ui/screens/MainMenuLootFilter.cpp:54 game/ui/screens/MainMenuScreen.cpp:1217 game/ui/screens/NewGameScreenPartySheet.cpp:2128
 msgid "Keep"
 msgstr "Conserver"
 
@@ -130013,7 +130053,7 @@ msgstr ""
 "Les changements s’appliquent à votre première visite sur une carte ou quand elle se repeuple. Les rencontres existantes conservent leurs monstres et leurs récompenses."
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1483 game/ui/screens/NewGameScreen.cpp:2284
+#: game/ui/screens/MainMenuScreen.cpp:1483 game/ui/screens/NewGameScreen.cpp:2290
 msgid "Monster difficulty"
 msgstr "Difficulté des monstres"
 
@@ -130025,7 +130065,7 @@ msgstr ""
 "Santé {hp}% · Dégâts {damage}% · Vitesse {speed}% · Magie {spell}% · Butin amélioré {loot}%"
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1489 game/ui/screens/NewGameScreen.cpp:2292
+#: game/ui/screens/MainMenuScreen.cpp:1489 game/ui/screens/NewGameScreen.cpp:2298
 msgid "Monster density"
 msgstr "Densité des monstres"
 
@@ -130037,29 +130077,29 @@ msgstr ""
 "Rencontres {encounters}% · Groupes fixes {placed}% si la place le permet"
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1494 game/ui/screens/NewGameScreen.cpp:2298
+#: game/ui/screens/MainMenuScreen.cpp:1494 game/ui/screens/NewGameScreen.cpp:2304
 msgid "Bosses"
 msgstr "Boss"
 
 # machine translation (Claude), review
-#: game/ui/screens/MainMenuScreen.cpp:1496 game/ui/screens/NewGameScreen.cpp:2300
+#: game/ui/screens/MainMenuScreen.cpp:1496 game/ui/screens/NewGameScreen.cpp:2306
 msgid "Give some enemies Doomfall boss powers. Elite bosses have several."
 msgstr ""
 "Accorde à certains ennemis des pouvoirs de boss de Doomfall. Les boss d'élite en possèdent plusieurs."
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1497 game/ui/screens/NewGameScreen.cpp:2301
+#: game/ui/screens/MainMenuScreen.cpp:1497 game/ui/screens/NewGameScreen.cpp:2307
 msgid "Adjust the number of bosses. Off keeps MAW's own boss rules."
 msgstr ""
 "Réglez le nombre de boss. « Désactivé » conserve les règles de MAW pour les boss."
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1499 game/ui/screens/NewGameScreen.cpp:2306
+#: game/ui/screens/MainMenuScreen.cpp:1499 game/ui/screens/NewGameScreen.cpp:2312
 msgid "Scale XP and gold with density"
 msgstr "Ajuster l’expérience et l’or à la densité"
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1507 game/ui/screens/NewGameScreen.cpp:2314
+#: game/ui/screens/MainMenuScreen.cpp:1507 game/ui/screens/NewGameScreen.cpp:2320
 msgid "With these settings, kills grant {xp}% XP and {gold}% gold."
 msgstr ""
 "Avec ces réglages, chaque ennemi tué rapporte {xp}% de l’expérience et {gold}% de l’or."
@@ -130587,7 +130627,7 @@ msgid "Needs and changes"
 msgstr "Prérequis et modifications"
 
 # machine translation (Claude), review
-#: game/ui/screens/ModsScreen.cpp:1222 game/ui/screens/NewGameScreenPartySheet.cpp:1699
+#: game/ui/screens/ModsScreen.cpp:1222 game/ui/screens/NewGameScreenPartySheet.cpp:1857
 msgid "World"
 msgstr "Monde"
 
@@ -131150,37 +131190,37 @@ msgid "Refused: {problem}"
 msgstr "Refusé : {problem}"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1383
+#: game/ui/screens/NewGameScreen.cpp:1388
 msgid "Only {count} additional skills can be selected."
 msgstr "Compétences supplémentaires au choix : {count} au maximum."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1571
+#: game/ui/screens/NewGameScreen.cpp:1576
 msgid "{mastery}: {skills}"
 msgstr "{mastery} : {skills}"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1580
+#: game/ui/screens/NewGameScreen.cpp:1585
 msgid "* after a promotion"
 msgstr "* après une promotion"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1822
+#: game/ui/screens/NewGameScreen.cpp:1827
 msgid "Character name cannot be empty."
 msgstr "Le nom du personnage ne peut pas être vide."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1935
+#: game/ui/screens/NewGameScreen.cpp:1941
 msgid "The {ruleset} ruleset could not be loaded"
 msgstr "Les règles {ruleset} n’ont pas pu être chargées"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1978
+#: game/ui/screens/NewGameScreen.cpp:1984
 msgid "Choose a continent to create your party."
 msgstr "Choisissez un continent pour créer votre équipe."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1993
+#: game/ui/screens/NewGameScreen.cpp:1999
 msgid "{difficulty} difficulty · {progression} progression"
 msgstr "Difficulté {difficulty} · progression {progression}"
 
@@ -131188,19 +131228,19 @@ msgstr "Difficulté {difficulty} · progression {progression}"
 #: assets_dev/engine/ui/gameplay/settings_game.yml:455 assets_dev/engine/ui/gameplay/settings_game.yml:489 assets_dev/engine/ui/menu/settings_catalog.yml:925
 #: assets_dev/engine/ui/menu/settings_catalog.yml:926 assets_dev/engine/ui/menu/settings_catalog.yml:931 assets_dev/engine/ui/menu/settings_catalog.yml:944
 #: assets_dev/engine/ui/menu/settings_catalog.yml:953 assets_dev/engine/ui/menu/settings_catalog.yml:965 assets_dev/engine/ui/menu/settings_catalog.yml:971
-#: game/ui/screens/NewGameScreen.cpp:2089
+#: game/ui/screens/NewGameScreen.cpp:2095
 msgid "Ruleset"
 msgstr "Règles du jeu"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2182
+#: game/ui/screens/NewGameScreen.cpp:2188
 msgid ""
 "Explore the original campaigns of Enroth, Antagarich and Jadame. Towns and dungeons keep the encounters of your chosen ruleset."
 msgstr ""
 "Explorez les campagnes originales d’Enroth, d’Antagarich et de Jadame. Les villes et les donjons conservent les rencontres prévues par les règles choisies."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2185
+#: game/ui/screens/NewGameScreen.cpp:2191
 msgid ""
 "The Cult of Baa offers a cure for the plague in exchange for obedience. In MM6, MM7 and MM8, its soldiers occupy towns and corrupted creatures roam the countryside.\n"
 "\n"
@@ -131211,7 +131251,7 @@ msgstr ""
 "Battez les garnisons et endiguez chaque foyer de peste. Certains malades se relèvent après leur mort."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2190
+#: game/ui/screens/NewGameScreen.cpp:2196
 msgid ""
 "Play Enroth as the Kreegans. A party of Brutes, Stalkers, Tenders and Invokers wakes at Ashfall before the Hive and answers to the Queen's hive mind.\n"
 "\n"
@@ -131222,14 +131262,14 @@ msgstr ""
 "Brisez les cités fortifiées des humains et emparez-vous de leurs clés. Enroth uniquement."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2251
+#: game/ui/screens/NewGameScreen.cpp:2257
 msgid ""
 "Both scenarios keep the main quests, teachers, shops and travel routes. Other worlds are unchanged."
 msgstr ""
 "Les deux scénarios conservent les quêtes principales, les maîtres, les boutiques et les itinéraires. Les autres mondes restent inchangés."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2286
+#: game/ui/screens/NewGameScreen.cpp:2292
 msgid ""
 "Health {hp}% · Damage {damage}%\n"
 "Speed {speed}% · Spell skill {spell}%\n"
@@ -131240,7 +131280,7 @@ msgstr ""
 "Exp. par ennemi tué +{xp}% · Chances de meilleur butin {loot}%"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2293
+#: game/ui/screens/NewGameScreen.cpp:2299
 msgid ""
 "Group size where space permits\n"
 "Encounters {encounters}% · Placed groups {placed}%"
@@ -131249,210 +131289,210 @@ msgstr ""
 "Rencontres {encounters}% · Groupes fixes {placed}%"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2296
+#: game/ui/screens/NewGameScreen.cpp:2302
 msgid "High monster density can lower FPS."
 msgstr "Une forte densité de monstres peut réduire la fluidité du jeu."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2330
+#: game/ui/screens/NewGameScreen.cpp:2336
 msgid "Adventure scenario"
 msgstr "Scénario d’aventure"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2331
+#: game/ui/screens/NewGameScreen.cpp:2337
 msgid "Doomfall"
 msgstr "Doomfall"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2332
+#: game/ui/screens/NewGameScreen.cpp:2338
 msgid "{ruleset} Rules"
 msgstr "Règles {ruleset}"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2354
+#: game/ui/screens/NewGameScreen.cpp:2360
 msgid "Change future encounters in Settings under Gameplay."
 msgstr "Modifiez les futures rencontres dans la rubrique Jeu des Options."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2355
+#: game/ui/screens/NewGameScreen.cpp:2361
 msgid "Chosen once for the whole adventure."
 msgstr "Choisi une fois pour toute l’aventure."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2357
+#: game/ui/screens/NewGameScreen.cpp:2363
 msgid ""
 "{challenge} sets the difficulty for the whole adventure; preferences can change."
 msgstr ""
 "{challenge} fixe la difficulté pour toute l’aventure ; les préférences peuvent changer."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2360
+#: game/ui/screens/NewGameScreen.cpp:2366
 msgid ""
 "{difficulty} cannot be lowered later; progression and preferences can change."
 msgstr ""
 "La difficulté {difficulty} ne pourra pas être abaissée plus tard ; la progression et les préférences peuvent changer."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2362
+#: game/ui/screens/NewGameScreen.cpp:2368
 msgid "Difficulty, progression and preferences can change during play."
 msgstr ""
 "La difficulté, la progression et les préférences peuvent changer en cours de partie."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2386
+#: game/ui/screens/NewGameScreen.cpp:2392
 msgid "Use This Scenario"
 msgstr "Choisir ce scénario"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2418
+#: game/ui/screens/NewGameScreen.cpp:2424
 msgid "Fixed by {challenge}"
 msgstr "Fixée par {challenge}"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2459
+#: game/ui/screens/NewGameScreen.cpp:2465
 msgid "default"
 msgstr "par défaut"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2460
+#: game/ui/screens/NewGameScreen.cpp:2466
 msgid "locks"
 msgstr "verrouille"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2501
+#: game/ui/screens/NewGameScreen.cpp:2507
 msgid "Credits: {credits}"
 msgstr "Crédits : {credits}"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:595 assets_dev/engine/ui/menu/settings_catalog.yml:945 game/ui/screens/NewGameScreen.cpp:2517
+#: assets_dev/engine/ui/gameplay/settings_game.yml:595 assets_dev/engine/ui/menu/settings_catalog.yml:945 game/ui/screens/NewGameScreen.cpp:2523
 msgid "Progression"
 msgstr "Progression"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2518
+#: game/ui/screens/NewGameScreen.cpp:2524
 msgid "Set by {challenge}"
 msgstr "Imposée par {challenge}"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2544
+#: game/ui/screens/NewGameScreen.cpp:2550
 msgctxt "rules section"
 msgid "Challenge"
 msgstr "Défi"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2545
+#: game/ui/screens/NewGameScreen.cpp:2551
 msgid "Chosen once · fixed for the adventure"
 msgstr "Choisi une seule fois · fixé pour l’aventure"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2546
+#: game/ui/screens/NewGameScreen.cpp:2552
 msgid "Coming in a later update"
 msgstr "Prévu dans une prochaine mise à jour"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:648 assets_dev/engine/ui/menu/settings_catalog.yml:954 game/ui/screens/NewGameScreen.cpp:2549
+#: assets_dev/engine/ui/gameplay/settings_game.yml:648 assets_dev/engine/ui/menu/settings_catalog.yml:954 game/ui/screens/NewGameScreen.cpp:2555
 msgid "Challenge mode"
 msgstr "Mode défi"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2559
+#: game/ui/screens/NewGameScreen.cpp:2565
 msgid "Challenge Mode"
 msgstr "Mode défi"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2559
+#: game/ui/screens/NewGameScreen.cpp:2565
 msgid "Fixed for the whole adventure."
 msgstr "Fixé pour toute l’aventure."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2600
+#: game/ui/screens/NewGameScreen.cpp:2606
 msgid "Change any time"
 msgstr "Modifiable à tout moment"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_game.yml:472 assets_dev/engine/ui/menu/settings_catalog.yml:1002 assets_dev/engine/ui/menu/settings_catalog.yml:1017
 #: assets_dev/engine/ui/menu/settings_catalog.yml:978 assets_dev/engine/ui/menu/settings_catalog.yml:984 assets_dev/engine/ui/menu/settings_catalog.yml:990
-#: assets_dev/engine/ui/menu/settings_catalog.yml:996 game/ui/screens/NewGameScreen.cpp:2600
+#: assets_dev/engine/ui/menu/settings_catalog.yml:996 game/ui/screens/NewGameScreen.cpp:2606
 msgid "Preferences"
 msgstr "Préférences"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:794 assets_dev/engine/ui/menu/settings_catalog.yml:979 game/ui/screens/NewGameScreen.cpp:2601
+#: assets_dev/engine/ui/gameplay/settings_game.yml:794 assets_dev/engine/ui/menu/settings_catalog.yml:979 game/ui/screens/NewGameScreen.cpp:2607
 msgid "Homing projectiles"
 msgstr "Projectiles guidés"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:811 assets_dev/engine/ui/menu/settings_catalog.yml:981 game/ui/screens/NewGameScreen.cpp:2602
+#: assets_dev/engine/ui/gameplay/settings_game.yml:811 assets_dev/engine/ui/menu/settings_catalog.yml:981 game/ui/screens/NewGameScreen.cpp:2608
 msgid "Your missiles follow their target."
 msgstr "Vos projectiles suivent leur cible."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:840 assets_dev/engine/ui/menu/settings_catalog.yml:985 game/ui/screens/NewGameScreen.cpp:2605
+#: assets_dev/engine/ui/gameplay/settings_game.yml:840 assets_dev/engine/ui/menu/settings_catalog.yml:985 game/ui/screens/NewGameScreen.cpp:2611
 msgid "Friendly fire"
 msgstr "Tir ami"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:857 assets_dev/engine/ui/menu/settings_catalog.yml:987 game/ui/screens/NewGameScreen.cpp:2606
+#: assets_dev/engine/ui/gameplay/settings_game.yml:857 assets_dev/engine/ui/menu/settings_catalog.yml:987 game/ui/screens/NewGameScreen.cpp:2612
 msgid "Your attacks and spells can hurt peaceful townsfolk and guards."
 msgstr ""
 "Vos attaques et vos sorts peuvent blesser les habitants paisibles et les gardes."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:886 assets_dev/engine/ui/menu/settings_catalog.yml:991 game/ui/screens/NewGameScreen.cpp:2609
+#: assets_dev/engine/ui/gameplay/settings_game.yml:886 assets_dev/engine/ui/menu/settings_catalog.yml:991 game/ui/screens/NewGameScreen.cpp:2615
 msgid "Trainer hints"
 msgstr "Indices d’instructeur"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:903 assets_dev/engine/ui/menu/settings_catalog.yml:993 game/ui/screens/NewGameScreen.cpp:2610
+#: assets_dev/engine/ui/gameplay/settings_game.yml:903 assets_dev/engine/ui/menu/settings_catalog.yml:993 game/ui/screens/NewGameScreen.cpp:2616
 msgid "Skill popups name the nearest teacher of the next mastery."
 msgstr ""
 "Les bulles de compétence indiquent l’instructeur le plus proche pour la maîtrise suivante."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:949 assets_dev/engine/ui/menu/settings_catalog.yml:999 game/ui/screens/NewGameScreen.cpp:2614
+#: assets_dev/engine/ui/gameplay/settings_game.yml:949 assets_dev/engine/ui/menu/settings_catalog.yml:999 game/ui/screens/NewGameScreen.cpp:2620
 msgid ""
 "Off: bows, crossbows and dragon breath do not shoot. A melee-only challenge."
 msgstr ""
 "Désactivé : les arcs, les arbalètes et le Souffle du dragon ne tirent pas. Un défi au corps à corps uniquement."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2622
+#: game/ui/screens/NewGameScreen.cpp:2628
 msgid ""
 "Drops you would rather not carry turn into gold. The pause menu's Settings show what each preset filters."
 msgstr ""
 "Les objets trouvés que vous préférez ne pas porter sont changés en or. Les Paramètres du menu pause montrent ce que filtre chaque préréglage."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2634
+#: game/ui/screens/NewGameScreen.cpp:2640
 msgid "Loot Filter"
 msgstr "Filtre de butin"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2635
+#: game/ui/screens/NewGameScreen.cpp:2641
 msgid ""
 "Drops you would rather not carry turn into gold (40 % of their value)."
 msgstr ""
 "Les objets trouvés que vous préférez ne pas porter sont changés en or (40 % de leur valeur)."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:1031 assets_dev/engine/ui/menu/settings_catalog.yml:1018 game/ui/screens/NewGameScreen.cpp:2648
+#: assets_dev/engine/ui/gameplay/settings_game.yml:1031 assets_dev/engine/ui/menu/settings_catalog.yml:1018 game/ui/screens/NewGameScreen.cpp:2654
 msgid "Disintegration"
 msgstr "Désintégration"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:1048 assets_dev/engine/ui/menu/settings_catalog.yml:1020 game/ui/screens/NewGameScreen.cpp:2649
+#: assets_dev/engine/ui/gameplay/settings_game.yml:1048 assets_dev/engine/ui/menu/settings_catalog.yml:1020 game/ui/screens/NewGameScreen.cpp:2655
 msgid ""
 "A companion slain far past death leaves the party for the Adventurer's Inn."
 msgstr ""
 "Un compagnon tué bien au-delà de la mort quitte l’équipe pour l’Auberge de l’aventurier."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2804
+#: game/ui/screens/NewGameScreen.cpp:2810
 msgid "Scenario · {name}"
 msgstr "Scénario · {name}"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2809
+#: game/ui/screens/NewGameScreen.cpp:2815
 msgid "Doomfall · On"
 msgstr "Doomfall · Activé"
 
@@ -131465,363 +131505,476 @@ msgstr ""
 "Vous ne pouvez pas quitter l’écran Création du Personnage tant que vous n’avez pas attribué deux compétences supplémentaires à tous vos personnages et dépensé tous vos points de bonus."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1115
-msgid "{skill} is a starting skill of the {class}."
-msgstr "{skill} est une compétence de départ de la classe {class}."
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1120
-msgid "{skill} is not a starting choice; a teacher can teach it later."
-msgstr ""
-"{skill} n’est pas un choix de départ ; un instructeur pourra l’enseigner plus tard."
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1121
-msgid "{skill} opens after a promotion."
-msgstr "{skill} devient accessible après une promotion."
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1187
-msgid "change portrait"
-msgstr "changer de portrait"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1241
-msgid "{count} bonus point"
-msgid_plural "{count} bonus points"
-msgstr[0] "{count} point bonus"
-msgstr[1] "{count} points bonus"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1247
-msgid "{count} skill choice"
-msgid_plural "{count} skill choices"
-msgstr[0] "{count} choix de compétence"
-msgstr[1] "{count} choix de compétences"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1250
-msgid "An adventurer"
-msgstr "Un aventurier"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1254
-msgid "{name} needs a name"
-msgstr "{name} a besoin d’un nom"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1258
-msgid "{name} still needs {need}"
-msgstr "Il manque encore {need} à {name}"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1262
-msgid "{name} still needs {need} and {otherNeed}"
-msgstr "Il manque encore {need} et {otherNeed} à {name}"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1272
-msgid "Your party is ready."
-msgstr "Votre équipe est prête."
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1273
-msgid "{pending}. ({count} not ready)"
-msgstr "{pending}. (pas prêts : {count})"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1347
-msgid "Fixed starting skill"
-msgstr "Compétence de départ imposée"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1350
-msgid "Chosen starting skill"
-msgstr "Compétence de départ choisie"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1353
-msgid "Can be chosen as a starting skill"
-msgstr "Peut être choisie comme compétence de départ"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1356
-msgid "Learnable later from a teacher"
-msgstr "S’apprend plus tard auprès d’un instructeur"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1357
-msgid "Learnable after promotion"
-msgstr "S’apprend après une promotion"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1360
-msgid "Never learnable for this class"
-msgstr "Jamais accessible à cette classe"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1387
-msgid "now"
-msgstr "maintenant"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1399
-msgid "promotion"
-msgstr "promotion"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1403
-msgid "never"
-msgstr "jamais"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1488
-msgid "nobody yet"
-msgstr "personne pour l’instant"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1577
-msgid "Choose Portrait"
-msgstr "Choisir un portrait"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1583
-msgid "Male"
-msgstr "Homme"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1584
-msgid "Female"
-msgstr "Femme"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1609
-msgid "All worlds"
-msgstr "Tous les mondes"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1724
-msgid "The portrait sets the race · the voice shown is its own"
-msgstr "Le portrait fixe la race · la voix affichée est la sienne"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1892
-msgid "Choose Voice"
-msgstr "Choisir une voix"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1899
-#| msgid "Voices of the portrait's race and sex · play a line to hear it"
-msgid "Voices of the portrait's sex, its race first · play a line to hear it"
-msgstr ""
-"Voix du sexe du portrait, sa race d’abord · jouez une réplique pour l’entendre"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:1924 game/ui/screens/NewGameScreenPartySheet.cpp:2123
-msgid "current"
-msgstr "actuelle"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2072
-msgid "Choose Class"
-msgstr "Choisir une classe"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2082
-msgid "{count} classes · the table shows this race"
-msgstr "Classes : {count} · le tableau montre cette race"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2147
-msgid "GM: {skills}"
-msgstr "GM : {skills}"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2175
-msgid "Keep {class}"
-msgstr "Garder {class}"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2176
-msgid "Choose {class}"
-msgstr "Choisir {class}"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2210
-msgid "Mastery Table"
-msgstr "Tableau des maîtrises"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2218
-msgid "starting class and its promotions, shaded where a promotion adds rank"
-msgstr ""
-"classe de départ et ses promotions, ombrée là où une promotion ajoute un rang"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2241
-msgid "Party Skills"
-msgstr "Compétences de l’équipe"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2254
-msgid "click a circle to choose"
-msgstr "cliquez sur un cercle pour choisir"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2423
-msgid ""
-"Diamond: starts with it · tick: chosen · circle: can pick · dot: a teacher later · colour: the best mastery it reaches (grey Normal, white Expert, turquoise Master, gold Grandmaster)"
-msgstr ""
-"Losange : compétence de départ · coche : choisie · cercle : au choix · point : plus tard chez un instructeur · couleur : meilleure maîtrise accessible (gris Novice, blanc Expert, turquoise Adepte, or Grand maître)"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:255
-msgid "Voice {number}"
-msgstr "Voix {number}"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:34
-msgid "Choose me"
-msgstr "Choisissez-moi"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:35
-msgid "Hello"
-msgstr "Bonjour"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:2250 game/ui/screens/NewGameScreenPartySheet.cpp:397
-msgid ""
-"Party covers {covered} of {reachable} reachable skills · {grandmaster} to Grandmaster"
-msgstr ""
-"L’équipe couvre {covered} sur {reachable} compétences accessibles · Grand maître : {grandmaster}"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:404
-msgid "{size} / 6 adventurers · {ready} ready"
-msgstr "{size} / 6 aventuriers · prêts : {ready}"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:449
-msgid "change"
-msgstr "changer"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:463
-msgid "female"
-msgstr "femme"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:463
-msgid "male"
-msgstr "homme"
-
-# imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/arcomage_cards.txt:73 assets_dev/engine/data_tables/class_extra.txt:22 assets_dev/engine/data_tables/english/Global.txt:688
-#: assets_dev/engine/data_tables/english/class.txt:22 assets_dev/engine/data_tables/monster_data.txt:305 assets_dev/engine/data_tables/monster_data.txt:584
-#: game/ui/screens/NewGameScreenPartySheet.cpp:47
-msgid "Minotaur"
-msgstr "Minotaure"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:483
-msgid "{points} pts"
-msgstr "{points} pts"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:488
-msgid "{count} skill"
-msgid_plural "{count} skills"
-msgstr[0] "{count} compétence"
-msgstr[1] "{count} compétences"
-
-# machine translation (Claude), review
-#: assets_dev/engine/data_tables/class_extra.txt:40 assets_dev/engine/data_tables/english/Global.txt:686 assets_dev/engine/data_tables/english/class.txt:40
-#: game/ui/screens/NewGameScreenPartySheet.cpp:49
-msgid "Troll"
-msgstr "Troll"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:492
-msgid "needs a name"
-msgstr "nom requis"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:493
-msgid "{left} to go"
-msgstr "reste : {left}"
-
-# imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:104 assets_dev/engine/data_tables/monster_data.txt:524 game/ui/screens/NewGameScreenPartySheet.cpp:51
-msgid "Dwarf"
-msgstr "Nain"
-
-# imported from FR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:102 game/ui/screens/NewGameScreenPartySheet.cpp:55
-msgid "Human"
-msgstr "Humain"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:557
-msgid "One adventurer in first person, with an action bar"
-msgstr "Un seul aventurier à la première personne, avec barre d’actions"
-
-# machine translation (Codex), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:562
-msgid "Starting alone in MAW gives bonuses and locks recruitment."
-msgstr ""
-"Commencer en solo dans MAW accorde des bonus et empêche tout recrutement."
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:579
-msgid "+ Add adventurer"
-msgstr "+ Ajouter un aventurier"
-
-# machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:464 assets_dev/engine/ui/menu/settings_catalog.yml:797 game/ui/screens/NewGameScreenPartySheet.cpp:691
-msgid "Preset"
-msgstr "Préréglage"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:692
-msgid "{count} bonus point left"
-msgid_plural "{count} bonus points left"
-msgstr[0] "{count} point bonus restant"
-msgstr[1] "{count} points bonus restants"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:747
-msgid "{race}: {base}, {trend}, max {maximum}"
-msgstr "{race} : {base}, {trend}, max {maximum}"
-
-# machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:866
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1022
 msgid "no choices"
 msgstr "aucun choix"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:867
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1023
 msgid "{picked} of {required} picked"
 msgstr "choix : {picked} sur {required}"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:880
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1036
 msgid "starting"
 msgstr "départ"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:881
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1037
 msgid "can pick"
 msgstr "au choix"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreenPartySheet.cpp:931
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1087
 msgid ""
 "All skills - Grandmaster\n"
 "Every skill is granted at level 200 and all spells are learned."
 msgstr ""
 "Toutes les compétences - Grand maître\n"
 "Chaque compétence est accordée au niveau 200 et tous les sorts sont appris."
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1271
+msgid "{skill} is a starting skill of the {class}."
+msgstr "{skill} est une compétence de départ de la classe {class}."
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1276
+msgid "{skill} is not a starting choice; a teacher can teach it later."
+msgstr ""
+"{skill} n’est pas un choix de départ ; un instructeur pourra l’enseigner plus tard."
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1277
+msgid "{skill} opens after a promotion."
+msgstr "{skill} devient accessible après une promotion."
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1343
+msgid "change portrait"
+msgstr "changer de portrait"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1397
+msgid "{count} bonus point"
+msgid_plural "{count} bonus points"
+msgstr[0] "{count} point bonus"
+msgstr[1] "{count} points bonus"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1403
+msgid "{count} skill choice"
+msgid_plural "{count} skill choices"
+msgstr[0] "{count} choix de compétence"
+msgstr[1] "{count} choix de compétences"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1406
+msgid "An adventurer"
+msgstr "Un aventurier"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1410
+msgid "{name} needs a name"
+msgstr "{name} a besoin d’un nom"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1414
+msgid "{name} still needs {need}"
+msgstr "Il manque encore {need} à {name}"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1418
+msgid "{name} still needs {need} and {otherNeed}"
+msgstr "Il manque encore {need} et {otherNeed} à {name}"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1428
+msgid "Your party is ready."
+msgstr "Votre équipe est prête."
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1429
+msgid "{pending}. ({count} not ready)"
+msgstr "{pending}. (pas prêts : {count})"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1503
+msgid "Fixed starting skill"
+msgstr "Compétence de départ imposée"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1506
+msgid "Chosen starting skill"
+msgstr "Compétence de départ choisie"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1509
+msgid "Can be chosen as a starting skill"
+msgstr "Peut être choisie comme compétence de départ"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1512
+msgid "Learnable later from a teacher"
+msgstr "S’apprend plus tard auprès d’un instructeur"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1513
+msgid "Learnable after promotion"
+msgstr "S’apprend après une promotion"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1516
+msgid "Never learnable for this class"
+msgstr "Jamais accessible à cette classe"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1543
+msgid "now"
+msgstr "maintenant"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1555
+msgid "promotion"
+msgstr "promotion"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1559
+msgid "never"
+msgstr "jamais"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1644
+msgid "nobody yet"
+msgstr "personne pour l’instant"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1733
+msgid "Choose Portrait"
+msgstr "Choisir un portrait"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1739
+msgid "Male"
+msgstr "Homme"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1740
+msgid "Female"
+msgstr "Femme"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1766
+msgid "All worlds"
+msgstr "Tous les mondes"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1882
+msgid "The portrait sets the race · the voice shown is its own"
+msgstr "Le portrait fixe la race · la voix affichée est la sienne"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2050
+msgid "Choose Voice"
+msgstr "Choisir une voix"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2057
+#| msgid "Voices of the portrait's race and sex · play a line to hear it"
+msgid "Voices of the portrait's sex, its race first · play a line to hear it"
+msgstr ""
+"Voix du sexe du portrait, sa race d’abord · jouez une réplique pour l’entendre"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2082 game/ui/screens/NewGameScreenPartySheet.cpp:2281
+msgid "current"
+msgstr "actuelle"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2230
+msgid "Choose Class"
+msgstr "Choisir une classe"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2240
+msgid "{count} classes · the table shows this race"
+msgstr "Classes : {count} · le tableau montre cette race"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2305
+msgid "GM: {skills}"
+msgstr "GM : {skills}"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2333
+msgid "Keep {class}"
+msgstr "Garder {class}"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2334
+msgid "Choose {class}"
+msgstr "Choisir {class}"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2368
+msgid "Mastery Table"
+msgstr "Tableau des maîtrises"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2376
+msgid "starting class and its promotions, shaded where a promotion adds rank"
+msgstr ""
+"classe de départ et ses promotions, ombrée là où une promotion ajoute un rang"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2399
+msgid "Party Skills"
+msgstr "Compétences de l’équipe"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2412
+msgid "click a circle to choose"
+msgstr "cliquez sur un cercle pour choisir"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:256
+msgid "Voice {number}"
+msgstr "Voix {number}"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2581
+msgid ""
+"Diamond: starts with it · tick: chosen · circle: can pick · dot: a teacher later · colour: the best mastery it reaches (grey Normal, white Expert, turquoise Master, gold Grandmaster)"
+msgstr ""
+"Losange : compétence de départ · coche : choisie · cercle : au choix · point : plus tard chez un instructeur · couleur : meilleure maîtrise accessible (gris Novice, blanc Expert, turquoise Adepte, or Grand maître)"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:35
+msgid "Choose me"
+msgstr "Choisissez-moi"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:36
+msgid "Hello"
+msgstr "Bonjour"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:2408 game/ui/screens/NewGameScreenPartySheet.cpp:401
+msgid ""
+"Party covers {covered} of {reachable} reachable skills · {grandmaster} to Grandmaster"
+msgstr ""
+"L’équipe couvre {covered} sur {reachable} compétences accessibles · Grand maître : {grandmaster}"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:408
+msgid "{size} / 6 adventurers · {ready} ready"
+msgstr "{size} / 6 aventuriers · prêts : {ready}"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:453
+msgid "change"
+msgstr "changer"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:467
+msgid "female"
+msgstr "femme"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:467
+msgid "male"
+msgstr "homme"
+
+# imported from FR (MMMerge localization)
+#: assets_dev/engine/data_tables/arcomage_cards.txt:73 assets_dev/engine/data_tables/class_extra.txt:22 assets_dev/engine/data_tables/english/Global.txt:688
+#: assets_dev/engine/data_tables/english/class.txt:22 assets_dev/engine/data_tables/monster_data.txt:305 assets_dev/engine/data_tables/monster_data.txt:584
+#: game/ui/screens/NewGameScreenPartySheet.cpp:48
+msgid "Minotaur"
+msgstr "Minotaure"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:487
+msgid "{points} pts"
+msgstr "{points} pts"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:492
+msgid "{count} skill"
+msgid_plural "{count} skills"
+msgstr[0] "{count} compétence"
+msgstr[1] "{count} compétences"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:496
+msgid "needs a name"
+msgstr "nom requis"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:497
+msgid "{left} to go"
+msgstr "reste : {left}"
+
+# machine translation (Claude), review
+#: assets_dev/engine/data_tables/class_extra.txt:40 assets_dev/engine/data_tables/english/Global.txt:686 assets_dev/engine/data_tables/english/class.txt:40
+#: game/ui/screens/NewGameScreenPartySheet.cpp:50
+msgid "Troll"
+msgstr "Troll"
+
+# imported from FR (MMMerge localization)
+#: assets_dev/engine/data_tables/english/Global.txt:104 assets_dev/engine/data_tables/monster_data.txt:524 game/ui/screens/NewGameScreenPartySheet.cpp:52
+msgid "Dwarf"
+msgstr "Nain"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:552
+msgid "+ Add adventurer"
+msgstr "+ Ajouter un aventurier"
+
+# imported from FR (MMMerge localization)
+#: assets_dev/engine/data_tables/english/Global.txt:102 game/ui/screens/NewGameScreenPartySheet.cpp:56
+msgid "Human"
+msgstr "Humain"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:581 game/ui/screens/NewGameScreenPartySheet.cpp:700
+msgid "Open party"
+msgstr "Équipe ouverte"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:581
+msgid "Recruit companions on the way."
+msgstr "Recrutez des compagnons en chemin."
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:584
+msgid "First person, action bar and talents. No companions."
+msgstr "Première personne, barre d’actions et talents. Aucun compagnon."
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:585
+msgid "First person with an action bar. No companions."
+msgstr "Première personne avec barre d’actions. Aucun compagnon."
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:591
+msgid ""
+"MAW challenge in first person: double base HP and SP, a fifth of the XP. No companions."
+msgstr ""
+"Défi de MAW à la première personne : points de santé et de sort de base doublés, un cinquième de l’expérience. Aucun compagnon."
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:597 game/ui/screens/NewGameScreenPartySheet.cpp:652
+msgid "Starting alone"
+msgstr "Commencer seul"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:631
+msgid "Compare"
+msgstr "Comparer"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:675
+msgctxt "starting alone"
+msgid "Normal"
+msgstr "Normal"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:676
+msgid "First person, action bar"
+msgstr "Première personne, barre d’actions"
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:678
+msgid "Companions"
+msgstr "Compagnons"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:678
+msgid "Recruit any time"
+msgstr "Recrutement libre"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:679
+msgid "View"
+msgstr "Vue"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:680
+msgid "Classic party view"
+msgstr "Vue d’équipe classique"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:685
+msgid "Base HP and SP"
+msgstr "Santé et sorts de base"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:685 game/ui/screens/NewGameScreenPartySheet.cpp:686
+msgid "Double"
+msgstr "Double"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:686
+msgid "Training points"
+msgstr "Entraînement"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:687
+msgid "Recovery time"
+msgstr "Récupération"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:688
+msgid "Full, split as the party grows"
+msgstr "Complète, partagée si l’équipe grandit"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:689
+msgid "A fifth, as in a party of five"
+msgstr "Un cinquième, comme dans une équipe de cinq"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:689
+msgctxt "starting alone"
+msgid "Full"
+msgstr "Complète"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:692
+msgid "Can become a solo run while alone"
+msgstr "Peut devenir une partie solo tant qu’on est seul"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:693
+msgid "Stays an open party"
+msgstr "Reste une équipe ouverte"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:694
+msgid "Can become a solo run"
+msgstr "Peut devenir une partie solo"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:694
+msgid "Stays a solo run"
+msgstr "Reste une partie solo"
+
+# machine translation (Claude), review
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:464 assets_dev/engine/ui/menu/settings_catalog.yml:797 game/ui/screens/NewGameScreenPartySheet.cpp:847
+msgid "Preset"
+msgstr "Préréglage"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:848
+msgid "{count} bonus point left"
+msgid_plural "{count} bonus points left"
+msgstr[0] "{count} point bonus restant"
+msgstr[1] "{count} points bonus restants"
+
+# machine translation (Claude), review
+#: game/ui/screens/NewGameScreenPartySheet.cpp:903
+msgid "{race}: {base}, {trend}, max {maximum}"
+msgstr "{race} : {base}, {trend}, max {maximum}"
 
 # machine translation (Claude), review
 #: game/ui/screens/PartyCreationSheet.cpp:178
@@ -131904,12 +132057,12 @@ msgid "{effect} (not {class} line)"
 msgstr "{effect} (sauf lignée {class})"
 
 # machine translation (Claude), review
-#: game/ui/screens/WinGameScreen.cpp:133
+#: game/ui/screens/WinGameScreen.cpp:138
 msgid "Certificate of Completion"
 msgstr "Certificat d’achèvement"
 
 # machine translation (Claude), review
-#: game/ui/screens/WinGameScreen.cpp:189
+#: game/ui/screens/WinGameScreen.cpp:201
 msgid "Completed on {date}"
 msgstr "Terminé le {date}"
 
@@ -131917,6 +132070,15 @@ msgstr "Terminé le {date}"
 msgctxt "profession"
 msgid "Merchant"
 msgstr "Marchand"
+
+# machine translation (Claude), review
+#~ msgid "One adventurer in first person, with an action bar"
+#~ msgstr "Un seul aventurier à la première personne, avec barre d’actions"
+
+# machine translation (Codex), review
+#~ msgid "Starting alone in MAW gives bonuses and locks recruitment."
+#~ msgstr ""
+#~ "Commencer en solo dans MAW accorde des bonus et empêche tout recrutement."
 
 # machine translation (Claude), review
 #~ msgid ""
