@@ -121,3 +121,8 @@ No case in `HeadlessOutdoorDiagnostics.cpp` names this model (searched for `m226
 - Now: the other poses on new times, joined by rotation splines, body parts set off against each other, the blade on its own path from the hit on, left foot down at .53 s. Length 1.70 s and impact .60 s as before.
 - Measured, before / now: lowest body speed .60 to 1.20 s 43 / 92 degrees/s, lowest tip speed .8 / 1.6 m/s, wind-up tip 96 / 62 % of the blow. Slightly worse: edge up to 29 degrees off the cut (21), blade to body 184 mm (207).
 - Pictures: `review/attack_fix/`, in the game `review/ingame/newattack_fight*`. Way back: `work/before_attack_fix/`.
+
+## Second clip name `Jog` (24 December 2026)
+
+`Jog` plays the same keys as `Running` (`../claude_shared/add_clip_alias.py`). The published content mod The Exiles 1.1.0 binds
+`Jog`; without it the game refuses its maps. After a rebuild add the name again before the install.

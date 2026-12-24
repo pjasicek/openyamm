@@ -81,3 +81,8 @@ The user's verdict.
 - What stopped it: LOD1 below 5,150 (with light hair): mouth corners flecked or the step to LOD0 over 10 %; bow LOD2 at 193: the step to LOD1 over 10 %, so it stays at 420.
 - Gates against the levels before: see-through 122 / 341 / 774 of 4.4 M rays (105 / 368 / 757); steps in the game LOD1 5.0 / 60.8 / 98.4 (6.7 / 60.1 / 98.1), LOD2 11.4 / 84.6 / 94.7 (10.6 / 80.3 / 95.8), LOD3 11.5 / 89.0 / 95.9 (11.5 / 84.3 / 95.8) as mean, p99, outline overlap; dots in the hair (`hairdots.py`) 266 / 3,600 / 396 (1,316 / 3,974 / 4,140).
 - The bow is also carried by the Xeen Barbarians D and E: picture `work/reduce/sheets/xeen_barbarian_bow.png` (`scripts/reduce/xeenfilm.py`), archers `review/ingame/reduced_mm6/`. Backup: `work/reduce/before_install/`. Sheets: `work/reduce/sheets/`.
+
+## Second clip name `Jog` (24 December 2026)
+
+`Jog` plays the same keys as `Running` (`../claude_shared/add_clip_alias.py`). The published content mod The Exiles 1.1.0 binds
+`Jog`; without it the game refuses its maps. After a rebuild add the name again before the install.
