@@ -223,6 +223,17 @@ bool MawMapLevels::loadWorldBalance(const std::string &text, std::string &errorM
                 continue;
             }
 
+            for (const YAML::Node &row : map["madness_traps"])
+            {
+                const int id = row.as<int>();
+                if (id <= 0 || !m_madnessTraps[mapFileName].insert(id).second)
+                {
+                    errorMessage =
+                        mapFileName + ": madness_traps: invalid or repeated B row " + std::to_string(id);
+                    return false;
+                }
+            }
+
             DensityFactors &density = m_density[mapFileName];
             density = fileDensity;
             density.map = map["density"].as<double>(1.0);
@@ -492,6 +503,12 @@ bool MawMapLevels::usesMadnessMapLevel(int familyB) const
     return !m_madnessMapLevelExclusions.contains(familyB);
 }
 
+bool MawMapLevels::isMadnessTrap(const std::string &mapFileName, int familyB) const
+{
+    const auto traps = m_madnessTraps.find(lowerCopy(mapFileName));
+    return traps != m_madnessTraps.end() && traps->second.contains(familyB);
+}
+
 int MawMapLevels::madnessLevel(const std::string &mapFileName) const
 {
     const auto level = m_madnessLevels.find(lowerCopy(mapFileName));
@@ -727,6 +744,10 @@ std::unordered_map<int, int> resolveMawMonsterLevels(
         double adjust = 0;
         // A missing slot should contribute no offset. Zero subtracts twice the band mean (DEVIATIONS 225).
         double nativeSlot = fixedMadnessLevel && mapLevels.usesMadnessMapLevel(family.row(2)) ? mean : 0;
+        if (fixedMadnessLevel && mapLevels.isMadnessTrap(inputs.mapFileName, family.row(2)))
+        {
+            nativeSlot = familyLevel + extraBolster;
+        }
 
         for (size_t index = 0; index < natives.size(); ++index)
         {

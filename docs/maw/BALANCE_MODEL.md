@@ -622,7 +622,8 @@ starting maps out01, 7out01, 7d06, 7d28, oute3) use the horizontal rules of 7.3 
 from the banks.
 
 OpenYAMM uses `Xslot = mean` for families without an encounter slot on fixed maps, so only the tier offset
-remains. Families in `madness_map_level_exclusions` retain the upstream zero slot ([deviation 225](DEVIATIONS.md)).
+remains. Families in `madness_map_level_exclusions` retain the upstream zero slot, and a map's `madness_traps` take
+`Xslot = LB + (nearest band end - LB) / 2`, the halfway pull of 7.3 ([deviation 225](DEVIATIONS.md)).
 
 ### 7.5 Special maps and states
 

@@ -82,7 +82,8 @@ madness_map_level_exclusions: [20004]
 ```
 
 Per-map keys: `band` (required), `madness_level`, `natives`, `story_bands`, `story_empty`, `completion_exclude`,
-`density`, `ranged_free`, `horizontal_starter`, `madness_start`. Bands of the game's maps are in
+`density`, `ranged_free`, `horizontal_starter`, `madness_start`, `madness_traps` (B rows of families meant to stay far
+above the map: Beyond Madness pulls them only halfway to its `madness_level`). Bands of the game's maps are in
 `assets_dev/engine/rulesets/maw/data/map_levels.yml`.
 
 ## Testing under MAW

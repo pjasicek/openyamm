@@ -13,6 +13,8 @@
 #   natives          up to three families (pictures without the tier letter) in place of the map table's encounter
 #                    pictures: set on the maps whose table lists none, from the families their scenes place most
 #   story_bands, density, completion_exclude    as in worlds/mm9/balance.yml
+#   madness_traps    [B rows] of families placed as a trap far above the map: Beyond Madness, which puts every other
+#                    family at the map's madness_level, pulls these only halfway to the map (DEVIATIONS 225)
 #   story_empty      [quest bits]: once the party has all of them the map's own load event hides every hostile monster
 #                    (a burnt lair, a clan at peace), so MAW offers no reset of it: the refill would bring nothing
 #                    back to clear (DEVIATIONS 209). xeen_balance.py finds these maps in the installed map Lua and
@@ -25,13 +27,14 @@
 # party and monster levels and its natives' B levels. Beyond Madness: one ladder for both faces, 500 x (route position / 79)^1.2; the
 # start maps X1 and XD-01 at 4, the Warzone at 1 (an arena, as MM9's).
 
-version: 5
+version: 6
 changelog:
   - {version: 1, date: 2026-11-21, note: "first bands: Xeen's acts on MAW's MM7 stages by Standard party level; one Beyond Madness ladder over both faces; the Warzone as MAW's arenas; octopods and X2's lake dragons left out of clearing"}
   - {version: 2, date: 2026-11-21, note: "D-84 MX-8: a map with one native has the curve's value as its band's low (MAW pins a single native there; it read 15-20 % low), the maps with natives of their own take their natives' spread; X7's natives are the north's three families (an Act V map under MAW). Gem gear on Xeen's tiers as MAW rungs (MX-6)"}
   - {version: 3, date: 2026-11-23, note: "Vertigo (X1) is ranged-free: from Hell up its melee monsters gain no ranged attack, as on MAW's six starting maps (a player on Discord: \"maybe Vertigo might be enough\")"}
   - {version: 4, date: 2026-11-30, note: "story_empty: no reset is offered of the Troll Warren once it is burnt (q-c15.lair_burnt) or of the Ninja Pagoda once the clan is at peace (q-c4.done): their load events hide every monster, and a player's reset brought back nothing to clear (XD-23 p2)"}
   - {version: 5, date: 2026-12-23, note: "artifacts and relics take budgets at the party's level, a step above MM6-MM8's (worn ones had no MAW armour class at all); halberds are two-handed and take Spear or Axe"}
+  - {version: 6, date: 2026-12-23, note: "madness_traps: X2's lake dragons keep their place far above the map in Beyond Madness (they had fewer hit points than the lake's archers, pin of 2026-12-22)"}
 
 # The water's guards: D4's lake octopods and P4's sea octopods; X2's lake dragons below (the user's MM9 rule: monsters
 # that guard water do not count toward a map's clearing).
@@ -75,7 +78,7 @@ maps:
   # XD-04 Witch Tower: act I, Standard party 5-7, monsters 4-14, Head Witch 20; natives B [6, 8, 14].
   xeen_xd04.blv: {band: [5, 7, 9], madness_level: 14}
   # X2 Rivercity and Lake Darzog: act II, Standard party 7-11, monsters 6-24 (lake dragons 60, trap); natives B [12, 14, 22].
-  xeen_x2.odm: {band: [6, 9, 12], madness_level: 18, completion_exclude: [11640]}
+  xeen_x2.odm: {band: [6, 9, 12], madness_level: 18, completion_exclude: [11640], madness_traps: [11641]}
   # XD-21 Robbers' Den: act II, Standard party 9-11, monsters 10-18; natives B [12, 18].
   xeen_xd21.blv: {band: [8, 10, 12], madness_level: 23}
   # XD-27 Ogre Lair: act II, Standard party 10-12, monsters 12-20; natives B [22, 22, 22].

@@ -229,7 +229,9 @@ def story_emptied():
         for event in re.finditer(r"RegisterEvent\((\d+),[^\n]*\n(.*?)\nend,", text, re.S):
             groups = {int(value) for value in
                       re.findall(r"evt\.SetMonGroupBit\((\d+), MonsterBits\.Invisible, 1\)", event.group(2))}
-            condition = re.match(r"\s*if not \((.*)\) then\s*\n\s*return", event.group(2))
+            # The studio writes a quest bit's test as evt.HasQuestBit(n) since 2026-12-20, IsQBitSet(QBit(n)) before.
+            condition = re.match(r"\s*if not \((.*)\) then\s*\n\s*return",
+                                 re.sub(r"evt\.HasQuestBit\((\d+)\)", r"IsQBitSet(QBit(\1))", event.group(2)))
             # Only a plain "these quest bits are set" condition empties a map for good.
             if int(event.group(1)) not in load_ids or not groups or not condition or not re.fullmatch(
                     r"\(*IsQBitSet\(QBit\(\d+\)\)\)*(?: and \(*IsQBitSet\(QBit\(\d+\)\)\)*)*", condition.group(1)):
@@ -290,6 +292,11 @@ def check(balance, world_maps, monsters):
         for value in entry.get("completion_exclude") or []:
             if not any(excluded([value], monster_id, monster) for monster_id, monster in monsters.items()):
                 errors.append(f"{name}: completion_exclude {value!r} names no Xeen monster")
+        for row in entry.get("madness_traps") or []:
+            if row not in monsters:
+                errors.append(f"{name}: madness_traps {row!r} is no Xeen monster row")
+            elif not monsters[row]["picture"].endswith(" B"):
+                errors.append(f"{name}: madness_traps {row} is {monsters[row]['picture']!r}: name the family's B row")
         for bit in entry.get("story_empty") or []:
             if not QBITS[0] <= bit <= QBITS[1] or bit not in bits:
                 errors.append(f"{name}: story_empty qbit {bit} is no Xeen quest bit")

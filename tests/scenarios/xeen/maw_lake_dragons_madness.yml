@@ -1,0 +1,24 @@
+id: xeen.maw_lake_dragons_madness
+title: Lake Darzog's Water Dragons are a trap in Beyond Madness too
+world: xeen
+mode: faithful
+tags: [xeen, maw]
+steps:
+  - new_game_flow:
+      start_map: xeen_x2.odm
+      ruleset: {id: maw, difficulty: nightmare, challenge_mode: beyond_madness}
+  - advance_runtime: {seconds: 0.2}
+  # Row 11640 is the A tier of a family far above the map (balance.yml madness_traps); at the map's fixed level the
+  # three dragons had 134 hit points, fewer than the archers on the shore.
+  - lua_event:
+      source: |
+        local dragons = 0
+        for i = 0, 200 do
+            local id = evt.GetMapActorMonsterId(i)
+            if id == 11640 then
+                local _, most = evt.GetMapActorHp(i)
+                dragons = dragons + 1
+                assert(most > 800, "a Water Dragon has only " .. tostring(most) .. " hit points")
+            end
+        end
+        assert(dragons == 3, "expected three Water Dragons, found " .. dragons)

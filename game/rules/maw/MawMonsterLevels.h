@@ -73,6 +73,9 @@ public:
     bool isRangedFreeMap(const std::string &mapFileName) const;
     // Families without an encounter slot use the fixed Beyond Madness level unless explicitly excluded.
     bool usesMadnessMapLevel(int familyB) const;
+    // Whether a balance file names the family (its B row) a trap of the map (`madness_traps`): monsters far above the
+    // map's own, left to those who dare. Beyond Madness then pulls it only halfway to the map, as the other modes do.
+    bool isMadnessTrap(const std::string &mapFileName, int familyB) const;
     // The fixed Beyond Madness level of a map, or 0 when it has none.
     int madnessLevel(const std::string &mapFileName) const;
 
@@ -107,6 +110,7 @@ private:
     ImplantScale m_implantScale;
     std::unordered_map<int, double> m_bossHealth;
     std::unordered_set<int> m_madnessMapLevelExclusions;
+    std::unordered_map<std::string, std::unordered_set<int>> m_madnessTraps;
 };
 
 // What a map's monster levels depend on besides the monster table.
