@@ -2144,16 +2144,16 @@ actors:
     node: Scabbard
   animation:
     run: Running
-    stride_length: 1.783
-    run_stride_length: 3.864
+    stride_length: 1.75
+    run_stride_length: 3.16
     sprint: Sprint
-    sprint_stride_length: 4.3848
+    sprint_stride_length: 3.95
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.126
+        impact: 0.60
       attack_ranged:
-        impact: 1.126
+        impact: 0.60
     look:
       nodes:
       - B_Neck
@@ -2181,16 +2181,16 @@ actors:
     node: Scabbard
   animation:
     run: Running
-    stride_length: 1.783
-    run_stride_length: 3.864
+    stride_length: 1.75
+    run_stride_length: 3.16
     sprint: Sprint
-    sprint_stride_length: 4.3848
+    sprint_stride_length: 3.95
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.126
+        impact: 0.60
       attack_ranged:
-        impact: 1.126
+        impact: 0.60
     look:
       nodes:
       - B_Neck
@@ -2218,16 +2218,16 @@ actors:
     node: Scabbard
   animation:
     run: Running
-    stride_length: 1.783
-    run_stride_length: 3.864
+    stride_length: 1.75
+    run_stride_length: 3.16
     sprint: Sprint
-    sprint_stride_length: 4.3848
+    sprint_stride_length: 3.95
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.126
+        impact: 0.60
       attack_ranged:
-        impact: 1.126
+        impact: 0.60
     look:
       nodes:
       - B_Neck
@@ -4151,10 +4151,10 @@ actors:
   skin: m416_a
   animation:
     run: Walking
-    stride_length: 1.3276
-    run_stride_length: 1.771
+    stride_length: 1.346
+    run_stride_length: 1.659
     sprint: Sprint
-    sprint_stride_length: 3.9377
+    sprint_stride_length: 3.304
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4195,10 +4195,10 @@ actors:
   skin: m416_b
   animation:
     run: Jog2
-    stride_length: 1.3276
-    run_stride_length: 2.2534
+    stride_length: 1.346
+    run_stride_length: 2.266
     sprint: Sprint
-    sprint_stride_length: 3.9377
+    sprint_stride_length: 3.304
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4239,10 +4239,10 @@ actors:
   skin: m416_c
   animation:
     run: Jog2
-    stride_length: 1.3276
-    run_stride_length: 2.2534
+    stride_length: 1.346
+    run_stride_length: 2.266
     sprint: Sprint
-    sprint_stride_length: 3.9377
+    sprint_stride_length: 3.304
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4286,8 +4286,8 @@ actors:
   skin: m416_a
   animation:
     run: Walking
-    stride_length: 1.3276
-    run_stride_length: 1.771
+    stride_length: 1.346
+    run_stride_length: 1.659
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4328,8 +4328,8 @@ actors:
   skin: m416_b
   animation:
     run: Walking
-    stride_length: 1.3276
-    run_stride_length: 1.771
+    stride_length: 1.346
+    run_stride_length: 1.659
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4370,10 +4370,10 @@ actors:
   skin: m416_c
   animation:
     run: Walking
-    stride_length: 1.3276
-    run_stride_length: 1.771
+    stride_length: 1.346
+    run_stride_length: 1.659
     sprint: Sprint
-    sprint_stride_length: 3.9377
+    sprint_stride_length: 3.304
     upper_body_root: B_Spine
     look:
       nodes:

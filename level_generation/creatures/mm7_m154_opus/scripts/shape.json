@@ -1,0 +1,31 @@
+{
+ "macro": {
+  "gender": 1.0,
+  "age": 0.5,
+  "muscle": 0.78,
+  "weight": 0.45,
+  "proportions": 0.7,
+  "height": 0.52,
+  "cupsize": 0.5,
+  "firmness": 0.5,
+  "race": {
+   "asian": 0.0,
+   "caucasian": 0.5,
+   "african": 0.5
+  }
+ },
+ "pose": {
+  "upper": 37,
+  "lower": 30,
+  "leg": 10.5
+ },
+ "crown": 1.6,
+ "sole": 0.02,
+ "targets": {
+  "neck-scale-horiz-incr": 0.5,
+  "neck-scale-depth-incr": 0.3,
+  "torso-vshape-incr": 0.35,
+  "torso-muscle-pectoral-incr": 0.3,
+  "measure-shoulder-dist-incr": 0.1
+ }
+}

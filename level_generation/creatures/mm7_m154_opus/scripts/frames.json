@@ -1,0 +1,96 @@
+{
+ "body": {
+  "front": {
+   "file": "references_hd/01_front.png",
+   "az": 0,
+   "size": [
+    1024,
+    1536
+   ],
+   "ppm": 870,
+   "px": [
+    512,
+    1497
+   ],
+   "ref": [
+    0,
+    0,
+    0
+   ]
+  },
+  "back": {
+   "file": "references_hd/02_back.png",
+   "az": 180,
+   "size": [
+    1024,
+    1536
+   ],
+   "ppm": 852,
+   "px": [
+    512,
+    1477
+   ],
+   "ref": [
+    0,
+    0,
+    0
+   ]
+  },
+  "left": {
+   "file": "references_hd/03_left.png",
+   "az": 90,
+   "size": [
+    1024,
+    1536
+   ],
+   "ppm": 850,
+   "px": [
+    520,
+    1475
+   ],
+   "ref": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "head": {
+  "hfront": {
+   "file": "references_head/00_front.png",
+   "az": 0,
+   "size": [
+    1254,
+    1254
+   ],
+   "ppm": 3175,
+   "px": [
+    627,
+    18
+   ],
+   "ref": [
+    0,
+    0,
+    1.7
+   ]
+  },
+  "hside": {
+   "file": "references_head/02_profile.png",
+   "az": -90,
+   "size": [
+    1254,
+    1254
+   ],
+   "ppm": 2955,
+   "px": [
+    1012,
+    765
+   ],
+   "ref": [
+    0,
+    -0.1475,
+    1.4638
+   ]
+  }
+ }
+}

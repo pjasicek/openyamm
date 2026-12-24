@@ -127,15 +127,15 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | [B06](mm7/B06_mm7_7m452.md) `mm7_7m452` | Goblin man | Good outline, simple face and hands. | 0 | 11 | open |
 | [B07](mm7/B07_mm7_m190.md) `mm7_m190` | Dwarven soldier | Good; beard, mail and hands are simple. | 2 | 22 | installed 2026-12-23 (`mm7_m190_opus`), made by Claude instead of Astra; axe unchanged; reviewed by the user and committed 2026-12-23 |
 | [B08](mm7/B08_mm7_m170.md) `mm7_m170` | Cleric of the Moon | Striking outfit; the hanging banner cloth and the sleeves are stiff. | 3 | 36 | installed 2026-12-23 (`mm7_m170_opus`), made by Claude instead of Astra; also the co-op party cleric; reviewed by the user and committed 2026-12-23 |
-| [B09](mm7/B09_mm7_m154.md) `mm7_m154` | Archer with horned helmet | Small flat face, simple tabard. | 4 | 14 | open |
+| [B09](mm7/B09_mm7_m154.md) `mm7_m154` | Archer with horned helmet | Small flat face, simple tabard. | 4 | 14 | installed 2026-12-24 (`mm7_m154_opus`), made by Claude instead of Astra; accepted by the user and committed 2026-12-24 |
 | [B10](mm7/B10_mm7_m226.md) `mm7_m226` | Bandit | Wide shoulder cape and a blurred lower face. | 3 | 9 | open |
 | [B11](mm7/B11_mm7_m222.md) `mm7_m222` | Soldier woman | Good design; face and hands are simple. | 3 | 0 | open |
 | [B12](mm7/B12_mm7_m214.md) `mm7_m214` | Elven archer woman | Open vest on a flat torso, bare feet. | 1 | 8 | open |
-| [B13](mm7/B13_mm7_m218.md) `mm7_m218` | Elven warrior with painted vines | Nearly bare body, so every anatomy fault shows. | 4 | 10 | open |
+| [B13](mm7/B13_mm7_m218.md) `mm7_m218` | Elven warrior with painted vines | Nearly bare body, so every anatomy fault shows. | 4 | 10 | installed 2026-12-24 (`mm7_m218_opus`), made by Claude instead of Astra; accepted by the user and committed 2026-12-24 |
 | [B14](mm7/B14_mm7_m410.md) `mm7_m410` | Thief with mask | Fine; plain arms and hands. | 3 | 0 | open |
 | [B15](mm7/B15_mm7_m174.md) `mm7_m174` | Cleric of the Sun | Strong look; stiff fan of a robe. | 2 | 1 | open |
 | [B16](mm7/B16_mm7_m294.md) `mm7_m294` | Necromancer woman | Torn streaks on the bodice, ragged skirt strips. | 4 | 6 | open |
-| [B17](mm7/B17_mm7_m422.md) `mm7_m422` | Vampire | Good coat; plain pale face. | 5 | 2 | open |
+| [B17](mm7/B17_mm7_m422.md) `mm7_m422` | Vampire | Good coat; plain pale face. | 5 | 2 | installed 2026-12-24 (`mm7_m422_opus`), made by Claude instead of Astra; accepted by the user and committed 2026-12-24 |
 
 ### MM7 C. Little to gain
 
@@ -192,9 +192,9 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | [B02](mm8/B02_mm8_m464.md) `mm8_m464` | Vampire townswoman | Smooth doll body; the embroidery looks smeared. | 0 | 19 | installed 2026-12-23 (`mm8_m464_opus`), made by Claude instead of Astra; own attack clip, hair per tier; reviewed by the user and committed 2026-12-23 |
 | [B03](mm8/B03_mm8_m460.md) `mm8_m460` | Cleric of the Sun with staff | Good; flat face, stiff robe. | 1 | 18 | open |
 | [B04](mm8/B04_mm8_m472.md) `mm8_m472` | Necromancer woman | Striking green-on-black robe; plain face and hands. | 2 | 14 | open |
-| [B05](mm8/B05_mm8_m416.md) `mm8_m416` | Pirate woman with crossbow | Good outline; wide stiff pose, plain face. | 4 | 11 | open |
+| [B05](mm8/B05_mm8_m416.md) `mm8_m416` | Pirate woman with crossbow | Good outline; wide stiff pose, plain face. | 4 | 11 | installed 2026-12-24 (`mm8_m416_opus`), made by Claude instead of Astra; accepted by the user and committed 2026-12-24 |
 | [B06](mm8/B06_mm8_m444.md) `mm8_m444` | Wererat in human form | Plain and toy-like: bald head, bright trousers. | 4 | 6 | open |
-| [B07](mm8/B07_mm8_m656.md) `mm8_m656` | Mercenary | Good; small dark details get lost. | 5 | 0 | open |
+| [B07](mm8/B07_mm8_m656.md) `mm8_m656` | Mercenary | Good; small dark details get lost. | 5 | 0 | installed 2026-12-24 (`mm8_m656_opus`), made by Claude instead of Astra; accepted by the user and committed 2026-12-24 |
 | [B08](mm8/B08_mm8_m456.md) `mm8_m456` | Dragon hunter | Good; smooth dark plate, small face. | 2 | 7 | open |
 | [B09](mm8/B09_mm8_m632.md) `mm8_m632` | Dark dwarf with crossbow | Good; dark and noisy. | 2 | 0 | open |
 

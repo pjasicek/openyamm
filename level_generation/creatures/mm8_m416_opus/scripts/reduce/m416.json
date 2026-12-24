@@ -1,0 +1,52 @@
+{
+ "project": "/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m416_opus",
+ "world": "mm8",
+ "stem": "mm8_m416",
+ "node": "PirateCrossbowwoman",
+ "descriptor": "Pirate Crossbowman (Female) A",
+ "scale": 126.8059946318369,
+ "skins": [
+  "m416_a",
+  "m416_b",
+  "m416_c"
+ ],
+ "poses": [
+  [
+   "Standing",
+   "Standing",
+   0
+  ],
+  [
+   "Walk",
+   "Walk2",
+   0.32
+  ],
+  [
+   "Run",
+   "Walking",
+   0.2
+  ],
+  [
+   "Attack",
+   "Attack",
+   0.5
+  ],
+  [
+   "Death",
+   "Death",
+   0.6
+  ],
+  [
+   "Dead",
+   "Dead",
+   0
+  ]
+ ],
+ "spot": [
+  "out02.odm",
+  0.0,
+  -4400.0,
+  81.0,
+  180.0
+ ]
+}

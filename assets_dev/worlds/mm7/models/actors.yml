@@ -1566,23 +1566,24 @@ actors:
       arrow_release: Socket_Arrow_Release
     cast: Attack
     run: Running
-    stride_length: 1.683
-    run_stride_length: 2.031
+    stride_length: 1.411
+    run_stride_length: 2.151
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 40
+      max_pitch_degrees: 5
+      min_pitch_degrees: 0
     events:
       attack_melee:
-        impact: 1.167
+        impact: 0.8
       attack_ranged:
-        impact: 1.167
+        impact: 0.8
         release: arrow_release
       cast:
-        impact: 1.167
+        impact: 0.8
         glow:
         - arrow_release
         glow_effect: openyamm:fx/casting_sparkles
@@ -1597,9 +1598,9 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m154_bow.glb
+  - model: worlds/mm7/models/mm7_m154_bow_opus.glb
     node: Bow
-  - model: worlds/mm7/models/mm7_m154_arrow.glb
+  - model: worlds/mm7/models/mm7_m154_arrow_opus.glb
     node: Arrow
 - descriptor: Archer B
   model: worlds/mm7/models/mm7_m154.glb
@@ -1612,23 +1613,24 @@ actors:
       arrow_release: Socket_Arrow_Release
     cast: Attack
     run: Running
-    stride_length: 1.683
-    run_stride_length: 2.031
+    stride_length: 1.411
+    run_stride_length: 2.151
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 40
+      max_pitch_degrees: 5
+      min_pitch_degrees: 0
     events:
       attack_melee:
-        impact: 1.167
+        impact: 0.8
       attack_ranged:
-        impact: 1.167
+        impact: 0.8
         release: arrow_release
       cast:
-        impact: 1.167
+        impact: 0.8
         glow:
         - arrow_release
         glow_effect: openyamm:fx/casting_sparkles
@@ -1643,9 +1645,9 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m154_bow.glb
+  - model: worlds/mm7/models/mm7_m154_bow_opus.glb
     node: Bow
-  - model: worlds/mm7/models/mm7_m154_arrow.glb
+  - model: worlds/mm7/models/mm7_m154_arrow_opus.glb
     node: Arrow
 - descriptor: Archer C
   model: worlds/mm7/models/mm7_m154.glb
@@ -1658,23 +1660,24 @@ actors:
       arrow_release: Socket_Arrow_Release
     cast: Attack
     run: Running
-    stride_length: 1.683
-    run_stride_length: 2.031
+    stride_length: 1.411
+    run_stride_length: 2.151
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 40
+      max_pitch_degrees: 5
+      min_pitch_degrees: 0
     events:
       attack_melee:
-        impact: 1.167
+        impact: 0.8
       attack_ranged:
-        impact: 1.167
+        impact: 0.8
         release: arrow_release
       cast:
-        impact: 1.167
+        impact: 0.8
         glow:
         - arrow_release
         glow_effect: openyamm:fx/casting_sparkles
@@ -1689,9 +1692,9 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m154_bow.glb
+  - model: worlds/mm7/models/mm7_m154_bow_opus.glb
     node: Bow
-  - model: worlds/mm7/models/mm7_m154_arrow.glb
+  - model: worlds/mm7/models/mm7_m154_arrow_opus.glb
     node: Arrow
 
 # Batch C (level_generation/creatures/mm7_batches/BATCH_C_stage)
@@ -1815,11 +1818,11 @@ actors:
   yaw_offset: -1.570796327
   skin: m218_a
   animation:
-    run: Jog
-    stride_length: 1.9505
-    run_stride_length: 3.4574
+    run: Running
+    stride_length: 1.6995
+    run_stride_length: 3.1027
     sprint: Sprint
-    sprint_stride_length: 4.4418
+    sprint_stride_length: 3.7969
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -1829,12 +1832,12 @@ actors:
       - B_Head
     events:
       attack_melee:
-        impact: 0.731
+        impact: 0.867
       attack_ranged:
-        impact: 0.731
+        impact: 0.867
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1842,7 +1845,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m218_spear.glb
+  - model: worlds/mm7/models/mm7_m218_spear_opus.glb
     node: Spear
 - descriptor: Elf Spearman B
   model: worlds/mm7/models/mm7_m218.glb
@@ -1850,11 +1853,11 @@ actors:
   yaw_offset: -1.570796327
   skin: m218_b
   animation:
-    run: Jog
-    stride_length: 1.9505
-    run_stride_length: 3.4574
+    run: Running
+    stride_length: 1.6995
+    run_stride_length: 3.1027
     sprint: Sprint
-    sprint_stride_length: 4.4418
+    sprint_stride_length: 3.7969
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -1864,12 +1867,12 @@ actors:
       - B_Head
     events:
       attack_melee:
-        impact: 0.731
+        impact: 0.867
       attack_ranged:
-        impact: 0.731
+        impact: 0.867
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1877,7 +1880,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m218_spear.glb
+  - model: worlds/mm7/models/mm7_m218_spear_opus.glb
     node: Spear
 - descriptor: Elf Spearman C
   model: worlds/mm7/models/mm7_m218.glb
@@ -1885,11 +1888,11 @@ actors:
   yaw_offset: -1.570796327
   skin: m218_c
   animation:
-    run: Jog
-    stride_length: 1.9505
-    run_stride_length: 3.4574
+    run: Running
+    stride_length: 1.6995
+    run_stride_length: 3.1027
     sprint: Sprint
-    sprint_stride_length: 4.4418
+    sprint_stride_length: 3.7969
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -1899,12 +1902,12 @@ actors:
       - B_Head
     events:
       attack_melee:
-        impact: 0.731
+        impact: 0.867
       attack_ranged:
-        impact: 0.731
+        impact: 0.867
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1912,7 +1915,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m218_spear.glb
+  - model: worlds/mm7/models/mm7_m218_spear_opus.glb
     node: Spear
 - descriptor: Dwarf A
   model: worlds/mm7/models/mm7_m190.glb
@@ -8403,13 +8406,10 @@ actors:
 
 # Binding for assets_dev/worlds/mm7/models/actors.yml (installed 2026-10-21, reduced).
 # MM7 Vampire (m422, descriptors 415 Vampire A / 416 Vampire B / 417 Vampire C; sprite palettes 99 / 104 / 105).
-# Scale: native standing silhouette 201 px (m422sa0 rows 55-256, collar included, frame scale 1.0) / posed Standing
-# height 1.685 m = 119.3, the same for all tiers. Speeds 220/240/260 stay below the run threshold (2.4 x 119.3 = 286),
-# so run aliases Walking. Stride: Relax Walk Forward 1.415 m per 0.8 s cycle (1.77 m/s natural; tier A walks at
-# 220 / 119.3 = 1.84 m/s, tier C 2.18 m/s).
-# Attack (user review 1): Mixamo "Standing Melee Attack Downward", planted and faced front: the right claw rises over
-# the head and rakes down across the body (native aa-ah), with an authored lunge step (attack_legs.py); impact at the
-# peak claw speed, 0.975 s of 1.567 s (re-measured after the lunge).
+# Hand-modelled rebuild of 2026-12-24 (mm7_m422_opus). Scale: posed Standing height 1.685 m = 119.3 = native standing
+# silhouette 201 px, the same for all tiers. Strides measured on the clips: walk 1.395, jog 2.205, sprint 2.748 m.
+# Attack: the right claw rises over the head, the front leg steps out and the claw rakes down in a long lunge; blow at
+# 0.72 s of 1.60 s. Look: the high collar meets the chin beyond 35 degrees, so keep max_yaw_degrees.
 # No spells and no missile (monster_data 415-417): no cast mapping; attack_ranged only reuses the melee clip.
 - descriptor: Vampire A
   model: worlds/mm7/models/mm7_m422.glb
@@ -8420,18 +8420,18 @@ actors:
       palm_left: Socket_Palm_L
       palm_right: Socket_Palm_R
     run: Jog
-    stride_length: 1.481
-    run_stride_length: 2.6121
+    stride_length: 1.395
+    run_stride_length: 2.205
     sprint: Sprint
-    sprint_stride_length: 3.2033
+    sprint_stride_length: 2.748
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 35
       max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 1.047}
-      attack_ranged: {impact: 1.047}
+      attack_melee: {impact: 0.72}
+      attack_ranged: {impact: 0.72}
   clips:
     standing: Standing
     walking: Walking
@@ -8452,18 +8452,18 @@ actors:
       palm_left: Socket_Palm_L
       palm_right: Socket_Palm_R
     run: Jog
-    stride_length: 1.481
-    run_stride_length: 2.6121
+    stride_length: 1.395
+    run_stride_length: 2.205
     sprint: Sprint
-    sprint_stride_length: 3.2033
+    sprint_stride_length: 2.748
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 35
       max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 1.047}
-      attack_ranged: {impact: 1.047}
+      attack_melee: {impact: 0.72}
+      attack_ranged: {impact: 0.72}
   clips:
     standing: Standing
     walking: Walking
@@ -8484,18 +8484,18 @@ actors:
       palm_left: Socket_Palm_L
       palm_right: Socket_Palm_R
     run: Jog
-    stride_length: 1.481
-    run_stride_length: 2.6121
+    stride_length: 1.395
+    run_stride_length: 2.205
     sprint: Sprint
-    sprint_stride_length: 3.2033
+    sprint_stride_length: 2.748
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 35
       max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 1.047}
-      attack_ranged: {impact: 1.047}
+      attack_melee: {impact: 0.72}
+      attack_ranged: {impact: 0.72}
   clips:
     standing: Standing
     walking: Walking

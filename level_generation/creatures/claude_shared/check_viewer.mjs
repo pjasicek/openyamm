@@ -5,7 +5,7 @@
 // does not wait for the GLB fetch, so it cannot tell a working viewer from a broken one; this polls the live page over
 // the DevTools protocol instead.
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -13,9 +13,9 @@ const url = process.argv[2];
 const timeout = Number(process.argv[3] || 60) * 1000;
 if (!url) { console.error('usage: node check_viewer.mjs <url> [timeout_seconds]'); process.exit(2); }
 const profile = mkdtempSync(join(tmpdir(), 'viewer-check-'));
-const port = 9300 + Math.floor(Math.random() * 500);
+let port;  // Chrome picks a free one: with random ports two checks at a time could look at each other's page
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--use-angle=swiftshader',
-  '--enable-unsafe-swiftshader', `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, 'about:blank'],
+  '--enable-unsafe-swiftshader', `--user-data-dir=${profile}`, `--remote-debugging-port=0`, 'about:blank'],
   { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const finish = code => { chrome.kill('SIGKILL'); try { rmSync(profile, { recursive: true, force: true }); } catch {} process.exit(code); };
@@ -29,6 +29,7 @@ let target;
 for (let i = 0; i < 50 && !target; i++) {
   await sleep(200);
   try {
+    port ??= readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0];
     const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     target = list.find(t => t.type === 'page');
   } catch {}

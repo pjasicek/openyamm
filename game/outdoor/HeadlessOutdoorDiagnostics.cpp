@@ -9685,7 +9685,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             failure = "three Female crossbow pirate tiers or fitted crossbow rig missing";
             return false;
         }
-        for (const char *pClip : {"Standing", "Walking", "Running", "Attack", "Hit", "Death", "Dead", "Fidget"})
+        for (const char *pClip :
+             {"Standing", "Walking", "Walk2", "Jog2", "Sprint", "Attack", "Hit", "Death", "Dead", "Fidget"})
         {
             if (!pShared->findClip(pClip))
             {

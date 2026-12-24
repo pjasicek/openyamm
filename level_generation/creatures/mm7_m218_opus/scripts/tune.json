@@ -1,0 +1,11 @@
+{"skin": {"target": [192, 139, 117], "even": 0.45, "contrast": 1.08, "ao": 0.4, "cav": 0.5, "spec": 0.2, "rough": 0.6, "relief": 1.2, "head": {"target": [180, 130, 108], "even": 0.6, "contrast": 0.95, "sigma": 0.035}},
+ "hair": {"target": [43, 31, 25], "contrast": 1.15, "ao": 0.45, "cav": 0.5, "spec": 0.2, "rough": 0.55, "relief": 1.6},
+ "band": {"target": [160, 122, 52], "contrast": 1.1, "ao": 0.3, "cav": 0.4, "spec": 0.7, "rough": 0.36, "relief": 0.6},
+ "cloth": {"target": [62, 56, 126], "contrast": 1.05, "ao": 0.45, "cav": 0.4, "spec": 0.05, "rough": 0.92, "relief": 1.6},
+ "bracers": {"target": [108, 84, 66], "contrast": 1.05, "ao": 0.35, "cav": 0.5, "spec": 0.2, "rough": 0.7, "relief": 1.4},
+ "belt": {"target": [98, 64, 42], "contrast": 1.1, "ao": 0.35, "cav": 0.4, "spec": 0.35, "rough": 0.5, "relief": 1.2},
+ "mount": {"target": [136, 38, 30], "contrast": 1.0, "ao": 0.3, "cav": 0.4, "spec": 0.6, "rough": 0.36, "relief": 0.4},
+ "gem": {"contrast": 1.0, "ao": 0.1, "cav": 0.0, "spec": 1.0, "rough": 0.14, "relief": 0.0},
+ "plants": {"gain": 1.0, "shade": 0.75, "spec": 0.16, "rough": 0.62},
+ "eye": {"white": [150, 142, 132], "iris": [74, 128, 48], "ring": [22, 38, 20], "light": 0.7},
+ "tiers": {"m218_a": [24, 76, 42], "m218_b": [58, 52, 122], "m218_c": [112, 15, 34], "g": 1.25}}

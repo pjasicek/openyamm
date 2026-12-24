@@ -1,0 +1,11 @@
+{
+ "lr-ear-shape-pointed": 1.0,
+ "lr-ear-scale-vert-incr": 0.6,
+ "lr-ear-scale-incr": 0.35,
+ "lr-ear-wing-incr": 0.9,
+ "lr-ear-rot-backward": 0.3,
+ "eyebrows-angle-down": 0.6,
+ "lr-cheek-volume-decr": 0.35,
+ "chin-cleft-incr": 0.35,
+ "eyebrows-trans-forward": -0.25
+}

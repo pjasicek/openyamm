@@ -5,8 +5,11 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 // ?set=gaits shows the repaired walks and runs of the earlier characters (build_gaits.py) instead of the wave.
-const gaits = new URLSearchParams(location.search).get('set') === 'gaits';
-const {DATA: ALL, ROLES} = await import(gaits ? './data_gaits.js' : './data.js');
+// ?set=attackfix shows the repaired attacks of the elf and the mercenary against the installed ones (build_attackfix.py).
+// ?set=batch2 and ?set=leadb show the ten characters of 24 December 2026 (build_batch2.py, build_leadb.py).
+const set = new URLSearchParams(location.search).get('set');
+const gaits = set === 'gaits', other = ['batch2', 'leadb', 'attackfix'].includes(set) ? set : undefined;
+const {DATA: ALL, ROLES} = await import(gaits ? './data_gaits.js' : other ? `./data_${other}.js` : './data.js');
 
 // ?only=mm7_m246,mm6_lch shows part of the list (used to split the automatic check).
 const only = new URLSearchParams(location.search).get('only')?.split(',');
@@ -14,7 +17,7 @@ const DATA = only ? ALL.filter(d => only.includes(d.id)) : ALL;
 const $ = id => document.getElementById(id);
 const LOOPS = new Set(['standing', 'walking', 'run', 'sprint', 'fidget']);
 const UNITS_PER_METRE = 115;     // only sets the size on screen; old and new use their game scales
-const KEY = gaits ? 'openyamm:opus_wave:gaits' : 'openyamm:opus_wave:verdicts';
+const KEY = gaits ? 'openyamm:opus_wave:gaits' : other ? 'openyamm:opus_wave:' + other : 'openyamm:opus_wave:verdicts';
 const WORDS = gaits ? {keep: 'take the repaired walk and run', fix: 'take it, but fix', old: 'keep the old walk and run'}
   : {keep: 'keep the new one', fix: 'keep, but fix', old: 'put the old one back'};
 if (gaits) {
@@ -215,7 +218,7 @@ function setPlaying(on) { playing = on; previous = undefined; $('play').textCont
 // ---- camera
 const VIEWS = {quarter: ['Three-quarter', [-0.6, 0.12, 1]], front: ['Front', [0, 0.06, 1]], side: ['Side', [-1, 0.06, 0]], back: ['Back', [0, 0.06, -1]]};
 const FOCUS = {body: 'Body', head: 'Head', right: 'Right hand', left: 'Left hand', feet: 'Feet'};
-const BONES = {head: ['B_Head', 'Head'], right: ['B_R_Hand', 'RightHand'], left: ['B_L_Hand', 'LeftHand']};
+const BONES = {head: ['B_Head', 'Head', 'Bip01_Head'], right: ['B_R_Hand', 'RightHand', 'Bip01_R_Hand'], left: ['B_L_Hand', 'LeftHand', 'Bip01_L_Hand']};
 // Close views follow the bone on each side, so both characters stay centred whatever their height or pose.
 function follow() {
   dirty = true;

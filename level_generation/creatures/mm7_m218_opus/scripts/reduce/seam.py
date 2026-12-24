@@ -1,0 +1,14 @@
+"""seam.py <installed.glb> <new.glb>: LOD2: head and leaf primitives and their pictures the same bytes; the seam to the body in every key of every clip: every head-edge place has a body vertex on it, how far apart (mm), normals and weights at it"""
+import sys; from pathlib import Path; import numpy as np; sys.path.insert(0, str(Path(__file__).resolve().parent)); from glblib import Glb; from scipy.spatial import cKDTree
+A, B = Glb(sys.argv[1]), Glb(sys.argv[2]); L = lambda g: next(m for m in g.d['meshes'] if m['name'] == 'Elf_LOD2')['primitives']; same = lambda p, q: all(np.array_equal(A.acc(p['attributes'][k]), B.acc(q['attributes'][k])) for k in p['attributes']) and np.array_equal(A.acc(p['indices']), B.acc(q['indices']))
+print('head same', same(L(A)[1], L(B)[1]), 'leaves same', same(L(A)[2], L(B)[2])); im = lambda g: {x['name']: bytes(g.B[(v := g.d['bufferViews'][x['bufferView']]).get('byteOffset', 0):][:v['byteLength']]) for x in g.d['images']}; a, b = im(A), im(B); print('head pictures same', {k: a[k] == b.get(k) for k in a if 'head_far2' in k})
+def part(g, p, S): t = p['attributes']; X = g.acc(t['POSITION']).astype(float); J = g.acc(t['JOINTS_0']).astype(int); W = g.acc(t['WEIGHTS_0']).astype(float); return np.einsum('vk,vkab,vb->va', W, S[J][:, :, :3], np.c_[X, np.ones(len(X))]), X, g.acc(t['NORMAL']), J, W
+for n, g in (('installed', A), ('new', B)):
+    p, q = L(g)[1], L(g)[0]; S0 = g.pose({})[0]; _, X, N, J, W = part(g, p, S0); _, Y, M, K, U = part(g, q, S0); f = g.acc(p['indices']).reshape(-1, 3).astype(int); u, inv = np.unique(X.round(6), axis=0, return_inverse=True); inv = inv.ravel(); e = {}
+    for t in inv[f]:
+        for i in range(3): k = tuple(sorted((t[i], t[(i + 1) % 3]))); e[k] = e.get(k, 0) + 1
+    v = np.unique([k for k, c in e.items() if c == 1]); v = v[u[v][:, 1] < 1.50]; T = cKDTree(Y); d, _ = T.query(u[v]); on = d < 1e-6; w0 = max(np.abs(np.bincount(J[i], W[i], 99) - np.bincount(K[j], U[j], 99)).max() for x in v[on] for i in np.flatnonzero(inv == x)[:1] for j in T.query_ball_point(u[x], 1e-6)[:1]); na = max(np.degrees(np.arccos(np.clip(max(N[i] @ M[j] for i in np.flatnonzero(inv == x) for j in T.query_ball_point(u[x], 1e-6)), -1, 1))) for x in v[on]); worst = 0
+    pr = [(np.flatnonzero(inv == x)[0], T.query_ball_point(u[x], 1e-6)[0]) for x in v[on]]
+    for c in g.d['animations']:
+        for s in np.arange(0, g.end(c['name']) + 1e-6, 1 / 30): S = g.pose(g.frame(c['name'], s))[0]; PX, PY = part(g, p, S)[0], part(g, q, S)[0]; worst = max(worst, max(np.linalg.norm(PX[i] - PY[j]) for i, j in pr))
+    print(n, 'open edge places of the head below 1.50 m', len(v), 'met by the body', int(on.sum()), 'weights differ', round(float(w0), 5), 'normals apart, worst', round(float(na), 1), 'deg; gap in all clips', round(worst * 1000, 4), 'mm')

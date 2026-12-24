@@ -1,6 +1,6 @@
 # MM6–MM8 humanoids: what is rebuilt and what is missing
 
-Written by `astra_prompts/build_ledger.py` on 2026-12-23 from the [job list](astra_prompts/README.md) and the installed models. Do not edit it here: change the
+Written by `astra_prompts/build_ledger.py` on 2026-12-24 from the [job list](astra_prompts/README.md) and the installed models. Do not edit it here: change the
 State column of the job list and run the script again.
 
 ## At a glance
@@ -8,12 +8,12 @@ State column of the job list and run the script again.
 | Section | MM6 | MM7 | MM8 | Done | Missing |
 |---|---:|---:|---:|---:|---:|
 | A. Do first | 6 of 6 | 7 of 7 | 4 of 4 | 17 | 0 |
-| B. Good candidates | 3 of 10 | 6 of 17 | 1 of 9 | 10 | 26 |
+| B. Good candidates | 3 of 10 | 9 of 17 | 3 of 9 | 15 | 21 |
 | C. Little to gain | 0 of 3 | 0 of 3 | 0 of 1 | 0 | 7 |
 | D. Human-shaped monsters | 1 of 9 | 1 of 9 | 1 of 17 | 3 | 32 |
 | E. Poor fit | 0 of 7 | 0 of 8 | 0 of 5 | 0 | 20 |
 | Without an own job | 3 of 3 | 0 of 1 | - | 3 | 1 |
-| **All** | **13 of 38** | **14 of 45** | **6 of 36** | **33** | **86** |
+| **All** | **13 of 38** | **17 of 45** | **8 of 36** | **38** | **81** |
 
 Brief = the job description of one character. Project = its README; handoff = the state notes of the maker. Triangles are near / middle / far / farthest.
 Walk check = `claude_shared/gait_gate.py` on the walks and runs the game plays (sway and head bobbing; the limits are for people, so they say little about section E). Maps = random spawn lists, placed = set by hand.
@@ -55,6 +55,9 @@ Walk check = `claude_shared/gait_gate.py` on the walks and runs the game plays (
 | Goblin woman | `mm7_m442` | [brief B05](astra_prompts/mm7/B05_mm7_m442.md), [project](mm7_m442_opus/README.md), [handoff](mm7_m442_opus/HANDOFF.md) | Claude | 11,585 / 4,784 / 2,473 / 1,640 | ok | reviewed, committed |
 | Dwarven soldier | `mm7_m190` | [brief B07](astra_prompts/mm7/B07_mm7_m190.md), [project](mm7_m190_opus/README.md), [handoff](mm7_m190_opus/HANDOFF.md) | Claude | 11,986 / 5,299 / 1,919 / 1,300 | ok | reviewed, committed |
 | Cleric of the Moon | `mm7_m170` | [brief B08](astra_prompts/mm7/B08_mm7_m170.md), [project](mm7_m170_opus/README.md), [handoff](mm7_m170_opus/HANDOFF.md) | Claude | 11,937 / 5,234 / 1,761 / 859 | ok | reviewed, committed |
+| Archer with horned helmet | `mm7_m154` | [brief B09](astra_prompts/mm7/B09_mm7_m154.md), [project](mm7_m154_opus/README.md) | Claude | 11,661 / 5,479 / 2,291 / 1,292 | ok | accepted |
+| Elven warrior with painted vines | `mm7_m218` | [brief B13](astra_prompts/mm7/B13_mm7_m218.md), [project](mm7_m218_opus/README.md) | Claude | 11,730 / 4,965 / 1,871 / 987 | ok | accepted |
+| Vampire | `mm7_m422` | [brief B17](astra_prompts/mm7/B17_mm7_m422.md), [project](mm7_m422_opus/README.md) | Claude | 11,898 / 5,046 / 2,258 / 1,176 | ok | accepted |
 | Goblin soldier | `mm7_m246` | [brief D01](astra_prompts/mm7/D01_mm7_m246.md), [project](mm7_m246_opus/README.md), [handoff](mm7_m246_opus/HANDOFF.md) | Claude | 11,960 / 4,773 / 2,988 / 1,509 | ok | reviewed, committed |
 
 ### MM8
@@ -66,6 +69,8 @@ Walk check = `claude_shared/gait_gate.py` on the walks and runs the game plays (
 | Dark elf man | `mm8_m424` | [brief A03](astra_prompts/mm8/A03_mm8_m424.md), [project](mm8_m424_opus/README.md), [handoff](mm8_m424_opus/HANDOFF.md) | Claude | 11,961 / 5,521 / 2,021 / 1,053 | ok | reviewed, committed |
 | Ragged human | `mm8_m620` | [brief A04](astra_prompts/mm8/A04_mm8_m620.md), [project](mm8_m620_opus/README.md), [handoff](mm8_m620_opus/HANDOFF.md) | Claude | 11,844 / 6,029 / 2,600 / 1,800 | ok | reviewed, committed |
 | Vampire townswoman | `mm8_m464` | [brief B02](astra_prompts/mm8/B02_mm8_m464.md), [project](mm8_m464_opus/README.md), [handoff](mm8_m464_opus/HANDOFF.md) | Claude | 11,990 / 5,955 / 2,116 / 1,170 | ok | reviewed, committed |
+| Pirate woman with crossbow | `mm8_m416` | [brief B05](astra_prompts/mm8/B05_mm8_m416.md), [project](mm8_m416_opus/README.md) | Claude | 11,985 / 5,454 / 1,900 / 1,300 | ok | accepted |
+| Mercenary | `mm8_m656` | [brief B07](astra_prompts/mm8/B07_mm8_m656.md), [project](mm8_m656_opus/README.md) | Claude | 11,778 / 4,800 / 2,300 / 1,289 | ok | accepted |
 | Lizardman villager | `mm8_lizardman_peasant` | [brief D01](astra_prompts/mm8/D01_mm8_lizardman_peasant.md), [project](mm8_lizardman_peasant_opus/README.md), [handoff](mm8_lizardman_peasant_opus/HANDOFF.md) | Claude | 11,711 / 6,131 / 3,255 / 1,870 | ok | reviewed, committed |
 
 ## Missing
@@ -76,15 +81,10 @@ In the order of the job list: the section first, then how often you meet the cha
 
 Nothing missing.
 
-### B. Good candidates (26)
+### B. Good candidates (21)
 
 | Character | Game | Model | Brief | Today | Placed | Maps | Walk check |
 |---|---|---|---|---|---:|---:|---|
-| Archer with horned helmet | MM7 | `mm7_m154` | [B09](astra_prompts/mm7/B09_mm7_m154.md) | Small flat face, simple tabard. | 14 | 4 | over the limit |
-| Vampire | MM7 | `mm7_m422` | [B17](astra_prompts/mm7/B17_mm7_m422.md) | Good coat; plain pale face. | 2 | 5 | over the limit |
-| Pirate woman with crossbow | MM8 | `mm8_m416` | [B05](astra_prompts/mm8/B05_mm8_m416.md) | Good outline; wide stiff pose, plain face. | 11 | 4 | over the limit |
-| Elven warrior with painted vines | MM7 | `mm7_m218` | [B13](astra_prompts/mm7/B13_mm7_m218.md) | Nearly bare body, so every anatomy fault shows. | 10 | 4 | over the limit |
-| Mercenary | MM8 | `mm8_m656` | [B07](astra_prompts/mm8/B07_mm8_m656.md) | Good; small dark details get lost. | 0 | 5 | over the limit |
 | Necromancer woman | MM7 | `mm7_m294` | [B16](astra_prompts/mm7/B16_mm7_m294.md) | Torn streaks on the bodice, ragged skirt strips. | 6 | 4 | ok |
 | Wererat in human form | MM8 | `mm8_m444` | [B06](astra_prompts/mm8/B06_mm8_m444.md) | Plain and toy-like: bald head, bright trousers. | 6 | 4 | over the limit |
 | Bandit | MM7 | `mm7_m226` | [B10](astra_prompts/mm7/B10_mm7_m226.md) | Wide shoulder cape and a blurred lower face. | 9 | 3 | over the limit |
@@ -185,6 +185,76 @@ Nothing missing.
 
 - Troll (`mm7_m461`, MM7): Same body as the MM8 troll peasant: done by [mm8 D03](astra_prompts/mm8/D03_mm8_m480.md), no job of its own.
 
-## Not in this list
+## Other creatures (66)
 
-Animals, insects, dragons, oozes, robots, beholders, trees, elementals and the like: no human shape, so this route has nothing to offer.
+Not human-shaped: animals, insects, dragons, oozes, machines, elementals and the like. The user wants every creature hand-made in Blender in the end (2026-12-23);
+these have no brief yet, and the human clips and the limits of the walk check do not apply to them.
+
+| Creature (name in `actors.yml`) | Game | Model | Projects so far |
+|---|---|---|---|
+| ElemAir | MM6 | `mm6_aie1` | [mm6_aie1](mm6_aie1/README.md), [mm6_aie1_claude](mm6_aie1_claude/README.md) |
+| BBat | MM6 | `mm6_bat` | [mm6_bat](mm6_bat/README.md), [mm6_bat_claude](mm6_bat_claude/README.md), [mm6_bat_reduce_claude](mm6_bat_reduce_claude/README.md), [mm6_bat_rework_codex](mm6_bat_rework_codex/README.md) |
+| BBeholder | MM6 | `mm6_bh` | [mm6_bh](mm6_bh/README.md), [mm6_bh_claude](mm6_bh_claude/README.md), [mm6_bh_reduce_claude](mm6_bh_reduce_claude/README.md), [mm6_bh_rework_codex](mm6_bh_rework_codex/README.md), [mm6_bh_texpass_claude](mm6_bh_texpass_claude/README.md) |
+| Bloodsucker | MM6 | `mm6_bld` | [mm6_bld](mm6_bld/README.md), [mm6_bld_claude](mm6_bld_claude/README.md), [mm6_bld_head_claude](mm6_bld_head_claude/README.md), [mm6_bld_reduce_claude](mm6_bld_reduce_claude/README.md) |
+| DragonCover | MM6 | `mm6_cdr1` | [mm6_cdr1](mm6_cdr1/README.md), [mm6_cdr1_claude](mm6_cdr1_claude/README.md), [mm6_cdr1_reduce_claude](mm6_cdr1_reduce_claude/README.md), [mm6_cdr1_texpass_claude](mm6_cdr1_texpass_claude/README.md) |
+| Cockatrice | MM6 | `mm6_ckt` | [mm6_ckt](mm6_ckt/README.md), [mm6_ckt_claude](mm6_ckt_claude/README.md), [mm6_ckt_reduce_claude](mm6_ckt_reduce_claude/README.md), [mm6_ckt_texpass_claude](mm6_ckt_texpass_claude/README.md) |
+| Cobra | MM6 | `mm6_cob` | [mm6_cob](mm6_cob/README.md), [mm6_cob_claude](mm6_cob_claude/README.md), [mm6_cob_texpass_claude](mm6_cob_texpass_claude/README.md) |
+| DragonCave | MM6 | `mm6_drag` | [mm6_drag](mm6_drag/README.md), [mm6_drag_claude](mm6_drag_claude/README.md), [mm6_drag_reduce_claude](mm6_drag_reduce_claude/README.md) |
+| BDragonFly | MM6 | `mm6_drg1` | [mm6_drg1](mm6_drg1/README.md), [mm6_drg1_claude](mm6_drg1_claude/README.md), [mm6_drg1_reduce_claude](mm6_drg1_reduce_claude/README.md), [mm6_drg1_texpass_claude](mm6_drg1_texpass_claude/README.md) |
+| ElemEarth | MM6 | `mm6_ert` | [mm6_ert](mm6_ert/README.md), [mm6_ert_codex](mm6_ert_codex/README.md) |
+| ElemFire | MM6 | `mm6_fie1` | [mm6_fie1](mm6_fie1/README.md), [mm6_fie1_claude](mm6_fie1_claude/README.md) |
+| BHydra | MM6 | `mm6_hyd` | [mm6_hyd](mm6_hyd/README.md), [mm6_hyd_claude](mm6_hyd_claude/README.md), [mm6_hyd_reduce_claude](mm6_hyd_reduce_claude/README.md), [mm6_hyd_texpass_claude](mm6_hyd_texpass_claude/README.md) |
+| BOoze | MM6 | `mm6_ooz` | [mm6_ooz](mm6_ooz/README.md), [mm6_ooz_claude](mm6_ooz_claude/README.md) |
+| zDemonQueen | MM6 | `mm6_qfi` | [mm6_qfi](mm6_qfi/README.md), [mm6_qfi_claude](mm6_qfi_claude/README.md), [mm6_qfi_texpass_claude](mm6_qfi_texpass_claude/README.md) |
+| BRat | MM6 | `mm6_rat` | [mm6_rat](mm6_rat/README.md), [mm6_rat_claude](mm6_rat_claude/README.md), [mm6_rat_reduce_claude](mm6_rat_reduce_claude/README.md) |
+| zReactor | MM6 | `mm6_rea` | [mm6_rea](mm6_rea/README.md), [mm6_rea_claude](mm6_rea_claude/README.md) |
+| BRobot | MM6 | `mm6_rob1` | [mm6_rob1](mm6_rob1/README.md), [mm6_rob1_claude](mm6_rob1_claude/README.md) |
+| SeaSerpent | MM6 | `mm6_seas` | [mm6_seas](mm6_seas/README.md), [mm6_seas_claude](mm6_seas_claude/README.md), [mm6_seas_reduce_claude](mm6_seas_reduce_claude/README.md), [mm6_seas_texpass_claude](mm6_seas_texpass_claude/README.md) |
+| BSpider | MM6 | `mm6_spi1` | [mm6_spi1](mm6_spi1/README.md), [mm6_spi1_claude](mm6_spi1_claude/README.md), [mm6_spi1_reduce_claude](mm6_spi1_reduce_claude/README.md), [mm6_spi1_rework_codex](mm6_spi1_rework_codex/README.md) |
+| ElemWater | MM6 | `mm6_wel` | [mm6_wel](mm6_wel/README.md), [mm6_wel_codex](mm6_wel_codex/README.md), [mm6_wel_reduce_claude](mm6_wel_reduce_claude/README.md) |
+| DragonLand | MM6 | `mm6_wyrm` | [mm6_wyrm_attack_claude](mm6_wyrm_attack_claude/README.md), [mm6_wyrm_texpass_claude](mm6_wyrm_texpass_claude/README.md) |
+| zcat a, zcat b, zcat c | MM7 | `mm7_7m500` | [mm7_7m500](mm7_7m500/README.md), [mm7_7m500_claude](mm7_7m500_claude/README.md), [mm7_7m500_texpass_claude](mm7_7m500_texpass_claude/README.md) |
+| zchicken a, zchicken b, zchicken c | MM7 | `mm7_7m504` | [mm7_7m504](mm7_7m504/README.md), [mm7_7m504_claude](mm7_7m504_claude/README.md) |
+| Bat | MM7 | `mm7_m158` | [mm7_m158](mm7_m158/README.md), [mm7_m158_claude](mm7_m158_claude/README.md), [mm7_m158_lodrepair_claude](mm7_m158_lodrepair_claude/README.md), [mm7_m158_reduce_claude](mm7_m158_reduce_claude/README.md), [mm7_m158_texpass_claude](mm7_m158_texpass_claude/README.md) |
+| Behemoth | MM7 | `mm7_m162` | [mm7_m162](mm7_m162/README.md), [mm7_m162_animfix_claude](mm7_m162_animfix_claude/README.md), [mm7_m162_claude](mm7_m162_claude/README.md), [mm7_m162_reduce_claude](mm7_m162_reduce_claude/README.md), [mm7_m162_texpass_claude](mm7_m162_texpass_claude/README.md) |
+| Beholder | MM7 | `mm7_m166` | [mm7_m166](mm7_m166/README.md), [mm7_m166_claude](mm7_m166_claude/README.md), [mm7_m166_reduce_claude](mm7_m166_reduce_claude/README.md), [mm7_m166_texpass_claude](mm7_m166_texpass_claude/README.md) |
+| ADragon | MM7 | `mm7_m182` | [mm7_m182](mm7_m182/README.md), [mm7_m182_claude](mm7_m182_claude/README.md), [mm7_m182_texpass_claude](mm7_m182_texpass_claude/README.md) |
+| Dragonfly | MM7 | `mm7_m186` | [mm7_m186](mm7_m186/README.md), [mm7_m186_claude](mm7_m186_claude/README.md), [mm7_m186_reduce_claude](mm7_m186_reduce_claude/README.md), [mm7_m186_texpass_claude](mm7_m186_texpass_claude/README.md) |
+| Elemental Water | MM7 | `mm7_m210` | [mm7_m210](mm7_m210/README.md), [mm7_m210_attack_claude](mm7_m210_attack_claude/README.md), [mm7_m210_claude](mm7_m210_claude/README.md) |
+| Griffin | MM7 | `mm7_m258` | [mm7_m258](mm7_m258/README.md), [mm7_m258_claude](mm7_m258_claude/README.md), [mm7_m258_reduce_claude](mm7_m258_reduce_claude/README.md), [mm7_m258_texpass_claude](mm7_m258_texpass_claude/README.md) |
+| Hydra | MM7 | `mm7_m266` | [mm7_m266_claude](mm7_m266_claude/README.md), [mm7_m266_reduce2_codex](mm7_m266_reduce2_codex/README.md), [mm7_m266_reduce_claude](mm7_m266_reduce_claude/README.md), [mm7_m266_texpass_claude](mm7_m266_texpass_claude/README.md) |
+| Manticore | MM7 | `mm7_m278` | [mm7_m278_claude](mm7_m278_claude/README.md), [mm7_m278_reduce_claude](mm7_m278_reduce_claude/README.md), [mm7_m278_texpass_claude](mm7_m278_texpass_claude/README.md) |
+| Ooze | MM7 | `mm7_m298` | [mm7_m298_claude](mm7_m298_claude/README.md), [mm7_m298_reduce_claude](mm7_m298_reduce_claude/README.md) |
+| Rat, zrat a, zrat b, zrat c | MM7 | `mm7_m382` | [mm7_m382_claude](mm7_m382_claude/README.md), [mm7_m382_reduce_claude](mm7_m382_reduce_claude/README.md), [mm7_m382_texpass_claude](mm7_m382_texpass_claude/README.md) |
+| Robot | MM7 | `mm7_m386` | [mm7_m386_attack_claude](mm7_m386_attack_claude/README.md), [mm7_m386_claude](mm7_m386_claude/README.md), [mm7_m386_lodrepair_claude](mm7_m386_lodrepair_claude/README.md), [mm7_m386_texpass_claude](mm7_m386_texpass_claude/README.md), [mm7_m386_v2_claude](mm7_m386_v2_claude/README.md) |
+| Roc | MM7 | `mm7_m390` | [mm7_m390_claude](mm7_m390_claude/README.md), [mm7_m390_lodrepair_claude](mm7_m390_lodrepair_claude/README.md), [mm7_m390_reduce_claude](mm7_m390_reduce_claude/README.md), [mm7_m390_texpass_claude](mm7_m390_texpass_claude/README.md) |
+| Sea Monster | MM7 | `mm7_m394` | [mm7_m394_claude](mm7_m394_claude/README.md), [mm7_m394_rework_codex](mm7_m394_rework_codex/README.md) |
+| Spider | MM7 | `mm7_m402` | [mm7_m402](mm7_m402/README.md), [mm7_m402_claude](mm7_m402_claude/README.md), [mm7_m402_reduce_claude](mm7_m402_reduce_claude/README.md) |
+| AWyvern | MM7 | `mm7_m434` | [mm7_m434_claude](mm7_m434_claude/README.md), [mm7_m434_rework_codex](mm7_m434_rework_codex/README.md), [mm7_m434_texpass_claude](mm7_m434_texpass_claude/README.md) |
+| Treant | MM7 | `mm7_m479` | [mm7_m479](mm7_m479/README.md), [mm7_m479_claude](mm7_m479_claude/README.md), [mm7_m479_lodrepair_claude](mm7_m479_lodrepair_claude/README.md), [mm7_m479_reduce_claude](mm7_m479_reduce_claude/README.md), [mm7_m479_texpass_claude](mm7_m479_texpass_claude/README.md) |
+| zdog a, zdog b, zdog c | MM7 | `mm7_m509` | [mm7_m509](mm7_m509/README.md), [mm7_m509_claude](mm7_m509_claude/README.md) |
+| Couatl (winged snake) | MM8 | `mm8_m408` | [mm8_m408](mm8_m408/README.md), [mm8_m408_claude](mm8_m408_claude/README.md), [mm8_m408_lodrepair_claude](mm8_m408_lodrepair_claude/README.md), [mm8_m408_reduce_claude](mm8_m408_reduce_claude/README.md), [mm8_m408_texpass_claude](mm8_m408_texpass_claude/README.md) |
+| Wererat Rat Form Male | MM8 | `mm8_m452` | [mm8_m452](mm8_m452/README.md), [mm8_m452_claude](mm8_m452_claude/README.md), [mm8_m452_reduce_claude](mm8_m452_reduce_claude/README.md) |
+| zUltra Dragon, Dragon, Wimpy Dragon | MM8 | `mm8_m492` | [mm8_m492_claude](mm8_m492_claude/README.md), [mm8_m492_reduce_claude](mm8_m492_reduce_claude/README.md) |
+| Elemental Fire, Fire Elemental | MM8 | `mm8_m496` | [mm8_m496_claude](mm8_m496_claude/README.md), [mm8_m496_reduce_claude](mm8_m496_reduce_claude/README.md) |
+| Water Elemental | MM8 | `mm8_m500` | [mm8_m500_attack_claude](mm8_m500_attack_claude/README.md), [mm8_m500_claude](mm8_m500_claude/README.md), [mm8_m500_reduce_claude](mm8_m500_reduce_claude/README.md) |
+| Elemental Earth, Earth Elemental | MM8 | `mm8_m504` | [mm8_m504_claude](mm8_m504_claude/README.md) |
+| Elemental Air, Air Elemental | MM8 | `mm8_m508` | [mm8_m508_claude](mm8_m508_claude/README.md), [mm8_m508_reduce_claude](mm8_m508_reduce_claude/README.md) |
+| Thunder Lizard | MM8 | `mm8_m516` | [mm8_m516_claude](mm8_m516_claude/README.md), [mm8_m516_lodrepair_claude](mm8_m516_lodrepair_claude/README.md), [mm8_m516_reduce_claude](mm8_m516_reduce_claude/README.md), [mm8_m516_texpass_claude](mm8_m516_texpass_claude/README.md) |
+| Elemental Light, Will ' O Wisp | MM8 | `mm8_m528` | [mm8_m528](mm8_m528/README.md), [mm8_m528_claude](mm8_m528_claude/README.md) |
+| Efreeti | MM8 | `mm8_m536` | [mm8_m536_attacks_claude](mm8_m536_attacks_claude/README.md), [mm8_m536_claude](mm8_m536_claude/README.md), [mm8_m536_reduce_claude](mm8_m536_reduce_claude/README.md) |
+| Unicorn | MM8 | `mm8_m544` | [mm8_m544_animfix_claude](mm8_m544_animfix_claude/README.md), [mm8_m544_claude](mm8_m544_claude/README.md), [mm8_m544_reduce_claude](mm8_m544_reduce_claude/README.md) |
+| Crystal Dragon | MM8 | `mm8_m548` | [mm8_m548_codex](mm8_m548_codex/README.md), [mm8_m548_reduce_claude](mm8_m548_reduce_claude/README.md), [mm8_m548_texpass_claude](mm8_m548_texpass_claude/README.md) |
+| Thunderbird | MM8 | `mm8_m552` | [mm8_m552](mm8_m552/README.md), [mm8_m552_claude](mm8_m552_claude/README.md), [mm8_m552_lodrepair_claude](mm8_m552_lodrepair_claude/README.md), [mm8_m552_reduce_claude](mm8_m552_reduce_claude/README.md), [mm8_m552_texpass_claude](mm8_m552_texpass_claude/README.md) |
+| Wasp Warrior | MM8 | `mm8_m556` | [mm8_m556_claude](mm8_m556_claude/README.md), [mm8_m556_lodrepair_claude](mm8_m556_lodrepair_claude/README.md), [mm8_m556_reduce_claude](mm8_m556_reduce_claude/README.md), [mm8_m556_texpass_claude](mm8_m556_texpass_claude/README.md) |
+| Wyvern | MM8 | `mm8_m560` | [mm8_m560](mm8_m560/README.md), [mm8_m560_claude](mm8_m560_claude/README.md), [mm8_m560_lodrepair_claude](mm8_m560_lodrepair_claude/README.md), [mm8_m560_reduce_claude](mm8_m560_reduce_claude/README.md), [mm8_m560_texpass_claude](mm8_m560_texpass_claude/README.md) |
+| Gorgon | MM8 | `mm8_m564` | [mm8_m564_claude](mm8_m564_claude/README.md), [mm8_m564_lodrepair_claude](mm8_m564_lodrepair_claude/README.md), [mm8_m564_reduce_claude](mm8_m564_reduce_claude/README.md), [mm8_m564_texpass_claude](mm8_m564_texpass_claude/README.md) |
+| Phoenix | MM8 | `mm8_m572` | [mm8_m572](mm8_m572/README.md), [mm8_m572_claude](mm8_m572_claude/README.md), [mm8_m572_lodrepair_claude](mm8_m572_lodrepair_claude/README.md), [mm8_m572_reduce_claude](mm8_m572_reduce_claude/README.md), [mm8_m572_texpass_claude](mm8_m572_texpass_claude/README.md) |
+| Dragon Turtle | MM8 | `mm8_m580` | [mm8_m580](mm8_m580/README.md), [mm8_m580_claude](mm8_m580_claude/README.md), [mm8_m580_reduce_claude](mm8_m580_reduce_claude/README.md) |
+| Malevolent Boulder | MM8 | `mm8_m588` | [mm8_m588](mm8_m588/README.md), [mm8_m588_claude](mm8_m588_claude/README.md), [mm8_m588_lodrepair_claude](mm8_m588_lodrepair_claude/README.md), [mm8_m588_reduce_claude](mm8_m588_reduce_claude/README.md), [mm8_m588_texpass_claude](mm8_m588_texpass_claude/README.md) |
+| Crystal Walker | MM8 | `mm8_m596` | [mm8_m596_claude](mm8_m596_claude/README.md), [mm8_m596_v2_claude](mm8_m596_v2_claude/README.md) |
+| Nightmare | MM8 | `mm8_m600` | [mm8_m600_attack_claude](mm8_m600_attack_claude/README.md), [mm8_m600_claude](mm8_m600_claude/README.md), [mm8_m600_reduce_claude](mm8_m600_reduce_claude/README.md) |
+| Juggernaut | MM8 | `mm8_m608` | [mm8_m608_attack_claude](mm8_m608_attack_claude/README.md), [mm8_m608_codex](mm8_m608_codex/README.md), [mm8_m608_lodrepair_claude](mm8_m608_lodrepair_claude/README.md), [mm8_m608_reduce_claude](mm8_m608_reduce_claude/README.md), [mm8_m608_texpass_claude](mm8_m608_texpass_claude/README.md) |
+| Bone Dragon | MM8 | `mm8_m616` | [mm8_m616](mm8_m616/README.md), [mm8_m616_claude](mm8_m616_claude/README.md), [mm8_m616_reduce_claude](mm8_m616_reduce_claude/README.md) |
+| School of Fish (non-combatant) | MM8 | `mm8_m636` | [mm8_m636](mm8_m636/README.md), [mm8_m636_claude](mm8_m636_claude/README.md), [mm8_m636_reduce_claude](mm8_m636_reduce_claude/README.md) |
+| Dire Wolf | MM8 | `mm8_wolf` | [mm8_wolf_reduce_claude](mm8_wolf_reduce_claude/README.md), [mm8_wolf_rework_codex](mm8_wolf_rework_codex/README.md), [mm8_wolf_texpass_claude](mm8_wolf_texpass_claude/README.md) |

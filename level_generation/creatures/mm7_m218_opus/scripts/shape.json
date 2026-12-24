@@ -1,0 +1,7 @@
+{
+ "macro": {"gender": 1.0, "age": 0.5, "muscle": 1.0, "weight": 0.12, "proportions": 0.9, "height": 0.60, "race": {"asian": 0.0, "caucasian": 1.0, "african": 0.0}},
+ "pose": {"upper": 40, "lower": 33, "leg": 7.5},
+ "crown": 1.672,
+ "ear_tip": [0.020, 0.010, 0.020],
+ "targets": {"torso-vshape-incr": 0.25, "torso-muscle-pectoral-incr": 0.6, "torso-muscle-dorsi-incr": 0.45, "stomach-tone-incr": 0.7, "lr-upperarm-muscle-incr": 0.45, "lr-lowerarm-muscle-incr": 0.35, "lr-upperarm-shoulder-muscle-incr": 0.45, "lr-upperleg-muscle-incr": 0.45, "lr-lowerleg-muscle-incr": 0.5}
+}

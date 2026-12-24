@@ -7,6 +7,10 @@ A new session needs only this section, then the files named under "To continue".
 **State.** The wave of 14 characters is finished: rebuilt, reduced, installed, reviewed by the user, committed and pushed. So are the calmer walks of 14
 earlier characters and the casting sparkles. No agent is running. Done and missing: [HUMANOID_LEDGER.md](../HUMANOID_LEDGER.md) (33 done, 86 missing).
 
+**Goal (user, 2026-12-23):** in the end every MM6-MM8 creature "hand-made" in Blender like these, at most 15 per day. That is 152 more: the 86 human-shaped ones,
+sections C and E included, and 66 others without a brief (ledger, "Other creatures"). The method is unproven on bodies that are not human: do one pilot per body type
+(four legs, wings, no legs) and let the user see it before a batch. `mm6_demon` and `mm6_wdm` carry other work (Hesper, Kreegan campaign): keep skeleton, clip names and scale.
+
 **To continue.** The next ones are section B, in the ledger's order: MM7 archer with horned helmet (`mm7_m154`), MM7 vampire (`mm7_m422`), MM8 pirate woman
 (`mm8_m416`), MM7 elven warrior (`mm7_m218`), MM8 mercenary (`mm8_m656`).
 
@@ -19,6 +23,19 @@ earlier characters and the casting sparkles. No agent is running. Done and missi
    ([REDUCTION_BRIEF.md](REDUCTION_BRIEF.md)), and one reused folder for test films, deleted after the install.
 6. After an install: change the State in `../astra_prompts/README.md`, run `../astra_prompts/build_ledger.py` and `cooked_check.py`.
 7. Commit and push only when the user asks; only our own files, `assets_source` first. Other sessions have uncommitted work in the same tree.
+
+**Second batch of lead A: finished and installed 2026-12-24 07:52, accepted by the user and committed the same day, not pushed.** Distance versions and shadow meshes lightened and installed the same day, 09:51 (user: "yes then do the distance version"): [REDUCTION_BATCH2.md](REDUCTION_BATCH2.md). At the commit `git add -f` the `scripts/*.json` of all five projects, git ignores them. (lead A: the five characters named above; rules: [BATCH2_NOTES.md](BATCH2_NOTES.md); tasks and reviews: `lead_messages/<model>.md`).
+
+| Project | State |
+|---|---|
+| `mm7_m154` | **INSTALLED 24 Dec**, validated (1,382 descriptors, 0 refused), cooked_check 3,404 ok, seen by the lead; accepted by the user and committed 24 Dec. Head turn lowered to yaw 40, pitch 0 to +5. At the commit: `git add -f` for `scripts/grip.json` and `scripts/tune.json`. Open: regression case in the project README |
+| `mm7_m422` | **INSTALLED 24 Dec**, validated (1,382 descriptors, 0 refused), cooked_check 3,402 ok, seen by the lead; accepted by the user and committed 24 Dec. Open: regression case in the project README; 12 old textures unused in `assets_dev/worlds/mm7/models/textures` |
+| `mm8_m416` | **INSTALLED 24 Dec** (body, crossbow, bolt, quiver, six rows), validated (1,382 descriptors, 0 refused), cooked_check 3,405 ok, seen by the lead; accepted by the user and committed 24 Dec. Open: regression case (values in the project README), seven old cooked textures unused, black triangles in the renders of the far levels (cause unknown, not in the game). Her case in `HeadlessOutdoorDiagnostics.cpp` asked for the clip `Running`, which she no longer has: clip list corrected 24 Dec, compiles, not yet run in a rebuilt game |
+| `mm7_m218` | **INSTALLED 24 Dec** with the new file `mm7_m218_spear_opus.glb` (the old spear stays for `rob_druid`), three rows, validated (1,382 descriptors, 0 refused), cooked_check 3,406 ok, seen by the lead; accepted by the user and committed 24 Dec. Back: `python3 scripts/backup.py restore`. Open: no regression case exists yet (proposal in the project README); 12 old textures unused |
+| `mm8_m656` | **INSTALLED 24 Dec** (body, sword, scabbard, three rows), validated (1,382 descriptors, 0 refused), cooked_check 3,405 ok, seen by the lead; accepted by the user and committed 24 Dec. His regression case passes unchanged (run 24 Dec) |
+
+Viewer of lead A's five, old against new: `viewer/index.html?set=batch2` (`viewer/build_batch2.py` after an install; `SET=batch2 node viewer/shots.mjs <out> all` checks it; server: `python3 level_generation/creatures/claude_shared/serve_review.py 8912` from the repository root). It reads the old models from `work/before_install`.
+
 
 **Open for the lead.** The regression cases that 13 project READMEs propose ("For the lead: regression case") are not in
 `game/outdoor/HeadlessOutdoorDiagnostics.cpp` yet; the general binding cases pass.
@@ -195,3 +212,13 @@ Hard deadline (user): completely done by 20:00. Reports by 19:15 at the latest, 
 20:19: user: "these are good, take them repaired ... commit the stuff". All 14 installed (backup work/before_gait_install/), only the marked clips differ, 1,382 entries on 420 models 0 refused, cooked_check 3,402 ok, gait_gate exit 0 on all 14 installed sources. Committed the same evening, not pushed.
 20:35: wave pushed (assets_source c630efb8, main 1438881ad2). User: "you can delete stuff we dont need": 27 GB of test files and exact copies deleted, lists in work/deleted_scratch_20261223.txt and work/deleted_copies_20261223.tsv (each deleted copy with the path where the same file still is). User wanted a ledger: ../HUMANOID_LEDGER.md, written by ../astra_prompts/build_ledger.py (33 done, 86 missing). mm6_pman_v2 had been missed in the shadow merge, now done.
 20:50: user: commit and push the ledger; "start here" section added; "i want the subagent to be claude and not astra, unless I say otherwise": lead guide, job list, open briefs, playbook, route and CLAUDE.md changed.
+
+## Attack repair of the elf and the mercenary (2026-12-24, lead A): INSTALLED and committed
+
+- The user rejected both attacks (spear across the body; slash with the flat of the blade; mercenary's motion stiff). Reports, measurements and the task: `opus_wave/attack_review/` (`FIX_TASK.md`, `report_*.md` (on this disk only: they name donor clips), `trace.py`, `film.py`).
+- Candidates: `mm7_m218_opus/work/attack_fix/mm7_m218.glb` (`impact` .867) and `mm8_m656_opus/work/attack_fix/mm8_m656.glb` (`impact` .60), three rows each, `attack_melee` and `attack_ranged`. Only animation data differs from the installed files. Way back: `work/before_attack_fix/`.
+- Compare: `opus_wave/viewer/index.html?set=attackfix` (`build_attackfix.py`).
+- The user accepted both; one complaint (mercenary's knees, 0.80 to 1.05 s of the attack) was repaired before the install: with own hip and trunk keys the knees kept the donor's knee plane and swung up to 39 degrees sideways over planted feet. `mm8_m656_opus/scripts/plant.py` has an optional `knee=` (knee follows its foot), used in Attack and Hit. **Check it for every attack with own hip keys:** knee direction against foot direction per frame, at most 15 degrees apart, no swing back and forth.
+- Installed with `attack_review/install_fix.sh` (proves that only animations differ, backs up, changes `impact` in the model's own rows). Way back from the install: `work/before_attack_install/` of both projects (source, cooked file, textures, `actors.yml` as it was).
+- Checked after it: `cooked_check.py` 3,406 ok, 0 stale; bindings 647 rows, 0 failed; the mercenary's regression case passes; seen in the game in a fight and coming closer (`review/ingame/fix_*`). Attack on the move was only calculated from the installed files (upper body from `B_Spine` over eight phases of walk and run): weapon at most 19 degrees sideways, 14 cm or more from the leg axes. It did not happen in the filmed runs: both stop before they strike.
+- Fixed on the way: `viewer/shots.mjs`, `claude_shared/check_viewer.mjs` and `anim_library/shoot_rigs.mjs` chose random browser ports, so two runs at once could film each other's page. Chrome now picks the port. A set must be listed in `viewer.js`, else the page silently shows the first wave.

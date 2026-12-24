@@ -2,23 +2,23 @@
 // Usage: node shoot_rigs.mjs <out dir> <source/RIG[:clip,clip...]> [more ...]     env: PORT=8912 N=8 AZ=35
 // One Chrome for all sheets, four pages at a time; it is always killed at the end.
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const [out, ...jobs] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
-const web = process.env.PORT || 8912, port = 9900 + Math.floor(Math.random() * 90);
+const web = process.env.PORT || 8912; let port;  // Chrome picks a free one, so two runs never share a page
 const profile = mkdtempSync(join(tmpdir(), 'rig-sheets-'));
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-  '--hide-scrollbars', `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, 'about:blank'], { stdio: 'ignore' });
+  '--hide-scrollbars', `--user-data-dir=${profile}`, `--remote-debugging-port=0`, 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const finish = code => { chrome.kill('SIGKILL'); setTimeout(() => { try { rmSync(profile, { recursive: true, force: true }); } catch {} process.exit(code); }, 200); };
 for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(sig, () => finish(3));
 process.on('uncaughtException', e => { console.error(e); finish(4); });
 process.on('unhandledRejection', e => { console.error(e); finish(4); });
 setTimeout(() => { console.error('time limit'); finish(5); }, 10 * 60 * 1000).unref();
-for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${port}/json`); break; } catch { await sleep(200); } }
+for (let i = 0; i < 60; i++) { try { port ??= readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; await fetch(`http://127.0.0.1:${port}/json`); break; } catch { await sleep(200); } }
 
 let failed = 0;
 async function shoot(job) {

@@ -1,0 +1,353 @@
+{
+ "skin": {
+  "target": [
+   172,
+   108,
+   76
+  ],
+  "even": 0.45
+ },
+ "eye": {
+  "white": [
+   146,
+   134,
+   124
+  ],
+  "iris": [
+   88,
+   108,
+   126
+  ],
+  "ring": [
+   30,
+   34,
+   40
+  ],
+  "lid_shade": 0.55,
+  "light": 0.7
+ },
+ "ring": {
+  "dark": 0.4,
+  "width": 0.0032
+ },
+ "mats": {
+  "default": {
+   "contrast": 1.0,
+   "sat": 1.0,
+   "ao": 0.5,
+   "spec": 0.12,
+   "rough": 0.86,
+   "relief": 2.0
+  },
+  "skin": {
+   "ao": 0.4,
+   "spec": 0.18,
+   "rough": 0.62,
+   "relief": 1.4
+  },
+  "lip": {
+   "ao": 0.4,
+   "spec": 0.2,
+   "rough": 0.55,
+   "relief": 1.0,
+   "target": [
+    122,
+    70,
+    54
+   ]
+  },
+  "brow": {
+   "ao": 0.3,
+   "spec": 0.1,
+   "rough": 0.75,
+   "relief": 1.6
+  },
+  "eye": {
+   "ao": 0,
+   "spec": 0.5,
+   "rough": 0.28,
+   "relief": 0
+  },
+  "hair": {
+   "ao": 0.6,
+   "spec": 0.16,
+   "rough": 0.62,
+   "relief": 2.6,
+   "target": [
+    92,
+    54,
+    30
+   ]
+  },
+  "tunic": {
+   "ao": 0.5,
+   "spec": 0.16,
+   "rough": 0.74,
+   "relief": 3.0,
+   "contrast": 1.35,
+   "even": 0.3,
+   "mottle": [
+    0.2,
+    9
+   ]
+  },
+  "glove": {
+   "ao": 0.5,
+   "spec": 0.14,
+   "rough": 0.76,
+   "relief": 2.4,
+   "contrast": 1.25,
+   "even": 0.3,
+   "mottle": [
+    0.16,
+    8
+   ]
+  },
+  "pants": {
+   "ao": 0.55,
+   "spec": 0.0,
+   "rough": 1.0,
+   "relief": 2.0,
+   "contrast": 1.15,
+   "even": 0.2,
+   "mottle": [
+    0.17,
+    10
+   ],
+   "sat": 0.92
+  },
+  "boot": {
+   "ao": 0.55,
+   "spec": 0.16,
+   "rough": 0.72,
+   "relief": 2.4,
+   "even": 0.2,
+   "mottle": [
+    0.14,
+    12
+   ]
+  },
+  "fur": {
+   "ao": 0.55,
+   "spec": 0.05,
+   "rough": 0.92,
+   "relief": 3.4,
+   "target": [
+    136,
+    88,
+    46
+   ]
+  },
+  "sole": {
+   "ao": 0.4,
+   "spec": 0.1,
+   "rough": 0.8,
+   "target": [
+    34,
+    30,
+    30
+   ]
+  },
+  "steel": {
+   "ao": 0.5,
+   "spec": 0.7,
+   "rough": 0.38,
+   "relief": 1.4,
+   "even": 0.3,
+   "cap": 1.9
+  },
+  "plate": {
+   "ao": 0.5,
+   "spec": 0.6,
+   "rough": 0.38,
+   "relief": 1.6,
+   "even": 0.3,
+   "target": [
+    62,
+    55,
+    36
+   ],
+   "contrast": 1.2
+  },
+  "copper": {
+   "ao": 0.45,
+   "spec": 0.5,
+   "rough": 0.42,
+   "relief": 1.2,
+   "target": [
+    146,
+    80,
+    52
+   ]
+  },
+  "stud": {
+   "ao": 0.25,
+   "spec": 0.75,
+   "rough": 0.3,
+   "relief": 0.6,
+   "target": [
+    206,
+    160,
+    58
+   ]
+  },
+  "bplate": {
+   "ao": 0.25,
+   "spec": 0.6,
+   "rough": 0.34,
+   "relief": 0.6,
+   "target": [
+    206,
+    166,
+    112
+   ]
+  },
+  "horn": {
+   "ao": 0.4,
+   "spec": 0.35,
+   "rough": 0.5,
+   "relief": 1.8,
+   "gain": 1.28,
+   "sat": 0.7
+  },
+  "belt": {
+   "ao": 0.4,
+   "spec": 0.35,
+   "rough": 0.5,
+   "target": [
+    44,
+    38,
+    35
+   ]
+  },
+  "strap": {
+   "ao": 0.4,
+   "spec": 0.3,
+   "rough": 0.55,
+   "target": [
+    38,
+    34,
+    33
+   ]
+  },
+  "rim": {
+   "ao": 0.4,
+   "spec": 0.15,
+   "rough": 0.7,
+   "target": [
+    66,
+    48,
+    36
+   ]
+  },
+  "shirt": {
+   "ao": 0.6,
+   "spec": 0.03,
+   "rough": 0.95,
+   "target": [
+    44,
+    40,
+    36
+   ]
+  }
+ },
+ "steels": {
+  "Helmet": [
+   74,
+   78,
+   86
+  ],
+  "Nasal": [
+   86,
+   90,
+   98
+  ],
+  "Crest": [
+   96,
+   100,
+   108
+  ],
+  "Socket": [
+   80,
+   84,
+   92
+  ],
+  "Collar": [
+   84,
+   88,
+   95
+  ],
+  "UpperArm": [
+   112,
+   116,
+   123
+  ],
+  "Forearm": [
+   116,
+   120,
+   128
+  ]
+ },
+ "tabrim": [
+  62,
+  60,
+  62
+ ],
+ "regions": {
+  "tunic": {
+   "mercenary_a": [
+    72,
+    65,
+    42
+   ],
+   "mercenary_b": [
+    77,
+    51,
+    51
+   ],
+   "mercenary_c": [
+    77,
+    19,
+    14
+   ],
+   "g": 1.35
+  },
+  "pants": {
+   "mercenary_a": [
+    46,
+    85,
+    51
+   ],
+   "mercenary_b": [
+    37,
+    64,
+    96
+   ],
+   "mercenary_c": [
+    103,
+    41,
+    55
+   ],
+   "g": 1.15
+  },
+  "boot": {
+   "mercenary_a": [
+    46,
+    44,
+    48
+   ],
+   "mercenary_b": [
+    48,
+    45,
+    48
+   ],
+   "mercenary_c": [
+    55,
+    21,
+    26
+   ],
+   "g": 1.15
+  }
+ },
+ "collar_cap": 1.35
+}

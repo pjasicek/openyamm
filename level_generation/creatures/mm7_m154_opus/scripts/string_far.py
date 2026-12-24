@@ -1,0 +1,9 @@
+"""string_far.py <folder with lod2.npz, lod3.npz>: gives LOD2 and LOD3 the 12-triangle bowstring of LOD1. Their own collapse had dropped the ring at the fingers: at full draw LOD2's string opened into a sheet of 0.45 m2, LOD3's stayed straight.
+All other triangles, their order, texture coordinates and the maps stay; the new corners read inside the old string's piece of the map (one colour) from a patch at most 1.5 texels long: the piece is 1.7 texels wide and 470 long, over its whole length the smaller picture sizes mixed the green tunic beside it into the string. Run after lods.py."""
+import sys, numpy as np; from pathlib import Path
+P = Path(__file__).resolve().parents[1]; D = Path(sys.argv[1]); i = [str(x) for x in np.load(P / 'work/rig.npz')['parts']].index('String'); a = dict(np.load(P / 'work/lod/lod1.npz')); k = a['part'] == i; u, f = np.unique(a['f'][k], return_inverse=True); f = f.reshape(-1, 3)
+for l in (2, 3):
+    z = dict(np.load(D / f'lod{l}.npz')); s = z['part'] == i
+    if s.sum() == k.sum(): print('LOD', l, 'has it'); continue
+    uv = z['uv'][s]; ar = np.abs((uv[:, 1, 0] - uv[:, 0, 0]) * (uv[:, 2, 1] - uv[:, 0, 1]) - (uv[:, 1, 1] - uv[:, 0, 1]) * (uv[:, 2, 0] - uv[:, 0, 0])); q = uv[np.argsort(-ar)[np.arange(len(f)) % 2]]; o = (q.min(1, keepdims=True) + q.max(1, keepdims=True)) / 2; h = np.abs(q - o).max(1, keepdims=True); q = o + (q - o) * np.minimum(.5, .75 / ((None, 1024, 512)[l - 1] * np.maximum(h, 1e-9))); n = len(z['X'])
+    np.savez(D / f'lod{l}.npz', X=np.vstack([z['X'], a['X'][u]]), W=np.vstack([z['W'], a['W'][u]]), f=np.vstack([z['f'][~s], f + n]), part=np.r_[z['part'][~s], np.full(len(f), i)], uv=np.concatenate([z['uv'][~s], q]), n=np.concatenate([z['n'][~s], a['n'][k]])); print('LOD', l, 'string', s.sum(), '->', len(f), 'triangles', len(z['f']), '->', len(z['f']) - s.sum() + len(f))

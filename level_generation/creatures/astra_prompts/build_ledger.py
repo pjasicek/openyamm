@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes ../HUMANOID_LEDGER.md: which MM6-MM8 characters of the rebuild are done, which are missing, with links to their documents.
+"""Writes ../HUMANOID_LEDGER.md: which MM6-MM8 characters of the rebuild are done, which are missing, with links to their documents, and all other creature models.
 
 The list of characters and their state come from README.md here (edit the State column there, never the ledger); triangles, shadow
 points and the walk check are read from the installed models. Run it after an install: python3 build_ledger.py
@@ -105,6 +105,18 @@ for s, title in SECTIONS.items():
     out += [f"| {r['name']} | {r['game']} | `{r['stem']}` | {link(r['job'], HERE / r['prompt'])} | {r['today']} | {r['placed']} | {r['maps']} | {r['walk']} |" for r in rs] + ['']
 rs = [r for r in missing if r['job'] == '-']
 if rs: out += ['### Without an own job', ''] + [f"- {r['name']} (`{r['stem']}`, {r['game']}): {r['today'].replace('](mm', '](astra_prompts/mm')}" for r in rs] + ['']
-out += ['## Not in this list', '', 'Animals, insects, dragons, oozes, robots, beholders, trees, elementals and the like: no human shape, so this route has nothing to offer.', '']
+# Every other creature model the three worlds play, straight from actors.yml: no brief yet.
+known = {r.get('file', r['stem']) for r in todo}; others = {}
+for g in ('mm6', 'mm7', 'mm8'):
+    for r in yaml.load((ROOT / f'assets_dev/worlds/{g}/models/actors.yml').read_text(), yaml.CSafeLoader)['actors']:
+        path = Path(r['model'])
+        if path.stem not in known: others.setdefault((path.parts[1].upper(), path.stem), []).append(re.sub(r' [A-E]$', '', r['descriptor']))
+out += [f'## Other creatures ({len(others)})', '', 'Not human-shaped: animals, insects, dragons, oozes, machines, elementals and the like. The user wants every creature hand-made in Blender in the end (2026-12-23);',
+        'these have no brief yet, and the human clips and the limits of the walk check do not apply to them.', '', '| Creature (name in `actors.yml`) | Game | Model | Projects so far |', '|---|---|---|---|']
+for (g, stem), names in sorted(others.items()):
+    projects = sorted(d.name for d in CREATURES.glob(stem + '*') if (d / 'README.md').exists())
+    out.append(f"| {', '.join(dict.fromkeys(names))} | {g} | `{stem}` | {', '.join(link(n, CREATURES / n / 'README.md') for n in projects) or '-'} |")
+out.append('')
+print(len(others), 'other creatures')
 (CREATURES / 'HUMANOID_LEDGER.md').write_text('\n'.join(out))
 print(len(done), 'done', len(missing), 'missing'); print('done over the limit:', [r['stem'] for r in done if r['walk'] != 'ok'], '| missing over the limit:', sum(r['walk'] == 'over the limit' for r in missing)); print('no model file:', [r['stem'] for r in todo if r['levels'] == '?'])

@@ -4,21 +4,21 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-const { DATA } = await import('data:text/javascript,' + encodeURIComponent(readFileSync(new URL(process.env.SET === 'gaits' ? './data_gaits.js' : './data.js', import.meta.url), 'utf8')));
+const { DATA } = await import('data:text/javascript,' + encodeURIComponent(readFileSync(new URL(process.env.SET ? `./data_${process.env.SET}.js` : './data.js', import.meta.url), 'utf8')));
 
 const [out, which, size = '1600x950', custom] = process.argv.slice(2), [width, height] = size.split('x').map(Number);
 const url = 'http://127.0.0.1:8912/level_generation/creatures/opus_wave/viewer/index.html' + (process.env.SET ? '?set=' + process.env.SET : '');
 mkdirSync(out, { recursive: true });
-const profile = mkdtempSync(join(tmpdir(), 'wave-viewer-')), port = 9850 + Math.floor(Math.random() * 100);
+const profile = mkdtempSync(join(tmpdir(), 'wave-viewer-'));  // Chrome picks a free port itself: with random ones two runs at a time could film each other's page
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-  `--window-size=${size.replace('x', ',')}`, `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, 'about:blank'], { stdio: 'ignore' });
+  `--window-size=${size.replace('x', ',')}`, `--user-data-dir=${profile}`, `--remote-debugging-port=0`, 'about:blank'], { stdio: 'ignore' });
 const finish = code => { chrome.kill('SIGKILL'); try { rmSync(profile, { recursive: true, force: true }); } catch {} process.exit(code); };
 for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(sig, () => finish(3));
 for (const e of ['uncaughtException', 'unhandledRejection']) process.on(e, x => { console.error(x); finish(4); });
 setTimeout(() => { console.error('time limit'); finish(5); }, 280000).unref();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-let target;
-for (let i = 0; i < 50 && !target; i++) { await sleep(200); try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page'); } catch {} }
+let target, port;
+for (let i = 0; i < 50 && !target; i++) { await sleep(200); try { port ??= readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page'); } catch {} }
 const ws = new WebSocket(target.webSocketDebuggerUrl); await new Promise(r => { ws.onopen = r; });
 let id = 0; const pending = new Map(), errors = [];
 ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) { pending.get(m.id)?.(m.result); pending.delete(m.id); }
@@ -36,7 +36,7 @@ for (const d of which === 'all' ? DATA : DATA.filter(d => which.split(',').inclu
   if (!ok) { errors.push(d.id + ': not ready: ' + await run("document.getElementById('error').textContent")); continue; }
   if (custom) { for (const [name, expression] of JSON.parse(readFileSync(custom, 'utf8'))[d.id] || []) { await run(expression); await shot(d.id + '_' + name); } console.log(d.id, 'ok'); continue; }
   await run('viewer.setTime(0.3)'); await shot(d.id + '_1_stand');
-  const attack = 'attack_melee';
+  const attack = d.new.clips.attack_melee ? 'attack_melee' : 'attack_ranged';
   await run(`viewer.click('tiers','${d.tiers.at(-1).skin}'); viewer.selectRole('${attack}'); viewer.setTime(${d.new.impact[attack] ?? 0.4})`); await shot(d.id + '_2_attack');
   await run("viewer.click('lods',3); viewer.selectRole('standing'); viewer.click('focus','head')"); await shot(d.id + '_3_far_head');
   await run("viewer.click('lods',0)"); await shot(d.id + '_4_head');

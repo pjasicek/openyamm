@@ -1,0 +1,22 @@
+{
+ "cavity_scale": 0.05, "cav_floor": 0.35,
+ "eye": {"iris": 1.0, "rgb": [0.34, 0.41, 0.35], "white": [0.78, 0.75, 0.71], "lid": 0.55},
+ "dye": {"mid": 0.345, "spread": 0.62, "gain": {"a": 1.0, "b": 1.0, "c": 1.0}},
+ "default": {"contrast": 1.0, "sat": 1.0, "ao": 0.4, "cavity": 0.12, "near": 0.35, "spec": 0.12, "rough": 0.85, "relief": 2.5},
+ "parts": {
+  "Vest": {"rough": 0.92, "spec": 0.06, "contrast": 1.15}, "Lapel": {"rough": 0.92, "spec": 0.06, "contrast": 1.15}, "Collar": {"rough": 0.92, "spec": 0.06, "contrast": 1.15}, "Vest.lining": {"rough": 0.95, "spec": 0.04},
+  "Bandanna": {"rough": 0.92, "spec": 0.06}, "Bandanna.lining": {"rough": 0.95, "spec": 0.04},
+  "Button": {"spec": 0.6, "rough": 0.4, "relief": 0, "cavity": 0},
+  "Trousers": {"target": [166, 160, 147], "contrast": 1.4, "rough": 0.95, "spec": 0.05, "relief": 3.0},
+  "Sash": {"target": [126, 45, 41], "contrast": 1.1, "rough": 0.93, "spec": 0.05},
+  "Belt": {"target": [90, 54, 30], "spec": 0.25, "rough": 0.62, "wear": 0.3}, "Buckle": {"target": [165, 168, 171], "sat": 0.7, "spec": 0.75, "rough": 0.36, "relief": 1.0},
+  "Glove": {"target": [90, 54, 30], "spec": 0.25, "rough": 0.62, "wear": 0.25}, "GloveCuff": {"target": [90, 54, 30], "spec": 0.25, "rough": 0.62, "wear": 0.25}, "GloveStrap": {"target": [70, 41, 24], "spec": 0.25, "rough": 0.62, "wear": 0.3},
+  "Cuff": {"target": [86, 51, 29], "spec": 0.22, "rough": 0.66, "wear": 0.2}, "Shoe": {"target": [102, 62, 32], "spec": 0.22, "rough": 0.66, "wear": 0.15}, "Strap": {"target": [46, 27, 17], "spec": 0.25, "rough": 0.62, "wear": 0.3},
+  "Sole": {"rough": 0.85}, "Heel": {"rough": 0.85}, "ShoeBuckle": {"target": [160, 163, 166], "sat": 0.7, "spec": 0.75, "rough": 0.36, "relief": 0},
+  "Arm": {"target": [196, 130, 93], "hue": 0.65, "ao": 0.45, "cavity": 0.14, "spec": 0.2, "rough": 0.58, "relief": 2.0, "valley": [1.25, 0.95, 0.85], "pores": 1.2},
+  "Head": {"target": [193, 136, 104], "ao": 0.45, "cavity": 0.10, "spec": 0.2, "rough": 0.58, "relief": 2.0, "valley": [1.25, 0.95, 0.85], "pores": 1.4},
+  "Hair": {"ao": 0.5, "cavity": 0, "near": 0, "spec": 0.16, "rough": 0.6, "relief": 0},
+  "Tube": {"target": [90, 54, 30], "spec": 0.25, "rough": 0.62, "relief": 3.0}, "Band": {"target": [70, 41, 24], "spec": 0.25, "rough": 0.62}, "QStrap": {"target": [72, 43, 27], "spec": 0.25, "rough": 0.62}, "Loop": {"target": [120, 80, 50], "spec": 0.25, "rough": 0.62}, "Vane": {"rough": 0.9, "spec": 0.05}, "Shaft": {"rough": 0.8}
+ },
+ "hair": {"deep": [38, 15, 9], "mid": [132, 60, 31], "ridge": [198, 124, 72], "root": 0.62, "strand": 0.5, "lock": 0.5, "fine": 0.3}
+}

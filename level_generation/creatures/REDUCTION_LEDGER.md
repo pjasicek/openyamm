@@ -753,6 +753,19 @@ Method: RETOPOLOGY_PLAYBOOK.md, "Lossless reduction pass per LOD". Triangles of 
 | `mm8_m428` (dagger 286 / 154 / 50 / 50 -> 286 / 87 / 50 / 50) | 11,965 / 6,535 / 3,007 / 1,685 | 11,965 / 5,299 / 2,342 / 1,370 | 1,911 / 1,911 / 1,105 / 798 | installed 2026-12-23; dress kept under the hair | `mm8_m428_opus/work/reduce/before_install/` |
 | `mm6_arc1` (bow 1,360 / 1,150 / 420 / 193 -> 1,360 / 560 / 420 / 193) | 11,923 / 6,076 / 3,500 / 2,000 | 11,923 / 5,588 / 2,500 / 1,570 | 1,865 / 1,865 / 1,209 / 875 | installed 2026-12-23; LOD1 hair as before | `mm6_arc1_opus/work/reduce/before_install/` |
 
+## Opus wave, second batch, distance versions (2026-12-24)
+
+User: "yes then do the distance version". LOD0 of every body is bit for bit as before; only LOD1-3 and the shadow meshes changed. Rules and lessons: `opus_wave/REDUCTION_BATCH2.md`.
+Triangles of LOD0 / 1 / 2 / 3; no Meshy credits.
+
+| Model | Before | After | Shadow before | Shadow after | Status | Rollback |
+|---|---|---|---|---|---|---|
+| `mm7_m154` (bow LOD1 260 -> 200, arrow LOD1 74 -> 51) | 11,661 / 5,479 / 2,291 / 1,292 | 11,661 / 4,998 / 2,295 / 1,298 | full copies of the body | 2,370 / 1,743 / 923 / 559 | installed 2026-12-24; LOD2 and LOD3 a few triangles heavier: the drawn bowstring was a grey sheet at LOD2 and straight at LOD3, repaired | `mm7_m154_opus/work/before_reduce/` |
+| `mm7_m422` | 11,898 / 5,498 / 2,258 / 1,293 | 11,898 / 5,046 / 2,258 / 1,176 | full copies of the body | 2,468 / 1,769 / 840 / 489 | installed 2026-12-24; LOD2 kept (pinhole at the left shoulder at 2,072) | `mm7_m422_opus/work/before_reduce/` |
+| `mm8_m416` (crossbow, bolt, quiver kept) | 11,985 / 5,454 / 2,300 / 1,300 | 11,985 / 5,454 / 1,900 / 1,300 | 11,934 / 5,347 / 2,178 / 1,235 | 1,999 / 1,300 / 850 / 497 | installed 2026-12-24; LOD1 kept (cheek, buckle ring), LOD3 kept (knee) | `mm8_m416_opus/work/before_reduce/` (all), `work/before_shadow/` (shadows only) |
+| `mm7_m218` (spear kept) | 11,730 / 5,439 / 2,261 / 1,257 | 11,730 / 4,965 / 1,871 / 987 | 1,620 / 1,620 / 879 / 511 | 1,139 / 1,139 / 684 / 414 | installed 2026-12-24; LOD1 and LOD2 with the previous head | `mm7_m218_opus/scripts/reduce/backup.py restore` |
+| `mm8_m656` (sword LOD1/2 189/99 -> 139/70, scabbard LOD2 56 -> 46) | 11,778 / 5,300 / 2,300 / 1,289 | 11,778 / 4,800 / 2,300 / 1,289 | 1,600 / 1,600 / 849 / 499 | 1,600 / 1,249 / 849 / 499 | installed 2026-12-24; LOD2 and LOD3 kept after three candidates | `mm8_m656_opus/work/before_reduce/` |
+
 ## Walks and runs calmed, no triangle changed (2026-12-23)
 
 `mm6_gua`, `mm6_nobl`, `mm6_sor1`, `mm6_dru1`, `mm6_cle`, `mm6_pmn2`, `mm6_figc`, `mm7_m332`, `mm7_m342`, `mm7_m352`, `mm7_m362`, `mm7_m372`, `mm7_m406` and `mm7_m426` were installed with new
