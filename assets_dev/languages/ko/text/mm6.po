@@ -48,7 +48,7 @@ msgstr "왕자님이 납치되었습니다! 사태가 해결될 때까지 방문
 msgid ""
 "\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing-I hope I wasn't too much trouble to find.  I'll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I'll remember this, and I owe you a favor! \""
 msgstr ""
-"\"성에서 몰래 빼내 줘서 고맙습니다. 서커스 일은 미안합니다. 찾느라 너무 고생하지 않았으면 좋겠군요. 당신들이 나를 납치했다는 것을 아무도 모르도록 혼자 들어가겠습니다. 다시 한번 고맙고, 안녕히 가십시오. 이 일을 기억하겠습니다. 신세를 졌습니다!\""
+"\"성에서 몰래 빼내 주셔서 고마워요. 서커스 일은 미안해요. 저를 찾느라 너무 고생하지 않으셨으면 좋겠네요. 여러분이 저를 데려갔다는 걸 아무도 눈치채지 못하도록 이제 혼자 들어갈게요. 다시 한번 고마워요, 안녕히 가세요. 이 일은 꼭 기억해 두었다가 신세를 갚을게요!\""
 
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
 msgid ""
@@ -1124,7 +1124,7 @@ msgstr "전능한 바의 머리."
 
 #: assets_dev/worlds/mm6/events/maps/6t7.lua:435
 msgid "You're not worthy of Baa!"
-msgstr "당신은 바를 섬길 자격이 없습니다!"
+msgstr "네놈들은 바를 섬길 자격이 없다!"
 
 #: assets_dev/worlds/mm6/events/maps/6t7.lua:440
 msgid "\"Follow Baa!  +50,000 Experience.\""
@@ -1270,7 +1270,7 @@ msgstr "꺼져라!"
 #: assets_dev/worlds/mm6/events/maps/cd3.lua:126 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:29
 msgid ""
 "\"The Guardian of Kriegspire proclaims, 'For 50,000 gold, the secret will be revealed!'\""
-msgstr "크리그스파이어의 수호자가 선언합니다. \"금화 50,000을 내면 비밀을 알려 주겠다!\""
+msgstr "크리그스파이어의 수호자가 선언합니다. \"50,000골드를 바치면 비밀을 밝혀 주리라!\""
 
 #: assets_dev/worlds/mm6/events/maps/cd3.lua:127 assets_dev/worlds/mm6/events/maps/cd3.lua:249 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:30
 #: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:60
@@ -1284,7 +1284,7 @@ msgstr "크리그스파이어의 관리인"
 #: assets_dev/worlds/mm6/events/maps/cd3.lua:248 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:59
 msgid ""
 "\"The Curator of Kriegspire proclaims, 'For 10,000 gold you shall be healed.'\""
-msgstr "크리그스파이어의 관리인이 선언합니다. \"금화 10,000을 내면 치료해 주겠다.\""
+msgstr "크리그스파이어의 관리인이 선언합니다. \"10,000골드를 바치면 치유를 내려 주리라.\""
 
 #: assets_dev/worlds/mm6/events/maps/hive.lua:125
 msgid "Flush system deactivated"
@@ -1777,7 +1777,7 @@ msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글�
 msgid ""
 "\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing—I hope I wasn’t too much trouble to find.  I’ll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I’ll remember this, and I owe you a favor! \""
 msgstr ""
-"성에서 몰래 빼내 줘서 고마워요. 서커스 일은 미안해요. 나를 찾느라 너무 고생하지 않았으면 좋겠군요. 당신이 나를 납치했다는 걸 아무도 눈치채지 못하도록 이제 혼자 들어갈게요. 다시 한번 고맙고, 안녕히 가세요. 이 일은 기억하겠습니다. 신세를 갚을게요!"
+"성에서 몰래 빼내 주셔서 고마워요. 서커스 일은 미안해요. 저를 찾느라 너무 고생하지 않으셨으면 좋겠네요. 여러분이 저를 데려갔다는 걸 아무도 눈치채지 못하도록 이제 혼자 들어갈게요. 다시 한번 고마워요, 안녕히 가세요. 이 일은 꼭 기억해 두었다가 신세를 갚을게요!"
 
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:381
 msgid "+10 Speed temporary."
@@ -2443,7 +2443,7 @@ msgstr "수정."
 #: assets_dev/worlds/mm6/events/maps/zddb08.lua:63 assets_dev/worlds/mm6/events/maps/zddb08.lua:71 assets_dev/worlds/mm6/events/maps/zddb08.lua:751
 #: assets_dev/worlds/mm6/events/maps/zddb08.lua:79 assets_dev/worlds/mm6/events/maps/zddb08.lua:87 assets_dev/worlds/mm6/events/maps/zddb08.lua:95
 msgid "You mine the crystal in its raw form (+300 gold)."
-msgstr "원석 상태의 수정을 채굴합니다. (금화 +300)"
+msgstr "원석 상태의 수정을 채굴합니다. (+300골드)"
 
 #: assets_dev/worlds/mm6/events/maps/zddb08.lua:515
 msgid "You see a scattered of refining tools and small crystal shavings."

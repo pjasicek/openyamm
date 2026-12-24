@@ -1958,7 +1958,7 @@ msgstr "버려진 궁전은 칼데라 북쪽 가장자리에 있습니다."
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:440
 msgid ""
 "Hornholt burns. It was the hive's last city on Hesper. Its treasury and its Hive Nectar are yours."
-msgstr "혼홀트가 불타고 있습니다. 헤스퍼에 남은 군락의 마지막 도시였습니다. 그 보물고와 군락의 감로는 이제 당신들의 것입니다."
+msgstr "혼홀트가 불타고 있습니다. 헤스퍼에 남은 군체의 마지막 도시였지요. 그 보물고와 군체의 감로는 이제 여러분의 것입니다."
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:442
 msgid "Hornholt rings the crater inside the Crown."
@@ -1977,7 +1977,7 @@ msgstr "교주가 함선 심장부의 원자로를 지키고 있으며, 그의 �
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:474
 msgid ""
 "The Queen is dead and the hive is silent. I have nothing left to report. I find I do not mind."
-msgstr "여왕이 죽고 군락이 침묵했습니다. 이제 보고할 것이 남지 않았습니다. 그리 나쁘지 않군요."
+msgstr "여왕이 죽고 군체가 침묵했습니다. 이제 보고할 것이 남지 않았군요. 그리 나쁘지 않습니다."
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:476
 msgid "The Brood Throne lies below the crater, down the Descent."
@@ -2054,11 +2054,11 @@ msgstr "당신들이 착륙한 관문 메사입니다."
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:630
 msgid ""
 "Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you."
-msgstr "랜턴 가동. 크리건 군락지인 헤스퍼에 오신 것을 환영합니다. 이곳에서 당신들을 반기는 존재는 저뿐입니다."
+msgstr "등불 가동. 크리건 군체 행성 헤스퍼에 오신 것을 환영합니다. 이곳에서 여러분을 반기는 존재는 저뿐입니다."
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:634
 msgid "Back on Hesper. The hive did not miss you. I did, somewhat."
-msgstr "헤스퍼에 다시 오셨군요. 군락은 당신들을 그리워하지 않았습니다. 저는 조금 그랬습니다만."
+msgstr "헤스퍼에 다시 오셨군요. 군체는 여러분을 그리워하지 않았습니다. 저는 조금 그리워했습니다만."
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:638
 msgid "You are back. The hive has not improved while you were away."
@@ -2127,7 +2127,7 @@ msgstr "이 봉화는 관문에 응답합니다. 손을 대면 아무 대가 없
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:694
 msgid ""
 "The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch."
-msgstr "관문 고리가 우리 세계로 열리는데도 아무 대가를 요구하지 않는군요. 대체 무슨 꿍꿍이가 있는지 계속 살펴보는 중입니다."
+msgstr "관문 고리가 여러분의 세계로 열리는데도 아무 대가를 요구하지 않는군요. 대체 무슨 함정이 있는지 계속 살펴보는 중입니다."
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:701
 msgid ""
@@ -2175,7 +2175,7 @@ msgstr ""
 msgid ""
 "Hellwyrm Roost. Something enormous is breathing below. I would suggest quiet, but I have met you."
 msgstr ""
-"지옥룡 둥지입니다. 아래에서 거대한 무언가가 숨 쉬고 있습니다. 조용히 하라고 권하고 싶지만, 당신들을 이미 겪어 봤으니까요."
+"지옥룡 둥지입니다. 아래에서 거대한 무언가가 숨 쉬고 있습니다. 조용히 하시라 권하고 싶지만, 여러분이 어떤 분들인지 이미 겪어 보았으니까요."
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:764
 msgid ""
@@ -2898,7 +2898,7 @@ msgstr "위쪽에서 폭풍이 첨탑으로 빨려 들어가고 있다."
 
 #: assets_dev/worlds/hesper/events/maps/hh_d10.lua:198
 msgid "The rod crackles with the Ward's current. It will not carry you yet."
-msgstr "봉에 결계의 전류가 파지직거리며 흐른다. 아직은 당신들을 실어 나를 수 없다."
+msgstr "봉에 결계의 전류가 파지직거리며 흐른다. 아직은 일행을 실어 나를 수 없다."
 
 #: assets_dev/worlds/hesper/events/maps/hh_d10.lua:201
 msgid "The dead coil carries you down in one long fall of light."
@@ -3003,7 +3003,7 @@ msgstr "므랄 군주가 왕좌에서 뛰어내리자 단상에 금이 간다. �
 
 #: assets_dev/worlds/hesper/events/maps/hh_d12.lua:147
 msgid "Lady Ssekh uncoils from her throne. 'A little blood first, I think.'"
-msgstr "세크 여군주가 왕좌에서 몸을 풀어내며 일어선다. '먼저 피를 조금 보는 편이 좋겠어.'"
+msgstr "세크 여군주가 왕좌에서 몸을 풀어내며 일어선다. '먼저 피부터 조금 보는 편이 좋겠군.'"
 
 #: assets_dev/worlds/hesper/events/maps/hh_d12.lua:15
 msgid ""
