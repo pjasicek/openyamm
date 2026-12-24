@@ -738,12 +738,12 @@ msgstr "Żelazny Vithnipravad"
 msgid "Argonax"
 msgstr "Argonax"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:10
 msgid ""
 "Artemus gave you the Pyramid Sigil, quietly. The old pyramids are said to lead to the land below the land."
 msgstr ""
-"Artemus po cichu dał wam pieczęć piramidy. Mówi się, że stare piramidy prowadzą do krainy pod ziemią."
+"Artemus po cichu dał wam Pieczęć piramid. Stare piramidy prowadzą podobno do krainy pod ziemią."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:10
@@ -755,19 +755,19 @@ msgstr "Kraina pod ziemią"
 msgid "Rooka the Queen Rat"
 msgstr "Rooka, królowa szczurów"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:100
 msgid ""
 "Valio, who lives in the Castleview Sewer, wants Rooka the Queen Rat dead."
 msgstr ""
-"Valio, który mieszka w kanale Castleview, chce, aby Rooka, królowa szczurów, została zabita."
+"Valio, który mieszka w kanałach Castleview, chce śmierci Rooki, królowej szczurów."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:101
 msgid ""
 "Heretics have cast Dreyfus, High Priest of Mok, out of his Western Tower. They haul their supplies up a rope on the north wall."
 msgstr ""
-"Heretycy wyrzucili Dreyfusa, najwyższego kapłana Mok, z jego zachodniej wieży i ciągną swoje zaopatrzenie po linie na północnym murze."
+"Heretycy wygnali Dreyfusa, arcykapłana Moka, z jego Zachodniej Wieży. Zapasy wciągają po linie na północnym murze."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:101
@@ -779,57 +779,57 @@ msgstr "Heretycy Moka"
 msgid "The Gemsmiths"
 msgstr "Jubilerzy"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:102
 msgid ""
 "The gemsmiths outside Castleview make gear from five rocks of their gem and a few gems. The rocks come from the Gemstone Mines."
 msgstr ""
-"Klejnotnicy poza Castleview wytwarzają sprzęt z pięciu skał ich klejnotu i kilku klejnotów, które pochodzą z kopalni kamieni szlachetnych."
+"Jubilerzy pod Castleview wyrabiają ekwipunek z pięciu brył skały ze swoim klejnotem i kilku klejnotów. Skały pochodzą z Kopalni Klejnotów."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:103
 msgid ""
 "Vespar the Wizard lost the emerald handle of his staff on the road back from Sandcaster. He can get you into the city."
 msgstr ""
-"Czarodziej Vespar stracił szmaragdową rączkę swojej laski w drodze powrotnej z Wyrzutnika Piasku, może was doprowadzić do miasta."
+"Czarodziej Vespar zgubił szmaragdową rękojeść swojego kostura w drodze powrotnej z Sandcaster. Może was wprowadzić do miasta."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:104
 msgid ""
 "Nibbler the monkeydog will trade the key to the Temple of Bark for Monga melons. The sweetest grow in Castleview Vale's southern meadows."
 msgstr ""
-"Nibbler, małpi pies, wymieni klucz do Świątyni Kory na melony Monga, które rosną na południowych łąkach Castleview Vale."
+"Małpopies Nibbler wymieni klucz do Świątyni Barka na melony monga. Najsłodsze rosną na południowych łąkach Doliny Castleview."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:104
 msgid "Nibbler's Melons"
 msgstr "Melony Nibblera"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:105
 msgid ""
 "The Orcs have kidnapped Princess Sheewana, a sister of the Sprites, into the Temple of Bark. Sharla asks for help."
 msgstr ""
-"Orkowie porwali księżniczkę Sheewanę, siostrę Sprite'ów, do Świątyni Kory, a Sharla prosi o pomoc."
+"Orkowie porwali księżniczkę Sheewanę, siostrę rusałek, do Świątyni Barka. Sharla prosi o pomoc."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:106
 msgid "Graalg's Ogres"
 msgstr "Ogry Graalga"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:106
 msgid ""
 "Graalg's Ogres rob Kramer's caravans in Ogre Pass. Kramer pays to be rid of them; Graalg might be talked round."
 msgstr ""
-"Ogry Graalga okradali karawany Kramera w Przełęczy Ogrów. Kramer płaci, aby się ich pozbyć. Graalg może zostać przekonany."
+"Ogry Graalga okradają karawany Kramera na Przełęczy Ogrów. Kramer zapłaci za pozbycie się ich. Może da się przemówić Graalgowi do rozsądku."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:107
 msgid ""
 "Yog of the Sardaj barbarians asks whether you have come to his lands for battle."
 msgstr ""
-"Yog z barbarzyńców Sardaj pyta, czy przybyliście na jego ziemie w celu walki."
+"Yog z barbarzyńców Sardaju pyta, czy przybyliście na jego ziemie walczyć."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:107
@@ -841,12 +841,12 @@ msgstr "Barbarzyńcy Yoga"
 msgid "Hobstadt's Trolls"
 msgstr "Trolle Hobstadta"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:108
 msgid ""
 "The Thieves' Guild says the trolls stole its gold. Hobstadt, the Troll King, sits at the bottom of the troll holes."
 msgstr ""
-"Gildia Złodziei twierdzi, że trolle ukradli jej złoto, a Hobstadt, Król Trolli, siedzi na dnie dziur trolli."
+"Gildia złodziei twierdzi, że trolle ukradły jej złoto. Hobstadt, król trolli, siedzi na dnie nor trolli."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:109
@@ -865,38 +865,38 @@ msgstr ""
 msgid "The Deed to Newcastle"
 msgstr "Akt własności Newcastle"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:11
 msgid ""
 "You own the ruins of Newcastle. Emerson, the King's engineer at Castle Burlock, builds castles for King's Megacredits."
 msgstr ""
-"Emerson, inżynier królewski w zamku Burlock, buduje zamki za megakredyty królewskie, a jego żona jest właścicielką ruin Newcastle."
+"Ruiny Newcastle należą do was. Emerson, królewski budowniczy w zamku Burlock, wznosi zamki za królewskie megakredyty."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:110
 msgid ""
 "Caleb the Inventor at the Crossroads can't work without his magnifying glass. He saw gargoyles loitering by his tent."
 msgstr ""
-"Caleb Wynalazca na Rozdrożu nie może pracować bez lupy. Widział gargulce wędrujące przy jego namiocie."
+"Wynalazca Caleb na Rozstajach nie może pracować bez swojej lupy. Widział gargulce kręcące się przy swoim namiocie."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:111
 msgid "Gurodel's Hall"
 msgstr "Sala Gurodela"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:111
 msgid ""
 "You told Gurodel you want his hall. The giants are at war with you; two Energy Disks are said to lie on his throne."
 msgstr ""
-"Powiedzieliście Gurodelowi, że chcecie jego sali. Giganci są z wami w stanie wojny. Mówi się, że na jego tronie leżą dwa dyski energii."
+"Powiedzieliście Gurodelowi, że chcecie jego sali. Olbrzymi są z wami w stanie wojny. Podobno na jego tronie leżą dwa dyski energii."
 
-# machine translation (Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:112
 msgid ""
 "Bosco the Dwarf King wants the Chalice of Protection from the Voweless Knights' Northern Tower. The tower door is never locked; the knights fear nobody who cannot spell."
 msgstr ""
-"Bosco, król krasnoludów, chce dostać Kielich Ochrony z Północnej Wieży Rycerzy bez Samogłosek. Drzwi wieży nigdy nie są zamknięte na klucz. Rycerze nie boją się nikogo, kto nie zna ortografii."
+"Bosco, król krasnoludów, chce Kielicha Ochrony z Północnej Wieży Rycerzy bez Samogłosek. Drzwi wieży nigdy nie są zamykane: rycerze nie boją się nikogo, kto nie umie literować."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:112
@@ -908,80 +908,79 @@ msgstr "Kielich Ochrony"
 msgid "The Jewel of Ages"
 msgstr "Klejnot Wieków"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:113
 msgid ""
 "The Jewel of Ages was stolen from Thaddeus's fountain, and its waters turned to venom. Find the jewel."
 msgstr ""
-"Klejnot wieków został skradziony z fontanny Thaddeusa, a jej wody zamieniły się w truciznę. Znajdź klejnot."
+"Klejnot Wieków skradziono z fontanny Thaddeusa, a jej woda zamieniła się w jad. Znajdźcie klejnot."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:114
 msgid ""
 "Thieves stole the Jewel of Ages and Luna's statuettes. Thaddeus gave you the key of their den, the Great Southern Tower."
 msgstr ""
-"Złodzieje ukradli Klejnot Wieków i statuetki Luny, a Thaddeus dał wam klucz do ich kryjówki, Wielkiej Południowej Wieży."
+"Złodzieje ukradli Klejnot Wieków i statuetki Luny. Thaddeus dał wam klucz do ich kryjówki, Wielkiej Południowej Wieży."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:115
 msgid ""
 "Luna the Druid's three golden statuettes were stolen from her altar: the Pegasus, the Dragon and the Griffin."
 msgstr ""
-"Trzy złote statuetki Druidy Luny zostały skradzione z jej ołtarza: Pegaza, Smoka i Gryfa."
+"Trzy złote statuetki druidki Luny skradziono z jej ołtarza: Pegaza, Smoka i Gryfa."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:115
 msgid "Luna's Statuettes"
 msgstr "Statuetki Luny"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:116
 msgid "Ector the Woodsman lost his ring in a woodpile on Magic Mountain."
-msgstr ""
-"Ector Woodsman stracił swój pierścień w stosie drewna na Magic Mountain."
+msgstr "Drwal Ector zgubił pierścień w stosie drewna na Magicznej Górze."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:117
 msgid "The Coven of Lakeside"
 msgstr "Sabat z Lakeside"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:117
 msgid ""
 "The coven rules Lakeside. Naomi, in the stocks on the square, wants the prisoners in its cells freed and the coven broken."
 msgstr ""
-"Naomi, w stosach na placu, chce, aby więźniowie w jej celach zostali uwolnieni, a Coven został rozbity."
+"W Lakeside rządzi sabat. Naomi, zakuta w dyby na rynku, chce, byście uwolnili więźniów z jego cel i rozbili sabat."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:118
 msgid ""
 "Sandro the Lich cannot die while his heart lies somewhere in the Necropolis Sewer."
 msgstr ""
-"Sandro Lich nie może umrzeć, gdy jego serce leży gdzieś w Kanałach Nekropolis."
+"Lisz Sandro nie może umrzeć, dopóki jego serce leży gdzieś w kanałach Necropolis."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:119
 msgid ""
 "You returned Sandro's heart. He is released, and his key opens the Dungeon of Death on the other side of the world."
 msgstr ""
-"Zwróciliście mu serce, więc został uwolniony, a jego klucz otwiera Loch Śmierci na drugim końcu świata."
+"Zwróciliście Sandrowi serce. Został wyzwolony, a jego klucz otwiera Loch Śmierci po drugiej stronie świata."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:12
 msgid "Emerson will build Newcastle's walls for 5 King's Megacredits."
-msgstr "Emerson wybuduje mury Newcastle za 5 King's Megacredits."
+msgstr "Emerson zbuduje mury Newcastle za 5 królewskich megakredytów."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:12 assets_dev/worlds/xeen/data_tables/english/quests.txt:13 assets_dev/worlds/xeen/data_tables/english/quests.txt:14
 msgid "The Walls of Newcastle"
 msgstr "Mury Newcastle"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:120
 msgid ""
 "Alister the Druid, in the Dragon Tower on Mount Firestone, wants a dragon egg from the tower's nest."
 msgstr ""
-"Alister Druid, w Smoczej Wieży na Górze Ognia, chce smoczego jaja z gniazda wieży."
+"Druid Alister ze Smoczej Wieży na górze Firestone chce smoczego jaja z gniazda w wieży."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:120
@@ -1000,12 +999,12 @@ msgstr ""
 msgid "The Dungeon of Death"
 msgstr "Loch Śmierci"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:122
 msgid ""
 "Dimitri asks you to finish the liches locked in Castle Kalindra's dungeon. The guard never could."
 msgstr ""
-"Dimitri prosi was o wykończenie liszów zamkniętych w lochu zamku Kalindra. Strażnik nigdy tego nie zrobił."
+"Dimitri prosi, byście wykończyli liszów zamkniętych w lochu zamku Kalindra. Straż nigdy nie dała im rady."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:122
@@ -1017,65 +1016,66 @@ msgstr "Lisze z zamku Kalindra"
 msgid "Shinobu's Promise"
 msgstr "Obietnica Shinobu"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:123
 msgid ""
 "Shinobu, in the Ninja Pagoda's cellar, will make your Initiates Ninja once Queen Kalindra's walls are rising."
 msgstr ""
-"Shinobu, w piwnicy Ninja Pagoda, uczyni waszych Inicjatów Ninja, gdy mury Queen Kalindra wzrosną."
+"Shinobu w piwnicy Pagody Ninja uczyni waszych Wtajemniczonych Ninja, gdy zaczną się wznosić mury królowej Kalindry."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:124
 msgid "The orcs took Oslo's son Tam to their caves in the north-east hills."
 msgstr ""
-"Orkowie zabrali syna Oslo Tam do swoich jaskiń w północno-wschodnich wzgórzach."
+"Orkowie porwali Tama, syna Osla, do swoich jaskiń na północno-wschodnich wzgórzach."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:13
 msgid ""
 "Newcastle has walls. Ebenezer, at the site, has something the workers found."
-msgstr "Newcastle ma mury, Ebenezer ma coś, co robotnicy znaleźli."
+msgstr ""
+"Newcastle ma mury. Ebenezer na placu budowy ma coś, co znaleźli robotnicy."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:14
 msgid ""
 "Ebenezer's workers say the Tomb of a Thousand Terrors in the lagoon is full of Megacredits."
 msgstr ""
-"Pracownicy Ebenezera mówią, że Grobowiec Tysiąca Terrorów w lagunie jest pełen Megakredytów."
+"Robotnicy Ebenezera mówią, że Grobowiec Tysiąca Koszmarów w lagunie jest pełen megakredytów."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:15
 msgid "King's Megacredits"
 msgstr "Królewskie megakredyty"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:15
 msgid ""
 "Megacredits lie in three evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon."
 msgstr ""
-"Megakredyty znajdują się w trzech złych miejscach: Świątyni Jaka, Grobowcu Tysiąca Terrorów i Lochu Golemów."
+"Megakredyty leżą w trzech złych miejscach: w Świątyni Yaka, w Grobowcu Tysiąca Koszmarów i w Lochu Golemów."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:16
 msgid "Emerson will build Newcastle's keep for 5 more Megacredits."
-msgstr "Emerson wybuduje wieżę Newcastle za 5 dodatkowych Megakredytów."
+msgstr "Emerson zbuduje stołp Newcastle za 5 kolejnych megakredytów."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:16 assets_dev/worlds/xeen/data_tables/english/quests.txt:17 assets_dev/worlds/xeen/data_tables/english/quests.txt:18
 msgid "The Keep of Newcastle"
 msgstr "Stołp Newcastle"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:17
 msgid "Newcastle has a keep. Ebenezer has news from his workers."
-msgstr "Newcastle ma twierdzę, Ebenezer ma wiadomości od swoich robotników."
+msgstr "Newcastle ma stołp. Ebenezer ma wieści od swoich robotników."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:18
 msgid ""
 "Ebenezer's workers say the Golem Dungeon in the tundra, by the lagoon, is full of Megacredits."
 msgstr ""
-"Pracownicy Ebenezera twierdzą, że Loch Golemów na tundrze, przy lagunie, jest pełen Megakredytów."
+"Robotnicy Ebenezera mówią, że Loch Golemów w tundrze, przy lagunie, jest pełen megakredytów."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:19
@@ -1101,19 +1101,19 @@ msgstr ""
 msgid "The Skeleton Key"
 msgstr "Wytrych"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:21
 msgid ""
 "The Skeleton Key from the Tower of High Magic opens Darzog's Tower on Lake Darzog's island."
 msgstr ""
-"Szkieletowy Klucz z Wieży Wysokiej Magii otwiera Wieżę Darzoga na wyspie Jeziora Darzoga."
+"Wytrych z Wieży Wysokiej Magii otwiera Wieżę Darzoga na wyspie na jeziorze Darzog."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:22
 msgid ""
 "Castleview admits no strangers. Justine the Thief sells passes outside the gate, or the Mayor might let in whoever deals with his gremlins."
 msgstr ""
-"Justine Złodziejka sprzedaje przepustki przed bramą, a burmistrz może wpuścić do miasta każdego, kto ma do czynienia z jego gremlinami."
+"Castleview nie wpuszcza obcych. Złodziejka Justine sprzedaje przepustki przed bramą. Burmistrz może też wpuścić tego, kto poradzi sobie z jego gremlinami."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:22
@@ -1125,50 +1125,50 @@ msgstr "Droga do Castleview"
 msgid "The Glowing Orb"
 msgstr "Świecąca kula"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:23
 msgid ""
 "Zelda gave you a glowing orb she found in a crater. Madame Oorla the gypsy reads such things."
 msgstr ""
-"Zelda dała wam świecącą kulę, którą znalazła w kraterze, a cyganka Madame Oorla czyta takie rzeczy."
+"Zelda dała wam świecącą kulę, którą znalazła w kraterze. Cyganka Madame Oorla umie czytać z takich rzeczy."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:24
 msgid ""
 "Madame Oorla: the orb belongs to the Dragon Pharaoh, but first it must see Ellinger, the Queen's wizard, in his tower in Castleview."
 msgstr ""
-"Madame Oorla: kula należy do Faraona Smoka, ale najpierw musi zobaczyć Ellingera, czarodzieja Królowej, w jego wieży w Castleview."
+"Madame Oorla: kula należy do Smoczego Faraona, ale najpierw musi ją zobaczyć Ellinger, czarodziej królowej, w swojej wieży w Castleview."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:25
 msgid "Nadia's Necklace"
 msgstr "Naszyjnik Nadii"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:25
 msgid ""
 "The sewer rats under Castleview took Nadia's onyx necklace. She will pay for it."
 msgstr ""
-"Szczury kanalizacyjne pod Castleview zabrały oniksowy naszyjnik Nadii, zapłaci za to."
+"Szczury z kanałów pod Castleview zabrały oniksowy naszyjnik Nadii. Nadia zapłaci za jego zwrot."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:26
 msgid ""
 "Ellinger, the Queen's wizard: the key to the Dragon Pharaoh's pyramid is in Castle Kalindra, which Alamar moved out of phase. Twenty Energy Disks bring it back, five at a time; Ellinger takes them."
 msgstr ""
-"Ellinger, czarodziej Królowej: klucz do piramidy Smoczego Faraona znajduje się w Zamku Kalindra, który Alamar przeniósł z fazy. Dwadzieścia Dysków Energii przynosi go z powrotem, pięć na raz; Ellinger je bierze."
+"Ellinger, czarodziej królowej: klucz do piramidy Smoczego Faraona jest w zamku Kalindra, który Alamar przesunął poza fazę. Sprowadzi go z powrotem dwadzieścia dysków energii, po pięć naraz. Przyjmuje je Ellinger."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:26
 msgid "The Castle Out of Phase"
 msgstr "Zamek poza fazą"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:27
 msgid ""
 "Energy disks: the gremlins, the sprites, the ogres, the four towers, the Temple of Bark and Kalindra's own safes hold them. Ellinger takes them five at a time."
 msgstr ""
-"Dyski energetyczne: gremliny, sprite'y, ogry, cztery wieże, Świątynia Kory i sejfy Kalindry. Ellinger bierze je pięć na raz. Ellinger bierze pięć na raz."
+"Dyski energii mają gremliny, rusałki, ogry, cztery wieże, Świątynia Barka i sejfy samego zamku Kalindra. Ellinger przyjmuje je po pięć."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:27
@@ -1181,36 +1181,37 @@ msgstr "Dyski energii"
 msgid "Castle Kalindra Returns"
 msgstr "Powrót zamku Kalindra"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:28
 msgid ""
 "Five disks brought Castle Kalindra's gate and first floor back into the world."
 msgstr ""
-"Pięć dysków przyniosło bramę Zamku Kalindra i pierwsze piętro z powrotem do świata."
+"Pięć dysków przywróciło światu bramę i pierwsze piętro zamku Kalindra."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:29
 msgid ""
 "Ten disks: Castle Kalindra's second floor is back. Someone up there is very sad."
 msgstr ""
-"Dziesięć dysków: Powróciło drugie piętro Zamku Kalindra. Ktoś tam jest bardzo smutny."
+"Dziesięć dysków: wróciło drugie piętro zamku Kalindra. Ktoś tam na górze jest bardzo smutny."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:3
 msgid "Mayor Gunther wants Vertigo rid of its slimes and doom bugs."
-msgstr "Burmistrz Gunther chce, aby Vertigo pozbyło się śluzu i zagłady."
+msgstr ""
+"Burmistrz Gunther chce oczyścić Vertigo ze śluzowców i chrząszczy zagłady."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:3
 msgid "Vermin in Vertigo"
 msgstr "Plaga w Vertigo"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:30
 msgid ""
 "Megan's father Dimitri, captain of the Queen's guard, has lost all hope. The Songbird of Serenity, caged in the Dungeon of Lost Souls on the lake isle, could lift it."
 msgstr ""
-"Ojciec Megan, Dimitri, kapitan straży królowej, stracił nadzieję, że Songbird Serenity, uwięziony w Lochu Zagubionych Dusz na wyspie nad jeziorem, może go podnieść."
+"Ojciec Megan, Dimitri, kapitan straży królowej, stracił wszelką nadzieję. Mógłby mu ją przywrócić Ptak ukojenia, zamknięty w klatce w Lochu Zagubionych Dusz na wyspie na jeziorze."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:30
@@ -1229,24 +1230,24 @@ msgstr ""
 msgid "The Sword under Newcastle"
 msgstr "Miecz pod Newcastle"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:32
 msgid ""
 "Artemus granted an Excavation Permit for Newcastle's dungeon. Emerson digs for five more Megacredits."
 msgstr ""
-"Artemus wydał pozwolenie na wydobycie dla lochu Newcastle'a. Emerson wykopuje dla pięciu kolejnych Megakredytów."
+"Artemus wydał pozwolenie na wykopaliska w lochach Newcastle. Emerson będzie kopać za pięć kolejnych megakredytów."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:32 assets_dev/worlds/xeen/data_tables/english/quests.txt:33
 msgid "The Excavation Permit"
 msgstr "Pozwolenie na wykopaliska"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:33
 msgid ""
 "Newcastle's dungeon needs an Excavation Permit. Artemus signs those, but not while Crodo is missing."
 msgstr ""
-"Artemus podpisał pozwolenie na wydobycie, ale nie dopóki Crodo nie zniknie."
+"Lochy Newcastle wymagają pozwolenia na wykopaliska. Podpisuje je Artemus, ale nie zrobi tego, dopóki Crodo jest zaginiony."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:34 assets_dev/worlds/xeen/data_tables/english/quests.txt:35
@@ -1267,12 +1268,12 @@ msgid ""
 msgstr ""
 "Macie Pogromcę Xeena. Lord Xeen ukrywa się w chmurach nad wieżą Darzoga."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:36
 msgid ""
 "Dimitri is himself again. The Queen is Count Blackfang's prisoner and a vampire; only her crown can cure her. Ambrose, the Queen's Knight, has a way into Castle Blackfang."
 msgstr ""
-"Królowa jest więźniarką hrabiego Czarnoksiężnika i wampirem, którego może wyleczyć tylko jej korona. Ambrose, rycerz Królowej, ma dostęp do zamku Czarnoksiężnika, ale nie wie, jak się tam dostać."
+"Dimitri znów jest sobą. Królowa jest więźniem hrabiego Blackfanga i wampirzycą. Wyleczyć ją może tylko jej korona. Ambrose, rycerz królowej, zna drogę do zamku Blackfang."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:36
@@ -1285,74 +1286,74 @@ msgstr "Uwięziona królowa"
 msgid "Ambrose's Griffin"
 msgstr "Gryf Ambrose'a"
 
-# machine translation (Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:37
 msgid ""
 "Dimitri sends you to Ambrose, the Queen's Knight, at Griffin Pass on the south edge of the Forbidden Zone."
 msgstr ""
-"Dimitri wysyła was do Ambrose'a, rycerza królowej, na Przełęczy Gryfa na południowym skraju Zakazanej Strefy."
+"Dimitri wysyła was do Ambrose'a, rycerza królowej, na Przełęcz Gryfów na południowym skraju Zakazanej Strefy."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:38
 msgid ""
 "Ambrose's griffin will not bear a plain bridle. Natasha the Enchantress, in Sandcaster, enchants things for a fee."
 msgstr ""
-"Natasha the Enchantress, w Sandcaster, zaczarowuje rzeczy za opłatą, ale nie jest to możliwe, ponieważ nie ma w niej żadnych czarów."
+"Gryf Ambrose'a nie zniesie zwykłej uzdy. Zaklinaczka Natasha w Sandcaster zaklina przedmioty za opłatą."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:39
 msgid "Natasha enchanted the bridle. Ambrose waits at Griffin Pass."
-msgstr "Natasha zaklęła ogon. Ambrose czeka w Griffin Pass."
+msgstr "Natasha zaklęła uzdę. Ambrose czeka na Przełęczy Gryfów."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:4
 msgid "A Message in a Bottle"
 msgstr "Wiadomość w butelce"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:4
 msgid "A message in a bottle: \"Help! I'm in Darzog's tower!--Crodo\""
-msgstr "Wiadomość w butelce: \"Pomoc! Jestem w wieży Darzoga! - Crodo\""
+msgstr "Wiadomość w butelce: „Pomocy! Jestem w wieży Darzoga! – Crodo”"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:40
 msgid ""
 "Ambrose's griffin will carry you onto the walls of Castle Blackfang, on Lakeside's north shore."
 msgstr ""
-"Gryf Ambrose'a zaprowadzi was na mury zamku Blackfang, na północnym brzegu Lakeside."
+"Gryf Ambrose'a zaniesie was na mury zamku Blackfang, na północnym brzegu przy Lakeside."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:41
 msgid ""
 "Fifteen disks: Castle Kalindra's dungeon is back, with whoever was locked in it."
 msgstr ""
-"Piętnaście dysków: Loch zamku Kalindra powraca, wraz z tymi, którzy byli w nim zamknięci."
+"Piętnaście dysków: wrócił loch zamku Kalindra, razem z tym, kto był w nim zamknięty."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:42
 msgid ""
 "Twenty disks: Castle Kalindra is whole again, and the Darkside's mirrors wake."
 msgstr ""
-"Dwadzieścia dysków: Zamek Kalindra jest znów cały, a zwierciadła Mrocznej Strony budzą się."
+"Dwadzieścia dysków: zamek Kalindra znów jest cały, a lustra Mrocznej Strony się budzą."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:43
 msgid ""
 "Queen Kalindra is herself again and home. The key to the Great Pyramid is yours; the Dragon Pharaoh is waiting for his orb."
 msgstr ""
-"Królowa Kalindra znów jest sobą i wraca do domu. Klucz do Wielkiej Piramidy należy do was. Smoczy Faraon czeka na swoją kulę."
+"Królowa Kalindra znów jest sobą i wróciła do domu. Klucz do Wielkiej Piramidy należy do was. Smoczy Faraon czeka na swoją kulę."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:43 assets_dev/worlds/xeen/data_tables/english/quests.txt:44
 msgid "The Queen's Crown"
 msgstr "Korona królowej"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:44
 msgid ""
 "The Queen is a vampire in Castle Blackfang's dungeon. Her crown, in her bedroom safe at Castle Kalindra (3-31-62), can cure her."
 msgstr ""
-"Królowa jest wampirem w lochu Zamku Czarnoksiężnika, a jej korona, znajdująca się w sejfie w jej sypialni w Zamku Kalindra (3-31-62), może ją wyleczyć."
+"Królowa jest wampirzycą w lochu zamku Blackfang. Może ją wyleczyć jej korona, ukryta w sejfie w jej sypialni w zamku Kalindra (3-31-62)."
 
 # machine translation (MADLAD-400 + Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:45
@@ -1361,112 +1362,112 @@ msgid ""
 msgstr ""
 "Smoczy Faraon czeka na swoją kulę na szczycie Wielkiej Piramidy, na Pustyni Zagłady."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:46
 msgid ""
 "The Dragon Pharaoh has his orb. Alamar is Sheltem, a rogue guardian. The Pharaoh has cooled the lava round the second meteor in the Forbidden Zone."
 msgstr ""
-"Smoczy Faraon ma swoją kulę, a Alamar jest Sheltem, nieuczciwym strażnikiem. Faraon ochłodził lawę wokół drugiego meteorytu w Zakazanej Strefie."
+"Smoczy Faraon ma swoją kulę. Alamar to Sheltem, zbuntowany strażnik. Faraon ochłodził lawę wokół drugiego meteoru w Zakazanej Strefie."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:47
 msgid ""
 "Something fell into the lava of the Forbidden Zone long ago. The Pharaoh has cooled it. He says to be polite to whoever wakes."
 msgstr ""
-"Coś dawno temu wpadło do lawy Zakazanej Strefy. Faraon ją ochłodził. Mówi, żeby być uprzejmym z każdym, kto się obudzi."
+"Dawno temu coś wpadło do lawy Zakazanej Strefy. Faraon ją ochłodził. Radzi, byście byli uprzejmi wobec tego, kto się obudzi."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:47 assets_dev/worlds/xeen/data_tables/english/quests.txt:48
 msgid "The Second Meteor"
 msgstr "Drugi meteor"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:48
 msgid ""
 "Corak, the Ancients' guardian, is awake in his pod. He must hide from Sheltem's senses before he can face him."
 msgstr ""
-"Corak, strażnik Starożytnych, budzi się w swojej kapsułce i musi ukryć się przed zmysłami Sheltema, zanim będzie mógł się z nim zmierzyć."
+"Corak, strażnik Starożytnych, obudził się w swojej kapsule. Zanim będzie mógł stawić czoła Sheltemowi, musi się ukryć przed jego zmysłami."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:49
 msgid "The Chosen Ones"
 msgstr "Wybrańcy"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:49
 msgid ""
 "The Dragon Pharaoh named you the Chosen Ones. Lucio's celestial boats sail to Olympus, where the Ancients kept a Soul Box."
 msgstr ""
-"Smoczy Faraon nazwał was Wybrańcami. Niebiańskie łodzie Lucio płyną do Olimpu, gdzie starożytni przechowują Skrzynkę Duszy."
+"Smoczy Faraon nazwał was Wybrańcami. Niebiańskie łodzie Lucia pływają na Olimp, gdzie Starożytni przechowywali szkatułkę dusz."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:5
 msgid ""
 "A drunk in Lady Geraldine's Tavern says Joe the Exterminator breeds the pests in his warehouse."
 msgstr ""
-"Pijany w Tawernie Lady Geraldine mówi, że Joe Zniszczalnik hodował szkodniki w swoim magazynie."
+"Pijak w karczmie lady Geraldine twierdzi, że Joe, tępiciel szkodników, hoduje te szkodniki w swoim magazynie."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:50 assets_dev/worlds/xeen/data_tables/english/quests.txt:51
 msgid "The Soul Box"
 msgstr "Szkatułka dusz"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:50
 msgid ""
 "The only Soul Box left on Xeen is in Soul Storage, in Olympus. Corak needs it to hide from Sheltem."
 msgstr ""
-"Jedyne pudełko z duszami, które pozostało na Xeenie, znajduje się w magazynie dusz, w Olympusie, Corak potrzebuje go, aby ukryć się przed Sheltem."
+"Ostatnia szkatułka dusz na Xeenie jest w Przechowalni Dusz na Olimpie. Corak potrzebuje jej, by ukryć się przed Sheltemem."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:51
 msgid ""
 "You have the Soul Box. Take it to Corak in his pod in the Forbidden Zone."
 msgstr ""
-"Macie Soul Box. Zanieście go do Coraka w jego kapsułce w Strefie Zakazanej."
+"Macie szkatułkę dusz. Zanieście ją Corakowi do jego kapsuły w Zakazanej Strefie."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:52
 msgid ""
 "Corak is hiding in the Soul Box. Take him to Sheltem's lair, Castle Alamar, and open the box there."
 msgstr ""
-"Corak ukrywa się w Soul Box. Zabierz go do schronienia Sheltema, Castle Alamar, i otwórz pudełko."
+"Corak ukrywa się w szkatułce dusz. Zanieście go do kryjówki Sheltema, zamku Alamar, i tam otwórzcie szkatułkę."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:52
 msgid "To Castle Alamar"
 msgstr "Do zamku Alamar"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:53
 msgid ""
 "Corak has destroyed Sheltem with his castle. You carry the Cube of Power, and Darkside's sun is whole again."
 msgstr ""
-"Corak zniszczył Sheltem swoim zamkiem, a wy niesiecie Cube of Power i słońce Darkside jest znów całe."
+"Corak zniszczył Sheltema razem z jego zamkiem. Niesiecie Sześcian mocy, a słońce Mrocznej Strony znów jest całe."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:53
 msgid "The Cube of Power"
 msgstr "Sześcian mocy"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:54
 msgid ""
 "No one may enter Castle Xeen without a cupie doll. Slick the Gamemaster's four games each win one."
 msgstr ""
-"Nikt nie może wejść do Zamku Xeen bez lalki cupie. Slick Gamemaster cztery gry każdy wygrywa jeden."
+"Nikt nie wejdzie do zamku Xeena bez lalki kewpie. Slick, mistrz gier, prowadzi cztery gry i w każdej można wygrać jedną."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:54 assets_dev/worlds/xeen/data_tables/english/quests.txt:55
 msgid "The Cupie Doll"
 msgstr "Lalka Kewpie"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:55
 msgid ""
 "You have a genuine Lord Xeen cupie doll. Castle Xeen's gate will let you in."
 msgstr ""
-"Macie prawdziwą lalkę Lorda Xeena. Brama zamku Xeena wpuści was do środka."
+"Macie prawdziwą lalkę kewpie lorda Xeena. Brama zamku Xeena was przepuści."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:56
@@ -1475,117 +1476,118 @@ msgid ""
 msgstr ""
 "Trafcie lorda Xeena raz Pogromcą Xeena w jego zamku w chmurach. Potem każdy atak może go zranić."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:57
 msgid ""
 "Lord Xeen is dead and his Scepter is yours. The Sixth Mirror shattered with him. Tell King Burlock."
 msgstr ""
-"Lord Xeen nie żyje, a jego berło jest wasze. Szóste Lustro rozbiło się wraz z nim. Powiedzcie królowi Burlockowi."
+"Lord Xeen nie żyje, a jego berło jest wasze. Szóste Zwierciadło rozbiło się razem z nim. Powiedzcie o tym królowi Burlockowi."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:58
 msgid "The Destiny of Xeen"
 msgstr "Przeznaczenie Xeenu"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:58
 msgid ""
 "The Dragon Pharaoh's last task: wake the Reflectors and the four Sleepers, free Prince Roland, and bring the Cube and the Scepter to his shrine on the cloud above Darkstone Tower."
 msgstr ""
-"Ostatnie zadanie Faraona Smoka: obudzić Reflektorów i czterech Śpiących, uwolnić Księcia Rolanda i przenieść Kostkę i Berło do jego świątyni na chmurze nad Darkstone Tower."
+"Ostatnie zadanie Smoczego Faraona: obudźcie reflektory i czterech Śpiących, uwolnijcie księcia Rolanda i zanieście sześcian i berło do świątyni faraona na chmurze nad wieżą Darkstone."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:59
 msgid "The Air Reflector"
 msgstr "Reflektor Powietrza"
 
-# machine translation (Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:59
 msgid ""
 "The Dragon Pharaoh wants the Air Reflector at the north-west corner of the Desert of the Sphinx turned on."
 msgstr ""
-"Smoczy Faraon chce, byście włączyli reflektor Powietrza w północno-zachodnim rogu Pustyni Sfinksa."
+"Smoczy Faraon chce, byście włączyli Reflektor Powietrza w północno-zachodnim rogu Pustyni Sfinksa."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:6
 msgid "The Mad Dwarf Clan"
 msgstr "Klan Szalonych Krasnoludów"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:6
 msgid "The dwarf mines are still being over-run. Please help them."
-msgstr "Kopalnie krasnoludów wciąż są przepełnione. Proszę im pomóc."
+msgstr ""
+"Kopalnie krasnoludów wciąż są opanowane przez wrogów. Pomóżcie krasnoludom."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:60
 msgid ""
 "The Dragon Pharaoh wants the Fire Reflector at the north-east corner of Mount Firestone turned on."
 msgstr ""
-"Smoczy Faraon chce, aby włączyć Reflektor Ognia w północno-wschodnim rogu Góry Ognistej."
+"Smoczy Faraon chce, byście włączyli Reflektor Ognia w północno-wschodnim rogu góry Firestone."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:60
 msgid "The Fire Reflector"
 msgstr "Reflektor Ognia"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:61
 msgid ""
 "The Dragon Pharaoh wants the Earth Reflector at the south-west corner of Winterkill Tundra turned on."
 msgstr ""
-"Smoczy Faraon chce włączyć Reflektor Ziemi w południowo-zachodnim rogu Winterkill Tundra."
+"Smoczy Faraon chce, byście włączyli Reflektor Ziemi w południowo-zachodnim rogu tundry Winterkill."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:61
 msgid "The Earth Reflector"
 msgstr "Reflektor Ziemi"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:62
 msgid ""
 "The Dragon Pharaoh wants the Water Reflector at the south-east corner of Vertigo Meadows turned on."
 msgstr ""
-"Smoczy Faraon chce włączyć Reflektor Wody w południowo-wschodnim rogu Vertigo Meadows."
+"Smoczy Faraon chce, byście włączyli Reflektor Wody w południowo-wschodnim rogu Łąk Vertigo."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:62
 msgid "The Water Reflector"
 msgstr "Reflektor Wody"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:63
 msgid ""
 "The Dragon Pharaoh wants the Fire Sleeper woken on the Plane of Fire, below the Skyroads' north-west corner."
 msgstr ""
-"Smoczy Faraon chce obudzić Śpiącego Ognia na Plane of Fire, poniżej północno-zachodniego rogu Skyroads."
+"Smoczy Faraon chce, byście obudzili Śpiącego Ognia w Sferze Ognia, pod północno-zachodnim rogiem Niebiańskich Dróg."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:64
 msgid ""
 "The Dragon Pharaoh wants the Air Sleeper woken on the Plane of Air, below the Skyroads' north-east corner."
 msgstr ""
-"Smoczy Faraon chce obudzić Śpiącego Powietrznego na Plane of Air, poniżej północno-wschodniego narożnika Skyroads."
+"Smoczy Faraon chce, byście obudzili Śpiącego Powietrza w Sferze Powietrza, pod północno-wschodnim rogiem Niebiańskich Dróg."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:65
 msgid ""
 "The Dragon Pharaoh wants the Earth Sleeper woken on the Plane of Earth, below the Skyroads' south-east corner."
 msgstr ""
-"Smoczy Faraon chce obudzić Śpiącego na Ziemi na Planie Ziemi, poniżej południowo-wschodniego narożnika Skyroads."
+"Smoczy Faraon chce, byście obudzili Śpiącego Ziemi w Sferze Ziemi, pod południowo-wschodnim rogiem Niebiańskich Dróg."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:66
 msgid ""
 "The Dragon Pharaoh wants the Water Sleeper woken on the Plane of Water, below the Skyroads' south-west corner."
 msgstr ""
-"Smoczy Faraon chce obudzić Śpiącego Wody na Plane of Water, poniżej południowo-zachodniego narożnika Skyroads."
+"Smoczy Faraon chce, byście obudzili Śpiącego Wody w Sferze Wody, pod południowo-zachodnim rogiem Niebiańskich Dróg."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:67
 msgid ""
 "Prince Roland is free and home with his brother. He gave you the Amulet of the Southern Sphinx: the key to the cloud above Darkstone Tower lies in the Southern Sphinx."
 msgstr ""
-"Książę Roland jest wolny i wraca do domu ze swoim bratem, który dał wam Amulet Południowego Sfinksa: klucz do chmury nad Darkstone Tower znajduje się w Południowym Sfinksie."
+"Książę Roland jest wolny i wrócił do domu, do brata. Dał wam Amulet południowego sfinksa: klucz do chmury nad wieżą Darkstone leży w południowym sfinksie."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:68
@@ -1604,19 +1606,19 @@ msgstr "Dzwonek otwarcia"
 msgid "The Clouds of the Ancients"
 msgstr "Chmury Starożytnych"
 
-# machine translation (Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:69
 msgid ""
 "The seal on Darkstone Tower's roof is broken. The Clouds of the Ancients are above it."
 msgstr ""
-"Pieczęć na dachu wieży Darkstone została złamana. Nad nią unoszą się Chmury Pradawnych."
+"Pieczęć na dachu wieży Darkstone została złamana. Nad nią unoszą się Chmury Starożytnych."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:7
 msgid ""
 "Old Valia of Toad Meadow wants the witches destroyed and the Alacorn of Falista brought back."
 msgstr ""
-"Stara Valia z Toad Meadow chce zniszczyć czarownice i przywrócić Alacorn z Falista."
+"Stara Valia z Ropuszej Łąki chce, byście zgładzili wiedźmy i odzyskali Róg Falisty."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:7
@@ -1628,64 +1630,64 @@ msgstr "Róg Falisty"
 msgid "The Seasons Relay"
 msgstr "Sztafeta pór roku"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:70
 msgid ""
 "The four druids of the seasons pass the year from hand to hand: the Last Flower, Leaf, Snowflake and Raindrop."
 msgstr ""
-"Cztery druidy pór roku przekazują rok z ręki do ręki: Ostatni Kwiat, Liść, Płatek Śniegu i Kropla Deszczu."
+"Czworo druidów pór roku przekazuje sobie rok z rąk do rąk: ostatni kwiat, liść, płatek śniegu i kroplę deszczu."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:71
 msgid ""
 "The sorceresses of Rivercity stole Barok's pendant. Barok wants it back."
 msgstr ""
-"Czarownice z Rivercity ukradł wisiorek Baroka. Barok chce go odzyskać."
+"Czarodziejki z Rivercity ukradły wisiorek Baroka. Barok chce go odzyskać."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:72
 msgid ""
 "Princess Roxanne's tiara was stolen by the Rivercity robbers, who hide under the bridge."
 msgstr ""
-"Tiara księżniczki Roxanne została skradziona przez złodziei Rivercity, którzy ukrywają się pod mostem."
+"Tiarę księżniczki Roxanne skradli rabusie z Rivercity, którzy kryją się pod mostem."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:73
 msgid ""
 "The Ninja clan drove Kai Wu the monk from his pagoda, due south of his monastery in the tundra. Rid it of them."
 msgstr ""
-"Klan ninja wypędził mnicha Kai Wu z jego pagody, która znajduje się na południe od jego klasztoru na tundrze."
+"Klan ninja wypędził mnicha Kai Wu z jego pagody, leżącej dokładnie na południe od jego klasztoru w tundrze. Uwolnijcie ją od nich."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:74
 msgid "The Snakes of Asp"
 msgstr "Węże z Asp"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:74
 msgid ""
 "The people of Asp are turning into snakes. Adam and Eve say the stones round the well know how to stop it."
 msgstr ""
-"Ludzie z Asp zamieniają się w węże, Adam i Ewa mówią, że kamienie wokół studni wiedzą, jak to powstrzymać."
+"Mieszkańcy Asp zamieniają się w węże. Adam i Ewa mówią, że kamienie wokół studni wiedzą, jak to powstrzymać."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:75
 msgid ""
 "A curse brought the dead of Winterkill back to haunt it. Mayor Randon wants them driven out."
 msgstr ""
-"Klątwa sprowadziła zmarłych z Winterkill, by nawiedzali miasto. Burmistrz Randon chce ich wypędzić."
+"Klątwa sprowadziła zmarłych z Winterkill, którzy teraz nawiedzają miasto. Burmistrz Randon chce ich wypędzić."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:75
 msgid "The Ghosts of Winterkill"
 msgstr "Duchy z Winterkill"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:76
 msgid ""
 "Nightshadow's signs say: set the dials, open the Count's coffin, and bid him farewell."
 msgstr ""
-"Znaki Nightshadow mówią: ustawić pokrętła, otworzyć trumnę hrabiego i pożegnać się z nim."
+"Napisy w Nightshadow mówią: ustawcie tarcze, otwórzcie trumnę hrabiego i pożegnajcie go."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:76
@@ -1697,36 +1699,36 @@ msgstr "Hrabia z Nightshadow"
 msgid "The Scroll of Insight"
 msgstr "Zwój wglądu"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:77
 msgid ""
 "The wizards of Castle Basenji killed Arie's master. She wants his Scroll of Insight back."
 msgstr ""
-"Czarodzieje z zamku Basenji zabili mistrza Arie. Chce odzyskać jego Zwrotkę Wnikliwości."
+"Czarodzieje z zamku Basenji zabili mistrza, u którego uczyła się Arie. Chce ona odzyskać jego Zwój wglądu."
 
-# machine translation (Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:78
 msgid ""
 "Arie gave you the Jewelled Amulet of the Northern Sphinx. It opens the Sphinx in the desert."
 msgstr ""
-"Arie dała wam wysadzany klejnotami amulet Północnego Sfinksa. Otwiera on wejście do Sfinksa na pustyni."
+"Arie dała wam wysadzany klejnotami amulet północnego sfinksa. Otwiera on sfinksa na pustyni."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:79
 msgid "The Northern Sphinx's door opened. The Sphinx asks its own name."
-msgstr "Drzwi Sfinksa Północnego się otworzyły. Sfinks pyta o swoje imię."
+msgstr "Drzwi północnego sfinksa się otworzyły. Sfinks pyta o własne imię."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:79
 msgid "The Sphinx's Name"
 msgstr "Imię Sfinksa"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:8
 msgid ""
 "King Burlock wants the Sixth Mirror, last seen near the great volcano. He offers an earldom."
 msgstr ""
-"Król Burlock chce Szóstego Zwierciadła, ostatnio widzianego w pobliżu wielkiego wulkanu, oferuje mu hrabistwo."
+"Król Burlock chce Szóstego Zwierciadła, ostatnio widzianego w pobliżu wielkiego wulkanu. Oferuje za nie hrabstwo."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:8
@@ -1745,48 +1747,48 @@ msgstr ""
 msgid "The Scarab of Imaging"
 msgstr "Skarabeusz wizji"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:81
 msgid ""
 "Falagar the Wizard's Crystals of Piezoelectricity were taken. He thinks they power a machine under Asp."
 msgstr ""
-"Kryształy piezoelektryczne Czarodzieja Falagara zostały zabrane. Myśli, że zasilają maszynę pod Asp."
+"Czarodziejowi Falagarowi zabrano kryształy piezoelektryczne. Uważa, że zasilają maszynę pod Asp."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:81
 msgid "The Crystals of Piezoelectricity"
 msgstr "Kryształy piezoelektryczne"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:82
 msgid ""
 "Mirabeth wants the Elixir of Restoration from the Temple of Yak, in Rivercity's southern woods."
 msgstr ""
-"Mirabeth chce eliksiru odbudowy ze Świątyni Jaka, w południowych lasach Rivercity."
+"Mirabeth chce eliksiru odnowy ze Świątyni Yaka w lasach na południe od Rivercity."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:82
 msgid "Mirabeth's Elixir"
 msgstr "Eliksir dla Mirabeth"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:83
 msgid ""
 "Medin the Fisherman says lake beasts are eating all the fish in Lake Darzog."
 msgstr ""
-"Medin Rybak mówi, że jeziorowe bestie zjadają wszystkie ryby w jeziorze Darzog."
+"Rybak Medin mówi, że bestie jeziorowe zjadają wszystkie ryby w jeziorze Darzog."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:83
 msgid "The Lake Beasts"
 msgstr "Bestie jeziorowe"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:84
 msgid ""
 "Halon the Efficient's water clock freezes every winter. He wants magical lava from Mount Firestone."
 msgstr ""
-"Zegar wodny Halona Wydajnego zamarza każdej zimy. Chce magicznej lawy z Góry Ognistej."
+"Zegar wodny Halona Sprawnego zamarza każdej zimy. Halon chce magicznej lawy z góry Firestone."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:84
@@ -1798,31 +1800,31 @@ msgstr "Lawa do zegara wodnego"
 msgid "The Trolls and the Trees"
 msgstr "Trolle i drzewa"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:85
 msgid ""
 "The trolls gnaw Thickbark's bark and uproot saplings. The trees of the Troll Forest want them dead."
 msgstr ""
-"Trolle gryzą korę Thickbark i wyrywa sadzonki. Drzewa w lesie trolli chcą ich śmierci."
+"Trolle obgryzają korę Grubokorego i wyrywają młode drzewka. Drzewa Lasu Trolli pragną ich śmierci."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:86
 msgid ""
 "Cyclopes have built an outpost in the Land of the Giants and eat any gnome they catch. Glom wants it burnt."
 msgstr ""
-"Cyklopy zbudowały posterunek w Krainie Olbrzymów i jedzą każdego gnoma, którego złapią, a Glom chce go spalić."
+"Cyklopi zbudowali posterunek w Krainie Olbrzymów i zjadają każdego gnoma, którego złapią. Glom chce, byście go spalili."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:86
 msgid "The Cyclops Outpost"
 msgstr "Posterunek cyklopów"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:87
 msgid ""
 "Crazed sprites stole Danulf the Faery King's Wand of Faery Magic. Their great nest of twigs lies in the hollow at the heart of the woods, west of his ring of stones."
 msgstr ""
-"Szalony sprite ukradł Danulfowi, królowi wróżek, różdżkę magii wróżek. Ich wielkie gniazdo z gałązek leży w dziurze w samym sercu lasu, na zachód od jego pierścienia kamieni."
+"Oszalałe rusałki ukradły Danulfowi, królowi wróżek, różdżkę magii wróżek. Ich wielkie gniazdo z gałązek leży w zagłębieniu w sercu lasu, na zachód od jego kamiennego kręgu."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:87
@@ -1834,133 +1836,133 @@ msgstr "Różdżka magii wróżek"
 msgid "The Holy Book of Elvenkind"
 msgstr "Święta Księga Elfów"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:88
 msgid ""
 "Tito the Elf Priest dropped the Holy Book of Elvenkind in the Troll Forest when he was ambushed."
 msgstr ""
-"Tito, elfi kapłan, zrzucił Świętą Księgę Elfów w Lesie Trolli, gdy został zaatakowany."
+"Elfi kapłan Tito upuścił Świętą Księgę Elfów w Lesie Trolli, gdy wpadł w zasadzkę."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:89
 msgid ""
 "Ligono the Spirit is trapped in the surf. His skull lies near the edge of the world, to the south."
 msgstr ""
-"Duch Ligono jest uwięziony w fali, a jego czaszka leży na krańcu świata, na południu."
+"Duch Ligono jest uwięziony wśród przybrzeżnych fal. Jego czaszka leży na południu, blisko krawędzi świata."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:9
 msgid ""
 "Artemus says Crodo, the King's old friend, vanished with Baron Darzog. Darzog's island tower has been sealed since."
 msgstr ""
-"Artemus mówi, że Crodo, stary przyjaciel Króla, zniknął wraz z Baronem Darzogiem, a wieża Darzoga została zamknięta."
+"Artemus mówi, że Crodo, stary przyjaciel króla, zniknął razem z baronem Darzogiem. Wieża Darzoga na wyspie jest od tamtej pory zapieczętowana."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:9
 msgid "Find Crodo"
 msgstr "Odnajdźcie Croda"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:90
 msgid ""
 "Orothin the Hermit lost his bone whistle in the mud at the edge of Pitchfork Creek's shallows, upstream of Vertigo's bridge, west of the town."
 msgstr ""
-"Orothin Pustelnik stracił swój kostny gwizdek w błocie na skraju płytkich wód Pitchfork Creek, powyżej mostu Vertigo, na zachód od miasta."
+"Pustelnik Orothin zgubił kościany gwizdek w błocie na skraju płycizn potoku Pitchfork, w górę rzeki od mostu w Vertigo, na zachód od miasta."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:90
 msgid "The Bone Whistle"
 msgstr "Kościany gwizdek"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:91
 msgid ""
 "Myra the Herbalist gives five potions for every Phirna root from Toad Meadow."
-msgstr "Myra Zielarz daje pięć mikstur za każdy korzeń Phirny z Toad Meadow."
+msgstr ""
+"Zielarka Myra daje pięć mikstur za każdy korzeń firny z Ropuszej Łąki."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:91
 msgid "Phirna Roots"
 msgstr "Korzenie firny"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:92
 msgid ""
 "Derek the Ranger's bride Celia was carried off by zombies into the Forest of the Walking Dead."
-msgstr ""
-"Celia, narzeczona Dereka Rangera, została zabrana przez zombie do lasu Walking Dead."
+msgstr "Celię, narzeczoną łowcy Dereka, zombi porwały do Lasu Żywych Trupów."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:92
 msgid "Rescue Celia"
 msgstr "Na ratunek Celii"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:93
 msgid ""
 "Ogres throw boulders at the boats around Rivercity. Captain Nystor wants them gone."
 msgstr ""
-"Ogry rzucają kamieniami na łodzie w okolicach Rivercity. Kapitan Nystor chce, żeby ich nie było."
+"Ogry rzucają głazami w łodzie wokół Rivercity. Kapitan Nystor chce się ich pozbyć."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:93
 msgid "The Ogre Boulders"
 msgstr "Głazy ogrów"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:94
 msgid ""
 "Joe is on the Darkside, selling treasure maps. Jethro the mapmaker would like a look at one."
 msgstr ""
-"Joe jest na Ciemnej Stronie, sprzedaje mapy skarbów, a Jethro, twórca map, chciałby na nią spojrzeć."
+"Joe jest na Mrocznej Stronie i sprzedaje mapy skarbów. Kartograf Jethro chętnie obejrzałby jedną z nich."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:94
 msgid "Joe's Treasure Maps"
 msgstr "Mapy skarbów Joego"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:95
 msgid ""
 "Scaldrith, at the Dragon Tax Office in the Dragon Cave's mouth, wants 2,000 gold and 20 gems before the Dragon King will see you."
 msgstr ""
-"Scaldrith, w Smoczym Biurze Podatkowym w Smoczej Jaskini, chce 2000 złota i 20 klejnotów, zanim Król Smoków was zobaczy."
+"Scaldrith ze Smoczego urzędu podatkowego u wylotu Smoczej Jaskini chce 2 000 sztuk złota i 20 klejnotów, zanim przyjmie was Król Smoków."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:95
 msgid "The Dragon Tax"
 msgstr "Smoczy podatek"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:96
 msgid ""
 "Gremlins are sabotaging Castleview. Mayor Snarfblad pays to end it; their king Gettlewaithe holds court outside the walls."
 msgstr ""
-"Burmistrz Snarfblad płaci, aby zakończyć ten proceder, a ich król Gettlewaithe prowadzi dwór poza murami."
+"Gremliny szkodzą miastu Castleview. Burmistrz Snarfblad zapłaci za położenie temu kresu. Ich król Gettlewaithe ma swój dwór za murami."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:97
 msgid "Jasper in Jail"
 msgstr "Jasper w więzieniu"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:97
 msgid ""
 "Jethro's brother Jasper is in Castleview Jail, framed by Joe the map seller. Jethro wants him out."
 msgstr ""
-"Brat Jethro, Jasper, znajduje się w więzieniu Castleview, oskarżony przez Joego, sprzedawcę map. Jethro chce go wypuścić."
+"Jasper, brat Jethra, siedzi w więzieniu w Castleview, wrobiony przez sprzedawcę map Joego. Jethro chce go stamtąd wydostać."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:98
 msgid "The Drawkcab Way"
 msgstr "Droga Drawkcab, czyli wspak"
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:98
 msgid ""
 "The Drawkcab monks of Castleview teach in order, one lesson each. Brother Reger, outside the walls, asks for the word at the end."
 msgstr ""
-"Mnisi Drawkcab z Castleview uczą w kolejności, każdy po jednej lekcji, a brat Reger, poza murami, prosi o słowo na końcu."
+"Mnisi Drawkcab z Castleview nauczają po kolei, każdy jednej lekcji. Na końcu brat Reger, za murami, pyta o słowo."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:99
