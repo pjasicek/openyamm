@@ -76,17 +76,17 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 75	5	10	24	0	x	0	0	pc40bod	pc40bod	none	none	none	none	none	none	none	none	none	pc40-	0	137	8040	5	Gold Dragon	mm8
 76	3	38	72	0	-	41	-51	backdol4	pc41bod	none	pc41LHd	pc41LHu	pc41LHo	pc41RHb	pc07lwp1	pc41lhu	pc41RHd	pc41RHu	pc41-	0	0	8041	6	Lich Troll 1	mm8
 77	3	38	59	0	-	43	-43	backdol4	pc42bod	none	pc42LHd	pc42LHu	pc42LHo	pc42RHb	pc07lwp1	pc42lhu	pc42RHd	pc42RHu	pc42-	0	0	8042	10	Zombie Troll 1	mm8
-79	0	16	97	0	x	26	-32	backdolm	lzm1bod	none	lzm1lhd	lzm1lhu	lzm1lho	lzm1rhb	none	lzm1lhu	lzm1rhd	lzm1rhu	lzm1-	0	0	8043	11	Lizardfolk male 1	mm8
-80	1	16	99	1	x	58	-61	backdoll	lzf1bod	none	lzf1lhd	lzf1lhu	lzf1lho	lzf1rhb	none	lzf1lhu	lzf1rhd	lzf1rhu	lzf1-	0	0	8045	11	Lizardfolk female 1	mm8
-81	0	16	98	0	x	25	-36	backdolm	lzm2bod	none	lzm2lhd	lzm2lhu	lzm2lho	lzm2rhb	none	lzm2lhu	lzm2rhd	lzm2rhu	lzm2-	0	0	8044	11	Lizardfolk male 2	mm8
-82	1	16	100	1	x	58	-63	backdoll	lzf2bod	none	lzf2lhd	lzf2lhu	lzf2lho	lzf2rhb	none	lzf2lhu	lzf2rhd	lzf2rhu	lzf2-	0	0	8046	11	Lizardfolk female 2	mm8
-83	2	20	7	1	x	48	-54	backdol3	mnf1bod	none	mnf1lhd	mnf1lhu	mnf1lho	mnf1rhb	none	mnf1lhu	mnf1rhd	mnf1rhu	mnf1-	0	0	8047	3	Minotaur female	mm8
-84	2	20	5	1	x	48	-54	backdol3	mnf2bod	none	mnf2lhd	mnf2lhu	mnf2lho	mnf2rhb	none	mnf2lhu	mnf2rhd	mnf2rhu	mnf2-	0	0	8048	3	Minotaur elder female	mm8
-85	0	16	97	0	x	26	-32	backdolm	lzm3bod	none	lzm3lhd	lzm3lhu	lzm3lho	lzm3rhb	none	lzm3lhu	lzm3rhd	lzm3rhu	lzm3-	0	0	8049	11	Lizardfolk male 3	mm8
-86	1	16	99	1	x	58	-47	backdolm	lzf3bod	none	lzf3lhd	lzf3lhu	lzf3lho	lzf3rhb	none	lzf3lhu	lzf3rhd	lzf3rhu	lzf3-	0	0	8051	11	Lizardfolk female 3	mm8
-87	0	16	98	0	x	25	-36	backdoll	lzm4bod	none	lzm4lhd	lzm4lhu	lzm4lho	lzm4rhb	none	lzm4lhu	lzm4rhd	lzm4rhu	lzm4-	0	0	8050	11	Lizardfolk male 4	mm8
-88	1	16	100	1	x	58	-52	backdoll	lzf4bod	none	lzf4lhd	lzf4lhu	lzf4lho	lzf4rhb	none	lzf4lhu	lzf4rhd	lzf4rhu	lzf4-	0	0	8052	11	Lizardfolk female 4	mm8
-89	1	4	38	1	x	60	-47	6backdol	grlebod	none	grlelhd	grlelhu	grlelho	grlerhb	none	grlelhu	grlerhd	grlerhu	girle	0	0	1587	0	MM6 girl 5 (NPC 157 Heather Mitchell)	mm6
+79	0	16	97	0	x	26	-32	backdolm	lzm1bod	none	lzm1lhd	lzm1lhu	lzm1lho	lzm1rhb	none	lzm1lhu	lzm1rhd	lzm1rhu	lzm1-	0	0	8043	11	Lizardfolk male 1	
+80	1	16	99	1	x	58	-61	backdoll	lzf1bod	none	lzf1lhd	lzf1lhu	lzf1lho	lzf1rhb	none	lzf1lhu	lzf1rhd	lzf1rhu	lzf1-	0	0	8045	11	Lizardfolk female 1	
+81	0	16	98	0	x	25	-36	backdolm	lzm2bod	none	lzm2lhd	lzm2lhu	lzm2lho	lzm2rhb	none	lzm2lhu	lzm2rhd	lzm2rhu	lzm2-	0	0	8044	11	Lizardfolk male 2	
+82	1	16	100	1	x	58	-63	backdoll	lzf2bod	none	lzf2lhd	lzf2lhu	lzf2lho	lzf2rhb	none	lzf2lhu	lzf2rhd	lzf2rhu	lzf2-	0	0	8046	11	Lizardfolk female 2	
+83	2	20	7	1	x	48	-54	backdol3	mnf1bod	none	mnf1lhd	mnf1lhu	mnf1lho	mnf1rhb	none	mnf1lhu	mnf1rhd	mnf1rhu	mnf1-	0	0	8047	3	Minotaur female	
+84	2	20	5	1	x	48	-54	backdol3	mnf2bod	none	mnf2lhd	mnf2lhu	mnf2lho	mnf2rhb	none	mnf2lhu	mnf2rhd	mnf2rhu	mnf2-	0	0	8048	3	Minotaur elder female	
+85	0	16	97	0	x	26	-32	backdolm	lzm3bod	none	lzm3lhd	lzm3lhu	lzm3lho	lzm3rhb	none	lzm3lhu	lzm3rhd	lzm3rhu	lzm3-	0	0	8049	11	Lizardfolk male 3	
+86	1	16	99	1	x	58	-47	backdolm	lzf3bod	none	lzf3lhd	lzf3lhu	lzf3lho	lzf3rhb	none	lzf3lhu	lzf3rhd	lzf3rhu	lzf3-	0	0	8051	11	Lizardfolk female 3	
+87	0	16	98	0	x	25	-36	backdoll	lzm4bod	none	lzm4lhd	lzm4lhu	lzm4lho	lzm4rhb	none	lzm4lhu	lzm4rhd	lzm4rhu	lzm4-	0	0	8050	11	Lizardfolk male 4	
+88	1	16	100	1	x	58	-52	backdoll	lzf4bod	none	lzf4lhd	lzf4lhu	lzf4lho	lzf4rhb	none	lzf4lhu	lzf4rhd	lzf4rhu	lzf4-	0	0	8052	11	Lizardfolk female 4	
+89	1	4	38	1	x	60	-47	6backdol	grlebod	none	grlelhd	grlelhu	grlelho	grlerhb	none	grlelhu	grlerhd	grlerhu	girle	0	0	1587	0	MM6 girl 5 (NPC 157 Heather Mitchell)	
 9001	0	4	90	0	x	30	-33	backdolm	9pc01bod	none	9pc01lho	9pc01lhu	9pc01lhd	9pc01rhb	pc07lwp1	9pc01lhu	9pc01rhd	9pc01rhu	9pc01-	0	0	9101	0	MM9 PC01 human male	mm9
 9002	1	16	81	1	x	60	-47	backdoll	9pc02bod	none	9pc02lhd	9pc02lhu	9pc02lho	9pc02rhb	pc18la2b	9pc02lhu	9pc02rhd	9pc02rhu	9pc02-	0	0	9102	0	MM9 PC02 human female	mm9
 9003	0	4	89	0	x	30	-33	backdolm	9pc03bod	none	9pc03lho	9pc03lhu	9pc03lhd	9pc03rhb	pc07lwp1	9pc03lhu	9pc03rhd	9pc03rhu	9pc03-	0	0	9103	0	MM9 PC03 human male	mm9
@@ -121,27 +121,27 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 9062	1	0	80	1	x	60	-47	BackElfF	9pc62bod	none	9pc62lhd	9pc62lhu	9pc62lho	9pc62rhb	none	9pc62lhu	9pc62rhd	9pc62rhu	9pc62-	0	0	9162	7	MM9 PC62 elf female	mm9
 9063	4	16	91	0	x	43	-43	7backdoll	9pc63bod	none	9pc63lhd	9pc63lhu	9pc63lho	9pc63rhb	none	9pc63lhu	9pc63rhd	9pc63rhu	9pc63-	0	0	9163	9	MM9 PC63 dwarf male (hireling Alvar the Clumsy)	mm9
 9064	4	16	82	1	x	43	-43	7backdoll	9pc64bod	none	9pc64lhd	9pc64lhu	9pc64lho	9pc64rhb	none	9pc64lhu	9pc64rhd	9pc64rhu	9pc64-	0	0	9164	9	MM9 PC64 dwarf female (hireling Edina A'Mor)	mm9
-5001	0	16	0	0	x	30	-33	backdolm	xeen01bod	none	xeen01lho	xeen01lhu	xeen01lhu	xeen01rhb	none	xeen01lhu	xeen01rhd	xeen01rhu	xeen01-	0	0	5101	0	Xeen human male 1	xeen
-5002	0	16	2	0	x	30	-33	backdolm	xeen02bod	none	xeen02lho	xeen02lhu	xeen02lhu	xeen02rhb	none	xeen02lhu	xeen02rhd	xeen02rhu	xeen02-	0	0	5102	0	Xeen human male 2	xeen
-5003	0	16	4	0	x	30	-33	backdolm	xeen03bod	none	xeen03lho	xeen03lhu	xeen03lhu	xeen03rhb	none	xeen03lhu	xeen03rhd	xeen03rhu	xeen03-	0	0	5103	0	Xeen human male 3	xeen
-5004	0	16	6	0	x	30	-33	backdolm	xeen04bod	none	xeen04lho	xeen04lhu	xeen04lhu	xeen04rhb	none	xeen04lhu	xeen04rhd	xeen04rhu	xeen04-	0	0	5104	0	Xeen human male 4	xeen
-5005	1	4	1	1	x	60	-47	backdoll	xeen05bod	none	xeen05lhd	xeen05lhu	xeen05lho	xeen05rhb	none	xeen05lhu	xeen05rhd	xeen05rhu	xeen05-	0	0	5105	0	Xeen human female 1	xeen
-5006	1	4	3	1	x	60	-47	backdoll	xeen06bod	none	xeen06lhd	xeen06lhu	xeen06lho	xeen06rhb	none	xeen06lhu	xeen06rhd	xeen06rhu	xeen06-	0	0	5106	0	Xeen human female 2	xeen
-5007	1	4	5	1	x	60	-47	backdoll	xeen07bod	none	xeen07lhd	xeen07lhu	xeen07lho	xeen07rhb	none	xeen07lhu	xeen07rhd	xeen07rhu	xeen07-	0	0	5107	0	Xeen human female 3	xeen
-5008	1	4	7	1	x	60	-47	backdoll	xeen08bod	none	xeen08lhd	xeen08lhu	xeen08lho	xeen08rhb	none	xeen08lhu	xeen08rhd	xeen08rhu	xeen08-	0	0	5108	0	Xeen human female 4	xeen
-5009	0	0	32	0	x	30	-33	backdolm	xeen09bod	none	xeen09lho	xeen09lhu	xeen09lhu	xeen09rhb	none	xeen09lhu	xeen09rhd	xeen09rhu	xeen09-	0	0	5109	7	Xeen elf male 1	xeen
-5010	0	0	34	0	x	30	-33	backdolm	xeen10bod	none	xeen10lho	xeen10lhu	xeen10lhu	xeen10rhb	none	xeen10lhu	xeen10rhd	xeen10rhu	xeen10-	0	0	5110	7	Xeen elf male 2	xeen
-5011	1	0	33	1	x	60	-47	backdoll	xeen11bod	none	xeen11lhd	xeen11lhu	xeen11lho	xeen11rhb	none	xeen11lhu	xeen11rhd	xeen11rhu	xeen11-	0	0	5111	7	Xeen elf female 1	xeen
-5012	1	0	31	1	x	60	-47	backdoll	xeen12bod	none	xeen12lhd	xeen12lhu	xeen12lho	xeen12rhb	none	xeen12lhu	xeen12rhd	xeen12rhu	xeen12-	0	0	5112	7	Xeen elf female 2	xeen
-5013	4	16	61	0	x	43	-43	7backdoll	xeen13bod	none	xeen13lhd	xeen13lhu	xeen13lho	xeen13rhb	none	xeen13lhu	xeen13rhd	xeen13rhu	xeen13-	0	0	5113	9	Xeen dwarf male 1	xeen
-5014	4	16	62	0	x	43	-43	7backdoll	xeen14bod	none	xeen14lhd	xeen14lhu	xeen14lho	xeen14rhb	none	xeen14lhu	xeen14rhd	xeen14rhu	xeen14-	0	0	5114	9	Xeen dwarf male 2	xeen
-5015	4	16	61	0	x	43	-43	7backdoll	xeen15bod	none	xeen15lhd	xeen15lhu	xeen15lho	xeen15rhb	none	xeen15lhu	xeen15rhd	xeen15rhu	xeen15-	0	0	5115	9	Xeen dwarf male 3	xeen
-5016	4	16	62	0	x	43	-43	7backdoll	xeen16bod	none	xeen16lhd	xeen16lhu	xeen16lho	xeen16rhb	none	xeen16lhu	xeen16rhd	xeen16rhu	xeen16-	0	0	5116	9	Xeen dwarf male 4	xeen
-5017	4	16	63	1	x	43	-43	7backdoll	xeen17bod	none	xeen17lhd	xeen17lhu	xeen17lho	xeen17rhb	none	xeen17lhu	xeen17rhd	xeen17rhu	xeen17-	0	0	5117	9	Xeen dwarf female 1	xeen
-5018	4	16	64	1	x	43	-43	7backdoll	xeen18bod	none	xeen18lhd	xeen18lhu	xeen18lho	xeen18rhb	none	xeen18lhu	xeen18rhd	xeen18rhu	xeen18-	0	0	5118	9	Xeen dwarf female 2	xeen
-5019	4	16	63	1	x	43	-43	7backdoll	xeen19bod	none	xeen19lhd	xeen19lhu	xeen19lho	xeen19rhb	none	xeen19lhu	xeen19rhd	xeen19rhu	xeen19-	0	0	5119	9	Xeen dwarf female 3	xeen
-5020	4	16	64	1	x	43	-43	7backdoll	xeen20bod	none	xeen20lhd	xeen20lhu	xeen20lho	xeen20rhb	none	xeen20lhu	xeen20rhd	xeen20rhu	xeen20-	0	0	5120	9	Xeen dwarf female 4	xeen
-5021	0	30	55	0	x	30	-33	backdolm	xeen21bod	none	xeen21lho	xeen21lhu	xeen21lhu	xeen21rhb	none	xeen21lhu	xeen21rhd	xeen21rhu	xeen21-	0	0	5121	8	Xeen half-orc male 1	xeen
-5022	0	30	57	0	x	30	-33	backdolm	xeen22bod	none	xeen22lho	xeen22lhu	xeen22lhu	xeen22rhb	none	xeen22lhu	xeen22rhd	xeen22rhu	xeen22-	0	0	5122	8	Xeen half-orc male 2	xeen
-5023	1	34	56	1	x	60	-47	backdoll	xeen23bod	none	xeen23lhd	xeen23lhu	xeen23lho	xeen23rhb	none	xeen23lhu	xeen23rhd	xeen23rhu	xeen23-	0	0	5123	8	Xeen half-orc female 1	xeen
-5024	1	34	58	1	x	60	-47	backdoll	xeen24bod	none	xeen24lhd	xeen24lhu	xeen24lho	xeen24rhb	none	xeen24lhu	xeen24rhd	xeen24rhu	xeen24-	0	0	5124	8	Xeen half-orc female 2	xeen
+5001	0	16	0	0	x	30	-33	xeenbghm	xeen01bod	none	xeen01lho	xeen01lhu	xeen01lhu	xeen01rhb	none	xeen01lhu	xeen01rhd	xeen01rhu	xeen01-	0	0	5101	0	Xeen human male 1	xeen
+5002	0	16	2	0	x	30	-33	xeenbghm	xeen02bod	none	xeen02lho	xeen02lhu	xeen02lhu	xeen02rhb	none	xeen02lhu	xeen02rhd	xeen02rhu	xeen02-	0	0	5102	0	Xeen human male 2	xeen
+5003	0	16	4	0	x	30	-33	xeenbghm	xeen03bod	none	xeen03lho	xeen03lhu	xeen03lhu	xeen03rhb	none	xeen03lhu	xeen03rhd	xeen03rhu	xeen03-	0	0	5103	0	Xeen human male 3	xeen
+5004	0	16	6	0	x	30	-33	xeenbghm	xeen04bod	none	xeen04lho	xeen04lhu	xeen04lhu	xeen04rhb	none	xeen04lhu	xeen04rhd	xeen04rhu	xeen04-	0	0	5104	0	Xeen human male 4	xeen
+5005	1	4	1	1	x	60	-47	xeenbghf	xeen05bod	none	xeen05lhd	xeen05lhu	xeen05lho	xeen05rhb	none	xeen05lhu	xeen05rhd	xeen05rhu	xeen05-	0	0	5105	0	Xeen human female 1	xeen
+5006	1	4	3	1	x	60	-47	xeenbghf	xeen06bod	none	xeen06lhd	xeen06lhu	xeen06lho	xeen06rhb	none	xeen06lhu	xeen06rhd	xeen06rhu	xeen06-	0	0	5106	0	Xeen human female 2	xeen
+5007	1	4	5	1	x	60	-47	xeenbghf	xeen07bod	none	xeen07lhd	xeen07lhu	xeen07lho	xeen07rhb	none	xeen07lhu	xeen07rhd	xeen07rhu	xeen07-	0	0	5107	0	Xeen human female 3	xeen
+5008	1	4	7	1	x	60	-47	xeenbghf	xeen08bod	none	xeen08lhd	xeen08lhu	xeen08lho	xeen08rhb	none	xeen08lhu	xeen08rhd	xeen08rhu	xeen08-	0	0	5108	0	Xeen human female 4	xeen
+5009	0	0	32	0	x	30	-33	xeenbgem	xeen09bod	none	xeen09lho	xeen09lhu	xeen09lhu	xeen09rhb	none	xeen09lhu	xeen09rhd	xeen09rhu	xeen09-	0	0	5109	7	Xeen elf male 1	xeen
+5010	0	0	34	0	x	30	-33	xeenbgem	xeen10bod	none	xeen10lho	xeen10lhu	xeen10lhu	xeen10rhb	none	xeen10lhu	xeen10rhd	xeen10rhu	xeen10-	0	0	5110	7	Xeen elf male 2	xeen
+5011	1	0	33	1	x	60	-47	xeenbgef	xeen11bod	none	xeen11lhd	xeen11lhu	xeen11lho	xeen11rhb	none	xeen11lhu	xeen11rhd	xeen11rhu	xeen11-	0	0	5111	7	Xeen elf female 1	xeen
+5012	1	0	31	1	x	60	-47	xeenbgef	xeen12bod	none	xeen12lhd	xeen12lhu	xeen12lho	xeen12rhb	none	xeen12lhu	xeen12rhd	xeen12rhu	xeen12-	0	0	5112	7	Xeen elf female 2	xeen
+5013	4	16	61	0	x	43	-43	xeenbgd1	xeen13bod	none	xeen13lhd	xeen13lhu	xeen13lho	xeen13rhb	none	xeen13lhu	xeen13rhd	xeen13rhu	xeen13-	0	0	5113	9	Xeen dwarf male 1	xeen
+5014	4	16	62	0	x	43	-43	xeenbgd1	xeen14bod	none	xeen14lhd	xeen14lhu	xeen14lho	xeen14rhb	none	xeen14lhu	xeen14rhd	xeen14rhu	xeen14-	0	0	5114	9	Xeen dwarf male 2	xeen
+5015	4	16	61	0	x	43	-43	xeenbgd2	xeen15bod	none	xeen15lhd	xeen15lhu	xeen15lho	xeen15rhb	none	xeen15lhu	xeen15rhd	xeen15rhu	xeen15-	0	0	5115	9	Xeen dwarf male 3	xeen
+5016	4	16	62	0	x	43	-43	xeenbgd2	xeen16bod	none	xeen16lhd	xeen16lhu	xeen16lho	xeen16rhb	none	xeen16lhu	xeen16rhd	xeen16rhu	xeen16-	0	0	5116	9	Xeen dwarf male 4	xeen
+5017	4	16	63	1	x	43	-43	xeenbgd1	xeen17bod	none	xeen17lhd	xeen17lhu	xeen17lho	xeen17rhb	none	xeen17lhu	xeen17rhd	xeen17rhu	xeen17-	0	0	5117	9	Xeen dwarf female 1	xeen
+5018	4	16	64	1	x	43	-43	xeenbgd1	xeen18bod	none	xeen18lhd	xeen18lhu	xeen18lho	xeen18rhb	none	xeen18lhu	xeen18rhd	xeen18rhu	xeen18-	0	0	5118	9	Xeen dwarf female 2	xeen
+5019	4	16	63	1	x	43	-43	xeenbgd2	xeen19bod	none	xeen19lhd	xeen19lhu	xeen19lho	xeen19rhb	none	xeen19lhu	xeen19rhd	xeen19rhu	xeen19-	0	0	5119	9	Xeen dwarf female 3	xeen
+5020	4	16	64	1	x	43	-43	xeenbgd2	xeen20bod	none	xeen20lhd	xeen20lhu	xeen20lho	xeen20rhb	none	xeen20lhu	xeen20rhd	xeen20rhu	xeen20-	0	0	5120	9	Xeen dwarf female 4	xeen
+5021	0	30	55	0	x	30	-33	xeenbgom	xeen21bod	none	xeen21lho	xeen21lhu	xeen21lhu	xeen21rhb	none	xeen21lhu	xeen21rhd	xeen21rhu	xeen21-	0	0	5121	8	Xeen half-orc male 1	xeen
+5022	0	30	57	0	x	30	-33	xeenbgom	xeen22bod	none	xeen22lho	xeen22lhu	xeen22lhu	xeen22rhb	none	xeen22lhu	xeen22rhd	xeen22rhu	xeen22-	0	0	5122	8	Xeen half-orc male 2	xeen
+5023	1	34	56	1	x	60	-47	xeenbgof	xeen23bod	none	xeen23lhd	xeen23lhu	xeen23lho	xeen23rhb	none	xeen23lhu	xeen23rhd	xeen23rhu	xeen23-	0	0	5123	8	Xeen half-orc female 1	xeen
+5024	1	34	58	1	x	60	-47	xeenbgof	xeen24bod	none	xeen24lhd	xeen24lhu	xeen24lho	xeen24rhb	none	xeen24lhu	xeen24rhd	xeen24rhu	xeen24-	0	0	5124	8	Xeen half-orc female 2	xeen

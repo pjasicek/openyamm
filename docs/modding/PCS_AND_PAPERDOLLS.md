@@ -147,8 +147,8 @@ that brings her into the party once the cult's pact is broken.
    body you reuse (its `doll_type`, `body_x`, `body_y`, `background`, `body` and hand layers, `voice`, `sex`, `race`)
    and give it your `face_prefix` (`bloodmoon_isle_hunter`). Every layer must be a layer some game row draws, or an
    icon of the mod's own (`<mod>_...`); a game row's prefix (`7pc07-`) is accepted too. `available_at_start: x`
-   offers it at party creation (with `world` naming the world whose list shows it); the default `-` keeps it for
-   recruits only. Every field, its range and its meaning: `characterDataModTable` in
+   offers it at party creation, in the portrait picker's Custom list, or in a world's list when `world` names one
+   (`mm6`, `mm7`, `mm8`); the default `-` keeps it for recruits only. Every field, its range and its meaning: `characterDataModTable` in
    `game/content/ContentModTableCatalog.cpp`.
 4. **The adventurer** (`tables/roster.yml`, `{table: roster, append: ...}`): `name`, `class` (the game's class name:
    Ranger, Archer, Cleric, ...), `picture` = the portrait's number − 1 (7001 → 7000), `level`, stats, skills as
@@ -173,7 +173,8 @@ still needs engine support.
 ## Install and check in the game (development checkout)
 
 - Frames and layers into `assets_dev/engine/icons_x2/` (lower-case names, mode 0644), a `character_data.txt` row
-  copied from the donor's with your layers, prefix, voice, race and `World`, then the face atlas:
+  copied from the donor's with your layers, prefix, voice and race, and an empty `World` (the picker's Custom list;
+  a world id there is for that world's own or MMMerge's portraits), then the face atlas:
   `python3 tools/cook_ui_textures.py`, then `python3 tools/cook_ui_textures.py --verify` (0 problems).
 - A tour of the character screen with the `doll` console command
   (`doll <member> portrait <character id> | equip <slot> <item id> | clear | show`; slots `mainhand`, `offhand`,
