@@ -39,7 +39,7 @@ from .rooms import (Glass, NearestRoom, archway_portals, assign_faces, build_vox
                     draw_plan, floor_mismatches, glass_backed, glass_portals, label_rooms, portal_corners,
                     portal_side_faces, portal_sides, restore_continuations, shared_rooms, split_straddling_portals,
                     uncovered_barriers)
-from .seen_dropped import restore_seen
+from .seen_dropped import restore_seen, rooms_that_see
 from .rotation import ladder_records, rectangle_portals
 from .source import ROOT, SCALE, FloorsBelow, Project, Source, classify_models, facing_degrees, floor_below
 
@@ -206,6 +206,8 @@ class Build:
         # dropped faces that labelled air sees through a gap smaller than a voxel (seen_dropped.py)
         self.polygons += restore_seen(self.polygons, self.dropped_polygons, self.grid, self.labels, self.stats,
                                       self.log, self.project.work)
+        # kept faces filed under a room that cannot see them (the voxel nearest to them lies behind their wall)
+        rooms_that_see(self.polygons, self.grid, self.labels, self.stats, self.log, self.project.work)
         if settings.get("shared_rooms", True):
             # faces in a wall's thickness that two rooms see draw in both (rooms.shared_rooms, 2026-11-07); map:
             # {shared_rooms: false} turns it off; dropped walls going on in a kept wall's plane come back first
@@ -384,6 +386,15 @@ class Build:
         by_room = defaultdict(list)
         for polygon in self.polygons:
             by_room[polygon.label].append(polygon)
+        # a room whose every plain face another room sees too keeps one of its own (a room is its ROOM_ node: without
+        # one its portals are dropped); that one is drawn again for the rooms that see it
+        for polygons in by_room.values():
+            candidates = [p for p in polygons if p.role == "static" and not p.notes.get("cog")
+                          and not self.glass.opaque(p)]
+            if candidates and all("back_label" in p.notes for p in candidates):
+                notes = min(candidates, key=lambda p: p.area).notes
+                notes["more_rooms"] = sorted({notes.pop("back_label"), *notes.get("more_rooms", ())})
+                self.stats["rooms_kept_a_plain_face"] += 1
         # a second room (rooms.shared_rooms) only for faces whose rooms both keep plain faces (ROOM_ nodes)
         plain = {label for label, polygons in by_room.items()
                  if any(p.role == "static" and not p.notes.get("cog") and "back_label" not in p.notes
@@ -391,6 +402,10 @@ class Build:
         for label in sorted(by_room):
             rid = room_id(label)
             for polygon in by_room[label]:
+                # drawn again for each further room that sees it (visibility.show_in): the same face, untouchable, with
+                # that room behind. A cog's copy carries the cog, so it goes with the face
+                again = [room for room in polygon.notes.get("more_rooms", ()) if room in plain and label in plain]
+                opaque_copy = polygon.role == "static" and self.glass.opaque(polygon)
                 if polygon.role == "glass" and polygon.notes.get("cog"):
                     # A breakable pane (destructibles.py: a DestructableBrush window): glass faces of its own, whose
                     # cog the scene's face overrides set
@@ -427,7 +442,20 @@ class Build:
                 else:
                     node = {"static": "ROOM_", "invisible": "TRIGGER_invisible_", "nonsolid": "TRIGGER_nonsolid_",
                             "barrier": "TRIGGER_barrier_"}[polygon.role] + rid[5:]
+                    if polygon.role == "nonsolid" and polygon.notes.get("back_label") in plain and label in plain:
+                        again = [polygon.notes["back_label"], *again]
                 package.add_polygon(node, polygon, self.stats)
+                for room in again:
+                    cog = polygon.notes.get("cog")
+                    kind = f"cog{cog}a" if cog else "opaque_again" if opaque_copy else "again"
+                    copy = f"TRIGGER_{kind}_{room_id(room)[5:]}_{rid[5:]}"
+                    package.add_polygon(copy, polygon, self.stats)
+                    self.stats["faces_drawn_again"] += 1
+                    if copy not in package.room_nodes[rid]:
+                        package.room_nodes[rid].append(copy)
+                        package.metadata["surfaces"].append(dict(
+                            {"id": copy[8:], "source_node": copy, "flags": [] if cog else ["untouchable"],
+                             "back_room": room_id(room)}, **({"cog_number": int(cog)} if cog else {})))
                 if node.startswith("STATIC_") and node not in package.room_nodes[rid]:
                     package.room_nodes[rid].append(node)
                 if node.startswith("TRIGGER_cog") and node not in package.room_nodes[rid]:
@@ -790,9 +818,11 @@ class Build:
         report = visibility.check_blv(blv_path, scene, self.project.work / "visibility",
                                       self.project.work / "air_voxels.npz")
         found["seen_without_portal"] = report["pairs"]
+        found["sealed_rooms_walked_into"] = report["sealed_floors"]
         counts = {"liquid_overlaps": len(found["liquid_overlaps"]), "needle_faces": len(found["needle_faces"]),
                   "one_sided_glass_with_air_behind": len(found["one_sided_glass"]),
-                  "seen_without_portal_rays": visibility.gate_rays(report["pairs"])}
+                  "seen_without_portal_rays": visibility.gate_rays(report["pairs"]),
+                  "sealed_rooms_walked_into": len(report["sealed_floors"])}
         self.stats.update({f"gate_{key}": value for key, value in counts.items()})
         self.stats["gate_orphan_rooms"] = len(found["orphan_rooms"])          # reported: a sealed room is no fault
         found["stats"] = dict(self.stats)              # a failed gate stops the build before build_report.json

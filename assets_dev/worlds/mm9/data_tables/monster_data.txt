@@ -245,12 +245,12 @@ Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 
 9278	Armored Magreeb	MM9 Magreeb C	33	263	14	2129	18%35d20+L4	0	N	Short	Aggress	4	192	79	0	0	Phys	8D6	0	0	Phys	6D6	0	0	0	0	0	0	15	15	50	15	15	15	30	30	30	0
 9292	Tamur Leng	MM9 292 Tamur Leng	60	720	30	6300	100%67d50+L6	1	N	Short	Suicidal	4	192	89	0	0	Phys	4D3+30	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 9293	Goose	MM9 293 Goose	90	1485	1	13500	25%L5	1	N	Med	Wimp	0	256	59	0	0	Spirit	24d6	0	0	0	0	0	0	0	0	0	70	70	70	70	70	70	70	70	70	70	0
-9294	cat	MM9 294 cat	1	4	1	17	0	1	N	Med	Wimp	0	224	0	0	0	Phys	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-9295	dog	MM9 295 dog	1	4	1	17	0	1	N	Med	Wimp	0	256	0	0	0	Phys	3	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+9294	Cat	MM9 294 cat	1	4	1	17	0	1	N	Med	Wimp	0	224	0	0	0	Phys	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+9295	Dog	MM9 295 dog	1	4	1	17	0	1	N	Med	Wimp	0	256	0	0	0	Phys	3	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 9296	RailTest	MM9 296 RailTest	1	4	900	17	0	1	N	Short	Aggress	4	256	59	0	0	Phys	2D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 9297	Brown Cow	MM9 297 Brown Cow	1	4	3	17	0	1	N	Med	Wimp	0	192	59	0	0	Phys	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-9299	mouse	MM9 299 mouse	1	4	1	17	0	1	N	Med	Wimp	0	224	0	0	0	Phys	2D3	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-9300	evil mouse	MM9 300 evil mouse	1	4	1	17	0	0	N	Short	Aggress	4	224	0	0	0	Phys	2D4	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+9299	Mouse	MM9 299 mouse	1	4	1	17	0	1	N	Med	Wimp	0	224	0	0	0	Phys	2D3	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+9300	Evil Mouse	MM9 300 evil mouse	1	4	1	17	0	0	N	Short	Aggress	4	224	0	0	0	Phys	2D4	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 9301	Ebora	MM9 301 Ebora	99	1591	99	16187	75%198d50+L6	1	N	Short	Aggress	4	576	59	0	0	Phys	6D6+66	0	0	0	0	0	24	Incinerate,G,8	40	Dragon Breath,G,6	Imm	30	0	30	30	30	30	60	30	60	0
 9302	Concubine	MM9 302 Concubine	60	684	18	6300	52%67d50+L5	1	N	Short	Aggress	4	576	59	0	0	Phys	6D6+66	0	0	0	0	0	20	Sparks,E,3	40	Lightning Bolt,N,2	Imm	30	0	30	30	30	30	60	30	60	0
 9303	Phantom Fighter	MM9 303 Phantom Fighter	20	120	18	900	22%17d20+L3	1	N	Med	Aggress	4	192	89	0	0	Phys	3D3+6	0	0	Phys	3D3+6	0	0	0	0	0	5	5	5	5	Imm	0	30	10	10	10	0

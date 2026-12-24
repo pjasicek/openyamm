@@ -740,7 +740,6 @@
     "TRIGGER_shared_r31_r24",
     "TRIGGER_shared_r22_r24",
     "TRIGGER_nonsolid_r24",
-    "TRIGGER_shared_r27_r24",
     "TRIGGER_invisible_r24",
     "TRIGGER_barrier_r24",
     "MECH_Door34",
@@ -814,14 +813,6 @@
    "min_ambient_light_level": 20
   },
   {
-   "id": "room_r27",
-   "source_nodes": [
-    "ROOM_r27",
-    "TRIGGER_shared_r24_r27"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
    "id": "room_r28",
    "source_nodes": [
     "ROOM_r28",
@@ -847,7 +838,9 @@
    "source_nodes": [
     "ROOM_r29",
     "TRIGGER_shared_r24_r29",
+    "TRIGGER_again_r31_r29",
     "TRIGGER_shared_r30_r29",
+    "TRIGGER_shared_r31_r29",
     "MECH_CeilingCrush3",
     "MECH_CeilingCrushPlate3",
     "LIGHT_Torch8",
@@ -901,6 +894,7 @@
    "source_nodes": [
     "ROOM_r33",
     "TRIGGER_shared_r30_r33",
+    "TRIGGER_shared_r34_r33",
     "MECH_Door1",
     "LIGHT_Light22",
     "LIGHT_Light23",
@@ -1074,7 +1068,7 @@
    "source_nodes": [
     "ROOM_r43",
     "TRIGGER_nonsolid_r43",
-    "TRIGGER_shared_r48_r43",
+    "TRIGGER_shared_r50_r43",
     "TRIGGER_invisible_r43",
     "TRIGGER_barrier_r43",
     "LIGHT_Torch63",
@@ -1158,40 +1152,15 @@
    "source_nodes": [
     "ROOM_r48",
     "TRIGGER_shared_r42_r48",
-    "TRIGGER_shared_r54_r48",
-    "TRIGGER_nonsolid_r48",
-    "TRIGGER_shared_r56_r48",
-    "TRIGGER_shared_r53_r48",
-    "TRIGGER_shared_r43_r48",
+    "TRIGGER_shared_r50_r48",
     "TRIGGER_invisible_r48",
     "TRIGGER_barrier_r48",
-    "MECH_Door35",
-    "LIGHT_Torch67",
-    "LIGHT_Torch68",
-    "LIGHT_Torch69",
-    "LIGHT_Torch70",
-    "LIGHT_Torch71",
-    "LIGHT_Torch72",
-    "LIGHT_Light35",
-    "LIGHT_Light36",
-    "LIGHT_Torch90",
-    "DECOR_Brazier36",
-    "DECOR_Brazier35",
-    "DECOR_Brazier33",
-    "DECOR_Torch91",
-    "DECOR_Altar33",
-    "DECOR_Altar32",
-    "DECOR_Altar34",
-    "DECOR_Altar35",
     "DECOR_Statue0",
     "DECOR_Statue1",
     "DECOR_Statue2",
     "DECOR_Statue3",
     "DECOR_Statue10",
     "DECOR_Statue11",
-    "DECOR_Chute2",
-    "DECOR_Chute1",
-    "TRIGGER_water_BlueWater1",
     "TRIGGER_detail_r48",
     "TRIGGER_propbox_r48"
    ],
@@ -1203,8 +1172,45 @@
     "ROOM_r49",
     "TRIGGER_shared_r45_r49",
     "TRIGGER_shared_r51_r49",
+    "TRIGGER_shared_r46_r49",
     "MECH_Door18",
     "TRIGGER_detail_r49"
+   ],
+   "min_ambient_light_level": 20
+  },
+  {
+   "id": "room_r50",
+   "source_nodes": [
+    "ROOM_r50",
+    "TRIGGER_shared_r48_r50",
+    "TRIGGER_shared_r42_r50",
+    "TRIGGER_again_r48_r50",
+    "TRIGGER_nonsolid_r50",
+    "TRIGGER_shared_r43_r50",
+    "TRIGGER_shared_r54_r50",
+    "TRIGGER_invisible_r50",
+    "TRIGGER_barrier_r50",
+    "MECH_Door35",
+    "LIGHT_Torch67",
+    "LIGHT_Torch68",
+    "LIGHT_Torch69",
+    "LIGHT_Torch70",
+    "LIGHT_Torch71",
+    "LIGHT_Torch72",
+    "LIGHT_Light35",
+    "LIGHT_Light36",
+    "DECOR_Brazier36",
+    "DECOR_Brazier35",
+    "DECOR_Brazier33",
+    "DECOR_Altar33",
+    "DECOR_Altar32",
+    "DECOR_Altar34",
+    "DECOR_Altar35",
+    "DECOR_Chute2",
+    "DECOR_Chute1",
+    "TRIGGER_water_BlueWater1",
+    "TRIGGER_detail_r50",
+    "TRIGGER_propbox_r50"
    ],
    "min_ambient_light_level": 20
   },
@@ -1239,7 +1245,7 @@
    "id": "room_r53",
    "source_nodes": [
     "ROOM_r53",
-    "TRIGGER_shared_r48_r53",
+    "TRIGGER_shared_r55_r53",
     "MECH_Door8",
     "LIGHT_Torch76",
     "DECOR_Torch77"
@@ -1250,7 +1256,8 @@
    "id": "room_r54",
    "source_nodes": [
     "ROOM_r54",
-    "TRIGGER_shared_r48_r54",
+    "TRIGGER_shared_r55_r54",
+    "TRIGGER_shared_r50_r54",
     "TRIGGER_shared_r52_r54",
     "TRIGGER_invisible_r54",
     "TRIGGER_barrier_r54",
@@ -1276,10 +1283,25 @@
    "min_ambient_light_level": 20
   },
   {
+   "id": "room_r55",
+   "source_nodes": [
+    "ROOM_r55",
+    "TRIGGER_shared_r54_r55",
+    "TRIGGER_shared_r50_r55",
+    "TRIGGER_shared_r56_r55",
+    "TRIGGER_shared_r53_r55",
+    "TRIGGER_again_r50_r55",
+    "TRIGGER_barrier_r55",
+    "LIGHT_Torch90",
+    "DECOR_Torch91"
+   ],
+   "min_ambient_light_level": 20
+  },
+  {
    "id": "room_r56",
    "source_nodes": [
     "ROOM_r56",
-    "TRIGGER_shared_r48_r56",
+    "TRIGGER_shared_r55_r56",
     "TRIGGER_barrier_r56",
     "MECH_Door11",
     "MECH_Door12",
@@ -1536,6 +1558,12 @@
    "back_room": "room_r39"
   },
   {
+   "id": "Doorportal35",
+   "source_node": "PORTAL_Doorportal35",
+   "front_room": "room_r50",
+   "back_room": "room_r48"
+  },
+  {
    "id": "Doorportal34",
    "source_node": "PORTAL_Doorportal34",
    "front_room": "room_r24",
@@ -1563,13 +1591,13 @@
    "id": "Door11",
    "source_node": "PORTAL_Door11",
    "front_room": "room_r56",
-   "back_room": "room_r48"
+   "back_room": "room_r55"
   },
   {
    "id": "Door12",
    "source_node": "PORTAL_Door12",
    "front_room": "room_r56",
-   "back_room": "room_r48"
+   "back_room": "room_r55"
   },
   {
    "id": "Door19",
@@ -1617,7 +1645,7 @@
    "id": "Door8",
    "source_node": "PORTAL_Door8",
    "front_room": "room_r53",
-   "back_room": "room_r48"
+   "back_room": "room_r55"
   },
   {
    "id": "Door9",
@@ -1731,18 +1759,18 @@
    "id": "ring_south",
    "source_node": "PORTAL_ring_south",
    "front_room": "room_r43",
-   "back_room": "room_r48"
+   "back_room": "room_r50"
   },
   {
    "id": "ring_north",
    "source_node": "PORTAL_ring_north",
-   "front_room": "room_r48",
+   "front_room": "room_r50",
    "back_room": "room_r54"
   },
   {
    "id": "north_corridor",
    "source_node": "PORTAL_north_corridor",
-   "front_room": "room_r48",
+   "front_room": "room_r55",
    "back_room": "room_r54"
   },
   {
@@ -2177,12 +2205,6 @@
    ]
   },
   {
-   "id": "shared_r27_r24",
-   "source_node": "TRIGGER_shared_r27_r24",
-   "flags": [],
-   "back_room": "room_r27"
-  },
-  {
    "id": "invisible_r24",
    "source_node": "TRIGGER_invisible_r24",
    "flags": [
@@ -2247,12 +2269,6 @@
    "back_room": "room_r25"
   },
   {
-   "id": "shared_r24_r27",
-   "source_node": "TRIGGER_shared_r24_r27",
-   "flags": [],
-   "back_room": "room_r24"
-  },
-  {
    "id": "shared_r26_r28",
    "source_node": "TRIGGER_shared_r26_r28",
    "flags": [],
@@ -2277,10 +2293,24 @@
    "back_room": "room_r24"
   },
   {
+   "id": "again_r31_r29",
+   "source_node": "TRIGGER_again_r31_r29",
+   "flags": [
+    "untouchable"
+   ],
+   "back_room": "room_r31"
+  },
+  {
    "id": "shared_r30_r29",
    "source_node": "TRIGGER_shared_r30_r29",
    "flags": [],
    "back_room": "room_r30"
+  },
+  {
+   "id": "shared_r31_r29",
+   "source_node": "TRIGGER_shared_r31_r29",
+   "flags": [],
+   "back_room": "room_r31"
   },
   {
    "id": "shared_r28_r30",
@@ -2344,6 +2374,12 @@
    "source_node": "TRIGGER_shared_r30_r33",
    "flags": [],
    "back_room": "room_r30"
+  },
+  {
+   "id": "shared_r34_r33",
+   "source_node": "TRIGGER_shared_r34_r33",
+   "flags": [],
+   "back_room": "room_r34"
   },
   {
    "id": "shared_r39_r34",
@@ -2498,10 +2534,10 @@
    ]
   },
   {
-   "id": "shared_r48_r43",
-   "source_node": "TRIGGER_shared_r48_r43",
+   "id": "shared_r50_r43",
+   "source_node": "TRIGGER_shared_r50_r43",
    "flags": [],
-   "back_room": "room_r48"
+   "back_room": "room_r50"
   },
   {
    "id": "invisible_r43",
@@ -2593,35 +2629,10 @@
    "back_room": "room_r42"
   },
   {
-   "id": "shared_r54_r48",
-   "source_node": "TRIGGER_shared_r54_r48",
+   "id": "shared_r50_r48",
+   "source_node": "TRIGGER_shared_r50_r48",
    "flags": [],
-   "back_room": "room_r54"
-  },
-  {
-   "id": "nonsolid_r48",
-   "source_node": "TRIGGER_nonsolid_r48",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
-   "id": "shared_r56_r48",
-   "source_node": "TRIGGER_shared_r56_r48",
-   "flags": [],
-   "back_room": "room_r56"
-  },
-  {
-   "id": "shared_r53_r48",
-   "source_node": "TRIGGER_shared_r53_r48",
-   "flags": [],
-   "back_room": "room_r53"
-  },
-  {
-   "id": "shared_r43_r48",
-   "source_node": "TRIGGER_shared_r43_r48",
-   "flags": [],
-   "back_room": "room_r43"
+   "back_room": "room_r50"
   },
   {
    "id": "invisible_r48",
@@ -2651,6 +2662,66 @@
    "back_room": "room_r51"
   },
   {
+   "id": "shared_r46_r49",
+   "source_node": "TRIGGER_shared_r46_r49",
+   "flags": [],
+   "back_room": "room_r46"
+  },
+  {
+   "id": "shared_r48_r50",
+   "source_node": "TRIGGER_shared_r48_r50",
+   "flags": [],
+   "back_room": "room_r48"
+  },
+  {
+   "id": "shared_r42_r50",
+   "source_node": "TRIGGER_shared_r42_r50",
+   "flags": [],
+   "back_room": "room_r42"
+  },
+  {
+   "id": "again_r48_r50",
+   "source_node": "TRIGGER_again_r48_r50",
+   "flags": [
+    "untouchable"
+   ],
+   "back_room": "room_r48"
+  },
+  {
+   "id": "nonsolid_r50",
+   "source_node": "TRIGGER_nonsolid_r50",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
+   "id": "shared_r43_r50",
+   "source_node": "TRIGGER_shared_r43_r50",
+   "flags": [],
+   "back_room": "room_r43"
+  },
+  {
+   "id": "shared_r54_r50",
+   "source_node": "TRIGGER_shared_r54_r50",
+   "flags": [],
+   "back_room": "room_r54"
+  },
+  {
+   "id": "invisible_r50",
+   "source_node": "TRIGGER_invisible_r50",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "barrier_r50",
+   "source_node": "TRIGGER_barrier_r50",
+   "flags": [
+    "invisible",
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r58_r51",
    "source_node": "TRIGGER_shared_r58_r51",
    "flags": [],
@@ -2669,16 +2740,22 @@
    "back_room": "room_r54"
   },
   {
-   "id": "shared_r48_r53",
-   "source_node": "TRIGGER_shared_r48_r53",
+   "id": "shared_r55_r53",
+   "source_node": "TRIGGER_shared_r55_r53",
    "flags": [],
-   "back_room": "room_r48"
+   "back_room": "room_r55"
   },
   {
-   "id": "shared_r48_r54",
-   "source_node": "TRIGGER_shared_r48_r54",
+   "id": "shared_r55_r54",
+   "source_node": "TRIGGER_shared_r55_r54",
    "flags": [],
-   "back_room": "room_r48"
+   "back_room": "room_r55"
+  },
+  {
+   "id": "shared_r50_r54",
+   "source_node": "TRIGGER_shared_r50_r54",
+   "flags": [],
+   "back_room": "room_r50"
   },
   {
    "id": "shared_r52_r54",
@@ -2702,10 +2779,50 @@
    ]
   },
   {
-   "id": "shared_r48_r56",
-   "source_node": "TRIGGER_shared_r48_r56",
+   "id": "shared_r54_r55",
+   "source_node": "TRIGGER_shared_r54_r55",
    "flags": [],
-   "back_room": "room_r48"
+   "back_room": "room_r54"
+  },
+  {
+   "id": "shared_r50_r55",
+   "source_node": "TRIGGER_shared_r50_r55",
+   "flags": [],
+   "back_room": "room_r50"
+  },
+  {
+   "id": "shared_r56_r55",
+   "source_node": "TRIGGER_shared_r56_r55",
+   "flags": [],
+   "back_room": "room_r56"
+  },
+  {
+   "id": "shared_r53_r55",
+   "source_node": "TRIGGER_shared_r53_r55",
+   "flags": [],
+   "back_room": "room_r53"
+  },
+  {
+   "id": "again_r50_r55",
+   "source_node": "TRIGGER_again_r50_r55",
+   "flags": [
+    "untouchable"
+   ],
+   "back_room": "room_r50"
+  },
+  {
+   "id": "barrier_r55",
+   "source_node": "TRIGGER_barrier_r55",
+   "flags": [
+    "invisible",
+    "untouchable"
+   ]
+  },
+  {
+   "id": "shared_r55_r56",
+   "source_node": "TRIGGER_shared_r55_r56",
+   "flags": [],
+   "back_room": "room_r55"
   },
   {
    "id": "barrier_r56",
@@ -3644,6 +3761,13 @@
    ]
   },
   {
+   "id": "TRIGGER_detail_r50",
+   "source_node": "TRIGGER_detail_r50",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
    "id": "TRIGGER_detail_r51",
    "source_node": "TRIGGER_detail_r51",
    "flags": [
@@ -4041,6 +4165,13 @@
    ]
   },
   {
+   "id": "propbox_r50",
+   "source_node": "TRIGGER_propbox_r50",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
    "id": "propbox_r54",
    "source_node": "TRIGGER_propbox_r54",
    "flags": [
@@ -4295,7 +4426,7 @@
     "close_speed": 128
    },
    "extra_rooms": [
-    "room_r48"
+    "room_r55"
    ]
   },
   {
@@ -4318,7 +4449,7 @@
     "close_speed": 128
    },
    "extra_rooms": [
-    "room_r48"
+    "room_r55"
    ]
   },
   {
@@ -4868,7 +4999,10 @@
     "move_length": 307,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r48"
+   ]
   },
   {
    "id": "Door4",
@@ -4959,7 +5093,7 @@
     "close_speed": 128
    },
    "extra_rooms": [
-    "room_r48"
+    "room_r55"
    ]
   },
   {

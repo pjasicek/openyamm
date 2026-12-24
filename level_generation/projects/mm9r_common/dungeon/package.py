@@ -323,7 +323,8 @@ class SourcePackage:
 
     def repair_t_junctions(self, stats: Counter) -> None:
         """T-junction repair (`repair_t_junctions`) over the drawn static faces: the rooms' and the glass nodes'."""
-        drawn = [name for name in self.nodes if name.startswith(("ROOM_", "STATIC_", "TRIGGER_shared_", "TRIGGER_opaque_"))]
+        drawn = [name for name in self.nodes if name.startswith(("ROOM_", "STATIC_", "TRIGGER_shared_", "TRIGGER_opaque_",
+                                                                  "TRIGGER_again_"))]
         faces = [face for name in drawn for face in self.nodes[name]]
         replacements = iter(repair_t_junctions(faces, stats))
         for name in drawn:

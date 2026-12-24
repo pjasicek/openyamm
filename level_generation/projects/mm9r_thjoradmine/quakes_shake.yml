@@ -41,7 +41,7 @@ steps:
 - execute_event: {id: 110}
 - advance_runtime: {seconds: 10}
 - assert: {state_dump_named_map_var: {name: Cart, value: 2}}
-- note: {text: "the falling torch (108): the barrel chain, DB_Barrel7 breaks ABMineBoards2"}
+- note: {text: "the falling torch (108): the barrel chain (6.2 s), DB_Barrel7 breaks ABMineBoards2; 10 = all nine broken"}
 - execute_event: {id: 108}
-- advance_runtime: {seconds: 5}
-- assert: {state_dump_named_map_var: {name: Torch0, value: 8}}
+- advance_runtime: {seconds: 8}
+- assert: {state_dump_named_map_var: {name: Torch0, value: 10}}

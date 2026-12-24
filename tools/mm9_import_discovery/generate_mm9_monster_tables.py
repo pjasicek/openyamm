@@ -228,6 +228,12 @@ def replacement_ids(path: Path) -> dict[int, int]:
         }
 
 
+def shown_name(name: str) -> str:
+    """The name the game shows: MM9's few all-lower-case animals ("cat", "dog", "evil mouse") get capitals like every
+    other monster. Internal and picture names keep MM9's spelling."""
+    return name.title() if name.islower() else name
+
+
 def internal_name(source_number: int, display_name: str) -> str:
     return f"MM9 {source_number} {display_name}"
 
@@ -598,7 +604,7 @@ def build_data_row(
     spirit_resistance = resistance(source_value(row, "spirit_resistance"))
 
     return [
-        str(MM9_MONSTER_ID_BASE + source_number), display_name, picture,
+        str(MM9_MONSTER_ID_BASE + source_number), shown_name(display_name), picture,
         source_value(row, "level"), source_value(row, "hp"), source_value(row, "ac"),
         source_value(row, "experience"), treasure_definition(row, source_number), base_data[8],
         fly_cell(row, source_number),

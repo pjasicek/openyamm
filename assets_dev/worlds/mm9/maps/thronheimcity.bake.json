@@ -2,13 +2,13 @@
   "base": {
     "bake": "output/mm9_rework/bakes/thronheimcity",
     "carried_over": false,
-    "geometry_hash": "57c3f3c2b388a2d1",
-    "lighting_sha256": "d76061bc04c3bcf7c80e7f690db19fa62926e98113b022303d20eff881db4b2a",
+    "geometry_hash": "73968e49886a95e3",
+    "lighting_sha256": "0612a7a7b5a7fbd1eb3cbace1ed3a476593c8ac3a2a95a2302a779d1595b3f79",
     "recipe": {
       "backend": "5.3.1",
       "extra_lights": [],
       "geometry_helper_sha256": "ad6d96bcb290762a5a57b52f62f7b0fbab466e51cf32bad2c327db1a8f1aca81",
-      "producer_sha256": "c688e8a8ed37da008286c1e63913205978f0a9cbd4e73945f21a682c284c1537",
+      "producer_sha256": "2de2a8b8ec24ed0ffd916f372c9f402f89e4d6eaee7e71ccc6459cb0b898b836",
       "profile": {
         "ambient_colour": [
           1.0,
@@ -56,5 +56,5 @@
     "plane_tolerance_lt": 1.5
   },
   "producer": "mm9r_common/lightmap_transfer.py",
-  "producer_sha256": "3f0c54691d790535af43af9e05062752dee7a926c9dc2b11e0f3723ec0d617a8"
+  "producer_sha256": "e4bcc403ce600cfed0bd4a9ee93fbcf25847823e1c231e106b8ebcf95b18ee40"
 }

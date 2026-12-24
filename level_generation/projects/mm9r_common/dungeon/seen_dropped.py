@@ -33,6 +33,7 @@ ELEVATIONS = (4.0, 20.0, 45.0)  # degrees over the face, AZIMUTHS rays each, and
 AZIMUTHS = 12
 ACROSS = (-8.0, 0.0, 8.0)       # degrees from straight out over a point's edge, at each elevation (a narrow recess)
 SAME_PLANE_LT = 0.3             # a kept face this close behind or before the point, facing the same way, draws it
+RELABEL_POINTS = 12             # per kept face (rooms_that_see)
 MIN_RAYS = 2                    # rays into one room's air that restore a face
 
 
@@ -124,40 +125,35 @@ def _distances(tris: np.ndarray, starts: np.ndarray, directions: np.ndarray, wor
     return distances
 
 
-def restore_seen(polygons: list[Polygon], dropped: list[Polygon], grid, labels: np.ndarray, stats, log: dict,
-                 work: Path, distances=_distances) -> list[Polygon]:
-    """The dropped static faces labelled air sees (module note), labelled; they leave `dropped` and log['dropped']."""
-    kept = [p for p in polygons if p.label > 0 and p.role in ("static", "glass")]
-    candidates = [p for p in dropped if p.role == "static" and not p.notes.get("cog") and p.area >= 1.0]
-    if not kept or not candidates:
-        return []
-    normals = np.array([p.normal for p in kept])
+def _rooms_seen(candidates: list[Polygon], kept: list, tris: np.ndarray, grid, labels: np.ndarray, work: Path,
+                distances, most: int = MAX_POINTS) -> dict[int, Counter]:
+    """Per candidate (its index) the rooms whose air its points see, with the rays into each: the first labelled air
+    along each ray's free part, looked up every half voxel. Points a `kept` face already draws are left out."""
+    normals = np.array([p.normal for p in kept]).reshape(-1, 3)
     planes = np.array([float(n @ p.points[0]) for n, p in zip(normals, kept)])
-    lows = np.array([p.points.min(0) for p in kept])
-    highs = np.array([p.points.max(0) for p in kept])
+    lows = np.array([p.points.min(0) for p in kept]).reshape(-1, 3)
+    highs = np.array([p.points.max(0) for p in kept]).reshape(-1, 3)
     starts, directions, owner = [], [], []
     for index, polygon in enumerate(candidates):
         normal = polygon.normal
         points, outward = sample_points(polygon.points, normal)
+        if len(points) and kept:
+            free_points = ~_drawn(points, normal, kept, normals, planes, lows, highs)
+            points, outward = points[free_points], outward[free_points]
         if not len(points):
             continue
-        free_points = ~_drawn(points, normal, kept, normals, planes, lows, highs)
-        points, outward = points[free_points], outward[free_points]
-        if not len(points):
-            continue
+        if len(points) > most:
+            chosen = np.linspace(0, len(points) - 1, most).astype(int)
+            points, outward = points[chosen], outward[chosen]
         over = np.broadcast_to(directions_over(normal), (len(points), 1 + len(ELEVATIONS) * AZIMUTHS, 3))
         out = np.concatenate([over, directions_across(normal, outward)], axis=1)
         starts.append(np.repeat(points + normal * LIFT_LT, out.shape[1], axis=0))
         directions.append(out.reshape(-1, 3))
         owner.append(np.full(len(points) * out.shape[1], index))
     if not starts:
-        return []
+        return {}
     starts, directions, owner = np.concatenate(starts), np.concatenate(directions), np.concatenate(owner)
-    # MM9's sky markers are not drawn, so they hide nothing: the far side of Thjorgard City's gate stands 1 LT behind one
-    tris = np.array([(p.points[0], p.points[k], p.points[k + 1]) for p in kept + dropped
-                     if "skymarker" not in p.texture.lower() for k in range(1, len(p.points) - 1)])
     free = distances(tris, starts, directions, work)
-    # the first labelled air along each ray's free part, looked up every half voxel
     room = np.zeros(len(starts), int)
     for step in np.arange(0.5, REACH_LT / grid.size + 0.5, 0.5) * grid.size:
         open_rays = np.flatnonzero((room == 0) & (free >= step))
@@ -167,9 +163,29 @@ def restore_seen(polygons: list[Polygon], dropped: list[Polygon], grid, labels: 
         valid = ((cells >= 0) & (cells < np.array(labels.shape))).all(1)
         cells, open_rays = cells[valid], open_rays[valid]
         room[open_rays] = np.maximum(labels[cells[:, 0], cells[:, 1], cells[:, 2]], 0)
+    votes: dict[int, Counter] = {}
+    for index, seen in zip(owner[room > 0].tolist(), room[room > 0].tolist()):
+        votes.setdefault(index, Counter())[seen] += 1
+    return votes
+
+
+def _hiding_tris(polygons: list[Polygon]) -> np.ndarray:
+    # MM9's sky markers are not drawn, so they hide nothing: the far side of Thjorgard City's gate stands 1 LT
+    # behind one
+    return np.array([(p.points[0], p.points[k], p.points[k + 1]) for p in polygons
+                     if "skymarker" not in p.texture.lower() for k in range(1, len(p.points) - 1)])
+
+
+def restore_seen(polygons: list[Polygon], dropped: list[Polygon], grid, labels: np.ndarray, stats, log: dict,
+                 work: Path, distances=_distances) -> list[Polygon]:
+    """The dropped static faces labelled air sees (module note), labelled; they leave `dropped` and log['dropped']."""
+    kept = [p for p in polygons if p.label > 0 and p.role in ("static", "glass")]
+    candidates = [p for p in dropped if p.role == "static" and not p.notes.get("cog") and p.area >= 1.0]
+    if not kept or not candidates:
+        return []
     restored = []
-    for index in np.unique(owner[room > 0]):
-        votes = Counter(room[(owner == index) & (room > 0)].tolist())
+    seen = _rooms_seen(candidates, kept, _hiding_tris(kept + dropped), grid, labels, work, distances)
+    for index, votes in sorted(seen.items()):
         label, rays = votes.most_common(1)[0]
         if rays < MIN_RAYS:
             continue
@@ -187,3 +203,43 @@ def restore_seen(polygons: list[Polygon], dropped: list[Polygon], grid, labels: 
         stats["faces_without_air_dropped"] -= len(restored)
         stats["dropped_faces_seen_restored"] = len(restored)
     return restored
+
+
+def rooms_that_see(polygons: list[Polygon], grid, labels: np.ndarray, stats, log: dict, work: Path,
+                   distances=_distances) -> int:
+    """Kept faces filed under a room that cannot see them (pin 008 of 2026-12-22, Boot Camp): the pipe of a stove in a
+    wall niche, 13 LT from the wall's back, took the nearest voxel of air, the street's behind the wall, and was drawn
+    only while the street was. A static face near the air of two rooms is asked what it sees, as the dropped faces are;
+    when its own room is not among them and another is (MIN_RAYS), it moves there. Returns how many moved."""
+    shape = np.array(labels.shape)
+    margin = int(np.ceil(REACH_LT / grid.size))
+    candidates = []
+    for polygon in polygons:
+        if polygon.role != "static" or polygon.label <= 0 or polygon.notes.get("cog") or polygon.area < 1.0:
+            continue
+        low = np.clip(grid.index(polygon.points.min(0)[None])[0] - margin, 0, shape - 1)
+        high = np.clip(grid.index(polygon.points.max(0)[None])[0] + margin, 0, shape - 1)
+        if np.prod(high - low + 1) > 32768:             # a wall or floor of a whole street: its votes are many
+            continue
+        near = labels[low[0]:high[0] + 1, low[1]:high[1] + 1, low[2]:high[2] + 1]
+        if ((near > 0) & (near != polygon.label)).any():
+            candidates.append(polygon)
+    if not candidates:
+        return 0
+    hiding = [p for p in polygons if p.label > 0 and p.role in ("static", "glass")]
+    moved = []
+    for index, votes in sorted(_rooms_seen(candidates, [], _hiding_tris(hiding), grid, labels, work, distances,
+                                           most=RELABEL_POINTS).items()):
+        polygon = candidates[index]
+        label, rays = votes.most_common(1)[0]
+        if polygon.label in votes or rays < MIN_RAYS:
+            continue
+        moved.append({"texture": polygon.texture.split("\\")[-1], "centre_lt": polygon.points.mean(0).round(1).tolist(),
+                      "normal_lt": polygon.normal.round(2).tolist(), "area_lt": round(polygon.area),
+                      "from": int(polygon.label), "to": int(label)})
+        polygon.label = int(label)
+        polygon.notes["votes"] = dict(votes)
+    stats["faces_asked_what_they_see"] = len(candidates)
+    stats["faces_moved_to_the_room_that_sees_them"] = len(moved)
+    log["moved_to_seeing_room"] = moved
+    return len(moved)

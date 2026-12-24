@@ -111,3 +111,6 @@ ladders:
 # `translucent_faces`, those faces' liquid texture overrides and lqw123o40 leaving a footstep list).
 spr_surfaces: {}
 liquids: {not_water: [WorldObject85, WorldObject87]}   # the orbs: translucent sprites, not water
+# The church's second pane 16 units behind the first: MM9 mirrors its picture, which shows as a double window
+mapping_fixes:
+  - {texture: stainedglass2, at: [2616, -7399, 2294], fix: flip_u, reason: "the church window's two panes mirror each other (pin 007, 2026-12-22)"}

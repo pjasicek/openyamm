@@ -58,6 +58,11 @@ class Mm9MonsterTableGenerationTests(unittest.TestCase):
         row = generator.build_data_row(300, animal, ["0"] * 39)
         self.assertEqual(row[10:13], ["Short", "Aggress", "4"])
 
+    def test_lower_case_animals_are_shown_with_capitals(self) -> None:
+        self.assertEqual("Dog", generator.shown_name("dog"))
+        self.assertEqual("Evil Mouse", generator.shown_name("evil mouse"))
+        self.assertEqual("Thorkatla the Indiscreet", generator.shown_name("Thorkatla the Indiscreet"))
+
     def test_move_zero_moves_and_only_zero_velocities_are_stationary(self) -> None:
         # MM9 never reads Move: a Magreeb (Move 0, 50/150) walks; a Lobber (Move 4, no velocity) never moves.
         magreeb = source_row(move="0", walk_velocity="50", run_velocity="150", script="Magreeb.scr")

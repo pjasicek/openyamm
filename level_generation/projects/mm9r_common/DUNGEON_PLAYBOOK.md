@@ -1381,9 +1381,8 @@ Evidence in `output/pins_fb/p11_20261217/mm9_geometry_findings.md` and `mm9_game
   (`work/air_voxels.npz`; 48 origins a sector at 160-unit spacing, eye 160, a 24 x 24 grid a cube side, in Blender:
   `visibility_blender.py`) and walks them through the portals as the renderer does (`IndoorPortalVisibility`: a
   portal of any sector the ray walked opens the sector across). A face hit outside the view's sectors takes the
-  viewer's room as its room behind (a shared face); a room with no portal, one whose faces another sees more than 40
-  of, or a room-behind conflict is merged into the viewer's room. Three rounds, then `stats` `faces_seen_without_
-  portal_rays_after` (0 on every map built so far). The movers' polygons occlude as MM9 placed them; a liquid's
+  viewer's room as its room behind (a shared face), or is drawn again for a third room; when two rooms still merge:
+  "Merges" below. Then `stats` `faces_seen_without_portal_rays` (0 on every map built so far). The movers' polygons occlude as MM9 placed them; a liquid's
   surface is seen through (its bed is a floor); open-sky faces are not checked. A sector's eyes are capped at 48
   (the pass: 96) chosen by a hash of their grid cells, so the converter's rooms and the compiled sectors are seen
   from mostly the same eyes, and the gate counts sector pairs of 24 rays or more (fewer: a ray grazing a shared edge
@@ -1403,6 +1402,37 @@ Evidence in `output/pins_fb/p11_20261217/mm9_geometry_findings.md` and `mm9_game
   too (the faces' room behind, and the face in that sector's lists); Bathhouse's doors were holes from the
   corridors they face. `python3 dungeon/visibility.py
   [stem ...]` sweeps installed maps (about a minute a map, no game run).
+- **Rooms seen without a portal, second round (2026-12-23; Boot Camp pins 008 to 010).** The gate had passed a house
+  whose far half disappeared at its door. `output/pins_fb/p13_20261223/after/mm9/` has the captures. Four rules:
+  - A floor two rooms share is cut at the wall that parts them, not at the voxel edge (`floor_seams.py`; stat
+    `floor_cuts_moved_to_their_wall`). The engine takes the party's sector from the floor, and 50 units of the
+    house's floor belonged to the street.
+  - A face near two rooms' air is asked what it sees (`seen_dropped.rooms_that_see`; stat
+    `faces_moved_to_the_room_that_sees_them`, list in the build's log `moved_to_seeing_room`). The nearest voxel of a
+    stove pipe in a wall niche lay behind the wall.
+  - The check looks from both sides of every seam between two sectors' floors (`seam_origins`), and a hit counts only
+    when a ray beside it walked the same rooms, instead of any ray of the 90-degree cube side. Eyes no reachable air
+    sees (inside walls and roofs) are skipped. `VISIBILITY_JOBS` sets the Blender processes (6).
+  - `one_sided_glass` looks for air up to 176 units behind a pane, through invisible faces, so a grille with MM9's
+    collision box in front of it is drawn from both sides.
+  - **Merges** (`visibility.pair_merges`, `open_sky.py`). The first version merged 44 of Thronheim City's rooms in one
+    round, chained through faces that had a room behind already: the temple became street (daylight and night on its
+    furniture, 3 to 16 times the draws). Now a face a third room sees is drawn again for it
+    (`TRIGGER_again_<back>_<room>`, an untouchable copy; stat `faces_drawn_again`). Two rooms merge only for a mover's
+    face, a room with no portal at all, or more than 40 faces seen with no portal between the two: one pair a room a
+    round, and never a room open to the sky (the engine's `indoorOpenSkySectors`) with a closed one.
+    `open_sky.check_interiors` stops the conversion when a room closed before the pass ends up open.
+    Before all that a room with no portal whose floor goes on into another room's joins it, open or not
+    (`visibility.sealed_floor_pairs`, stat `sealed_rooms_merged_by_floor`; on the compiled map the gate
+    `sealed_rooms_walked_into`): the inside of a hollow pillar in Chasm of the Dead owned the floor up to 82 units
+    outside itself, and the whole cave vanished for a party standing there. The rays did not find it.
+  - A gate that fails again and again from the same kept eye is a disagreement between the pass and the gate, not a
+    hole that needs one more build (Thronheim City: 7 042, 3 121, 1 552 rays). Look at what lies under the eye. The
+    three found: a roof piece just under the floor slope, compiled just over it (`STEEP_FLOOR_NORMAL_Z`); a copy for a
+    third room not known as one, as only the copy had the T-junction points (`corners`); and a swinging leaf that
+    stays in its own room, which was not drawn from the room across its doorway (`movers.py`, `room_across`).
+  - A check stops its Blender processes on every way out, and after `VISIBILITY_SECONDS` (1800).
+  Tests: `test_rooms.py`.
 - **Coplanar liquids (F2).** Beethoven grew each slime bed by its shore once per channel level, and the grown
   polygons overlapped in one plane: they flickered. `water.separate_coplanar_liquids` (after the swim surfaces)
   drops a liquid polygon another in its plane covers (98 %) and cuts two that overlap at the chord between their

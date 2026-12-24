@@ -674,6 +674,8 @@ def assign_faces(rooms: NearestRoom, polygons: list[Polygon], portals: list[dict
     entries = {}                    # id(dropped polygon) -> its log['dropped'] entry
     rooms.thin_walls = thin_walls
     rooms.corner_samples = corner_samples
+    from .floor_seams import FloorSeams, cut_floor
+    seams = FloorSeams(polygons, voxel)
     result = []
     queue = [(p, 0) for p in polygons]
     while queue:
@@ -714,7 +716,7 @@ def assign_faces(rooms: NearestRoom, polygons: list[Polygon], portals: list[dict
                 if len(counts) > 1 and depth < 10 and second >= 3 and polygon.normal[1] >= 0.7 \
                 and not crossing_portals(polygon, portals, voxel) else None
             if plane is not None:
-                front, back = clip(polygon, plane[0], plane[1], f"floor{depth}")
+                front, back = cut_floor(seams, polygon, plane, f"floor{depth}", stats)
                 stats["floor_splits_minor_room"] += 1
                 queue.extend((part, depth + 1) for part in (front, back) if part is not None)
                 continue
@@ -741,7 +743,7 @@ def assign_faces(rooms: NearestRoom, polygons: list[Polygon], portals: list[dict
                                          "area_lt": round(polygon.area), "rooms": dict(counts)})
                 result.append(polygon)
                 continue
-            front, back = clip(polygon, plane[0], plane[1], f"wall{depth}")
+            front, back = cut_floor(seams, polygon, plane, f"wall{depth}", stats)
             stats["face_splits_at_walls"] += 1
             for part in (front, back):
                 if part is not None:

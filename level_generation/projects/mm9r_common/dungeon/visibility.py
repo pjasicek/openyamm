@@ -16,8 +16,10 @@ a cut-out (alpha) are checked and seen through. It runs in Blender (BVH rays, vi
 
 Two uses:
 - `Build.visibility_pass` (build.py), on the converter's own rooms before the package is written: each face another
-  room sees without a portal takes that room as its room behind (the engine draws it when either is visible), or,
-  where a room sees many faces of another (MERGE_FACES) or the other has no portal at all, the two rooms become one.
+  room sees without a portal takes that room as its room behind (the engine draws it when either is visible); a face
+  a third room sees is drawn once more for it (notes["more_rooms"]). Two rooms become one only where one sees many
+  faces (MERGE_FACES) of the other with no portal between them, where one has no portal at all, or for a mover's face,
+  one pair a room a round, and never a room open to the sky with a closed one (open_sky.py).
   Then the check again: `stats["faces_seen_without_portal"]`; and on the compiled BLV (`check_blv`), which fails the
   build over GATE_RAYS rays (`gate_rays`: in sector pairs of GATE_PAIR_RAYS or more).
 - The command line, on installed maps:
@@ -29,10 +31,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -40,6 +46,9 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(HERE.parent))
+
+from dungeon import open_sky  # noqa: E402
 
 EYE_HEIGHT = 160.0          # native: the party's eye over its floor
 MAX_DISTANCE = 3000.0       # native: how far a ray looks (holes are seen near their openings)
@@ -57,8 +66,22 @@ PASS_ORIGINS_PER_SECTOR = 2 * ORIGINS_PER_SECTOR
 # share this grid, so what the gate sees the pass has fixed.
 DENSE_SPACING = 320.0
 NEAR_PORTAL_REACH = 96.0    # build.PORTAL_NEAR_REACH: portals of the eye's sector this close open the whole view
+# Rays (3.75 degrees apart) either way of a ray whose rooms count as in view with the face it hits
+# (visibility_blender.py): the player can look at the face with everything farther aside off the screen.
+CONE_RAYS = 2
+# Eyes on both sides of every seam between two sectors' floors that is no portal, this far in from the seam: a floor
+# strip beside a wall filed under the room behind the wall blacks the whole room out for who stands on it, and the
+# grids' eyes on so narrow a strip stand too close to the wall (Boot Camp's town house, pin 009 of 2026-12-22).
+SEAM_INSET = 24.0
+SEAM_SPACING = 96.0
+SEAM_HEIGHT = 24.0
+PROBES = 4                  # points of reachable air an eye is checked against (air_probes)
+BLENDER_JOBS = int(os.environ.get("VISIBILITY_JOBS", "6"))
+BLENDER_SECONDS = float(os.environ.get("VISIBILITY_SECONDS", "1800"))    # the limit of one check, all processes together
 FLOOR_NORMAL_Z = 0.7
-MERGE_FACES = 40            # a room seeing more of another room's faces than this without a portal: one room
+STEEP_FLOOR_NORMAL_Z = 0.5  # a slope eye_room still takes for a floor: compiled to whole units, a small one passes 0.7
+MERGE_FACES = 40            # a room seeing more faces than this of another it has no portal to: one room
+PASS_ROUNDS = 6             # checks of the converter's pass at most: merges go one pair a room a round
 GATE_RAYS = 0               # rays on faces seen without a portal that the build accepts (after its fixes)
 # A sector pair under this many rays is not counted by the gate (reported in the json): a ray grazing through the
 # shared edge of two faces (a T-junction the BVH leaks at) or past a door leaf's edge, not a missing portal (pin 144's
@@ -112,23 +135,39 @@ def _holds(polygon, target: np.ndarray) -> bool:
     return _inside(polygon.points[:, keep], *target[keep])
 
 
+def eye_room(build, floors: list, eye) -> int:
+    """The room the engine puts a party with this eye in: its floor's (the highest under the eye, within a step of its
+    feet), which beside a seam may be another than the air's; the air's where no floor is."""
+    x, y, z = (float(v) for v in eye)
+    best = (EYE_HEIGHT + 48.0, 0)
+    for points, room in floors:
+        if not ((points[:, :2].min(0) <= (x, y)).all() and (points[:, :2].max(0) >= (x, y)).all()):
+            continue
+        normal = np.cross(points - points.mean(0), np.roll(points, -1, 0) - points.mean(0)).sum(0)
+        if normal[2] <= 0 or not _inside(points[:, :2], x, y):
+            continue
+        height = points[0, 2] - (normal[0] * (x - points[0, 0]) + normal[1] * (y - points[0, 1])) / normal[2]
+        if 0 < z - height < best[0]:
+            best = (z - height, int(room))
+    if best[1]:
+        return best[1]
+    cell = build.grid.index(build.project.lt_from_native(np.asarray(eye, float))[None])[0]
+    return int(build.labels[cell[0], cell[1], cell[2]])
+
+
 def apply_gate_misses(build) -> None:
     """The misses an earlier build's gate kept (remember_gate_eyes): the face at each point (the build polygon whose
-    plane and outline hold it) takes the eye's room as its room behind; a face no polygon holds (a mover's) or one
-    with another room behind merges the two rooms (Training Hall's cog face across its doorway, Drangheim Prison's
-    door 5, Chasm of the Dead's shaft). Stats `visibility_gate_misses_shared`, `_merged`."""
+    plane and outline hold it) is drawn for the eye's room too (show_in); a face no polygon holds (a mover's) merges
+    the two rooms (Drangheim Prison's door 5), unless one is open to the sky and the other is not. Stats `visibility_gate_misses_shared`, `_merged`."""
     path = build.project.work / GATE_MISSES
     if not path.exists():
         return
-    project, grid, labels, stats = build.project, build.grid, build.labels, build.stats
+    project, stats = build.project, build.stats
+    floors = _build_faces(build)[1]
 
-    def room_at(native) -> int:
-        cell = grid.index(project.lt_from_native(np.asarray(native, float))[None])[0]
-        return int(labels[cell[0], cell[1], cell[2]])
-
-    merges = {}
+    pairs = []
     for eye, point in json.loads(path.read_text()):
-        viewer = room_at(eye)
+        viewer = eye_room(build, floors, eye)
         if viewer <= 0:
             continue
         target = project.lt_from_native(np.asarray(point, float))
@@ -144,23 +183,17 @@ def apply_gate_misses(build) -> None:
                     others.append(owner)
                     break
         for holder in holders:
-            if holder.label > 0 and holder.label != viewer and holder.role == "static" \
-                    and holder.notes.get("back_label", viewer) == viewer:
-                if holder.notes.get("back_label") != viewer:
-                    holder.notes["back_label"] = viewer
+            if holder.label > 0 and holder.label != viewer and holder.role in ("static", "nonsolid"):
+                if show_in(holder, viewer):
                     stats["visibility_gate_misses_shared"] += 1
                 others.remove(int(holder.label))
-        for other in others:
-            x, y = viewer, int(other)
-            while x in merges:
-                x = merges[x]
-            while y in merges:
-                y = merges[y]
-            if y > 0 and x != y:
-                merges[max(x, y)] = min(x, y)
-                stats["visibility_gate_misses_merged"] += 1
+        pairs += [(viewer, other) for other in others if other > 0]
+    merges = pair_merges(pairs, open_sky.rooms_of(build), stats)
     if merges:
+        stats["visibility_gate_misses_merged"] += len(merges)
         merge_rooms(build, merges)
+
+
 INVISIBLE, UNTOUCHABLE, INDOOR_SKY = 0x2000, 0x20000000, 0x00400000
 
 
@@ -216,13 +249,70 @@ def floor_origins(floors: list, spacing: float, per_sector: int, accept=None) ->
 
 
 def gate_origins(floors: list, spacing: float, per_sector: int, accept=None,
-                 dense: float | None = DENSE_SPACING) -> tuple[np.ndarray, np.ndarray]:
-    """The capped spread of floor_origins plus every point of the uncapped `dense` grid (DENSE_SPACING)."""
+                 dense: float | None = DENSE_SPACING, seam: float = SEAM_SPACING) -> tuple[np.ndarray, np.ndarray]:
+    """The capped spread of floor_origins plus every point of the uncapped `dense` grid (DENSE_SPACING) and the eyes at
+    the seams between two sectors' floors (seam_origins)."""
     feet, sectors = floor_origins(floors, spacing, per_sector, accept)
+    seams, seam_sectors = seam_origins(floors, spacing=seam)          # no `accept`: beside a wall the eye's voxel is solid
+    feet, sectors = np.concatenate([feet, seams]), np.concatenate([sectors, seam_sectors])
     if dense:
         more, more_sectors = floor_origins(floors, dense, 1 << 30, accept)
         feet, sectors = np.concatenate([feet, more]), np.concatenate([sectors, more_sectors])
     return feet, sectors
+
+
+def seam_origins(floors: list, accept=None, spacing: float = SEAM_SPACING) -> tuple[np.ndarray, np.ndarray]:
+    """Feet points SEAM_INSET in from each floor edge across which another sector's floor goes on (SEAM_HEIGHT up or
+    down), at the edge's crossings of a fixed grid of `spacing` (its middle when it crosses none): the compiled map's
+    floors are the converter's cut into more pieces, and eyes measured from each edge's end were others there."""
+    cell = 256.0
+    kept, cells = [], defaultdict(list)
+    for points, sector in floors:
+        normal = np.cross(points - points.mean(0), np.roll(points, -1, 0) - points.mean(0)).sum(0)
+        length = np.linalg.norm(normal)
+        if length < 1e-6 or normal[2] / length < FLOOR_NORMAL_Z:
+            continue
+        low, high = np.floor(points.min(0) / cell).astype(int), np.floor(points.max(0) / cell).astype(int)
+        for x in range(low[0], high[0] + 1):
+            for y in range(low[1], high[1] + 1):
+                cells[(x, y)].append(len(kept))
+        kept.append((points, normal / length, int(sector)))
+
+    def height(index: int, x: float, y: float) -> float:
+        points, normal, _ = kept[index]
+        return points[0, 2] - (normal[0] * (x - points[0, 0]) + normal[1] * (y - points[0, 1])) / normal[2]
+
+    feet, sectors, seen = [], [], set()
+    for index, (points, normal, sector) in enumerate(kept):
+        for a, b in zip(points, np.roll(points, -1, axis=0)):
+            along = (b - a)[:2]
+            length = float(np.linalg.norm(along))
+            if length < SEAM_INSET:
+                continue
+            along = along / length
+            inward = np.array([-along[1], along[0]])            # floors wind counter-clockwise seen from above
+            axis = int(abs(b[1] - a[1]) > abs(b[0] - a[0]))
+            start, end = float(a[axis]), float(b[axis])
+            marks = np.arange(np.ceil(min(start, end) / spacing) * spacing, max(start, end), spacing)
+            shares = (marks - start) / (end - start)
+            for share in shares if len(shares) else (0.5,):
+                edge = a[:2] + along * length * share
+                inside, outside = edge + inward * SEAM_INSET, edge - inward * 2.0
+                if not _inside(points[:, :2], *inside):
+                    continue
+                z = height(index, *edge)
+                if not any(kept[other][2] != sector and _inside(kept[other][0][:, :2], *outside)
+                           and abs(height(other, *outside) - z) <= SEAM_HEIGHT
+                           for other in cells.get(tuple(np.floor(outside / cell).astype(int)), ())):
+                    continue
+                foot = (float(inside[0]), float(inside[1]), float(height(index, *inside)))
+                key = tuple(round(v / SEAM_INSET) for v in foot)
+                if key in seen or (accept is not None and not accept(np.array(foot) + [0.0, 0.0, EYE_HEIGHT])):
+                    continue
+                seen.add(key)
+                feet.append(foot)
+                sectors.append(sector)
+    return np.array(feet, float).reshape(-1, 3), np.array(sectors, np.int32)
 
 
 def near_open(feet: np.ndarray, sectors: np.ndarray, portals: list) -> np.ndarray:
@@ -245,14 +335,72 @@ def near_open(feet: np.ndarray, sectors: np.ndarray, portals: list) -> np.ndarra
     return result
 
 
+def air_probes(feet: np.ndarray, accept, step: float = 82.0) -> np.ndarray:
+    """Per origin up to PROBES points of reachable air round its eye (`accept`), NaN-filled; an origin whose eye is in
+    such air itself gets the eye. An eye beside a wall has a solid voxel: it counts when it sees one of these points
+    with nothing between (visibility_blender.py), and not when it stands inside a wall or a sealed roof."""
+    result = np.full((len(feet), PROBES, 3), np.nan)
+    if accept is None:
+        result[:, 0] = feet + [0.0, 0.0, EYE_HEIGHT]
+        return result
+    offsets = np.array([(x, y, z) for z in (0, -1, 1) for x in (0, -1, 1) for y in (0, -1, 1)], float) * step
+    offsets = offsets[np.argsort((offsets ** 2).sum(1), kind="stable")]
+    for index, foot in enumerate(feet):
+        count = 0
+        for offset in offsets:
+            point = foot + [0.0, 0.0, EYE_HEIGHT] + offset
+            if accept(point):
+                result[index, count] = point
+                count += 1
+                if count == PROBES or not offset.any():
+                    break
+    return result
+
+
+def _stop_processes(processes: list) -> None:
+    """Kills what still runs of the processes this check started, each with its own process group."""
+    for process in processes:
+        if process.poll() is None:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)      # start_new_session: the group is the process's own
+            except ProcessLookupError:
+                pass
+            process.wait()
+
+
+@contextmanager
+def _stopping(processes: list):
+    """Every way out of the block (its end, an error, SIGTERM, SIGINT, SIGHUP) stops `processes`: a signal raises
+    SystemExit in the block. Signal handlers can be set in the main thread only; elsewhere errors alone are covered."""
+    signals = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)
+    previous = {}
+
+    def stop(number, _frame):
+        raise SystemExit(128 + number)
+
+    if threading.current_thread() is threading.main_thread():
+        previous = {number: signal.signal(number, stop) for number in signals}
+    try:
+        yield
+    finally:
+        for number in previous:
+            signal.signal(number, signal.SIG_IGN)           # a second signal does not cut the cleanup short
+        _stop_processes(processes)
+        for number, handler in previous.items():
+            signal.signal(number, handler)
+
+
 def run_blender(faces: list, feet: np.ndarray, sectors: np.ndarray, opened: np.ndarray, work: Path,
-                grid: int = GRID) -> dict:
-    """faces: [(points native, room, back, kind)] (kind 0 opaque, 1 portal, 2 cut-out, 3 ignored, 4 occluder only).
-    Returns the
-    Blender script's report."""
+                grid: int = GRID, accept=None) -> dict:
+    """faces: [(points native, room, back, kind, more rooms)] (kind 0 opaque, 1 portal, 2 cut-out, 3 ignored, 4 occluder
+    only; more rooms: a face drawn again for them);
+    accept: reachable air at a native point (air_probes). The origins are shared out to BLENDER_JOBS processes. Returns
+    the Blender script's report."""
     tris, tri_face = [], []
     rooms, backs, kinds = [], [], []
-    for index, (points, room, back, kind) in enumerate(faces):
+    more = np.full((len(faces), max([len(face[4]) for face in faces] + [1])), -1, np.int64)
+    for index, (points, room, back, kind, others) in enumerate(faces):
+        more[index, :len(others)] = others
         rooms.append(room)
         backs.append(back)
         kinds.append(kind)
@@ -262,22 +410,45 @@ def run_blender(faces: list, feet: np.ndarray, sectors: np.ndarray, opened: np.n
             tris.append((points[0], points[k], points[k + 1]))
             tri_face.append(index)
     work.mkdir(parents=True, exist_ok=True)
-    data = work / "visibility_in.npz"
-    out = work / "visibility_out.json"
-    np.savez(data, tris=np.array(tris, float).reshape(-1, 3, 3), tri_face=np.array(tri_face, np.int64),
-             face_room=np.array(rooms, np.int64), face_back=np.array(backs, np.int64),
-             face_kind=np.array(kinds, np.int64), origins=feet, origin_sector=sectors, near_open=opened,
-             eye_height=EYE_HEIGHT, max_distance=MAX_DISTANCE, grid=grid)
-    result = subprocess.run([blender(), "-b", "--factory-startup", "--python-exit-code", "1", "--python",
-                             str(HERE / "visibility_blender.py"), "--", str(data), str(out)],
-                            capture_output=True, text=True)
-    if result.returncode != 0 or not out.exists():
-        raise SystemExit("visibility check failed in Blender:\n" + result.stdout[-3000:] + result.stderr[-3000:])
-    for line in result.stdout.splitlines():
-        if line.startswith("visibility:"):
-            print(line, flush=True)
-    report = json.loads(out.read_text())
-    data.unlink()
+    probes = air_probes(feet, accept)
+    # shared out by turns: neighbouring origins cost alike
+    jobs = max(1, min(BLENDER_JOBS, len(feet) // 200))
+    running, processes, reports = [], [], []
+    deadline = time.monotonic() + BLENDER_SECONDS
+    with _stopping(processes):
+        for job in range(jobs):
+            data, out = work / f"visibility_in{job}.npz", work / f"visibility_out{job}.json"
+            out.unlink(missing_ok=True)
+            np.savez(data, tris=np.array(tris, float).reshape(-1, 3, 3), tri_face=np.array(tri_face, np.int64),
+                     face_room=np.array(rooms, np.int64), face_back=np.array(backs, np.int64),
+                     face_more=more, face_kind=np.array(kinds, np.int64), origins=feet[job::jobs], origin_sector=sectors[job::jobs],
+                     near_open=opened[job::jobs], probes=probes[job::jobs], eye_height=EYE_HEIGHT,
+                     max_distance=MAX_DISTANCE, grid=grid, cone=CONE_RAYS)
+            log = work / f"visibility_log{job}.txt"
+            with open(log, "w") as handle:
+                processes.append(subprocess.Popen(
+                    [blender(), "-b", "--factory-startup", "--python-exit-code", "1", "--python",
+                     str(HERE / "visibility_blender.py"), "--", str(data), str(out)],
+                    stdout=handle, stderr=subprocess.STDOUT, start_new_session=True))
+            running.append((processes[-1], data, out, log))
+        for process, data, out, log in running:
+            try:
+                process.wait(max(deadline - time.monotonic(), 0.0))
+            except subprocess.TimeoutExpired:
+                raise SystemExit(f"visibility check: over {BLENDER_SECONDS:.0f} s (VISIBILITY_SECONDS)") from None
+            if process.returncode != 0 or not out.exists():
+                raise SystemExit("visibility check failed in Blender:\n" + log.read_text()[-6000:])
+            reports.append(json.loads(out.read_text()))
+            data.unlink()
+    report = {key: sum(r[key] for r in reports)
+              for key in ("origins", "origins_skipped", "rays", "foreign_portal_crossings")}
+    merged = {}
+    for miss in (m for r in reports for m in r["misses"]):
+        known = merged.setdefault((miss["origin_sector"], miss["face"]), dict(miss, rays=0))
+        known["rays"] += miss["rays"]
+    report["misses"] = sorted(merged.values(), key=lambda m: -m["rays"])
+    print(f"visibility: {report['origins']} origins ({report['origins_skipped']} skipped), {report['rays']} rays, "
+          f"{sum(m['rays'] for m in report['misses'])} rays on faces seen without a portal", flush=True)
     return report
 
 
@@ -324,6 +495,15 @@ class AirFilter:
         return bool(self.air[tuple(cell)])
 
 
+def corners(points: np.ndarray) -> tuple:
+    """A face's true corners, sorted: without the points the T-junction repair put along its edges (a nonsolid face is
+    not repaired, its copy for a third room is)."""
+    before, after = points - np.roll(points, 1, 0), np.roll(points, -1, 0) - points
+    lengths = np.linalg.norm(before, axis=1) * np.linalg.norm(after, axis=1)
+    bend = np.linalg.norm(np.cross(before, after), axis=1)
+    return tuple(sorted(map(tuple, points[bend > 0.02 * np.maximum(lengths, 1e-9)].tolist())))
+
+
 def blv_faces(blv: dict, scene: dict) -> tuple[list, list, list]:
     """(faces for run_blender, floors [(points, sector)], portals [(points, front, back)]) of a BLV and its scene."""
     sys.path.insert(0, str(HERE.parent))
@@ -355,10 +535,20 @@ def blv_faces(blv: dict, scene: dict) -> tuple[list, list, list]:
             kind = 4
         else:
             kind = 2 if cutout_texture(face["texture_name"]) else 0
-        faces.append((points, room, back, kind))
+        faces.append((points, room, back, kind, []))
         if kind != 1 and len(points) >= 3 and not face["attributes"] & UNTOUCHABLE and room > 0 \
                 and texture not in liquid_names:
             floors.append((points, room))
+    # a face drawn again for a third room lies on its first copy (build.faces): a ray hits either, both are drawn
+    copies = defaultdict(list)
+    for index, (points, room, back, kind, _) in enumerate(faces):
+        if kind in (0, 2):
+            copies[corners(points)].append(index)
+    for group in copies.values():
+        if len(group) > 1:
+            others = sorted({room for index in group for room in faces[index][1:3]})
+            for index in group:
+                faces[index] = faces[index][:4] + (others,)
     return faces, floors, portals
 
 
@@ -377,8 +567,9 @@ def check_blv(blv_path: Path, scene: dict, work: Path, air: Path | None = None, 
     faces, floors, portals = blv_faces(blv, scene)
     accept = AirFilter(air) if air is not None and air.exists() else None
     feet, sectors = gate_origins(floors, spacing, per_sector, accept, dense)
-    report = run_blender(faces, feet, sectors, near_open(feet, sectors, portals), work, grid)
+    report = run_blender(faces, feet, sectors, near_open(feet, sectors, portals), work, grid, accept)
     report["pairs"] = summarise(report["misses"])
+    report["sealed_floors"] = sealed_floor_pairs(floors, portals)
     return report
 
 
@@ -437,8 +628,9 @@ def _build_faces(build) -> tuple[list, list, list]:
         else:
             alias = build.source.aliases.get(polygon.texture.lower(), {}).get("alias", "")
             kind = 2 if alias and cutout_texture(alias) else 0
-        faces.append((points, room, back, kind))
-        if polygon.role == "static" and room > 0 and polygon.normal[1] >= FLOOR_NORMAL_Z:
+        faces.append((points, room, back, kind, polygon.notes.get("more_rooms", [])))
+        # the steep ones for eye_room alone: the origins' own slope test (FLOOR_NORMAL_Z) leaves them out
+        if polygon.role == "static" and room > 0 and polygon.normal[1] >= STEEP_FLOOR_NORMAL_Z:
             floors.append((points[::-1], room))         # native is mirrored (y and z swap): wound up again
     # the movers (doors, hatches, lifts) are built after the rooms: their DAT polygons as they stand in the source,
     # in the rooms movers.py will give them (the room at the middle of the mover, or the two on its sides when that
@@ -449,13 +641,13 @@ def _build_faces(build) -> tuple[list, list, list]:
         owner, across, polygons = mover_rooms(build, name)
         kind = 0 if owner > 0 and across > 0 else 4
         for polygon in polygons:
-            faces.append((project.native(polygon.points), owner, across, kind))
+            faces.append((project.native(polygon.points), owner, across, kind, []))
     for portal in build.portals:
         front, back = (int(v) for v in portal.get("rooms", (0, 0))[:2])
         if not front or not back or front == back:
             continue
         points = project.native(portal_face_ring(portal))
-        faces.append((points, front, back, 1))
+        faces.append((points, front, back, 1, []))
         portals.append((points, front, back))
     return faces, floors, portals
 
@@ -468,14 +660,13 @@ def _check_build(build, work: Path) -> dict:
         cell = grid.index(project.lt_from_native(eye)[None])[0]
         return bool(labels[cell[0], cell[1], cell[2]] > 0)
 
-    feet, sectors = gate_origins(floors, SPACING, PASS_ORIGINS_PER_SECTOR, accept)
+    feet, sectors = gate_origins(floors, SPACING, PASS_ORIGINS_PER_SECTOR, accept, seam=SEAM_SPACING / 2)
     remembered = project.work / GATE_EYES
     if remembered.exists():                     # the eyes an earlier build's gate saw holes from (remember_gate_eyes)
         extra, rooms = [], []
         for eye in json.loads(remembered.read_text()):
             eye = np.array(eye, float)
-            cell = grid.index(project.lt_from_native(eye)[None])[0]
-            room = int(labels[cell[0], cell[1], cell[2]])
+            room = eye_room(build, floors, eye)
             if room > 0:
                 extra.append(eye - [0.0, 0.0, EYE_HEIGHT])
                 rooms.append(room)
@@ -483,7 +674,7 @@ def _check_build(build, work: Path) -> dict:
             feet = np.concatenate([feet, np.array(extra)])
             sectors = np.concatenate([sectors, np.array(rooms, np.int32)])
             build.stats["visibility_gate_eyes_used"] = len(extra)
-    report = run_blender(faces, feet, sectors, near_open(feet, sectors, portals), work)
+    report = run_blender(faces, feet, sectors, near_open(feet, sectors, portals), work, accept=accept)
     report["pairs"] = summarise(report["misses"])
     return report
 
@@ -507,6 +698,13 @@ def merge_rooms(build, merges: dict) -> None:
             polygon.notes["back_label"] = find(int(polygon.notes["back_label"]))
             if polygon.notes["back_label"] == polygon.label:
                 del polygon.notes["back_label"]
+        if "more_rooms" in polygon.notes:
+            more = {find(int(room)) for room in polygon.notes.pop("more_rooms")} - {polygon.label}
+            if "back_label" not in polygon.notes and more:
+                polygon.notes["back_label"] = min(more)
+            more.discard(polygon.notes.get("back_label"))
+            if more:
+                polygon.notes["more_rooms"] = sorted(more)
         if "glass_room" in polygon.notes:
             polygon.notes["glass_room"] = find(int(polygon.notes["glass_room"]))
     for portal in build.portals:
@@ -514,11 +712,86 @@ def merge_rooms(build, merges: dict) -> None:
             portal["rooms"] = tuple(find(int(v)) if v else v for v in portal["rooms"])
 
 
-def visibility_pass(build, rounds: int = 3) -> dict:
-    """The converter's fix (module note): faces seen without a portal take the viewer's room as their room behind, or
-    the two rooms merge; then the check again, up to `rounds` times. Returns the last check's summary."""
+def show_in(polygon, room: int) -> bool:
+    """Draws a face when `room` is visible too: as its room behind, or, when it has another, as one of the rooms it is
+    drawn again for (notes["more_rooms"]; build.faces writes an untouchable copy for each). False when it was already."""
+    notes = polygon.notes
+    if room in (polygon.label, notes.get("back_label"), *notes.get("more_rooms", ())):
+        return False
+    if "back_label" not in notes:
+        notes["back_label"] = room
+    else:
+        notes["more_rooms"] = sorted([*notes.get("more_rooms", ()), room])
+    return True
+
+
+def pair_merges(pairs: list, open_air: set, stats: Counter) -> dict:
+    """{room: into} for the pairs of rooms that must become one: each room in one pair at most, so that no chain of pairs
+    joins a whole quarter (the next round sees what is still needed), and never a room open to the sky with a closed one
+    (counted in stats `rooms_kept_apart_open_and_closed`: Thronheim City's temple joined the street)."""
+    merges, taken = {}, set()
+    for a, b in pairs:
+        if a == b or a in taken or b in taken:
+            continue
+        if (a in open_air) != (b in open_air):
+            stats["rooms_kept_apart_open_and_closed"] += 1
+            continue
+        merges[max(a, b)] = min(a, b)
+        taken |= {a, b}
+    return merges
+
+
+def portal_rooms(portals: list) -> tuple[set, set]:
+    """(pairs of rooms a portal joins, as frozensets; every room with a portal)."""
+    joined, with_portal = set(), set()
+    for portal in portals:
+        front, back = (int(v) for v in portal.get("rooms", (0, 0))[:2])
+        if front and back and front != back:
+            joined.add(frozenset((front, back)))
+            with_portal |= {front, back}
+    return joined, with_portal
+
+
+def sealed_floor_pairs(floors: list, portals: list) -> list:
+    """[(sealed room, room)] for the rooms with no portal whose floor goes on into another room's (floors
+    [(points native, room)], portals [(points, front, back)]), each with the room most of its floor edges lead to. A party
+    walks over such a seam, the engine takes its sector from the floor, and from a sector with no portal it draws
+    nothing else: the inside of a hollow pillar in Chasm of the Dead owned the floor up to 82 units outside itself."""
+    with_portal = {room for _, front, back in portals if front != back for room in (front, back)}
+    sealed = [(points, room) for points, room in floors if room > 0 and room not in with_portal]
+    others = [(points, room, points.min(0) - SEAM_HEIGHT, points.max(0) + SEAM_HEIGHT) for points, room in floors
+              if room > 0]
+    leads = defaultdict(Counter)
+    for points, room in sealed:
+        middle = points.mean(0)
+        near = [entry for entry in others if entry[1] != room and (entry[2] <= points.max(0)).all()
+                and (entry[3] >= points.min(0)).all()]
+        for a, b in zip(points, np.roll(points, -1, axis=0)):
+            for share in (0.1, 0.5, 0.9):
+                point = a + (b - a) * share
+                out = np.array([(b - a)[1], -(b - a)[0]])
+                length = float(np.linalg.norm(out))
+                if length < 1.0:
+                    continue
+                out = out / length * (2.0 if out @ (point - middle)[:2] >= 0 else -2.0)
+                for floor, other, low, high in near:
+                    if low[2] <= point[2] <= high[2] and _inside(floor[:, :2], *(point[:2] + out)):
+                        leads[room][other] += 1
+    return [(room, min(found, key=lambda other: (-found[other], other))) for room, found in sorted(leads.items())]
+
+
+def visibility_pass(build, rounds: int = PASS_ROUNDS) -> dict:
+    """The converter's fix (module note): faces seen without a portal are drawn for the viewer's room too, or, where that
+    is not enough, two rooms merge; then the check again, up to `rounds` times. Returns the last check's summary."""
     work = build.project.work / "visibility"
     stats, log = build.stats, {"rounds": []}
+    # first of all, open or closed: a sealed room is no interior that could be lost to the sky (the pillar's cave is open)
+    _, floors, portals = _build_faces(build)
+    sealed = pair_merges(sealed_floor_pairs(floors, portals), set(), stats)
+    if sealed:
+        stats["sealed_rooms_merged_by_floor"] += len(sealed)
+        merge_rooms(build, sealed)
+    first_rooms, open_before = [int(p.label) for p in build.polygons], open_sky.rooms_of(build)
     apply_gate_misses(build)
     for round_index in range(rounds):
         report = _check_build(build, work)
@@ -529,44 +802,41 @@ def visibility_pass(build, rounds: int = 3) -> dict:
             stats["faces_seen_without_portal_rays_before"] = rays
         if not misses or round_index == rounds - 1:
             break
-        with_portal = Counter()
-        for portal in build.portals:
-            front, back = (int(v) for v in portal.get("rooms", (0, 0))[:2])
-            if front and back and front != back:
-                with_portal[front] += 1
-                with_portal[back] += 1
+        joined, with_portal = portal_rooms(build.portals)
         seen = defaultdict(set)                     # (viewer room, face room) -> polygon indices
         for miss in misses:
             seen[(int(miss["origin_sector"]), int(miss["face_room"]))].add(int(miss["face"]))
-        merges = {}
-        for (viewer, room), indices in sorted(seen.items(), key=lambda kv: -len(kv[1])):
+        pairs, shown = [], 0
+        for (viewer, room), indices in sorted(seen.items(), key=lambda kv: (-len(kv[1]), kv[0])):
             if room <= 0 or viewer <= 0 or viewer == room:
                 continue
             polygons = [build.polygons[i] for i in indices if i < len(build.polygons)]
-            conflict = any(p.notes.get("back_label", viewer) != viewer for p in polygons)
-            mover = len(polygons) < len(indices)            # a mover's face (_build_faces): the rooms merge
-            if not with_portal[room] or len(polygons) > MERGE_FACES or conflict or mover:
-                a, b = viewer, room
-                while a in merges:
-                    a = merges[a]
-                while b in merges:
-                    b = merges[b]
-                if a != b:
-                    merges[max(a, b)] = min(a, b)
-                    stats["rooms_merged_seen_without_portal"] += 1
-                continue
             for polygon in polygons:
-                if polygon.notes.get("back_label") != viewer:
-                    polygon.notes["back_label"] = viewer
-                    stats["faces_shared_seen_without_portal"] += 1
+                had_back = "back_label" in polygon.notes
+                if show_in(polygon, viewer):
+                    shown += 1
+                    stats["faces_drawn_again_for_a_third_room" if had_back else "faces_shared_seen_without_portal"] += 1
+            mover = len(polygons) < len(indices)    # a mover's face (_build_faces) is no polygon to share
+            apart = frozenset((viewer, room)) not in joined
+            if mover or room not in with_portal or (apart and len(polygons) > MERGE_FACES):
+                pairs.append((viewer, room))
+        merges = pair_merges(pairs, open_sky.rooms_of(build), stats)
         if merges:
+            stats["rooms_merged_seen_without_portal"] += len(merges)
             merge_rooms(build, merges)
             log.setdefault("merges", []).append({str(k): v for k, v in merges.items()})
+        if not shown and not merges:        # what is left is a mover's faces between the open air and a closed room
+            break
+    open_after = open_sky.rooms_of(build)
+    log["open_rooms"] = {"before": sorted(open_before), "after": sorted(open_after)}
+    stats["rooms_open_to_the_sky"] = len(open_after)
     stats["faces_seen_without_portal_rays"] = rays
     (build.project.work / "visibility.json").write_text(json.dumps(log, indent=1) + "\n")
     print(f"visibility: {stats['faces_seen_without_portal_rays_before']} rays on faces seen without a portal before, "
           f"{rays} after ({stats['faces_shared_seen_without_portal']} faces shared, "
+          f"{stats['faces_drawn_again_for_a_third_room']} drawn again for a third room, "
           f"{stats['rooms_merged_seen_without_portal']} room merges)", flush=True)
+    open_sky.check_interiors(first_rooms, open_before, [int(p.label) for p in build.polygons], open_after)
     return log
 
 

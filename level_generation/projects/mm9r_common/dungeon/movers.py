@@ -394,6 +394,9 @@ def build_movers(source, plan: dict, package, rooms, stats: Counter, mover_event
                 length, open_speed, close_speed = spin["move_length"], spin["open_speed"], spin["close_speed"]
                 extra = swing_room(polygons, properties, owner, lambda point: room_id(rooms.owner(point)))
                 extra = extra or (below if below != owner else None)
+                # a leaf that swings within its own room is seen from the room across its doorway all the same
+                # (Thronheim's town hall: one leaf of its double door was missing from the street, 2026-12-23)
+                extra = extra or room_across(points, owner, rooms)
                 if extra is not None and (present is None or extra in present):
                     extra_rooms = [extra]
             else:

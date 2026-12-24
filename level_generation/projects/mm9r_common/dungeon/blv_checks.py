@@ -11,6 +11,7 @@ on a failure (`gate`); the command line runs them over installed maps.
   collides with them (Sturmford's 0.6 x 1 131 terrain sliver, an invisible wall across a grass alley).
 - `orphan_rooms` (F1): sectors with drawn faces and no portal: the engine draws a sector only through a portal from
   the party's, so such a room is never drawn from anywhere else (Drangheim City's cage corridor, room 26: white).
+  One whose floor goes on into another room's fails the build (visibility.sealed_floor_pairs).
 
     python3 level_generation/projects/mm9r_common/dungeon/blv_checks.py [stem ...]     # default: every MM9 map
         [--assets ROOT]     (default assets_dev)
@@ -189,8 +190,10 @@ def orphan_rooms(blv: dict) -> list[dict]:
 def one_sided_glass(blv: dict, scene: dict, air_path: Path | None) -> list[dict]:
     """Translucent faces drawn one-sided (their `translucent_faces` entry not `two_sided`) with reachable air behind
     them (F3): from there the pane is culled and the view through it shows the clear colour or the sky (Boot Camp's
-    church window from the nave). Behind: the voxel of reachable air (work/air_voxels.npz) at GLASS_BEHIND off the
-    face's middle and corners pulled in, along its back."""
+    church window from the nave). Behind: a voxel of reachable air (work/air_voxels.npz) within GLASS_BEHIND off the
+    face's middle and corners pulled in, along its back, with no drawn face before it. The air is looked for all the way
+    and not at one distance only: the invisible collision box MM9 puts round a grille makes the voxels next to it solid
+    (Boot Camp's hut window, pin 010 of 2026-12-22: its bars were gone from the street)."""
     if air_path is None or not Path(air_path).exists():
         return []
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -199,6 +202,24 @@ def one_sided_glass(blv: dict, scene: dict, air_path: Path | None) -> list[dict]
     one_sided = {face for entry in scene.get("translucent_faces") or [] if not entry.get("two_sided")
                  for face in entry.get("faces", [])}
     _, rings = _faces(blv)
+    translucent = {face for entry in scene.get("translucent_faces") or [] for face in entry.get("faces", [])}
+    # another translucent face in the way ends the look too: the far side of an orb's shell, which shows from there
+    shown = [face["index"] for face in blv["faces"] if not face["is_portal"] and len(face["vertex_indices"]) >= 3
+             and (not face["attributes"] & INVISIBLE or face["index"] in translucent)]
+    drawn = [rings[index] for index in shown]
+    lows = np.array([ring.min(0) for ring in drawn]).reshape(-1, 3)
+    highs = np.array([ring.max(0) for ring in drawn]).reshape(-1, 3)
+    steps = np.arange(GLASS_STEP, GLASS_BEHIND + 1.0, GLASS_STEP)
+
+    def open_behind(own: int, sample: np.ndarray, back: np.ndarray) -> bool:
+        reach = next((float(step) for step in steps if air(sample + back * step)), None)
+        if reach is None:
+            return False
+        start, end = sample + back * 0.5, sample + back * reach
+        low, high = np.minimum(start, end) - 0.5, np.maximum(start, end) + 0.5
+        near = np.flatnonzero(((lows <= high) & (highs >= low)).all(1))
+        return not any(shown[k] != own and _crosses(drawn[k], start, end) for k in near)
+
     found = []
     for face in blv["faces"]:
         if face["index"] not in one_sided:
@@ -217,14 +238,26 @@ def one_sided_glass(blv: dict, scene: dict, air_path: Path | None) -> list[dict]
             normal = -normal
         centre = points.mean(0)
         samples = [centre] + [centre + 0.7 * (p - centre) for p in points]
-        behind = sum(air(sample - normal * GLASS_BEHIND) for sample in samples)
+        behind = sum(open_behind(face["index"], sample, -normal) for sample in samples)
         if behind * 2 > len(samples):
             found.append({"face": face["index"], "texture": face["texture_name"],
                           "centre": np.round(centre).astype(int).tolist()})
     return found
 
 
-GLASS_BEHIND = 48.0         # native units behind a pane where its back's air is looked for
+GLASS_BEHIND = 176.0        # native units behind a pane its back's air is looked for (two voxels of 32 LT)
+GLASS_STEP = 16.0
+
+
+def _crosses(ring: np.ndarray, start: np.ndarray, end: np.ndarray) -> bool:
+    """Whether the segment passes through a convex ring."""
+    normal = _newell(ring)
+    before, after = float(normal @ (start - ring[0])), float(normal @ (end - ring[0]))
+    if before * after >= 0.0:
+        return False
+    point = start + (end - start) * (before / (before - after))
+    sides = np.cross(np.roll(ring, -1, axis=0) - ring, point - ring) @ normal
+    return bool((sides >= -1e-3).all() or (sides <= 1e-3).all())
 
 
 def run_all(blv_path: Path, scene: dict, air_path: Path | None = None) -> dict:
