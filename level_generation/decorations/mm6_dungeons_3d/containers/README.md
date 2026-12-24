@@ -62,6 +62,9 @@ overwrite an installed GLB this batch did not install itself (`work/installed.tx
   bundle of red-brown boards, rusty block and plate, clinker rocks, charred log, rusty pot shell, brass bone, hammer,
   pewter spoon, rags and pottery shards. Each part has its own tint in a temporary `Tint` attribute, multiplied into
   COLOR_0 after the heap's occlusion, so eleven materials cover all the coloured parts.
+  The crate's boards butt against each other and its brass corners stand proud (2026-12-23, pin 023: boards sharing an
+  outer plane flickered); no level may have overlapping faces in one plane. Installed since the move to engine models
+  with `tools/install_model.py work/mm6_deco_trasheap.glb --engine` (`finish.py --install` still writes the old path).
 - Mushrooms (`build_mushrooms.py`): caps are bodies of revolution with a slightly waved rim (top skin and a
   separate downward-facing gill or skin underside), stems tubes swept along curved paths with a radius profile
   (foot bulb, ring swelling), `mushrm01`/`mushrm03` a ring skirt.

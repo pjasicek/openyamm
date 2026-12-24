@@ -1,5 +1,9 @@
 # MM6 tree leaf overdraw pass (2026-10-16)
 
+> Since 2026-12-23 the installed LOD0 has leaf cards in place of the opaque crown hull (`Shell`); LOD1 and LOD2 keep it.
+> `scripts/install.py` does the conversion: see [leaf crowns](../tree_crown_leaves/README.md). Never install a
+> tree from `work/` with `tools/install_model.py` directly.
+
 ## Shared pipeline (read first; two builders share this folder since 2026-10-16)
 
 - **Ownership:**

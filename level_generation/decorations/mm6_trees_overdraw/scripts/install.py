@@ -2,7 +2,7 @@
 """Install one tree after its sheet was reviewed: checks that the installed source is still the baseline this pass
 started from (work/<id>/installed.glb) or this pass's own last install (work/<id>/installed_export.sha256), so a change
 by another session is never overwritten, that the gates passed or were accepted
-(`gate.json`), keeps the baseline in backup_pre_overdraw/, then runs tools/install_model.py --engine over the same name.
+(`gate.json`), keeps the baseline in backup_pre_overdraw/, then runs tree_crown_leaves/scripts/install.py over the same name.
 Usage: install.py <id> [--accept-gate]"""
 import hashlib, json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,7 +26,8 @@ if 'inverted closed parts: 0' not in win:
 os.makedirs(os.path.join(common.HERE, 'backup_pre_overdraw'), exist_ok=True)
 if not os.path.exists(os.path.join(common.HERE, 'backup_pre_overdraw', spec['glb'])):
     shutil.copy2(base, os.path.join(common.HERE, 'backup_pre_overdraw', spec['glb']))
-subprocess.run([sys.executable, os.path.join(common.REPO, 'tools', 'install_model.py'), new, '--engine', '--name',
-                spec['glb']], check=True, cwd=common.REPO)
+# LOD0's crown hull becomes leaf cards (pins 001, 013, 014 of 2026-12-23), then tools/install_model.py.
+subprocess.run([sys.executable, os.path.join(common.HERE, '..', 'tree_crown_leaves', 'scripts', 'install.py'), new,
+                '--engine'], check=True, cwd=common.REPO)
 open(mine, 'w').write(hashlib.sha256(open(src, 'rb').read()).hexdigest())
 print('INSTALLED', tid, '->', src)

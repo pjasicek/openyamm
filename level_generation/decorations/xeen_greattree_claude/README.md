@@ -1,5 +1,9 @@
 # Xeen great-tree crown (D2 Sprite Forest, D-23), lane S
 
+> Since 2026-12-23 the installed LOD0 has leaf cards in place of the opaque crown hull (`Shell`); LOD1 and LOD2 keep it.
+> `build.sh greatcrown --install` does the conversion: see [leaf crowns](../tree_crown_leaves/README.md). Never install a
+> tree from `work/` with `tools/install_model.py` directly.
+
 Decision D-23 (docs/xeen/DECISIONS.md): one static crown for D2's great tree (`thing:great_tree`, A6's 16-sided
 BModel trunk in `output/studio_cal/d2/tools/gen.py`, GREAT_*: root foot 448 high, trunk 2,600 high, radius 760 -> 547
 (taper 0.72), flat top cap at 3,048 units). No Meshy, no Codex (0 credits). Built and installed 2026-11-20 as
@@ -16,8 +20,8 @@ python3 scripts/make_shared.py        # leaf atlas + bark maps in shared/ (only 
 cd scripts && python3 overdraw.py greatcrown <tag> && python3 undergate.py greatcrown <tag>
 python3 ../../mm8_3d/animated/scripts/check_winding.py ../work/greatcrown/xeen_deco_greatcrown.glb   # 0 inverted
 # from the repository root:
-python3 tools/install_model.py level_generation/decorations/xeen_greattree_claude/work/greatcrown/xeen_deco_greatcrown.glb \
-    --world xeen --name xeen_deco_greatcrown.glb      # or ./build.sh greatcrown --install
+python3 level_generation/decorations/tree_crown_leaves/scripts/install.py \
+    level_generation/decorations/xeen_greattree_claude/work/greatcrown/xeen_deco_greatcrown.glb --world xeen      # or ./build.sh greatcrown --install
 ```
 
 `scripts/quick.sh greatcrown [views]` rebuilds only the crown blend and renders it (colour iteration, ~1 minute).

@@ -1,5 +1,9 @@
 # MM8 broadleaf trees in 3D (batch `trees_broadleaf`, 2026-10-15)
 
+> Since 2026-12-23 the installed LOD0 has leaf cards in place of the opaque crown hull (`Shell`); LOD1 and LOD2 keep it.
+> `build.sh <id> --install` does the conversion: see [leaf crowns](../../tree_crown_leaves/README.md). Never install a
+> tree from `work/` with `tools/install_model.py` directly.
+
 Static 3D replacements for the MM8 broadleaf tree sprites: `tree12`, `tree10`, `tree62a`, `tree11`, `tree18`,
 `tree25`, `tree31`, `tree60a`, `tree13`, `tree59` (willow), `tree61a`. Brief: `../BRIEF.md`. The pipeline is the MM6
 species pipeline (`../../mm6_new_sorpigal_3d/trees/`, copied, not edited) adapted for 12 m MM8 trees, a ~5k LOD0
@@ -8,8 +12,8 @@ budget and shared textures. Sprite overview: `review/sprites.png`.
 ```bash
 python3 scripts/make_shared.py          # shared bark + leaf atlas (only when they must change: see "Shared textures")
 ./build.sh <id>                          # envelope -> tree -> LOD2 clump cards -> impostor -> export -> validate -> review
-python3 tools/install_model.py level_generation/decorations/mm8_3d/trees_broadleaf/work/<id>/mm8_deco_<id>.glb \
-    --engine --name mm8_deco_<id>.glb   # from the repository root (build.sh <id> --install does the same)
+python3 level_generation/decorations/tree_crown_leaves/scripts/install.py \
+    level_generation/decorations/mm8_3d/trees_broadleaf/work/<id>/mm8_deco_<id>.glb --engine   # from the repository root (build.sh <id> --install does the same)
 ```
 
 Review per species: `review/<id>/sheet.png` (top: x2 sprite | LOD0 front | three-quarter | side; below: every LOD at

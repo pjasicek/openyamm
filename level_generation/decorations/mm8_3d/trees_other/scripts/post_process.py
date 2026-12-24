@@ -87,6 +87,7 @@ cut = os.path.join(WORK, 'cut_' + spec['output'])
 subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'cut_foliage_cards.py'), out, cut], check=True)
 os.replace(cut, out)
 if '--install' in sys.argv:
-    subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'install_model.py'), out, '--engine', '--name',
-                    spec['output']], check=True)
+    # LOD0's crown hull becomes leaf cards (pins 001, 013, 014 of 2026-12-23), then tools/install_model.py.
+    subprocess.run([sys.executable, os.path.join(REPO, 'level_generation', 'decorations', 'tree_crown_leaves', 'scripts',
+                                                 'install.py'), out, '--engine'], check=True)
     print('INSTALLED', os.path.join('assets_source', 'engine', 'models', spec['output']))

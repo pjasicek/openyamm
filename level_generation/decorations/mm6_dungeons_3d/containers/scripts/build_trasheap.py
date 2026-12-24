@@ -273,14 +273,18 @@ def debris(level):
         parts += rest([tag(hoop, 'Iron', 'hoop')], -0.34, 0.06, (0, math.radians(20), 0), 0.15,
                       spin=math.radians(20))
 
-    # Broken crate tipped on its side (open toward the front right), brass corners.
+    # Broken crate tipped on its side (open toward the front right), brass corners. The boards butt against each other
+    # (sides on the base, between front and back edge) and the corners stand proud: boards that share an outer plane
+    # flicker (pin 023 of 2026-12-23).
     crate = []
     w, d, h, t = 0.62, 0.42, 0.36, 0.028
-    for name, centre, size in (('cbase', (0, 0, t / 2), (w, d, t)), ('cback', (0, d / 2 - t / 2, h / 2), (w, t, h)),
-                               ('cleft', (-w / 2 + t / 2, 0, h / 2), (t, d, h)),
-                               ('cright', (w / 2 - t / 2, 0, h / 2), (t, d, h)),
-                               ('cfront', (0.1, -d / 2 + t / 2, h * 0.3), (w * 0.55, t, h * 0.6)),
-                               ('cslat', (-0.05, 0.0, h - t / 2), (t * 1.6, d, t))):
+    side = ((-t / 2, (t + h) / 2), (d - t, h - t))
+    for name, centre, size in (('cbase', (0, 0, t / 2), (w, d, t)),
+                               ('cback', (0, d / 2 - t / 2, (t + h) / 2), (w, t, h - t)),
+                               ('cleft', (-w / 2 + t / 2, *side[0]), (t, *side[1])),
+                               ('cright', (w / 2 - t / 2, *side[0]), (t, *side[1])),
+                               ('cfront', (0.1, -d / 2 + t / 2, (t + h * 0.6) / 2), (w * 0.55, t, h * 0.6 - t)),
+                               ('cslat', (-0.05, -t / 2, h - t / 2), (t * 1.6, d - t, t))):
         if level == 2 and name in ('cfront', 'cslat'):
             continue
         board = boxy(name, size, mats['Planks'])
@@ -288,8 +292,8 @@ def debris(level):
         crate.append(tag(board, 'Planks', 'crate'))
     if level == 0:
         for k, (cx, cy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
-            corner = boxy(f'corner{k}', (0.04, 0.04, 0.05), mats['Rust'])
-            corner.data.transform(Matrix.Translation(Vector((cx * w / 2, cy * d / 2, h - 0.025)) * H))
+            corner = boxy(f'corner{k}', (0.04, 0.04, 0.054), mats['Rust'])
+            corner.data.transform(Matrix.Translation(Vector((cx * w / 2, cy * d / 2, h - 0.023)) * H))
             crate.append(tag(corner, 'Rust', 'gold'))
     parts += rest(crate, -0.6, -0.1, (math.radians(62), 0, 0), 0.08, spin=math.radians(22))
 

@@ -1,5 +1,9 @@
 # MM8 conifers, dead and other trees in 3D (batch `trees_other`, 2026-10-15)
 
+> Since 2026-12-23 the installed LOD0 has leaf cards in place of the opaque crown hull (`Shell`); LOD1 and LOD2 keep it.
+> `build.sh <id> --install` does the conversion: see [leaf crowns](../../tree_crown_leaves/README.md). Never install a
+> tree from `work/` with `tools/install_model.py` directly.
+
 Static 3D replacements for twelve MM8 tree sprites: pines `tree29`, `tree30`; dead tree `tree28`; desert trees
 `tree14`, `tree15`, `tree20` (Ironsand Desert out04); `tree16`, `tree19`, `tree21` (Garrote Gorge out05); `tree17`
 (Murmurwoods); autumn maples `tree62c`, `tree63b` (out08). Brief: `../BRIEF.md`; plan: `../README.md`.
