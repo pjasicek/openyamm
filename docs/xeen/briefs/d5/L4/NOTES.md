@@ -244,3 +244,8 @@ Rebuilt on merge point 41, installed with its bake 01:28. Rows 5036, 5047, 5052,
   hostility, `hooks_d5_d6`, `d5_d6_pin_clicks` pass; installed checks 0 (door, wall, faces, wild, fit, d85), second
   regen identical. Pictures: `output/xeen_fb/p10_outdoor/odm/after/pair_d5.jpg` (original, before, after) and
   `after/d5_sheet.jpg`.
+
+## For the next rebuild (2026-12-23, D-257, D-258)
+
+- The generator now shows the hanging tower storeys' own stone from beneath (`classic_kit.py`): expect those models to
+  change.

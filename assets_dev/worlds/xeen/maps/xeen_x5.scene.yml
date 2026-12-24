@@ -6226,7 +6226,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 16
       face_index: 52
-      legacy_attributes: 33554944
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 34
       cog_trigger: 0
@@ -7006,7 +7006,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 17
       face_index: 126
-      legacy_attributes: 33554944
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 36
       cog_trigger: 0
@@ -8914,25 +8914,25 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 21
       face_index: 76
-      legacy_attributes: 33554944
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 44
       cog_trigger: 0
     - bmodel_index: 21
       face_index: 77
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 44
       cog_trigger: 0
     - bmodel_index: 21
       face_index: 78
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 44
       cog_trigger: 0
     - bmodel_index: 21
       face_index: 79
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 44
       cog_trigger: 0
@@ -35638,7 +35638,7 @@ entities:
     position:
       x: -7475
       y: -11571
-      z: 1722
+      z: 1703
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0

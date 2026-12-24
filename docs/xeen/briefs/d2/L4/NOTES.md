@@ -365,3 +365,8 @@ Rebuilt on merge point 41, installed with its bake 01:20. Dungeon doors with row
 - D-196 (2026-11-26, A6 doors): the Southern Tower's 192 x 384 door shows the tower kit's `xvtdoor` once, fitted over
   the leaf (`classic_kit.py`), not MM7's framed `hkm1d` (1.5 doors). Audit 0, door_check 0, 4 of 4 playtests;
   installed with its bake 19:37. Captures `output/xeen_fb/p6_doors/shots/d2_installed/`.
+
+## For the next rebuild (2026-12-23, D-257, D-258)
+
+- The generator now shows the hanging tower storeys' own stone from beneath (`classic_kit.py`): expect those models to
+  change.

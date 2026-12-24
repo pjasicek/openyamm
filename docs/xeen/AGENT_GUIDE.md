@@ -152,7 +152,7 @@ Inside those, qbits and topics go by blocks per quest (QUESTS_FORMAT.md §3), ho
   (README's decisions, DECISIONS.md, `docs/map_studio/HANDOFF_LEAD.md` §2 and §5), and what each option costs.
   It answers DECISION / WHY / WHO ACTS / REVERSIBLE plus a one-line SUMMARY ROW. Meanwhile carry on, or take the
   option that is cheaper to undo. Tell the user which rulings were least certain.
-- Record each answer as the next row of the DECISIONS.md table (the next number is **D-256**: `| D-256 | <date> |
+- Record each answer as the next row of the DECISIONS.md table (the next number is **D-260**: `| D-260 | <date> |
   <question> | <decision> | <who acts> |`), with the decider's full answer in `reviews/D250_DECISION.md`. A user's own
   ruling is a U-n row (next U-25).
 - Risky or irreversible steps, commits and new spending still need the user.

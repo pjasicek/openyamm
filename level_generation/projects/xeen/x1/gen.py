@@ -296,7 +296,9 @@ HAMLET = [
 ]
 WILD = [
     ('building:oslo_hut', "Oslo's Hut", 1124, 34, 59, 'e', [1, 1], 'poor', 'round_hut', 10, {}),
-    ('building:celia_hut', "Celia's Hut", 1126, 44, 86, 'n', [1, 1], 'poor', 'cottage', -8, {'roof': T.THATCH}),
+    # D-259 (players' pin 020, 2026-12-23): in the flat behind the forest's south ridge, 11,300 from Derek's camp and out of
+    # its sight (was (44, 86), 4,500 off with a clear line between them)
+    ('building:celia_hut', "Celia's Hut", 1126, 46.5, 98.5, 'w', [1, 1], 'poor', 'cottage', -8, {'roof': T.THATCH}),
 ]
 
 def door_point(at, facing, fp):
@@ -1284,7 +1286,7 @@ def build():
     RISE = T.UPPER_H - 640
     # F100 (2026-12-17): its head at the town hall's door (41.25), the top tread level with the sill (town_fit_check
     # stairs.head_gap reads a flight up to a door as reaching its level)
-    structures.append({'id': 'thing:town_hall_steps', 'kind': 'stairs', 'line': [[48.75, 43.0], [48.75, 41.3]],
+    structures.append({'id': 'thing:town_hall_steps', 'kind': 'stairs', 'line': [[48.75, 43.0], [48.75, 41.25]],
                        'width': 384, 'rise': RISE, 'textures': {'wall': T.RETAIN_TEX},
                        'notes': 'The town hall stands on the upper terrace; a flight of steps down to the main street.'})
     for sid, x in (('thing:smith_lane_steps', 44.5), ('thing:bank_lane_steps', 56.5)):
@@ -1868,7 +1870,7 @@ def build():
         ('Travel pyramid', (84, 46)), ('Obelisk', (74, 34)), ('Fountain of Ability', (46, 70)),
         ('Waters of Power', (92, 50)), ('Wishing Well', (94, 92)), ('Shrine of Poison', (26, 82)),
         ('Water Reflector', (102, 96)), ("Orothin's statues", (67.5, 66.5)), ("The Spring Druid's stone", (26, 60)),
-        ("Derek's camp", (42, 78)), ("Celia's hut", (44, 86)), ("Oslo's hut", (34, 59)),
+        ("Derek's camp", (42, 78)), ("Celia's hut", (47, 99)), ("Oslo's hut", (34, 59)),
         ('Toad Meadow (Myra, Valia)', (76, 72)), ('Orc outpost west', (30, 29)), ('Orc outpost north', (56, 23)),
         ('Orc outpost east', (97, 31)), ('Pitchfork Falls', (104, 60)), ('Signpost, hill fork', (59.2, 33.2)),
         ('Signpost, south fork', (63, 72)), ('Signpost, tower path', (80.6, 73.4)),

@@ -313,3 +313,13 @@ Rebuilt on merge point 41, installed with its bake 01:20. F16: the sewer shaft a
   door 0, fit, faces, reach, props 0; playtest, daily, hostility and the extras d4_same_map_ferry,
   d4_skerry_water_walk, d4_octopods_shore pass (6 of 6); second regen identical; stale_bakes 0. Captures from 1,024
   in front at eye height: `output/xeen_fb/p10_outdoor2/mouths/shots/d4_before.jpg`, `d4_stage.jpg`.
+
+## 2026-12-23: players' pins 019-030 (D-257, D-258)
+
+- Lean-tos of the smithy and a Lakeside house fall away from their houses under the eaves; the smithy's chimney is stone.
+- The isle tower's 1-unit slits closed; its hanging storeys and Blackfang's show stone from beneath.
+- Second pass the same day: posts run on into the sheds' sloped ends and the gables; the ends of the smithy's open shed and
+  of the hide hut are boarded in timber.
+- Third pass: the smithy's shed is 208 high; at 176 it stopped the party at its edge.
+- Stage: audit 0 errors, door, wall, zones, props, fit and d85 as before; playtests pass. Captures
+  `output/pins_fb/p13_20261223/after/xeen/`.

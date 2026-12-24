@@ -16,6 +16,7 @@
 #include <cmath>
 #include <limits>
 #include <map>
+#include <optional>
 
 // How a plot becomes a building, as the buildings of the shipped maps are made (measured on Ravenshore, Harmondale,
 // New Sorpigal and Dagger Wound; the scripts are in output/studio_s4c/analysis).
@@ -37,8 +38,11 @@
 // `fascia` the upright band between wall and roof (Ravenshore 32). flat: a level top one can stand on, with a
 // `parapet` or battlements when asked. hip: four slopes to a ridge drawn in by `hip` from each end (half the
 // shorter side when left out: a pyramid over a square). gable: two slopes, the end walls running up to the ridge
-// in the `gable` texture. lean_to: one slope up from the low wall. cone: slopes from every wall to a tip (a
-// tower's cap, a tent). A `ridge` beam lies on a hip or gable roof's ridge.
+// in the `gable` texture. lean_to: one slope up from the low wall (`roof_low`; left out, a shed against another
+// part falls away from it and keeps its top under that part's walls, one that stands free falls to the plot's
+// front). The ends of both, in the wall's own texture, carry on the panels of the wall under them; a lean_to on
+// `posts` has them boarded in the `trim`. cone: slopes from every wall to a tip (a tower's cap, a tent). A `ridge`
+// beam lies on a hip or gable roof's ridge.
 //
 // Forms counted on the 42 shipped MM6-MM8 outdoor maps (output/studio_s4h/scripts/forms.py, 2026-11-13; heuristics,
 // so the counts are of their order, not exact): doors with a face over the ground in front of them, 109 under a
@@ -465,6 +469,13 @@ std::vector<double> bayEdgesOf(const OutdoorPartPlan &part, size_t wall, bool up
     {
         const double width = bay < widths.size() ? widths[bay] : 0.0;
         edges.push_back(edges.back() + (width > 0.0 ? width : share));
+    }
+
+    // Widths written for the whole wall end at its corner: a wall 199.01 long with bays of 199 left a slit one unit
+    // wide there once the two were rounded (X2's round hut, pin 2026-12-22).
+    if (shared == 0 && std::fabs(length - edges.back()) < 1.0)
+    {
+        edges.back() = length;
     }
 
     return edges;
@@ -1364,6 +1375,15 @@ private:
             return;
         }
 
+        // A roof on posts that the party cannot walk under is a wall it does not see (X1, X2, X4, X5 and D4's smithies,
+        // 2026-12-23: sheds of 176 stopped it at their edge). Open to the sky (a pen) a part may be as low as it likes.
+        if (part.posts > 0.0 && part.bottom == 0.0 && part.roof.form != "none" && !reachesGround(part)
+            && part.wallHeight < LeastOpenHeight)
+        {
+            add(at + ".wall_height", "an open part on `posts` under a roof is at least " + formatNumber(LeastOpenHeight)
+                + " high: the party stands 192 tall and stops at the edge of a lower one");
+        }
+
         const std::string postsShape = textOf(node, "posts_shape", "square");
         part.roundPosts = postsShape == "round";
 
@@ -1848,6 +1868,113 @@ private:
         }
     }
 
+    // The part of the same building a box shed stands against.
+    struct LeanedOn
+    {
+        size_t wall = 0;    // the shed's wall against it: 0 to 3, s, e, n or w
+        double top = 0.0;   // the top of that part's walls over the building's floor
+    };
+
+    // A lean_to's roof ends this far under the top of the walls it leans on, and rises at least this much.
+    static constexpr double LeanToGap = 8.0;
+    static constexpr double LeanToLeastRise = 32.0;
+    // Parts this near each other stand against each other.
+    static constexpr double LeanToReach = 32.0;
+    // The least height of a roof on posts: the party's body (192, game/outdoor/OutdoorMovementController) and a little.
+    static constexpr double LeastOpenHeight = 200.0;
+
+    // The extent of a part in the plot's own frame: west, north, east, south.
+    std::array<double, 4> extentOf(const YAML::Node &node) const
+    {
+        const std::string shape = textOf(node, "shape", "box");
+        Point2 at = {0.0, 0.0};
+
+        if (shape == "outline")
+        {
+            std::array<double, 4> extent = {1.0e18, 1.0e18, -1.0e18, -1.0e18};
+            const YAML::Node outline = childOf(node, "outline");
+
+            for (size_t index = 0; outline.IsDefined() && outline.IsSequence() && index < outline.size(); ++index)
+            {
+                if (pointOf(outline[index], at))
+                {
+                    extent = {std::min(extent[0], at[0]), std::min(extent[1], at[1]), std::max(extent[2], at[0]),
+                        std::max(extent[3], at[1])};
+                }
+            }
+
+            return extent;
+        }
+
+        Point2 size = {(m_rectangle[2] - m_rectangle[0]) * OutdoorCellSize,
+            (m_rectangle[3] - m_rectangle[1]) * OutdoorCellSize};
+
+        if (shape == "round")
+        {
+            const double radius = numberOr(node, "radius", 0.0);
+            at = {size[0] * 0.5, size[1] * 0.5};
+            pointOf(childOf(node, "at"), at);
+            return {at[0] - radius, at[1] - radius, at[0] + radius, at[1] + radius};
+        }
+
+        pointOf(childOf(node, "at"), at);
+        pointOf(childOf(node, "size"), size);
+        return {at[0], at[1], at[0] + size[0], at[1] + size[1]};
+    }
+
+    // The other part of the plot this shed touches along its longest stretch, at least as high as the shed's walls
+    // (a bench or a crate beside it is none). Without one the shed stands free.
+    std::optional<LeanedOn> leanedOn(const YAML::Node &node, const OutdoorPartPlan &part) const
+    {
+        const YAML::Node parts = childOf(m_plot, "parts");
+        std::optional<LeanedOn> found;
+
+        if (!parts.IsDefined() || !parts.IsSequence())
+        {
+            return found;
+        }
+
+        const std::array<double, 4> own = extentOf(node);
+        const double eaves = part.bottom + part.wallHeight;
+        double longest = 0.0;
+
+        for (size_t index = 0; index < parts.size(); ++index)
+        {
+            const YAML::Node other = parts[index];
+
+            if (other.is(node))
+            {
+                continue;
+            }
+
+            const double bottom = numberOr(other, "bottom", 0.0);
+            double height = OutdoorPartPlan().wallHeight;
+            numberOfNode(fieldOf(other, m_plot, "wall_height"), height);
+
+            if (bottom + height < eaves || bottom >= eaves)
+            {
+                continue;
+            }
+
+            const std::array<double, 4> its = extentOf(other);
+            // How far the other part reaches in past the shed's walls s, e, n and w; below 0 it stands off.
+            const std::array<double, 4> reach = {own[3] - its[1], own[2] - its[0], its[3] - own[1], its[2] - own[0]};
+            const size_t wall = std::min_element(reach.begin(), reach.end()) - reach.begin();
+            const bool level = wall % 2 == 0;
+            const double depth = level ? own[3] - own[1] : own[2] - own[0];
+            const double along = level ? std::min(own[2], its[2]) - std::max(own[0], its[0])
+                : std::min(own[3], its[3]) - std::max(own[1], its[1]);
+
+            if (reach[wall] >= -LeanToReach && reach[wall] <= depth * 0.5 && along > longest)
+            {
+                longest = along;
+                found = LeanedOn{wall, bottom + height};
+            }
+        }
+
+        return found;
+    }
+
     void readRoof(const YAML::Node &node, const std::string &at, OutdoorPartPlan &part)
     {
         OutdoorRoofPlan &roof = part.roof;
@@ -2041,7 +2168,13 @@ private:
         const YAML::Node battlements = fieldOf(node, m_plot, "battlements");
         roof.battlements = battlements.IsDefined() && battlements.IsScalar() && battlements.Scalar() == "true";
         const std::string along = textField(node, "ridge_along");
-        const std::string low = textField(node, "roof_low", textOf(m_plot, "facing", "s"));
+        std::string low = textField(node, "roof_low");
+        const std::optional<LeanedOn> leaned = roof.form == "lean_to" && box ? leanedOn(node, part) : std::nullopt;
+
+        if (low.empty())
+        {
+            low = leaned ? std::string(1, "nwse"[leaned->wall]) : textOf(m_plot, "facing", "s");
+        }
 
         if (roof.form == "lean_to")
         {
@@ -2197,6 +2330,23 @@ private:
 
             roof.rise = std::round(run * oy::tan(pitch * Pi / 180.0));
             roof.slope = oy::tan(pitch * Pi / 180.0);
+        }
+
+        // A shed that gives neither its roof's height nor its pitch ends under the top of the walls it leans on.
+        if (leaned && !ownHeight && !ownPitch && static_cast<size_t>(roof.along - '0') == (leaned->wall + 2) % 4)
+        {
+            const double room = leaned->top - part.bottom - part.wallHeight - roof.fascia - LeanToGap;
+
+            if (room >= LeanToLeastRise)
+            {
+                roof.rise = std::min(roof.rise, std::floor(room));
+            }
+            else if (m_pWarnings != nullptr)
+            {
+                m_pWarnings->push_back(m_path + at + ".wall_height: the walls of this lean_to are as high as the "
+                    "part it leans on, so its roof rises over that part's eaves: lower its `wall_height`, or give "
+                    "`roof_height`");
+            }
         }
 
         if (roof.rise < 0.0 || roof.rise > 4096.0 || roof.eaves < 0.0 || roof.eaves > 256.0 || roof.fascia < 0.0
@@ -6708,6 +6858,176 @@ private:
             * m_building.back[1]) / length > 0.7;
     }
 
+    // The row of 256 the walls' top lies in, and where it begins (the rows above the lowest begin over the band).
+    std::pair<int, double> topRow() const
+    {
+        int row = 0;
+        double foot = m_floor;
+
+        while (m_floor + (row + 1) * RowHeight + m_part.band < m_top - 0.5)
+        {
+            ++row;
+            foot = m_floor + row * RowHeight + m_part.band;
+        }
+
+        return {row, foot};
+    }
+
+    // Panels of a wall's top row side by side whose texels run on from one to the next (as raiseWall lays them, each
+    // from its picture's edge): from and to along the wall, and how many texels lie across them.
+    struct WallRun
+    {
+        double from = 0.0;
+        double to = 0.0;
+        double across = 0.0;
+    };
+
+    std::vector<WallRun> topRuns(size_t wall) const
+    {
+        const int row = topRow().first;
+        const std::vector<std::string> &bays = row == 0 ? m_part.bays[wall] : m_part.upperBays[wall];
+        const std::vector<double> edges = bayEdgesOf(m_part, wall, row > 0);
+        const std::vector<std::vector<double>> &widthRows = row > 0 ? m_part.upperBayWidths : m_part.bayWidths;
+        const std::vector<double> widths = wall < widthRows.size() ? widthRows[wall] : std::vector<double>();
+        std::vector<WallRun> runs;
+
+        for (size_t bay = 0; bay + 1 < edges.size(); ++bay)
+        {
+            const std::string role = bay < bays.size() ? bays[bay] : "wall";
+            const std::map<std::string, std::array<double, 2>>::const_iterator fitted = m_part.fitted.find(role);
+            const double across = fitted != m_part.fitted.end() ? fitted->second[0]
+                : bay < widths.size() && widths[bay] > 0.0 ? widths[bay] : BayWidth;
+
+            if (bay > 0 && role == "wall" && (bay - 1 < bays.size() ? bays[bay - 1] : "wall") == role
+                && fitted == m_part.fitted.end() && sameEvent(wall, row, bay - 1, bay))
+            {
+                // Plain bays side by side: one face in the wall, its texels spread over all of it.
+                runs.back().to = edges[bay + 1];
+                runs.back().across += across;
+                continue;
+            }
+
+            runs.push_back({edges[bay], edges[bay + 1], across});
+        }
+
+        // Whole panels at one scale run on into the next: one face, cut nowhere.
+        for (size_t index = 1; index < runs.size();)
+        {
+            WallRun &before = runs[index - 1];
+            const WallRun &run = runs[index];
+
+            if (std::fabs(std::remainder(before.across, BayWidth)) < 1.0e-6
+                && std::fabs(before.across * (run.to - run.from) - run.across * (before.to - before.from)) < 1.0e-3)
+            {
+                before.to = run.to;
+                before.across += run.across;
+                runs.erase(runs.begin() + static_cast<std::ptrdiff_t>(index));
+                continue;
+            }
+
+            ++index;
+        }
+
+        return runs;
+    }
+
+    // Whether what stands over a wall (the `gable` end of a roof, a `parapet`) carries that wall on: the same texture
+    // on an upright wall of bays.
+    bool carriesWallOn(size_t wall, const std::string &role) const
+    {
+        return texture(role) == texture("wall") && m_part.posts <= 0.0 && m_part.taper == 1.0
+            && m_part.batter == 0.0 && wall < m_part.bays.size() && !backWall(wall);
+    }
+
+    // The end of a roof or a parapet over a wall (`points` in the wall's plane or out over it, `down` their texels
+    // down), in the wall's plain panel, cut where the wall's panels end, each piece with the texels across it that its
+    // panel has: a timber frame's posts go on up to the roof instead of standing beside those under them (players' pins
+    // 2026-12-22, X1 and X2).
+    void faceOverWall(size_t wall, const std::vector<OutdoorModelPoint> &points, const std::vector<double> &down,
+        uint16_t event)
+    {
+        const Point2 &left = m_part.outline[wall];
+        const Point2 &right = m_part.outline[(wall + 1) % m_count];
+        const double length = std::max(lengthOf(left, right), 1.0e-9);
+        const auto alongOf = [&](const OutdoorModelPoint &point)
+        {
+            return ((point[0] - left[0]) * (right[0] - left[0]) + (point[1] - left[1]) * (right[1] - left[1])) / length;
+        };
+        const std::vector<WallRun> runs = topRuns(wall);
+
+        for (size_t index = 0; index < runs.size(); ++index)
+        {
+            const WallRun &run = runs[index];
+            std::vector<OutdoorModelPoint> kept = points;
+            std::vector<double> keptDown = down;
+
+            // The end panels run on past the wall's corners, under eaves.
+            for (const bool far : {false, true})
+            {
+                if (far ? index + 1 == runs.size() : index == 0)
+                {
+                    continue;
+                }
+
+                const double limit = far ? run.to : run.from;
+                std::vector<OutdoorModelPoint> next;
+                std::vector<double> nextDown;
+
+                for (size_t corner = 0; corner < kept.size(); ++corner)
+                {
+                    const size_t other = (corner + 1) % kept.size();
+                    const double here = (alongOf(kept[corner]) - limit) * (far ? -1.0 : 1.0);
+                    const double there = (alongOf(kept[other]) - limit) * (far ? -1.0 : 1.0);
+
+                    if (here >= -1.0e-6)
+                    {
+                        next.push_back(kept[corner]);
+                        nextDown.push_back(keptDown[corner]);
+                    }
+
+                    if ((here > 1.0e-6 && there < -1.0e-6) || (here < -1.0e-6 && there > 1.0e-6))
+                    {
+                        const double share = here / (here - there);
+                        OutdoorModelPoint cut = {};
+
+                        for (size_t axis = 0; axis < 3; ++axis)
+                        {
+                            cut[axis] = kept[corner][axis] + (kept[other][axis] - kept[corner][axis]) * share;
+                        }
+
+                        if (std::fabs(kept[corner][2] - kept[other][2]) > 0.5)
+                        {
+                            // Up to the next whole unit: rounded down, it left a slit under the roof's edge.
+                            cut[2] = std::ceil(cut[2] - 1.0e-6);
+                        }
+
+                        next.push_back(cut);
+                        nextDown.push_back(keptDown[corner] + (keptDown[other] - keptDown[corner]) * share);
+                    }
+                }
+
+                kept = next;
+                keptDown = nextDown;
+            }
+
+            if (kept.size() < 3)
+            {
+                continue;
+            }
+
+            std::vector<std::array<double, 2>> texels;
+
+            for (size_t corner = 0; corner < kept.size(); ++corner)
+            {
+                texels.push_back({(alongOf(kept[corner]) - run.from) * run.across / std::max(run.to - run.from, 1.0e-9),
+                    keptDown[corner]});
+            }
+
+            // The wall's plain panel over its corner posts and windows too: those are pictures shown once, whole.
+            texelFace(kept, texture("wall"), texels, event);
+        }
+    }
+
     void raiseWall(size_t wall)
     {
         const double length = lengthOf(m_part.outline[wall], m_part.outline[(wall + 1) % m_count]);
@@ -7140,14 +7460,48 @@ private:
             surface({at(lowLeft, m_foot), at(lowRight, m_foot), at(highRight, tip), at(highLeft, tip)},
                 roofTexture, event);
             // The back wall above the eaves, and the two cheeks.
+            const size_t right = (low + 1) % 4;
+            const size_t behind = (low + 2) % 4;
+            const size_t left = (low + 3) % 4;
+            const std::vector<OutdoorModelPoint> backPoints = {at(highRight, m_foot), at(highLeft, m_foot),
+                at(highLeft, tip), at(highRight, tip)};
+            const std::vector<OutdoorModelPoint> rightPoints = {at(lowRight, m_foot), at(highRight, m_foot),
+                at(highRight, tip)};
+            const std::vector<OutdoorModelPoint> leftPoints = {at(highLeft, m_foot), at(lowLeft, m_foot),
+                at(highLeft, tip)};
+
+            // Over a wall that it carries on: on up from the texels at the wall's top; where that would run into the
+            // frame along the texture's top edge, from its middle instead (what stands upright in it is the same
+            // there). Over posts there is no wall to carry on (a panel of the wall there showed its frame in odd
+            // places): boarded in the trim.
+            constexpr double Frame = 16.0;
+            const double wallTexel = RowHeight - (m_top - topRow().second);
+            const double footTexel = wallTexel - roof.rise >= Frame ? wallTexel
+                : roof.rise + std::max(0.0, (RowHeight - roof.rise) * 0.5);
+            const std::string &end = m_part.posts > 0.0 && gable == texture("wall") ? trim : gable;
+            const auto raiseEnd = [&](size_t wall, const std::vector<OutdoorModelPoint> &points,
+                const std::vector<std::array<double, 2>> &texels)
+            {
+                if (!carriesWallOn(wall, "gable"))
+                {
+                    texelFace(points, end, texels, event);
+                    return;
+                }
+
+                std::vector<double> down;
+
+                for (const std::array<double, 2> &texel : texels)
+                {
+                    down.push_back(texel[1] + footTexel - roof.rise);
+                }
+
+                faceOverWall(wall, points, down, event);
+            };
             const double back = lengthOf(highRight, highLeft);
-            texelFace({at(highRight, m_foot), at(highLeft, m_foot), at(highLeft, tip), at(highRight, tip)},
-                gable, {{0.0, roof.rise}, {back, roof.rise}, {back, 0.0}, {0.0, 0.0}}, event);
+            raiseEnd(behind, backPoints, {{0.0, roof.rise}, {back, roof.rise}, {back, 0.0}, {0.0, 0.0}});
             const double depth = lengthOf(lowRight, highRight);
-            texelFace({at(lowRight, m_foot), at(highRight, m_foot), at(highRight, tip)}, gable,
-                {{0.0, roof.rise}, {depth, roof.rise}, {depth, 0.0}}, event);
-            texelFace({at(highLeft, m_foot), at(lowLeft, m_foot), at(highLeft, tip)}, gable,
-                {{0.0, roof.rise}, {depth, roof.rise}, {0.0, 0.0}}, event);
+            raiseEnd(right, rightPoints, {{0.0, roof.rise}, {depth, roof.rise}, {depth, 0.0}});
+            raiseEnd(left, leftPoints, {{0.0, roof.rise}, {depth, roof.rise}, {0.0, 0.0}});
             return;
         }
 
@@ -7245,6 +7599,21 @@ private:
                 {
                     points.push_back(at(left, leftShoulder));
                     texels.push_back({0.0, tip - leftShoulder});
+                }
+
+                const size_t wall = (far ? start + 1 : start + 3) % 4;
+
+                if (carriesWallOn(wall, "gable"))
+                {
+                    std::vector<double> down;
+
+                    for (const std::array<double, 2> &texel : texels)
+                    {
+                        down.push_back(texel[1]);
+                    }
+
+                    faceOverWall(wall, points, down, event);
+                    continue;
                 }
 
                 texelFace(points, gable, texels, event);
@@ -8442,7 +8811,7 @@ private:
                 const Point2 inTo = mitreEnd ? meeting(wall, -ParapetThickness, next, -ParapetThickness)
                     : stretch[1] >= length - 0.5 ? meeting(wall, -ParapetThickness, next, 0.0)
                     : onWall(wall, stretch[1], ParapetThickness);
-                parapetBlock(outFrom, outTo, inFrom, inTo, m_top, kerb, !mitreStart, !mitreEnd, wallTexture);
+                parapetBlock(wall, outFrom, outTo, inFrom, inTo, m_top, kerb, !mitreStart, !mitreEnd, wallTexture);
 
                 if (!roof.battlements)
                 {
@@ -8462,16 +8831,34 @@ private:
                 {
                     const double from = (merlons > 1 ? merlon * pitch : (run - MerlonWidth) * 0.5) / run;
                     const double to = from + std::min(MerlonWidth, run) / run;
-                    parapetBlock(along(outFrom, outTo, from), along(outFrom, outTo, to), along(inFrom, inTo, from),
-                        along(inFrom, inTo, to), kerb, high, true, true, wallTexture);
+                    parapetBlock(wall, along(outFrom, outTo, from), along(outFrom, outTo, to),
+                        along(inFrom, inTo, from), along(inFrom, inTo, to), kerb, high, true, true, wallTexture);
                 }
             }
         }
     }
 
-    // A block of parapet from `low` to `high`: its outer and inner faces, its top and the ends asked for.
-    void parapetBlock(const Point2 &outFrom, const Point2 &outTo, const Point2 &inFrom, const Point2 &inTo, double low,
-        double high, bool startEnd, bool endEnd, const std::string &textureName)
+    // The outer face of a parapet (or of a merlon on it) over a wall: in the wall's own texture it carries on the
+    // panels under it (D3's flat-roofed houses: their beams stood beside the posts), else a texel a unit.
+    void parapetFace(size_t wall, const Point2 &from, const Point2 &to, double low, double high,
+        const std::string &textureName)
+    {
+        const double height = high - low;
+        const double width = lengthOf(from, to);
+        const std::vector<OutdoorModelPoint> points = {at(from, low), at(to, low), at(to, high), at(from, high)};
+
+        if (carriesWallOn(wall, "parapet"))
+        {
+            faceOverWall(wall, points, {height, height, 0.0, 0.0}, m_nameEvent);
+            return;
+        }
+
+        texelFace(points, textureName, {{0.0, height}, {width, height}, {width, 0.0}, {0.0, 0.0}}, m_nameEvent);
+    }
+
+    // A block of parapet over a wall from `low` to `high`: its outer and inner faces, its top and the ends asked for.
+    void parapetBlock(size_t wall, const Point2 &outFrom, const Point2 &outTo, const Point2 &inFrom, const Point2 &inTo,
+        double low, double high, bool startEnd, bool endEnd, const std::string &textureName)
     {
         const double height = high - low;
         const auto upright = [&](const Point2 &from, const Point2 &to)
@@ -8484,7 +8871,12 @@ private:
                     {{0.0, height}, {width, height}, {width, 0.0}, {0.0, 0.0}}, m_nameEvent);
             }
         };
-        upright(outFrom, outTo);
+
+        if (lengthOf(outFrom, outTo) >= 0.5)
+        {
+            parapetFace(wall, outFrom, outTo, low, high, textureName);
+        }
+
         upright(inTo, inFrom);
 
         if (startEnd)
@@ -8518,10 +8910,17 @@ private:
         }
 
         surface(floor, texture("roof"), event);
+        const auto outerBand = [&](double top)
+        {
+            for (size_t wall = 0; wall < m_count; ++wall)
+            {
+                parapetFace(wall, outer[wall], outer[(wall + 1) % m_count], m_top, top, wallTexture);
+            }
+        };
 
         if (!roof.battlements)
         {
-            band(outer, m_top, high, false, wallTexture);
+            outerBand(high);
             band(inner, m_top, high, true, wallTexture);
             ring(inner, outer, high, false, wallTexture);
             return;
@@ -8530,7 +8929,7 @@ private:
         // Merlons: blocks of the parapet's height with gaps as wide between them, a block at each end of a side;
         // under the gaps the parapet is a kerb of a quarter of its height.
         const double kerb = m_top + roof.parapet * 0.25;
-        band(outer, m_top, kerb, false, wallTexture);
+        outerBand(kerb);
         band(inner, m_top, kerb, true, wallTexture);
         ring(inner, outer, kerb, false, wallTexture);
 
@@ -8560,8 +8959,7 @@ private:
                     {0.0, 0.0}};
                 const std::vector<std::array<double, 2>> sideTexels = {{0.0, height}, {ParapetThickness, height},
                     {ParapetThickness, 0.0}, {0.0, 0.0}};
-                texelFace({at(outFrom, kerb), at(outTo, kerb), at(outTo, high), at(outFrom, high)},
-                    wallTexture, texels, event);
+                parapetFace(index, outFrom, outTo, kerb, high, wallTexture);
                 texelFace({at(inTo, kerb), at(inFrom, kerb), at(inFrom, high), at(inTo, high)}, wallTexture,
                     texels, event);
                 texelFace({at(outTo, kerb), at(inTo, kerb), at(inTo, high), at(outTo, high)}, wallTexture,

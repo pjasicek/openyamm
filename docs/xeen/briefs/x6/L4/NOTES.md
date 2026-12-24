@@ -425,3 +425,10 @@ two services and two homes on a flat pan, as L1 and D-31 approved, and from the 
   (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).
 - D-212: `tools/xeen/empty_zones.yml` keeps Saul the Hermit's D-85 ring quiet (`at [-16845, -3379]`, 5,888, anchor `npc
   4602`): the largest zone 297 tiles (was 536, over 520), deepest 9,359; `empty_zones.py --check` passes.
+
+## 2026-12-23: aligned posts, tower undersides, horseshoes (D-257, D-258)
+
+- The parapets of house 1 and of Castle Basenji carry on the panels under them.
+- Two horseshoes south of Sphinx Wells' stables.
+- The generator gave the installed map back but for these. Audit 0 errors; door, wall, zones, props, fit and slit checks as
+  before; playtests pass. Captures `output/pins_fb/p13_20261223/after/xeen/`.

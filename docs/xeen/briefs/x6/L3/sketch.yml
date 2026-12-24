@@ -2862,6 +2862,9 @@ actors:
   - {monster: "11929", at: [69.6, 90.2], spread: 0, group: 53, npc: 4601, notes: "The Summer Druid (A4 4601, Q-C1) in her grove; D-91: lane S's row 11929 Xeen Druidess (Druidess A's body)."}
   - {monster: "370", at: [57.75, 57.12], spread: 0, group: 47, hostile: false, notes: D-96 villager of Sphinx Wells (villagers.yml)}
   - {monster: "379", at: [58.5, 61.62], spread: 0, group: 47, hostile: false, notes: D-96 villager of Sphinx Wells (villagers.yml)}
+items:
+  - {id: item:horseshoe_sphinx_wells_1, item: 656, at: [62.02, 60.45]}
+  - {id: item:horseshoe_sphinx_wells_2, item: 656, at: [62.36, 60.4]}
 sounds:
   - {id: sound:bed_desert_1, at: [27, 25], sound: xeen_amb_desert, radius: 15000, inner_radius: 6000, volume: 0.4, pan: false}
   - {id: sound:bed_desert_10, at: [41, 97.5], sound: xeen_amb_desert, radius: 15000, inner_radius: 6000, volume: 0.4, pan: false}

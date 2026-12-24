@@ -1481,8 +1481,8 @@ structures:
     facing: n
     parts:
       - {id: base, shape: round, at: [1024, 1024], radius: 768, sides: 12, textures: {door: xvtdoorw, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwall}, wall_height: 1152, walls: {"6": [[wall, 71], [door, 256], [wall, 71]]}, windows: none, roof: none, door_height: 320}
-      - {id: mid, shape: round, at: [1024, 1024], radius: 640, sides: 12, bottom: 1152, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 1024, windows: alternate, roof: none}
-      - {id: top, shape: round, at: [1024, 1024], radius: 512, sides: 12, bottom: 2176, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: hwm2rf, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 768, windows: alternate, roof: cone, roof_pitch: 70}
+      - {id: mid, shape: round, at: [1024, 1024], radius: 640, sides: 12, bottom: 1152, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvtwall, wall: xvtwall, window: xvtwin}, wall_height: 1024, windows: alternate, roof: none}
+      - {id: top, shape: round, at: [1024, 1024], radius: 512, sides: 12, bottom: 2176, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: hwm2rf, trim: xvtwall, wall: xvtwall, window: xvtwin}, wall_height: 768, windows: alternate, roof: cone, roof_pitch: 70}
     floor: 1000
     door:
       leaves: 2

@@ -425,3 +425,8 @@ counts them: 5 `fit.stuck` (Scraps at the kennel stair's 256-high mouth, both Bo
 openings). gen.py `LEASH` (from `--suggest`, rounded down to 32): Iron Vithnipravad 256, Argonax 448, Scraps 768;
 posts unchanged. `playtest_dragon.yml` adds three waits just beyond each opening (no dragon's middle within radius + 64
 = 184 of it). Fit 5 -> 0, audit 0 errors, playtests 5 of 5 from the stage, installed and baked, MAW reserve rerun.
+
+## For the next rebuild (2026-12-23, D-257, D-258)
+
+- Two horseshoes (item 656) at Kalindra's stables, as plain items in `gen.py` OBJECTS (rules in
+  `common/horseshoes.py`). Not before, as a changed item count resets the map's saved state.

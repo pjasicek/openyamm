@@ -54,7 +54,8 @@ def main():
             if title == 'nil':
                 continue
             for hook in re.findall(r'XeenQuests\.hook\("([^"]+)"\)', body):
-                if hook not in hooks or f'QBit({hooks[hook][1]})' in body:   # the event reads the spent bit itself
+                # the event reads the spent bit itself (either spelling the studio writes)
+                if hook not in hooks or f'QBit({hooks[hook][1]})' in body or f'QuestBit({hooks[hook][1]})' in body:
                     continue
                 where = f'{stem}: prompt.empty: {eid} ({title}) calls {hook}, spent line "{hooks[hook][0]}" in a window'
                 if (stem, eid, hook) in KEPT:

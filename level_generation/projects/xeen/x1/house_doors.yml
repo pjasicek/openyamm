@@ -361,8 +361,8 @@
 - title: Celia's Hut
   house: 4037
   door:
-  - 44.43041344951997
-  - 86.00486596562922
-  facing: n
+  - 46.504865965629214
+  - 99.06958655048004
+  facing: w
   building: building:celia_hut
   index: null

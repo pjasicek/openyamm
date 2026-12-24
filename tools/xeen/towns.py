@@ -172,8 +172,8 @@ def wiring_doors(key):
 
 def script_errors(key, town, script_text):
     """Each non-mirror house is entered by some event of the installed map script; each event entering a house with
-    `opens:` tests that qbit (`QBit(n)` or `Xeen.isSet("name")`) before it does and shows the file's closed_text
-    (TOWNS_FORMAT section 1)."""
+    `opens:` tests that qbit (`QBit(n)`, the studio's newer `evt.HasQuestBit(n)` or `Xeen.isSet("name")`) before it does
+    and shows the file's closed_text (TOWNS_FORMAT section 1)."""
     events = script_text.split('\nRegisterEvent(')
     errors = []
     for house in town['houses']:
@@ -190,7 +190,7 @@ def script_errors(key, town, script_text):
             number = gen_towns.quest_qbit(house['opens'])
         except gen_towns.TownError:
             continue  # the name waits for A3 (reported with the routes' qbits)
-        tests = (f'QBit({number})', f'Xeen.isSet("{house["opens"]}")')
+        tests = (f'QBit({number})', f'evt.HasQuestBit({number})', f'Xeen.isSet("{house["opens"]}")')
         for event in entering:
             before = event.split(f'evt.EnterHouse({house["id"]})')[0]
             if not any(test in before for test in tests):

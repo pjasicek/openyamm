@@ -377,3 +377,15 @@ lock); minimap re-rendered with `present/ice_minimap.py` as `redo_minimap.sh` do
   randon, hostility and the extras x5_winterkill_ghosts_move, x5_winterkill_mirror_opens pass; second regen identical.
   The sketch changed only by those `upper_walls` rows and `windows` values
   (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).
+
+## 2026-12-23: players' pins 019-030 (D-257, D-258)
+
+- Lean-tos of a Winterkill house, the monastery's training hall and Halon's workshop fall away from their houses under the
+  eaves; the workshop's chimney is stone. Darkstone's hanging storeys show stone from beneath.
+- `level_pads.py` STANDING and APART keep the Cyclops' outpost's three pads as installed: read back level, they merged and
+  would have moved the land between them.
+- Second pass the same day: posts run on into the sheds' sloped ends and the gables; the ends of the workshop's open shed
+  and of the trapper's shed are boarded in timber.
+- Third pass: the workshop's shed is 208 high; at 176 it stopped the party at its edge.
+- Stage: audit 0 errors, door, wall, zones, props, fit and d85 as before; playtests pass. Captures
+  `output/pins_fb/p13_20261223/after/xeen/`.

@@ -244,13 +244,13 @@ districts:
       - {building: building:fringe_meadows, index: 5, at: [55.5, 62], facing: w, turn: 6, parts: [{id: body, at: [160, 64], size: [544, 640], porches: [{wall: w, depth: 128, height: 224, posts: 24, floor: 16}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 48, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1}, kit: timber, door: {part: body, wall: w}}
       - {building: building:fringe_meadows, index: 6, at: [57.5, 64], facing: s, parts: [{id: body, at: [48, 336], size: [672, 384], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 45, verge: 40, ridge_along: ew}, {id: wing, at: [384, 64], size: [272, 352], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 45, verge: 40, verge_walls: [n], ridge_along: ns}], textures: {base: cwb1}, kit: grey, door: {part: body, wall: s}}
       - {building: building:oslo_hut, at: [34, 59], facing: s, turn: -80, parts: [{id: body, shape: round, at: [256, 256], radius: 215, sides: 10, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvthat, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, roof: cone, tiers: [[48, 128], [80, 96], [96, 64]]}], textures: {base: cwb1}, house: 4036, title: Oslo's Hut, kit: poor, door: {part: body}}
-      - {building: building:celia_hut, at: [44, 86], facing: n, turn: -8, parts: [{id: body, at: [64, 64], size: [384, 384], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvthat, trim: xvbeam, wall: xvwall, window: xvwin}, roof: hip, roof_pitch: 38, eaves: 24}], textures: {base: cwb1}, house: 4037, title: Celia's Hut, kit: poor, door: {part: body, wall: n}}
+      - {building: building:celia_hut, at: [46.5, 98.5], facing: w, turn: -8, parts: [{id: body, at: [64, 64], size: [384, 384], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvthat, trim: xvbeam, wall: xvwall, window: xvwin}, roof: hip, roof_pitch: 38, eaves: 24}], textures: {base: cwb1}, house: 4037, title: Celia's Hut, kit: poor, door: {part: body, wall: w}}
   - space: town:vertigo
     polygon: [[31, 37], [71, 37], [71, 62], [31, 62]]
   - space: district:vertigo_core
     polygon: [[42, 38], [62, 38], [62, 50], [42, 50]]
     plots:
-      - {building: building:weapon_shop, at: [42.5, 42], facing: s, door_to: link:main_street, parts: [{id: body, at: [48, 64], size: [537, 608], signs: [{wall: s, bay: 0, texture: sgweapon, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 45, verge: 40, ridge_along: ns}, {id: chimney, at: [473, 144], size: [96, 96], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: none, roof: flat}, {id: shed, at: [585, 128], size: [135, 512], posts: 24, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, windows: none, roof: lean_to}], floor: 640, textures: {base: cwb1}, house: 4001, title: Norman's Ironworks, kit: grey, door: {part: body, wall: s}}
+      - {building: building:weapon_shop, at: [42.5, 42], facing: s, door_to: link:main_street, parts: [{id: body, at: [48, 64], size: [537, 608], signs: [{wall: s, bay: 0, texture: sgweapon, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 45, verge: 40, ridge_along: ns}, {id: chimney, at: [473, 144], size: [96, 96], textures: {roof: cwb, trim: cwb1, wall: cwb1}, wall_height: 512, windows: none, roof: flat}, {id: shed, at: [585, 128], size: [135, 512], posts: 24, textures: {door: xvdoor, gable: xvwall, post_left: xvwall, post_right: xvwall, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwall}, wall_height: 208, windows: none, roof: lean_to}], floor: 640, textures: {base: cwb1}, house: 4001, title: Norman's Ironworks, kit: grey, door: {part: body, wall: s}}
       - {building: building:armour_shop, at: [45, 42], facing: s, door_to: link:main_street, parts: [{id: body, at: [96, 80], size: [320, 576], signs: [{wall: s, bay: 0, texture: 7sgarm, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {s: [[post_left, 96], [door, 128], [post_right, 96]]}, roof: none}, {id: upper, at: [48, 48], size: [416, 656], bottom: 256, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, roof: gable, roof_pitch: 50, eaves: 24, verge: 40, ridge_along: ew}], floor: 640, textures: {base: cwb1}, house: 4002, title: Vertigo Armoury, kit: timber, door: {part: body, wall: s}}
       - {building: building:town_hall, at: [47.5, 39], facing: s, door_to: link:main_street, parts: [{id: hall, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: gable, roof_pitch: 45}, {id: tower, at: [448, 768], size: [384, 384], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 1024, walls: {s: [[wall, 64], [door, 256], [wall, 64]]}, upper_walls: {s: [[wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64]]}, windows: none, roof: hip, roof_pitch: 55}], textures: {base: cwb1}, house: 4003, title: Vertigo Town Hall, kit: rich, door: {leaves: 2, part: tower, wall: s}}
       - {building: building:magic_shop, at: [52.5, 42], facing: s, door_to: link:main_street, parts: [{id: tower, shape: round, at: [384, 309], radius: 261, sides: 10, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: alternate, roof: cone, roof_pitch: 62}, {id: body, at: [168, 398], size: [430, 322], signs: [{wall: s, bay: 0, texture: sgmagi, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 48, verge: 40, verge_walls: [s], ridge_along: ns}], floor: 640, textures: {base: cwb1}, house: 4004, title: Gilbert's Hexes, kit: plaster, door: {part: body, wall: s}}
@@ -791,31 +791,27 @@ scatter:
     count: 1
     circle: {at: [16.96, 56.189], r: 0.1}
   - id: scatter:wild
-    decoration: 7dec18
-    count: 1
-    circle: {at: [18.281, 90.653], r: 0.1}
-  - id: scatter:wild
     decoration: 7rock09
     count: 1
     circle: {at: [10.822, 6.072], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock08
+    decoration: 7rock09
     count: 1
     circle: {at: [15.818, 18.135], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7tree16
     count: 1
     circle: {at: [6.122, 76.146], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7tree22
     count: 1
     circle: {at: [18.395, 25.36], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7rock09
     count: 1
     circle: {at: [7.06, 17.592], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7tree16
     count: 1
     circle: {at: [6.641, 9.674], r: 0.1}
   - id: scatter:wild
@@ -823,15 +819,15 @@ scatter:
     count: 1
     circle: {at: [10.589, 21.674], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree13
+    decoration: 7tree16
     count: 1
     circle: {at: [8.177, 84.178], r: 0.1}
   - id: scatter:wild
-    decoration: flower02
+    decoration: 7tree13
     count: 1
     circle: {at: [15.599, 60.578], r: 0.1}
   - id: scatter:wild
-    decoration: flower01
+    decoration: flower02
     count: 1
     circle: {at: [13.484, 79.934], r: 0.1}
   - id: scatter:wild
@@ -839,59 +835,59 @@ scatter:
     count: 1
     circle: {at: [13.632, 28.012], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: flower02
     count: 1
     circle: {at: [11.208, 100.777], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7tree22
     count: 1
     circle: {at: [11.548, 12.686], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7tree13
     count: 1
     circle: {at: [12.198, 84.018], r: 0.1}
   - id: scatter:wild
-    decoration: bush03
+    decoration: 7tree16
     count: 1
     circle: {at: [9.926, 42.924], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree13
+    decoration: bush03
     count: 1
     circle: {at: [6.088, 97.356], r: 0.1}
   - id: scatter:wild
-    decoration: flower02
+    decoration: 7tree13
     count: 1
     circle: {at: [14.953, 97.372], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: flower02
     count: 1
     circle: {at: [17.213, 65.331], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree13
+    decoration: 7tree16
     count: 1
     circle: {at: [12.827, 54.832], r: 0.1}
   - id: scatter:wild
-    decoration: flower01
+    decoration: 7tree13
     count: 1
     circle: {at: [17.795, 42.222], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7tree16
     count: 1
     circle: {at: [16.674, 9.337], r: 0.1}
   - id: scatter:wild
-    decoration: flower02
+    decoration: 7tree13
     count: 1
     circle: {at: [6.049, 90.607], r: 0.1}
   - id: scatter:wild
-    decoration: bush03
+    decoration: flower02
     count: 1
     circle: {at: [15.379, 70.782], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree22
+    decoration: 7rock08
     count: 1
     circle: {at: [7.487, 36.547], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7rock09
     count: 1
     circle: {at: [9.295, 58.717], r: 0.1}
   - id: scatter:wild
@@ -899,7 +895,7 @@ scatter:
     count: 1
     circle: {at: [18.699, 29.716], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7rock08
     count: 1
     circle: {at: [7.669, 32.392], r: 0.1}
   - id: scatter:wild
@@ -907,23 +903,23 @@ scatter:
     count: 1
     circle: {at: [17.181, 75.023], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7rock09
     count: 1
     circle: {at: [13.106, 32.449], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: flower01
     count: 1
     circle: {at: [6.94, 64.786], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7rock09
     count: 1
     circle: {at: [18.197, 13.34], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: flower01
     count: 1
     circle: {at: [14.264, 48.285], r: 0.1}
   - id: scatter:wild
-    decoration: flower02
+    decoration: 7tree16
     count: 1
     circle: {at: [6.833, 69.771], r: 0.1}
   - id: scatter:wild
@@ -931,7 +927,7 @@ scatter:
     count: 1
     circle: {at: [11.624, 37.495], r: 0.1}
   - id: scatter:wild
-    decoration: flower01
+    decoration: flower02
     count: 1
     circle: {at: [8.534, 48.266], r: 0.1}
   - id: scatter:wild
@@ -939,31 +935,31 @@ scatter:
     count: 1
     circle: {at: [14.452, 92.259], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: flower01
     count: 1
     circle: {at: [11.682, 65.237], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock01
+    decoration: 7rock09
     count: 1
     circle: {at: [8.877, 79.287], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7tree16
     count: 1
     circle: {at: [14.568, 22.27], r: 0.1}
   - id: scatter:wild
-    decoration: bush03
+    decoration: 7tree13
     count: 1
     circle: {at: [10.831, 71.452], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7rock08
     count: 1
     circle: {at: [6.632, 22.512], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: flower01
     count: 1
     circle: {at: [12.238, 88.75], r: 0.1}
   - id: scatter:wild
-    decoration: flower02
+    decoration: 7tree16
     count: 1
     circle: {at: [6.019, 101.749], r: 0.1}
   - id: scatter:wild
@@ -971,7 +967,7 @@ scatter:
     count: 1
     circle: {at: [18.29, 48.236], r: 0.1}
   - id: scatter:wild
-    decoration: bush03
+    decoration: flower02
     count: 1
     circle: {at: [13.885, 44.17], r: 0.1}
   - id: scatter:wild
@@ -987,15 +983,15 @@ scatter:
     count: 1
     circle: {at: [73.756, 17.581], r: 0.1}
   - id: scatter:wild
-    decoration: bush03
+    decoration: 7rock08
     count: 1
     circle: {at: [95.342, 8.425], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock08
+    decoration: bush03
     count: 1
     circle: {at: [61.285, 18.561], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7rock08
     count: 1
     circle: {at: [63.374, 11.788], r: 0.1}
   - id: scatter:wild
@@ -1003,15 +999,15 @@ scatter:
     count: 1
     circle: {at: [98.259, 14.263], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7rock09
     count: 1
     circle: {at: [44.309, 10.02], r: 0.1}
   - id: scatter:wild
-    decoration: bush03
+    decoration: 7tree16
     count: 1
     circle: {at: [60.672, 6.684], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock08
+    decoration: bush03
     count: 1
     circle: {at: [54.796, 17.006], r: 0.1}
   - id: scatter:wild
@@ -1019,19 +1015,19 @@ scatter:
     count: 1
     circle: {at: [76.234, 7.524], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree22
+    decoration: 7rock08
     count: 1
     circle: {at: [94.32, 15.748], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7tree22
     count: 1
     circle: {at: [29.347, 10.182], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7tree16
     count: 1
     circle: {at: [39.385, 9.545], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree22
+    decoration: 7rock09
     count: 1
     circle: {at: [34.577, 7.431], r: 0.1}
   - id: scatter:wild
@@ -1043,7 +1039,7 @@ scatter:
     count: 1
     circle: {at: [23.838, 9.58], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7tree22
     count: 1
     circle: {at: [73.913, 11.951], r: 0.1}
   - id: scatter:wild
@@ -1051,27 +1047,27 @@ scatter:
     count: 1
     circle: {at: [58.772, 10.655], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock08
+    decoration: 7rock09
     count: 1
     circle: {at: [45.488, 17.556], r: 0.1}
   - id: scatter:wild
-    decoration: bush03
+    decoration: 7rock08
     count: 1
     circle: {at: [34.562, 15.252], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock08
+    decoration: bush03
     count: 1
     circle: {at: [41.71, 13.584], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree22
+    decoration: 7rock08
     count: 1
     circle: {at: [67.131, 8.582], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock08
+    decoration: 7tree22
     count: 1
     circle: {at: [102.628, 14.837], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7rock08
     count: 1
     circle: {at: [19.57, 18.208], r: 0.1}
   - id: scatter:wild
@@ -1079,7 +1075,7 @@ scatter:
     count: 1
     circle: {at: [84.573, 16.289], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7rock09
     count: 1
     circle: {at: [49.786, 16.391], r: 0.1}
   - id: scatter:wild
@@ -1087,11 +1083,11 @@ scatter:
     count: 1
     circle: {at: [53.819, 7.692], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock08
+    decoration: 7tree16
     count: 1
     circle: {at: [49.344, 9.284], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree22
+    decoration: 7rock08
     count: 1
     circle: {at: [101.18, 10.495], r: 0.1}
   - id: scatter:wild
@@ -1099,19 +1095,19 @@ scatter:
     count: 1
     circle: {at: [28.834, 18.621], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7tree22
     count: 1
     circle: {at: [71.374, 8.451], r: 0.1}
   - id: scatter:wild
-    decoration: bush03
+    decoration: 7tree16
     count: 1
     circle: {at: [82.678, 7.26], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock08
+    decoration: bush03
     count: 1
     circle: {at: [88.203, 14.451], r: 0.1}
   - id: scatter:wild
-    decoration: bush03
+    decoration: 7rock08
     count: 1
     circle: {at: [78.012, 16.638], r: 0.1}
   - id: scatter:wild
@@ -1119,15 +1115,15 @@ scatter:
     count: 1
     circle: {at: [19.519, 6.094], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree22
+    decoration: bush03
     count: 1
     circle: {at: [91.127, 18.174], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7tree22
     count: 1
     circle: {at: [28.089, 14.362], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock08
+    decoration: 7tree16
     count: 1
     circle: {at: [91.054, 6.577], r: 0.1}
   - id: scatter:wild
@@ -1135,15 +1131,15 @@ scatter:
     count: 1
     circle: {at: [91.874, 12.281], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7rock08
     count: 1
     circle: {at: [45.852, 6.075], r: 0.1}
   - id: scatter:wild
-    decoration: 7tree16
+    decoration: 7rock09
     count: 1
     circle: {at: [52.693, 11.875], r: 0.1}
   - id: scatter:wild
-    decoration: 7rock09
+    decoration: 7tree16
     count: 1
     circle: {at: [99.301, 6.488], r: 0.1}
   - id: scatter:wild
@@ -1619,7 +1615,7 @@ ground:
     width: 2
     notes: path to the door of building:oslo_hut
   - material: soil
-    line: [[44.5, 85], [43, 83.5]]
+    line: [[45.5, 99], [34.5, 97.5]]
     width: 2
     notes: path to the door of building:celia_hut
   - material: soil
@@ -2083,7 +2079,7 @@ structures:
     decoration: smlbarel
   - id: thing:town_hall_steps
     kind: stairs
-    line: [[48.75, 43], [48.75, 41.3]]
+    line: [[48.75, 43], [48.75, 41.25]]
     width: 384
     rise: 512
     textures: {wall: chb1}
@@ -2458,19 +2454,22 @@ structures:
   - id: thing:way_in_dress_21
     kind: decoration
     at: [81.5, 32]
+    raise: -24
     decoration: dec19
   - id: thing:way_in_dress_22
     kind: decoration
     at: [82.7, 32.3]
+    raise: -21
     decoration: dec21
   - id: thing:way_in_dress_23
     kind: decoration
     at: [83.4, 32.2]
-    raise: -19
+    raise: -33
     decoration: dec05
   - id: thing:way_in_dress_24
     kind: decoration
     at: [80.8, 32.4]
+    raise: -16
     decoration: dec29
   - id: thing:way_in_dress_25
     kind: decoration
@@ -2487,12 +2486,12 @@ structures:
   - id: thing:way_in_dress_27
     kind: decoration
     at: [80.2, 32.8]
-    raise: -28
+    raise: -32
     decoration: corpse04
   - id: thing:way_in_dress_28
     kind: decoration
     at: [79.5, 30.1]
-    raise: -39
+    raise: -36
     decoration: 7rock08
   - id: thing:way_in_dress_29
     kind: decoration
@@ -2511,7 +2510,7 @@ structures:
   - id: thing:way_in_dress_32
     kind: decoration
     at: [60.5, 29.3]
-    raise: -17
+    raise: -21
     decoration: 7dec16
   - id: thing:way_in_dress_33
     kind: decoration
@@ -2528,7 +2527,7 @@ structures:
   - id: thing:way_in_dress_36
     kind: decoration
     at: [60.6, 28.4]
-    raise: -30
+    raise: -35
     decoration: stump5a
   - id: thing:way_in_dress_37
     kind: decoration
@@ -2538,7 +2537,7 @@ structures:
   - id: thing:way_in_dress_38
     kind: decoration
     at: [63.3, 27.4]
-    raise: -41
+    raise: -44
     decoration: rock12
   - id: thing:way_in_dress_39
     kind: decoration
@@ -2604,8 +2603,8 @@ structures:
     facing: s
     parts:
       - {id: base, shape: round, at: [1024, 1024], radius: 640, sides: 10, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 768, windows: none, roof: flat}
-      - {id: mid, shape: round, at: [1088, 960], radius: 544, sides: 10, bottom: 768, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 768, windows: alternate, roof: flat}
-      - {id: top, shape: round, at: [1152, 896], radius: 480, sides: 10, bottom: 1536, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwall}, wall_height: 640, windows: none, roof: cone, roof_pitch: 70}
+      - {id: mid, shape: round, at: [1088, 960], radius: 544, sides: 10, bottom: 768, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvtwall, wall: xvtwall, window: xvtwin}, wall_height: 768, windows: alternate, roof: flat}
+      - {id: top, shape: round, at: [1152, 896], radius: 480, sides: 10, bottom: 1536, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvtwall, wall: xvtwall, window: xvtwall}, wall_height: 640, windows: none, roof: cone, roof_pitch: 70}
     door: none
     title: The Witch Tower
     notes: "Each storey set a little further north-east: the crooked tower of XD-04."
@@ -3903,6 +3902,8 @@ actors:
   - {monster: "350", at: [42.4, 78.3], spread: 0, group: 53, npc: 4041, hidden: true}
 items:
   - {id: item:bone_whistle, item: 12308, at: [37, 50.15]}
+  - {id: item:horseshoe_vertigo_1, item: 656, at: [65.25, 46.12]}
+  - {id: item:horseshoe_vertigo_2, item: 656, at: [65.3, 45.8]}
 sounds:
   - {id: sound:bed_marsh_1, at: [68, 70], sound: xeen_amb_lagoon, radius: 9000, inner_radius: 3500, volume: 0.6, pan: false}
   - {id: sound:bed_marsh_2, at: [86, 70], sound: xeen_amb_lagoon, radius: 9000, inner_radius: 3500, volume: 0.6, pan: false}

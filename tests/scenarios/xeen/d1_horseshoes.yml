@@ -1,0 +1,89 @@
+id: xeen.d1_horseshoes
+title: 'Xeen d1: horseshoes at the stables (OY-1338)'
+world: xeen
+mode: faithful
+tags:
+- xeen
+steps:
+- new_game_flow:
+    start_map: xeen_d1.odm
+    party:
+      gold: 200
+      food: 10
+      members:
+      - name: Hilda
+        class: Knight
+        level: 7
+        skills: []
+        equipment: {}
+      - name: Aldric
+        class: Paladin
+        level: 7
+        skills: []
+        equipment: {}
+      - name: Mirel
+        class: Sorcerer
+        level: 7
+        skills: []
+        equipment: {}
+      - name: Osric
+        class: Cleric
+        level: 7
+        skills: []
+        equipment: {}
+- setup_shortcut:
+    kind: immortal
+- assert:
+    map: xeen_d1.odm
+- advance_runtime:
+    seconds: 6
+    present_dialogs: true
+- play_lua:
+    source: close()
+- play_lua:
+    source: 'if ground_items(656) ~= 2 then error(''on the ground: '' .. ground_items(656))
+      end'
+- set_pose:
+    map: xeen_d1.odm
+    x: 4198
+    y: 6425
+    z: 1153
+    yaw: -1.5708
+    pitch: -0.4
+- clear_hostiles:
+    radius: 3000
+- advance_runtime:
+    seconds: 0.5
+- pick_up:
+    item_id: 656
+    reach: 700
+- play_lua:
+    source: 'close(); wait(0.5)
+
+      if held() ~= 0 then stow() end
+
+      if item_count(656) ~= 1 then error(''carried: '' .. item_count(656)) end
+
+      if ground_items(656) ~= 1 then error(''left: '' .. ground_items(656)) end'
+- set_pose:
+    map: xeen_d1.odm
+    x: 4413
+    y: 6436
+    z: 1153
+    yaw: -1.5708
+    pitch: -0.4
+- clear_hostiles:
+    radius: 3000
+- advance_runtime:
+    seconds: 0.5
+- pick_up:
+    item_id: 656
+    reach: 700
+- play_lua:
+    source: 'close(); wait(0.5)
+
+      if held() ~= 0 then stow() end
+
+      if item_count(656) ~= 2 then error(''carried: '' .. item_count(656)) end
+
+      if ground_items(656) ~= 0 then error(''left: '' .. ground_items(656)) end'

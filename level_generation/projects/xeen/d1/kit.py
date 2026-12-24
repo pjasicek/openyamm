@@ -34,6 +34,8 @@ def box(pid, facing, fp, u0, v0, du, dv, **kw):
     return p
 
 THATCH = 'hhp2rf'
+# A chimney is stone, not the house's timbered wall (pin 2026-12-22, X2's smithy)
+CHIMNEY = {'wall': 'cwb1', 'roof': 'cwb', 'trim': 'cwb1'}
 ROOFS = {'plaster': 'hhm2rf', 'timber': 'hhm1rf', 'grey': 'hhm3rf', 'poor': 'hhp2rf', 'rich': '7hhr1rf',
          'stone': '7hhr1rf'}
 
@@ -109,19 +111,20 @@ def shape(kind, facing, fp, kit, sign=None, roof_tex=None):
         # stone smithy: a gabled shop, a chimney through its roof, and against its side wall a low open workshop
         # (A6 fix, 2026-11-20: the old shed's lean-to rose from the front to the back over its depth and stood as a
         # tall narrow slab on two poles): one slope falling away from the house, its high side under the house's
-        # eaves (176 + 64 = 240 < 256), on four posts, a workbench along the house wall and a crate in its back corner
+        # eaves (208 + 40 = 248 < 256) and clear of the party, 192 tall, on four posts, a workbench along the house wall
+        # and a crate in its back corner
         bw = int(F * 0.62)
         b = box('body', facing, fp, 48, 96, bw, D - 160, roof='gable', ridge_along=ACROSS[facing],
                 roof_pitch=45)
         b.update(signs(bw))
         ch = box('chimney', facing, fp, 48 + bw - 112, D - 240, 96, 96, wall_height=512, roof='flat',
-                 windows='none')
+                 windows='none', textures=dict(CHIMNEY))
         # F99 (2026-12-17): the workshop and its bench stand against the house wall, not 16 and 40 off it
         u0, v0 = 48 + bw, 160
         du, dv = F - 24 - u0, D - 320
         away = {'s': 'e', 'n': 'e', 'e': 's', 'w': 's'}[facing]       # +u in the map: the side away from the house
-        sh = box('shed', facing, fp, u0, v0, du, dv, roof='lean_to', roof_low=away, roof_height=64,
-                 wall_height=176, posts=16, windows='none')
+        sh = box('shed', facing, fp, u0, v0, du, dv, roof='lean_to', roof_low=away, roof_height=40,
+                 wall_height=208, posts=16, windows='none')
         bench = box('bench', facing, fp, u0, v0 + 64, 96, min(256, dv - 176), wall_height=96, roof='flat',
                     windows='none', textures={'wall': 't06a10', 'roof': '7trimda'})
         crate = box('crate', facing, fp, u0 + du - 136, v0 + dv - 136, 96, 96, wall_height=96, roof='flat',

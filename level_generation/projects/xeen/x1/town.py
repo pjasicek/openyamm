@@ -64,6 +64,8 @@ def box(pid, facing, fp, u0, v0, du, dv, **kw):
     return p
 
 THATCH = 'hhp2rf'
+# A chimney is stone, not the house's timbered wall (pin 2026-12-22, X2's smithy)
+CHIMNEY = {'wall': 'cwb1', 'roof': 'cwb', 'trim': 'cwb1'}
 ROOFS = {'plaster': 'hhm2rf', 'timber': 'hhm1rf', 'grey': 'hhm3rf', 'poor': 'hhp2rf', 'rich': '7hhr1rf',
          'stone': '7hhr1rf'}
 
@@ -133,14 +135,17 @@ def shape(kind, facing, fp, kit, sign=None, roof_tex=None):
             b['textures'] = dict(tex); l['textures'] = dict(tex)
         parts += [b, l]
     elif kind == 'forge':
-        # stone smithy: a gabled shop, a chimney through its roof, an open lean-to shed on posts at the side
+        # stone smithy: a gabled shop, a stone chimney through its roof, an open lean-to shed on posts at the side, its
+        # walls low enough that its roof falls away from the house under the house's eaves (pin 2026-12-22: it rose
+        # from the front to the back over its depth as a timbered slab taken for a chimney), and high enough for the
+        # party, 192 tall, to walk under it (at 176 it stopped at the shed's edge; the studio refuses under 200)
         b = box('body', facing, fp, 48, 96, int(F * 0.7), D - 160, roof='gable', ridge_along=ACROSS[facing],
                 roof_pitch=45)
         b.update(signs(int(F * 0.7)))
         ch = box('chimney', facing, fp, int(F * 0.7) - 64, D - 240, 96, 96, wall_height=512, roof='flat',
-                 windows='none')
+                 windows='none', textures=dict(CHIMNEY))
         sh = box('shed', facing, fp, int(F * 0.7) + 48, 128, F - int(F * 0.7) - 96, D - 256, roof='lean_to',
-                 wall_height=256, posts=24, windows='none')
+                 wall_height=208, posts=24, windows='none')
         parts += [b, ch, sh]
     elif kind == 'round_hut':
         if sign:

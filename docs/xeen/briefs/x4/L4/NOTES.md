@@ -371,3 +371,15 @@ with its bake 15:35 (`--sources output/studio_cal/x4/present/srcroot`); minimap 
   door 0, fit, faces, reach, props 0 errors; playtest, daily, hostility and the extras x4_hull_edge,
   x4_burlock_gates, x4_castle_ramp pass (6 of 6); second regen identical; stale_bakes 0. Captures:
   `output/xeen_fb/p10_outdoor2/mouths/shots/x4_before.jpg`, `x4_stage.jpg`.
+
+## 2026-12-23: players' pins 019-030 (D-257, D-258)
+
+- Lean-tos of Burlock's weapon shop and training hall fall away from their houses under the eaves; the smithy's chimney is
+  stone. Carlawna's hut: a 1-unit slit closed.
+- Two horseshoes at Burlock's stables and two at the Travel Pit.
+- Second pass the same day: posts run on into the sheds' sloped ends and the gables; the ends of the smithy's open shed and
+  of the lists' stand are boarded in timber.
+- Third pass: the smithy's shed is 208 high (at 176 it stopped the party at its edge); the castle's parapets carry on the
+  courses under them.
+- Stage: audit 0 errors, door, wall, zones, props, fit and d85 as before; playtests pass. Captures
+  `output/pins_fb/p13_20261223/after/xeen/`.

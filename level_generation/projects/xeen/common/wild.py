@@ -827,6 +827,7 @@ def apply(sketch, key):
     import rim  # noqa: E402 (beside this file)
     notes = rim.apply(sketch, key)
     import level_pads  # noqa: E402 (beside this file; F59: pads and sunk rocks for things on slopes)
+    import horseshoes  # noqa: E402 (beside this file; D-258: the stables' horseshoes)
     return (shrine_altars(sketch) + campfires(sketch) + notes + rim_fall(sketch, key) + bridge_ends(sketch, key)
             + house_tents(sketch) + free_mouths(sketch) + ruin_windows(sketch) + level_pads.auto(sketch, key)
-            + building_feet(sketch, key))
+            + building_feet(sketch, key) + horseshoes.apply(sketch, key))

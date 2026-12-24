@@ -6115,7 +6115,7 @@
           "x-unit": "map"
         },
         "posts": {
-          "description": "An open part (a pavilion, a shrine on pillars, a market hall's roof on posts; about 300 models of the 42 shipped outdoor maps stand open under a roof): the part has no walls, only a square post this wide (8 to 256) at each corner of its outline, from the ground (or its `bottom`) to the top of its walls, and a ceiling under its roof in the `trim` texture. Posts take the `post` texture role, else `trim`. Such a part takes no door, `taper` or `climb`.",
+          "description": "An open part (a pavilion, a shrine on pillars, a market hall's roof on posts; about 300 models of the 42 shipped outdoor maps stand open under a roof): the part has no walls, only a square post this wide (8 to 256) at each corner of its outline, from the ground (or its `bottom`) to the top of its walls, and a ceiling under its roof in the `trim` texture. Posts take the `post` texture role, else `trim`. Such a part takes no door, `taper` or `climb`. Under a roof and on the ground its `wall_height` is 200 or more: the party stands 192 tall and stops at the edge of a lower one.",
           "type": "number",
           "minimum": 8,
           "maximum": 256,
@@ -6962,7 +6962,7 @@
           "x-kinds": "all"
         },
         "roof_low": {
-          "description": "Lean-to: the box's wall the roof is lowest at, before `turn`. Left out: the plot's `facing` (the roof rises from the front to the back).",
+          "description": "Lean-to: the box's wall the roof is lowest at, before `turn`. Left out: away from the part the shed stands against, its top 8 under that part's walls (unless it gives `roof_height` or `roof_pitch`); standing free, the plot's `facing` (the roof rises from the front to the back).",
           "enum": [
             "n",
             "e",
@@ -7826,7 +7826,7 @@
           ]
         },
         "roof_low": {
-          "description": "Lean-to: the box's wall the roof is lowest at, before `turn`. Left out: the plot's `facing` (the roof rises from the front to the back).",
+          "description": "Lean-to: the box's wall the roof is lowest at, before `turn`. Left out: away from the part the shed stands against, its top 8 under that part's walls (unless it gives `roof_height` or `roof_pitch`); standing free, the plot's `facing` (the roof rises from the front to the back).",
           "enum": [
             "n",
             "e",

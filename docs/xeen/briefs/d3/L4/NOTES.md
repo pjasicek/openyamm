@@ -477,3 +477,12 @@ The review of the seventh session's tour (`tour/sheet2_*.jpg`) asked for five ch
   d7_fall, hostility and the extras outdoor_hidden_face_not_used, mirror_states pass; second regen identical. The sketch
   changed only by those `upper_walls` rows and `windows` values
   (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).
+
+## 2026-12-23: aligned posts, tower undersides, horseshoes (D-257, D-258)
+
+- The parapets of Sandcaster's flat-roofed houses and the gables carry on the panels of the wall under them (320 seams on
+  77 wall sides were off, now none). The wizards' round huts have a window over the door, in the door's bay.
+- The temple's dome and the Eastern Tower's hanging storeys show stone from beneath.
+- Two horseshoes west of Sandcaster's stables.
+- The generator gave the installed map back but for these. Audit 0 errors; door, wall, zones, props, fit and slit checks as
+  before; playtests pass. Captures `output/pins_fb/p13_20261223/after/xeen/`.

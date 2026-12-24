@@ -1013,3 +1013,22 @@ Start: band upper end waived (D-158); first fight XD-01 at 6,400, north-gate orc
 - D-212: `tools/xeen/empty_zones.yml` keeps the Elder Druid's D-85 ring quiet (`at [-18842, 1638]`, 5,888, anchor `npc
   4048`): the largest empty radius 11,019 (was 12,548 past 12,000), largest zone 476 tiles; `empty_zones.py --check`
   passes.
+
+## 2026-12-23: players' pins 019-030 (D-257, D-258)
+
+- Lean-tos of the weapon shop, Joe's, the training hall, a west house and a fringe house fall away from their houses under
+  the eaves (they rose away from them: pins 022, 025). The smithy's chimney is stone.
+- Witch Tower: its hanging storeys show stone from beneath, not the brown trim (pin 019).
+- Town hall steps: the line ends at y 41.25, on the door wall (it ended 26 short: the dark gap of pin 021).
+- Two horseshoes in the stables' yard (pin 026).
+- `level_pads.py` STANDING keeps the orc cave's skull pile and campfire on their pad: read back from the installed land it
+  came to 268, 12 over CUT_LIMIT, and a rebuild would have dropped it.
+- Second pass the same day: the beams on the sheds' sloped ends stand on the posts of the wall under them (gables
+  too), and the open sheds' ends (smithy, `shed_south`) are boarded in timber.
+- Third pass: the smithy's shed is 208 high (at 176 it stopped the party at its edge). Celia's hut moved from (44, 86) to (46.5, 98.5),
+  behind the south ridge and out of sight of Derek's camp (pin 020, D-259); 57 filler trees and stones of the outer land
+  changed kind with the sampler's next draw. Map picture: only the hut's old and new place were taken from
+  a new render (`output/studio_cal/x1/present/redo.sh minimap`); a full render shows today's roof textures in bright
+  orange, unlike the other maps' pictures, so redraw all the outdoor maps together.
+- Stage: audit 0 errors, door, wall, zones, props, fit and d85 as before; playtests pass. Captures
+  `output/pins_fb/p13_20261223/after/xeen/`.

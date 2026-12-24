@@ -550,3 +550,16 @@ Rebuilt on merge point 41 (chests as chest kinds, ground heights, scatter), inst
   test (rewritten by `gen_walk.py`: into DD-02 and out at the new point) passes from `assets_dev`. Pictures:
   `output/xeen_fb/p10_outdoor/odm/after/pair_d1.jpg` (original, before, after), `after/d1_sheet.jpg` (the arrival's
   views, the lane from above, the mended bridge); before: `before/d1_sheet.jpg`.
+
+## 2026-12-23: players' pins 019-030 (D-257, D-258)
+
+- Lean-tos of the training hall and a house fall away from their houses under the eaves; the smithy's and the four
+  gemsmiths' chimneys are stone. The hanging storeys of Ellinger's and the Western Tower and of Kalindra show stone from
+  beneath.
+- Two horseshoes north of the stables.
+- Second pass the same day: posts run on into the sheds' sloped ends and the gables; the ends of the smithy's and the
+  gemsmiths' open sheds are boarded in timber.
+- Third pass: the smithy's and the gemsmiths' sheds are 208 high with 40 of roof (were 176 and 64, and stopped the party
+  at the edge since they were built).
+- Stage: audit 0 errors, door, wall, zones, props, fit and d85 as before; playtests pass. Captures
+  `output/pins_fb/p13_20261223/after/xeen/`.

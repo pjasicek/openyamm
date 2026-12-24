@@ -671,3 +671,16 @@ Scripts and logs `output/xeen_rimmap_a/` (`build.sh x2`, `install.sh x2`, `tests
   door 0, fit, faces, reach, props 0; playtest, danulf_ring, hostility, lake_dragons, lake_dragons_leash and the
   extras q-c17, x2_fall_damage pass (7 of 7); second regen identical; stale_bakes 0. Captures:
   `output/xeen_fb/p10_outdoor2/mouths/shots/x2_before.jpg`, `x2_stage.jpg`.
+
+## 2026-12-23: players' pins 019-030 (D-257, D-258)
+
+- Lean-tos of two farmsteads, the training hall, the gym, the weapon shop, a south house and two quay houses fall away from
+  their houses under the eaves (pins 029, 030: the smithy's shed rose as a timbered slab taken for a chimney). Its chimney
+  is stone.
+- `building:south_houses#11`: its bay widths came 1 short of the wall and left a see-through slit (pin 028); closed.
+- Darzog's tower: its hanging storeys show stone from beneath. Two horseshoes north of the stables.
+- Second pass the same day: the beams on the sheds' sloped ends stand on the posts of the wall under them (gables too), and
+  the smithy's open shed has timber ends, no ragged plaster strip (pin 029).
+- Third pass: the smithy's shed is 208 high; at 176 it stopped the party at its edge.
+- Stage: audit 0 errors, door, wall, zones, props, fit and d85 as before; playtests pass. Captures
+  `output/pins_fb/p13_20261223/after/xeen/`.

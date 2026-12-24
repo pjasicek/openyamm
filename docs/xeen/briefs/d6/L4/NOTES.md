@@ -342,3 +342,9 @@ Rebuilt on merge point 41, installed with its bake 01:11: the gate's whole `swdo
   `door_check` 0, `wall_check` 0, playtest, daily, hostility pass; installed with its bake 08:43 and baked again at 08:47
   for the 45 % texture; installed: audit 0 errors, door, town_fit, wall, foot-gap, reach, arrivals pass,
   `stale_bakes.py` 0.
+
+## For the next rebuild (2026-12-23, D-257, D-258)
+
+- The generator now shows the hanging tower storeys' own stone from beneath (`classic_kit.py`): expect those models to
+  change.
+- `sheltem_pod` has a 1-unit slit at a wall corner; the studio's bay fix closes it.

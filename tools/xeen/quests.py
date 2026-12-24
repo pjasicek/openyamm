@@ -191,9 +191,9 @@ class Audit:
             for value in node:
                 self._scan_qbits(value, names, sets, reads, writing)
         elif isinstance(node, str):
-            for number in re.findall(r'SetQBit\(QBit\((\d+)\)\)', node):
+            for number in re.findall(r'(?:SetQBit\(QBit|evt\.SetQuestBit)\((\d+)\)', node):
                 sets.add(int(number))
-            for number in re.findall(r'IsQBitSet\(QBit\((\d+)\)\)', node):
+            for number in re.findall(r'(?:IsQBitSet\(QBit|evt\.HasQuestBit)\((\d+)\)', node):
                 reads.add(int(number))
 
     # -- walking the quest files ----------------------------------------------------------------------------------
@@ -727,7 +727,7 @@ class Audit:
                     if not hook.get('entrance') and (hook.get('requires') or hook.get('needs')):
                         self.errors.append(f'gate {name}: called by the entrance {where} (into '
                                            f"{', '.join(sorted(targets))}) with a condition; say `entrance:` (D-89)")
-                bits = {int(n) for n in re.findall(r'IsQBitSet\(QBit\((\d+)\)\)', block)}
+                bits = {int(n) for n in re.findall(r'(?:IsQBitSet\(QBit|evt\.HasQuestBit)\((\d+)\)', block)}
                 bits |= {self.model.qbits.get(self.model.qbit_key('', ref))
                          for ref in re.findall(r'Xeen\.isSet\("([^"]+)"\)', block)} - {None}
                 items = re.findall(r'HasItem\((\d+)\)', block)

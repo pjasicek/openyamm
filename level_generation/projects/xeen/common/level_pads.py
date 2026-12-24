@@ -43,6 +43,14 @@ PADS = {
     'd6': ['thing:pinnacle'],
 }
 
+# Pads auto chose and laid that stay whatever CUT_LIMIT reads later (2026-12-23): X1's orc-cave skull pile and campfire
+# stand on their pad in the installed map; read back from that map it came to 268 at one node, 12 over the limit, and a
+# rebuild for another reason would have dropped it (F59's tilted dressing). X5's Cyclops' outpost the same: its hoard's
+# pad read 464. APART: standing pads that D-174 kept each alone; read back level, they would merge over the land between.
+STANDING = {'x1': {'thing:way_in_dress_20', 'thing:way_in_dress_25'},
+            'x5': {'thing:outpost_chest', 'thing:outpost_tent', 'thing:outpost_tent2'}}
+APART = {'x5': {'thing:outpost_chest', 'thing:outpost_tent', 'thing:outpost_tent2'}}
+
 
 def _footprint(thing):
     """Half extents in cells (x, y) of the thing's footprint round its `at`."""
@@ -103,7 +111,7 @@ def apply(sketch, key, ids=None):
             height = int(wild._terrain_at(terrain, cx, cy) // STEP * STEP)
             record[tid] = {'at': at, 'height': height}
         polygon = outline(margin)
-        if ruled:
+        if ruled and tid not in STANDING.get(key, ()):
             if terrain is None:
                 terrain = wild._export('xeen_%s' % key) or {}
             moved = _moved(terrain, polygon, height, sketch) if terrain else (0, None)
@@ -123,7 +131,7 @@ def apply(sketch, key, ids=None):
         pad = {'polygon': polygon, 'height': height, 'slope': SLOPE,
                'notes': 'level land under %s (common/level_pads.py)' % (thing.get('title') or tid)}
         pad = dict(pad, things=[thing])
-        pads.append(dict(pad, parts=[pad]))
+        pads.append(dict(pad, parts=[pad], **({'alone': True} if tid in APART.get(key, ()) else {})))
         notes.append('level pad %s at %d' % (tid, height))
     # F59 (2026-11-25): pads that touch become one pad over both, at the lower height: two pads side by side at
     # different heights left a step between them that tilted the dressing beside them (X1's orc-cave campfire and its
@@ -149,7 +157,9 @@ def apply(sketch, key, ids=None):
                     # left out (they sink to their rim) and its set pieces keep each its own pad, which kept to the
                     # limit alone, unmerged (xeen-fb4-outdoor9: X1's Travellers' tent and its fire, X5's tents and
                     # their fires, the Cyclops' two tents)
-                    moved = _moved(terrain, both['polygon'], both['height'], sketch) if ruled and terrain else (0, None)
+                    moved = _moved(terrain, both['polygon'], both['height'], sketch) \
+                        if ruled and terrain and not all(t.get('id') in STANDING.get(key, ()) for t in both['things']) \
+                        else (0, None)
                     del pads[j]
                     if moved[0] > CUT_LIMIT:
                         del pads[i]

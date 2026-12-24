@@ -47513,7 +47513,69 @@ initial_state:
       group: 47
       ally: 0
       unique_name_index: 0
-  sprite_objects: []
+  sprite_objects:
+    - sprite_object_index: 0
+      sprite_id: 115
+      object_description_id: 125
+      position:
+        x: -1014
+        y: 1818
+        z: 1248
+      velocity:
+        x: 0
+        y: 0
+        z: 0
+      yaw_angle: 0
+      sound_id: 0
+      attributes: 0
+      sector_id: 0
+      time_since_created: 0
+      temporary_lifetime: 0
+      glow_radius_multiplier: 0
+      spell_id: 0
+      spell_level: 0
+      spell_skill: 0
+      field54: 0
+      spell_caster_pid: 0
+      spell_target_pid: 0
+      lod_distance: 0
+      spell_caster_ability: 0
+      initial_position:
+        x: -1014
+        y: 1818
+        z: 1248
+      raw_containing_item_hex: "900200000000000000000000000000000000000000000000000000000000000000000000"
+    - sprite_object_index: 1
+      sprite_id: 115
+      object_description_id: 125
+      position:
+        x: -840
+        y: 1843
+        z: 1248
+      velocity:
+        x: 0
+        y: 0
+        z: 0
+      yaw_angle: 0
+      sound_id: 0
+      attributes: 0
+      sector_id: 0
+      time_since_created: 0
+      temporary_lifetime: 0
+      glow_radius_multiplier: 0
+      spell_id: 0
+      spell_level: 0
+      spell_skill: 0
+      field54: 0
+      spell_caster_pid: 0
+      spell_target_pid: 0
+      lod_distance: 0
+      spell_caster_ability: 0
+      initial_position:
+        x: -840
+        y: 1843
+        z: 1248
+      raw_containing_item_hex: "900200000000000000000000000000000000000000000000000000000000000000000000"
   chests:
     - chest_index: 0
       chest_type_id: 0

@@ -1902,7 +1902,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 8
       face_index: 82
-      legacy_attributes: 33554944
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 8
       cog_trigger: 0
@@ -6324,25 +6324,25 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 16
       face_index: 102
-      legacy_attributes: 33554944
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 22
       cog_trigger: 0
     - bmodel_index: 16
       face_index: 103
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 22
       cog_trigger: 0
     - bmodel_index: 16
       face_index: 104
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 22
       cog_trigger: 0
     - bmodel_index: 16
       face_index: 105
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 22
       cog_trigger: 0
@@ -14814,7 +14814,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 34
       face_index: 62
-      legacy_attributes: 33554944
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 74
       cog_trigger: 0
@@ -65514,6 +65514,68 @@ initial_state:
       unique_name_index: 0
   sprite_objects:
     - sprite_object_index: 0
+      sprite_id: 115
+      object_description_id: 125
+      position:
+        x: 399
+        y: 13645
+        z: 1024
+      velocity:
+        x: 0
+        y: 0
+        z: 0
+      yaw_angle: 0
+      sound_id: 0
+      attributes: 0
+      sector_id: 0
+      time_since_created: 0
+      temporary_lifetime: 0
+      glow_radius_multiplier: 0
+      spell_id: 0
+      spell_level: 0
+      spell_skill: 0
+      field54: 0
+      spell_caster_pid: 0
+      spell_target_pid: 0
+      lod_distance: 0
+      spell_caster_ability: 0
+      initial_position:
+        x: 399
+        y: 13645
+        z: 1024
+      raw_containing_item_hex: "900200000000000000000000000000000000000000000000000000000000000000000000"
+    - sprite_object_index: 1
+      sprite_id: 115
+      object_description_id: 125
+      position:
+        x: 640
+        y: 13619
+        z: 1024
+      velocity:
+        x: 0
+        y: 0
+        z: 0
+      yaw_angle: 0
+      sound_id: 0
+      attributes: 0
+      sector_id: 0
+      time_since_created: 0
+      temporary_lifetime: 0
+      glow_radius_multiplier: 0
+      spell_id: 0
+      spell_level: 0
+      spell_skill: 0
+      field54: 0
+      spell_caster_pid: 0
+      spell_target_pid: 0
+      lod_distance: 0
+      spell_caster_ability: 0
+      initial_position:
+        x: 640
+        y: 13619
+        z: 1024
+      raw_containing_item_hex: "900200000000000000000000000000000000000000000000000000000000000000000000"
+    - sprite_object_index: 2
       sprite_id: 17568
       object_description_id: 347
       position:

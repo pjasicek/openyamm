@@ -8,7 +8,9 @@
 #include <array>
 #include <cmath>
 #include <limits>
+#include <map>
 #include <set>
+#include <utility>
 
 using namespace OpenYAMM::Studio;
 namespace Game = OpenYAMM::Game;
@@ -1588,6 +1590,244 @@ TEST_CASE("roofs: flat can be stood on, lean-to rises to the back, a gable's end
     const Game::OutdoorBModel cone = raised(", roof: cone, roof_pitch: 45, eaves: 0, fascia: 0");
     CHECK(cone.maxZ == 640 + 256 + 384);
     CHECK(count(cone, 4) == 4);
+}
+
+TEST_CASE("a shed against another part falls away from it, under its eaves, whatever way the plot faces")
+{
+    // The low wall (0 to 3: s, e, n, w of the part) and the rise of the shed's roof.
+    const auto shed = [](const std::string &plot, const std::string &parts)
+    {
+        const LoweredOutdoorMap lowered = loweredBuildings("      - building: building:home\n        at: [40, 40]\n"
+            + plot + "        parts:\n" + parts);
+        REQUIRE(lowered.buildings.size() == 1);
+        const OutdoorRoofPlan &roof = lowered.buildings[0].parts.back().roof;
+        return std::pair<int, double>{roof.along - '0', roof.rise};
+    };
+    const std::string south = "        facing: s\n";
+    const std::string north = "        facing: n\n";
+    const std::string body = "          - {id: body, at: [128, 256], size: [640, 320], wall_height: 256}\n";
+    const std::string bench = "          - {id: bench, at: [700, 300], size: [32, 32], wall_height: 96, "
+        "roof: flat, eaves: 0, fascia: 0}\n";
+    const auto against = [](const std::string &place, const std::string &more = {})
+    {
+        return "          - {id: shed, " + place + ", roof: lean_to, fascia: 0, wall_height: 176, windows: none"
+            + more + "}\n";
+    };
+    // Behind a house that faces south (Vertigo's training hall): low on the north, not against the house.
+    CHECK(shed(south, body + against("at: [160, 100], size: [512, 160]")).first == 2);
+    // Behind one that faces north (Joe the Exterminator's): low on the south.
+    CHECK(shed(north, body + against("at: [160, 570], size: [512, 160]")).first == 0);
+    // Beside it (Rivercity's smithy): low on the far side, and across its short depth.
+    CHECK(shed(south, body + against("at: [768, 260], size: [160, 300]")).first == 1);
+    CHECK(shed(south, body + against("at: [0, 260], size: [128, 300]")).first == 3);
+    // The roof ends 8 under the top of the walls it leans on, unless the shed gives its height.
+    CHECK(shed(south, body + against("at: [160, 100], size: [512, 160]")).second == doctest::Approx(72.0));
+    CHECK(shed(south, body + against("at: [160, 100], size: [512, 160]", ", roof_height: 160")).second
+        == doctest::Approx(160.0));
+    // `roof_low` says otherwise; a shed that stands free, or only against something lower, keeps the plot's front.
+    CHECK(shed(south, body + against("at: [160, 100], size: [512, 160]", ", roof_low: w")).first == 3);
+    CHECK(shed(north, against("at: [160, 100], size: [512, 160]")).first == 2);
+    CHECK(shed(south, body + against("at: [160, 700], size: [512, 160]")).first == 0);
+    CHECK(shed(south, "          - {id: far, at: [0, 600], size: [400, 160]}\n" + bench
+        + against("at: [732, 260], size: [160, 300]")).first == 0);
+}
+
+TEST_CASE("the end of a roof carries on the panels of the wall under it")
+{
+    // Players' pins 2026-12-22 (X1, X2): a shed's sloped end wall began its texture anew, a texel a unit, over panels
+    // stretched to their bays, so its beams stood beside the posts under them. Both sides of the seam compared.
+    const auto misfits = [](const std::string &parts, int seam, size_t &compared)
+    {
+        LoweredOutdoorMap lowered = loweredBuildings("      - building: building:home\n        at: [40, 40]\n"
+            "        facing: s\n        textures: {wall: chb1, gable: chb1, window: chb1w, post_left: chb1el, "
+            "post_right: chb1er}\n        parts:\n" + parts);
+        REQUIRE(lowered.buildings.size() == 1);
+        const Game::OutdoorBModel model = raiseOutdoorBuilding(lowered.buildings[0]);
+
+        // An upright face's edge along the seam: its plane, its texels at the two ends, its texture.
+        struct Edge
+        {
+            std::array<double, 3> normal;
+            std::array<double, 2> from;
+            std::array<double, 2> to;
+            double fromU = 0.0;
+            double toU = 0.0;
+            std::string texture;
+            bool over = false;
+        };
+        std::vector<Edge> edges;
+
+        for (const Game::OutdoorBModelFace &face : model.faces)
+        {
+            const std::array<double, 3> normal = faceNormal(model, face);
+
+            if (std::fabs(normal[2]) > 0.01)
+            {
+                continue;
+            }
+
+            int low = 1 << 30;
+
+            for (const uint16_t index : face.vertexIndices)
+            {
+                low = std::min(low, static_cast<int>(model.vertices[index].z));
+            }
+
+            for (size_t corner = 0; corner < face.vertexIndices.size(); ++corner)
+            {
+                const size_t next = (corner + 1) % face.vertexIndices.size();
+                const Game::OutdoorBModelVertex &a = model.vertices[face.vertexIndices[corner]];
+                const Game::OutdoorBModelVertex &b = model.vertices[face.vertexIndices[next]];
+
+                if (a.z == seam && b.z == seam)
+                {
+                    edges.push_back({normal, {static_cast<double>(a.x), static_cast<double>(a.y)},
+                        {static_cast<double>(b.x), static_cast<double>(b.y)},
+                        static_cast<double>(face.textureUs[corner]), static_cast<double>(face.textureUs[next]),
+                        face.textureName, low == seam});
+                }
+            }
+        }
+
+        size_t wrong = 0;
+        compared = 0;
+
+        for (const Edge &over : edges)
+        {
+            for (const Edge &under : edges)
+            {
+                const double length = std::hypot(over.to[0] - over.from[0], over.to[1] - over.from[1]);
+
+                if (!over.over || under.over || length < 1.0
+                    || over.normal[0] * under.normal[0] + over.normal[1] * under.normal[1] < 0.99)
+                {
+                    continue;
+                }
+
+                for (double along = 2.0; along < length - 2.0; along += 4.0)
+                {
+                    const double share = along / length;
+                    const double x = over.from[0] + (over.to[0] - over.from[0]) * share;
+                    const double y = over.from[1] + (over.to[1] - over.from[1]) * share;
+                    const double underX = under.to[0] - under.from[0];
+                    const double underY = under.to[1] - under.from[1];
+                    const double square = underX * underX + underY * underY;
+                    const double place = ((x - under.from[0]) * underX + (y - under.from[1]) * underY) / square;
+                    const double away = std::hypot(under.from[0] + underX * place - x,
+                        under.from[1] + underY * place - y);
+
+                    if (place < 0.0 || place > 1.0 || away > 1.0)
+                    {
+                        continue;
+                    }
+
+                    const double apart = std::fabs(std::remainder(over.fromU + (over.toU - over.fromU) * share
+                        - under.fromU - (under.toU - under.fromU) * place, 128.0));
+                    wrong += apart > 1.5 || over.texture != "chb1" ? 1 : 0;
+                    ++compared;
+                }
+            }
+        }
+
+        return wrong;
+    };
+    const std::string body = "          - {id: body, at: [128, 256], size: [640, 320], wall_height: 256, "
+        "roof: hip}\n";
+    size_t compared = 0;
+
+    // Sheds behind the house, their end walls 227, 130 and 325 deep: bays of 113.5, 130 and 108.3.
+    for (const int depth : {227, 130, 325})
+    {
+        CAPTURE(depth);
+        CHECK(misfits(body + "          - {id: shed, at: [160, " + std::to_string(256 - depth) + "], size: [512, "
+            + std::to_string(depth) + "], roof: lean_to, eaves: 0, fascia: 0, wall_height: 192, windows: none}\n",
+            640 + 192, compared) == 0);
+        CHECK(compared > static_cast<size_t>(depth) / 4);
+    }
+
+    // One with a window in its end wall, and a house's own gables, over one row and over two.
+    CHECK(misfits("          - {id: shed, at: [128, 100], size: [512, 325], roof: lean_to, roof_height: 90, eaves: 0, "
+        "fascia: 0, wall_height: 256, windows: all}\n", 640 + 256, compared) == 0);
+    CHECK(compared > 200);
+    CHECK(misfits("          - {id: body, at: [128, 100], size: [640, 325], roof: gable, ridge_along: ew, eaves: 16, "
+        "fascia: 0, wall_height: 256}\n", 640 + 256, compared) == 0);
+    CHECK(compared > 100);
+    CHECK(misfits("          - {id: body, at: [128, 100], size: [640, 325], roof: gable, ridge_along: ew, eaves: 16, "
+        "fascia: 0, wall_height: 512}\n", 640 + 512, compared) == 0);
+    CHECK(compared > 100);
+
+    // Bays of widths of their own, no whole panels: post, plain, plain, window, post.
+    CHECK(misfits("          - {id: body, at: [128, 100], size: [640, 400], roof: gable, ridge_along: ew, eaves: 0, "
+        "fascia: 0, wall_height: 256, walls: {e: [[post_left, 128], [wall, 72], wall, [window, 64], "
+        "[post_right, 24]]}}\n", 640 + 256, compared) == 0);
+    CHECK(compared > 100);
+
+    // Parapets: round a flat roof of one row and of two, with battlements, and on an outline that bends in.
+    CHECK(misfits("          - {id: body, at: [128, 100], size: [640, 400], roof: flat, parapet: 64, "
+        "wall_height: 256}\n", 640 + 256, compared) == 0);
+    CHECK(compared > 400);
+    CHECK(misfits("          - {id: body, at: [128, 100], size: [640, 400], roof: flat, parapet: 64, "
+        "battlements: true, wall_height: 512}\n", 640 + 512, compared) == 0);
+    CHECK(compared > 400);
+    CHECK(misfits("          - {id: body, shape: outline, outline: [[100, 100], [700, 100], [700, 400], [400, 400], "
+        "[400, 640], [100, 640]], roof: flat, parapet: 64, wall_height: 256}\n", 640 + 256, compared) == 0);
+    CHECK(compared > 400);
+
+    // A shed on posts has no wall to carry on: its ends are boarded in the trim, without a panel of the wall.
+    LoweredOutdoorMap open = loweredBuildings("      - building: building:home\n        at: [40, 40]\n"
+        "        facing: s\n        door: none\n        textures: {wall: chb1, gable: chb1, trim: trim2_32a}\n"
+        "        parts:\n"
+        "          - {id: shed, at: [160, 100], size: [512, 212], posts: 24, roof: lean_to, eaves: 0, fascia: 0, "
+        "wall_height: 208}\n");
+    REQUIRE(open.buildings.size() == 1);
+
+    for (const Game::OutdoorBModelFace &face : raiseOutdoorBuilding(open.buildings[0]).faces)
+    {
+        CHECK(face.textureName != "chb1");
+    }
+}
+
+TEST_CASE("bay widths a hair short of their wall still close its corner")
+{
+    // X2's round hut: a side 199.01 long with bays of 35.5, 128 and 35.5 left a slit at the corner.
+    LoweredOutdoorMap lowered = loweredBuildings("      - building: building:home\n        at: [40, 40]\n"
+        "        facing: s\n        door: {part: body}\n        parts:\n"
+        "          - {id: body, shape: round, at: [384, 384], radius: 322, sides: 10, roof: cone, roof_height: 200, "
+        "eaves: 0, fascia: 0, walls: {'0': [[wall, 35.5], [door, 128], [wall, 35.5]]}}\n");
+    REQUIRE(lowered.buildings.size() == 1);
+    const Game::OutdoorBModel model = raiseOutdoorBuilding(lowered.buildings[0]);
+    std::map<std::pair<int, int>, int> feet;
+
+    // Every upright panel's two feet: each corner of the hut is the foot of a panel of both walls that meet there.
+    for (const Game::OutdoorBModelFace &face : model.faces)
+    {
+        if (std::fabs(faceNormal(model, face)[2]) > 0.1)
+        {
+            continue;
+        }
+
+        std::set<std::pair<int, int>> places;
+
+        for (const uint16_t index : face.vertexIndices)
+        {
+            if (model.vertices[index].z == 640)
+            {
+                places.insert({static_cast<int>(model.vertices[index].x), static_cast<int>(model.vertices[index].y)});
+            }
+        }
+
+        for (const std::pair<int, int> &place : places)
+        {
+            ++feet[place];
+        }
+    }
+
+    CHECK(feet.size() >= 12);
+
+    for (const auto &[place, count] : feet)
+    {
+        CHECK_MESSAGE(count >= 2, "open at ", place.first, ", ", place.second);
+    }
 }
 
 TEST_CASE("a building of parts: a body, a wing with its own roof, a round tower with a cone, a hanging upper storey")
@@ -5344,6 +5584,17 @@ std::vector<ProjectIssue> buildingIssues(const std::string &plot)
         + "}\n"), unused, found);
     return found;
 }
+}
+
+TEST_CASE("a roof on posts stands high enough for the party to walk under it")
+{
+    // X2's smithy, 2026-12-23: a shed of 176 stopped the party (192 tall) at its edge.
+    const std::string shed = "door: none, parts: [{size: [512, 512], posts: 24, wall_height: ";
+    CHECK(anyIssue(buildingIssues(shed + "176, roof: lean_to}]"), "at least 200 high"));
+    CHECK(anyIssue(buildingIssues(shed + "192, roof: flat}]"), "at least 200 high"));
+    CHECK_FALSE(anyIssue(buildingIssues(shed + "200, roof: lean_to}]"), "at least 200 high"));
+    // A pen open to the sky.
+    CHECK_FALSE(anyIssue(buildingIssues(shed + "144, roof: none}]"), "at least 200 high"));
 }
 
 TEST_CASE("an open part stands on posts: no walls, a post at each corner and along, low walls, a ceiling")

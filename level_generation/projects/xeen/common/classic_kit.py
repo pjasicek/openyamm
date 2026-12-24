@@ -425,6 +425,8 @@ def apply(sketch, key=None):
             kit = part.get('kit') or building.get('kit') or DEFAULT_KIT
             own = dict(part.get('textures') or {})
             own_wall = _wall(own)
+            if part.get('id') == 'chimney' and own_wall == FOOTING:      # a stone chimney stays stone (D-257)
+                continue
             if rule['kit'] == 'default':
                 name = 'house' if kit in HALF_TIMBER_KITS else 'stone' if kit == 'stone' and is_plot else None
                 if name is None or (own_wall and own_wall not in KITS[name].values()):
@@ -479,6 +481,11 @@ def apply(sketch, key=None):
                 if isinstance(own.get('door'), dict):
                     counts['fitted_doors'] -= 1
                 own['door'] = WINGS[name]
+            # A storey of masonry that hangs out over the one below shows its own stone from beneath, not the oak trim (the
+            # Witch Tower's brown strip, X1 pin 2026-12-22); a pitched roof's edges keep the trim.
+            if name in ('stone', 'tower') and float(part.get('bottom', 0) or 0) > 0 \
+                    and (part.get('roof') or building.get('roof') or DEFAULT_ROOF) not in ('gable', 'hip'):
+                own['trim'] = own['wall']
             roof = own.get('roof') or (building.get('textures') or {}).get('roof')
             if roof is None or roof in HALF_TIMBER_ROOFS:
                 if name == 'tower':

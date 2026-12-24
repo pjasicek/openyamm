@@ -336,6 +336,9 @@ def house_parts(kind, facing, fp, sign_tex=None):
         side = 2 * r * math.sin(math.pi / 10)
         edge = round((side - 128) / 2, 1)
         t['walls'] = {'0': [['wall', edge], ['door', 128], ['wall', edge]]}
+        # the row above in the same bays, a window over the door: laid as one plain wall from its corner, its beams stood
+        # 31 beside the door frame's
+        t['upper_walls'] = {'0': [['wall', edge], ['window', 128], ['wall', edge]]}
         return [t], {'part': 'body'}
     raise ValueError(kind)
 

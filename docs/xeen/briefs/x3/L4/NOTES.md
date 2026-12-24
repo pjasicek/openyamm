@@ -351,3 +351,10 @@ Scripts and logs `output/xeen_rimmap_a/` (`build.sh x3`, `install.sh x3`, `tests
   warnings unchanged), door, fit, faces, reach, props 0; playtest, hostility and the extra q-c7 pass; second regen
   identical. The sketch changed only by those `upper_walls` rows and `windows` values
   (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).
+
+## 2026-12-23: aligned posts, tower undersides, horseshoes (D-257, D-258)
+
+- The gables of the sexton's shed and the Nightshadow tavern and the parapets of Newcastle's keep carry on the panels under
+  them. The High Magic tower's hanging storeys show stone from beneath.
+- The generator gave the installed map back but for these. Audit 0 errors; door, wall, zones, props, fit and slit checks as
+  before; playtests pass. Captures `output/pins_fb/p13_20261223/after/xeen/`.

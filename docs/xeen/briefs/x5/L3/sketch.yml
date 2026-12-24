@@ -166,7 +166,15 @@ heights:
       height: 864
       slope: 1
       notes: level land under Hot spring (common/level_pads.py)
+    - polygon: [[45, 91], [47, 91], [47, 93], [45, 93]]
+      height: 2304
+      slope: 1
+      notes: level land under The cyclopes' hoard (common/level_pads.py)
     - polygon: [[40, 90], [44, 90], [44, 94], [40, 94]]
+      height: 2304
+      slope: 1
+      notes: level land under The Cyclops' outpost (common/level_pads.py)
+    - polygon: [[44, 92], [46, 92], [46, 95], [44, 95]]
       height: 2304
       slope: 1
       notes: level land under The Cyclops' outpost (common/level_pads.py)
@@ -190,14 +198,6 @@ heights:
       height: 1664
       slope: 1
       notes: level land under The ogres' camp (common/level_pads.py)
-    - polygon: [[45, 91], [47, 91], [47, 93], [45, 93]]
-      height: 2304
-      slope: 1
-      notes: level land under The cyclopes' hoard (common/level_pads.py)
-    - polygon: [[44, 92], [46, 92], [46, 95], [44, 95]]
-      height: 2304
-      slope: 1
-      notes: level land under The Cyclops' outpost (common/level_pads.py)
     - polygon: [[82, 42], [85, 42], [85, 45], [82, 45]]
       height: 1568
       slope: 1
@@ -347,7 +347,7 @@ districts:
   - space: zone:halon_yard
     polygon: [[92, 47], [100, 47], [100, 52], [92, 52]]
     plots:
-      - {building: building:halon_workshop, at: [93, 48.5], facing: s, parts: [{id: body, at: [48, 64], size: [716, 608], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 45, verge: 40, ridge_along: ns}, {id: chimney, at: [652, 144], size: [96, 96], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: none, roof: flat}, {id: shed, at: [764, 128], size: [212, 512], posts: 24, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, windows: none, roof: lean_to}], textures: {base: cwb1}, house: 4274, title: Halon's Workshop, kit: timber, door: {part: body, wall: s}}
+      - {building: building:halon_workshop, at: [93, 48.5], facing: s, parts: [{id: body, at: [48, 64], size: [716, 608], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 45, verge: 40, ridge_along: ns}, {id: chimney, at: [652, 144], size: [96, 96], textures: {roof: cwb, trim: cwb1, wall: cwb1}, wall_height: 512, windows: none, roof: flat}, {id: shed, at: [764, 128], size: [212, 512], posts: 24, textures: {door: xvdoor, gable: xvwall, post_left: xvwall, post_right: xvwall, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwall}, wall_height: 208, windows: none, roof: lean_to}], textures: {base: cwb1}, house: 4274, title: Halon's Workshop, kit: timber, door: {part: body, wall: s}}
   - space: zone:pocket
     polygon: [[86, 19], [109, 19], [109, 104], [85, 104], [85, 66], [86, 60]]
   - space: zone:ogre_hills
@@ -1500,9 +1500,9 @@ structures:
     facing: n
     parts:
       - {id: base, shape: round, at: [640, 640], radius: 544, sides: 10, textures: {door: xvtdoorw, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwall}, wall_height: 896, walls: {"5": [[wall, 40], [door, 256], [wall, 40]]}, windows: none, roof: none, door_height: 384}
-      - {id: base_band, shape: round, at: [640, 640], radius: 544, sides: 10, bottom: 896, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: gtrlwal1, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 256, windows: none, roof: none}
-      - {id: top, shape: round, at: [640, 640], radius: 448, sides: 10, bottom: 1152, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 512, windows: none, roof: none}
-      - {id: top_band, shape: round, at: [640, 640], radius: 448, sides: 10, bottom: 1664, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 256, windows: alternate, roof: cone, roof_pitch: 74}
+      - {id: base_band, shape: round, at: [640, 640], radius: 544, sides: 10, bottom: 896, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: gtrlwal1, trim: xvtwall, wall: xvtwall, window: xvtwin}, wall_height: 256, windows: none, roof: none}
+      - {id: top, shape: round, at: [640, 640], radius: 448, sides: 10, bottom: 1152, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvtwall, wall: xvtwall, window: xvtwin}, wall_height: 512, windows: none, roof: none}
+      - {id: top_band, shape: round, at: [640, 640], radius: 448, sides: 10, bottom: 1664, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvtwall, wall: xvtwall, window: xvtwin}, wall_height: 256, windows: alternate, roof: cone, roof_pitch: 74}
     floor: 1500
     door:
       leaves: 2
@@ -1707,6 +1707,7 @@ structures:
   - id: thing:cairn_1
     kind: decoration
     at: [49.4, 86.6]
+    raise: -19
     decoration: rock26
   - id: thing:cairn_2
     kind: decoration

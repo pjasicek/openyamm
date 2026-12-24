@@ -524,7 +524,7 @@ quests:
     requires: "Nothing (a party of about level 6: the forest's skeleton groups are levels 6-16)."
     steps:
       - "Derek's camp is in the forest south of Vertigo, south-west of the Fountain of Ability. Click him and ask about 'Quest'."
-      - "Celia's Hut is about 4,500 units south of the camp, a little east, deeper in the Forest of the Walking Dead. Skeleton groups roam the forest round the hut, most of them to its west and south."
+      - "Celia's Hut is about 11,300 units south of the camp, a little east, in the flat behind the ridge at the south end of the Forest of the Walking Dead. Go straight over the ridge from the signpost, or follow the forest path to the ruined shrine and turn east. Skeleton groups roam the forest on the way, and three zombies stand between the shrine and the hut."
       - "Enter the hut and choose 'Untie'. Celia leaves on her own; you do not need to escort her."
       - "Go back to Derek and ask about 'Quest'."
     tips:
@@ -536,7 +536,7 @@ quests:
       - {map: xeen_x1, name: "Celia"}
       - {map: xeen_d3, name: "Celia and Derek's Cottage"}
     maps:
-      - {map: xeen_x1, focus: "Derek", caption: "Derek's camp south of Vertigo; Celia's hut further south in the dead forest."}
+      - {map: xeen_x1, focus: "Derek", caption: "Derek's camp south of Vertigo; Celia's hut at the far south end of the dead forest."}
       - {map: xeen_d3, focus: "Celia and Derek's Cottage", caption: "Their Darkside cottage, east of the Crossroads' shops."}
 
   # ---- Rivercity: Captain Nystor's ogres ---------------------------------------------------------------------------------
