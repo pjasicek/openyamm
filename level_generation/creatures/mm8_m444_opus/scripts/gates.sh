@@ -1,0 +1,3 @@
+# plain GLB and the shared checks: gates.sh [extra --set for the gait gate]
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m444_opus; C=$P/..; S=$P/scripts; V=$C/claude_shared/gltf_venv/bin/python; G=$P/export/mm8_m444_plain.glb
+$V $S/export_plain.py | tail -3; $V $C/claude_shared/gait_gate.py $G; echo "exit $?"; $V -B $C/claude_shared/postprocess/gait_gate.py --world mm8 --model mm8_m444.glb --candidate $G --set walking=Walking --set run=Running --set sprint=Sprint --set scale=112.1 --set stride_length=1.72 --set run_stride_length=3.1 --set sprint_stride_length=4.3 2>&1 | tail -16; bash $S/glb_checks.sh $G plain

@@ -1,0 +1,248 @@
+{
+ "skin": {
+  "target": [
+   178,
+   136,
+   119
+  ],
+  "even": 0.6
+ },
+ "eye": {
+  "white": [
+   158,
+   150,
+   142
+  ],
+  "iris": [
+   96,
+   108,
+   116
+  ],
+  "ring": [
+   34,
+   36,
+   40
+  ],
+  "lid_shade": 0.45,
+  "light": 0.75
+ },
+ "mats": {
+  "default": {
+   "contrast": 1.0,
+   "sat": 1.0,
+   "gain": 1.0,
+   "ao": 0.45,
+   "spec": 0.12,
+   "rough": 0.86,
+   "relief": 2.0
+  },
+  "skin": {
+   "ao": 0.35,
+   "spec": 0.14,
+   "rough": 0.6,
+   "relief": 1.1,
+   "target": [
+    199,
+    140,
+    118
+   ]
+  },
+  "eye": {
+   "ao": 0.0,
+   "spec": 0.5,
+   "rough": 0.28,
+   "relief": 0
+  },
+  "hair": {
+   "spec": 0.16,
+   "rough": 0.52,
+   "relief": 2.4,
+   "contrast": 1.15,
+   "ao": 0.5,
+   "target": [
+    35,
+    29,
+    26
+   ]
+  },
+  "green": {
+   "ao": 0.55,
+   "rough": 0.94,
+   "spec": 0.06,
+   "relief": 2.6,
+   "even": 0.3,
+   "contrast": 1.15
+  },
+  "breeches": {
+   "ao": 0.5,
+   "rough": 0.72,
+   "spec": 0.2,
+   "relief": 2.2,
+   "target": [
+    90,
+    63,
+    41
+   ],
+   "even": 0.3,
+   "contrast": 1.1
+  },
+  "leather": {
+   "ao": 0.45,
+   "rough": 0.6,
+   "spec": 0.26,
+   "relief": 2.2,
+   "target": [
+    74,
+    49,
+    34
+   ],
+   "even": 0.4,
+   "contrast": 1.15
+  },
+  "leather@Bracer": {
+   "target": [
+    94,
+    54,
+    36
+   ]
+  },
+  "boot": {
+   "ao": 0.5,
+   "rough": 0.5,
+   "spec": 0.35,
+   "relief": 2.0,
+   "target": [
+    37,
+    36,
+    40
+   ],
+   "even": 0.3
+  },
+  "belt": {
+   "ao": 0.45,
+   "rough": 0.5,
+   "spec": 0.34,
+   "relief": 1.8,
+   "target": [
+    54,
+    44,
+    39
+   ],
+   "even": 0.4
+  },
+  "cord": {
+   "ao": 0.55,
+   "rough": 0.85,
+   "spec": 0.1,
+   "target": [
+    74,
+    48,
+    33
+   ]
+  },
+  "steel": {
+   "ao": 0.5,
+   "rough": 0.34,
+   "spec": 0.75,
+   "relief": 1.4,
+   "target": [
+    120,
+    123,
+    130
+   ],
+   "contrast": 1.3
+  },
+  "sword": {
+   "ao": 0.35,
+   "rough": 0.32,
+   "spec": 0.8,
+   "relief": 1.0,
+   "target": [
+    134,
+    137,
+    144
+   ],
+   "contrast": 1.2
+  },
+  "gold": {
+   "ao": 0.5,
+   "rough": 0.38,
+   "spec": 0.6,
+   "relief": 1.4,
+   "target": [
+    164,
+    126,
+    60
+   ]
+  },
+  "bone": {
+   "ao": 0.5,
+   "rough": 0.55,
+   "spec": 0.3,
+   "relief": 1.8,
+   "target": [
+    164,
+    128,
+    62
+   ],
+   "contrast": 1.1
+  },
+  "blue": {
+   "ao": 0.45,
+   "rough": 0.7,
+   "spec": 0.2,
+   "target": [
+    40,
+    52,
+    118
+   ]
+  },
+  "grip": {
+   "ao": 0.5,
+   "rough": 0.75,
+   "spec": 0.16,
+   "target": [
+    70,
+    45,
+    32
+   ]
+  },
+  "sole": {
+   "ao": 0.4,
+   "rough": 0.75,
+   "spec": 0.12,
+   "target": [
+    34,
+    31,
+    30
+   ]
+  }
+ },
+ "green": {
+  "m226_a": {
+   "mid": [
+    44,
+    80,
+    38
+   ],
+   "g": 1.0
+  },
+  "m226_b": {
+   "mid": [
+    40,
+    80,
+    100
+   ],
+   "g": 1.0
+  },
+  "m226_c": {
+   "mid": [
+    122,
+    34,
+    42
+   ],
+   "g": 1.0
+  }
+ },
+ "flap_inside": 0.3
+}

@@ -1,0 +1,50 @@
+{
+ "macro": {
+  "gender": 1.0,
+  "age": 0.66,
+  "muscle": 0.6,
+  "weight": 0.42,
+  "proportions": 0.74,
+  "height": 0.53,
+  "cupsize": 0.5,
+  "firmness": 0.5,
+  "race": {
+   "asian": 0,
+   "caucasian": 1,
+   "african": 0
+  }
+ },
+ "pose": {
+  "upper": 42,
+  "lower": 38,
+  "leg": 8
+ },
+ "targets": {
+  "head-scale-horiz-decr": 0.0,
+  "head-oval": 0.2,
+  "head-rectangular": 0.15,
+  "head-fat-decr": 0.55,
+  "head-scale-vert-incr": 0.2,
+  "eyebrows-trans-forward": 0.45,
+  "eyebrows-angle-down": 0.55,
+  "eyebrows-trans-down": 0.5,
+  "nose-hump-incr": 0.8,
+  "nose-curve-convex": 0.5,
+  "nose-point-down": 0.4,
+  "nose-scale-depth-incr": 0.35,
+  "nose-scale-horiz-decr": 0.0,
+  "nose-scale-vert-incr": 0.2,
+  "nose-width1-incr": 0.35,
+  "lr-cheek-bones-incr": 0.7,
+  "lr-cheek-volume-decr": 0.6,
+  "lr-cheek-inner-decr": 0.4,
+  "chin-prominent-incr": 0.2,
+  "chin-bones-incr": 0.3,
+  "lr-eye-push2-in": 0.4,
+  "lr-eye-corner2-down": 0.1,
+  "mouth-angles-down": 0.15,
+  "mouth-lowerlip-volume-incr": 0.4,
+  "forehead-temple-decr": 0.3,
+  "mouth-laugh-lines-in": 0.35
+ }
+}

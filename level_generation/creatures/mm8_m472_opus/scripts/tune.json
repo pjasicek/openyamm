@@ -1,0 +1,24 @@
+{
+ "robe": {"mid": [31, 31, 35]}, "lining": [15, 14, 18], "forearm": [0.09, 0.17], "shoe": [34, 30, 31],
+ "weave": {"warp": 0.16, "weft": 0.11, "grain": 0.13, "wide": 0.16, "twill": 0.09, "crest": 0.42},
+ "sign": {"a": [56, 148, 70], "b": [66, 80, 172], "c": [192, 34, 40]},
+ "eye": {"a": [22, 128, 40], "b": [30, 48, 190], "c": [180, 14, 12], "strength": 1.0, "glow_a": [40, 215, 62], "glow_b": [52, 82, 255], "glow_c": [250, 24, 16]},
+ "hair": {"knee": 0.62, "deep": [92, 88, 118], "sharp": 2.2, "locks": 0.9}, "stubble": {"lift": 0.18, "fine": 0.8, "hairs": 0.45, "knee": [0.60, 0.3]},
+ "slits": [{"side": -1, "at": [-0.0240, 1.5680], "size": [0.016, 0.021], "from": [-0.0155, 0.036]}, {"side": 1, "at": [-0.0280, 1.5750], "size": [0.021, 0.017], "from": [-0.0180, 0.031]}],
+ "border": {"mid": [196, 194, 206], "dark": 0.45, "pitch": 0.0100},
+ "cord": {"mid": [236, 234, 238], "dark": 0.45, "lay": 0.026},
+ "mats": {
+  "default": {"contrast": 1.0, "sat": 1.0, "gain": 1.0, "ao": 0.5, "spec": 0.12, "rough": 0.88, "relief": 1.5},
+  "skin": {"target": [126, 120, 147], "hand": [126, 121, 146], "even": 0.2, "contrast": 1.05, "ao": 0.35, "spec": 0.2, "rough": 0.6, "relief": 1.4},
+  "hair": {"target": [172, 171, 190], "even": 0.35, "contrast": 1.15, "ao": 0.65, "spec": 0.16, "rough": 0.62, "relief": 2.4},
+  "metal": {"target": [68, 68, 73], "sat": 0.35, "contrast": 1.15, "ao": 0.6, "spec": 0.6, "rough": 0.34, "relief": 0.8},
+  "rim": {"target": [104, 104, 110], "sat": 0.35, "contrast": 1.2, "ao": 0.6, "spec": 0.7, "rough": 0.3, "relief": 0.8},
+  "bone": {"sat": 0.45, "target": [218, 214, 206], "contrast": 1.1, "ao": 0.6, "spec": 0.3, "rough": 0.5, "relief": 1.4},
+  "robe": {"ao": 0.6, "spec": 0.05, "rough": 0.94, "relief": 0.5},
+  "border": {"ao": 0.5, "spec": 0.15, "rough": 0.75, "relief": 0.7},
+  "lining": {"ao": 0.6, "spec": 0.03, "rough": 0.96, "relief": 0},
+  "cord": {"ao": 0.55, "spec": 0.12, "rough": 0.8, "relief": 0.8},
+  "shoe": {"ao": 0.5, "spec": 0.25, "rough": 0.6, "relief": 0},
+  "eye": {"ao": 0, "spec": 0.1, "rough": 0.6, "relief": 0}
+ }
+}

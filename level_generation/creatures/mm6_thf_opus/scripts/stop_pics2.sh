@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# stop_pics2.sh: the pictures of STOP A2 from the posed game mesh. Run through any.sh; afterwards stop_a2.py (claude_shared/gltf_venv) puts them beside sprite and masters.
+S=$(dirname "$(realpath "$0")"); R=$(realpath "$S/../review"); W=$(realpath "$S/../work"); L=$W/tmp; Z="zoom=2.05,1.75,.95 color=1 px=4000"
+N=1 bash "$S/steps.sh" "strip.py $L/native.png Standing:front,tqr,right,q3,back:1 zoom=1.95,1.32,.93 color=1 + $L/walk.png Walk2:0:6 Walk2:-45:6 Walk2:-90:6 Walk2:-135:6 Walk2:180:6 zoom=1.95,1.32,.93 color=1 | strip.py $R/stopA2_attack.png Attack:front:8 Attack:back:8 $Z + $R/stopA2_attack2.png Attack2:front:8 Attack2:back:8 $Z + $R/stopA2_death.png Death:front:8:0-32 Death:back:8:0-32 Death:right:8:0-32 $Z + $R/stopA2_ranged.png AttackRanged:front:8 AttackRanged:back:8 $Z"
+N=1 bash "$S/steps.sh" "strip.py $L/look1.png LookStanding:front@H:9 LookAttack:front@H:9 LookAttack2:front@H:9 zoom=.62,.62,.98 color=1 px=4000 + $L/look2.png LookStanding:tq@H:9 LookWalk2:tqr@H:9 LookFidget:front@H:9 LookAttackRanged:front@H:9 zoom=.62,.62,.98 color=1 px=4000 | strip.py $R/stopA2_gaits.png Walk2:left:8 Jog:left:8 Running:left:8 Jog:back:8 Running:back:8 $Z + $R/stopA2_other.png Hit:front:8 Hit:back:8 Fidget:front:8 Fidget:back:8 $Z"
+V="views=front,tq,left,tqr,right size=.42 at=0,-.05,1.68 res=800"
+N=1 bash "$S/steps.sh" "shot.py $W/high.blend $L/head_high.png $V tone=1 | shot.py $W/low.blend $L/head_low.png $V" "shot.py $W/high.blend $L/high.png views=front,tqr,right,-135/0,back res=1000 tone=1"

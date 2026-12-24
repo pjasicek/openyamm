@@ -1,0 +1,17 @@
+{"cavity_scale": 0.05, "own_relief": 1.1,
+ "tunic": {"purple": [0.330, 0.105, 0.350], "black": [0.150, 0.146, 0.158], "contrast": {"purple": 1.0, "black": 1.0}, "piping": 0.55, "groove": 0.45},
+ "dye": {"a": {"rgb": [74, 14, 77], "gamma": 1.0}, "b": {"rgb": [74, 9, 17], "gamma": 1.0}, "c": {"rgb": [31, 30, 34], "gamma": 1.0}},
+ "default": {"contrast": 1.0, "sat": 1.0, "gain": [1, 1, 1], "ao": 0.45, "cavity": 0.12, "spec": 0.12, "rough": 0.85, "relief": 3.0},
+ "parts": {
+  "Wool": {"rough": 0.92, "spec": 0.06, "relief": 3.5},
+  "Panel": {"rough": 0.60, "spec": 0.28, "relief": 2.5, "wear": 0.15},
+  "Leggings": {"rough": 0.72, "spec": 0.14, "relief": 2.0},
+  "Boot": {"rough": 0.36, "spec": 0.62, "relief": 1.5, "wear": 0.12, "cavity": 0.25},
+  "Heel": {"rough": 0.40, "spec": 0.5, "relief": 1.0},
+  "Band": {"rough": 0.34, "spec": 0.85, "relief": 2.0, "cavity": 0.2},
+  "Skin": {"ao": 0.5, "cavity": 0.10, "relief": 0, "valley": [1.1, 0.92, 1.0]}, "Torn": {"ao": 0.35, "cavity": 0.05, "relief": 0}, "Net": {"ao": 0.35, "cavity": 0, "relief": 0},
+  "Hand": {"ao": 0.5, "cavity": 0.16, "spec": 0.18, "rough": 0.60, "relief": 2.0, "valley": [1.1, 0.92, 1.0], "pores": 0.8},
+  "Head": {"gain": [1.12, 1.12, 1.14], "ao": 0.45, "cavity": 0.10, "spec": 0.18, "rough": 0.60, "relief": 2.0, "valley": [1.1, 0.92, 1.0], "pores": 1.6},
+  "Hair": {"ao": 0.32, "cavity": 0, "relief": 0}, "Locks": {"ao": 0.32, "cavity": 0, "relief": 0},
+  "Cape": {"ao": 0.35, "cavity": 0, "relief": 0}, "Capelet": {"ao": 0.45, "cavity": 0, "relief": 0},
+  "Nails": {"ao": 0.2, "cavity": 0, "relief": 0}, "Eye": {"ao": 0, "cavity": 0, "relief": 0}, "Strap": {"ao": 0.4, "relief": 0}, "Jewel.gold": {"ao": 0.6, "cavity": 0.35, "relief": 0}, "Jewel.stone": {"ao": 0.2, "cavity": 0, "relief": 0}}}

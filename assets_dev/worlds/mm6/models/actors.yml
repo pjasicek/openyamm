@@ -2008,11 +2008,9 @@ actors:
 # Mutant clips. Skins wwf_a/b/c share one texture set and a head set; shorts and pendant gem follow palettes
 # 831/832/833 (region ramps). Scale: native stand frame 246 px x frame scale 0.9 = 221 units against the 1.526 m
 # posed Standing height. Melee only (bite: rears up, claws raised, lunges with the jaws open).
-# MM6 thief / burglar / rogue (thf), rebuilt 2026-11-11 (level_generation/creatures/mm6_thf_rebuild_claude): the gated HD masters' Smart
-# Topology on MM9's HIGHWAYMAN skeleton and its FIGHTERBASE clips, MPFB five-finger hands, the cloak on 14 keyed chains, the approved
-# daggers on MM9's Ybasesword / Ybasedagger (shown only in the attacks). One shared texture set + head set; the cloak, hood and
-# undershirt follow palettes 825/826/827 (region ramps). Attack: Hattack3 x1.2 (contact 0.375 s); thrown dagger: Rattack1 x1.2
-# (release 0.417 s from the left fist). Scale: native stand frame 171.5 units against the 1.839 m Standing height.
+# MM6 thief / burglar / rogue (thf), hand-made body, project level_generation/creatures/mm6_thf_opus (2026-12-24). The daggers
+# show only in the attacks; cloak, hood and undershirt follow palettes 825/826/827 (region ramps). Blow at .375 s; the thrown
+# dagger leaves the left fist at .417 s. Scale: native stand frame 171.5 units against the 1.839 m Standing height.
 - descriptor: BThief A
   model: worlds/mm6/models/mm6_thf.glb
   scale: 93.26
@@ -2020,15 +2018,16 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.9178
-    run_stride_length: 2.666
+    stride_length: 1.54
+    run_stride_length: 2.45
     sprint: Running
-    sprint_stride_length: 3.21
+    sprint_stride_length: 3.05
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 40
+      max_pitch_degrees: 20
+      min_pitch_degrees: -8
     sockets:
       dagger: Ybasedagger
     events:
@@ -2054,15 +2053,16 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.9178
-    run_stride_length: 2.666
+    stride_length: 1.54
+    run_stride_length: 2.45
     sprint: Running
-    sprint_stride_length: 3.21
+    sprint_stride_length: 3.05
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 40
+      max_pitch_degrees: 20
+      min_pitch_degrees: -8
     sockets:
       dagger: Ybasedagger
     events:
@@ -2088,15 +2088,16 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.9178
-    run_stride_length: 2.666
+    stride_length: 1.54
+    run_stride_length: 2.45
     sprint: Running
-    sprint_stride_length: 3.21
+    sprint_stride_length: 3.05
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 40
+      max_pitch_degrees: 20
+      min_pitch_degrees: -8
     sockets:
       dagger: Ybasedagger
     events:

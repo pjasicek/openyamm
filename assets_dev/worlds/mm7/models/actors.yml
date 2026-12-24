@@ -1229,23 +1229,23 @@ actors:
   yaw_offset: -1.570796327
   skin: m226_a
   animation:
-    run: Jog
-    stride_length: 1.639
-    run_stride_length: 3.129
+    run: Running
+    stride_length: 1.66
+    run_stride_length: 3.1
     sprint: Sprint
-    sprint_stride_length: 4.1051
+    sprint_stride_length: 3.35
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
     events:
       attack_melee:
-        impact: 1.032
+        impact: 0.6
       attack_ranged:
-        impact: 1.032
+        impact: 0.6
   clips:
     standing: Standing
     walking: Walking
@@ -1256,7 +1256,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m226_sword.glb
+  - model: worlds/mm7/models/mm7_m226_sword_opus.glb
     node: Sword
 - descriptor: Fighter Leather B
   model: worlds/mm7/models/mm7_m226.glb
@@ -1265,23 +1265,23 @@ actors:
   yaw_offset: -1.570796327
   skin: m226_b
   animation:
-    run: Jog
-    stride_length: 1.639
-    run_stride_length: 3.129
+    run: Running
+    stride_length: 1.66
+    run_stride_length: 3.1
     sprint: Sprint
-    sprint_stride_length: 4.1051
+    sprint_stride_length: 3.35
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
     events:
       attack_melee:
-        impact: 1.032
+        impact: 0.6
       attack_ranged:
-        impact: 1.032
+        impact: 0.6
   clips:
     standing: Standing
     walking: Walking
@@ -1292,7 +1292,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m226_sword.glb
+  - model: worlds/mm7/models/mm7_m226_sword_opus.glb
     node: Sword
 - descriptor: Fighter Leather C
   model: worlds/mm7/models/mm7_m226.glb
@@ -1301,23 +1301,23 @@ actors:
   yaw_offset: -1.570796327
   skin: m226_c
   animation:
-    run: Jog
-    stride_length: 1.639
-    run_stride_length: 3.129
+    run: Running
+    stride_length: 1.66
+    run_stride_length: 3.1
     sprint: Sprint
-    sprint_stride_length: 4.1051
+    sprint_stride_length: 3.35
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
     events:
       attack_melee:
-        impact: 1.032
+        impact: 0.6
       attack_ranged:
-        impact: 1.032
+        impact: 0.6
   clips:
     standing: Standing
     walking: Walking
@@ -1328,7 +1328,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m226_sword.glb
+  - model: worlds/mm7/models/mm7_m226_sword_opus.glb
     node: Sword
 - descriptor: Fighter Plate A
   model: worlds/mm7/models/mm7_m230.glb
@@ -8298,15 +8298,10 @@ actors:
   - model: worlds/mm7/models/mm7_m246_sword.glb
     node: Sword
 
-# Staged binding for assets_dev/worlds/mm7/models/actors.yml (installed 2026-10-21, reduced).
-# MM7 Necromancer (m294, descriptors 307-309), Claude project level_generation/creatures/mm7_m294_claude: source-frame
-# rig, robe chains for the split cape (baked verlet), hair along the trunk chain, humanoid-set clips.
-# Scale: native stand m294sa0 204 px (rows 52-255, frame scale 1.0) / posed Standing height 1.70 m = 120.0.
-# Speeds 200/220/240 stay below the run threshold (2.4 x 120 = 288): run aliases Walking.
-# Stride: humanoid set Relax Walk Forward, 1.409 m per 0.8 s cycle (natural 211 units/s at this scale).
-# One clip for attack and spell (user review 2026-10-20, as the native's single m295a action): Cast (Unarmed Cast Dual
-# Summon 2), arms spread, release at full forward reach (0.633 s of 1.3 s); bolts and Toxic Cloud / Shrapmetal /
-# Dragon Breath charge in both palms and leave the right palm (Socket_Palm_R).
+# MM7 Necromancer (m294, descriptors 307-309), hand-made body, project level_generation/creatures/mm7_m294_opus (2026-12-24).
+# Scale: native stand 204 px / posed Standing height 1.70 m = 120.0. Run plays Jog; strides are measured on the planted sole.
+# One clip for blow, shot and spell, as the native: Cast, release at .733 s; bolts and spells charge in both palms and
+# leave the right palm (Socket_Palm_R).
 # Tiers recolour only the tunic's purple (one region): purple / maroon / grey from palettes 295 / 296 / 297.
 - descriptor: Necromancer A
   model: worlds/mm7/models/mm7_m294.glb
@@ -8318,17 +8313,18 @@ actors:
       palm_right: Socket_Palm_R
     cast: Cast
     run: Jog
-    stride_length: 1.433
-    run_stride_length: 2.2003
+    stride_length: 1.5361
+    run_stride_length: 2.5944
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 50
+      max_yaw_degrees: 35
       max_pitch_degrees: 25
+      min_pitch_degrees: -12
     events:
-      attack_melee: {impact: 0.722}
-      attack_ranged: {impact: 0.722, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
-      cast: {impact: 0.722, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
+      attack_melee: {impact: 0.733}
+      attack_ranged: {impact: 0.733, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
+      cast: {impact: 0.733, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
   clips:
     standing: Standing
     walking: Walking
@@ -8350,17 +8346,18 @@ actors:
       palm_right: Socket_Palm_R
     cast: Cast
     run: Jog
-    stride_length: 1.433
-    run_stride_length: 2.2003
+    stride_length: 1.5361
+    run_stride_length: 2.5944
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 50
+      max_yaw_degrees: 35
       max_pitch_degrees: 25
+      min_pitch_degrees: -12
     events:
-      attack_melee: {impact: 0.722}
-      attack_ranged: {impact: 0.722, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
-      cast: {impact: 0.722, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
+      attack_melee: {impact: 0.733}
+      attack_ranged: {impact: 0.733, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
+      cast: {impact: 0.733, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
   clips:
     standing: Standing
     walking: Walking
@@ -8382,17 +8379,18 @@ actors:
       palm_right: Socket_Palm_R
     cast: Cast
     run: Jog
-    stride_length: 1.433
-    run_stride_length: 2.2003
+    stride_length: 1.5361
+    run_stride_length: 2.5944
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 50
+      max_yaw_degrees: 35
       max_pitch_degrees: 25
+      min_pitch_degrees: -12
     events:
-      attack_melee: {impact: 0.722}
-      attack_ranged: {impact: 0.722, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
-      cast: {impact: 0.722, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
+      attack_melee: {impact: 0.733}
+      attack_ranged: {impact: 0.733, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
+      cast: {impact: 0.733, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_right}
   clips:
     standing: Standing
     walking: Walking

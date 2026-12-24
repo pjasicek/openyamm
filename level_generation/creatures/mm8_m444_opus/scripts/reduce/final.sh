@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# final.sh [name]: the chosen far levels -> work/reduce/cand/<name, else final>/: LOD2 1,900, shadow of LOD1 1,250; LOD1, LOD3 and the other shadows as a plain run of lods.py writes them (work/lod/). Every small part of LOD2 keeps its triangles of work/lod/, only jumper, trousers and boots give. Installs nothing.
+KEEP="LOD2:Skin,Eye,Hand,Moustache,Lock,Beard,Buckle,Collar,Shirt,NeckBand,Cuff,Belt,Bandolier,Drop,Sheath,HangStrap,HipPouch,BoxPouch,Pocket,PocketFlap,Case,ThighStrap" exec bash /home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m444_opus/scripts/reduce/build.sh ${1:-final} LOD2=1900,S1=1250

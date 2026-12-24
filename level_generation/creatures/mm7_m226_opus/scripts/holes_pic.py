@@ -1,0 +1,15 @@
+"""Back faces in magenta, posed: what the game would not draw. holes_pic.py -- out.png clip:frame:az,el[:zoom,cx,cy,cz] ... (az 0: front, 90: his left)"""
+import bpy, sys, math, numpy as np
+from pathlib import Path
+from mathutils import Vector
+P = Path(__file__).resolve().parents[1]; a = sys.argv[sys.argv.index('--') + 1:]; bpy.ops.wm.open_mainfile(filepath=str(P / 'work/rigged.blend')); sc = bpy.context.scene; r = np.load(P / 'work/rig.npz'); c = np.load(P / 'work/clips.npz')
+o = bpy.data.objects['M226']; N = 620; tiles = []
+for m in o.data.materials:
+    m.use_nodes = True; m.cycles.emission_sampling = 'NONE'; t = m.node_tree; t.nodes.clear(); g = t.nodes.new('ShaderNodeNewGeometry'); d = t.nodes.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value = m.diffuse_color; e = t.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (1, 0, 1, 1); x = t.nodes.new('ShaderNodeMixShader'); u = t.nodes.new('ShaderNodeOutputMaterial'); t.links.new(g.outputs['Backfacing'], x.inputs[0]); t.links.new(d.outputs[0], x.inputs[1]); t.links.new(e.outputs[0], x.inputs[2]); t.links.new(x.outputs[0], u.inputs[0])
+sc.render.engine = 'CYCLES'; sc.cycles.samples = 12; sc.cycles.max_bounces = 0; sc.cycles.diffuse_bounces = 0; sc.cycles.use_denoising = False; sc.render.resolution_x = N; sc.render.resolution_y = N; sc.view_settings.view_transform = 'Standard'
+w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.8, .8, .85, 1); sc.world = w; cam = bpy.data.objects.new('c', bpy.data.cameras.new('c')); cam.data.type = 'ORTHO'; sc.collection.objects.link(cam); sc.camera = cam
+for k, s in enumerate(a[1:]):
+    q = s.split(':'); R, p = c[q[0] + '|R'], c[q[0] + '|p']; f = min(int(q[1]), len(R) - 1); A = R[f] @ r['R'].transpose(0, 2, 1); t = p[f] - np.einsum('jab,jb->ja', A, r['pos']); X = np.einsum('vj,jab,vb->va', r['w'], A, r['v'], optimize=True) + r['w'] @ t
+    o.data.vertices.foreach_set('co', X.ravel().astype('f4')); o.data.update(); az, el = (math.radians(float(x)) for x in q[2].split(',')); z = [float(x) for x in q[3].split(',')] if len(q) > 3 else [1.95, 0, 0, .9]; d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))); cam.data.ortho_scale = z[0]; cam.location = Vector(z[1:]) + d * 4; cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
+    sc.render.filepath = f'/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m226_opus/work/tmp/hp_{k}.png'; bpy.ops.render.render(write_still=True); im = bpy.data.images.load(sc.render.filepath, check_existing=False); v = np.empty(N * N * 4, 'f4'); im.pixels.foreach_get(v); tiles.append(v.reshape(N, N, 4))
+C_ = 4; rows = [np.concatenate((tiles[i:i + C_] + [np.zeros((N, N, 4), 'f4')] * C_)[:C_], 1) for i in range(0, len(tiles), C_)]; M = np.concatenate(rows[::-1]); im = bpy.data.images.new('m', M.shape[1], M.shape[0]); im.pixels.foreach_set(M.ravel()); im.filepath_raw = a[0]; im.file_format = 'PNG'; im.save(); print('HOLES', a[0])

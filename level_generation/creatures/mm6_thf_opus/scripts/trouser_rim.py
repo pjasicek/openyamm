@@ -1,0 +1,10 @@
+"""trouser_rim.py: after the UV freeze. The trousers end in an open rim under the jerkin and followed the thigh there, so a raised leg pushed the rim through the skirt (corpse). Above 0.76 to 0.84 m they now take the weights of
+the skirt over them and lie 12 mm further in. Reads work/stop_p2 (state before), writes rig.npz and geo_*.npz in work and work/frozen; UVs, faces and order stay, so it may be run again."""
+from pathlib import Path; import numpy as np; from scipy.spatial import cKDTree
+P = Path(__file__).resolve().parents[1]; B = P / 'work/stop_p2'; g = dict(np.load(B / 'rig.npz')); V, W = g['v'].astype(float), g['w'].astype(float); F = g['f']; fp = np.array([str(x).split('.')[0] for x in g['parts']])[g['part'][F[:, 0]]]; tv, sv = np.unique(F[fp == 'Trousers']), np.unique(F[fp == 'Skirt'])
+d, i = cKDTree(V[sv]).query(V[tv], k=4); k = 1 / (d + .004); k /= k.sum(1, keepdims=True); near = (W[sv][i] * k[..., None]).sum(1); t = np.clip((V[tv][:, 2] - .76) / .08, 0, 1); t = t * t * (3 - 2 * t) * np.clip(np.maximum((np.abs(V[tv][:, 0]) - .06) / .06, V[tv][:, 1] / .04), 0, 1); t = t[:, None]     # not in the front middle: a lump at the crotch
+x = W[tv] * (1 - t) + near * t; x[x < np.sort(x, axis=1)[:, -4:-3]] = 0; x /= x.sum(1, keepdims=True); x[x < .006] = 0; W[tv] = x / x.sum(1, keepdims=True); r = V[tv][:, :2] - np.stack([np.where(V[tv][:, 0] > 0, .09, -.09), np.zeros(len(tv))], 1); V[tv, :2] -= r / np.linalg.norm(r, axis=1, keepdims=True) * .012 * t
+print('vertices changed', int((t > 0).sum()), 'most influences', int((W[tv] > 0).sum(1).max())); g['v'], g['w'] = V.astype(g['v'].dtype), W.astype(g['w'].dtype)
+for o in (P / 'work', P / 'work/frozen'):
+    np.savez_compressed(o / 'rig.npz', **g)
+    for w in ('Body', 'Head'): q = dict(np.load(B / f'geo_{w}.npz')); v = q['v'].copy(); v[q['f'].ravel()] = g['v'][q['ri'].ravel()]; print(w, 'corners off', float(np.abs(v[q['f'].ravel()] - g['v'][q['ri'].ravel()]).max())); q['v'] = v; np.savez_compressed(o / f'geo_{w}.npz', **q)

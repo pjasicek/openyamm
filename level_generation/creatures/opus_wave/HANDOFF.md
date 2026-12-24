@@ -25,6 +25,8 @@ sections C and E included, and 66 others without a brief (ledger, "Other creatur
 7. Commit and push only when the user asks; only our own files, `assets_source` first. Other sessions have uncommitted work in the same tree.
 
 **Second batch of lead A: finished and installed 2026-12-24 07:52, accepted by the user and committed the same day, not pushed.** Distance versions and shadow meshes lightened and installed the same day, 09:51 (user: "yes then do the distance version"): [REDUCTION_BATCH2.md](REDUCTION_BATCH2.md). At the commit `git add -f` the `scripts/*.json` of all five projects, git ignores them. (lead A: the five characters named above; rules: [BATCH2_NOTES.md](BATCH2_NOTES.md); tasks and reviews: `lead_messages/<model>.md`).
+Another session (lead B) has `mm7_m294`, `mm8_m444`, `mm7_m226`, `mm8_m472`, `mm6_thf` and its own section. Installs, `cooked_check.py` and `build_ledger.py` are run by one
+session at a time, with a message to the other before and after.
 
 | Project | State |
 |---|---|
@@ -36,6 +38,27 @@ sections C and E included, and 66 others without a brief (ledger, "Other creatur
 
 Viewer of lead A's five, old against new: `viewer/index.html?set=batch2` (`viewer/build_batch2.py` after an install; `SET=batch2 node viewer/shots.mjs <out> all` checks it; server: `python3 level_generation/creatures/claude_shared/serve_review.py 8912` from the repository root). It reads the old models from `work/before_install`.
 
+**Lead B, finished 2026-12-24: all five installed, accepted by the user and committed, not pushed** (the next five of section B; same rules, tasks and reviews in `lead_messages/<model>.md`).
+
+| Project | State (lead B) |
+|---|---|
+| `mm7_m294` | **INSTALLED 24 Dec**, validated (1,382 descriptors, 0 refused), cooked_check 3,405 ok; look limits now 35 / 25 / -12; accepted by the user and committed 24 Dec. Back: `python3 scripts/backup.py restore`. No regression case (MM7 has none for its characters) |
+| `mm8_m444` | **INSTALLED 24 Dec**, validated (1,382 descriptors, 0 refused), cooked_check 3,402 ok; accepted by the user and committed 24 Dec. Back: `python3 scripts/backup.py restore`. Regression case updated and passed; hand gate rerun, nothing new; project closed |
+| `mm7_m226` | **INSTALLED 24 Dec** with the new file `mm7_m226_sword_opus.glb` (the old falchion stays for `rob_recruit`), validated (1,382 descriptors, 0 refused), cooked_check 3,405 ok; accepted by the user and committed 24 Dec. Back: `python3 scripts/backup.py restore`. No regression case (MM7 has none for its characters) |
+| `mm8_m472` | **Belly of the plate INSTALLED 24 Dec afternoon (user: six muscles instead of eight), GLB only; back: `mm8_m472_opus/work/before_belly/`, the model before the rebuild stays in `work/before_install/`.** INSTALLED 24 Dec 09:43, 11,964 / 5,065 / 2,148 / 1,227; validation 1,382 / 0 refused, cooked_check 3,406 ok, both game runs looked at; accepted by the user and committed 24 Dec. Regression case updated and passed |
+| `mm6_thf` | **INSTALLED 24 Dec 14:40** (GLB and three rows: strides 1.54 / 2.45 / 3.05, look 40 / 20 / -8), 11,872 / 4,799 / 2,149 / 1,300, shadows 1,600 / 1,600 / 850 / 498, cooked_check 3,406 ok, regression case passes; accepted by the user and committed 24 Dec. Back: `mm6_thf_opus/work/before_install/`. Left: jagged cloak fold at the left hip of the corpse |
+
+**Lighter distance versions (lead B, user 24 Dec):** m444 INSTALLED 24 Dec (LOD2 2,099 -> 1,900, shadow of LOD1 1,599 -> 1,249, rest kept; back: `mm8_m444_opus/work/before_reduce/`). m472: LOD1 kept. m226 INSTALLED 24 Dec (LOD1 4,799, LOD2 2,366, shadows 1,219 / 1,219 / 719 / 400, falchion LOD1 220; back: `mm7_m226_opus/work/before_reduce/`). m294 lighter levels INSTALLED 24 Dec with the final outfit (the rest of this sentence is history): body 11,911 / 5,027 / 2,238 / 1,455, shadows 1,782 / 1,373 / 930 / 553; goes in together with the new outfit after the user has said yes to it. Order then: cape fix at the right upper arm on LOD0 (proposed to the user, no answer yet), the same shift on the kept far shapes and shadows, `mm7_m294_opus/work/reduce/scripts/far_paint.sh <full.glb> <out.glb>` for the far maps, checks, install. Keep `mm7_m294_opus/work/reduce/keep/` and `scripts/` until then. m226, m294, m444 by three agents who decide per level; m472 and thf try LOD1 before their install. Task: `lead_messages/reduction_leadB.md`. The lead installs.
+
+The regression cases of the wererat (`mm8_smuggler_human_…`) and the MM8 necromancer have the new clip lengths and bones and pass; the thief's passes unchanged. Left: clean-up of the five `work/` folders, only with the user's yes (the viewer below reads the old models from them).
+
+**Viewer of lead B's five:** `viewer/index.html?set=leadb` (`viewer/build_leadb.py` after an install or a new candidate; `SET=leadb node viewer/shots.mjs <out> all`). It needs `work/before_install` of the five, `mm7_m294_opus/work/before_reduce` and `mm7_m226_opus/work/before_attack_fix`.
+
+**m226 attack: INSTALLED 24 Dec after the user's yes** ("at 0.93s he seems to stop": the source clip holds one pose twice). Same length 1.70 s, impact .60 s; GLB only, `actors.yml` unchanged; `scripts/clips.py` holds the new block and reproduces the installed clip exactly. Back: `mm7_m226_opus/work/before_attack_fix/`. The pirate mm8_m412 uses the same source and shows a weaker dip at 1.13 to 1.17 s; not touched.
+
+**m294 FINAL outfit INSTALLED 24 Dec afternoon** (user: nothing torn, net stockings stay) with the lighter levels: body 11,911 / 5,027 / 2,237 / 1,457, shadows 1,782 / 1,373 / 930 / 553; small cape fix at the right arm. Back: `mm7_m294_opus/work/before_reduce/`. Do not run its `final.sh`: it brings back the old paint and the heavy levels. Left: the right arm swings about 3 cm through the hanging cape in Walking and Jog; one small tooth at the top of the right stocking at .27 s of Walking. Earlier: **m294 new outfit (user 24 Dec):** textures only, closer to the sprite (bare right arm, net stockings, web of tears over black cloth); replaces the "fully covered" decision of 20 Oct within the limits in `lead_messages/mm7_m294.md`, last section. The user sees pictures before the install.
+
+Run one case: `OPENYAMM_REGRESSION_FILTER=mm8_smuggler_human ./build/game/openyamm --headless-run-regression-suite actors`.
 
 **Open for the lead.** The regression cases that 13 project READMEs propose ("For the lead: regression case") are not in
 `game/outdoor/HeadlessOutdoorDiagnostics.cpp` yet; the general binding cases pass.

@@ -1,0 +1,9 @@
+"""weak_map.py: where the paint is guessed (no painted view saw the texel at more than .35): share of weak texels per triangle on the model, red = weak -> review/B_weak_texels.png; prints the share of the visible surface."""
+from pathlib import Path; import numpy as np, fast; from PIL import Image
+P = Path(__file__).resolve().parents[1]; X, F, C, A = [], [], [], []; o = 0; k3 = np.array([[4, 1, 1], [1, 4, 1], [1, 1, 4], [2, 2, 2]]) / 6
+for w in ('Body', 'Head'):
+    g = np.load(P / f'work/frozen/geo_{w}.npz'); b = np.load(next(P.glob(f'work/**/paint_{w}.npz')))['best']; s = len(b); uv = g['uv'].reshape(-1, 3, 2) * [1, -1] + [0, 1]; q = np.einsum('kc,fcd->fkd', k3, uv); weak = (b[np.clip((q[..., 1] * s).astype(int), 0, s - 1), np.clip((q[..., 0] * s).astype(int), 0, s - 1)] < .35).mean(1)
+    fam = np.array([str(x).split('.')[0] for x in np.load(P / 'work/frozen/rig.npz')['parts']])[g['part']]; made = np.isin(fam, ('Skirt', 'SkirtIn', 'Sleeve', 'Shoe', 'Collar')) | np.char.startswith(fam, 'Cord') | np.char.startswith(fam, 'Plug') | g['lin'].astype(bool); weak[made] = -1      # these are computed patterns, not paint
+    X.append(g['v']); F.append(g['f'] + o); o += len(g['v']); C.append(weak); a = np.linalg.norm(np.cross(*(g['v'][g['f'][:, i]] - g['v'][g['f'][:, 0]] for i in (1, 2))), axis=1); A.append(a); print(w, 'weak share of the painted surface', round(float((a * weak)[weak >= 0].sum() / a[weak >= 0].sum()), 3))
+X, F, C = np.concatenate(X), np.concatenate(F), np.concatenate(C); t = np.clip(C, 0, 1)[:, None]; col = np.where(C[:, None] < 0, [.25, .27, .32], (1 - t) * [.72, .74, .74] + t * [.95, .12, .08]); rows = [[fast.draw(X, F, col, az, 0, np.array(at), sz, 760) for az in (0, 180, -60, 60)] for at, sz in (((0, 0, .9), 2.0), ((0, -.02, 1.5), .55))]
+Image.fromarray((np.concatenate([np.concatenate(r, 1) for r in rows]) * 255).clip(0, 255).astype('u1')).save(P / 'review/B_weak_texels.png')

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# outfit_gates.sh <glb> <levels>: work/reduce/scripts/gates.sh with its logs in work/outfit/final/gates/
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m294_opus; C=$P/..; G=$1; L=$P/work/outfit/final/gates; mkdir -p $L; S=$P/work/reduce/scripts; B=$P/work/before_reduce/source_mm7_m294.glb; export TMPDIR=$P/work/tmp OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2; PY="$C/claude_shared/gltf_venv/bin/python -W ignore -B"
+$PY $C/opus_wave/check_glb.py $G > $L/gate_check.log 2>&1; $PY $S/levels.py $B $G > $L/gate_same.log 2>&1; $PY $S/geomgate.py $B $G > $L/gate_geom.log 2>&1; $PY $C/claude_shared/reduction_uv_audit.py $G $B > $L/gate_uv.log 2>&1; $PY $P/scripts/verify_glb.py $G > $L/gate_pose.log 2>&1
+for k in check same geom uv pose; do echo "== $k"; tail -24 $L/gate_$k.log | cut -c1-230; done
+for l in $2; do for n in old new; do f=$G; [[ $n == old ]] && f=$B; o=$L/gate_see_LOD${l}_$n.log; [[ $n == old && -s $o ]] || $C/opus_wave/heavy3.sh 4 /snap/bin/blender --background --factory-startup --threads 2 --python $C/opus_wave/see_through.py -- $f LOD$l > $o 2>&1; echo "== see LOD$l $n"; grep -i "SEE\|holes\|through\|Error" $o | cut -c1-230 | tail -5; done; done

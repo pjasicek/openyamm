@@ -1374,7 +1374,7 @@ actors:
 # Use their measured common scale directly: bound sprite groups are omitted from graphical map loads.
 - descriptor: Wererat Human Form Male A
   model: worlds/mm8/models/mm8_m444.glb
-  scale: 102.94420141670047
+  scale: 112.04
   yaw_offset: -1.570796327
   skin: m444_a
   attachments:
@@ -1382,11 +1382,11 @@ actors:
     node: Sword
   animation:
     cast: Attack
-    run: Jog
-    stride_length: 1.9284
-    run_stride_length: 3.4034
+    run: Running
+    stride_length: 1.72
+    run_stride_length: 3.1
     sprint: Sprint
-    sprint_stride_length: 4.5328
+    sprint_stride_length: 4.3
     upper_body_root: B_Spine
     look:
       nodes:
@@ -1399,11 +1399,13 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee:
-        impact: 1.389
-      cast: {impact: 1.389, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+        impact: 0.467
+      attack_ranged:
+        impact: 0.467
+      cast: {impact: 0.467, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1412,7 +1414,7 @@ actors:
     fidget: Fidget
 - descriptor: Wererat Human Form Male B
   model: worlds/mm8/models/mm8_m444.glb
-  scale: 102.94420141670047
+  scale: 112.04
   yaw_offset: -1.570796327
   skin: m444_b
   attachments:
@@ -1420,11 +1422,11 @@ actors:
     node: Sword
   animation:
     cast: Attack
-    run: Jog
-    stride_length: 1.9284
-    run_stride_length: 3.4034
+    run: Running
+    stride_length: 1.72
+    run_stride_length: 3.1
     sprint: Sprint
-    sprint_stride_length: 4.5328
+    sprint_stride_length: 4.3
     upper_body_root: B_Spine
     look:
       nodes:
@@ -1437,11 +1439,13 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee:
-        impact: 1.389
-      cast: {impact: 1.389, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+        impact: 0.467
+      attack_ranged:
+        impact: 0.467
+      cast: {impact: 0.467, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1450,7 +1454,7 @@ actors:
     fidget: Fidget
 - descriptor: Wererat Human Form Male C
   model: worlds/mm8/models/mm8_m444.glb
-  scale: 102.94420141670047
+  scale: 112.04
   yaw_offset: -1.570796327
   skin: m444_c
   attachments:
@@ -1458,11 +1462,11 @@ actors:
     node: Sword
   animation:
     cast: Attack
-    run: Jog
-    stride_length: 1.9284
-    run_stride_length: 3.4034
+    run: Running
+    stride_length: 1.72
+    run_stride_length: 3.1
     sprint: Sprint
-    sprint_stride_length: 4.5328
+    sprint_stride_length: 4.3
     upper_body_root: B_Spine
     look:
       nodes:
@@ -1475,11 +1479,13 @@ actors:
       palm_right: Socket_Palm_Right
     events:
       attack_melee:
-        impact: 1.389
-      cast: {impact: 1.389, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+        impact: 0.467
+      attack_ranged:
+        impact: 0.467
+      cast: {impact: 0.467, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -3226,9 +3232,9 @@ actors:
   skin: necromancer_a
   animation:
     cast: Cast
-    run: Run2
-    stride_length: 1.239
-    run_stride_length: 1.571
+    run: Running
+    stride_length: 1.24
+    run_stride_length: 1.6
     upper_body_root: B_Spine
     sockets:
       palm_left: Socket_Palm_Left
@@ -3237,16 +3243,16 @@ actors:
       eye_right: Socket_Eye_Right
     eye_color: [52, 179, 68]
     events:
-      attack_melee: {impact: 1.0}
-      attack_ranged: {impact: 1.0, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
-      cast: {impact: 1.0, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.67}
+      attack_ranged: {impact: 0.67, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.73, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 25
       max_pitch_degrees: 15
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -3260,9 +3266,9 @@ actors:
   skin: necromancer_b
   animation:
     cast: Cast
-    run: Run2
-    stride_length: 1.239
-    run_stride_length: 1.571
+    run: Running
+    stride_length: 1.24
+    run_stride_length: 1.6
     upper_body_root: B_Spine
     sockets:
       palm_left: Socket_Palm_Left
@@ -3271,16 +3277,16 @@ actors:
       eye_right: Socket_Eye_Right
     eye_color: [51, 64, 179]
     events:
-      attack_melee: {impact: 1.0}
-      attack_ranged: {impact: 1.0, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
-      cast: {impact: 1.0, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.67}
+      attack_ranged: {impact: 0.67, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.73, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 25
       max_pitch_degrees: 15
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -3294,9 +3300,9 @@ actors:
   skin: necromancer_c
   animation:
     cast: Cast
-    run: Run2
-    stride_length: 1.239
-    run_stride_length: 1.571
+    run: Running
+    stride_length: 1.24
+    run_stride_length: 1.6
     upper_body_root: B_Spine
     sockets:
       palm_left: Socket_Palm_Left
@@ -3305,16 +3311,16 @@ actors:
       eye_right: Socket_Eye_Right
     eye_color: [228, 3, 4]
     events:
-      attack_melee: {impact: 1.0}
-      attack_ranged: {impact: 1.0, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
-      cast: {impact: 1.0, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.67}
+      attack_ranged: {impact: 0.67, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      cast: {impact: 0.73, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 25
       max_pitch_degrees: 15
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit

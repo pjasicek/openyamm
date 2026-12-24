@@ -12815,9 +12815,9 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             failure = "human smuggler LOD chain or hand sockets are missing";
             return false;
         }
-        const std::array<std::pair<const char *, float>, 9> clips = {{{"Standing", 3.0f}, {"Walking", 1.0f},
-            {"Running", 22.0f / 30.0f}, {"Attack", 61.0f / 30.0f}, {"Cast", 2.0f}, {"Hit", 0.5f},
-            {"Death", 109.0f / 30.0f}, {"Dead", 1.0f}, {"Fidget", 26.0f / 30.0f}}};
+        const std::array<std::pair<const char *, float>, 9> clips = {{{"Standing", 3.0f}, {"Walking", 0.78f},
+            {"Running", 0.667f}, {"Sprint", 0.6f}, {"Attack", 1.4666667f}, {"Hit", 0.9f},
+            {"Death", 2.0333333f}, {"Dead", 1.0f}, {"Fidget", 3.0f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pBody->findClip(name);
@@ -13602,14 +13602,14 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         if (!body || pBody->meshes[pBody->nodes[*body].meshIndex].lodMeshes.size() != 3
             || !pBody->findNode("Socket_Palm_Left") || !pBody->findNode("Socket_Palm_Right")
             || !pBody->findNode("Socket_Eye_Left") || !pBody->findNode("Socket_Eye_Right")
-            || !pBody->findNode("Robe_00_3") || !pBody->findNode("B_R_Finger42"))
+            || !pBody->findNode("Skirt0_3") || !pBody->findNode("B_R_Finger42"))
         {
             failure = "Necromancer LOD chain, fitted robe/hand rig or palm sockets are missing";
             return false;
         }
-        const std::array<std::pair<const char *, float>, 9> clips = {{{"Standing", 2.0f}, {"Walking", 0.8f},
-            {"Running", 0.8f}, {"Attack", 1.5333333f}, {"Cast", 1.5333333f}, {"Hit", 0.5f},
-            {"Death", 1.9f}, {"Dead", 1.0f}, {"Fidget", 1.5f}}};
+        const std::array<std::pair<const char *, float>, 9> clips = {{{"Standing", 3.0f}, {"Walking", 0.8f},
+            {"Running", 0.5f}, {"Attack", 1.5f}, {"Cast", 1.6f}, {"Hit", 0.6f},
+            {"Death", 1.75f}, {"Dead", 1.0f}, {"Fidget", 3.0f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pBody->findClip(name);

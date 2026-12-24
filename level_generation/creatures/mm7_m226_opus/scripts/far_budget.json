@@ -1,0 +1,7 @@
+{
+ "tris": "work/lod/tris1_4800.npz",
+ "2": {"B": {"Jerkin": 200, "Trousers": 160, "Rim": 170, "Yoke": 112, "Boot_sole": 14, "Bracer": 30, "Flap": 16, "Belt": 34, "Hangbelt": 22, "Sheath": 22, "Sheath_grip": 10, "Sheath_pommel": 8, "Knife_grip": 8, "Knife_sheath": 8}},
+ "S1": {"cols": 6, "B": {"Skin": 130, "Hair": 90, "Lock0": 12, "Tail": 14, "Hand": 50, "Jerkin": 170, "Trousers": 120, "Cowl": 40, "Yoke": 70, "Rim": 100, "Flap": 12, "Spike": 4, "Belt": 16, "Buckle": 10, "Horn": 10, "Bracer": 16, "Sheath": 14, "Sheath_grip": 8, "Sheath_guard": 4, "Sheath_pommel": 6, "Knife_grip": 6, "Knife_sheath": 6, "Hangbelt": 12, "Thighstrap": 8, "Boot_cuff": 24, "Boot_sole": 10, "Boot": 34}},
+ "S2": {"cols": 6, "B": {"Skin": 80, "Hair": 56, "Lock0": 8, "Tail": 8, "Hand": 26, "Jerkin": 110, "Trousers": 76, "Cowl": 24, "Yoke": 36, "Rim": 44, "Flap": 6, "Spike": 4, "Belt": 10, "Horn": 6, "Bracer": 10, "Sheath": 8, "Sheath_grip": 4, "Knife_grip": 4, "Hangbelt": 6, "Boot_cuff": 24, "Boot_sole": 6, "Boot": 20}},
+ "S3": {"cols": 6, "B": {"Skin": 50, "Hair": 36, "Tail": 4, "Hand": 14, "Jerkin": 70, "Trousers": 50, "Cowl": 14, "Yoke": 20, "Rim": 24, "Flap": 4, "Horn": 4, "Bracer": 8, "Sheath": 6, "Boot_cuff": 24, "Boot_sole": 4, "Boot": 14}}
+}

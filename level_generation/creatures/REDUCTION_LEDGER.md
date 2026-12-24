@@ -765,6 +765,9 @@ Triangles of LOD0 / 1 / 2 / 3; no Meshy credits.
 | `mm8_m416` (crossbow, bolt, quiver kept) | 11,985 / 5,454 / 2,300 / 1,300 | 11,985 / 5,454 / 1,900 / 1,300 | 11,934 / 5,347 / 2,178 / 1,235 | 1,999 / 1,300 / 850 / 497 | installed 2026-12-24; LOD1 kept (cheek, buckle ring), LOD3 kept (knee) | `mm8_m416_opus/work/before_reduce/` (all), `work/before_shadow/` (shadows only) |
 | `mm7_m218` (spear kept) | 11,730 / 5,439 / 2,261 / 1,257 | 11,730 / 4,965 / 1,871 / 987 | 1,620 / 1,620 / 879 / 511 | 1,139 / 1,139 / 684 / 414 | installed 2026-12-24; LOD1 and LOD2 with the previous head | `mm7_m218_opus/scripts/reduce/backup.py restore` |
 | `mm8_m656` (sword LOD1/2 189/99 -> 139/70, scabbard LOD2 56 -> 46) | 11,778 / 5,300 / 2,300 / 1,289 | 11,778 / 4,800 / 2,300 / 1,289 | 1,600 / 1,600 / 849 / 499 | 1,600 / 1,249 / 849 / 499 | installed 2026-12-24; LOD2 and LOD3 kept after three candidates | `mm8_m656_opus/work/before_reduce/` |
+| `mm7_m226` (falchion LOD1 280 -> 220) | 11,956 / 5,399 / 2,664 / 1,577 | 11,956 / 4,799 / 2,366 / 1,577 | 2,361 / 2,361 / 1,436 / 1,436 | 1,219 / 1,219 / 719 / 400 | installed 2026-12-24 (user: "let them decide"); LOD3 kept (ponytail, boot tops) | `mm7_m226_opus/work/before_reduce/` |
+| `mm7_m294` | 11,911 / 5,647 / 2,548 / 1,621 | 11,911 / 5,027 / 2,237 / 1,457 | 11,899 / 5,557 / 2,370 / 1,451 | 1,782 / 1,373 / 930 / 553 | installed 2026-12-24 with the final outfit; 25 cape points of LOD0 moved by up to 11 mm | `mm7_m294_opus/work/before_reduce/` |
+| `mm8_m444` (sword kept) | 11,860 / 5,000 / 2,099 / 1,200 | 11,860 / 5,000 / 1,900 / 1,200 | 1,599 / 1,599 / 849 / 499 | 1,599 / 1,249 / 849 / 499 | installed 2026-12-24; LOD1 and LOD3 kept (shoulder strap, boot toe) | `mm8_m444_opus/work/before_reduce/` |
 
 ## Walks and runs calmed, no triangle changed (2026-12-23)
 
