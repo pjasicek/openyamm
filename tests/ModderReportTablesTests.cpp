@@ -393,6 +393,48 @@ TEST_CASE("Content mod item scales require a decimal value in (0, 1]")
     }
 }
 
+TEST_CASE("Content mod price multipliers take two decimals and descriptions 700 characters")
+{
+    const ContentModTableDescriptor &houses = *findContentModTable("houses");
+    const ContentModField &price = *houses.findField("price_multiplier");
+    std::string normalized;
+
+    for (const auto &[text, expected] : std::vector<std::pair<std::string, std::string>>{
+             {"1", "1"}, {"1.5", "1.5"}, {"1.50", "1.5"}, {"2.0", "2"}, {"1.05", "1.05"}, {"100", "100"}})
+    {
+        CAPTURE(text);
+        CHECK(checkContentModFieldValue(price, text, normalized).empty());
+        CHECK(normalized == expected);
+    }
+
+    for (const char *pText :
+        {"0", "0.99", "100.01", "-1", "-1.5", "1.-5", "1.", ".5", "1,5", "1.505", "1e1", "+2", "x"})
+    {
+        CAPTURE(pText);
+        CHECK_FALSE(checkContentModFieldValue(price, pText, normalized).empty());
+    }
+
+    const ContentModTableDescriptor &items = *findContentModTable("items");
+    const auto repeated = [](const std::string &character, size_t count)
+    {
+        std::string text;
+
+        for (size_t index = 0; index < count; ++index)
+        {
+            text += character;
+        }
+
+        return text;
+    };
+    // Counted in characters: a Cyrillic letter has two bytes.
+    CHECK(checkContentModFieldValue(*items.findField("description"), repeated("\u0436", 700), normalized).empty());
+    CHECK(checkContentModFieldValue(*items.findField("description"), repeated("\u0436", 701), normalized)
+        == "is longer than 700 characters");
+    CHECK(checkContentModFieldValue(*items.findField("name"), repeated("\u0436", 200), normalized).empty());
+    CHECK(checkContentModFieldValue(*items.findField("name"), repeated("a", 201), normalized)
+        == "is longer than 200 characters");
+}
+
 TEST_CASE("Content mods refuse fields the gameplay readers would silently skip")
 {
     for (const auto &[table, fields] : std::vector<std::pair<std::string, std::string>>{

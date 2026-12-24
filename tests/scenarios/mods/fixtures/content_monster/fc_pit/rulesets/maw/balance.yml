@@ -1,0 +1,3 @@
+# Under MAW: no boss of the pit swaps places with the party.
+maps:
+  fc_pit.blv: {band: [5, 9, 14], excluded_affixes: [Swapper]}

@@ -3309,6 +3309,27 @@ std::vector<std::string> luaCallsOutsideApi(const std::string &path, const std::
     return calls;
 }
 
+// The position after the `end` of the function whose `function` stands at `at`.
+size_t luaFunctionEnd(const std::vector<LuaToken> &tokens, size_t at)
+{
+    int blocks = 1;
+
+    for (++at; at < tokens.size() && blocks > 0; ++at)
+    {
+        const LuaToken &body = tokens[at];
+        const bool opens = body.kind == 'n' && (body.text == "function" || body.text == "do"
+            || body.text == "then" || body.text == "repeat");
+        const bool closes = body.kind == 'n' && (body.text == "end" || body.text == "until");
+        // `while ... do`, `for ... do` open once (their `do`); `elseif ... then` opens nothing new.
+        const bool elseIf = body.kind == 'n' && body.text == "elseif";
+        blocks += opens ? 1 : 0;
+        blocks -= closes ? 1 : 0;
+        blocks -= elseIf ? 1 : 0;
+    }
+
+    return at;
+}
+
 // Split a call at its own commas, skipping those inside a handler or a nested expression.
 bool luaArguments(const std::vector<LuaToken> &tokens, size_t at, std::vector<std::vector<LuaToken>> &arguments)
 {
@@ -3346,30 +3367,16 @@ bool luaArguments(const std::vector<LuaToken> &tokens, size_t at, std::vector<st
             else if (part.kind == 'n' && part.text == "function")
             {
                 // A function's body holds commas and calls of its own: up to its `end`.
-                int blocks = 1;
+                const size_t end = luaFunctionEnd(tokens, inner);
 
                 if (arguments.empty())
                 {
                     arguments.emplace_back();
                 }
 
-                arguments.back().push_back(part);
-
-                for (++inner; inner < tokens.size() && blocks > 0; ++inner)
-                {
-                    const LuaToken &body = tokens[inner];
-                    const bool opens = body.kind == 'n' && (body.text == "function" || body.text == "do"
-                        || body.text == "then" || body.text == "repeat");
-                    const bool closes = body.kind == 'n' && (body.text == "end" || body.text == "until");
-                    // `while ... do`, `for ... do` open once (their `do`); `elseif ... then` opens nothing new.
-                    const bool elseIf = body.kind == 'n' && body.text == "elseif";
-                    blocks += opens ? 1 : 0;
-                    blocks -= closes ? 1 : 0;
-                    blocks -= elseIf ? 1 : 0;
-                    arguments.back().push_back(body);
-                }
-
-                --inner;
+                arguments.back().insert(arguments.back().end(), tokens.begin() + std::ptrdiff_t(inner),
+                    tokens.begin() + std::ptrdiff_t(end));
+                inner = end - 1;
                 continue;
             }
             else if (symbol && part.text == "," && depth == 0)
@@ -3479,6 +3486,9 @@ std::optional<std::vector<Game::ModLuaValueKind>> luaArgumentKinds(const std::ve
 struct LuaApiCall
 {
     int line = 0;
+    // Its name and its `(` (or its one string or table) among the script's tokens.
+    size_t position = 0;
+    size_t open = 0;
     const Game::ModLuaApiEntry *pEntry = nullptr;
     std::vector<std::vector<LuaToken>> arguments;
 
@@ -3573,7 +3583,7 @@ std::vector<std::string> luaCallSignatureProblems(const std::string &path, const
 
         if (pCalls != nullptr)
         {
-            pCalls->push_back({token.line, pEntry, std::move(arguments)});
+            pCalls->push_back({token.line, index, at, pEntry, std::move(arguments)});
         }
 
         if (!kinds)
@@ -3590,6 +3600,164 @@ std::vector<std::string> luaCallSignatureProblems(const std::string &path, const
     return problems;
 }
 
+// The `function` of a handler given by its plain name: where the script binds the name once, as that function. A name
+// bound again (a parameter, a loop's or a local variable, a field of a table) may be something else at the call.
+std::optional<size_t> luaNamedFunction(const std::vector<LuaToken> &tokens, const std::string &name)
+{
+    const auto is = [&tokens](size_t at, char kind, const std::string &value)
+    {
+        return at < tokens.size() && tokens[at].kind == kind && tokens[at].text == value;
+    };
+    std::vector<size_t> functions;
+    size_t bindings = 0;
+    // The names of a list from `at`: `a, b` of a `local`, a `for` or a parameter list.
+    const auto countNames = [&](size_t at)
+    {
+        for (; at < tokens.size() && tokens[at].kind == 'n' && !isLuaKeyword(tokens[at].text); at += 2)
+        {
+            // `name =` is counted where it is assigned.
+            bindings += tokens[at].text == name && !is(at + 1, 'p', "=") ? 1 : 0;
+
+            if (!is(at + 1, 'p', ","))
+            {
+                break;
+            }
+        }
+    };
+
+    for (size_t at = 0; at < tokens.size(); ++at)
+    {
+        if (is(at, 'n', "function"))
+        {
+            if (is(at + 1, 'n', name) && is(at + 2, 'p', "("))
+            {
+                functions.push_back(at);
+                ++bindings;
+            }
+
+            size_t open = at + 1;
+
+            while (open < tokens.size() && !is(open, 'p', "("))
+            {
+                ++open;
+            }
+
+            countNames(open + 1);
+        }
+        else if (is(at, 'n', "for") || (is(at, 'n', "local") && !is(at + 1, 'n', "function")))
+        {
+            countNames(at + 1);
+        }
+        else if (is(at, 'n', name) && is(at + 1, 'p', "=") && !is(at + 2, 'p', "="))
+        {
+            ++bindings;
+            const bool field = at > 0 && tokens[at - 1].kind == 'p'
+                && std::string("{,;.").find(tokens[at - 1].text) != std::string::npos;
+
+            if (!field && is(at + 2, 'n', "function"))
+            {
+                functions.push_back(at + 2);
+            }
+        }
+    }
+
+    return bindings == 1 && functions.size() == 1 ? std::optional<size_t>(functions.front()) : std::nullopt;
+}
+
+// The calls a handler may never make, which the game refuses only when the handler runs: a gameplay observer's
+// (mod.on "damage_applied", ...) and a predicate's (RegisterCanShowTopic, mod.modify). Read in a handler written in the
+// call, or named there and defined once in the script. A function inside the handler may be kept for a later event, and
+// what a function it calls does shows in play alone: neither is read. As "<path>:<line>: ...", by line.
+std::vector<std::string> luaHandlerCallProblems(const std::string &path, const std::string &text,
+    const std::vector<LuaApiCall> &calls)
+{
+    std::set<std::pair<int, std::string>> problems;
+    const std::vector<LuaToken> tokens = lexLua(text);
+    const auto is = [&tokens](size_t at, char kind, const std::string &value)
+    {
+        return at < tokens.size() && tokens[at].kind == kind && tokens[at].text == value;
+    };
+
+    for (const LuaApiCall &call : calls)
+    {
+        const std::string *pFirst = call.literal(0);
+        const bool observer =
+            call.pEntry->name == "mod.on" && pFirst != nullptr && Game::modLuaGameplayObserver(*pFirst);
+        const size_t handler = size_t(call.pEntry->handlerArgument);
+
+        if (!(observer || call.pEntry->predicate) || handler == 0 || call.arguments.size() < handler
+            || call.arguments[handler - 1].empty())
+        {
+            continue;
+        }
+
+        // Where the handler's `function` stands.
+        const std::vector<LuaToken> &argument = call.arguments[handler - 1];
+        std::optional<size_t> begin;
+
+        if (argument.front().kind == 'n' && argument.front().text == "function")
+        {
+            begin = call.open + 1;
+
+            for (size_t index = 0; index + 1 < handler; ++index)
+            {
+                *begin += call.arguments[index].size() + 1;
+            }
+        }
+        else if (argument.size() == 1 && argument.front().kind == 'n')
+        {
+            begin = luaNamedFunction(tokens, argument.front().text);
+        }
+
+        if (!begin)
+        {
+            continue;
+        }
+
+        const std::string where = observer ? "a gameplay observer (mod.on \"" + *pFirst + "\")"
+                                           : "the handler of " + call.pEntry->name + ", which only reads";
+        const size_t end = luaFunctionEnd(tokens, *begin);
+
+        for (size_t at = *begin + 1; at < end; ++at)
+        {
+            if (is(at, 'n', "function"))
+            {
+                at = luaFunctionEnd(tokens, at) - 1;
+                continue;
+            }
+
+            const auto inner = std::ranges::find(calls, at, &LuaApiCall::position);
+            std::string refused;
+
+            if (inner != calls.end())
+            {
+                const bool allowed = observer ? Game::modLuaGameplayObserverMayCall(*inner->pEntry)
+                                              : Game::modLuaPredicateMayCall(*inner->pEntry);
+                refused = allowed ? std::string() : inner->pEntry->name;
+            }
+            else if (is(at, 'n', "math") && is(at + 1, 'p', ".") && is(at + 3, 'p', "(")
+                && (is(at + 2, 'n', "random") || is(at + 2, 'n', "randomseed")))
+            {
+                refused = "math." + tokens[at + 2].text;
+            }
+
+            if (!refused.empty())
+            {
+                problems.insert({tokens[at].line, refused + " is unavailable in " + where});
+            }
+        }
+    }
+
+    std::vector<std::string> lines;
+
+    for (const auto &[line, problem] : problems)
+    {
+        lines.push_back(path + ":" + std::to_string(line) + ": " + problem);
+    }
+
+    return lines;
+}
+
 // What a call names that mod.yml does not have, and what the mod's `api` is too old for: the game finds the first only
 // when the handler runs, and a game that has just that `api` lacks the second. As "<path>:<line>: ...".
 std::vector<std::string> luaCallManifestProblems(const std::string &path, const std::vector<LuaApiCall> &calls,
@@ -3602,8 +3770,6 @@ std::vector<std::string> luaCallManifestProblems(const std::string &path, const 
         {"map_enter", {"map", "cause"}}, {"map_leave", {"map"}},
         {"monster_killed", {"map", "monster", "actor", "group", "byParty"}}, {"dialogue_topic", {"map", "topic"}},
         {"time_of_day", {"map", "hour", "minute"}}};
-    static const std::set<std::string> NewObservers = {
-        "equipment_changed", "spell_cast", "event_completed", "damage_applied"};
     std::vector<std::string> problems;
     std::set<std::string> tooNew;
     // A script that asks mod.supports may call a newer function behind it (LUA.md).
@@ -3615,7 +3781,7 @@ std::vector<std::string> luaCallManifestProblems(const std::string &path, const 
         const std::string &name = call.pEntry->name;
         const std::string where = path + ":" + std::to_string(call.line) + ": ";
         const std::string *pFirst = call.literal(0);
-        const bool newObserver = name == "mod.on" && pFirst != nullptr && NewObservers.contains(*pFirst);
+        const bool newObserver = name == "mod.on" && pFirst != nullptr && Game::modLuaGameplayObserver(*pFirst);
         const std::string used = newObserver ? "mod.on(\"" + *pFirst + "\")" : name;
 
         // The API version that added it: "1.<minor>".
@@ -6544,6 +6710,11 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
             std::vector<LuaApiCall> calls;
 
             for (const std::string &problem : luaCallSignatureProblems(script, chunk.text, declared, false, &calls))
+            {
+                report.problems.push_back(problem);
+            }
+
+            for (const std::string &problem : luaHandlerCallProblems(script, chunk.text, calls))
             {
                 report.problems.push_back(problem);
             }

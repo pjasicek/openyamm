@@ -38,6 +38,7 @@ and results across 1.x. New capabilities get their own feature or a higher revis
 | `behaviors` | On a map **your mod adds**, `evt.SetActorBehavior(actor, "<mod>/<name>")` gives one placed monster a [behaviour of your mod](MONSTERS.md#behaviours-the-mods-own-actor-scripts) and `evt.TriggerActor(actor, message)` sends it a message. |
 | `party` | `evt.PartyMemberKnowsSpell(slot, spell)`, `evt.RulesetInfo()` (use `id` and `soloRun`), `evt.QuestCompleteFeedback()` (sound and sparkle only) and `evt.FaceAnimation(FaceAnimation.ShakeHeadNo)` for the members `evt.ForPlayer` selects. |
 | `party` 3 | `evt.QuestGold(base)` returns a quest's gold as the party's rules pay it: `base` under standard. MAW adds `base * L / 100 + 250 * L`, where L is the levels the party gained on other continents (0 in a new game). |
+| `party` 4 | `evt.LearnSpell(slot, spell)` writes a spell of a magic school in a member's book, whatever their skill, and returns true when it is new to them. False: a spell they know, a wrong number, a spell that comes with its skill's mastery (Summoning, Fury, Runes) or a class that learns from no book (MAW's Death Knight, Assassin and Elementalist). Take the teacher's price only after true. They cast it once they have the skill and mastery: ask `evt.GetPlayerSkill` first if your teacher should refuse. `ReputationInCurrentLocation`, for `IsAtLeast`, `AddValue`, `SubtractValue` and `SetValue`, is the reputation where the party is, -10000 to 10000: a crime raises it, so reward a good deed with `SubtractValue`. MAW counts none and reads 0. |
 | `npc_dialogue` 2 | A `RegisterCanShowTopic` predicate may return the topic's title as a second result ([below](#a-topic-whose-title-changes)). |
 | `observers` 4 | `map` in every payload, and `evt.GetCurrentMapName()`, is the map's file name in lower case (`out09.odm`). Up to v3.29 `evt.GetCurrentMapName()` and `map_enter`, `map_leave`, `monster_killed`, `dialogue_topic` and `time_of_day` gave the name the game shows (`Evenmorn Island`): change a script that compares with that name. A `map` filter that is no file name never matches; `oymap mod check` refuses it and the game's log names it. |
 | `summons` | `local placed, actors = evt.SummonMonstersById{monster=1, x=8700, y=-3176, z=32, count=2}` uses a monster row (1–32767). Each monster requested uses one of the handler's 64 queued effects. Check `placed` before using `actors[1]`, a zero-based map actor index. |
@@ -174,6 +175,11 @@ Example: `scripts/evenmorn.lua` of [Bloodmoon Isle](../../examples/mods/bloodmoo
   map after its script; a global file (`- scripts/topics.lua`) runs on every map, and is where the mod's NPC topics
   (`RegisterGlobalEvent`, `RegisterCanShowTopic`) live.
 
+The scripts of one place run in the order of `mod.yml` (a new map's own script first), so a script may use at its top
+level what an earlier one of the same place defined; `mod check` and the game's start load them the same way. A global
+script and a map's do not see each other's names while they load: read them in a handler, or give each place a file of its
+own with the shared tables (one file cannot be listed twice).
+
 Every chunk of a mod shares one environment of its own. It holds the contract's names, the library (`assert`,
 `error`, `ipairs`, `next`, `pairs`, `pcall`, `select`, `tonumber`, `tostring`, `type`, `xpcall`, `string`, `table`,
 `math`) and the mod's own globals: nothing else of the game's. A name the game's own scripts use but the contract lacks
@@ -209,7 +215,9 @@ given; `{T}` a list, `{a: T, b?: T}` a table with those fields, `A|B` either. Ty
   It also checks literal names against `mod.yml` (`mod.item("x")`, `mod.qbit`, `mod.npc`, `mod.ref`, `mod.setting`,
   `mod.ending`), the fields of an observer's filter, that a filter's `map` is a file name, and that `api` is at least the version each function came with (`"1.1"` for
   those newer than v3.28, `"1.2"` for those newer than v3.29; in a script that asks `mod.supports` this is a warning).
-  It does not notice a newer payload field (`hit.maxHp`) or a topic title: declare their features. It
+  It names a call that a gameplay observer or a predicate may never make ([COMBAT.md](COMBAT.md#other-observers-and-queries)).
+  It does not notice a newer payload field (`hit.maxHp`), a topic title or `ReputationInCurrentLocation`: declare their
+  features. It
   cannot know a name built in play, or a set's name: play every handler once and read the log.
   It knows the kind of a literal (a number, a string, `true`/`false`, `nil`, a table constructor, a `function ...
   end`); any other expression (a variable, `mod.qbit("seal")`, `a + 1`) fits every type and is checked only in play.

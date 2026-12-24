@@ -18,6 +18,8 @@
 #include "game/party/Party.h"
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SkillData.h"
+#include "game/party/SpellIds.h"
+#include "game/party/SpellSchool.h"
 #include "game/events/MechanismAudio.h"
 #include "game/events/MechanismDistance.h"
 #include "game/events/ModLuaSandbox.h"
@@ -4318,7 +4320,8 @@ void EventRuntime::addVariableValue(
 
         if (variableId == EvtVariable::ReputationInCurrentLocation)
         {
-            runtimeState.currentLocationReputation = clampReputation(runtimeState.currentLocationReputation + value);
+            runtimeState.currentLocationReputation = int(std::clamp<int64_t>(
+                int64_t(runtimeState.currentLocationReputation) + value, MinReputation, MaxReputation));
             return;
         }
 
@@ -4803,7 +4806,8 @@ void EventRuntime::subtractVariableValue(
 
         if (variableId == EvtVariable::ReputationInCurrentLocation)
         {
-            runtimeState.currentLocationReputation = clampReputation(runtimeState.currentLocationReputation - value);
+            runtimeState.currentLocationReputation = int(std::clamp<int64_t>(
+                int64_t(runtimeState.currentLocationReputation) - value, MinReputation, MaxReputation));
             return;
         }
 
@@ -6550,10 +6554,7 @@ int luaGetMapActorMonsterId(lua_State *pLuaState)
 // evt.GetMapActorPosition(actorIndex): x, y, z of the actor's feet, or nil for no such actor.
 int luaGetMapActorPosition(lua_State *pLuaState)
 {
-    LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
-    const ISceneEventContext *pSceneEventContext = pExecutionContext != nullptr
-        ? pExecutionContext->pSceneEventContext
-        : nullptr;
+    const ISceneEventContext *pSceneEventContext = readonlySceneEventContext(executionContextFromLua(pLuaState));
     const size_t actorIndex = static_cast<size_t>(std::max<lua_Integer>(0, luaL_checkinteger(pLuaState, 1)));
     float x = 0.0f;
     float y = 0.0f;
@@ -7398,6 +7399,24 @@ int luaPartyMemberKnowsSpell(lua_State *pLuaState)
     const uint32_t spellId = static_cast<uint32_t>(luaL_checkinteger(pLuaState, 2));
     const Character *pMember = pParty != nullptr && memberIndex ? pParty->member(*memberIndex) : nullptr;
     lua_pushboolean(pLuaState, pMember != nullptr && pMember->knowsSpell(spellId));
+    return 1;
+}
+
+// evt.LearnSpell(slot, spell): writes a spell of a magic school in a member's book, whatever their skill; true when it
+// is new to them. Not a spell that comes with its skill's mastery (Summoning, Fury, Runes), one of the Kreegan schools,
+// which spells.txt has no rows for, or any to a class that learns from no book (MAW's Death Knight).
+int luaLearnSpell(lua_State *pLuaState)
+{
+    Party *pParty = writableParty(pLuaState);
+    const std::optional<size_t> memberIndex = luaMemberIndexArgument(pLuaState, 1);
+    const lua_Integer spell = luaL_checkinteger(pLuaState, 2);
+    Character *pMember = pParty != nullptr && memberIndex ? pParty->member(*memberIndex) : nullptr;
+    const bool kreegan = spell >= lua_Integer(spellIdValue(SpellId::KreeganEmberLight))
+        && spell <= lua_Integer(spellIdValue(SpellId::KreeganQueensMercy));
+    const bool inBooks = spell > 0 && spell <= UINT16_MAX && !kreegan
+        && resolveMagicSkillName(uint32_t(spell)).has_value() && !masteryKnownSpell(uint32_t(spell));
+    lua_pushboolean(pLuaState, pMember != nullptr && inBooks
+        && boundGameRules().classes.learnsSpellsFromBooks(*pMember) && pMember->learnSpell(uint32_t(spell)));
     return 1;
 }
 
@@ -12546,6 +12565,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "GivePartyMemberItem", luaGivePartyMemberItem);
     registerLuaFunction(pLuaState, "ReplacePartyInventoryItems", luaReplacePartyInventoryItems);
     registerLuaFunction(pLuaState, "PartyMemberKnowsSpell", luaPartyMemberKnowsSpell);
+    registerLuaFunction(pLuaState, "LearnSpell", luaLearnSpell);
     registerLuaFunction(pLuaState, "ForgetPartyMemberSpell", luaForgetPartyMemberSpell);
     registerLuaFunction(pLuaState, "RemovePartyMemberItem", luaRemovePartyMemberItem);
     registerLuaFunction(pLuaState, "ApplyLichTransformation", luaApplyLichTransformation);

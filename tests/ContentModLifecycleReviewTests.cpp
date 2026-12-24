@@ -9,7 +9,9 @@
 
 #include <doctest/doctest.h>
 
+#ifndef _WIN32
 #include <unistd.h>
+#endif
 
 #include <algorithm>
 #include <atomic>
@@ -218,7 +220,8 @@ TEST_CASE("content mod lifecycle review: a save scan that does not finish keeps 
         std::filesystem::remove_all(fixture.root);
     }
 
-    // A saves folder that cannot be listed (not as root, who lists anything).
+#ifndef _WIN32
+    // A saves folder that cannot be listed (not as root, who lists anything; Windows has no such permission bits).
     if (geteuid() != 0)
     {
         const TwoReleases fixture = twoReleases("unlistable_saves");
@@ -231,6 +234,7 @@ TEST_CASE("content mod lifecycle review: a save scan that does not finish keeps 
         std::filesystem::permissions(fixture.saves, std::filesystem::perms::owner_all);
         std::filesystem::remove_all(fixture.root);
     }
+#endif
 
     // A release a save may need that cannot be fingerprinted: nothing is published.
     {

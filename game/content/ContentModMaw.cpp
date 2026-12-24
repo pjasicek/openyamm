@@ -1,10 +1,12 @@
 #include "game/content/ContentModMaw.h"
 
 #include "game/content/ContentModManifest.h"
+#include "game/rules/BossAffixes.h"
 
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <cmath>
 #include <cstdlib>
@@ -12,6 +14,7 @@
 #include <limits>
 #include <regex>
 #include <sstream>
+#include <string_view>
 
 namespace OpenYAMM::Game
 {
@@ -421,6 +424,11 @@ std::vector<std::string> contentModMawBalanceProblems(const ContentModManifest &
         return id > 0 && id <= int64_t(UINT32_MAX) && ownMonsters.contains(uint32_t(id));
     };
 
+    // What MawMapLevels::loadWorldBalance reads of a map.
+    static constexpr std::array<std::string_view, 13> MapKeys = {"band", "madness_level", "natives", "story_bands",
+        "story_empty", "completion_exclude", "density", "ranged_free", "horizontal_starter", "madness_start",
+        "madness_traps", "excluded_affixes", "reset_unasked"};
+
     try
     {
         const YAML::Node root = YAML::Load(text);
@@ -448,6 +456,34 @@ std::vector<std::string> contentModMawBalanceProblems(const ContentModManifest &
                     {
                         problems.push_back(path + ": map " + file + " is not a new map of the mod: a mod levels its "
                             "own maps only");
+                    }
+
+                    if (const YAML::Node excluded = map.second["excluded_affixes"])
+                    {
+                        std::vector<MawBossAffix> affixes;
+
+                        if (const std::string problem = readExcludedBossAffixes(excluded, affixes); !problem.empty())
+                        {
+                            problems.push_back(path + ": map " + file + ": " + problem);
+                        }
+
+                        // v3.29 passes over the key: the affix would come back there without a word.
+                        if (mod.apiMajor == 1 && mod.apiMinor < 2)
+                        {
+                            problems.push_back(path + ": map " + file + ": excluded_affixes needs content API 1.2 or "
+                                "later; the mod declares 1." + std::to_string(mod.apiMinor));
+                        }
+                    }
+
+                    for (const auto &field : map.second)
+                    {
+                        const std::string name = field.first.as<std::string>();
+
+                        if (std::find(MapKeys.begin(), MapKeys.end(), name) == MapKeys.end())
+                        {
+                            problems.push_back(path + ": map " + file + ": '" + name + "' is no key of a map "
+                                "(docs/modding/RULESETS_MAW.md)");
+                        }
                     }
                 }
             }

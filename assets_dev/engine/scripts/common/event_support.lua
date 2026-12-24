@@ -1024,38 +1024,34 @@ function support.askChoiceWithAnswerSteps(eventId, fallbackStep, question, choic
     evt.AskChoiceWithAnswerSteps(eventId, fallbackStep, question, choices)
 end
 
-function support.setMapMetadata(metadata)
-    local meta = ensureMetaScope("map")
-    local existingOnLoad = meta.onLoad or {}
-    local existingOnLeave = meta.onLeave or {}
-    local existingTimers = meta.timers or {}
+-- Adds a script's metadata to what earlier scripts gave. Lists grow. In the tables by event number an event both give
+-- keeps the later entry.
+local function mergeMetadata(scopeName, metadata)
+    local meta = ensureMetaScope(scopeName)
 
     for key, value in pairs(metadata) do
+        local existing = meta[key]
         meta[key] = value
-    end
 
-    -- Merge earlier entries back only where the metadata replaced the list. A field the metadata leaves out keeps
-    -- the existing table, and appending a table to itself while iterating it never ends.
-    if #existingOnLoad > 0 and meta.onLoad ~= existingOnLoad then
-        meta.onLoad = meta.onLoad or {}
-        for _, eventId in ipairs(existingOnLoad) do
-            table.insert(meta.onLoad, eventId)
+        -- The same table again needs no merge, and appending a table to itself never ends.
+        if existing == nil or existing == value then
+            -- Nothing to keep.
+        elseif key == "onLoad" or key == "onLeave" or key == "timers" or key == "levitateTrapEvents" then
+            for _, entry in ipairs(existing) do
+                table.insert(value, entry)
+            end
+        elseif key == "openedChestIds" or key == "contextActions" then
+            for eventId, entry in pairs(existing) do
+                if value[eventId] == nil then
+                    value[eventId] = entry
+                end
+            end
         end
     end
+end
 
-    if #existingOnLeave > 0 and meta.onLeave ~= existingOnLeave then
-        meta.onLeave = meta.onLeave or {}
-        for _, eventId in ipairs(existingOnLeave) do
-            table.insert(meta.onLeave, eventId)
-        end
-    end
-
-    if #existingTimers > 0 and meta.timers ~= existingTimers then
-        meta.timers = meta.timers or {}
-        for _, timer in ipairs(existingTimers) do
-            table.insert(meta.timers, timer)
-        end
-    end
+function support.setMapMetadata(metadata)
+    mergeMetadata("map", metadata)
 end
 
 function support.setMapContextAction(eventId, metadata)
@@ -1544,37 +1540,7 @@ function support.setNpcProfession(npcId, professionId)
 end
 
 function support.setGlobalMetadata(metadata)
-    local meta = ensureMetaScope("global")
-    local existingOnLoad = meta.onLoad or {}
-    local existingOnLeave = meta.onLeave or {}
-    local existingTimers = meta.timers or {}
-
-    for key, value in pairs(metadata) do
-        meta[key] = value
-    end
-
-    -- Merge earlier entries back only where the metadata replaced the list. A field the metadata leaves out keeps
-    -- the existing table, and appending a table to itself while iterating it never ends.
-    if #existingOnLoad > 0 and meta.onLoad ~= existingOnLoad then
-        meta.onLoad = meta.onLoad or {}
-        for _, eventId in ipairs(existingOnLoad) do
-            table.insert(meta.onLoad, eventId)
-        end
-    end
-
-    if #existingOnLeave > 0 and meta.onLeave ~= existingOnLeave then
-        meta.onLeave = meta.onLeave or {}
-        for _, eventId in ipairs(existingOnLeave) do
-            table.insert(meta.onLeave, eventId)
-        end
-    end
-
-    if #existingTimers > 0 and meta.timers ~= existingTimers then
-        meta.timers = meta.timers or {}
-        for _, timer in ipairs(existingTimers) do
-            table.insert(meta.timers, timer)
-        end
-    end
+    mergeMetadata("global", metadata)
 end
 
 local function exportTableEntries(entries)

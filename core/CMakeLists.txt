@@ -32,6 +32,7 @@ add_library(openyamm_core STATIC
     ../game/content/ContentModListing.cpp
     ../game/content/ContentModMapAdditions.cpp
     ../game/content/ContentModMaw.cpp
+    ../game/rules/BossAffixNames.cpp
     ../game/content/ContentModMedia.cpp
     ../game/content/ContentModSelection.cpp
     ../game/party/SkillData.cpp

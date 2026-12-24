@@ -330,7 +330,7 @@ TEST_CASE("modder report 14 and 15: shops' own rules compose on their sections; 
             [&text](const std::string &problem) { return problem.find(text) != std::string::npos; });
     };
     CHECK(reported("house 2125 (Weapon Shop): type_index 2125 names no row"));
-    CHECK(reported("price_multiplier must be below 6"));
+    CHECK(reported("price_multiplier must be at most 5"));
     CHECK(reported("weapon_shop_standard"));
     CHECK(reported("weapon_shop_special"));
     CHECK(reported("assets/icons_x2/bow_sign.png: a mod's icon is named for the mod"));

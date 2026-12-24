@@ -1,0 +1,11 @@
+# A magic shop on a shipped stock row, with a price multiplier between two whole numbers.
+- number: 2191
+  type_index: 9
+  type: Magic Shop
+  map: 9690
+  video: "194"
+  name: The Ember Stall
+  proprietor_name: Osric
+  proprietor_picture: 529
+  price_multiplier: 1.5
+  skill_price_multiplier: 1.25

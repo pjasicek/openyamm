@@ -8,7 +8,8 @@ command below from the core's root unless it says otherwise; `<mod repo>` is the
 
 Use the game and Map Studio from the same checkout. This guide describes v3.30.
 v3.29 lacks `api: "1.2"` and what needs it: a target's hit points in the damage hook, `evt.GetMapActorHp`, `evt.SetMapActorHp`,
-`evt.ReviveMapActor`, `evt.QuestGold`, `evt.ShareGift` and topic titles from a script
+`evt.ReviveMapActor`, `evt.QuestGold`, `evt.ShareGift`, `evt.LearnSpell`, `ReputationInCurrentLocation`, a price
+multiplier with decimals, an item description over 200 bytes, MAW's `excluded_affixes` and topic titles from a script
 ([Lua](LUA.md#stock-event-functions-in-a-mod)). It asks the player to update the game for such a mod. In v3.29 a mod's
 `evt.GetCurrentMapName()` and the `map` of some observers gave the name the game shows, not the file name.
 v3.28 lacks `api: "1.1"` and what needs it: combat hooks, the gameplay observers (`observers: 3`), sets, `spells` patches,

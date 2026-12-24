@@ -1690,3 +1690,19 @@ TEST_CASE("an error after a caught chest refusal still turns the mod's handler o
 
     CHECK(state.namedGlobalVars["mod:isle:runs"] == 1);
 }
+
+TEST_CASE("a topic predicate reads where an actor stands")
+{
+    const std::string source = eventSupportText() + "\n"
+        "RegisterCanShowTopic(501, function() return evt.GetMapActorPosition(3) == 300 end)\n"
+        "RegisterCanShowTopic(502, function() return evt.GetMapActorPosition(12) == nil end)\n";
+    std::string error;
+    const std::optional<ScriptedEventProgram> program =
+        ScriptedEventProgram::loadFromLuaText(source, "@actor_topic_test.lua", ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    const EventRuntime eventRuntime = {};
+    const EventRuntimeState runtimeState = {};
+    const ActorScene scene;
+    CHECK(eventRuntime.canShowTopic(program, 501, runtimeState, nullptr, &scene));
+    CHECK(eventRuntime.canShowTopic(program, 502, runtimeState, nullptr, &scene));
+}

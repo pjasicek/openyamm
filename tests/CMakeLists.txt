@@ -671,6 +671,11 @@ target_link_libraries(openyamm_unit_tests
         "${CMAKE_BINARY_DIR}/_deps/ffmpeg-install/lib/libavutil.a"
 )
 
+if (WIN32)
+    # engine/update/HttpTransport.cpp and FFmpeg's random numbers, linked by hand here.
+    target_link_libraries(openyamm_unit_tests PRIVATE winhttp bcrypt)
+endif()
+
 add_dependencies(openyamm_unit_tests openyamm_ffmpeg_build)
 
 if (UNIX AND NOT APPLE)
@@ -758,7 +763,8 @@ add_test(NAME openyamm_video_streaming_tests COMMAND openyamm_video_streaming_te
 if (TARGET SDL3-static AND SDL_DUMMYAUDIO)
     add_executable(openyamm_sdl_audio_test SdlAudioDeviceChange.c)
     target_include_directories(openyamm_sdl_audio_test PRIVATE "$<TARGET_PROPERTY:SDL3-static,INCLUDE_DIRECTORIES>")
-    target_compile_definitions(openyamm_sdl_audio_test PRIVATE USING_GENERATED_CONFIG_H)
+    # SDL's internal header would rename main to SDL_main on Windows.
+    target_compile_definitions(openyamm_sdl_audio_test PRIVATE USING_GENERATED_CONFIG_H SDL_MAIN_HANDLED)
     target_link_libraries(openyamm_sdl_audio_test PRIVATE SDL3-static)
     add_test(NAME openyamm_sdl_audio_test COMMAND openyamm_sdl_audio_test)
 endif()

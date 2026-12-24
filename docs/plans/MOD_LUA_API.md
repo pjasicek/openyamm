@@ -806,6 +806,14 @@ evt.PartyMemberKnowsSpell(slot: integer, spell: integer) -> boolean
 - `slot`: 0 is the first member
 
 ```lua
+evt.LearnSpell(slot: integer, spell: integer) -> boolean
+```
+
+*action, stable.* Writes a spell of a magic school in a member's book, whatever their skill: they cast it once they have the skill and mastery it needs. True when it is new to them; false for a spell they know, no such member or spell, a spell that comes with its skill's mastery (Summoning, Fury, Runes), and a class that learns from no book (MAW's Death Knight, Assassin and Elementalist): take a price only after true (party 4).
+
+- `slot`: 0 is the first member
+
+```lua
 evt.RulesetInfo() -> {id: string, soloRun: boolean, difficulty: integer, bolsterLevel: integer, dimensionRun: boolean, challengeMode: string, encounterDensity: number}
 ```
 

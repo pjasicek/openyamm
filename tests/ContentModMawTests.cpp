@@ -330,6 +330,18 @@ TEST_CASE("content mod MAW: a mod's MAW files give only its own items, maps and 
     CHECK(textContains(balanceProblems[0], "map out09.odm is not a new map of the mod"));
     CHECK(textContains(balanceProblems[1], "monster 51"));
     CHECK(textContains(balanceProblems[2], "'band_overrides' is not for a mod"));
+    mod.apiMajor = 1;
+    mod.apiMinor = 2;
+    const std::vector<std::string> affixProblems = contentModMawBalanceProblems(mod, "balance.yml",
+        "maps:\n  isle.odm: {band: [10, 12, 14], excluded_affixes: [Swapper, Omnipotent], excluded_affix: []}\n", {},
+        maps);
+    REQUIRE(affixProblems.size() == 2);
+    CHECK(textContains(affixProblems[1], "map isle.odm: 'excluded_affix' is no key of a map"));
+    CHECK(textContains(affixProblems[0], "map isle.odm: excluded_affixes: 'Omnipotent' is no affix a boss rolls"));
+    mod.apiMinor = 1;
+    CHECK(textContains(contentModMawBalanceProblems(mod, "balance.yml",
+        "maps:\n  isle.odm: {band: [10, 12, 14], excluded_affixes: [Swapper]}\n", {}, maps).front(),
+        "excluded_affixes needs content API 1.2"));
 }
 
 TEST_CASE("content mod MAW: the game plays a mod's items by MAW's rules")

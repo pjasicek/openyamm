@@ -57,7 +57,8 @@ api: "1.2"
 # A change a script may depend on raises its feature's revision, or adds a feature at revision 1; `since` stays the
 # API version. Revisions: observers 2 adds map_enter's `cause`; questions 1 is evt.AskQuestion; player_bits 1 is
 # PlayerBit, IsPlayerBitSet, SetPlayerBit and ClearPlayerBit; party 1 is evt.QuestCompleteFeedback,
-# evt.FaceAnimation, evt.PartyMemberKnowsSpell and evt.RulesetInfo, party 2 evt.ShareGift, party 3 evt.QuestGold;
+# evt.FaceAnimation, evt.PartyMemberKnowsSpell and evt.RulesetInfo, party 2 evt.ShareGift, party 3 evt.QuestGold,
+# party 4 evt.LearnSpell and ReputationInCurrentLocation;
 # map_objects 3 is evt.GetMapActorPosition, evt.IsMapActorHostile and evt.SetMapActorPosition, map_objects 4
 # evt.GetMapActorHp, evt.SetMapActorHp and evt.ReviveMapActor; behaviors 1 is a mod's own actor behaviours, with
 # evt.SetActorBehavior and evt.TriggerActor; event_replacement 1 is mod.replaceEvent and mod.original; combat 2 adds
@@ -78,7 +79,7 @@ features:
   - {name: map_timers, revision: 1}
   - {name: map_objects, revision: 4}
   - {name: behaviors, revision: 1}
-  - {name: party, revision: 3}
+  - {name: party, revision: 4}
   - {name: event_replacement, revision: 1}
   - {name: summons, revision: 1}
 library: [assert, error, ipairs, next, pairs, pcall, select, tonumber, tostring, type, xpcall, string, table, math]
@@ -1140,6 +1141,19 @@ entries:
           - {name: slot, type: integer, doc: "0 is the first member"}
           - {name: spell, type: integer}
         result: boolean
+  - name: evt.LearnSpell
+    kind: action
+    since: "1.2"
+    stability: stable
+    doc: "Writes a spell of a magic school in a member's book, whatever their skill: they cast it once they
+      have the skill and mastery it needs. True when it is new to them; false for a spell they know, no such member or
+      spell, a spell that comes with its skill's mastery (Summoning, Fury, Runes), and a class that learns from no book
+      (MAW's Death Knight, Assassin and Elementalist): take a price only after true (party 4)."
+    signatures:
+      - params:
+          - {name: slot, type: integer, doc: "0 is the first member"}
+          - {name: spell, type: integer}
+        result: boolean
   - name: evt.RulesetInfo
     kind: query
     since: "1.1"
@@ -1582,7 +1596,7 @@ entries:
   - {name: ChestFlag, kind: value, since: "1.0", stability: stable, doc: "Trapped, ItemsPlaced, Opened (map_objects 1)."}
   - {name: MonsterBits, kind: value, since: "1.0", stability: stable-ish, doc: "Invisible and Hostile for evt.SetMonsterBit and evt.SetMonGroupBit."}
   - {name: const, kind: value, since: "1.0", stability: stable-ish, doc: "const.Damage and the game scripts' other constant tables."}
-  - {name: Variables, kind: value, spread: true, since: "1.0", stability: stable-ish, impl: __modapi.variables, doc: "Not a name of its own: each party variable (Gold, Food, HP, SP, Experience, the stats, skills and conditions) is a global, one selector each, for IsAtLeast, SetValue, AddValue and SubtractValue. QBits, awards, autonotes, inventory and the journal's other selectors are not among them."}
+  - {name: Variables, kind: value, spread: true, since: "1.0", stability: stable-ish, impl: __modapi.variables, doc: "Not a name of its own: each party variable (Gold, Food, HP, SP, Experience, the stats, skills and conditions) is a global, one selector each, for IsAtLeast, SetValue, AddValue and SubtractValue. QBits, awards, autonotes, inventory and the journal's other selectors are not among them. ReputationInCurrentLocation (party 4) is the reputation where the party is, -10000 to 10000: a crime raises it, so a good deed subtracts; MAW does not count it and reads 0."}
 # `self` in a mod's actor behaviour. Every number is finite and at most 10000000, every text at most 1024 bytes, and a
 # table has only the fields its type names.
 behavior:

@@ -888,7 +888,10 @@ bool MawMonsterRules::makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t 
     const double chances = config.insanityMode || config.madnessMode ? 3 : config.doomMode ? 2 : 1;
 
     RandomStream affix(randomStreamKey(seed, RandomDomain::BossAffix));
-    rollBossAffix(facts, seed, forcedAffix, baseLevel, config.austerity, config.madnessMode ? 0 : chances, affix);
+    // enterMap named the map before anything on it is placed or spawned.
+    const std::vector<MawBossAffix> &excluded = m_rules.mapLevels().excludedBossAffixes(m_rules.currentMap());
+    rollBossAffix(
+        facts, seed, forcedAffix, baseLevel, config.austerity, config.madnessMode ? 0 : chances, affix, excluded);
     facts.level = bossLevel(facts.level, baseLevel, facts.bossLevelDraw);
 
     if (forcedAffix == 0 && config.madnessMode)
@@ -916,7 +919,11 @@ bool MawMonsterRules::makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t 
             {
                 ++state.broodlordPity;
 
-                if (omnipotentRoll < mawPityChance(0.001 * chances, state.omnipotentPity))
+                if (!omnipotentAllowed(excluded))
+                {
+                    // Not on this map, and no bad luck either.
+                }
+                else if (omnipotentRoll < mawPityChance(0.001 * chances, state.omnipotentPity))
                 {
                     facts.bossAffix = uint8_t(MawBossAffix::Omnipotent);
                     facts.crypticAffix = 0;

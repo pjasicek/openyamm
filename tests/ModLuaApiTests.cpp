@@ -11,6 +11,8 @@
 #include "game/events/ModLuaApi.h"
 #include "game/events/ScriptedEventProgram.h"
 #include "game/party/Party.h"
+#include "game/rules/GameRules.h"
+#include "game/rules/maw/MawRules.h"
 #include "tests/PartySpellTestHarness.h"
 
 #include <algorithm>
@@ -1277,4 +1279,102 @@ TEST_CASE("replaces_events in mod.yml: what it takes and which mods go together"
         != std::string::npos);
     selection = resolveContentModSelection({*first, *built}, context);
     CHECK(selection.gameplay == std::vector<std::string>{"first", "built"});
+}
+
+TEST_CASE("mod lua: a map's second SetMapMetadata keeps what the first gave")
+{
+    const std::shared_ptr<const ModLuaOwner> owner = ownerOf("isle");
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, "",
+        {chunkOf(owner, "maps/isle.lua",
+             "SetMapMetadata({onLoad = {1}, openedChestIds = {[7] = {0}, [8] = {1}}, levitateTrapEvents = {5},\n"
+             "    contextActions = {[3] = {kind = 'enter_house', source = 'opcode', houseId = 2001},\n"
+             "        [4] = {kind = 'open_chest', source = 'opcode'}}})\n", true),
+         chunkOf(owner, "scripts/more.lua",
+             "local again = {onLoad = {2}, openedChestIds = {[8] = {4}, [9] = {2}}, levitateTrapEvents = {6},\n"
+             "    contextActions = {[4] = {kind = 'enter_house', source = 'opcode', houseId = 2002}}}\n"
+             "SetMapMetadata(again)\nSetMapMetadata(again)\nSetMapMetadata({onLeave = {3}})\n", true)},
+        modErrors);
+    REQUIRE_MESSAGE(modErrors.empty(), (modErrors.empty() ? "" : modErrors.front()));
+    CHECK(program->getOpenedChestIds(7) == std::vector<uint32_t>{0});
+    CHECK(program->getOpenedChestIds(8) == std::vector<uint32_t>{4});
+    CHECK(program->getOpenedChestIds(9) == std::vector<uint32_t>{2});
+    REQUIRE(program->getContextActionMetadata(3));
+    CHECK(program->getContextActionMetadata(3)->houseId == 2001);
+    REQUIRE(program->getContextActionMetadata(4));
+    CHECK(program->getContextActionMetadata(4)->kind == "enter_house");
+    // The later call's come first, as before.
+    CHECK((program->onLoadEventIds() == std::vector<uint16_t>{2, 1}));
+    CHECK(program->isLevitateSensitivePressurePlate(5, 0));
+    CHECK(program->isLevitateSensitivePressurePlate(6, 0));
+}
+
+TEST_CASE("mod lua party 4: evt.LearnSpell and the reputation of the place")
+{
+    PartyFixture fixture;
+    std::shared_ptr<ModLuaOwner> owner = std::make_shared<ModLuaOwner>(*ownerOf("isle"));
+    owner->ownedRanges["npc_topics"].emplace_back(61001, 61099);
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Global, "",
+        {chunkOf(owner, "events/teach.lua",
+            "assert(mod.supports('party', 4))\n"
+            "RegisterGlobalEvent(61001, 'Teach', function()\n"
+            "    assert(evt.LearnSpell(0, 2) == true and evt.PartyMemberKnowsSpell(0, 2))\n"
+            "    assert(evt.LearnSpell(0, 2) == false)\n"
+            // No spell of a school, spells that come with their mastery (Summoning, Fury, Runes), a Kreegan school's.
+            "    for _, spell in ipairs({-1, 0, 99999, 144, 155, 158, 161, 171, 214}) do\n"
+            "        assert(evt.LearnSpell(0, spell) == false)\n"
+            "    end\n"
+            "    assert(evt.LearnSpell(1, 6) == false and evt.LearnSpell(-1, 6) == false)\n"
+            "    SubtractValue(ReputationInCurrentLocation, 25)\n"
+            "    AddValue(ReputationInCurrentLocation, 5)\n"
+            "    assert(IsAtLeast(ReputationInCurrentLocation, -20))\n"
+            "    assert(not IsAtLeast(ReputationInCurrentLocation, -19))\n"
+            "    AddValue(ReputationInCurrentLocation, 2147483647)\n"
+            "    assert(IsAtLeast(ReputationInCurrentLocation, 10000))\n"
+            "    evt.StatusText('done')\nend)\n")}, modErrors);
+    REQUIRE_MESSAGE(modErrors.empty(), (modErrors.empty() ? "" : modErrors.front()));
+    const CerrCapture errors;
+    REQUIRE(fixture.eventRuntime.executeEventById(
+        std::nullopt, program, 61001, fixture.runtimeState, &fixture.party, nullptr));
+    CHECK_MESSAGE(fixture.runtimeState.statusMessages == std::vector<std::string>{"done"}, errors.text.str());
+    CHECK(fixture.party.member(0)->knowsSpell(2));
+    CHECK_FALSE(fixture.party.member(0)->knowsSpell(6));
+}
+
+TEST_CASE("mod lua: evt.LearnSpell teaches nothing to a MAW class that learns from no book")
+{
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, MawItemData{});
+    struct BoundRules
+    {
+        explicit BoundRules(const GameRules &gameRules)
+        {
+            bindGameRules(&gameRules);
+        }
+
+        ~BoundRules()
+        {
+            bindGameRules(nullptr);
+        }
+    };
+    const BoundRules bound(rules.gameRules());
+    PartyFixture fixture;
+    std::shared_ptr<ModLuaOwner> owner = std::make_shared<ModLuaOwner>(*ownerOf("isle"));
+    owner->ownedRanges["npc_topics"].emplace_back(61001, 61099);
+    std::vector<std::string> modErrors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Global, "",
+        {chunkOf(owner, "events/teach.lua", "RegisterGlobalEvent(61001, 'Teach', function()\n"
+            "    evt.StatusText(evt.LearnSpell(0, 2) and 'learned' or 'refused')\nend)\n")}, modErrors);
+    REQUIRE_MESSAGE(modErrors.empty(), (modErrors.empty() ? "" : modErrors.front()));
+
+    for (const auto &[className, answer] : std::vector<std::pair<std::string, std::string>>{
+             {"DeathKnight", "refused"}, {"Sorcerer", "learned"}})
+    {
+        CAPTURE(className);
+        fixture.runtimeState.statusMessages.clear();
+        fixture.party.member(0)->className = className;
+        REQUIRE(fixture.eventRuntime.executeEventById(
+            std::nullopt, program, 61001, fixture.runtimeState, &fixture.party, nullptr));
+        CHECK(fixture.runtimeState.statusMessages == std::vector<std::string>{answer});
+    }
 }

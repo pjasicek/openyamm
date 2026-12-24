@@ -6,6 +6,7 @@
 #include "game/maps/MapIdentity.h"
 
 #include <algorithm>
+#include <map>
 #include <set>
 
 namespace OpenYAMM::Game
@@ -605,12 +606,10 @@ std::vector<std::string> checkContentModScripts(
 
     for (const ContentModManifest &mod : mods)
     {
-        // Each script alone: its own map's script as a map script that may set the map's metadata, the others in
-        // the scope they run in.
+        // Its own map's script as a map script that may set the map's metadata, the others in the scope they run in.
         struct Script
         {
             std::string path;
-            ScriptedEventScope scope = ScriptedEventScope::Global;
             bool ownMap = false;
             std::string map;
         };
@@ -624,7 +623,7 @@ std::vector<std::string> checkContentModScripts(
             if (map.kind == ContentModMapKindNew
                 && assetFileSystem.exists(Engine::AssetFileSystem::privateModPath(mod.id, path)))
             {
-                scripts.push_back({path, ScriptedEventScope::Map, true, map.file});
+                scripts.push_back({path, true, map.file});
             }
         }
 
@@ -636,8 +635,7 @@ std::vector<std::string> checkContentModScripts(
                 {
                     return map.kind == ContentModMapKindNew && map.file == mod.scriptMaps[index];
                 });
-            scripts.push_back({mod.scripts[index], mapBound ? ScriptedEventScope::Map : ScriptedEventScope::Global,
-                ownMap, mapBound ? mod.scriptMaps[index] : std::string()});
+            scripts.push_back({mod.scripts[index], ownMap, mapBound ? mod.scriptMaps[index] : std::string()});
         }
 
         if (scripts.empty())
@@ -646,6 +644,9 @@ std::vector<std::string> checkContentModScripts(
         }
 
         const std::shared_ptr<const ModLuaOwner> owner = contentModLuaOwner(mod, mods);
+        // The scripts of one place (the global ones, or one map's) run in their order in the mod's one environment, so
+        // a script may use at its top level what an earlier one defined.
+        std::map<std::string, std::vector<ModLuaChunk>> chunksByMap;
 
         for (const Script &script : scripts)
         {
@@ -664,10 +665,16 @@ std::vector<std::string> checkContentModScripts(
                 problems.push_back(mod.id + ": " + problem);
             }
 
+            chunksByMap[script.map].push_back(std::move(*chunk));
+        }
+
+        for (const auto &[map, chunks] : chunksByMap)
+        {
+            const std::string place = map.empty() ? "global scripts" : map;
             std::string error;
             std::vector<std::string> modErrors;
-            ScriptedEventProgram::loadFromLuaText(support, "@" + script.path + ".support", script.scope, {*chunk},
-                error, modErrors);
+            ScriptedEventProgram::loadFromLuaText(support, "@" + mod.id + "." + place + ".support",
+                map.empty() ? ScriptedEventScope::Global : ScriptedEventScope::Map, chunks, error, modErrors);
 
             for (const std::string &modError : modErrors)
             {
@@ -679,7 +686,7 @@ std::vector<std::string> checkContentModScripts(
 
             if (!error.empty())
             {
-                problems.push_back(mod.id + ": " + script.path + ": " + error);
+                problems.push_back(mod.id + ": " + place + ": " + error);
             }
         }
     }

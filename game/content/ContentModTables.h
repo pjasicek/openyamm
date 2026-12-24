@@ -56,6 +56,8 @@ enum class ContentModFieldType
     // "<least>-<most>", whole numbers, least not above most.
     CountRange,
     Scale,
+    // A number in [minimum, maximum] with at most two decimals, written without trailing zeros (a price multiplier).
+    Decimal,
     // A map's file name: lower case letters, digits and underscores, then .odm or .blv.
     MapFile,
     // A world's id.
@@ -92,6 +94,11 @@ struct ContentModField
     int64_t maximum = std::numeric_limits<int32_t>::max();
     std::string description;
     std::vector<std::string> choices;
+    // The most characters (not bytes) a Text field takes.
+    size_t maximumLength = 200;
+    // The API minor that published it: a mod that uses the field declares at least this one (contentModTableProblem),
+    // so that an older game asks for an update instead of refusing the field.
+    uint32_t sinceApiMinor = 0;
 };
 
 // What identifies one row: its canonical key, and the further lookups the game resolves it by, each of which must

@@ -3,6 +3,7 @@
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <charconv>
 #include <iostream>
@@ -851,6 +852,30 @@ const char *modLuaApiKindName(ModLuaApiKind kind)
     }
 
     return "query";
+}
+
+bool modLuaGameplayObserver(std::string_view observer)
+{
+    return observer == "equipment_changed" || observer == "spell_cast" || observer == "damage_applied"
+        || observer == "event_completed";
+}
+
+bool modLuaGameplayObserverMayCall(const ModLuaApiEntry &entry)
+{
+    if (entry.kind == ModLuaApiKind::Action)
+    {
+        static constexpr std::array<std::string_view, 6> Allowed = {
+            "mod.set", "mod.mapSet", "evt.SetQuestBit", "evt.ClearQuestBit", "evt.StatusText", "evt.PlaySound"};
+        return std::find(Allowed.begin(), Allowed.end(), entry.name) != Allowed.end();
+    }
+
+    return entry.kind != ModLuaApiKind::Draw && entry.kind != ModLuaApiKind::Register;
+}
+
+bool modLuaPredicateMayCall(const ModLuaApiEntry &entry)
+{
+    return entry.kind != ModLuaApiKind::Register && entry.kind != ModLuaApiKind::Action
+        && entry.kind != ModLuaApiKind::Draw;
 }
 
 std::string modLuaApiReference()

@@ -75,7 +75,8 @@ Only `maps` (your new maps, each with its band), `bosses` and `madness_map_level
 ```yaml
 maps:
   bloodmoonisle.odm: {band: [24, 27, 30]}
-  bloodmoon.blv: {band: [28, 31, 34], madness_level: 3, natives: [Pit Wisp], density: 1.2}
+  bloodmoon.blv: {band: [28, 31, 34], madness_level: 3, natives: [Pit Wisp], density: 1.2,
+                  excluded_affixes: [Swapper]}
 bosses:
   20004: 3           # monster id: health multiplier (above 0, at most 20)
 madness_map_level_exclusions: [20004]
@@ -83,7 +84,12 @@ madness_map_level_exclusions: [20004]
 
 Per-map keys: `band` (required), `madness_level`, `natives`, `story_bands`, `story_empty`, `completion_exclude`,
 `density`, `ranged_free`, `horizontal_starter`, `madness_start`, `madness_traps` (B rows of families meant to stay far
-above the map: Beyond Madness pulls them only halfway to its `madness_level`). Bands of the game's maps are in
+above the map: Beyond Madness pulls them only halfway to its `madness_level`), `excluded_affixes` (affixes no boss of
+the map rolls, hides as a Cryptic boss or has as an Omnipotent one: a `Swapper` trades places with the party, which
+carries it past a locked door. Names as the game shows them: Summoner, Venomous, Plagueborn, Fixator, Exploding, Thorn,
+Reflecting, Adamantite, Swapper, Regenerating, Puller, Leecher, Swift, Shadow, Unstoppable, Berserker, Cryptic, Skilled.
+Bosses already in a save keep theirs; Standard's Doomfall mutators do not read it; it needs
+`api: "1.2"`), `reset_unasked`. Any other key is refused. Bands of the game's maps are in
 `assets_dev/engine/rulesets/maw/data/map_levels.yml`.
 
 ## Testing under MAW

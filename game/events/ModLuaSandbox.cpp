@@ -396,7 +396,8 @@ for tag = 0x01, 0x0B do variableTags[tag] = true end
 for tag = 0x0D, 0x0E do variableTags[tag] = true end
 for tag = 0x12, 0x7A do variableTags[tag] = true end
 for tag = 0xE0, 0xE6 do variableTags[tag] = true end
-for _, tag in ipairs({0xF0, 0xF3, 0xF4, 0x132, 0x13A, 0x140, 0x141, 0x142, 0x143, 0x144}) do
+-- 0x113 is ReputationInCurrentLocation (party 4).
+for _, tag in ipairs({0xF0, 0xF3, 0xF4, 0x113, 0x132, 0x13A, 0x140, 0x141, 0x142, 0x143, 0x144}) do
     variableTags[tag] = true
 end
 
@@ -1600,10 +1601,7 @@ std::string ModLuaSandbox::checkCall(lua_State *pLuaState, const ModLuaApiEntry 
         }
     }();
 
-    if (caller.gameplayObserver && (entry.kind == ModLuaApiKind::Draw
-        || (entry.kind == ModLuaApiKind::Action && entry.name != "mod.set" && entry.name != "mod.mapSet"
-            && entry.name != "evt.SetQuestBit" && entry.name != "evt.ClearQuestBit"
-            && entry.name != "evt.StatusText" && entry.name != "evt.PlaySound")))
+    if (caller.gameplayObserver && !modLuaGameplayObserverMayCall(entry))
     {
         return entry.name + " is unavailable in a gameplay observer";
     }
@@ -1763,9 +1761,7 @@ std::string ModLuaSandbox::checkCall(lua_State *pLuaState, const ModLuaApiEntry 
         record.damageModifier = entry.name == "mod.modify";
         if (entry.name == "mod.on")
         {
-            const std::string_view kind = lua_tostring(pLuaState, 1);
-            record.gameplayObserver = kind == "equipment_changed" || kind == "spell_cast"
-                || kind == "damage_applied" || kind == "event_completed";
+            record.gameplayObserver = modLuaGameplayObserver(lua_tostring(pLuaState, 1));
         }
         record.scope = caller.scope;
         record.ownMap = caller.ownMap;

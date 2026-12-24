@@ -107,7 +107,9 @@ the player earns it. A weight is relative to the other eligible items at that le
   sounds replace those in `houses`. For a new voice, reserve `voices`, add a `character_voices` record with
   `number`, `name` and reaction sound IDs, then reference it in `character_data.voice` or `roster.voice`.
   Each row represents one voice set. Repeated cues use suffixes, e.g. `disarmed` and `disarmed_2`.
-- **Items.** New items stay out of random loot until given a positive `level_1` through `level_6` weight
+- **Items.** A `description` takes up to 700 characters (the popup has no scroll:
+  look at a long one in the game), an item's other texts 200; over 200 needs `api: "1.2"`. New items stay out of random loot until given a
+  positive `level_1` through `level_6` weight
   in `random_items`. The mod's worlds and the usual item eligibility rules apply. `NoRandom` always wins.
   Use `item_visuals` for inventory cells and draw scales, `item_placements` for offsets by item, doll and
   slot (`engine:item_placements/10/2/Helm`). Both write sections of the same file.

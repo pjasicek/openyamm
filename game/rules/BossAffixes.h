@@ -7,6 +7,11 @@
 #include <string>
 #include <vector>
 
+namespace YAML
+{
+class Node;
+}
+
 namespace OpenYAMM::Game
 {
 struct ActorRulesetFacts;
@@ -53,6 +58,8 @@ enum class MawBossAffix : uint8_t
 };
 
 std::string mawBossAffixName(MawBossAffix affix);
+// Reads a map's `excluded_affixes` (a MAW balance file): names of rolled affixes. Empty, or why it is refused.
+std::string readExcludedBossAffixes(const YAML::Node &names, std::vector<MawBossAffix> &affixes);
 // The English name of any stored boss affix, MAW's or Doomfall's (DoomfallAffixes.h); empty for none.
 std::string bossAffixName(uint8_t bossAffix);
 // The affix a boss fights with: a Cryptic boss's hidden one, otherwise its own (MAW's getBossSkill).
@@ -96,10 +103,14 @@ constexpr bool omnipotentCovers(MawBossAffix affix)
     return affix != MawBossAffix::None && affix < MawBossAffix::Broodlord;
 }
 
+// Whether a boss may be Omnipotent where these affixes are excluded: it has the first fourteen.
+bool omnipotentAllowed(const std::vector<MawBossAffix> &excluded);
+
 // The affix and multipliers of a MAW boss; Standard forces a Doomfall affix and takes the multipliers. Beyond Madness
-// rolls special bosses itself with bad-luck protection.
+// rolls special bosses itself with bad-luck protection. The excluded affixes are never rolled, nor hidden in a Cryptic
+// boss; a forced one stays.
 void rollBossAffix(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix, int baseLevel, bool austerity,
-    double chances, RandomStream &affix);
+    double chances, RandomStream &affix, const std::vector<MawBossAffix> &excluded = {});
 bool skilledTargetDodges(const ActorRulesetFacts &target, std::mt19937 &rng);
 void applyAdamantite(MonsterDamageHit &hit);
 

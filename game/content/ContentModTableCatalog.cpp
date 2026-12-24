@@ -51,6 +51,14 @@ ContentModField integerField(const std::string &name, size_t column, int64_t min
     return field;
 }
 
+ContentModField decimalField(const std::string &name, size_t column, int64_t minimum, int64_t maximum,
+    const std::string &description)
+{
+    ContentModField field = integerField(name, column, minimum, maximum, description);
+    field.type = ContentModFieldType::Decimal;
+    return field;
+}
+
 ContentModField textField(const std::string &name, size_t column, const std::string &description)
 {
     ContentModField field;
@@ -512,9 +520,9 @@ ContentModTableDescriptor housesModTable()
             displayText("proprietor_name", 6, false, "Who keeps it."),
             displayText("proprietor_title", 7, false, "The keeper's title."),
             integerField("proprietor_picture", 8, 0, 100000, "The keeper's portrait number."),
-            integerField("price_multiplier", 12, 1, 100, "Whole-number price multiplier for goods and services, "
-                "1 to 5 for weapon, armor, magic and alchemist shops."),
-            integerField("skill_price_multiplier", 13, 1, 100, "Whole-number multiplier for learning skills."),
+            decimalField("price_multiplier", 12, 1, 100, "Price multiplier for goods and services, as 1.5; at most 5 "
+                "for weapon, armor, magic and alchemist shops."),
+            decimalField("skill_price_multiplier", 13, 1, 100, "Multiplier for learning skills, as 1.5."),
             newHouseOnly(integerField("stock_refresh_days", 15, 1, 365, "Days between shop restocks.")),
             integerField("open_hour", 18, 0, 24, "The hour it opens."),
             integerField("close_hour", 19, 0, 24, "The hour it closes (0 and 0: always open)."),
@@ -561,7 +569,13 @@ ContentModTableDescriptor itemsModTable()
             integerField("sprite", 11, 0, 32767, "The object it is on the ground (object_list.txt number)."),
             integerField("equip_x", 14, -1000, 1000, "Its paperdoll offset x."),
             integerField("equip_y", 15, -1000, 1000, "Its paperdoll offset y."),
-            displayText("description", 16, false, "What the player reads when inspecting it."),
+            [] {
+                ContentModField description = displayText("description", 16, false,
+                    "What the player reads when inspecting it, up to 700 characters.");
+                // The item popup shows about 850 on a plain item, fewer below lines of bonuses.
+                description.maximumLength = 700;
+                return description;
+            }(),
             textField("content_flags", 20, "Flags joined by |, from: QuestItem (a quest item although it has a "
                 "value), NoRandom (never in random loot), NoShop (never in a shop's stock), NoDrop (cannot be "
                 "dropped), EquipWithoutSkill, SkillLearning (a skill book), ExtraProjectileAtGrandmaster, "
@@ -931,11 +945,12 @@ void checkContentModHouseRules(const ContentModSource &writer, uint32_t houseId,
 
     if (const auto stock = stockSectionNamesForHouseType(type))
     {
-        // PriceCalculator::itemRepairPrice divides the item's value by (6 - priceMultiplier).
-        if (priceMultiplier >= 6)
+        // PriceCalculator::itemRepairPrice divides the item's value by (6 - priceMultiplier): the whole value at 5,
+        // ten times it at 5.9.
+        if (priceMultiplier > 5)
         {
             problems.push_back(writer.text() + ": house " + std::to_string(houseId)
-                + ": price_multiplier must be below 6 for shops that offer repairs");
+                + ": price_multiplier must be at most 5 for shops that offer repairs");
         }
         requireSection(stock->first);
         requireSection(stock->second);
@@ -2381,6 +2396,56 @@ std::string adventurerWordsProblem(const ContentModManifest &manifest, const Con
 }
 }
 
+// The API minor whose games take the field's value: later than the field for a price with decimals and a text over the
+// 200 bytes (4000 in a paragraph) of v3.29.
+static uint32_t neededApiMinor(const ContentModField &field, const std::string &value)
+{
+    const bool newer = field.type == ContentModFieldType::Decimal ? value.find('.') != std::string::npos
+        : field.type == ContentModFieldType::Text                 ? value.size() > 200
+        : field.type == ContentModFieldType::Paragraph            ? value.size() > 4000
+                                                                  : false;
+    return std::max(field.sinceApiMinor, newer ? 2u : 0u);
+}
+
+// A field, or a value of it, newer than the API the mod declares.
+static std::string newerFieldProblem(
+    const ContentModManifest &manifest,
+    const ContentModTableEntry &entry,
+    const ContentModTableDescriptor &descriptor)
+{
+    if (manifest.apiMajor != ContentModApiMajor || manifest.apiMinor >= ContentModApiMinor)
+    {
+        return {};
+    }
+
+    std::vector<ContentModRecord> records;
+    std::string error;
+
+    if (!parseContentModRecords(entry.text, entry.operation, manifest.id, entry.path, records, error))
+    {
+        return {};
+    }
+
+    for (const ContentModRecord &record : records)
+    {
+        for (const ContentModFieldValue &value : record.values)
+        {
+            const ContentModField *pField = descriptor.findField(value.field);
+
+            if (pField != nullptr && neededApiMinor(*pField, trimmed(value.value)) > manifest.apiMinor)
+            {
+                return "table '" + entry.table + "' " + entry.path + ":" + std::to_string(value.line) + ": "
+                    + value.field + (pField->sinceApiMinor > manifest.apiMinor ? "" : " with this value")
+                    + " needs content API " + std::to_string(ContentModApiMajor) + "."
+                    + std::to_string(neededApiMinor(*pField, trimmed(value.value))) + " or later; the mod declares "
+                    + std::to_string(manifest.apiMajor) + "." + std::to_string(manifest.apiMinor);
+            }
+        }
+    }
+
+    return {};
+}
+
 std::string contentModTableProblem(const ContentModManifest &manifest)
 {
     for (const ContentModTableEntry &entry : manifest.tables)
@@ -2402,6 +2467,11 @@ std::string contentModTableProblem(const ContentModManifest &manifest)
             return "table '" + entry.table + "' needs content API " + std::to_string(ContentModApiMajor) + "."
                 + std::to_string(pDescriptor->sinceApiMinor) + " or later; the mod declares "
                 + std::to_string(manifest.apiMajor) + "." + std::to_string(manifest.apiMinor);
+        }
+
+        if (std::string problem = newerFieldProblem(manifest, entry, *pDescriptor); !problem.empty())
+        {
+            return problem;
         }
 
         if (entry.table == "items")

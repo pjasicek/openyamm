@@ -628,3 +628,89 @@ TEST_CASE("MAW Dragon Fear lasts by its Dragon Ability mastery, without Ascensio
     cast.nowSeconds = 8;
     CHECK(rules.gameRules().spells.crowdControlSeconds(cast).value_or(0) == doctest::Approx(4));
 }
+
+TEST_CASE("a map's excluded_affixes are never rolled, hidden or part of an Omnipotent boss there")
+{
+    MawMapLevels levels;
+    std::string error;
+    REQUIRE_MESSAGE(levels.loadWorldBalance(
+        "maps:\n  isle.odm: {band: [10, 12, 14], excluded_affixes: [Swapper, Puller]}\n", error), error);
+    CHECK(levels.excludedBossAffixes("Isle.odm")
+        == std::vector<MawBossAffix>{MawBossAffix::Swapper, MawBossAffix::Puller});
+    CHECK(levels.excludedBossAffixes("out09.odm").empty());
+    MawRules rules(RulesetOptions{}, levels, installedItemData());
+    MawRules plain(RulesetOptions{}, MawMapLevels{}, installedItemData());
+    const auto affixOn = [](MawRules &ruleset, const std::string &map, uint64_t seed, uint8_t forced = 0)
+    {
+        ruleset.setCurrentMap(map);
+        ActorRulesetFacts facts;
+        facts.level = 50;
+        facts.familyLevel = 40;
+        REQUIRE(ruleset.gameRules().monsters.makeBoss(facts, seed, forced));
+        return facts;
+    };
+    std::set<uint8_t> rolled;
+    std::set<uint8_t> hidden;
+    bool elsewhere = false;
+
+    for (uint64_t seed = 1; seed <= 6000; ++seed)
+    {
+        const ActorRulesetFacts facts = affixOn(rules, "isle.odm", seed);
+        rolled.insert(facts.bossAffix);
+        hidden.insert(facts.crypticAffix);
+        // Another map rolls as without the entry.
+        const uint8_t other = affixOn(rules, "out09.odm", seed).bossAffix;
+        CHECK_EQ(other, affixOn(plain, "out09.odm", seed).bossAffix);
+        elsewhere = elsewhere || other == uint8_t(MawBossAffix::Swapper);
+    }
+
+    CHECK(elsewhere);
+    CHECK_FALSE(rolled.contains(uint8_t(MawBossAffix::Swapper)));
+    CHECK_FALSE(rolled.contains(uint8_t(MawBossAffix::Puller)));
+    CHECK_FALSE(rolled.contains(uint8_t(MawBossAffix::Omnipotent)));
+    CHECK(rolled.contains(uint8_t(MawBossAffix::Cryptic)));
+    CHECK_FALSE(hidden.contains(uint8_t(MawBossAffix::Swapper)));
+    CHECK_FALSE(hidden.contains(uint8_t(MawBossAffix::Puller)));
+    // A mod's own scripted boss keeps the affix it asks for.
+    CHECK_EQ(affixOn(rules, "isle.odm", 1, uint8_t(MawBossAffix::Swapper)).bossAffix, uint8_t(MawBossAffix::Swapper));
+
+    // Beyond Madness rolls its Omnipotent bosses itself: none here however long the bad luck, which waits unchanged.
+    RulesetOptions madness;
+    madness.challengeMode = RulesetChallengeMode::BeyondMadness;
+    madness.difficulty = RulesetDifficulty::Nightmare;
+    madness.progression = RulesetProgression::Horizontal;
+    MawRules madRules(madness, levels, installedItemData());
+    madRules.state().omnipotentPity = 100000;
+
+    for (uint64_t seed = 1; seed <= 200; ++seed)
+    {
+        CHECK(affixOn(madRules, "isle.odm", seed).bossAffix != uint8_t(MawBossAffix::Omnipotent));
+    }
+
+    CHECK_EQ(madRules.state().omnipotentPity, 100000);
+    bool omnipotent = false;
+
+    for (uint64_t seed = 1; seed <= 200 && !omnipotent; ++seed)
+    {
+        omnipotent = affixOn(madRules, "out09.odm", seed).bossAffix == uint8_t(MawBossAffix::Omnipotent);
+    }
+
+    CHECK(omnipotent);
+
+    MawMapLevels noList;
+    CHECK_FALSE(noList.loadWorldBalance("maps:\n  a.odm: {band: [1, 1, 1], excluded_affixes: Swapper}\n", error));
+    CHECK(error.find("excluded_affixes must be a list") != std::string::npos);
+    MawMapLevels refused;
+    CHECK_FALSE(refused.loadWorldBalance("maps:\n  a.odm: {band: [1, 1, 1], excluded_affixes: [Swaper]}\n", error));
+    CHECK(error.find("'Swaper' is no affix a boss rolls (Summoner, ") != std::string::npos);
+    std::string all;
+
+    for (const MawBossAffix affix : RolledBossAffixes)
+    {
+        all += (all.empty() ? "" : ", ") + mawBossAffixName(affix);
+    }
+
+    MawMapLevels none;
+    CHECK_FALSE(none.loadWorldBalance("maps:\n  a.odm: {band: [1, 1, 1], excluded_affixes: [" + all + "]}\n", error));
+    CHECK(error.find("leaves a boss no affix to roll") != std::string::npos);
+}

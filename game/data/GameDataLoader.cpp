@@ -2954,8 +2954,8 @@ bool GameDataLoader::checkContentMapEvents(const Engine::AssetFileSystem &assetF
     std::string supportPath;
     const std::optional<std::string> supportSource =
         readFirstExistingText(assetFileSystem, buildLuaSupportPathCandidates(), supportPath);
-    // The mods' scripts, each on its own: one that does not load, or writes a QBit that is not the mod's, is refused
-    // before the game starts.
+    // The mods' scripts, each mod's on its own: one that does not load, or writes a QBit that is not the mod's, is
+    // refused before the game starts.
     std::vector<std::string> problems = checkContentModScripts(assetFileSystem, m_contentMods, supportSource);
 
     for (const auto &[mapFile, events] : givenEvents)
@@ -3038,7 +3038,7 @@ void GameDataLoader::checkContentModPrograms(
     const std::optional<std::string> &supportSource,
     std::vector<std::string> &problems) const
 {
-    // A script the check of each script alone reported already is not named twice.
+    // A script the check of each mod alone reported already is not named twice.
     const auto addModErrors = [&problems](const std::vector<std::string> &modErrors, const std::string &program)
     {
         for (const std::string &modError : modErrors)

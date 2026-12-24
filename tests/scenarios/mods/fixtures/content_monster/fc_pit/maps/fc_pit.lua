@@ -1,3 +1,6 @@
+SetMapMetadata({openedChestIds = {[20] = {0}},
+    contextActions = {[20] = {kind = "enter_house", source = "opcode", houseId = 2191}}})
+
 RegisterEvent(1, nil, function()
     -- Same room, wrong group. Then the right group one floor too high.
     assert(evt.DamageMonstersInBox(1, 3000, 5600, -256, 4600, 7400, 512, 10) == 0)

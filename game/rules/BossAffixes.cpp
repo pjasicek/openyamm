@@ -1,6 +1,5 @@
 #include "game/rules/BossAffixes.h"
 
-#include "engine/Localization.h"
 #include "game/rules/CombatRules.h"
 #include "game/rules/DoomfallAffixes.h"
 #include "game/rules/DoomfallEligibility.h"
@@ -10,39 +9,10 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iterator>
 
 namespace OpenYAMM::Game
 {
-std::string mawBossAffixName(MawBossAffix affix)
-{
-    // English identities (badges, actor names); shown through localizedActorName.
-    static constexpr std::array<std::string_view, 22> Names = {
-        "",
-        Engine::trcNoop("monster affix", "Summoner"),
-        Engine::trcNoop("monster affix", "Venomous"),
-        Engine::trcNoop("monster affix", "Plagueborn"),
-        Engine::trcNoop("monster affix", "Fixator"),
-        Engine::trcNoop("monster affix", "Exploding"),
-        Engine::trcNoop("monster affix", "Thorn"),
-        Engine::trcNoop("monster affix", "Reflecting"),
-        Engine::trcNoop("monster affix", "Adamantite"),
-        Engine::trcNoop("monster affix", "Swapper"),
-        Engine::trcNoop("monster affix", "Regenerating"),
-        Engine::trcNoop("monster affix", "Puller"),
-        Engine::trcNoop("monster affix", "Leecher"),
-        Engine::trcNoop("monster affix", "Swift"),
-        Engine::trcNoop("monster affix", "Shadow"),
-        Engine::trcNoop("monster affix", "Broodlord"),
-        Engine::trcNoop("monster affix", "Broodling"),
-        Engine::trcNoop("monster affix", "Omnipotent"),
-        Engine::trcNoop("monster affix", "Unstoppable"),
-        Engine::trcNoop("monster affix", "Berserker"),
-        Engine::trcNoop("monster affix", "Cryptic"),
-        Engine::trcNoop("monster affix", "Skilled"),
-    };
-    return size_t(affix) < Names.size() ? std::string(Names[size_t(affix)]) : std::string();
-}
-
 std::string bossAffixName(uint8_t bossAffix)
 {
     const DoomfallAffixEntry *pDoomfall = findDoomfallAffix(bossAffix);
@@ -72,10 +42,19 @@ double mawBerserkerDamageMultiplier(int currentHp, int maxHp)
     return 2 - std::clamp(double(currentHp) / std::max(maxHp, 1), 0.0, 1.0);
 }
 
+bool omnipotentAllowed(const std::vector<MawBossAffix> &excluded)
+{
+    return std::none_of(excluded.begin(), excluded.end(), omnipotentCovers);
+}
+
 void rollBossAffix(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix, int baseLevel, bool austerity,
-    double chances, RandomStream &affix)
+    double chances, RandomStream &affix, const std::vector<MawBossAffix> &excluded)
 {
     constexpr int BossLevelCap = 255;
+    std::vector<MawBossAffix> pool;
+    std::copy_if(RolledBossAffixes.begin(), RolledBossAffixes.end(), std::back_inserter(pool),
+        [&excluded](MawBossAffix candidate)
+        { return std::find(excluded.begin(), excluded.end(), candidate) == excluded.end(); });
     const auto unitDraw = [](RandomStream &stream)
     {
         return double(stream() >> 11) / double(1ull << 53);
@@ -89,7 +68,7 @@ void rollBossAffix(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix,
     const double flatten = austerity ? 4 : 1;
     facts.bossAffix = forcedAffix != 0
         ? forcedAffix
-        : uint8_t(RolledBossAffixes[affix.uniform(0, uint32_t(RolledBossAffixes.size() - 1))]);
+        : uint8_t(pool[affix.uniform(0, uint32_t(pool.size() - 1))]);
     // A script's health scale stays on top of the boss's.
     facts.bossHealthMultiplier *=
         float(2.5 * (1 + cappedLevel / BossLevelCap / flatten) * (1 + 0.5 * healthDraw / flatten));
@@ -105,7 +84,7 @@ void rollBossAffix(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix,
             facts.bossDamageMultiplier = float(1.5 + 0.3 * unitDraw(stats));
         }
 
-        if (unitDraw(affix) < 0.001 * chances)
+        if (unitDraw(affix) < 0.001 * chances && omnipotentAllowed(excluded))
         {
             facts.bossAffix = uint8_t(MawBossAffix::Omnipotent);
             facts.bossHealthMultiplier *= 4.0f;
@@ -119,16 +98,7 @@ void rollBossAffix(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix,
 
     if (facts.bossAffix == uint8_t(MawBossAffix::Cryptic))
     {
-        std::vector<MawBossAffix> pool;
-
-        for (const MawBossAffix candidate : RolledBossAffixes)
-        {
-            if (candidate != MawBossAffix::Cryptic)
-            {
-                pool.push_back(candidate);
-            }
-        }
-
+        std::erase(pool, MawBossAffix::Cryptic);
         RandomStream hidden(randomStreamKey(seed, RandomDomain::BossAffix, uint64_t(MawBossAffix::Cryptic)));
         facts.crypticAffix = uint8_t(pool[hidden.uniform(0, uint32_t(pool.size() - 1))]);
     }

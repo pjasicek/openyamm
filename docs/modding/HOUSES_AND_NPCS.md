@@ -54,9 +54,11 @@ numbered inside the mod's `idRanges houses` (the house's own number suits) and n
 | `training_halls` | Training | `max_level`: the highest level it trains to |
 | `arcomage_taverns` | Tavern (one without a row has no Arcomage) | `tower_to_win`, `resources_to_win`, `tower_at_start`, `wall_at_start`, `quarry`, `magic`, `dungeon`, `bricks`, `gems`, `recruits`, `ai` (0-2, 2 the best), `rules_text` (the text that states the victory rules: an `npc_texts` row of the mod, or the game's) |
 
-On the `houses` row, `price_multiplier` sets the multiplier for goods and services and `skill_price_multiplier`
-sets it for skill training. Both take whole numbers from 1 to 100. Weapon, armor, magic and alchemist shops need a
-`price_multiplier` from 1 to 5 for the repair price formula. A new shop can set `stock_refresh_days` from 1 to 365.
+On the `houses` row, `price_multiplier` sets the multiplier for goods and services and `skill_price_multiplier` sets
+it for skill training. Both take a number from 1 to 100 with at most two decimals (`1.5`, the game's most common); a
+fraction needs `api: "1.2"`. A tavern fills the packs to the multiplier's whole part in days of food. Weapon, armor,
+magic and alchemist shops need a `price_multiplier` of at most 5 for the repair price formula. A new shop can set
+`stock_refresh_days` from 1 to 365.
 A spell shop needs one `spellbook_shops` row and sells to visitors without a guild membership.
 
 Weapon, armor, magic and alchemist shops need both the standard and special rows of the same number.

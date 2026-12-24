@@ -323,8 +323,18 @@ TEST_CASE("content mod house type_index names an existing stock rule")
     CHECK_MESSAGE(problems.empty(), joined(problems));
 
     CHECK(textContains(refusal(assetFileSystem,
-        houseMod("- {number: 2001, type: Weapon Shop, type_index: 1, price_multiplier: 6, name: Blades, map: 1}\n")),
-        "price_multiplier must be below 6"));
+        houseMod("- {number: 2001, type: Weapon Shop, type_index: 1, price_multiplier: 5.5, name: Blades, map: 1}\n")),
+        "price_multiplier must be at most 5"));
+
+    // Up to 5 a fraction passes, and the game's prices use it.
+    GameDataLoader fractional;
+    fractional.setContentMods({houseMod("- {number: 2001, type: Weapon Shop, type_index: 1, name: Blades, map: 1, "
+        "price_multiplier: 4.5, skill_price_multiplier: 1.25}\n")});
+    REQUIRE(fractional.loadCommonForGameplay(assetFileSystem));
+    CHECK_MESSAGE(fractional.contentModProblems().empty(), joined(fractional.contentModProblems()));
+    REQUIRE(fractional.getHouseTable().get(2001) != nullptr);
+    CHECK(fractional.getHouseTable().get(2001)->priceMultiplier == doctest::Approx(4.5));
+    CHECK(fractional.getHouseTable().get(2001)->skillPriceMultiplier == doctest::Approx(1.25));
 
     // A row that no section of its type has.
     const std::string refused = refusal(assetFileSystem,
@@ -781,4 +791,40 @@ TEST_CASE("content mod set formula counts intact pieces and patches the party sp
     stale.tables.back().text =
         "- target: engine:spell/8\n  expect: {party_damage_percent: 100}\n  set: {party_damage_percent: 120}\n";
     CHECK(textContains(refusal(assets, stale), "engine:spell/8"));
+}
+
+TEST_CASE("content mod scripts load together, in their order, as play loads them")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    const uint64_t tickCount = static_cast<uint64_t>(std::chrono::steady_clock::now().time_since_epoch().count());
+    const std::filesystem::path modsRoot =
+        std::filesystem::temp_directory_path() / ("openyamm_content_scripts_" + std::to_string(tickCount));
+    writeContentModTestFile(modsRoot / "isle" / "scripts" / "a.lua", "Isle = {price = 5}\n");
+    writeContentModTestFile(modsRoot / "isle" / "scripts" / "b.lua", "");
+    InstalledContentOptions options;
+    options.modsRoot = modsRoot;
+    AssetFileSystem assetFileSystem;
+    REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1,
+        createUniformAssetScaleProfile(AssetScaleTier::X1), "mm7", options));
+    REQUIRE(assetFileSystem.setPrivateMods({{"isle", {"scripts/a.lua", "scripts/b.lua"}, {}}}));
+    const auto scriptMod = [&modsRoot](const std::string &scripts, const std::string &second)
+    {
+        writeContentModTestFile(modsRoot / "isle" / "scripts" / "b.lua", second);
+        return loaderMod("isle", "worlds: [mm7]\nscripts: [" + scripts + "]\n", {});
+    };
+    GameDataLoader loader;
+    loader.setContentMods({scriptMod("scripts/a.lua, scripts/b.lua", "Isle.price = Isle.price + 1\n")});
+    std::vector<std::string> problems;
+    CHECK(loader.preflightContentMods(assetFileSystem, standardRulesetDefinition(), AdventureScenario::Original,
+        problems));
+    CHECK_MESSAGE(problems.empty(), joined(problems));
+    // The other way round the name is not there yet, here as in play.
+    CHECK(textContains(refusal(assetFileSystem, scriptMod("scripts/b.lua, scripts/a.lua", "Isle.price = 1\n")),
+        "scripts/b.lua:1: attempt to index a nil value"));
+    // One broken script is named once.
+    const std::string broken = refusal(assetFileSystem, scriptMod("scripts/b.lua, scripts/a.lua", "error('no')\n"));
+    CHECK(broken.find("scripts/b.lua:1") != std::string::npos);
+    CHECK(broken.find("scripts/b.lua:1") == broken.rfind("scripts/b.lua:1"));
+    std::filesystem::remove_all(modsRoot);
 }

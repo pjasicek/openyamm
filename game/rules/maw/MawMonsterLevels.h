@@ -12,6 +12,7 @@
 namespace OpenYAMM::Game
 {
 struct MapStatsEntry;
+enum class MawBossAffix : uint8_t;
 
 // The MAW ruleset's map data (rulesets/maw/data/map_levels.yml): each map's monster level band, the horizontal
 // starter maps, the ranged-free starting maps and the Beyond Madness level of each map. Keyed by lowercase map file
@@ -21,8 +22,8 @@ class MawMapLevels
 public:
     bool loadFromYaml(const std::string &text, std::string &errorMessage);
     // A world's maps from its MAW balance file (rulesets/maw/worlds/<world>/balance.yml `maps`: band,
-    // horizontal_starter, madness_start, madness_level, ranged_free, story_bands, story_empty, reset_unasked), after
-    // map_levels.yml. A map both list is an error.
+    // horizontal_starter, madness_start, madness_level, ranged_free, excluded_affixes, story_bands, story_empty,
+    // reset_unasked), after map_levels.yml. A map both list is an error.
     bool loadWorldBalance(const std::string &text, std::string &errorMessage);
     // A content mod's new map that no file lists takes a band and Beyond Madness level derived from the maps leading
     // to it (ContentModMaw.h). Nothing changes for a map already listed.
@@ -71,6 +72,8 @@ public:
     // A starting map where Hell's melee monsters gain no ranged attack (map_levels.yml `ranged_free_maps`, MAW's six of
     // MON:633-658; a world's balance file `ranged_free`).
     bool isRangedFreeMap(const std::string &mapFileName) const;
+    // The affixes no boss of the map rolls (`excluded_affixes`: a Swapper would carry the party past a locked door).
+    const std::vector<MawBossAffix> &excludedBossAffixes(const std::string &mapFileName) const;
     // Families without an encounter slot use the fixed Beyond Madness level unless explicitly excluded.
     bool usesMadnessMapLevel(int familyB) const;
     // Whether a balance file names the family (its B row) a trap of the map (`madness_traps`): monsters far above the
@@ -105,6 +108,7 @@ private:
     std::unordered_set<std::string> m_horizontalStarterMaps;
     std::unordered_set<std::string> m_madnessStartingMaps;
     std::unordered_set<std::string> m_rangedFreeMaps;
+    std::unordered_map<std::string, std::vector<MawBossAffix>> m_excludedBossAffixes;
     std::unordered_set<std::string> m_unaskedMaps;
     std::unordered_map<std::string, int> m_madnessLevels;
     ImplantScale m_implantScale;

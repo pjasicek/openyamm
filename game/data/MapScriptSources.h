@@ -131,8 +131,9 @@ std::vector<ModLuaChunk> contentModGlobalScriptChunks(
     const std::vector<ContentModManifest> &mods,
     std::vector<std::string> &problems);
 
-// Before a game with the mods starts: every mod script read on its own behind the support library (its syntax, what
-// its top level calls) and its literal QBit writes against what the mod may write, as "<mod>: <file>:<line>: ...".
+// Before a game with the mods starts: every mod's scripts read behind the support library, those of one place
+// together (their syntax, what their top level calls) and its literal QBit writes against what the mod may
+// write, as "<mod>: <file>:<line>: ...".
 std::vector<std::string> checkContentModScripts(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::vector<ContentModManifest> &mods,

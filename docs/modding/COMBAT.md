@@ -218,6 +218,10 @@ Rings use 10 through 15. Gameplay observers may query, write owned counters with
 `mod.mapSet`, change owned quest bits, show status text or play a sound. They cannot equip, cast,
 start a transition or deal more damage. Damage modifiers and gameplay observers cannot draw or reseed
 random numbers, including through cached references to `math.random` and `math.randomseed`.
+`oymap mod check` names such a call (`evt.SetMonGroupBit is unavailable in a gameplay observer`) in a handler written in
+the `mod.on`, `mod.modify` or `RegisterCanShowTopic` call, or given there by the plain name of a function the same file
+defines once. It does not look inside a function the handler calls or stores: play every handler once. To change
+the world on a hit, set a counter or quest bit in the observer and act on it in a map timer or another event.
 
 With `equipment: 1`, read carried gold via `evt.GetGold()`, a displayed primary stat via
 `evt.GetPlayerStat(0, "might", "base")` or `"actual"`, and equipment via

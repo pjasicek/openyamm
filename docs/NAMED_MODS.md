@@ -785,7 +785,8 @@ every hook in [MAW_MOD_AUDIT.md](plans/modding_finish/MAW_MOD_AUDIT.md)).
 - **Files.** `{kind: maw_items, file: rulesets/maw/items.yml}`, a world's `item_bases.yml` format (`bases`,
   `artifacts` with `drop: 0`), read by `MawItemData::loadWorldBases`, only for the mod's own items (package = mod).
   `{kind: maw_balance, file: rulesets/maw/balance.yml}`, a world's `balance.yml` format read by
-  `MawMapLevels::loadWorldBalance`: `maps` (the mod's new maps, each with its `band`), `bosses` and
+  `MawMapLevels::loadWorldBalance`: `maps` (the mod's new maps, each with its `band`, and `excluded_affixes` for the
+  affixes its bosses never have), `bosses` and
   `madness_map_level_exclusions` (the mod's own monsters); `band_overrides`, `implants` and the top-level `density`
   and `completion_exclude` are refused.
 - **Derived.** A plain weapon, armour piece or jewel without an entry borrows the base of the nearest MM6-MM8 item of

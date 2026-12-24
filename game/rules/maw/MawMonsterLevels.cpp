@@ -1,5 +1,6 @@
 #include "game/rules/maw/MawMonsterLevels.h"
 
+#include "game/rules/BossAffixes.h"
 #include "game/rules/maw/MawExperienceCurve.h"
 
 #include <yaml-cpp/yaml.h>
@@ -268,6 +269,17 @@ bool MawMapLevels::loadWorldBalance(const std::string &text, std::string &errorM
                 m_rangedFreeMaps.insert(mapFileName);
             }
 
+            if (const YAML::Node excluded = map["excluded_affixes"])
+            {
+                if (const std::string problem =
+                        readExcludedBossAffixes(excluded, m_excludedBossAffixes[mapFileName]);
+                    !problem.empty())
+                {
+                    errorMessage = mapFileName + ": " + problem;
+                    return false;
+                }
+            }
+
             if (map["reset_unasked"].as<bool>(false))
             {
                 m_unaskedMaps.insert(mapFileName);
@@ -491,6 +503,13 @@ bool MawMapLevels::isMadnessStartingMap(const std::string &mapFileName) const
 bool MawMapLevels::isRangedFreeMap(const std::string &mapFileName) const
 {
     return m_rangedFreeMaps.contains(lowerCopy(mapFileName));
+}
+
+const std::vector<MawBossAffix> &MawMapLevels::excludedBossAffixes(const std::string &mapFileName) const
+{
+    static const std::vector<MawBossAffix> None;
+    const auto excluded = m_excludedBossAffixes.find(lowerCopy(mapFileName));
+    return excluded != m_excludedBossAffixes.end() ? excluded->second : None;
 }
 
 bool MawMapLevels::entersUnasked(const std::string &mapFileName) const

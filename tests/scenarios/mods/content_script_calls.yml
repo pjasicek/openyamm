@@ -1,0 +1,50 @@
+# What a content mod's scripts and tables may do since Lua API 1.2 (docs/modding/LUA.md, HOUSES_AND_NPCS.md, TABLES.md),
+# with fixtures/content_monster: a script that uses an earlier script's name at its top level,
+# evt.GetMapActorPosition in a topic's predicate, evt.LearnSpell, the reputation of the place, a shop whose price
+# multiplier is 1.5 and an item with a description of nearly 700 characters.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_script_calls.yml --scenario-no-color
+id: mods.content_script_calls
+title: "Content mods: scripts that share names, a topic that sees an actor, a taught spell and a shop at 1.5"
+world: mm7
+mode: faithful
+tags: [mods, events]
+mods:
+  fixture: fixtures/content_monster
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+      party:
+        gold: 5000
+        members:
+          - {name: Amber, class: Sorcerer, level: 30, might: 10, endurance: 100, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_pit 1.0.0: on, content mod"}
+  - load_map: {map: fc_pit.blv}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {member_state: {member_index: 0, unknown_spells: [2]}}
+
+  # The predicate sees the wisp of the pit.
+  - lua_event: {source: "evt.SpeakNPC(7191)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "Learn beside the wisp"}}
+  - select_topic: {match_label: "Learn beside the wisp"}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:learned", value: 1}}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:again", value: 0}}
+  - assert: {state_dump_named_global_var: {name: "mod:fc_pit:liked", value: 1}}
+  - assert: {member_state: {member_index: 0, knows_spells: [2]}}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - save_game: {name: taught}
+  - load_game: {name: taught}
+  - assert: {member_state: {member_index: 0, knows_spells: [2]}}
+
+  # The stall's stock at its price.
+  - lua_event: {source: "evt.EnterHouse(2191)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Buy Standard"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: coop shop, expect_contains: "stock of The Ember Stall: 12 things, the party has 5000 gold"}
+  - play_lua: {source: "local item, price = shop_slot(0) assert(item ~= 0 and price > 0) log('slot 0: item ' .. item .. ' for ' .. price)"}
+  - console: {line: "item give 14302"}
+  - assert: {inventory_any_member: [{item_id: 14302, count: 1}]}

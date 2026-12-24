@@ -206,6 +206,13 @@ std::string modLuaApiDeclaration(const ModLuaApiEntry &entry, const ModLuaApiSig
 // and description, after the library and features (`oymap event-functions --mod`, `oymap script-reference`).
 std::string modLuaApiReference();
 
+// Whether mod.on runs this observer's handler as a gameplay observer, which may do little more than count and report.
+bool modLuaGameplayObserver(std::string_view observer);
+// Whether a gameplay observer may call the function (docs/modding/COMBAT.md "Other observers and queries").
+bool modLuaGameplayObserverMayCall(const ModLuaApiEntry &entry);
+// Whether a predicate (RegisterCanShowTopic, mod.modify) may call the function: it only reads.
+bool modLuaPredicateMayCall(const ModLuaApiEntry &entry);
+
 // The most a mod's handler (or a script's top level) may allocate beyond what the state held when it began.
 inline constexpr size_t ModLuaAllocationCap = size_t(32) * 1024 * 1024;
 // The most messages, sounds, spells, spawns and items one handler call queues.

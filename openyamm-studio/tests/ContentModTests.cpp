@@ -707,6 +707,81 @@ TEST_CASE("content mods: mod check names what a script asks of mod.yml that is n
     std::filesystem::remove_all(root);
 }
 
+TEST_CASE("content mods: mod check names the calls a gameplay observer or a predicate may not make")
+{
+    const std::filesystem::path root = modScratch("observer_calls");
+    const std::filesystem::path mod = root / "mods" / "watcher";
+    writeModFile(mod / "mod.yml", "format: 2\nid: watcher\nname: Watcher\nversion: \"1.0.0\"\napi: \"1.2\"\n"
+        "save_schema: 1\nworlds: [mm7]\nidRanges:\n  npc_topics: {begin: 61001, end: 61009}\n"
+        "scripts: [events/watch.lua]\n");
+    writeModFile(mod / "events" / "watch.lua",
+        "local function onCast(e)\n"                                                       // 1
+        "    for i = 1, 2 do if e.member == i then evt.GiveItem(1, 0, 5) end end\n"        // 2
+        "end\n"                                                                            // 3
+        "mod.on(\"spell_cast\", {}, onCast)\n"                                             // 4
+        "mod.on(\"damage_applied\", {map = \"out09.odm\"}, function(hit)\n"                // 5
+        "    mod.set(\"hits\", mod.get(\"hits\", 0) + 1)\n"                                // 6
+        "    evt.SetMonGroupBit(5, MonsterBits.Hostile, true)\n"                           // 7
+        "    if math.random(2) == 1 then evt.StatusText(\"Hit!\") end\n"                   // 8
+        "end)\n"                                                                           // 9
+        "mod.on(\"monster_killed\", {}, function(e) evt.GiveItem(1, 0, 5) end)\n"          // 10
+        "RegisterCanShowTopic(61001, function() mod.set(\"asked\", 1) return true end)\n"  // 11
+        "mod.modify(\"damage\", {}, function(hit) return hit.amount + evt.RandomBetween(1, 2) end)\n"); // 12
+    ModCheckRequest request;
+    request.modFolder = mod;
+    request.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+    ModCheckReport report;
+    std::string error;
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    const std::string all = allLines(report.problems);
+    CHECK_MESSAGE(anyContains(report.problems, "events/watch.lua:2: evt.GiveItem is unavailable in a gameplay "
+        "observer (mod.on \"spell_cast\")"), all);
+    CHECK_MESSAGE(anyContains(report.problems, "events/watch.lua:7: evt.SetMonGroupBit is unavailable in a gameplay "
+        "observer (mod.on \"damage_applied\")"), all);
+    CHECK_MESSAGE(anyContains(report.problems, "events/watch.lua:8: math.random is unavailable"), all);
+    CHECK_MESSAGE(anyContains(report.problems, "events/watch.lua:11: mod.set is unavailable in the handler of "
+        "RegisterCanShowTopic, which only reads"), all);
+    CHECK_MESSAGE(anyContains(report.problems, "events/watch.lua:12: evt.RandomBetween is unavailable"), all);
+    CHECK_MESSAGE(std::ranges::count_if(report.problems,
+        [](const std::string &problem) { return problem.find(" is unavailable in ") != std::string::npos; }) == 5, all);
+
+    // Correct scripts: work kept for a later event, and names that may mean something else at the call.
+    writeModFile(mod / "events" / "watch.lua",
+        "Pending = {}\n"
+        "mod.on(\"damage_applied\", {}, function(hit)\n"
+        "    Pending[#Pending + 1] = function() evt.SetMonGroupBit(5, MonsterBits.Hostile, true) end\n"
+        "end)\n"
+        "mod.on(\"monster_killed\", {}, function(e)\n"
+        "    for _, run in ipairs(Pending) do run() end\n"
+        "    Pending = {}\n"
+        "end)\n"
+        "local function counter(key) return function(e) mod.set(key, mod.get(key, 0) + 1) end end\n"
+        "local onHit = counter(\"hits\")\n"
+        "Later = {onHit = function() evt.GiveItem(1, 0, 5) end}\n"
+        "mod.on(\"damage_applied\", {}, onHit)\n"
+        "local function handler() evt.GiveItem(1, 0, 5) end\n"
+        "local function watch(handler) mod.on(\"spell_cast\", {}, handler) end\n"
+        "watch(counter(\"casts\"))\n"
+        "local function each() evt.GiveItem(1, 0, 5) end\n"
+        "for _, each in ipairs({counter(\"a\"), counter(\"b\")}) do mod.on(\"equipment_changed\", {}, each) end\n"
+        "mod.on(\"monster_killed\", {}, function(e) handler() each() Later.onHit() end)\n");
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_MESSAGE(report.problems.empty(), allLines(report.problems));
+
+    // A price and a text that v3.29 refuses ask for the API that takes them.
+    writeModFile(mod / "events" / "watch.lua", "");
+    writeModFile(mod / "tables" / "items.yml", "- {number: 14001, picture: item001, name: Ring, value: 5, "
+        "equip_stat: Ring, description: " + std::string(201, 'a') + "}\n");
+    writeModFile(mod / "mod.yml", "format: 2\nid: watcher\nname: Watcher\nversion: \"1.0.0\"\napi: \"1.1\"\n"
+        "save_schema: 1\nworlds: [mm7]\nidRanges:\n  items: {begin: 14001, end: 14009}\n"
+        "tables:\n  - {table: items, append: tables/items.yml}\n");
+    const bool read = checkContentMod(request, report, error);
+    CHECK_MESSAGE((anyContains(report.problems, "description with this value needs content API 1.2")
+        || error.find("description with this value needs content API 1.2") != std::string::npos),
+        (read ? allLines(report.problems) : error));
+    std::filesystem::remove_all(root);
+}
+
 TEST_CASE("content mods: mod check refuses corrupt ending artwork")
 {
     const std::filesystem::path root = modScratch("ending");
