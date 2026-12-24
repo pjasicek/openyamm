@@ -10504,7 +10504,9 @@ bool GameDataLoader::loadSelectedMap(
             world != pWorlds->end() ? world->backFaceCulling : BackFaceCulling::Off);
         if (m_selectedMap->outdoorMapData)
         {
-            applyBackFaceCulling(*m_selectedMap->outdoorMapData, culling);
+            const BackFaceCulling outdoorCulling = !m_backFaceCullingOverride && world != pWorlds->end()
+                ? world->backFaceCullingOutdoor.value_or(culling) : culling;
+            applyBackFaceCulling(*m_selectedMap->outdoorMapData, outdoorCulling);
         }
         if (m_selectedMap->indoorMapData)
         {

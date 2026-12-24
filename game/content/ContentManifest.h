@@ -331,6 +331,9 @@ struct WorldManifest
     // original MM6-MM8 engines did; `twins` culls only the hidden side of back-to-back faces; `off` (default) draws
     // both sides (game/maps/BackFaceCulling.h, docs/BACK_FACE_CULLING.md).
     BackFaceCulling backFaceCulling = BackFaceCulling::Off;
+    // world.yml backFaceCullingOutdoor: the mode of the world's outdoor maps where it differs. MM6-MM8 use `twins`:
+    // roofs without an underside showed the sky through their eaves.
+    std::optional<BackFaceCulling> backFaceCullingOutdoor;
     // world.yml chestArtifactsOnly: true gives this world's random artifacts and relics only from level-7 chest slots
     // (no 5% roll on level-6 loot), and a level-7 slot with none left gives gold and a level-6 item instead of
     // nothing. MM9, whose black chests hold them (the user, 2026-11-06); default false.

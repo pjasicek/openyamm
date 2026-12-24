@@ -68,6 +68,25 @@ OutdoorMapData grassField(int first, int last)
 }
 }
 
+TEST_CASE("Terrain decorations stand on the drawn ground when it is given")
+{
+    // The drawn mesh is lowered under BModels and at beaches: plants there follow it, in the same places.
+    const OutdoorMapData map = flatMap();
+    const auto drawn = [](float x, float) { return x * 0.01f - 40.0f; };
+    const TerrainDecorationPlacement native = scatterTerrainDecorations(map, textures(), config());
+    const TerrainDecorationPlacement placed = scatterTerrainDecorations(map, textures(), config(), drawn);
+    REQUIRE_FALSE(placed.instances.empty());
+    REQUIRE(placed.instances.size() == native.instances.size());
+    for (size_t i = 0; i < placed.instances.size(); ++i)
+    {
+        const std::array<float, 4> &nativePosition = native.instances[i].positionYaw;
+        const std::array<float, 4> &position = placed.instances[i].positionYaw;
+        CHECK(position[0] == nativePosition[0]);
+        CHECK(position[1] == nativePosition[1]);
+        CHECK(position[2] - nativePosition[2] == doctest::Approx(drawn(position[0], position[1])));
+    }
+}
+
 TEST_CASE("Terrain decoration placement is deterministic and follows rendered triangle heights")
 {
     OutdoorMapData map = flatMap();
@@ -85,7 +104,8 @@ TEST_CASE("Terrain decoration placement is deterministic and follows rendered tr
         CHECK(p[0] <= 512.0f - 4.0f);
         CHECK(p[1] <= 0.0f);
         CHECK(p[1] >= -512.0f);
-        CHECK(p[2] == doctest::Approx(sampleOutdoorRenderedTerrainHeight(map, p[0], p[1]) - 3.0f));
+        CHECK(p[2] == doctest::Approx(sampleOutdoorRenderedTerrainHeight(map, p[0], p[1])
+            - 3.0f - 0.05f * a.instances[i].sizeWindRank[1]));
     }
 }
 
@@ -571,7 +591,13 @@ TEST_CASE("Terrain decoration variants preserve placements and batches while wei
     for (size_t i = 0; i < first.instances.size(); ++i)
     {
         const TerrainDecorationInstance &instance = first.instances[i];
-        CHECK(instance.positionYaw == original.instances[i].positionYaw);
+        // The same place and turn; a taller plant stands deeper (plantSink).
+        const TerrainDecorationInstance &plain = original.instances[i];
+        CHECK(instance.positionYaw[0] == plain.positionYaw[0]);
+        CHECK(instance.positionYaw[1] == plain.positionYaw[1]);
+        CHECK(instance.positionYaw[3] == plain.positionYaw[3]);
+        CHECK(instance.positionYaw[2] + 0.05f * instance.sizeWindRank[1]
+            == doctest::Approx(plain.positionYaw[2] + 0.05f * plain.sizeWindRank[1]));
         CHECK(instance.groundNormal == second.instances[i].groundNormal);
         const size_t layer = size_t(instance.groundNormal[3]);
         REQUIRE(layer < counts.size());
@@ -1229,7 +1255,7 @@ TEST_CASE("Terrain grass on a surface follows its density and skips steep triang
     CHECK(double(everywhere.instances.size()) < expected * 1.1);
     for (const TerrainDecorationInstance &instance : everywhere.instances)
     {
-        CHECK(instance.positionYaw[2] == doctest::Approx(97.0f));
+        CHECK(instance.positionYaw[2] == doctest::Approx(100.0f - 3.0f - 0.05f * instance.sizeWindRank[1]));
     }
     // Deterministic, and only where the density allows.
     CHECK(scatterSurface(flat, full, grass).instances.size() == everywhere.instances.size());

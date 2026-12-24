@@ -73,7 +73,7 @@ std::vector<BackFaceCullingFace> backFaceCullingFaces(const IndoorMapData &map)
 
 void applyBackFaceCulling(OutdoorMapData &map, BackFaceCulling mode)
 {
-    const std::vector<uint8_t> culled = backCulledFaces(mode, backFaceCullingFaces(map));
+    const std::vector<uint8_t> culled = backCulledFaces(mode, backFaceCullingFaces(map), OutdoorSlabThickness);
     size_t faceId = 0;
     for (OutdoorBModel &bmodel : map.bmodels)
     {

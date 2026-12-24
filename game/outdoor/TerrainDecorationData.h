@@ -294,11 +294,11 @@ std::optional<TerrainDecorationConfig> loadTerrainDecorationConfig(
 // The same from a file by its virtual path (an open-air BLV's `terrain: {grass}`, docs/INDOOR_OPEN_SKY.md).
 std::optional<TerrainDecorationConfig> loadTerrainDecorationConfigFile(
     const Engine::AssetFileSystem &assets, const std::string &path, std::string &error);
-// terrainSmoothing: the materials terrain's smoothing (0 = native triangles) and propYield where it yields to the
-// props (OutdoorTerrainMaterials::propYield), so plants stand on the drawn ground.
+// drawnHeight: the drawn ground's height at a world position (OutdoorTerrainMaterials::renderedHeight: smoothed,
+// lowered at beaches and under BModels), so plants stand on it; the native triangles when empty.
 TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
     const std::array<std::string, 256> &textures, const TerrainDecorationConfig &config,
-    float terrainSmoothing = 0.0f, const OutdoorTerrainPropYield &propYield = {});
+    const std::function<float(float x, float y)> &drawnHeight = {});
 
 // One triangle of a terrain surface that is not a heightmap (an open-air BLV's terrain faces), with the ground's
 // smooth normal there (the slope test and the tufts' lean).

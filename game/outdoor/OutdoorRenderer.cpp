@@ -3410,12 +3410,19 @@ void OutdoorRenderer::ensureTerrainDecorations(OutdoorGameView &view, const Outd
         return;
     }
 
-    // Plants stand on the drawn ground: the materials terrain's smoothed surface.
+    // Plants stand on the drawn ground: the materials terrain's mesh, lowered at beaches and under BModels.
+    std::function<float(float, float)> drawnHeight;
+    if (view.m_terrainMaterials.ready())
+    {
+        drawnHeight = [&terrain = view.m_terrainMaterials](float x, float y)
+        {
+            return terrain.renderedHeight(x, y);
+        };
+    }
     TerrainDecorationPlacement placement = Engine::runPumped(view.m_loadingPump, [&]()
     {
         return scatterTerrainDecorations(outdoorMapData, *view.m_terrainDecorationTileNames, *config,
-            view.m_terrainMaterials.ready() ? view.m_terrainMaterials.smoothing() : 0.0f,
-            view.m_terrainMaterials.propYield());
+            drawnHeight);
     });
     if (!view.m_terrainBushes.load(*view.m_pAssetFileSystem, config->bushes, placement.bushes, error))
     {

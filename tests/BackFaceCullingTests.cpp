@@ -72,6 +72,35 @@ TEST_CASE("back face culling never culls ineligible faces and culls every eligib
     CHECK(backCulledFaces(BackFaceCulling::Original, faces) == std::vector<uint8_t>{1, 0, 1});
 }
 
+TEST_CASE("back face culling takes a thin slab's sides as a pair and leaves a roof without an underside")
+{
+    const std::vector<BackFaceCullingFace> faces = {
+        // A board 5 units thick: its two sides turn away from each other.
+        wall(0.0f, 200.0f, true, 5.0f), wall(0.0f, 200.0f, false, 0.0f),
+        // A gap 5 units wide: the two sides face each other, and their backs are seen from outside.
+        wall(400.0f, 600.0f, true, 0.0f), wall(400.0f, 600.0f, false, 5.0f),
+        // A lone face with a beam behind a tenth of it.
+        wall(800.0f, 1000.0f, true, 5.0f), wall(800.0f, 820.0f, false, 0.0f),
+        // A wall 20 units thick.
+        wall(1200.0f, 1400.0f, true, 20.0f), wall(1200.0f, 1400.0f, false, 0.0f),
+    };
+    CHECK(backCulledFaces(BackFaceCulling::Twins, faces, 8.0f) == std::vector<uint8_t>{1, 1, 0, 0, 0, 1, 0, 0});
+    CHECK(backCulledFaces(BackFaceCulling::Twins, faces) == std::vector<uint8_t>(8, 0));
+}
+
+TEST_CASE("back face culling pairs a slightly tilted slab far from the map's origin")
+{
+    // A canopy 6 units thick at (20000, 20000), its underside tilted by a third of a degree: the two planes pass the
+    // origin more than 100 units apart.
+    const float tilt = 200.0f * 0.006f;
+    std::vector<BackFaceCullingFace> faces(2);
+    faces[0].points = {{20000.0f, 20000.0f, 506.0f}, {20200.0f, 20000.0f, 506.0f}, {20200.0f, 20200.0f, 506.0f},
+        {20000.0f, 20200.0f, 506.0f}};
+    faces[1].points = {{20000.0f, 20200.0f, 500.0f}, {20200.0f, 20200.0f, 500.0f + tilt},
+        {20200.0f, 20000.0f, 500.0f + tilt}, {20000.0f, 20000.0f, 500.0f}};
+    CHECK(backCulledFaces(BackFaceCulling::Twins, faces, 8.0f) == std::vector<uint8_t>{1, 1});
+}
+
 TEST_CASE("back face culling measures the area two coplanar faces share")
 {
     const BackFaceCullingFace first = wall(0.0f, 200.0f, true);

@@ -8,12 +8,15 @@ both sides they z-fight. Ruling Q16 (pins 2026-12-17): a per-world `world.yml` f
 ## world.yml
 
 ```yaml
-backFaceCulling: original   # original | twins | off (default)
+backFaceCulling: original        # original | twins | off (default)
+backFaceCullingOutdoor: twins    # the same for the world's outdoor maps, where it differs
 ```
 
-- `original`: every eligible face is drawn from its front only (MM6, MM7, MM8).
+- `original`: every eligible face is drawn from its front only (MM6, MM7 and MM8 BLVs).
 - `twins`: only faces with a coplanar, opposite-facing, overlapping twin are culled: the hidden side of a back-to-back
-  pair. The fallback for a world whose content needs single faces seen from behind.
+  pair. Outdoors also the two sides of a slab up to 8 units thick, where the faces behind cover at least half of a
+  face (`OutdoorSlabThickness`, `SlabMinCover`): from afar they would fight as coplanar ones do. MM6, MM7 and MM8
+  outdoor maps.
 - `off` (default): both sides, as before (MM9, Xeen, Hesper and studio worlds).
 
 Code never branches on a world id: `GameDataLoader` reads the map's world's mode and sets each face's `backCulled`
@@ -77,3 +80,16 @@ All 203 MM6-MM8 maps (42 outdoor, 161 BLV), `output/back_face_culling_survey/`:
 
 Decision: `backFaceCulling: original` for MM6, MM7 and MM8. Evidence for pins 097/098 and the MM6 wagons and boats is
 in `output/pins_fb/p11_20261217/after/mm6_mm8/q16_compare/`.
+
+## Outdoor maps changed to `twins` (2026-12-23)
+
+Pin 006 of 2026-12-23: the sky showed through under the eaves and the tower cap of Ravenshore's Arcane guild (`out02`),
+a roof without an underside. The survey had missed it: a sample point counts as open only when 90 % of its rays are, and
+an eave has the wall beside it. Many original models have such roofs too. Five independent reviews were asked: four
+wanted the backs of single outdoor faces drawn again, one an underside for the guild alone.
+
+Decision: `backFaceCullingOutdoor: twins` for MM6, MM7 and MM8. Bulwarks, wagon sides and boats stay culled as pairs; a
+roof, awning or wall with nothing behind it is drawn from both sides, as before 2026-12-17. A coplanar twin takes the
+whole back even where it covers only a small part of it (boat hulls behind their bulwarks need that); a slab's other
+side must cover half. BLVs keep `original`. The survey's `twin` column knows no slabs: read it for `original` maps only.
+Culled faces: `out01` 569 of 6740, `out02` 58 of 6201, `outd2` 136 of 3067, `outc3` 44 of 3062.

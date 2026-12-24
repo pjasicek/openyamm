@@ -145,7 +145,8 @@ int exportMap(const Engine::AssetFileSystem &assetFileSystem, GameDataLoader &ga
         {
             if (world.id == normalizeWorldId(map->map.worldId))
             {
-                worldMode = world.backFaceCulling;
+                worldMode = map->outdoorMapData ? world.backFaceCullingOutdoor.value_or(world.backFaceCulling)
+                                                : world.backFaceCulling;
             }
         }
     }

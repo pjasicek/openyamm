@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <unordered_map>
 
 namespace OpenYAMM::Game
 {
@@ -118,12 +117,12 @@ PreparedFace prepare(const BackFaceCullingFace &face)
     return prepared;
 }
 
-bool boundsOverlap(const PreparedFace &first, const PreparedFace &second)
+bool boundsOverlap(const PreparedFace &first, const PreparedFace &second, float slack)
 {
     for (size_t axis = 0; axis < 3; ++axis)
     {
-        if (first.boundsMin[axis] > second.boundsMax[axis] + TwinPlaneSlack
-            || second.boundsMin[axis] > first.boundsMax[axis] + TwinPlaneSlack)
+        if (first.boundsMin[axis] > second.boundsMax[axis] + slack
+            || second.boundsMin[axis] > first.boundsMax[axis] + slack)
         {
             return false;
         }
@@ -136,6 +135,16 @@ bool cornersInPlane(const BackFaceCullingFace &face, const PreparedFace &plane)
     return std::all_of(face.points.begin(), face.points.end(), [&plane](const Point3 &point)
         {
             return std::abs(dot(plane.normal, point) - plane.distance) <= TwinPlaneSlack;
+        });
+}
+
+// Whether every corner lies behind the plane, at most depth away.
+bool cornersBehind(const BackFaceCullingFace &face, const PreparedFace &plane, float depth)
+{
+    return std::all_of(face.points.begin(), face.points.end(), [&plane, depth](const Point3 &point)
+        {
+            const double height = dot(plane.normal, point) - plane.distance;
+            return height <= TwinPlaneSlack && height >= -double(depth);
         });
 }
 }
@@ -226,7 +235,7 @@ float sharedPlanarArea(std::span<const Point3> first, std::span<const Point3> se
     return polygon.size() < 3 ? 0.0f : float(std::abs(signedArea(polygon)));
 }
 
-std::vector<uint8_t> findBackToBackTwins(std::span<const BackFaceCullingFace> faces)
+std::vector<uint8_t> findBackToBackTwins(std::span<const BackFaceCullingFace> faces, float slabThickness)
 {
     std::vector<uint8_t> twins(faces.size(), 0);
     std::vector<PreparedFace> prepared;
@@ -235,66 +244,69 @@ std::vector<uint8_t> findBackToBackTwins(std::span<const BackFaceCullingFace> fa
     {
         prepared.push_back(prepare(face));
     }
-    // Faces by their plane's distance along its normal turned to one hemisphere: a twin, facing the other way, has
-    // the same plane. Neighbouring buckets catch distances on either side of a bucket edge.
-    constexpr double BucketSize = 4.0;
-    const auto canonicalDistance = [](const PreparedFace &face)
-    {
-        const std::array<double, 3> &n = face.normal;
-        const bool flip = n[0] < 0.0 || (n[0] == 0.0 && (n[1] < 0.0 || (n[1] == 0.0 && n[2] < 0.0)));
-        return flip ? -face.distance : face.distance;
-    };
-    std::unordered_map<int64_t, std::vector<uint32_t>> buckets;
+    // Swept along x: a pair overlaps there. The planes' distances from the map's origin would not do as a key: far from
+    // it, the part of a degree a pair may differ by moves them further apart than any slab is thick.
+    std::vector<uint32_t> order;
     for (uint32_t index = 0; index < prepared.size(); ++index)
     {
         if (prepared[index].valid)
         {
-            buckets[int64_t(std::floor(canonicalDistance(prepared[index]) / BucketSize))].push_back(index);
+            order.push_back(index);
         }
     }
+    std::sort(order.begin(), order.end(), [&prepared](uint32_t first, uint32_t second)
+    {
+        return prepared[first].boundsMin[0] < prepared[second].boundsMin[0];
+    });
+    const float slack = std::max(TwinPlaneSlack, slabThickness);
     const double maxCosine = -std::cos(double(TwinMaxAngleDegrees) * 3.14159265358979323846 / 180.0);
-    for (uint32_t index = 0; index < prepared.size(); ++index)
+    std::vector<double> slabCover(faces.size(), 0.0);
+    const auto coverBack = [&](uint32_t index, uint32_t other)
     {
         const PreparedFace &face = prepared[index];
-        if (!face.valid || !faces[index].eligible)
+        const PreparedFace &candidate = prepared[other];
+        if (!faces[index].eligible || twins[index] != 0)
         {
-            continue;
+            return;
         }
-        const int64_t bucket = int64_t(std::floor(canonicalDistance(face) / BucketSize));
-        bool found = false;
-        for (int64_t neighbour = bucket - 1; neighbour <= bucket + 1 && !found; ++neighbour)
+        const bool twin = cornersInPlane(faces[other], face) && cornersInPlane(faces[index], candidate);
+        if (!twin && (slabThickness <= 0.0f || !cornersBehind(faces[other], face, slabThickness)))
         {
-            const auto candidates = buckets.find(neighbour);
-            if (candidates == buckets.end())
+            return;
+        }
+        const double shared = sharedPlanarArea(faces[index].points, faces[other].points);
+        slabCover[index] += shared;
+        const bool covered = twin && shared >= TwinMinOverlapArea
+            && shared >= TwinMinOverlapShare * std::min(face.area, candidate.area);
+        if (covered || (slabThickness > 0.0f && slabCover[index] >= SlabMinCover * face.area))
+        {
+            twins[index] = 1;
+        }
+    };
+    for (size_t first = 0; first < order.size(); ++first)
+    {
+        const PreparedFace &face = prepared[order[first]];
+        for (size_t second = first + 1; second < order.size(); ++second)
+        {
+            const PreparedFace &candidate = prepared[order[second]];
+            if (candidate.boundsMin[0] > face.boundsMax[0] + slack)
             {
-                continue;
+                break;
             }
-            for (uint32_t other : candidates->second)
+            if (face.normal[0] * candidate.normal[0] + face.normal[1] * candidate.normal[1]
+                        + face.normal[2] * candidate.normal[2] <= maxCosine
+                && boundsOverlap(face, candidate, slack))
             {
-                const PreparedFace &candidate = prepared[other];
-                if (other == index
-                    || face.normal[0] * candidate.normal[0] + face.normal[1] * candidate.normal[1]
-                            + face.normal[2] * candidate.normal[2] > maxCosine
-                    || !boundsOverlap(face, candidate) || !cornersInPlane(faces[other], face)
-                    || !cornersInPlane(faces[index], candidate))
-                {
-                    continue;
-                }
-                const double shared = sharedPlanarArea(faces[index].points, faces[other].points);
-                if (shared >= TwinMinOverlapArea
-                    && shared >= TwinMinOverlapShare * std::min(face.area, candidate.area))
-                {
-                    found = true;
-                    break;
-                }
+                coverBack(order[first], order[second]);
+                coverBack(order[second], order[first]);
             }
         }
-        twins[index] = found ? 1 : 0;
     }
     return twins;
 }
 
-std::vector<uint8_t> backCulledFaces(BackFaceCulling mode, std::span<const BackFaceCullingFace> faces)
+std::vector<uint8_t> backCulledFaces(
+    BackFaceCulling mode, std::span<const BackFaceCullingFace> faces, float slabThickness)
 {
     std::vector<uint8_t> culled(faces.size(), 0);
     if (mode == BackFaceCulling::Off)
@@ -303,7 +315,7 @@ std::vector<uint8_t> backCulledFaces(BackFaceCulling mode, std::span<const BackF
     }
     if (mode == BackFaceCulling::Twins)
     {
-        culled = findBackToBackTwins(faces);
+        culled = findBackToBackTwins(faces, slabThickness);
     }
     for (size_t index = 0; index < faces.size(); ++index)
     {

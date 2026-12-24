@@ -1,0 +1,49 @@
+# Player pins 002 and 015 of 2026-12-23 ("invisible wall"): the party walks through both places with the forward key.
+# MM6 outd3.odm: the castle steps, 32 high, met head-on at the riser; the party stopped its radius short (y 16226.99).
+# MM9 isleofashes.blv: the party stopped in the middle of the open slope, about x 7453 to 7457. Every walk but the one at
+# x 17306 stops short on the 2026-12-22 game, before 75fd701a3c.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/party_walks_on_where_players_stuck.yml
+id: party_walks_on_where_players_stuck
+title: "The party walks on over the outd3 castle steps and the isleofashes slope (pins 002, 015)"
+world: mm6
+mode: faithful
+tags: [mm6, mm9, movement, regression]
+steps:
+  - new_game_flow: {start_map: outd3.odm}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 90000}
+  # Pin 002, running: from 300 before the pin, the same 150 to either side, and from the pin itself.
+  - set_pose: {map: outd3.odm, x: 17156, y: 15927, z: 2084, yaw_degrees: 90.00}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 2.0}
+  - assert: {party_position: {x: 17156, y: 16994, radius: 40, z_min: 2235, z_max: 2247}}
+  - set_pose: {map: outd3.odm, x: 17006, y: 15927, z: 2084, yaw_degrees: 90.00}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 2.0}
+  - assert: {party_position: {x: 17006, y: 16994, radius: 40, z_min: 2235, z_max: 2247}}
+  - set_pose: {map: outd3.odm, x: 17306, y: 15927, z: 2084, yaw_degrees: 90.00}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 2.0}
+  - assert: {party_position: {x: 17306, y: 16994, radius: 40, z_min: 2235, z_max: 2247}}
+  - set_pose: {map: outd3.odm, x: 17155.775, y: 16226.99, z: 2081, yaw_degrees: 90.13}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 1.6}
+  - assert: {party_position: {x: 17155, y: 16994, radius: 40, z_min: 2235, z_max: 2247}}
+  # Walking.
+  - set_pose: {map: outd3.odm, x: 17156, y: 15927, z: 2084, yaw_degrees: 90.00}
+  - press_action: {action: always_run_toggle}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 3.6}
+  - assert: {party_position: {x: 17156, y: 16994, radius: 40, z_min: 2235, z_max: 2247}}
+  - press_action: {action: always_run_toggle}
+  # Pin 015: from the pin along its view, and from 300 before it; both end on the bank above the sea.
+  - load_map: {map: isleofashes.blv}
+  - clear_hostiles: {radius: 90000}
+  - set_pose: {map: isleofashes.blv, x: 7278.3, y: -11049.5, z: 179.3, yaw_degrees: 67.95}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 1.3}
+  - assert: {party_position: {x: 7650, y: -10130, radius: 120, z_min: 160, z_max: 195}}
+  - set_pose: {map: isleofashes.blv, x: 7165, y: -11327, z: 182, yaw_degrees: 67.95}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 1.7}
+  - assert: {party_position: {x: 7650, y: -10130, radius: 120, z_min: 160, z_max: 195}}

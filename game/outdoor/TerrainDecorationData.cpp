@@ -696,6 +696,13 @@ struct PlantGround
     std::function<const TerrainDecorationRule *(float x, float y)> undergrowthRule;
 };
 
+// How deep a plant's card stands in the ground: the stems of the atlas pictures end up to 5 % of the picture above its
+// lower edge, which a tall plant would show as a gap.
+float plantSink(float instanceHeight)
+{
+    return 3.0f + 0.05f * instanceHeight;
+}
+
 // Ferns and uncut grass in a ring around each matching decoration (a tree trunk), on the grass that grows there.
 void placeUndergrowth(const TerrainDecorationConfig &config,
     const std::vector<TerrainDecorationSurfaceEntity> &entities, const PlantGround &ground,
@@ -743,9 +750,10 @@ void placeUndergrowth(const TerrainDecorationConfig &config,
             }
             const TerrainDecorationVariant &variant = undergrowth.variants[chooseVariant(undergrowth.variants, choice)];
             const float moisture = ground.moisture(px, py);
-            placed.push_back({{px, py, z - 3.0f, yaw},
-                {pRule->width * scale * variant.widthScale,
-                 pRule->height * scale * variant.heightScale * (1.0f - moisture * config.meadow.height),
+            const float instanceHeight =
+                pRule->height * scale * variant.heightScale * (1.0f - moisture * config.meadow.height);
+            placed.push_back({{px, py, z - plantSink(instanceHeight), yaw},
+                {pRule->width * scale * variant.widthScale, instanceHeight,
                  pRule->windStrength, rank},
                 tinted(pRule->tint, shade,
                     outdoorMeadowTint(moisture, config.meadow.dryTint, config.meadow.lushTint)), 1.0f,
@@ -851,8 +859,8 @@ void placeBushes(const TerrainDecorationConfig &config, const std::vector<Terrai
 }
 
 TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
-    const std::array<std::string, 256> &textures, const TerrainDecorationConfig &config, float terrainSmoothing,
-    const OutdoorTerrainPropYield &propYield)
+    const std::array<std::string, 256> &textures, const TerrainDecorationConfig &config,
+    const std::function<float(float x, float y)> &drawnHeight)
 {
     TerrainDecorationPlacement result;
     result.mapMinimum = -map.terrainHalfExtent();
@@ -996,8 +1004,7 @@ TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
     };
     plantGround.height = [&](float px, float py)
     {
-        return terrainSmoothing > 0.0f ? outdoorDrawnTerrainHeight(map, propYield, outdoorWorldToGridXFloat(map, px),
-            outdoorWorldToGridYFloat(map, py), terrainSmoothing) : sampleOutdoorRenderedTerrainHeight(map, px, py);
+        return drawnHeight ? drawnHeight(px, py) : sampleOutdoorRenderedTerrainHeight(map, px, py);
     };
     plantGround.normal = [&](float px, float py)
     {
@@ -1085,9 +1092,7 @@ TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
                         const float v = randomUnit(state);
                         const float px = outdoorGridCornerWorldX(map, x) + u * 512.0f;
                         const float py = outdoorGridCornerWorldY(map, y) - v * 512.0f;
-                        const float z = terrainSmoothing > 0.0f
-                            ? outdoorDrawnTerrainHeight(map, propYield, float(x) + u, float(y) + v, terrainSmoothing)
-                            : sampleOutdoorRenderedTerrainHeight(map, px, py);
+                        const float z = plantGround.height(px, py);
                         const float scale = 0.7f + 0.6f * randomUnit(state);
                         const float yaw = randomUnit(state) * 6.2831853f;
                         const float shade = 0.9f + 0.15f * randomUnit(state);
@@ -1182,7 +1187,7 @@ TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
                             config.meadow.lushTint, flower ? 0.4f : 1.0f);
                         // The thinning order, from its own stream so placements are unchanged.
                         uint32_t rankState = hash(state ^ 0xc2b2ae35u);
-                        placed.push_back({{px, py, z - 3.0f, yaw},
+                        placed.push_back({{px, py, z - plantSink(instanceHeight), yaw},
                             {rule.width * scale * variant.widthScale, instanceHeight, rule.windStrength,
                              randomUnit(rankState)},
                             tinted(tint, shade, meadowTint), pChoices == &variants ? config.lod.maxScale : 1.0f,
@@ -1716,9 +1721,9 @@ TerrainDecorationPlacement scatterTerrainDecorationsOnSurface(const TerrainDecor
             const std::array<float, 3> meadowTint = outdoorMeadowTint(moisture, config.meadow.dryTint,
                 config.meadow.lushTint, flower ? 0.4f : 1.0f);
             uint32_t rankState = hash(state ^ 0xc2b2ae35u);
-            placed.push_back({{px, py, pz - 3.0f, yaw},
-                {rule.width * scale * variant.widthScale,
-                 rule.height * scale * heightScale * (1.0f - moisture * config.meadow.height), rule.windStrength,
+            const float instanceHeight = rule.height * scale * heightScale * (1.0f - moisture * config.meadow.height);
+            placed.push_back({{px, py, pz - plantSink(instanceHeight), yaw},
+                {rule.width * scale * variant.widthScale, instanceHeight, rule.windStrength,
                  randomUnit(rankState)},
                 tinted(tint, shade, meadowTint), pChoices == &variants ? config.lod.maxScale : 1.0f,
                 {normal[0], normal[1], normal[2], float(layer)}});

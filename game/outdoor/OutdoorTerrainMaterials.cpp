@@ -291,7 +291,6 @@ bool OutdoorTerrainMaterials::initialize(const Engine::AssetFileSystem &assets, 
     const std::array<uint16_t, 4> noFoliage = {};
     m_noFoliage = bgfx::createTexture2D(1, 1, false, 1, bgfx::TextureFormat::RGBA16F,
         BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP, bgfx::copy(noFoliage.data(), sizeof(noFoliage)));
-    m_smoothing = config.smoothing;
     // z: waterline distance past which the seabed is plain (detail depth on the seabed slope), w: its layer.
     m_shoreValues = {config.shore ? config.shore->range : 1.0f, seabed() ? 1.0f : 0.0f,
         config.shore ? config.shore->detailDepth / config.shore->seabedSlope : 0.0f,
@@ -350,7 +349,6 @@ void OutdoorTerrainMaterials::shutdown(bool destroyResources)
     release(m_depthProgram);
     m_stats = {};
     m_mapCells = OutdoorMapData::TerrainWidth;
-    m_smoothing = 0.0f;
     m_propYield = {};
     m_renderedHeights.clear();
     m_renderedHeights.shrink_to_fit();

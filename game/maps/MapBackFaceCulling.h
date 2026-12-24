@@ -15,6 +15,9 @@ struct OutdoorMapData;
 std::vector<BackFaceCullingFace> backFaceCullingFaces(const OutdoorMapData &map);
 std::vector<BackFaceCullingFace> backFaceCullingFaces(const IndoorMapData &map);
 
+// Boards, wagon sides and bulwarks of outdoor BModels up to this thick count as one back-to-back pair in `twins`.
+constexpr float OutdoorSlabThickness = 8.0f;
+
 // Sets every face's backCulled for the world's mode, once when the map loads.
 void applyBackFaceCulling(OutdoorMapData &map, BackFaceCulling mode);
 void applyBackFaceCulling(IndoorMapData &map, BackFaceCulling mode);

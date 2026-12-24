@@ -134,7 +134,7 @@ void capRenderedTerrainUnderBModels(const OutdoorMapData &map, std::vector<float
 // Decorations stand on the native triangles, so the drawn land yields to them (Xeen D-253, every world): under the
 // footprint of each decoration standing on the terrain the smoothing falls to nothing, so every rendered triangle
 // touching the footprint has native corners, and it comes back to full over one rendered mesh step. Built once when
-// the terrain mesh is; the mesh and the grass both read it (outdoorDrawnTerrainHeight).
+// the terrain mesh is (outdoorDrawnTerrainHeight); plants read the finished mesh (renderedHeight).
 struct OutdoorTerrainPropFootprint
 {
     float x = 0.0f;

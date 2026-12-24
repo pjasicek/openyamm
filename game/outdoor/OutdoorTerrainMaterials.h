@@ -100,17 +100,8 @@ public:
     {
         return m_stats;
     }
-    float smoothing() const
-    {
-        return m_smoothing;
-    }
-    // Where the smoothing yields to the props (D-253); the grass reads it to stand on the same drawn land.
-    const OutdoorTerrainPropYield &propYield() const
-    {
-        return m_propYield;
-    }
     // The drawn terrain's height at a world position (the smoothed surface with its beach and seabed), interpolated
-    // between mesh vertices; for things resting on the visible ground.
+    // between mesh vertices; for things resting on the visible ground (plants, corpses).
     float renderedHeight(float x, float y) const;
     bool seabed() const
     {
@@ -193,7 +184,6 @@ private:
     uint64_t m_coveredRevision = std::numeric_limits<uint64_t>::max();
     Stats m_stats;
     int m_mapCells = OutdoorMapData::TerrainWidth;
-    float m_smoothing = 0.0f;
     OutdoorTerrainPropYield m_propYield;
     // The mesh vertices' heights, side x side rows from the map's north-west corner, spacing apart.
     std::vector<float> m_renderedHeights;
