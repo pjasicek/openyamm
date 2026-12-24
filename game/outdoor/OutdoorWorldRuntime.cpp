@@ -2992,9 +2992,11 @@ OutdoorWorldRuntime::MapActorState buildMapActorState(
 
     const MonsterTable::MonsterStatsEntry *pStats = monsterTable.findStatsById(state.monsterId);
     const MonsterEntry *pMonsterEntry = resolveMonsterEntry(monsterTable, state.monsterId, pStats);
+    GameplayBolsterRuntimeContext actorContext = bolsterContext;
+    actorContext.uniqueNameId = actor.uniqueNameIndex;
     const GameplayMonsterBolsterResult bolster =
         pStats != nullptr
-            ? gameRulesFor(bolsterContext.pParty).monsters.resolveMonster(bolsterContext, *pStats, pMonsterEntry)
+            ? gameRulesFor(actorContext.pParty).monsters.resolveMonster(actorContext, *pStats, pMonsterEntry)
             : GameplayMonsterBolsterResult {};
     const int baseMaxHp = pStats != nullptr ? pStats->hitPoints : std::max(0, static_cast<int>(actor.hp));
     state.displayName = resolveMapDeltaActorName(monsterTable, actor, npcNames);
@@ -4055,8 +4057,10 @@ OutdoorWorldRuntime::MapActorState buildSpawnedMapActorState(
     state.ally = 0;
     state.hostilityType = static_cast<uint8_t>(stats.hostility);
     const MonsterEntry *pMonsterEntry = resolveMonsterEntry(monsterTable, state.monsterId, &stats);
+    GameplayBolsterRuntimeContext actorContext = bolsterContext;
+    actorContext.uniqueNameId = int32_t(uniqueNameId);
     const GameplayMonsterBolsterResult bolster =
-        gameRulesFor(bolsterContext.pParty).monsters.resolveMonster(bolsterContext, stats, pMonsterEntry);
+        gameRulesFor(actorContext.pParty).monsters.resolveMonster(actorContext, stats, pMonsterEntry);
     state.maxHp = bolster.maxHp;
     state.currentHp = bolster.maxHp;
     state.bolsterRewardMultiplier = bolster.rewardMultiplier;
@@ -19993,6 +19997,7 @@ std::optional<GameplayCombatActorInfo> OutdoorWorldRuntime::combatActorInfoById(
                         .bolsterMonstersEnabled = m_bolsterMonstersEnabled,
                         .playerCount = healthPlayerCountFor(actor),
                         .pExistingFacts = &actor.rulesetFacts,
+                        .uniqueNameId = int32_t(actor.uniqueNameId),
                     },
                     *pStats,
                     pMonsterEntry);
@@ -21256,7 +21261,10 @@ void OutdoorWorldRuntime::refreshRulesetMonsters(uint32_t onlyGroup)
 {
     for (MapActorState &actor : m_mapActors)
     {
-        if (!actor.isDead && (onlyGroup ? actor.group == onlyGroup : !actor.rulesetFacts.empty()))
+        const bool sizedByRules = !actor.rulesetFacts.empty()
+            || (m_pMonsterTable != nullptr && m_pMonsterTable->placedNumbers(int32_t(actor.uniqueNameId)) != nullptr);
+
+        if (!actor.isDead && (onlyGroup ? actor.group == onlyGroup : sizedByRules))
         {
             refreshRulesetMonster(actor);
         }
@@ -21837,6 +21845,7 @@ void OutdoorWorldRuntime::refreshRulesetMonster(MapActorState &actor)
     GameplayBolsterRuntimeContext context = monsterRulesContext();
     context.playerCount = healthPlayerCountFor(actor);
     context.pExistingFacts = &actor.rulesetFacts;
+    context.uniqueNameId = int32_t(actor.uniqueNameId);
     const MonsterRules &rules = gameRulesFor(m_pParty).monsters;
     GameplayMonsterBolsterResult bolster = rules.resolveMonster(
         context, *pStats, resolveMonsterEntry(*m_pMonsterTable, actor.monsterId, pStats));

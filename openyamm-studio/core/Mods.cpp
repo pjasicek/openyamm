@@ -36,6 +36,9 @@
 #include "game/events/ScriptedEventProgram.h"
 #include "game/indoor/IndoorMapData.h"
 #include "game/maps/ActorModelBindingCheck.h"
+#include "game/maps/IndoorSceneYml.h"
+#include "game/maps/OutdoorSceneYml.h"
+#include "game/maps/UndefinedMapItems.h"
 #include "game/outdoor/OutdoorDecorationMeshCollision.h"
 #include "game/outdoor/OutdoorMapData.h"
 
@@ -6506,6 +6509,91 @@ void checkModScriptPrograms(const std::filesystem::path &assetRoot, const std::v
 }
 }
 
+// Every item number the game has with the mod on: its composed items table and the worlds' own.
+std::set<uint32_t> definedItems(const std::filesystem::path &assetRoot, const ComposedTables &composed)
+{
+    std::set<uint32_t> defined;
+    const auto add = [&defined](const Game::ContentModRow &row)
+    {
+        const std::string cell = cellOf(row, 0);
+        uint32_t number = 0;
+        const auto [pEnd, result] = std::from_chars(cell.data(), cell.data() + cell.size(), number);
+
+        if (result == std::errc() && pEnd == cell.data() + cell.size() && number != 0)
+        {
+            defined.insert(number);
+        }
+    };
+
+    for (const Game::ContentModRow &row : engineTableRows(assetRoot, composed, "engine/data_tables/items.txt"))
+    {
+        add(row);
+    }
+
+    std::error_code error;
+
+    for (std::filesystem::directory_iterator entry(assetRoot / "worlds", error), end; !error && entry != end;
+         entry.increment(error))
+    {
+        std::string text;
+
+        if (const std::optional<Engine::TextTable> table = readText(entry->path() / "data_tables" / "items.txt", text)
+                ? Engine::TextTable::parseTabSeparated(text) : std::nullopt)
+        {
+            for (size_t index = 0; index < table->getRowCount(); ++index)
+            {
+                add(table->getRow(index));
+            }
+        }
+    }
+
+    return defined;
+}
+
+// The items a mod's new map names in its scene file, as the game reads it: one that no items table defines is left out
+// when the map loads, so the player never finds it.
+void checkNewMapItems(const std::filesystem::path &folder, const Game::ContentModMapEntry &map,
+    const Game::ItemDefinedCheck &isDefined, ModCheckReport &report)
+{
+    const std::filesystem::path mapFile(lowerCopy(map.file));
+    const std::string sceneFile = Game::contentModMapFilePath(mapFile.stem().string() + ".scene.yml");
+    std::string text;
+
+    if (!readText(folder / sceneFile, text))
+    {
+        return;
+    }
+
+    std::string error;
+    std::vector<Game::UndefinedMapItem> undefined;
+    const auto collect = [&](const auto &scene)
+    {
+        if (!scene)
+        {
+            report.problems.push_back(sceneFile + ": " + error);
+            return;
+        }
+
+        undefined = Game::undefinedAuthoredMapItems(scene->initialState.actors, scene->initialState.spriteObjects,
+            scene->initialState.chests, scene->itemSources, isDefined);
+    };
+
+    if (mapFile.extension() == ".odm")
+    {
+        collect(Game::OutdoorSceneYmlLoader().loadFromText(text, error));
+    }
+    else
+    {
+        collect(Game::IndoorSceneYmlLoader().loadFromText(text, error));
+    }
+
+    for (const Game::UndefinedMapItem &item : undefined)
+    {
+        report.problems.push_back(sceneFile + ": " + item.holder + " item " + std::to_string(item.itemId)
+            + ", which neither the game nor the mod has (items.txt)");
+    }
+}
+
 bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std::string &errorMessage)
 {
     report = ModCheckReport();
@@ -7228,9 +7316,17 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
             [&scene](const std::string &file) { return lowerCopy(file) == scene; });
     };
 
+    const std::set<uint32_t> items = definedItems(request.assetRoot, composed);
+    const Game::ItemDefinedCheck itemDefined = [&items](uint32_t itemId) { return items.contains(itemId); };
+
     for (const Game::ContentModMapEntry &map : mod.maps)
     {
         ModCheckMap checked{map.world, map.file, map.kind == Game::ContentModMapKindNew ? "new" : "overlay", 0};
+
+        if (map.kind == Game::ContentModMapKindNew)
+        {
+            checkNewMapItems(folder, map, itemDefined, report);
+        }
 
         if (map.kind == Game::ContentModMapKindNew && !hasSceneFile(map))
         {
@@ -7297,6 +7393,16 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
                     if (meshCollision != meshCollisionPolygons.end())
                     {
                         collisionPolygons += meshCollision->second;
+                    }
+
+                    for (const uint32_t itemId : addition.items)
+                    {
+                        if (!itemDefined(itemId))
+                        {
+                            report.problems.push_back(map.operationsPath + ":" + std::to_string(addition.line) + ": "
+                                + addition.id + " names item " + std::to_string(itemId) + ", which neither the game "
+                                "nor the mod has (items.txt)");
+                        }
                     }
 
                     if (addition.travel && !isMap(addition.travel->map))

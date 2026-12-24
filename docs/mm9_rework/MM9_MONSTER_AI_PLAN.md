@@ -263,8 +263,9 @@ rules.
   0 is no limit). In turn-based combat, where the loops do not run, a Lobber's granted action is a pod while CanLob,
   its wait (run by the world time of completed turns) and the total allow. A pod's launcher and a Lobber's launch count
   are saved (save version 232). The profile's `pod_alive` lowers the five: 3 for the Lobber (OY-586: new parties meet it
-  in Beethoven; fewer pods, but a level 5 party falls as soon as with five, to the Lobber's own 2D7+10 shots), MM9's
-  five for the Ice Lobber.
+  in Beethoven), MM9's five for the Ice Lobber. Its own 2D7+10 shots killed those parties, not the pods, so its
+  `full_shot_level` 10 (user, 2026-12-22) makes them deal a party below that average level only level / 10 of their
+  damage, at least half (`mm9ShotDamage`; Standard rules, MAW sizes monster hits itself).
 - BaseSwim's land rule runs before BaseCrawl's 30 s hold and asks only whether the target is in water: a dry swimmer
   (Bathhouse's three spores stand in rooms) runs from any dry target it notices.
 - A swimmer in water targets only what is in water (`AISwimFly` CanTarget `0x1001c950`); a target it already holds is

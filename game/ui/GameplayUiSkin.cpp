@@ -444,6 +444,16 @@ void renderButton(GameplayScreenRuntime &context, const std::string &id, int wid
         UiLayoutManager::LayoutElement label = source;
         label.textColorAbgr = !enabled ? 0xff7e8b96u : hover ? 0xffd4efffu : selected ? Gold : source.textColorAbgr;
         labelRect.y += pressed ? rect->scale : 0.0f;
+        // A label that would lose its last letters ("Schließen") shrinks to its place; one that fits stays as it is.
+        const float room = labelRect.width / labelRect.scale - 2 * std::abs(label.textPadX * label.textScale);
+        const float measured = context.measureHudTextWidth(label.fontName, label.labelText);
+
+        if (measured * label.textScale > room)
+        {
+            label.textScale =
+                GameplayHudCommon::fittedTextScale(measured, label.textScale, room - 1, labelRect.scale, 0.5f);
+        }
+
         context.renderLayoutLabel(label, labelRect, label.labelText, false);
     };
     if (pLabel != nullptr || !pLayout->labelText.empty())

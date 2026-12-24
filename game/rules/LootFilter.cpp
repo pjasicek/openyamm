@@ -254,7 +254,8 @@ LootFilterVerdict evaluateLootFilter(const RulesetLootFilter &filter, const Loot
 
 bool isSellTrash(const LootFilterFacts &facts, int partyLevel)
 {
-    if (facts.alwaysKept)
+    // A skill bonus can be worth keeping at any level (OY-1192).
+    if (facts.alwaysKept || facts.skillBonus)
     {
         return false;
     }

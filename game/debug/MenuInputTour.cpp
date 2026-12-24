@@ -310,7 +310,8 @@ void MenuInputTour::update(const std::string &path, uint64_t nowNanoseconds, Gam
             }
             const bool down = step.kind != "key_up";
             input.keyboardHeld[code] = down;
-            input.keyboardPressCounts[code] = down ? 1 : 0;
+            // In the game the SDL event pushed below counts the press in the next frame: once, as a real key's.
+            input.keyboardPressCounts[code] = down && pScreen != nullptr ? 1 : 0;
             if (down)
             {
                 holdActionsBoundToKey(input, bindings, code, true);

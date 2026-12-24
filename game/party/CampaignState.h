@@ -102,6 +102,11 @@ public:
         std::vector<HouseStockState> houseStockStates;
         std::unordered_map<uint32_t, int32_t> continentReputations;
         std::unordered_set<uint32_t> questBits;
+        // The quest bits that were set once and are clear now, with the topic event that cleared each (0 for anything
+        // else): what the journal tells a finished quest by (docs/QUEST_JOURNAL.md).
+        std::unordered_map<uint32_t, uint32_t> clearedQuestBits;
+        // A save from before the cleared bits were kept: a quest without a record may be finished all the same.
+        bool questHistoryUntracked = false;
         std::unordered_set<uint32_t> autonotes;
         // History entry id -> game minute it was recorded, per history continent.
         std::unordered_map<uint32_t, std::unordered_map<uint32_t, int32_t>> historyEventTimesByContinent;
@@ -127,8 +132,18 @@ public:
     // taverns already won stay, as they did when the party kept them.
     void resetForNewParty();
 
+    // In clearedQuestBits: cleared before the events were remembered.
+    static constexpr uint32_t UnknownEvent = UINT32_MAX;
+
     bool hasQuestBit(uint32_t questBitId) const;
     void setQuestBit(uint32_t questBitId, bool value);
+    // Whether the bit is set or was once.
+    bool everHadQuestBit(uint32_t questBitId) const;
+    const std::unordered_map<uint32_t, uint32_t> &clearedQuestBits() const;
+    bool questHistoryUntracked() const;
+    // The topic event running now, 0 for none; the quest bits cleared meanwhile are recorded with it. Returns the one
+    // before.
+    uint32_t setRunningTopicEvent(uint32_t eventId);
     // Counts up with every quest bit that changes, every NPC topic, house or availability change and every restore or
     // reset; dialogue eligibility caches (the quest markers) read it through Party::dialogueEligibilityRevision.
     uint64_t questRevision() const;
@@ -224,6 +239,9 @@ private:
     bool m_worldCompletionsUntracked = false;
     std::unordered_map<uint32_t, int32_t> m_continentReputations;
     std::unordered_set<uint32_t> m_questBits;
+    std::unordered_map<uint32_t, uint32_t> m_clearedQuestBits;
+    bool m_questHistoryUntracked = false;
+    uint32_t m_runningTopicEvent = 0;
     uint64_t m_questRevision = 0;
     std::unordered_set<uint32_t> m_autonotes;
     std::unordered_map<uint32_t, std::unordered_map<uint32_t, int32_t>> m_historyEventTimesByContinent;

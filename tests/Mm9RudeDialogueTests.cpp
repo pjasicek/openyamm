@@ -6,7 +6,7 @@
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayDialogController.h"
 #include "game/gameplay/HouseServiceRuntime.h"
-#include "game/gameplay/JournalQuestRuntime.h"
+#include "tests/JournalQuestTexts.h"
 #include "game/items/ItemGenerator.h"
 #include "game/items/ItemRuntime.h"
 #include "game/maps/IndoorSceneYml.h"

@@ -24,6 +24,8 @@ using MasteryRow = std::array<double, 5>;
 constexpr MasteryRow WeaponAttack = {0, 1, 2, 3, 4};
 constexpr MasteryRow SpearAttack = {0, 2, 4, 6, 8};
 constexpr MasteryRow UnarmedAttack = {0, 2, 2, 3, 3};
+// Damage per point of Unarmed, bare-handed or beside a Grandmaster staff (skillDamage, MAW 493eb20d).
+constexpr double UnarmedDamage = 4;
 constexpr MasteryRow StaffArmor = {0, 0, 2, 3, 4};
 constexpr MasteryRow SwordArmor = {0, 0, 0, 1, 2};
 constexpr MasteryRow SpearArmor = {0, 0, 4, 6, 8};
@@ -316,7 +318,7 @@ CharacterCombatRows mawCombatRows(
 
         if (weapon.skill == "Staff")
         {
-            armsDamage = 4 * arms.level * multiplier;
+            armsDamage = UnarmedDamage * arms.level * multiplier;
         }
 
         if (!weapon.bow)
@@ -395,8 +397,8 @@ CharacterCombatRows mawCombatRows(
     if (unarmedRows)
     {
         meleeAttackRow += row(UnarmedAttack, unarmed.mastery) * unarmed.level;
-        meleeMinimumRow += 2 * unarmed.level;
-        meleeMaximumRow += 2 * unarmed.level;
+        meleeMinimumRow += UnarmedDamage * unarmed.level;
+        meleeMaximumRow += UnarmedDamage * unarmed.level;
     }
 
     // Might multiplies physical damage, the engine adding its effect to melee damage before that; the Heroism aura
@@ -409,13 +411,13 @@ CharacterCombatRows mawCombatRows(
     const double meleeMultiplier = mightMultiplier * (1 + (heroism ? mawBuffMultiplier(51, *heroism, buffScale) : 0))
         * (1 + (hammerhands ? mawBuffMultiplier(73, *hammerhands, buffScale) : 0))
         * mawClassMeleeMultiplier(rules, character);
-    // Austerity's bare hands multiply MAW's item rows, rounded (CalcStatBonusByItems, zzzzzzMaw_Unarmed.lua:30-38),
-    // before the engine adds its Might effect and the damage multipliers apply.
+    // Austerity's bare hands multiply MAW's finished rows, rounded (CalcStatBonusByItems, zzzzzzMaw_Unarmed.lua:30-38):
+    // the damage multipliers are in them (applyDamageMultipliers), the engine's own Might effect is not.
     const double bareHanded = mawBareHandedMultiplier(rules, character);
     const auto meleeDamage = [&](double meleeRow)
     {
-        const double row = bareHanded > 1 ? mawRound(meleeRow * bareHanded) : meleeRow;
-        return (row + mightEffect) * meleeMultiplier;
+        const double damage = (meleeRow + mightEffect) * meleeMultiplier;
+        return bareHanded > 1 ? mawRound((damage - mightEffect) * bareHanded) + mightEffect : damage;
     };
     CharacterCombatRows rows;
     rows.meleeAttack = mawStatEffect(stats.accuracy) + int(meleeAttackRow);
@@ -569,17 +571,16 @@ double mawAssassinationBonus(const MawRules &rules, const Character &character, 
 
     const std::string skill = mawWeaponSkill(character, *pWeapon);
     const double multiplier = 1 + skillOf(character, skill).level * 0.04;
-    Skill arms = {skillOf(character, "Armsmaster").level, armsmasterMastery(rules, character)};
+    const int armsMastery = std::clamp(armsmasterMastery(rules, character), 0, 5);
+    double armsDamage = ArmsmasterDamage[size_t(armsMastery)] * skillOf(character, "Armsmaster").level;
 
     if (skill == "Staff")
     {
-        const Skill unarmed = skillOf(character, "Unarmed");
-        arms = skillOf(character, "Staff").mastery >= 4 ? Skill{unarmed.level / 2, unarmed.mastery} : Skill{};
+        const bool grandmaster = skillOf(character, "Staff").mastery >= 4;
+        armsDamage = grandmaster ? UnarmedDamage * skillOf(character, "Unarmed").level / 2 : 0;
     }
 
-    const double bonus = (ArmsmasterDamage[size_t(std::clamp(arms.mastery, 0, 5))] * arms.level
-                             + mawClassMeleeFlatDamage(rules, character))
-        * multiplier;
+    const double bonus = (armsDamage + mawClassMeleeFlatDamage(rules, character)) * multiplier;
     const std::optional<double> heroism = rules.auraSkill(51, &character);
     return bonus * (1 + (heroism ? mawBuffMultiplier(51, *heroism, rules.buffScale()) : 0));
 }

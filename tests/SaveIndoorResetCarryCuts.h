@@ -96,6 +96,31 @@ inline std::vector<size_t> offsets(const OpenYAMM::Game::GameSaveData &save)
 // kind and Greater Summoning, and every actor's Bulwark taunt.
 inline constexpr uint32_t SummoningSpellMarker = 0x5a5a5a5au;
 
+// Version 240 added the party's quest history: its cleared quest bits and its quest marks, two lists that are empty in a
+// test's save, with the untracked flag between them, which finds them.
+inline std::vector<size_t> questHistoryOffsets(const OpenYAMM::Game::GameSaveData &save)
+{
+    OpenYAMM::Game::GameSaveData marked = save;
+    REQUIRE(marked.party.campaign.clearedQuestBits.empty());
+    REQUIRE(marked.party.questMarks.empty());
+    marked.party.campaign.questHistoryUntracked = !save.party.campaign.questHistoryUntracked;
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> changed = serialize(marked);
+    REQUIRE_EQ(plain.size(), changed.size());
+    const auto flag = std::mismatch(plain.begin(), plain.end(), changed.begin()).first;
+    REQUIRE(flag != plain.end());
+    const size_t offset = size_t(flag - plain.begin());
+    std::vector<size_t> cuts;
+
+    for (size_t index = offset - sizeof(uint64_t); index <= offset + sizeof(uint64_t); ++index)
+    {
+        REQUIRE((index == offset || plain.at(index) == 0));
+        cuts.push_back(index);
+    }
+
+    return cuts;
+}
+
 // Version 234 added the sixth member's row of character buffs (empty in a test's save): all of its bytes, found by its
 // first and last fields.
 inline std::vector<size_t> sixthMemberBuffOffsets(const OpenYAMM::Game::GameSaveData &save)
@@ -120,6 +145,9 @@ inline std::vector<size_t> sixthMemberBuffOffsets(const OpenYAMM::Game::GameSave
         cuts.push_back(size_t(it - plain.begin()));
     }
 
+    // Version 240's bytes come after: a save older than 234 lacks them too.
+    const std::vector<size_t> historyCuts = questHistoryOffsets(save);
+    cuts.insert(cuts.end(), historyCuts.begin(), historyCuts.end());
     return cuts;
 }
 

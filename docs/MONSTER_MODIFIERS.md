@@ -314,3 +314,28 @@ the default.
 - A homing projectile's homing after loading a save (it flies straight).
 - The stagger rules proper (a hit over a share of the health staggers, with a cooldown: work item 2); `never_staggers`
   only switches the existing hit reaction off.
+
+## Placed monsters with numbers of their own
+
+Not a modifier: a monster placed on a map under a name (`unique_name_index` in its scene, `place_mon.txt`) can outrank
+its monster row. The columns after the name in `assets_dev/engine/data_tables/english/place_mon.txt` are `Hit points`,
+`Level`, `Armor class`, `Damage` (`10D5+2`, the first attack's) and `Missile` (`Air`: the first attack throws this
+missile, of its element, also at arm's length; indoor maps only). An empty
+cell keeps the row's number; the others need hit points. They only ever raise what the row and the monster bolster give
+(`applyPlacedNumbers`, `game/rules/MonsterRules.cpp`), Doomfall multiplies them, and experience stays the row's. MAW
+ignores them: it sizes a named monster from its family's level on the map, as the original mod does.
+
+Decided 2026-12-23 (OY-631), after comparing the 221 placed monsters whose map record differs from the merged table:
+
+| Monster | Map | Row | Own numbers | Why |
+|---|---|---|---|---|
+| Q | `6t8` | 17 hit points, level 5 | 16000, level 100, armour 60, 10D5+2 Air | His whole map record, which MMMerge keeps too. With the hit points alone he was a harmless six-minute fight. His record's 70 % spell (95) is left out. He can be skipped: he stands in a side room behind its own door, with two chests, away from the way to the prisoner Emmanuel |
+| Lich King | `cd2` | 280 | 600 | Fell in 4 s to a usual party of level 45 |
+| Lurch | `cd3` | 861 | 2000 | 9 s at level 60, now about 20 s. A lone hero needs healing |
+| Old Loeb | `d47` | 1300 | 2000 | 15 s at level 60, now about 23 s |
+| Unicorn King | `out07` | 337 | 800 | 11 s at level 35, now about 26 s |
+
+The rest keep their rows. Snergle, the Lesser Genie and the Warlock have less in their records; for the Rogue Leader,
+Agar, Zog, the Pack Master and Jeric Whistlebone the difference is a few seconds; Ilsingore, the Dragon Hunter Pets and
+the Werewolf Leader would only take longer or end a lone hero's fight; the Evil Eye, the Dragon Flightleaders and the
+Naga Queens have no name, and a name would also change them under MAW. The other records are groups of old map data.

@@ -1,0 +1,20 @@
+# --world mm8 --map out01.odm --ruleset maw --seconds 45
+output_dir: ../images
+exit: true
+steps:
+- wait: 2
+- console: qbit set 3 7 9 31
+- wait: 0.35
+- console: qbit clear 3
+- wait: 0.35
+- action: quest_book
+- wait: 0.35
+- wait: 0.6
+- pointer_move: [744, 26]
+- capture: maw-01-todo
+- wait: 0.35
+- click: [611, 122]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: maw-02-log
+- wait: 0.35

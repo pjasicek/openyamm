@@ -183,6 +183,25 @@ TEST_CASE("converting shipped release settings files leaves only the player's ch
     }
 }
 
+TEST_CASE("the map key defaults to M for untouched files and a player's own map and inn keys stay")
+{
+    using OpenYAMM::Game::KeyboardAction;
+
+    const GameSettings untouched = loadText("[profile]\nname=desktop\nversion=5\n");
+    CHECK(untouched.keyboard.keyboardBinding(KeyboardAction::MapBook) == SDL_SCANCODE_M);
+    CHECK(untouched.keyboard.keyboardBinding(KeyboardAction::AdventurersInn) == SDL_SCANCODE_P);
+
+    // A release file that listed every key held the old default L.
+    const std::filesystem::path fixtures = std::filesystem::path(OPENYAMM_SOURCE_DIR) / "tests/fixtures/settings";
+    const GameSettings release = loadText(readText(fixtures / "desktop_release_1.5.ini"));
+    CHECK(release.keyboard.keyboardBinding(KeyboardAction::MapBook) == SDL_SCANCODE_M);
+
+    const GameSettings chosen =
+        loadText("[profile]\nname=desktop\nversion=5\n[input]\nmap_book=N\nadventurers_inn=F12\n");
+    CHECK(chosen.keyboard.keyboardBinding(KeyboardAction::MapBook) == SDL_SCANCODE_N);
+    CHECK(chosen.keyboard.keyboardBinding(KeyboardAction::AdventurersInn) == SDL_SCANCODE_F12);
+}
+
 TEST_CASE("settings saves keep the previous file as a backup")
 {
     const std::filesystem::path path = temporarySettingsPath("settings.ini");

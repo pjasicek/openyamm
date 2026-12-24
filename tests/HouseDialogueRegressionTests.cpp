@@ -19,6 +19,7 @@
 #include "game/maps/SaveGame.h"
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SpellIds.h"
+#include "game/rules/GameRules.h"
 #include "game/rules/maw/MawRules.h"
 #include "game/tables/MapStats.h"
 #include "game/tables/MergedBaseTables.h"
@@ -38,6 +39,7 @@
 #include <optional>
 #include <random>
 #include <set>
+#include <sstream>
 #include <string>
 #include <tuple>
 #include <utility>
@@ -1249,6 +1251,33 @@ TEST_CASE("generated generic NPC rosters vary between games and stay stable duri
         CHECK_EQ(saved->generatedProfessionId, 52u);
     }
     CHECK_GT(identities.size(), 1u);
+}
+
+TEST_CASE("generated generic NPCs are known as women by their monster row, for the %03 of their lines")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    OpenYAMM::Game::MapStatsEntry map = {};
+    map.id = 62;
+    map.fileName = "7out01.odm";
+    map.mergedContinentId = 2;
+    OpenYAMM::Game::EventRuntimeState state = {};
+    const auto speakerIsWoman = [&](uint32_t monsterId)
+    {
+        const std::optional<OpenYAMM::Game::GenericActorDialogResolution> resolution =
+            OpenYAMM::Game::resolveGenericActorDialog(
+                map.fileName, "Peasant", 51, state, gameData.npcDialogTable,
+                &gameData.mergedMonsterPortraitTable, &map, nullptr, nullptr,
+                &gameData.mergedNpcNameTable, &gameData.mergedNpcProfessionTable,
+                &gameData.mergedBolsterMapTable, &gameData.mergedBolsterMonsterTable, monsterId, 4);
+        REQUIRE(resolution.has_value());
+        OpenYAMM::Game::applyGenericActorDialogResolution(state, *resolution);
+        return state.femaleGeneratedNpcIds.contains(resolution->npcId);
+    };
+
+    // Rows 321 and 322 are a dwarven peasant woman and man; the same NPC number is a man again when a man takes it.
+    CHECK(speakerIsWoman(321));
+    CHECK_FALSE(speakerIsWoman(322));
+    CHECK(state.femaleGeneratedNpcIds.empty());
 }
 
 TEST_CASE("generated generic NPC monthly refill preserves hired followers and scripted NPCs")
@@ -9851,4 +9880,280 @@ TEST_CASE("a dialog shows all its buttons, by pages when they do not fit the pan
     }
 
     CHECK_EQ(shown, uneven.size());
+}
+
+// OY-938: a list of up to five rows was never measured against its panel, so the Elements guild's rows in Russian and
+// Blades' End's in German ran over the frame and onto the base bar.
+TEST_CASE("a house's residents are clicked where their portraits stand, in one column and in two")
+{
+    OpenYAMM::Game::EventDialogPortraitSpace space = {};
+    space.left = 10.0f;
+    space.width = 160.0f;
+    space.top = 40.0f;
+    space.portraitX = 50.0f;
+    space.portraitWidth = 70.0f;
+    space.portraitHeight = 80.0f;
+    space.nameOffset = 76.0f;
+    space.gap = 8.0f;
+
+    // Up to three stand under each other, a name of two lines (30) taking its height.
+    const std::vector<OpenYAMM::Game::EventDialogPortraitRect> three =
+        OpenYAMM::Game::eventDialogResidentPortraits(space, {20.0f, 30.0f, 0.0f});
+    REQUIRE_EQ(three.size(), 3);
+    CHECK_EQ(three[0].x, 50.0f);
+    CHECK_EQ(three[0].y, 40.0f);
+    CHECK_EQ(three[1].y, 144.0f);
+    CHECK_EQ(three[2].y, 258.0f);
+
+    // More stand in two columns without names: the rows are a portrait and a gap apart, whatever the names take.
+    const std::vector<OpenYAMM::Game::EventDialogPortraitRect> six =
+        OpenYAMM::Game::eventDialogResidentPortraits(space, std::vector<float>(6, 20.0f));
+    REQUIRE_EQ(six.size(), 6);
+
+    for (size_t index = 0; index < six.size(); ++index)
+    {
+        CHECK_EQ(six[index].x, index % 2 == 0 ? 15.0f : 95.0f);
+        CHECK_EQ(six[index].y, 40.0f + float(index / 2) * 88.0f);
+        CHECK_EQ(six[index].width, 70.0f);
+        CHECK_EQ(six[index].height, 80.0f);
+    }
+
+    CHECK(OpenYAMM::Game::eventDialogResidentPortraits(space, {}).empty());
+}
+
+TEST_CASE("a dialog's rows stay inside the panel's frame at any number of rows")
+{
+    using OpenYAMM::Game::EventDialogTopicRows;
+    using OpenYAMM::Game::layoutEventDialogTopicRows;
+
+    // Eight pixels a letter, 136 pixels to wrap at: a word of seventeen letters fills a line of full-size text.
+    size_t measured = 0;
+    const OpenYAMM::Game::EventDialogTextWrap wrap =
+        [&measured](const std::string &text, float width)
+        {
+            ++measured;
+            std::vector<std::string> lines;
+            std::istringstream words(text);
+            std::string word;
+
+            while (words >> word)
+            {
+                if (!lines.empty() && float(lines.back().size() + 1 + word.size()) * 8.0f <= width)
+                {
+                    lines.back() += ' ' + word;
+                }
+                else
+                {
+                    lines.push_back(word);
+                }
+            }
+
+            return lines;
+        };
+    OpenYAMM::Game::EventDialogTopicSpace space = {};
+    space.rowWidth = 140.0f;
+    space.rowHeight = 36.0f;
+    space.font = "test";
+    space.fontHeight = 14;
+    const auto rowsIn =
+        [&space, &wrap](float height, const std::vector<std::string> &labels, size_t selected = 0)
+        {
+            space.height = height;
+            return layoutEventDialogTopicRows(space, labels, "Next", selected, wrap);
+        };
+
+    // Five rows of one line keep the template's size while their text ends inside the frame: the list takes 196, of
+    // which 8 are above its space and 13 are the last row's room below its text.
+    const std::vector<std::string> shortLabels(5, "Learn");
+
+    for (const float height : {300.0f, 196.0f, 175.0f})
+    {
+        const EventDialogTopicRows rows = rowsIn(height, shortLabels);
+        CHECK_EQ(rows.scale, 1.0f);
+        CHECK_EQ(rows.rowHeights, std::vector<float>(5, 36.0f));
+        CHECK_EQ(rows.totalHeight, 196.0f);
+        CHECK_FALSE(rows.nextPageAction.has_value());
+    }
+
+    // One pixel less, and they stand closer before their text gets smaller.
+    const EventDialogTopicRows closer = rowsIn(174.0f, shortLabels);
+    CHECK_EQ(closer.scale, 1.0f);
+    CHECK_EQ(closer.rowHeights, std::vector<float>(5, 20.0f));
+
+    // Rows of three lines get smaller until all five fit.
+    const std::string longLabel = "aaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbb ccccccccccccccccc";
+    const std::vector<std::string> longLabels(5, longLabel);
+    CHECK_EQ(rowsIn(226.0f, longLabels).scale, 1.0f);
+    const EventDialogTopicRows smaller = rowsIn(200.0f, longLabels);
+    CHECK_EQ(smaller.scale, doctest::Approx(0.75f));
+    CHECK_EQ(smaller.lines.size(), 5);
+    CHECK_EQ(smaller.lines.front().size(), 3);
+    CHECK(smaller.totalHeight <= 200.0f);
+    CHECK_FALSE(smaller.nextPageAction.has_value());
+
+    // Where even the smallest text is too high (a heading of three lines above), they turn into pages.
+    size_t selected = 0;
+    size_t shown = 0;
+
+    for (size_t page = 0; page < longLabels.size(); ++page)
+    {
+        const EventDialogTopicRows rows = rowsIn(120.0f, longLabels, selected);
+        CHECK_EQ(rows.firstAction, shown);
+        CHECK(rows.totalHeight <= 120.0f);
+        REQUIRE(rows.nextPageAction.has_value());
+        CHECK_EQ(rows.lines.back(), std::vector<std::string>{"Next"});
+        shown += rows.lines.size() - 1;
+        selected = *rows.nextPageAction;
+
+        if (selected == 0)
+        {
+            break;
+        }
+    }
+
+    CHECK_EQ(shown, 5);
+
+    // A single row has no page to turn to, and a list without rows none to measure.
+    CHECK_EQ(rowsIn(20.0f, {longLabel}).lines.size(), 1);
+    CHECK_FALSE(rowsIn(20.0f, {longLabel}).nextPageAction.has_value());
+    CHECK(rowsIn(-20.0f, {}).lines.empty());
+
+    // More than five rows stand close from the start, as before.
+    const EventDialogTopicRows eight = rowsIn(188.0f, std::vector<std::string>(8, "Learn"));
+    CHECK_EQ(eight.scale, 1.0f);
+    CHECK_EQ(eight.totalHeight, 188.0f);
+
+    // A list with room stands a little above the middle; a full one starts at the top of its space, clear of the title
+    // above it, and rises over it only as far as its last text needs.
+    CHECK_EQ(rowsIn(300.0f, shortLabels).top, 44.0f);
+    CHECK_EQ(rowsIn(212.0f, shortLabels).top, 0.0f);
+    CHECK_EQ(rowsIn(196.0f, shortLabels).top, 0.0f);
+    CHECK_EQ(rowsIn(180.0f, shortLabels).top, -3.0f);
+    CHECK_EQ(rowsIn(175.0f, shortLabels).top, -8.0f);
+    CHECK_EQ(eight.top, 0.0f);
+
+    // The same list is measured once, whoever asks and however often; a change measures it again.
+    OpenYAMM::Game::EventDialogTopicLayout layout;
+    space.height = 200.0f;
+    layout.rows(space, longLabels, "Next", 0, wrap);
+    measured = 0;
+    CHECK_EQ(layout.rows(space, longLabels, "Next", 0, wrap).lines.size(), 5);
+    CHECK_EQ(measured, 0);
+    space.height = 120.0f;
+    CHECK_EQ(layout.rows(space, longLabels, "Next", 0, wrap).lines.size(), 3);
+    CHECK(measured > 0);
+    measured = 0;
+    CHECK_EQ(layout.rows(space, longLabels, "Next", 4, wrap).firstAction, 4);
+    CHECK(measured > 0);
+    CHECK_EQ(layout.rows(space, shortLabels, "Next", 0, wrap).lines.front(), std::vector<std::string>{"Learn"});
+}
+
+TEST_CASE("Grandmaster Dodging and Unarmed name the second skill they need (OY-734)")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
+    harness.party().addGold(100000);
+    REQUIRE(harness.party().setActiveMemberIndex(0));
+    OpenYAMM::Game::Character *pCharacter = harness.party().activeMember();
+    REQUIRE(pCharacter != nullptr);
+    pCharacter->className = "Ninja";
+    const auto evaluate = [&](uint32_t topicId)
+    {
+        const std::optional<OpenYAMM::Game::MasteryTeacherEvaluation> evaluation =
+            OpenYAMM::Game::evaluateMasteryTeacherTopic(
+                topicId,
+                harness.party(),
+                gameData.classSkillTable,
+                gameData.npcDialogTable,
+                &gameData.mergedTeacherTopicTable);
+        REQUIRE(evaluation.has_value());
+        return *evaluation;
+    };
+    constexpr uint32_t DodgingTopicId = 398;
+    constexpr uint32_t UnarmedTopicId = 401;
+    const OpenYAMM::Game::SkillMastery master = OpenYAMM::Game::SkillMastery::Master;
+
+    REQUIRE(setCharacterSkill(*pCharacter, "Dodging", 60, master) != nullptr);
+    REQUIRE(setCharacterSkill(*pCharacter, "Unarmed", 9, master) != nullptr);
+    CHECK_FALSE(evaluate(DodgingTopicId).approved);
+    CHECK_EQ(evaluate(DodgingTopicId).displayText,
+        "You must have at least skill 10 in Unarmed to become a Grandmaster of Dodging.");
+    pCharacter->findSkill("Unarmed")->level = 10;
+    CHECK(evaluate(DodgingTopicId).approved);
+
+    pCharacter->findSkill("Unarmed")->level = 60;
+    pCharacter->findSkill("Dodging")->level = 9;
+    CHECK_FALSE(evaluate(UnarmedTopicId).approved);
+    CHECK_EQ(evaluate(UnarmedTopicId).displayText,
+        "You must have at least skill 10 in Dodging to become a Grandmaster of Unarmed.");
+    pCharacter->findSkill("Dodging")->level = 10;
+    CHECK(evaluate(UnarmedTopicId).approved);
+
+    // The skill's own level comes first, with the teacher's general line.
+    pCharacter->findSkill("Unarmed")->level = 9;
+    pCharacter->findSkill("Dodging")->level = 9;
+    CHECK_EQ(evaluate(DodgingTopicId).displayText,
+        "You don't meet the requirements, and cannot be taught until you do.");
+
+    // The line of the skill cards and the Trainers page.
+    const auto need = [&](const std::string &skill, OpenYAMM::Game::SkillMastery mastery)
+    {
+        return OpenYAMM::Game::secondMasteryRequirementText(
+            harness.party().rules().skills, *pCharacter, skill, mastery);
+    };
+    constexpr OpenYAMM::Game::SkillMastery Grandmaster = OpenYAMM::Game::SkillMastery::Grandmaster;
+    CHECK_EQ(need("Dodging", Grandmaster), "needs skill 10 in Unarmed");
+    CHECK_EQ(need("Unarmed", Grandmaster), "needs skill 10 in Dodging");
+    CHECK(need("Dodging", master).empty());
+    CHECK(need("Sword", Grandmaster).empty());
+
+    // MAW's Dragons call the two Scales and Fangs on their sheet, and so do the refusal and the line.
+    OpenYAMM::Game::MawRules maw(OpenYAMM::Game::RulesetOptions{}, OpenYAMM::Game::MawMapLevels{});
+    harness.party().setRules(&maw.gameRules());
+    pCharacter->raceId = 5;
+    pCharacter->findSkill("Dodging")->level = 60;
+    pCharacter->findSkill("Unarmed")->level = 9;
+    CHECK_EQ(evaluate(DodgingTopicId).displayText,
+        "You must have at least skill 10 in Fangs to become a Grandmaster of Scales.");
+    CHECK_EQ(need("Dodging", Grandmaster), "needs skill 10 in Fangs");
+    CHECK_EQ(need("Unarmed", Grandmaster), "needs skill 10 in Scales");
+    harness.party().setRules(nullptr);
+}
+
+TEST_CASE("a shop offers a cheaper repair only when it is cheaper: not at a bad reputation (GH-196)")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
+    OpenYAMM::Game::Party &party = harness.party();
+    OpenYAMM::Game::Character *pMember = party.member(party.activeMemberIndex());
+    REQUIRE(pMember != nullptr);
+    pMember->skills["Merchant"] = {"Merchant", 1, OpenYAMM::Game::SkillMastery::Normal};
+
+    OpenYAMM::Game::HouseEntry shop;
+    shop.type = "Armor Shop";
+    shop.priceMultiplier = 3.0f;
+    OpenYAMM::Game::InventoryItem item;
+    item.objectDescriptionId = 91; // Minotaur Chainmail, worth 900
+    item.identified = true;
+    item.broken = true;
+
+    const auto repairText = [&](int reputation)
+    {
+        return OpenYAMM::Game::HouseServiceRuntime::buildRepairHoverText(party, gameData.itemTable,
+            gameData.standardItemEnchantTable, gameData.specialItemEnchantTable, shop, item, reputation);
+    };
+
+    CHECK(repairText(0).find("for you I will charge a mere") != std::string::npos);
+    CHECK(repairText(20).find("I'll have to charge") != std::string::npos);
+
+    // Nor does the offer to sell call a price above the list a bargain.
+    item.broken = false;
+    const auto buyText = [&](int reputation)
+    {
+        return OpenYAMM::Game::HouseServiceRuntime::buildBuyHoverText(party, gameData.itemTable,
+            gameData.standardItemEnchantTable, gameData.specialItemEnchantTable, shop, item, reputation);
+    };
+
+    CHECK(buyText(0).find("you drive a hard bargain") != std::string::npos);
+    CHECK(buyText(20).find("I am willing to virtually give it away") != std::string::npos);
 }

@@ -13158,7 +13158,18 @@ bool invokeLuaHandler(
     {
         session.lua.setInstructionBudget(20000);
     }
+    // The journal tells a finished quest from a dropped one by the topic event that cleared it.
+    CampaignState *pCampaign = executionContext.pParty != nullptr ? &executionContext.pParty->campaign() : nullptr;
+    const uint32_t outerTopicEvent = pCampaign != nullptr
+        ? pCampaign->setRunningTopicEvent(executionContext.executingGlobalHandler ? executionContext.currentEventId : 0)
+        : 0;
     const bool ok = session.lua.call(continueStep ? 1 : 0, pBooleanResult != nullptr ? 2 : 0, errorMessage);
+
+    if (pCampaign != nullptr)
+    {
+        pCampaign->setRunningTopicEvent(outerTopicEvent);
+    }
+
     if (gameplayCallback)
     {
         session.lua.setInstructionBudget(Engine::LuaStateOwner::EventInstructionBudget);

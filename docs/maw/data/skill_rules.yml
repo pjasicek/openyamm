@@ -70,8 +70,8 @@ weapons:
       grandmaster:
         stun_duration_seconds: 4
         unarmed_combo: >-
-          With a staff in the main hand, Unarmed adds its attack and +2 damage per Unarmed point (IT:3189-3199) and,
-          in place of Armsmaster, Unarmed/2 * 2 * staffMult flat damage (IT:2840-2847, 2874-2877). The tooltip says
+          With a staff in the main hand, Unarmed adds its attack and +4 damage per Unarmed point (IT:3189-3199; 2 before
+          MAW 493eb20d) and, in place of Armsmaster, Unarmed/2 * 4 * staffMult flat damage (IT:2840-2847, 2874-2877). The tooltip says
           "half effect"; both paths apply (possible double count, verify before porting).
   Sword:
     attack_per_point: [1, 2, 3, 4]
@@ -131,7 +131,7 @@ weapons:
   Unarmed:
     attack_per_point: [2, 2, 3, 3]
     recovery_pct_per_point: [0, 1, 1, 2]
-    flat_damage_per_point: 2        # all four melee damage rows, bare hands only (IT:3189-3199)
+    flat_damage_per_point: 4        # all four melee damage rows, bare hands only (IT:3189-3199)
 
 # ---------------------------------------------------------------------------------------------------------------
 # Armour. The body-armour skill scales the AC summed from ALL worn armour pieces; Shield scales the shield.

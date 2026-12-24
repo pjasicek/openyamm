@@ -166,6 +166,9 @@ struct Mm9AiProfile
     float podCooldownMaxSeconds = 10.0f;
     int16_t podTotal = 0;
     int16_t podAlive = 5;
+    // Its attack missiles deal a party below this average level only level / this of their damage, at least half
+    // (mm9ShotDamage); 0: always all. MAW sizes monster hits itself and does not read it.
+    int16_t fullShotLevel = 0;
     // During each melee pass it is undead (immune) for up to this long (the Banshees); 0: never.
     float meleeWindowSeconds = 0.0f;
     // MM9 runs these two only for monsters spawned with p0 = 1 (the 1000 Terrors spawners): it appears with its spawn

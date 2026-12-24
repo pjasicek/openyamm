@@ -79,3 +79,6 @@ At export time (2026-12-08), 182 topic events hand in quests; 11 are unknown.
   the journal map (event 197, about 9471 6464); `qbit set 3` turns it grey. A menu tour with `action: map_book` and
   `pointer_move: [808, 413]` shows the journal popup. Indoors: `d17.blv`, `qbit set 157` and `qbit set 158`,
   Jerin Flame-eye's door (event 131).
+
+The journal's [Quests page](QUEST_JOURNAL.md) calls a quest ready by the same checks
+(`QuestHandInMarkerCache::takesNow`, `Mm9QuestMarkerResolver::takesNow`), for every map at once.

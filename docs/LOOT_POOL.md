@@ -82,7 +82,10 @@ Without it a world's items carry no weights and never roll as random loot. Items
 roll, whatever their weights.
 
 All weights compete in the one pool, so a world's item should weigh what an MM6–MM8 item of its family and tier
-weighs; MM9's take those weights at import (`mm9_item_balance.EngineReference.weights`). With MM9 mounted, MM9's items
+weighs; MM9's take those weights at import (`mm9_item_balance.EngineReference.weights`). Xeen's are written the same
+way in `source/items.yml` and then raised by its `loot_share` (`raise_loot_share` in `tools/xeen/gen_items.py`):
+Xeen's own items aim at 38 % of each equipment slot in Xeen, at most three times their weight (the user,
+2026-12-23). With MM9 mounted, MM9's items
 are about a fifth to a third of the equipment that drops (more at low levels, where MM9 has an item of every family),
 and an untyped drop is equipment a little more often than in MM6–MM8 alone (68–81% against 58–78%: MM9 brings
 equipment but no consumables). The balance report's "Random loot pool" section measures both.

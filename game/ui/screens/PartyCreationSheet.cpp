@@ -303,18 +303,6 @@ bool creationRaceChangesSkill(
     return false;
 }
 
-int creationMasteryAvailability(
-    const ClassSkillTable &table, const std::string &className, uint32_t raceId, const std::string &skill,
-    SkillMastery mastery)
-{
-    if (table.getEffectiveCap(className, raceId, skill) >= mastery)
-    {
-        return 0;
-    }
-
-    return table.getHighestPromotionEffectiveCap(className, raceId, skill) >= mastery ? 1 : 2;
-}
-
 std::vector<std::vector<std::string>> creationClassLine(const ClassSkillTable &table, const std::string &className)
 {
     std::vector<std::vector<std::string>> line = {{className}};
@@ -473,7 +461,7 @@ std::vector<RaceCardLine> raceCardLines(
     return lines;
 }
 
-CreationPartyCoverage creationPartyCoverage(const ClassSkillTable &table,
+CreationPartyCoverage creationPartyCoverage(const CreationReach &reachOf,
                                             const std::vector<CreationPartyMember> &members)
 {
     CreationPartyCoverage coverage;
@@ -488,7 +476,7 @@ CreationPartyCoverage creationPartyCoverage(const ClassSkillTable &table,
 
             for (const CreationPartyMember &member : members)
             {
-                const CreationSkillReach reach = creationSkillReach(table, member.className, member.raceId, skill);
+                const CreationSkillReach reach = reachOf(member, skill);
                 const CreationSkillState state =
                     creationSkillState(member.fixedSkills, member.optionalSkills, member.chosenSkills, reach, skill);
                 reachable = reachable || reach.best > SkillMastery::None;

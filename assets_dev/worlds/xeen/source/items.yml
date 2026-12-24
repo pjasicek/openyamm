@@ -37,6 +37,11 @@
 # NPC makes on demand (the Q-D7 gemsmiths): NoRandom|NoShop|World:xeen, `tier` their normalized tier.
 schema: xeen.items.v1
 
+# How much of the random equipment in Xeen (loot and shops) is Xeen's own (the user, 2026-12-23, DECISIONS U-25):
+# gen_items.py multiplies the `weights` of `armour`, `accessories` and `weapons` rows, per equip slot and treasure
+# level, up to `target` of the slot's weight, by `max_factor` at most. The rows keep an MM6-MM8 peer's weights.
+loot_share: {target: 0.38, max_factor: 3}
+
 quest_items:
   # Act I: Vertigo and its dungeons (built maps' ids)
   warehouse_key: {id: 12001, name: Warehouse Key, like: 2176, notes: "Joe's key, found under the rain barrel in his yard."}

@@ -196,6 +196,11 @@ public:
         int screenWidth,
         int screenHeight);
     static float snappedHudFontScale(float scale);
+    // The text scale at which a text `measuredWidth` wide (at scale 1) fits `availableWidth` (unscaled), so that a long
+    // name shrinks instead of losing its end: at least `minimumShare` of `textScale`, and clear of a bitmap font's snap
+    // up to a whole scale.
+    static float fittedTextScale(
+        float measuredWidth, float textScale, float availableWidth, float resolvedScale, float minimumShare);
     static float touchPanelVerticalOffset(
         const GameplayResolvedHudLayoutElement &panel, const GameplayResolvedHudLayoutElement &basebar,
         float margin = 22.0f)

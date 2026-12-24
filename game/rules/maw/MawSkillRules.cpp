@@ -1720,6 +1720,11 @@ void MawSkillRules::applyProgressionMasteries(Party &party) const
     }
 }
 
+bool MawSkillRules::masteriesByLevel(const std::string &canonicalSkill, size_t partySize) const
+{
+    return partySize == 1 && mawIsSoloMasterySkill(canonicalSkill);
+}
+
 void MawSkillRules::applySoloMasteries(Party &party) const
 {
     static constexpr std::array<uint32_t, 4> Thresholds = {1, 4, 7, 10};

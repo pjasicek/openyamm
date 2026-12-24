@@ -26,7 +26,7 @@ steps:
              skills: [{name: Bow, level: 10, mastery: 2}, {name: Sword, level: 4, mastery: 1}], equipment: {}}
   - setup_shortcut: {kind: immortal}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.2.0: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.3.0: on, content mod"}
 
   # The cache (map event 62001: the brazier has 62000) and the letter on the sand.
   - play_lua: {source: "loot_chest(62001)"}

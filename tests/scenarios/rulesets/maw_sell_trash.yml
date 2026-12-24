@@ -1,0 +1,52 @@
+id: rulesets.maw_sell_trash
+title: MAW - a shop's Sell trash keeps gear that raises a skill, a click still adds it (OY-1192)
+world: mm6
+mode: faithful
+tags: [maw, shop, inventory]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Kni, class: Knight, level: 30, skills: [{name: Merchant, level: 1, mastery: 1}], equipment: {}}
+          - {name: Cle, class: Cleric, level: 30, skills: [{name: Merchant, level: 1, mastery: 1}], equipment: {}}
+          - {name: Sor, class: Sorcerer, level: 30, skills: [{name: Merchant, level: 1, mastery: 1}], equipment: {}}
+          - {name: Arc, class: Archer, level: 30, skills: [{name: Merchant, level: 1, mastery: 1}], equipment: {}}
+      ruleset: {id: maw, difficulty: maw, progression: free}
+  # Trash: a Common sword, an Uncommon shield with Might, an old Rare ring without a skill.
+  - grant_item: {item_id: 1, member_index: 0, rarity: 1, drop_level: 28}
+  - grant_item: {item_id: 2, member_index: 0, rarity: 2, drop_level: 28, enchant: [22, 6]}
+  - grant_item: {item_id: 104, member_index: 0, rarity: 2, drop_level: 28, enchant: [1, 20]}
+  - grant_item: {item_id: 141, member_index: 1, rarity: 3, drop_level: 5, enchant: [1, 20], second_enchant: [2, 20]}
+  # The same kinds raising a skill: Armsmaster (item 2 above), Alchemy first and second, a school special, a placed belt.
+  - grant_item: {item_id: 127, member_index: 1, rarity: 2, drop_level: 28, enchant: [17, 7]}
+  - grant_item: {item_id: 140, member_index: 1, rarity: 3, drop_level: 5, enchant: [2, 20], second_enchant: [17, 7]}
+  - grant_item: {item_id: 123, member_index: 1, rarity: 4, drop_level: 5, enchant: [3, 20], second_enchant: [1, 20], special: 26}
+  - grant_item: {item_id: 119, member_index: 1, enchant: [17, 7]}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 13}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Display Equipment"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Sell"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        local function carried(ids)
+          for _, id in ipairs(ids) do
+            if item_count(id) ~= 1 then return false end
+          end
+          return true
+        end
+        local before = gold()
+        hud_click(548, 263) -- Sell trash: the offer.
+        assert(gold() == before and carried({1, 2, 104, 141, 127, 140, 123, 119}))
+        hud_click(40, 48) -- The Armsmaster sword, by hand.
+        hud_click(548, 221) -- Sell the picked items.
+        log("after " .. pack_items() .. ": " .. status())
+        assert(gold() > before)
+        assert(item_count(1) == 0 and item_count(104) == 0 and item_count(141) == 0, "trash left")
+        assert(carried({127, 140, 123, 119}), "skill gear sold")
+        assert(item_count(2) == 0, "the clicked sword was not added")

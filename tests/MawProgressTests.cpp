@@ -1,7 +1,12 @@
 #include "doctest/doctest.h"
 
+#include "engine/AssetFileSystem.h"
+#include "engine/AssetScaleTier.h"
 #include "engine/TextTable.h"
+#include "game/content/RulesetDefinition.h"
+#include "game/data/GameDataLoader.h"
 #include "game/events/EventRuntime.h"
+#include "game/party/SkillData.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/MonsterRules.h"
 #include "game/rules/RulesetProgress.h"
@@ -16,6 +21,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <set>
 #include <sstream>
 #include <string>
 #include <unordered_map>
@@ -223,6 +229,125 @@ TEST_CASE("MAW records the map the party leaves and counts dimension runs and bo
     CHECK_EQ(rules.state().bountiesClaimed, 1);
     const MonsterRules standard;
     standard.bountyClaimed();
+}
+
+namespace
+{
+// GameDataLoader::setActiveRuleset sets the skill display names process-wide; Standard's go back after the test.
+struct StandardSkillNamesRestorer
+{
+    ~StandardSkillNamesRestorer()
+    {
+        setSkillDisplayNameOverrides(standardRulesetDefinition().skillNames);
+    }
+};
+
+// The installed worlds' maps that have a card and a monster level but no row on the Progress tab.
+std::set<std::string> mapsWithoutRow(const OpenYAMM::Engine::AssetFileSystem &assets, AdventureScenario scenario)
+{
+    std::vector<RulesetDefinition> rulesets;
+    std::string error;
+    REQUIRE_MESSAGE(loadAvailableRulesets(assets, rulesets, error), error);
+    const auto maw = std::find_if(rulesets.begin(), rulesets.end(),
+        [](const RulesetDefinition &ruleset) { return ruleset.id == "maw"; });
+    REQUIRE(maw != rulesets.end());
+
+    GameDataLoader loader;
+    const StandardSkillNamesRestorer restoreStandardSkillNames;
+    loader.setActiveRuleset(*maw, scenario);
+    REQUIRE(loader.loadCommonForGameplay(assets));
+    REQUIRE(loader.mawMapLevels() != nullptr);
+    MawRules rules(maw->defaultOptions(), *loader.mawMapLevels());
+    rules.setMapTable(&loader.getMapStats());
+
+    RulesetProgressQuery query;
+    query.pMonsterTable = &loader.getMonsterTable();
+    const std::optional<RulesetProgressSummary> summary = rules.gameRules().monsters.progressSummary(query);
+    REQUIRE(summary);
+    std::set<std::string> rows;
+
+    for (const RulesetProgressContinent &continent : summary->continents)
+    {
+        CHECK_MESSAGE(!continent.maps.empty(), continent.name);
+
+        for (const RulesetProgressMap &map : continent.maps)
+        {
+            rows.insert(map.fileName);
+        }
+    }
+
+    CHECK(rows.size() > 170);
+    // Jadame, Antagarich, Enroth, Chedian and Xeen's two faces.
+    const std::set<uint32_t> cards = {1, 2, 3, 5, 6, 7};
+    std::set<std::string> missing;
+
+    for (const MapStatsEntry &map : loader.getMapStats().getEntries())
+    {
+        std::string file = map.fileName;
+        std::transform(file.begin(), file.end(), file.begin(), [](unsigned char c) { return char(std::tolower(c)); });
+
+        if (cards.contains(map.mergedContinentId) && map.name != "pending" && rules.mapLevels().lists(file)
+            && rules.mapLevelSummary(loader.getMonsterTable(), map).first > 0 && !rows.contains(file))
+        {
+            missing.insert(file);
+        }
+    }
+
+    return missing;
+}
+}
+
+TEST_CASE("MAW's Progress tab leaves out exactly the Oracle and the Merchant House, which hold no monster (OY-672)")
+{
+    // Every map of every installed world was entered in the game: of the 294 with a row these two alone never have a
+    // monster to count. Another map's missing row means that its MAW band became the placeholder {1, 1, 1}.
+    const std::filesystem::path root = OPENYAMM_SOURCE_DIR;
+    OpenYAMM::Engine::AssetFileSystem assets;
+    REQUIRE(assets.initialize(root, root / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1, "mm8"));
+    CHECK(mapsWithoutRow(assets, AdventureScenario::Original) == std::set<std::string>{"d09.blv", "oracle.blv"});
+    // Rise of Baa's assault fills the Oracle: its row is back.
+    CHECK(mapsWithoutRow(assets, AdventureScenario::RiseOfBaa) == std::set<std::string>{"d09.blv"});
+}
+
+TEST_CASE("MAW's Progress tab: saves that were in a map without monsters")
+{
+    const ProgressData data;
+    MawRules rules(RulesetOptions{}, data.mapLevels);
+    rules.setMapTable(&data.maps);
+    REQUIRE(rules.mapLevelSummary(data.monsters, *data.maps.findByFileName("oracle.blv")).first > 0);
+    MawGameState &state = rules.state();
+    const MonsterRules &monsters = rules.gameRules().monsters;
+    RulesetProgressQuery query;
+    query.pMonsterTable = &data.monsters;
+    query.gameMinutes = 5 * 24 * 60;
+    const auto enroth = [&]() { return monsters.progressSummary(query)->continents.front(); };
+    const auto oracleListed = [&]()
+    {
+        const RulesetProgressContinent continent = enroth();
+        return findMap(continent, "oracle.blv") != nullptr;
+    };
+    const size_t mapCount = enroth().maps.size();
+    CHECK_FALSE(oracleListed());
+
+    // Visited, or standing in it: nothing was counted there, so no row waits for a reward that cannot come.
+    state.mapVisits["oracle.blv"] = {0, 0, 1};
+    CHECK_FALSE(oracleListed());
+    MapKillProgress current;
+    current.mapFileName = "Oracle.blv";
+    query.currentMap = current;
+    CHECK_FALSE(oracleListed());
+
+    // Monsters after all (a mod's, an adventure's): the row is there and, once cleared, counts on both sides.
+    current.countedMonsters = 4;
+    query.currentMap = current;
+    CHECK(oracleListed());
+    query.currentMap.reset();
+    state.mapVisits["oracle.blv"] = {3, 12, 1};
+    CHECK(oracleListed());
+    state.mapVisits.erase("oracle.blv");
+    state.completedMaps.insert("oracle.blv");
+    CHECK_EQ(enroth().maps.size(), mapCount + 1);
+    CHECK_EQ(enroth().mapsCleared, 1);
 }
 
 TEST_CASE("MAW's map table gives every listed map's level under each progression (ruleset maplevels)")

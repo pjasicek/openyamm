@@ -64,6 +64,7 @@ profile; indoors the world's own reads (refuges, guards, calls, dormant clips) u
 | `ranged_weapon` | an `AttachProp` in the script chain whose model `WEAPON.txt` lists as a Bow, CrossBow, Throw, Wand, Staff or Scroll | its `Attack` in reach becomes `RangeAttack` (section 7.2.3); without one a monster in reach always strikes. **No MM9 row has one** (the scripts attach hammers, swords, hoes and pamphlets; no placement's `Weapon` property is set) |
 | `pod_launch`, `pod_cooldown_min/max` | `lobber.scr` (5-10 s) | Lobber → Lobber Pod (9084), Ice Lobber → Ice Lobbercicle (9105): the family's own pod row (assumed; the clip spawns natively) |
 | `pod_total`, `pod_alive` | OpenYAMM (rulings in the plan's "Phase 3") | 10 launches in all; 3 pods alive for the Lobber, the native CanLob's 5 (default) for the Ice Lobber |
+| `full_shot_level` | OpenYAMM (user, 2026-12-22) | the average party level its attack missiles need for full damage; below it level / this, at least half: 10 for the Lobber, 0 (always full) for the rest |
 | `melee_window_seconds` | `banshee.scr` (5 s) | stat `Undead` during each melee pass |
 | `spawn_in` | `greaterdemon.scr` | MM9 runs it only for spawns with p0 = 1 (the 1000 Terrors spawners); placed demons never |
 | `death_spawn` | `lesserdemon.scr` → 9242 | likewise p0 = 1 only |

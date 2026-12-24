@@ -5,6 +5,7 @@
 #include "game/mm9/Mm9Formation.h"
 #include "game/party/Party.h"
 #include "game/party/QuickItemSlot.h"
+#include "game/rules/ItemRules.h"
 #include "game/rules/MonsterRules.h"
 #include "game/ui/GameplayUiController.h"
 #include "game/ui/HudReading.h"
@@ -619,6 +620,8 @@ enum class GameplayJournalPointerTargetType
     AuraPanel,
     // The Trainers notes' finder targets (GameplayJournalTrainers.h), packed into noteId.
     TrainerFinder,
+    // The Quests page's targets (GameplayJournalQuests.h), packed into noteId.
+    QuestPage,
     JournalContinent,
     PrevPageButton,
     NextPageButton,
@@ -953,6 +956,8 @@ struct GameplayOverlayInteractionState
     // Where the journal map marks the map's last living monsters (GameplayMapProgressBar::showsRemainingMonsters),
     // empty when it marks none: found by the same walk.
     HudReading<std::vector<GameplayWorldPoint>, const IGameplayWorldRuntime *> remainingMonsterMarks;
+    // The item popup's comparison (ItemRules::comparisonLines) of an item for a party member: it copies the party.
+    HudReading<std::vector<ItemInspectLine>, std::pair<InventoryItem, size_t>> itemComparison;
     // A solo run's action-bar swap slot (a weapon slot with id 1) was pressed: swap the melee weapon and the bow.
     bool soloWeaponSwapRequested = false;
     // A solo run's action bar asked for a talent (its index in the talent table), used by the world interaction frame.

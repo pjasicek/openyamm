@@ -395,19 +395,20 @@ TEST_CASE("Austerity's bare hands deal 5 % more melee damage per trained Unarmed
     CHECK_EQ(mawBareHandedMultiplier(rules, monk), doctest::Approx(1.5));
     CHECK_EQ(mawBareHandedMultiplier(normal, monk), doctest::Approx(1));
 
-    // Unarmed 10 at Might 13 (no flat effect): the row 2 x 10 = 20, x 1.5 = 30, x 1.013 = 30.
+    // Unarmed 10 at Might 13 (no flat effect): the row 4 x 10 = 40, x 1.013 = 40.52, x 1.5 = 60.78, rounded 61.
     ItemTable items;
-    CHECK_EQ(mawCombatRows(normal, monk, items, {13, 0, 0}).meleeMinimumDamage, 20);
+    CHECK_EQ(mawCombatRows(normal, monk, items, {13, 0, 0}).meleeMinimumDamage, 40);
     const CharacterCombatRows rows = mawCombatRows(rules, monk, items, {13, 0, 0});
-    CHECK_EQ(rows.meleeMinimumDamage, 30);
-    CHECK_EQ(rows.meleeMaximumDamage, 30);
+    CHECK_EQ(rows.meleeMinimumDamage, 61);
+    CHECK_EQ(rows.meleeMaximumDamage, 61);
 
-    // The bonus multiplies the item row alone: the engine's Might effect is added after it, then Might multiplies
-    // the whole (Might 200: (30 + effect) x 1.2).
+    // Might multiplies the row first and the bonus the result; only the engine's own Might effect stays out of it
+    // (Might 200: ((40 + effect) x 1.2 - effect) x 1.5 + effect).
     const int mightEffect = mawStatEffect(200);
     REQUIRE_GT(mightEffect, 0);
-    CHECK_EQ(mawCombatRows(normal, monk, items, {200, 0, 0}).meleeMinimumDamage, int((20 + mightEffect) * 1.2));
-    CHECK_EQ(mawCombatRows(rules, monk, items, {200, 0, 0}).meleeMinimumDamage, int((30 + mightEffect) * 1.2));
+    CHECK_EQ(mawCombatRows(normal, monk, items, {200, 0, 0}).meleeMinimumDamage, int((40 + mightEffect) * 1.2));
+    CHECK_EQ(mawCombatRows(rules, monk, items, {200, 0, 0}).meleeMinimumDamage,
+        int(std::round(((40 + mightEffect) * 1.2 - mightEffect) * 1.5)) + mightEffect);
 
     // The trained level only: item bonuses do not count.
     monk.itemSkillBonuses["Unarmed"] = 10;

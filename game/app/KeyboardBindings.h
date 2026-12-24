@@ -181,6 +181,8 @@ enum class KeyboardAction : uint8_t
     // The hive mind (game/ui/GameplayHiveMind.h): only in a game whose layer has one, where H opens it in place of
     // History.
     HiveMind,
+    // Opens and closes the roster of the characters who wait at the Adventurer's Inn.
+    AdventurersInn,
     Count
 };
 

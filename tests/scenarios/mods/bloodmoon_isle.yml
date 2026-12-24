@@ -24,7 +24,7 @@ steps:
       start_map: out09.odm
   - setup_shortcut: {kind: immortal}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.2.0: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.3.0: on, content mod"}
   # The mod counts landings on the isle (scripts/isle.lua, a map_enter observer with cause travel): none yet.
   - assert:
       state_dump_named_global_var: {name: "mod:bloodmoon_isle:landings", value: 0}

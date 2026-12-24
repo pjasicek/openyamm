@@ -146,6 +146,34 @@ SkillMastery SkillRules::promotedMasteryCap(
     return promotedClassCap;
 }
 
+bool SkillRules::masteriesByLevel(const std::string &, size_t) const
+{
+    return false;
+}
+
+SkillMasteryReach SkillRules::masteryReach(
+    const Character &character,
+    const std::string &canonicalSkill,
+    SkillMastery classCap,
+    SkillMastery promotedClassCap,
+    size_t partySize) const
+{
+    const CharacterSkill *pSkill = character.findSkillByCanonicalName(canonicalSkill);
+    const SkillMastery owned = pSkill != nullptr && pSkill->level > 0 ? pSkill->mastery : SkillMastery::None;
+    SkillMasteryReach reach;
+    reach.now = std::max(owned, masteryCap(character, canonicalSkill, classCap));
+    reach.best = std::max(reach.now, promotedMasteryCap(character, canonicalSkill, promotedClassCap));
+
+    if (masteriesByLevel(canonicalSkill, partySize))
+    {
+        // The skill itself still has to be learned.
+        reach.now = reach.now > SkillMastery::None ? SkillMastery::Grandmaster : SkillMastery::None;
+        reach.best = reach.best > SkillMastery::None ? SkillMastery::Grandmaster : SkillMastery::None;
+    }
+
+    return reach;
+}
+
 std::optional<int> SkillRules::skillResetCost(const Character &) const
 {
     return std::nullopt;

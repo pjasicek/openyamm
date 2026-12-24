@@ -247,8 +247,10 @@ public:
     // `firstTick`, over the bags and worn items of the members still alive and the party's pouches; each tick draws
     // from its own stream. The status texts in order (MAW shows the last); nothing outside Austerity.
     std::vector<std::string> rollRepairIdentify(Party &party, uint64_t firstTick, uint64_t ticks) const;
-    // "Power: +x %" and "Vitality: -y %" when the member wears the item in place of what they wear in its slot; nothing
-    // for an empty slot or no change (Tooltip.lua:589-665). Power is the best of melee, ranged and spell power.
+    // "Power: +x %" and "Vitality: -y %" when the member wears the item in place of what it would take off, or in an
+    // empty slot (MAW: nothing there, Tooltip.lua:589-665); nothing for no change. Power is the best of melee, ranged
+    // and spell power. An item the member cannot wear says why instead (Party::wearRefusal; MAW: numbers). Copies the
+    // party twice: callers that ask on every frame keep the answer a moment.
     std::vector<ItemInspectLine> comparisonLines(
         const Party &party,
         size_t memberIndex,
@@ -329,18 +331,7 @@ private:
         bool countFind,
         std::mt19937 &rng) const;
 
-    // The last comparison, kept while the popup shows the same item to the same member wearing the same things.
-    struct Comparison
-    {
-        InventoryItem item;
-        size_t memberIndex = 0;
-        CharacterEquipment equipment;
-        CharacterEquipmentRuntimeState equipmentRuntime;
-        std::vector<ItemInspectLine> lines;
-    };
-
     MawRules &m_rules;
-    mutable std::optional<Comparison> m_lastComparison;
     // This session's drops the loot filter saw (not saved).
     mutable RecentLootDrops m_recentLootDrops;
     // The items without a failure count (artifacts) that had their one identify try outside the bags this session

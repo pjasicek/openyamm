@@ -5,6 +5,7 @@
 #include <yaml-cpp/yaml.h>
 
 #include <exception>
+#include <unordered_map>
 
 namespace OpenYAMM::Game
 {
@@ -130,6 +131,19 @@ std::optional<MapPresentation> loadMapPresentationFromCatalog(
     const std::string &mapFileName,
     std::string &errorMessage)
 {
+    std::optional<MapPresentation> result;
+    loadMapPresentationsFromCatalog(catalogText, {mapFileName},
+        [&result](const std::string &, MapPresentation presentation) { result = std::move(presentation); },
+        errorMessage);
+    return result;
+}
+
+bool loadMapPresentationsFromCatalog(
+    const std::string &catalogText,
+    const std::vector<std::string> &mapFileNames,
+    const std::function<void(const std::string &mapFileName, MapPresentation presentation)> &add,
+    std::string &errorMessage)
+{
     errorMessage.clear();
 
     try
@@ -141,38 +155,60 @@ std::optional<MapPresentation> loadMapPresentationFromCatalog(
             || !root["kind"] || root["kind"].as<std::string>() != "world_map_presentation_catalog")
         {
             errorMessage = "unsupported map presentation catalog format";
-            return std::nullopt;
+            return false;
         }
 
         if (!mapsNode || !mapsNode.IsSequence())
         {
             errorMessage = "map presentation catalog requires a maps sequence";
-            return std::nullopt;
+            return false;
         }
 
-        const std::string targetStem = normalizeMapFileStem(mapFileName);
+        std::unordered_map<std::string, std::string> wanted;
+
+        for (const std::string &mapFileName : mapFileNames)
+        {
+            wanted.emplace(normalizeMapFileStem(mapFileName), mapFileName);
+        }
 
         for (const YAML::Node &mapNode : mapsNode)
         {
+            if (wanted.empty())
+            {
+                break;
+            }
+
             if (!mapNode.IsMap() || !mapNode["map"] || !mapNode["map"].IsScalar())
             {
                 errorMessage = "map presentation catalog entry requires a map field";
-                return std::nullopt;
+                return false;
             }
 
-            if (normalizeMapFileStem(mapNode["map"].as<std::string>()) == targetStem)
+            const auto name = wanted.find(normalizeMapFileStem(mapNode["map"].as<std::string>()));
+
+            if (name == wanted.end())
             {
-                return parsePresentation(mapNode, errorMessage);
+                continue;
             }
+
+            std::optional<MapPresentation> presentation = parsePresentation(mapNode, errorMessage);
+
+            if (!presentation)
+            {
+                return false;
+            }
+
+            add(name->second, std::move(*presentation));
+            wanted.erase(name);
         }
     }
     catch (const std::exception &exception)
     {
         errorMessage = std::string("failed to parse map presentation catalog: ") + exception.what();
-        return std::nullopt;
+        return false;
     }
 
-    return std::nullopt;
+    return true;
 }
 
 const MapPresentationVariant *resolveMapPresentationVariant(

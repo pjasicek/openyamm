@@ -246,7 +246,8 @@ ContentModTableDescriptor mapStatsModTable(const std::vector<std::pair<std::stri
 
 ContentModTableDescriptor placedMonsterNamesModTable()
 {
-    // english/place_mon.txt: "#<TAB>Name", then one name per number (MonsterTable::loadUniqueNamesFromRows).
+    // english/place_mon.txt: one name per number (MonsterTable::loadUniqueNamesFromRows). The columns after the name,
+    // some bosses' own numbers, are the game's: a mod does not set them.
     constexpr size_t NumberColumn = 0;
     constexpr size_t NameColumn = 1;
     static const std::string KeyPrefix = "engine:placed_name/";
@@ -394,14 +395,39 @@ ContentModTableDescriptor numberedTable(const NumberedTable &spec, std::vector<C
 
 ContentModTableDescriptor questsModTable()
 {
-    // english/quests.txt (JournalQuestTable): QBit, journal text, notes, owner, required and forbidden QBits.
+    // english/quests.txt (JournalQuestTable): QBit, journal text, notes, owner, required and forbidden QBits, author,
+    // then the optional columns of the journal's Quests page.
     ContentModTableDescriptor descriptor =
-        numberedTable({"quests", "engine/data_tables/english/quests.txt", "qbit", 0, 7, "qbits", 999999,
+        numberedTable({"quests", "engine/data_tables/english/quests.txt", "qbit", 0, 16, "qbits", 999999,
             "The QBit: fixed, inside the mod's idRanges qbits (custom QBits start at 10000)."},
         {paragraphField("text", 1, "The journal's line while the QBit is set (and the conditions below hold)."),
             textField("notes", 2, "A note for authors; not shown."),
             textField("required_qbits", 4, "QBits that must also be set for the line to show, as 10001, 10002."),
-            textField("forbidden_qbits", 5, "QBits that hide the line when set, as 10003.")});
+            textField("forbidden_qbits", 5, "QBits that hide the line when set, as 10003."),
+            displayText("title", 7, false, "The quest's name in the journal; rows with one title are steps of one quest. "
+                "Without it the text's start is shown."),
+            textField("given_by", 8, "Who gives the quest: their npcs number, or a name. Without it, whoever has the "
+                "topic that sets the QBit."),
+            textField("given_in", 9, "The map file where the quest is given, as out09.odm. Without it the quest is "
+                "listed once the party has taken it."),
+            textField("turn_in_to", 10, "Who takes the quest: their npcs number, or a name; several with ';' between."),
+            textField("turn_in_map", 11, "The map file where the quest is turned in, as out09.odm. Without it the "
+                "journal says that the location is unknown. Several with ';' between, one for each of turn_in_to."),
+            textField("turn_in_x", 12, "The turn-in spot's x on that map, for the journal's mark; needs turn_in_y."),
+            textField("turn_in_y", 13, "The turn-in spot's y on that map."),
+            textField("turn_in_z", 14, "Its height, only where an indoor map has several floors."),
+            textField("links", 15, "How the quest stands to others, as 'after 10001; either 10002; closed by 61005; "
+                "done q10003 a120; needs i741*4; finished' (docs/QUEST_JOURNAL.md).")});
+
+    // The Quests page's columns came with API 1.2 (v3.30); an older game refuses them.
+    for (ContentModField &field : descriptor.fields)
+    {
+        if (field.column >= 7)
+        {
+            field.sinceApiMinor = 2;
+        }
+    }
+
     // A row with condition columns shows only while its Required QBits are set (JournalQuestTable), and the game's
     // rows name their own QBit there; an added line therefore carries its own QBit first, so it shows while the QBit
     // is set, as the text field says, and not from the start of the game.
@@ -1729,7 +1755,8 @@ ContentModTableDescriptor characterDataModTable()
             field.column = ContentModCharacterWorldColumn;
             field.type = ContentModFieldType::WorldId;
             field.clearable = true;
-            field.description = "The world whose portrait list shows it at party creation (mm6, mm7, mm8).";
+            field.description = "The world whose portrait list shows it at party creation (mm6, mm7, mm8); without one "
+                "it is in the Custom list.";
             return field;
         }(),
     };

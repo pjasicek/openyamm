@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest journal B: The Atlas</title>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <section class="journal" aria-label="Journal, quests">
+    <div class="rail" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true"><i class="top"></i><i class="bottom"></i><i class="left"></i><i class="right"></i><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+    <div class="atlas" id="atlas">
+      <div class="lands" id="lands" role="tablist" aria-label="Land"></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+        <input id="q" type="text" placeholder="Search every land" autocomplete="off" spellcheck="false" aria-label="Search quests in every land">
+        <button class="clear" id="clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+      </div>
+      <div class="regions" id="regions" aria-label="Regions"></div>
+      <div class="more" id="moreup" hidden><svg viewBox="0 0 24 16"><path d="M4 13 12 4 20 13"/></svg></div>
+      <div class="more" id="moredown" hidden><svg viewBox="0 0 24 16"><path d="M4 4 12 13 20 4"/></svg></div>
+      <h2 class="regionname" id="regionname"></h2>
+      <div class="filters" id="filters" aria-label="Show or hide"></div>
+      <div class="mapbox" id="mapbox"></div>
+      <div class="list" id="list" aria-label="Quests of this region"></div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+
+    <nav class="mainnav" aria-label="Journal view">
+      <button class="ob" type="button"><img src="../shared/art/journal-map.png" alt=""><span>Map</span></button>
+      <button class="ob" type="button" aria-pressed="true"><img src="../shared/art/journal-quests.png" alt=""><span>Quests</span></button>
+      <button class="ob" type="button"><img src="../shared/art/journal-story.png" alt=""><span>Story</span></button>
+      <button class="ob" type="button"><img src="../shared/art/journal-notes.png" alt=""><span>Notes</span></button>
+    </nav>
+    <button class="ob close" type="button"><span>Close</span></button>
+  </section>
+</div>
+<script src="../shared/data/quests.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

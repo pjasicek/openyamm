@@ -10,6 +10,7 @@
 #include "game/items/PotionUpkeep.h"
 #include "game/party/Party.h"
 #include "game/party/PartySpellSystem.h"
+#include "game/party/SkillData.h"
 #include "game/party/SpellIds.h"
 #include "game/party/SpellSchool.h"
 #include "game/party/WorldSpells.h"
@@ -1651,8 +1652,8 @@ void renderTabs(GameplayScreenRuntime &context, const GameplayObsidianPainter &p
         const float available = tab.width / s - 37;
         painter.text(NameFont, 11.5f, Ivory, painter.fitted(NameFont, 11.5f, member.displayName(), available), textX,
             textY + 5);
-        painter.text(TextFont, 8, Muted, painter.fitted(TextFont, 8, Engine::localizeKnown(member.className, "class"),
-            available), textX, textY + 19);
+        painter.text(TextFont, 8, Muted, painter.fitted(TextFont, 8,
+            Engine::localizeKnown(displayClassName(member.className), "class"), available), textX, textY + 19);
         const int maximum = party.reachableMaximumSpellPoints(index);
         const Rect bar = pageRect(layout, textX, textY + 32, available, 3.5f);
 

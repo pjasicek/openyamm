@@ -48,6 +48,10 @@ ignoring case and writes the table spelling and row number into the scene. If it
 check the table and staged mount. An unmatched name leaves `unique_name_index` at zero. With `count` above one,
 every actor in that entry gets the name.
 
+The game's own names Q, Lich King, Lurch, Old Loeb and Unicorn King come with a boss's hit points under Standard rules
+([placed monsters with numbers of their own](../MONSTER_MODIFIERS.md#placed-monsters-with-numbers-of-their-own)). For an
+ordinary monster choose another name.
+
 Before modelling, look for a model that already fits: every shipped creature GLB is a source in
 `assets_source/worlds/<world>/models/` (MM6, MM7, MM8, MM9, Xeen, Hesper), and one model can serve several
 descriptors with other colour tiers, scale and stats. A mod may bind a game model under its own descriptor
@@ -198,7 +202,8 @@ and extras).
    clip (`<glb>:<clip>:<Action>`) onto a rig whose frames were cloned from the `B_*` set; a shipped `B_*` model as the
    source is untested by us, so compare the result with the source clip frame by frame.
 3. **Legends of Might and Magic** donors, if you own the game: extract with
-   `tools/mm9_import_discovery/extract_rez.py` from its `Data/MODELS.REZ` (our copy under `reference/` is private).
+   `tools/mm9_import_discovery/extract_rez.py` from its `Data/MODELS.REZ` (our copy under `reference/` is private). What each rig is
+   good for: [donor index](../../level_generation/creatures/claude_shared/anim_library/donors/DONORS.md).
 4. **Mixamo** with your own Adobe account: download FBX without skin, then
    `level_generation/creatures/mm6_natm_claude/scripts/retarget_mixamo.py`. Never "RelaxRunForward" or a jog as Running.
 5. **Procedural clips** last (they lack sway and momentum): `mm6_rat_claude/scripts/anim_rat.py`, `gait2_rat.py`.

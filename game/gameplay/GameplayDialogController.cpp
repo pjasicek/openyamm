@@ -2003,6 +2003,7 @@ std::optional<NpcEntry> runtimeNpcEntry(
         entry.professionId = professionIt->second;
     }
 
+    entry.female = eventRuntimeState.femaleGeneratedNpcIds.contains(npcId);
     return entry;
 }
 
@@ -2660,7 +2661,8 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 *pItemTable,
                 ItemGenerationMode::Generic);
             const ItemDefinition *pDefinition = pItemTable->get(lost.itemId);
-            const std::string itemName = pDefinition != nullptr ? pDefinition->name : std::string();
+            const std::string itemName = pDefinition != nullptr
+                ? Engine::localizeRecord(pDefinition->name, "item", pDefinition->itemId, "name") : std::string();
             if (!party.tryGrantInventoryItem(item))
             {
                 line = Engine::tr("I have your {item}, but your packs are full.", {{"item", itemName}});
@@ -5363,10 +5365,12 @@ GameplayDialogController::CloseDialogRequestResult GameplayDialogController::han
         return result;
     }
 
-    // Escape refuses a choice that waits on its buttons (AskChoiceWithAnswerSteps, a topic's or an event's): its
-    // answers never stay on the screen Escape goes back to (a resident's topic, back to the house's menu).
+    // Escape or Close refuses a choice that waits on its buttons (AskChoiceWithAnswerSteps, a topic's or an event's)
+    // and a question that waits for a typed answer: neither stays on the screen the player goes back to (a resident's
+    // topic, back to the house's menu).
     if (context.eventRuntimeState.pendingInputPrompt
-        && context.eventRuntimeState.pendingInputPrompt->kind == EventRuntimeState::PendingInputPrompt::Kind::Choice)
+        && context.eventRuntimeState.pendingInputPrompt->kind
+            != EventRuntimeState::PendingInputPrompt::Kind::PressAnyKey)
     {
         context.eventRuntimeState.pendingInputPrompt.reset();
     }

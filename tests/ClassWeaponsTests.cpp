@@ -361,6 +361,35 @@ TEST_CASE("class weapons: who holds what in which hand, and the refusals")
     }
 }
 
+TEST_CASE("refusal reasons under MAW: the two-handed halberd and the Marksman's blaster (OY-943)")
+{
+    constexpr uint32_t Voulge = 46;
+    const std::unique_ptr<LoadedTables> tables = loadTables("maw");
+    REQUIRE_EQ(item(*tables, Voulge).equipStat, "Weapon2");
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    bindGameRules(&rules.gameRules());
+    const auto reason = [&tables](const Character &character, uint32_t itemId)
+    {
+        return GameMechanics::equipPlanRefusalReason(character, item(*tables, itemId),
+            &tables->loader.getItemTable(), nullptr, std::nullopt, true).value_or("");
+    };
+
+    // Spear Master would only swap the halberd for the shield: no mastery holds both.
+    Character knight = member("Knight");
+    teach(knight, "Spear", SkillMastery::Expert);
+    teach(knight, "Shield");
+    knight.equipment.mainHand = Voulge;
+    CHECK_EQ(reason(knight, TrollishShield), "Both hands are full");
+    // A Lizardfolk Master holds the halberd in one hand.
+    knight.raceId = 11;
+    CHECK_EQ(reason(knight, TrollishShield), "Needs Spear at Master to hold something in the other hand");
+
+    // MAW's Marksman trains blasters on Bow; the others on Blaster.
+    CHECK_EQ(reason(member("Marksman"), Blaster), "Requires the Bow skill");
+    CHECK_EQ(reason(member("Archer"), Blaster), "Requires the Blaster skill");
+    bindGameRules(nullptr);
+}
+
 TEST_CASE("a Minotaur's MAW halberd leaves the off hand free, a spear below Master does not (OY-1216)")
 {
     constexpr uint32_t StoneAxe = 31;

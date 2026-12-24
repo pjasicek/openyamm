@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Quest journal A: The Ledger</title>
+<link rel="stylesheet" href="ledger.css">
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="gold" color-interpolation-filters="sRGB">
+    <feColorMatrix values="1.12 0 0 0 0  0 .84 0 0 0  0 0 .3 0 0  0 0 0 1 0"/></filter>
+  <filter id="grey" color-interpolation-filters="sRGB">
+    <feColorMatrix values=".8 0 0 0 0  0 .8 0 0 0  0 0 .78 0 0  0 0 0 1 0"/></filter>
+</svg>
+<div class="stage" id="stage">
+  <section class="journal" aria-label="Journal, quests">
+    <div class="rail" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true"><i class="top"></i><i class="bottom"></i><i class="left"></i><i class="right"></i><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+    <div class="lands" id="lands" role="tablist" aria-label="Land"></div>
+
+    <div class="tools" id="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+        <input id="q" type="text" placeholder="Quest, person or town" autocomplete="off" spellcheck="false" aria-label="Search quests">
+        <button class="clear" id="clear" type="button" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
+      </div>
+      <button class="ob fold" id="foldall" type="button"></button>
+      <div class="filters" id="filters" role="group" aria-label="Show"></div>
+    </div>
+
+    <div class="ledger" id="ledger">
+      <div class="list" id="list" tabindex="0" aria-label="Quests by place"></div>
+      <div class="bar" id="bar" aria-hidden="true"><i id="thumb"></i></div>
+    </div>
+    <div class="spine" id="spine" aria-hidden="true"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <div class="bigmap" id="bigmap" hidden></div>
+
+    <nav class="mainnav" aria-label="Journal view">
+      <button class="ob" type="button"><img src="../shared/art/journal-map.png" alt=""><span>Map</span></button>
+      <button class="ob" type="button" aria-pressed="true"><img src="../shared/art/journal-quests.png" alt=""><span>Quests</span></button>
+      <button class="ob" type="button"><img src="../shared/art/journal-story.png" alt=""><span>Story</span></button>
+      <button class="ob" type="button"><img src="../shared/art/journal-notes.png" alt=""><span>Notes</span></button>
+    </nav>
+    <button class="ob close" type="button"><span>Close</span></button>
+  </section>
+</div>
+<script src="../shared/data/quests.js"></script>
+<script src="ledger.js"></script>
+</body>
+</html>

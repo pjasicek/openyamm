@@ -53,6 +53,7 @@ public:
         const Character &character, const std::string &canonicalSkill, SkillMastery classCap) const override;
     SkillMastery promotedMasteryCap(
         const Character &character, const std::string &canonicalSkill, SkillMastery promotedClassCap) const override;
+    bool masteriesByLevel(const std::string &canonicalSkill, size_t partySize) const override;
     int masteryTeacherCost(
         const Character &character,
         const std::string &canonicalSkill,

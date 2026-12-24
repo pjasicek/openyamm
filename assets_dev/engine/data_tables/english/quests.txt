@@ -1,95 +1,95 @@
-Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
+Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author	Title	Given by	Given in	Turn in to	Turn-in map	Turn-in X	Turn-in Y	Turn-in Z	Links
 1		Activate Area 1 teleporters 3 and 4.	Jadame	1		Riki
 2		Activate Area 1 teleporters 5 and 6.	Jadame	2		Riki
-3	Deliver Dadeross' Letter to Elgar Fellmoon at the Merchant House in Ravenshore.	Given by Dadeross in Dagger Wound. Taken by Fellmoon in Ravenshore.	Jadame	3		TomO
+3	Deliver Dadeross' Letter to Elgar Fellmoon at the Merchant House in Ravenshore.	Given by Dadeross in Dagger Wound. Taken by Fellmoon in Ravenshore.	Jadame	3		TomO	The Letter to Fellmoon	2	out01.odm	3	out02.odm	12864	-12096		after 85; done q4
 4		Letter from Q Bit 3 delivered.	Jadame	4		TomO
-5	Kill the leader of the Regnan Pirate outpost at Dagger Wound.	Given by the alliance council at Ravenshore along with quest 31. Starts Pirate Timer.	Jadame	5		TomO
+5	Kill the leader of the Regnan Pirate outpost at Dagger Wound.	Given by the alliance council at Ravenshore along with quest 31. Starts Pirate Timer.	Jadame	5		TomO	The Regnan Outpost
 6		Pirate Leader in Dagger Wound Pirate Outpost killed (quest given at Q Bit 5). Ends pirate/lizardman war on Dagger Wound. Shuts off pirate timer.	Jadame	6		TomO
-7	Bring Brekish Onefang's portal crystal to Fredrick Talimere.	Brekish Onefang asks player to bring a power crystal to Fredrick Talimere	Jadame	7		TomO
+7	Bring Brekish Onefang's portal crystal to Fredrick Talimere.	Brekish Onefang asks player to bring a power crystal to Fredrick Talimere	Jadame	7		TomO	The Portal Crystal	1	out01.odm	28	out01.odm	15440	2872		done q8
 8		Fredrick Talimere visited by player with crystal in their possesion.	Jadame	8		TomO
-9	Deliver Fellmoon's blackmail letter to Arion Hunter, leader of the wererat smugglers. Report back to Fellmoon.	Given and taken by Elgar Fellmoon (w503, area 2).	Jadame	9		TomO
+9	Deliver Fellmoon's blackmail letter to Arion Hunter, leader of the wererat smugglers. Report back to Fellmoon.	Given and taken by Elgar Fellmoon (w503, area 2).	Jadame	9		TomO	Blackmailing the Smugglers	3	out02.odm	4	out02.odm	-22527	-11243		after 3; done q10
 10		Letter from Q Bit 9 delivered.	Jadame	10		TomO
-11	Report to Bastian Loudrin, the merchant guildmaster in Alvar.	Given By Elgar Fellmoon (w503, area 2). Taken by Bastian Loudrin (area 3).	Jadame	11		TomO
+11	Report to Bastian Loudrin, the merchant guildmaster in Alvar.	Given By Elgar Fellmoon (w503, area 2). Taken by Bastian Loudrin (area 3).	Jadame	11		TomO	Report to Alvar	3	out02.odm	5	out03.odm	7600	20196		after 284; done q12
 12		Quest 11 is done.	Jadame	12		TomO
-13	Form an alliance among the major factions of Jadame.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Checked as each alliance is formed. Taken when three are formed. 	Jadame	13		TomO
-14	Form an alliance with the Necromancers' Guild in Shadowspire.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Taken by Sandro (area 6) or when quest 15 is done.	Jadame	14		TomO
-15	Form an alliance with the Temple of the Sun in Murmurwoods.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Taken by Oskar Tyre (area 7), or when quest 27 is done.	Jadame	15		TomO
-16	Form an alliance with the Dragon hunters of Garrote Gorge.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Taken when Dragon Egg (item 605) delivered to Charles Quixote or dragon leader.	Jadame	16		TomO
-17	Form an alliance with the Dragons of Garrote Gorge.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Taken when Dragon Egg (item 605) delivered to Charles Quixote or dragon leader.	Jadame	17		TomO
-18	Form an alliance with the Minotaurs of Ravage Roaming.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Taken when minotaurs rescued.	Jadame	18		TomO
+13	Form an alliance among the major factions of Jadame.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Checked as each alliance is formed. Taken when three are formed. 	Jadame	13		TomO	An Alliance for Jadame	5	out03.odm		out02.odm	12864	-12096		after 25; with 14 15 16 17 18; done q34
+14	Form an alliance with the Necromancers' Guild in Shadowspire.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Taken by Sandro (area 6) or when quest 15 is done.	Jadame	14		TomO	Ally: Necromancers' Guild	5	out03.odm	9	out06.odm	15616	-11520		either 15; closed by 103; done q19
+15	Form an alliance with the Temple of the Sun in Murmurwoods.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Taken by Oskar Tyre (area 7), or when quest 27 is done.	Jadame	15		TomO	Ally: Temple of the Sun	5	out03.odm	33	out07.odm	-9792	-10240		either 14; closed by 0; done q20 a11
+16	Form an alliance with the Dragon hunters of Garrote Gorge.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Taken when Dragon Egg (item 605) delivered to Charles Quixote or dragon leader.	Jadame	16		TomO	Ally: Dragon Hunters	5	out03.odm	15	out05.odm	8896	-15232		either 17; closed by 49; done q21 a8
+17	Form an alliance with the Dragons of Garrote Gorge.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Taken when Dragon Egg (item 605) delivered to Charles Quixote or dragon leader.	Jadame	17		TomO	Ally: Dragons	5	out03.odm	17	out05.odm	6168	12453		either 16; closed by 64; done q22 a7
+18	Form an alliance with the Minotaurs of Ravage Roaming.	Given by Bastian Lourdrin (area 3). Activates Merchanthouse in Alvar. Taken when minotaurs rescued.	Jadame	18		TomO	Ally: Minotaurs	5	out03.odm	13	out08.odm	-10912	-9072		done q23 a9
 19		Allied with Necromancers Guild. Steal Nightshade Brazier done.	Jadame	19		TomO
 20		Allied with Temple of the Sun. Destroy the Skeleton Transformer done.	Jadame	20		TomO
 21		Allied with Charles Quioxte's Dragon Hunters. Return Dragon Egg to Quixote done.	Jadame	21		TomO
 22		Allied with Dragons. Return Dragon Egg to Dragons done.	Jadame	22		TomO
 23		Allied with Minotaurs. Rescue the Minotaurs done.	Jadame	23		TomO
 24		Received Reward from Elgar Fellmoon for completing quest 9.	Jadame	24		TomO
-25	Find a witness to the lake of fire's formation. Bring him back to the merchant guild in Alvar.	Given and taken by Bastian Lourdrin (area 3).	Jadame	25		TomO
-26	Find the skeleton transformer in the Shadowspire Necromancers' Guild. Destroy it and return to Oskar Tyre.	Given and taken by Oskar Tyre (area 7). Taken when Qbit 29 set.	Jadame	26		TomO
+25	Find a witness to the lake of fire's formation. Bring him back to the merchant guild in Alvar.	Given and taken by Bastian Lourdrin (area 3).	Jadame	25		TomO	Witness to the Lake of Fire	5	out03.odm	5	out03.odm	7600	20196		after 11; done q59 a5
+26	Find the skeleton transformer in the Shadowspire Necromancers' Guild. Destroy it and return to Oskar Tyre.	Given and taken by Oskar Tyre (area 7). Taken when Qbit 29 set.	Jadame	26		TomO	The Skeleton Transformer	33	out07.odm	33	out07.odm	-9792	-10240		either 28; closed by 0; done q20 a11
 27		Skeleton Transformer Destroyed.	Jadame	27		TomO
-28	Bring the Nightshade Brazier to the Necromancers' Guild leader, Sandro. The Brazier is in the Temple of the Sun.	Given and taken by Sandro (area 6). Taken when Qbit 27 set.	Jadame	28		TomO
+28	Bring the Nightshade Brazier to the Necromancers' Guild leader, Sandro. The Brazier is in the Temple of the Sun.	Given and taken by Sandro (area 6). Taken when Qbit 27 set.	Jadame	28		TomO	The Nightshade Brazier	9	out06.odm	9	out06.odm	15616	-11520		either 26; closed by 103; done q19; pays g8000 x12500
 29		Nightshade Brazier Stolen.	Jadame	29		TomO
-30	Rescue the Minotaurs trapped in their lair in Ravage Roaming.	Given by MINOTAUR CLUE GUY (area 8). Turned off when minotaur leader is reached in Minotaur lair dungeon.	Jadame	30		TomO
-31	Recover the Dragon Egg from Zog's fortress in Ravage Roaming and return it to Charles Quixote in Garrote Gorge.	Given and taken by Quixote (area 5)	Jadame	31		TomO
+30	Rescue the Minotaurs trapped in their lair in Ravage Roaming.	Given by MINOTAUR CLUE GUY (area 8). Turned off when minotaur leader is reached in Minotaur lair dungeon.	Jadame	30		TomO	The Trapped Minotaurs	57	out08.odm	13	out08.odm	-10912	-9072		done q23 a9
+31	Recover the Dragon Egg from Zog's fortress in Ravage Roaming and return it to Charles Quixote in Garrote Gorge.	Given and taken by Quixote (area 5)	Jadame	31		TomO	The Dragon Egg (Quixote)	15	out05.odm	15	out05.odm	8896	-15232		either 33; closed by 49; done q21 a8
 32		Quest 31 is done.	Jadame	32		TomO
-33	Find the Dragon Egg and return it to the dragon leader, Deftclaw Redreaver.	Given and taken by DRAGON LEADER (area 5)	Jadame	33		TomO
+33	Find the Dragon Egg and return it to the dragon leader, Deftclaw Redreaver.	Given and taken by DRAGON LEADER (area 5)	Jadame	33		TomO	The Dragon Egg (Deftclaw)	17	out05.odm	17	out05.odm	6168	12453		either 31; closed by 64; done q22 a7
 34		Alliance Council formed. Quest 13 done.	Jadame	34		TomO
 35		Quest 33 is done.	Jadame	35		TomO
-36	Sink the Regnan Fleet. Return to the Ravenshore council chamber.	Given and taken at Ravenshore council chamber. 	Jadame	36		TomO
+36	Sink the Regnan Fleet. Return to the Ravenshore council chamber.	Given and taken at Ravenshore council chamber. 	Jadame	36		TomO	Sink the Regnan Fleet	40	out02.odm	40	out02.odm	12864	-12096		after 13; done q38 a12
 37		Regnan Pirate Fleet is sunk.	Jadame	37		TomO
 38		Quest 36 is done.	Jadame	38		TomO
-39	Find Cauri Blackthorne then return to Dantillion in Murmurwoods with information of her location.	Dark Elf Promotion to Patriarch	Jadame	39		James
+39	Find Cauri Blackthorne then return to Dantillion in Murmurwoods with information of her location.	Dark Elf Promotion to Patriarch	Jadame	39		James	Cauri Blackthorne	39	out03.odm	41	out07.odm	-3488	-14088		done q1537 a20; pays x35000
 40		Found and Rescued Cauri Blackthorne	Jadame	40		James
-41	Bring the Heart of Water from the Plane of Water to Xanthor.	Given by XANTHOR. Taken when 41-44 done simultaneously.	Jadame	41		TomO
-42	Bring the Heart of Air from the Plane of Air to Xanthor.	Given by XANTHOR. Taken when 41-44 done simultaneously.	Jadame	42		TomO
-43	Bring the Heart of Earth from the Plane of Earth to Xanthor.	Given by XANTHOR. Taken when 41-44 done simultaneously.	Jadame	43		TomO
-44	Bring the Heart of Fire from the Plane of Fire to Xanthor.	Given by XANTHOR. Taken when 41-44 done simultaneously.	Jadame	44		TomO
+41	Bring the Heart of Water from the Plane of Water to Xanthor.	Given by XANTHOR. Taken when 41-44 done simultaneously.	Jadame	41		TomO	The Heart of Water	19	out02.odm	19	out02.odm	13264	-9424		after 91; with 42 43 44; done q45 a13
+42	Bring the Heart of Air from the Plane of Air to Xanthor.	Given by XANTHOR. Taken when 41-44 done simultaneously.	Jadame	42		TomO	The Heart of Air	19	out02.odm	19	out02.odm	13264	-9424		after 91; with 41 43 44; done q45 a13
+43	Bring the Heart of Earth from the Plane of Earth to Xanthor.	Given by XANTHOR. Taken when 41-44 done simultaneously.	Jadame	43		TomO	The Heart of Earth	19	out02.odm	19	out02.odm	13264	-9424		after 91; with 41 42 44; done q45 a13
+44	Bring the Heart of Fire from the Plane of Fire to Xanthor.	Given by XANTHOR. Taken when 41-44 done simultaneously.	Jadame	44		TomO	The Heart of Fire	19	out02.odm	19	out02.odm	13264	-9424		after 91; with 41 42 43; done q45 a13
 45		Quests 41-44 done. Items from 41-44 given to XANTHOR.	Jadame	45		TomO
-46	Find the cause of the cataclysm through the Crystal Gateway.	Given by XANTHOR. Taken by Eschaton.	Jadame	46		TomO
+46	Find the cause of the cataclysm through the Crystal Gateway.	Given by XANTHOR. Taken by Eschaton.	Jadame	46		TomO	Through the Crystal Gateway	19	out02.odm	22	pbp.odm	1536	-1692		after 41; done q47 q97 q220
 47		Quest 46 done. Used to allow entrance to elemental lord prisons. Now player needs item 629.	Jadame	47		TomO
-48	Rescue Pyrannaste, Lord of Fire.	Given by Eschaton. Taken by rescue of Pyrannaste.	Jadame	48		TomO
+48	Rescue Pyrannaste, Lord of Fire.	Given by Eschaton. Taken by rescue of Pyrannaste.	Jadame	48		TomO	Rescue the Lord of Fire	22	pbp.odm	23	pbp.odm	-20432	20968		after 46; with 50 52 54; done q49 a17
 49		Quest 48 done.	Jadame	49		TomO
-50	Rescue Gralkor the Cruel, Lord of Earth.	Given by Eschaton. Taken by rescue of Gralkor.	Jadame	50		TomO
+50	Rescue Gralkor the Cruel, Lord of Earth.	Given by Eschaton. Taken by rescue of Gralkor.	Jadame	50		TomO	Rescue the Lord of Earth	22	pbp.odm	25	pbp.odm	13886	-19902		after 46; with 48 52 54; done q51 a16
 51		Quest 50 done.	Jadame	51		TomO
-52	Rescue Acwalander, Lord of Water.	Given by Eschaton. Taken by rescue of Acwalander.	Jadame	52		TomO
+52	Rescue Acwalander, Lord of Water.	Given by Eschaton. Taken by rescue of Acwalander.	Jadame	52		TomO	Rescue the Lord of Water	22	pbp.odm	24	pbp.odm	-19926	-19927		after 46; with 48 50 54; done q53 a15
 53		Quest 52 done.	Jadame	53		TomO
-54	Rescue Shalwend, Lord of Air.	Given by Eschaton. Taken by rescue of Shalwend.	Jadame	54		TomO
+54	Rescue Shalwend, Lord of Air.	Given by Eschaton. Taken by rescue of Shalwend.	Jadame	54		TomO	Rescue the Lord of Air	22	pbp.odm	26	pbp.odm	17852	18473		after 46; with 48 50 52; done q55 a14
 55		Quest 54 done.	Jadame	55		TomO
 56		All Lords from quests 48, 50, 52, 54 rescued.	Jadame	56		TomO
 57		The Pirates invaded Ravenshore	Jadame	57		TomO
 58		The Pirates that invaded Ravenshore are all dead now )	Jadame	58		TomO
 59		Returned to the Merchant guild in Alvar with overdune. Quest 25 done.	Jadame	59		TomO
 60		Party visits Ironsand After QuestBit 25 set.	Jadame	60		TomO
-61	Put Vilebite's ashes in the Dust village tomb then return to Overdune.	Given and taken by Overdune, NPC 7, w177. 	Jadame	61		TomO
+61	Put Vilebite's ashes in the Dust village tomb then return to Overdune.	Given and taken by Overdune, NPC 7, w177. 	Jadame	61		TomO	Vilebite's Ashes	7	out04.odm	7	out04.odm	-3616	2400		done q63
 62		Vilebites Ashes (item603) placed in troll tomb.	Jadame	62		TomO
 63		Quest 61 done.	Jadame	63		TomO
 64		On the rescue the wererats quest	Jadame	64		TomO
 65		Finished the Rescue the wererats quest	Jadame	65		TomO
 66		On the Quest to kill the Ogres in the Ogre Fort	Jadame	66		TomO
 67		I have killed all the oges in the ogre fort	Jadame	67		TomO
-68	Find the Ancient Troll Homeland and return to Volog Sandwind in the Ironsand Desert.	Given By ? In area 4	Jadame	68		James
+68	Find the Ancient Troll Homeland and return to Volog Sandwind in the Ironsand Desert.	Given By ? In area 4	Jadame	68		James	The Ancient Troll Homeland	43	out04.odm	43	out04.odm	-6144	7040		done q1538 q1539; pays x35000
 69		Ancient Troll Homeland Found	Jadame	69		James
-70	Find Blazen Stormlance and recover the spear Ebonest. Return to Leane Stormlance in Garrote Gorge and deliver Ebonest to Charles Quixote.		Jadame	70		James
+70	Find Blazen Stormlance and recover the spear Ebonest. Return to Leane Stormlance in Garrote Gorge and deliver Ebonest to Charles Quixote.		Jadame	70		James	Blazen Stormlance and Ebonest	49	out05.odm	15; 51	out05.odm	8896	-15232		done q1540 q1541; pays x50000
 71		Found Blazen Stormlance and recovered Ebonest	Jadame	71		James
-72	Inquire about a cure for Blazen Stormlance from Dervish Chevron in Ravenshore.		Jadame	72		James
+72	Inquire about a cure for Blazen Stormlance from Dervish Chevron in Ravenshore.		Jadame	72		James	A Cure for Blazen	107	out06.odm	50	out02.odm	264	-2512		done q73 q217
 73		Received Cure for Blazen Stormlance	Jadame	73		James
-74	Kill all Dragon Slayers and return the Sword of Whistlebone the Slayer to Deftclaw Redreaver in Garrote Gorge.	 	Jadame	74		James
+74	Kill all Dragon Slayers and return the Sword of Whistlebone the Slayer to Deftclaw Redreaver in Garrote Gorge.	 	Jadame	74		James	The Dragon Slayers	17	out05.odm	17	out05.odm	6168	12453		done q1543 q1544; pays x35000
 75		Killed all Dragon Slayers in southwest encampment in Area 5	Jadame	75		James
-76	Find the Axe of Balthazar, in the Dark Dwarf Mines.  Have the Axe authenticated by Dadeross.  Return the axe to Tessalar, heir to the leadership of the Minotaur Herd.	 	Jadame	76		James
+76	Find the Axe of Balthazar, in the Dark Dwarf Mines.  Have the Axe authenticated by Dadeross.  Return the axe to Tessalar, heir to the leadership of the Minotaur Herd.	 	Jadame	76		James	The Axe of Balthazar	58	out08.odm	58	out08.odm	-10912	-9072		done q87; pays x35000
 77		Found the Axe of Balthazar.	Jadame	77		James
-78	Find the Prophecies of the Sun in the Abandoned Temple  and take them to Stephen.		Jadame	78		James
+78	Find the Prophecies of the Sun in the Abandoned Temple  and take them to Stephen.		Jadame	78		James	Prophecies of the Sun	59	out07.odm	59	out07.odm	-2288	-15328		done q1546 a31; pays x35000
 79		Found the Prophecies of the Sun in the Abandoned Temple and returned them to the Temple of the Sun	Jadame	79		James
-80	Find the Sarcophagus of Korbu and Korbu's Remains and return them to Lathean in Shadowspire.	 	Jadame	80		James
+80	Find the Sarcophagus of Korbu and Korbu's Remains and return them to Lathean in Shadowspire.	 	Jadame	80		James	The Sarcophagus of Korbu	62	out06.odm	62	out06.odm	-7768	-17776		done q1547 a33; pays x35000
 81		Found the Sarcophagus of Korbu	Jadame	81		James
-82	Find the Lost Book of Khel and return it to Vertrinus in Shadowspire.		Jadame	82		James
+82	Find the Lost Book of Khel and return it to Vertrinus in Shadowspire.		Jadame	82		James	The Lost Book of Khel	61	out06.odm	61	out06.odm	-9960	-14064		done q1548 a35; pays x35000
 83		Found the Lost Book of Khel	Jadame	83		James
 84		Cauri Blackthorne restored	Jadame	84		James
-85	Find Dadeross, the Minotaur in charge of your merchant caravan. When you saw him last, he was going to talk to the village clan leader.	Given at the start of the game, taken by dadeross when he gives you the deliver letter quest.	Jadame	85		
+85	Find Dadeross, the Minotaur in charge of your merchant caravan. When you saw him last, he was going to talk to the village clan leader.	Given at the start of the game, taken by dadeross when he gives you the deliver letter quest.	Jadame	85			Find Dadeross		out01.odm	2	out01.odm	9471	6464		done q221 q4
 86		Rite's of Purity have begun, Mino promo complete	Jadame	86		James
 87		0	Jadame	87		0
 88		Prophecies of the Sun deliverd to the Temple of the Sun	Jadame	88		James
 89		Dyson Leland talks to you about the Necromancers. For global event 97-100.	Jadame	89		TomO
 90		Dyson Leland talks to you about the Temple of the Sun. For Global event 97-100.	Jadame	90		TomO
-91	Consult the Ironfists' court sage, Xanthor about the Ravenshore crystal.	Given by NPC 53 (Fellmoon), taken by XANTHOR.	Jadame	91		TomO
+91	Consult the Ironfists' court sage, Xanthor about the Ravenshore crystal.	Given by NPC 53 (Fellmoon), taken by XANTHOR.	Jadame	91		TomO	Consult Xanthor	40	out02.odm	19	out02.odm	13264	-9424		after 36; done q92
 92		Quest 91 done.	Jadame	92		TomO
 93		You have entered out02.odm, this is your new starting place	Jadame	93		TomO
 94		Escaton, riddle one answered correctly.	Jadame	94		TomO
@@ -99,7 +99,7 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 98		Escaton, heard the first message in global event 163	Jadame	98		TomO
 99		Masul gave party food.	Jadame	99		TomO
 100		Arcomage Champion for bob	Jadame	100		James
-101	Deliver Cure Disease Scrolls to the six huts on the outer Dagger Wound Islands.  Return to Aislen on Dagger Wound Island.		Jadame	101		James
+101	Deliver Cure Disease Scrolls to the six huts on the outer Dagger Wound Islands.  Return to Aislen on Dagger Wound Island.		Jadame	101		James	Cures for the Outer Islands	65	out01.odm	65	out01.odm	8184	11816		done a18
 102		Delivered cure to hut 1	Jadame	102		James
 103		Delivered cure to hut 2	Jadame	103		James
 104		Delivered cure to hut 3	Jadame	104		James
@@ -107,40 +107,40 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 106		Delivered cure to hut 5	Jadame	106		James
 107		Delivered cure to hut 6	Jadame	107		James
 108		Yellow Fever epidemic cured!	Jadame	108		James
-109	Find and return an Anointed Potion to Languid in the Dagger Wound Islands.		Jadame	109		James
+109	Find and return an Anointed Potion to Languid in the Dagger Wound Islands.		Jadame	109		James	An Anointed Potion	66	out01.odm	66	out01.odm	-12320	-3720		done q110 q1552
 110		Poison removed from water supply!	Jadame	110		James
-111	Bring Hiss on the Dagger Wound Islands the Idol of the Snake from the Abandoned Temple.	 	Jadame	111		James
+111	Bring Hiss on the Dagger Wound Islands the Idol of the Snake from the Abandoned Temple.	 	Jadame	111		James	The Idol of the Snake	69	out01.odm	69	out01.odm	13416	1896		done q112 q1549
 112		Found Idol of the Snake	Jadame	112		James
-113	Bring Thistle on the Dagger Wound Islands the basic ingredients for a potion of Pure Speed.		Jadame	113		James
+113	Bring Thistle on the Dagger Wound Islands the basic ingredients for a potion of Pure Speed.		Jadame	113		James	Potion of Pure Speed	68	out01.odm	68	out01.odm	-11048	-3240		done q114
 114		returned ingredients for a potion of Pure Speed	Jadame	114		James
-115	Bring Rihansi in Alvar the basic ingredients for a potion of Pure Luck.		Jadame	115		James
+115	Bring Rihansi in Alvar the basic ingredients for a potion of Pure Luck.		Jadame	115		James	Potion of Pure Luck	74	out03.odm	74	out03.odm	14248	10344		done q116
 116		returned ingredients for a potion of Pure Luck	Jadame	116		James
-117	Deliver fake report to the Dread Pirate Stanley in the Pirate's Rest Tavern on the Island of Regna.	 	Jadame	117		James
+117	Deliver fake report to the Dread Pirate Stanley in the Pirate's Rest Tavern on the Island of Regna.	 	Jadame	117		James	The Fake Report	4	out02.odm	108	out13.odm	4224	-2509		done q1554
 118		Delivered false report to Stanley	Jadame	118		James
-119	Rescue Arion Hunter's daughter from Ogre Fortress in Alvar.	 	Jadame	119		James
+119	Rescue Arion Hunter's daughter from Ogre Fortress in Alvar.	 	Jadame	119		James	Arion Hunter's Daughter	4	out02.odm	102	out03.odm	-20480	1518		done q1551 q120
 120		Rescued Smuggler Leader's Familly 	Jadame	120		James
-121	Bring Talion in the Ironsand Desert the basic ingredients for a potion of Pure Endurance.		Jadame	121		James
+121	Bring Talion in the Ironsand Desert the basic ingredients for a potion of Pure Endurance.		Jadame	121		James	Potion of Pure Endurance	78	out04.odm	78	out04.odm	-12960	-1696		done q122
 122		returned ingredients for a potion of Pure Endurance	Jadame	122		James
-123	Bring Kelvin in Shadowspire the basic ingredients for a potion of Pure Intellect.		Jadame	123		James
+123	Bring Kelvin in Shadowspire the basic ingredients for a potion of Pure Intellect.		Jadame	123		James	Potion of Pure Intellect	83	out06.odm	83	out06.odm	2160	-11400		done q124
 124		returned ingredients for a potion of Pure Intellect	Jadame	124		James
-125	Bring Castigeir in Murmurwoods the basic ingredients for a potion of Pure Personality.		Jadame	125		James
+125	Bring Castigeir in Murmurwoods the basic ingredients for a potion of Pure Personality.		Jadame	125		James	Potion of Pure Personality	88	out07.odm	88	out07.odm	-5056	-9088		done q126
 126		returned ingredients for a potion of Pure Personallity	Jadame	126		James
-127	Recover the shield, Eclipse, for Lathius in Ravenshore.	 	Jadame	127		James
+127	Recover the shield, Eclipse, for Lathius in Ravenshore.	 	Jadame	127		James	The Shield Eclipse	73	out02.odm	73	out02.odm	20088	-14784		done q128 q1550
 128		Recovered the the Shield, Eclipse for Lathius	Jadame	128		James
-129	Kill all Ogres in the Alvar canyon area and in Ogre Fortress and return to Keldon in Alvar.	 	Jadame	129		James
+129	Kill all Ogres in the Alvar canyon area and in Ogre Fortress and return to Keldon in Alvar.	 	Jadame	129		James	The Ogres of Alvar	76	out03.odm	76	out03.odm	15904	13208
 130		Killed all Ogres in Alvar canyon area and in Ogre Fortress	Jadame	130		James
 131		Ogre Questbit set for Riki	Jadame	131		Riki
-132	Bring Galvinus in Ravage Roaming the basic ingredients for a potion of Pure Accuracy.		Jadame	132		James
+132	Bring Galvinus in Ravage Roaming the basic ingredients for a potion of Pure Accuracy.		Jadame	132		James	Potion of Pure Accuracy
 133		returned ingredients for a potion of Pure Accuracy	Jadame	133		James
 134		Gave Gem of Restoration to Blazen Stormlance	Jadame	134		James
-135	Find the Prophecies of the Snake for Pascella Tisk.	 	Jadame	135		James
+135	Find the Prophecies of the Snake for Pascella Tisk.	 	Jadame	135		James	Prophecies of the Snake	30	out01.odm	30	out01.odm	12288	6976		done q136
 136		Found Prophiecies of the Snake	Jadame	136		James
-137	Find Isthric the Tongue, brother of Rohtnax.  Return to Rohtnax in the village of Blood Drop on Dagger Wound Island.	 	Jadame	137		 James
+137	Find Isthric the Tongue, brother of Rohtnax.  Return to Rohtnax in the village of Blood Drop on Dagger Wound Island.	 	Jadame	137		 James	Isthric the Tongue	29	out01.odm	29	out01.odm	15384	4664		done a54
 138		Found Isthric the Tongue	Jadame	138		James
-139	Kill all Dire Wolves in Ravenshore. Return to Maddigan in Ravenshore.	 	Jadame	139		James
+139	Kill all Dire Wolves in Ravenshore. Return to Maddigan in Ravenshore.	 	Jadame	139		James	The Dire Wolves	71	out02.odm	71	out02.odm	2664	-3704		done q1553
 140		Killed all Dire Wolves in Ravenshore	Jadame	140		James
 141		Dire Wolf Questbit for Riki	Jadame	141		Riki
-142	Deliver Fire Resistance Potions to the six southernmost houses of Rust.  Return to Hobert in Rust.		Jadame	142		James
+142	Deliver Fire Resistance Potions to the six southernmost houses of Rust.  Return to Hobert in Rust.		Jadame	142		James	Fire Resistance for Rust	84	out04.odm	84	out04.odm	-8704	3336
 143		Delivered potion to house 1	Jadame	143		James
 144		Delivered potion to house 2	Jadame	144		James
 145		Delivered potion to house 3	Jadame	145		James
@@ -148,35 +148,35 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 147		Delivered potion to house 5	Jadame	147		James
 148		Delivered potion to house 6	Jadame	148		James
 149		Southern houses of Rust all have Potions of Fire Resistance.	Jadame	149		James
-150	Find a Dragonbane Flower for Calindril in Garrote Gorge.	 	Jadame	150		James
+150	Find a Dragonbane Flower for Calindril in Garrote Gorge.	 	Jadame	150		James	Dragonbane for Calindril	87	out05.odm	87	out05.odm	7288	-598		done q151
 151		Found Dragonbane for Dragon Hunters	Jadame	151		James
-152	Find a Dragonbane Flower for the Balion Tearwing in the Garrote Gorge Dragon Caves.	 	Jadame	152		James
+152	Find a Dragonbane Flower for the Balion Tearwing in the Garrote Gorge Dragon Caves.	 	Jadame	152		James	Dragonbane for Balion	89	out05.odm	89	out05.odm	6168	12453		done q153
 153		Found Dragonbane for Dragons	Jadame	153		James
-154	Kill all the Dragons in the Garrote Gorge wilderness area. Return to Avalon in Garrote Gorge.	 	Jadame	154		James
+154	Kill all the Dragons in the Garrote Gorge wilderness area. Return to Avalon in Garrote Gorge.	 	Jadame	154		James	Dragons of Garrote Gorge	90	out05.odm	90	out05.odm	9320	-5536
 155		Killed all Dragons in Garrote Gorge Area	Jadame	155		James
 156		Questbit set for Riki	Jadame	156		James
-157	Kill all the Dragon Hunter's in the Garrote Gorge wilderness area. Return to Jerin Flame-eye in the Garrote Gorge Dragon Caves.	 	Jadame	157		James
+157	Kill all the Dragon Hunter's in the Garrote Gorge wilderness area. Return to Jerin Flame-eye in the Garrote Gorge Dragon Caves.	 	Jadame	157		James	Hunters of Garrote Gorge	91	out05.odm	91	out05.odm	6168	12453
 158		Killed all Dragon Hunters in Garrote Gorge wilderness area	Jadame	158		James
 159		Questbit set for Riki	Jadame	159		James
-160	Find the Legendary Drum of Victory. Return it to Zelim in Garrote Gorge.	 	Jadame	160		James
+160	Find the Legendary Drum of Victory. Return it to Zelim in Garrote Gorge.	 	Jadame	160		James	The Drum of Victory	92	out05.odm	92	out05.odm	9640	-7184
 161		Found the Drum of Victory	Jadame	161		James
-162	Find Iseldir's Puzzle Box for Benefice of Shadowspire.	 	Jadame	162		James
+162	Find Iseldir's Puzzle Box for Benefice of Shadowspire.	 	Jadame	162		James	Iseldir's Puzzle Box	94	out06.odm	94	out06.odm	-160	-14808
 163		Found  Iseldir's Puzzle Box	Jadame	163		James
-164	Find a Vial of Grave Dirt. Return it to Halien in Shadowspire.	 	Jadame	164		James
+164	Find a Vial of Grave Dirt. Return it to Halien in Shadowspire.	 	Jadame	164		James	A Vial of Grave Dirt	95	out06.odm	95	out06.odm	-3844	-14680
 165		Found Vial of Grave Dirt	Jadame	165		James
-166	Find the Bone of Doom for Tantilion of Shadowspire.	 	Jadame	166		James
+166	Find the Bone of Doom for Tantilion of Shadowspire.	 	Jadame	166		James	The Bone of Doom	93	out06.odm	93	out06.odm	-7008	-14112
 167		Found Bone of Doom	Jadame	167		James
 168		Found the treasure of the Dread Pirate Stanley!	Jadame	168		James
 169		Named Novice Bounty Hunter by the Guild of Bounty Hunters	Jadame	169		James
 170		Named Journeyman Bounty Hunter by the Guild of Bounty Hunters	Jadame	170		James
 171		Named Novice Master Hunter by the Guild of Bounty Hunters	Jadame	171		James
-172	Challenge the Arcomage Champion in each tavern of Jadame.	 	Jadame	172		James
-173	Win a game of Arcomage in all eleven taverns, then return to Tonk Blueswan in Ravenshore.	 	Jadame	173		James
+172	Challenge the Arcomage Champion in each tavern of Jadame.	 	Jadame	172		James	The Arcomage Champion
+173	Win a game of Arcomage in all eleven taverns, then return to Tonk Blueswan in Ravenshore.	 	Jadame	173		James	Arcomage Across Jadame	222	out02.odm	222	out02.odm	17240	192		done q175 a41
 174		Won all Arcomage games	Jadame	174		James
 175		Finished ArcoMage Quest - Get the treasure	Jadame	175		James
-176	Find a wheel of Frelandeau Cheese. Bring it to Asael Fromago in Alvar.		Jadame	176		TomO
-177	Find a log of Eldenbrie Cheese. Bring it to Asael Fromago in Alvar.		Jadame	177		TomO
-178	Find a ball of Dunduck Cheese. Bring it to Asael Fromago in Alvar.		Jadame	178		TomO
+176	Find a wheel of Frelandeau Cheese. Bring it to Asael Fromago in Alvar.		Jadame	176		TomO	Frelandeau Cheese	254	out03.odm	254	out03.odm	11120	21112		with 177 178; done q179 a42
+177	Find a log of Eldenbrie Cheese. Bring it to Asael Fromago in Alvar.		Jadame	177		TomO	Eldenbrie Cheese	254	out03.odm	254	out03.odm	11120	21112		with 176 178; done q179 a42
+178	Find a ball of Dunduck Cheese. Bring it to Asael Fromago in Alvar.		Jadame	178		TomO	Dunduck Cheese	254	out03.odm	254	out03.odm	11120	21112		with 176 177; done q179 a42
 179		Quests 176-178 done.	Jadame	179		TomO
 180		Ravenshore Town Portal	Jadame	180		Riki
 181		Alvar Town Portal	Jadame	181		Riki
@@ -234,7 +234,7 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 233		You have Pissed of the Dragons	Jadame	233		0
 234		You have Pissed of the Dragon hunters	Jadame	234		0
 235		Have talked to Escaton	Jadame	235		TomO
-236	Find the treasure of the Dread Pirate Stanley.	 	Jadame	236		James
+236	Find the treasure of the Dread Pirate Stanley.	 	Jadame	236		James	The Dread Pirate's Treasure	96	out13.odm	96	out13.odm	-11448	768
 237		You got a flute	Jadame	237		0
 238		Talked to Masul before the alliance	Jadame	238		TomO
 239		for riki	Jadame	239		0
@@ -282,7 +282,7 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 281		Reagant spout area 6	Jadame	281		0
 282		False Report - I lost it!	Jadame	282		0
 283		Eclipse - I lost it!	Jadame	283		0
-284	Return to Fellmoon in Ravenshore and report your success in blackmailing the wererat smuggler, Arion Hunter.		Jadame	284		TomO
+284	Return to Fellmoon in Ravenshore and report your success in blackmailing the wererat smuggler, Arion Hunter.		Jadame	284		TomO	Report to Fellmoon	4	out02.odm	3	out02.odm	12864	-12096		after 9; done q24
 285		Got the Tele scroll in area 13	Jadame	285		Riki
 286		Did the conflux key quest	Jadame	286		Riki
 287	0	0	Jadame	287		0
@@ -511,12 +511,12 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 510	0	0	Jadame	510		0
 511	0	0	Jadame	511		0
 512	0	0	Antagarich	512		0
-513	Return a red potion to the Judge on Emerald Island.	0	Antagarich	513		Bryan
-514	Return a seashell to the Judge on Emerald Island.	0	Antagarich	514		Bryan
-515	Return a longbow to the Judge on Emerald Island.	0	Antagarich	515		Bryan
-516	Return a floor tile to the Judge on Emerald Island.	0	Antagarich	516		Bryan
-517	Return a musical instrument to the Judge on Emerald Island.	0	Antagarich	517		Bryan
-518	Return a wealthy hat to the Judge on Emerald Island.	0	Antagarich	518		Bryan
+513	Return a red potion to the Judge on Emerald Island.	0	Antagarich	513		Bryan	Scavenger Hunt: Red Potion		7out01.odm	341	7out01.odm	15904	8560		with 514 515 516 517 518; done q520
+514	Return a seashell to the Judge on Emerald Island.	0	Antagarich	514		Bryan	Scavenger Hunt: Seashell		7out01.odm	341	7out01.odm	15904	8560		with 513 515 516 517 518; done q521
+515	Return a longbow to the Judge on Emerald Island.	0	Antagarich	515		Bryan	Scavenger Hunt: Longbow		7out01.odm	341	7out01.odm	15904	8560		with 513 514 516 517 518; done q522
+516	Return a floor tile to the Judge on Emerald Island.	0	Antagarich	516		Bryan	Scavenger Hunt: Floor Tile		7out01.odm	341	7out01.odm	15904	8560		with 513 514 515 517 518; done q523
+517	Return a musical instrument to the Judge on Emerald Island.	0	Antagarich	517		Bryan	Scavenger Hunt: Instrument		7out01.odm	341	7out01.odm	15904	8560		with 513 514 515 516 518; done q524
+518	Return a wealthy hat to the Judge on Emerald Island.	0	Antagarich	518		Bryan	Scavenger Hunt: Wealthy Hat		7out01.odm	341	7out01.odm	15904	8560		with 513 514 515 516 517; done q525
 519		Finished Scavenger Hunt	Antagarich	519		Bryan
 520		Brought red potion	Antagarich	520		Bryan
 521		Brought seashell	Antagarich	521		Bryan
@@ -526,46 +526,46 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 525		Brought hat	Antagarich	525		Bryan
 526		Accepted Fireball wand from Malwick	Antagarich	526		Bryan
 527		Able to use boat to get off Emerald Island	Antagarich	527		Bryan
-528	Find the missing contestants on Emerald Island and bring back proof to Lord Markham.	0	Antagarich	528		Bryan
+528	Find the missing contestants on Emerald Island and bring back proof to Lord Markham.	0	Antagarich	528		Bryan	The Missing Contestants	340	7out01.odm	340; 350	7out01.odm	15904	8560		done a2
 529		No more docent babble	Antagarich	529		Bryan
-530	Go to Lord Markham's estate in Tatalia, steal the vase there, and return it to William Lasker in the Erathian Sewers.	0	Antagarich	530		Bryan
-531	Go to Watchtower 6 in the Deyja Moors, and move the weight from the top of the tower to the bottom of the tower.  Then return to William Lasker in the Erathian Sewers.	0	Antagarich	531		Bryan
+530	Go to Lord Markham's estate in Tatalia, steal the vase there, and return it to William Lasker in the Erathian Sewers.	0	Antagarich	530		Bryan	Lord Markham's Vase	354	7out03.odm	354	7out03.odm	2688	-9216		done q1560 q1561
+531	Go to Watchtower 6 in the Deyja Moors, and move the weight from the top of the tower to the bottom of the tower.  Then return to William Lasker in the Erathian Sewers.	0	Antagarich	531		Bryan	The Weight of Watchtower 6	354	7out03.odm	354	7out03.odm	2688	-9216		after 530; either 533; done q1562 q1563
 532		Watchtower 6.  Weight in the appropriate box.  Important for Global event 47 (Spy promotion)	Antagarich	532		
-533	Go to the Celestial Court in Celeste and kill Lady Eleanor Carmine.  Return with proof to Seknit Undershadow in the Deyja Moors.	0	Antagarich	533		Bryan
-534	Kill Wromthrax the Heartless in his cave in Tatalia, then talk to Sir Charles Quixote.	0	Antagarich	534		Bryan
+533	Go to the Celestial Court in Celeste and kill Lady Eleanor Carmine.  Return with proof to Seknit Undershadow in the Deyja Moors.	0	Antagarich	533		Bryan	Assassinate Lady Carmine	355	7out05.odm	355	7out05.odm	-18408	13696		after 530; either 531; done q1564 q1565
+534	Kill Wromthrax the Heartless in his cave in Tatalia, then talk to Sir Charles Quixote.	0	Antagarich	534		Bryan	Wromthrax the Heartless	356	7out03.odm	356	7out03.odm	-9600	8640		done q1590 q1591
 535		Killed dragon when on Crusader quest	Antagarich	535		Bryan
-536	Rescue Alice Hargreaves from William's Tower in the Deyja Moors then talk to Sir Charles Quixote.	0	Antagarich	536		Bryan
+536	Rescue Alice Hargreaves from William's Tower in the Deyja Moors then talk to Sir Charles Quixote.	0	Antagarich	536		Bryan	Rescue Alice Hargreaves	356	7out03.odm	356	7out03.odm	-9600	8640		after 534; either 538; done q1592 q1593
 537		Mini-dungeon Area 5.  Rescued/Captured Alice Hargreaves.	Antagarich	537		Bryan
-538	Capture Alice Hargreaves from her residence in Castle Gryphonheart and return her to William's Tower in the Deyja Moors.	0	Antagarich	538		Bryan
-539	Find the lost meditation spot in the Dwarven Barrows.	0	Antagarich	539		Bryan
-540	Go to the Temple of Baa in Avlee and kill the High Priest of Baa, then return to Bartholomew Hume in Harmondale.	0	Antagarich	540		Bryan
-541	Crack the code in the School of Sorcery in the Bracada Desert to reveal the location of the Tomb of Ashwar Nog'Nogoth.  Discover the tomb's location, enter it, and then return it to Stephan Sand in the Pit.	0	Antagarich	541		Bryan
-542	Retrieve the Perfect Bow from the Titans' Stronghold in Avlee and return it to Lawrence Mark in Harmondale.	0	Antagarich	542		Bryan
-543	Sabotage the lift in the Red Dwarf Mines in the Bracada Desert then return to Steagal Snick in Avlee.	0	Antagarich	543		Bryan
-544	Retrieve the Perfect Bow from the Titans' Stronghold in Avlee and return it to Steagal Snick in Avlee.	0	Antagarich	544		Bryan
-545	Win five arena challenges then return to Leda Rowan in the Bracada Desert.	0	Antagarich	545		Bryan
-546	Destroy all the undead in the Haunted House in the Barrow Downs and return to Frederick Org in Erathia.	0	Antagarich	546		Bryan
-547	Raid the Elven Treasury at Castle Navan in the Tularean Forest and return to Frederick Org in Erathia.	0	Antagarich	547		Bryan
-548	Calm the trees in the Tularean Forest by speaking to the Oldest Tree then return to Lysander Sweet in the Bracada Desert.	0	Antagarich	548		Bryan
-549	Solve the secret to the entrance of the Faerie Mound in Avlee and speak to the Faerie King.	0	Antagarich	549		Bryan
-550	Collect 10,000 gold worth of bounties from the Bounty Hunts in the town halls, then return to Ebednezer Sower in the Tularean Forest.	0	Antagarich	550		Bryan
-551	Find the Heart of the Forest in the Mercenary Guild in Tatalia and return it to the Oldest Tree in the Tularean Forest.	0	Antagarich	551		Bryan
+538	Capture Alice Hargreaves from her residence in Castle Gryphonheart and return her to William's Tower in the Deyja Moors.	0	Antagarich	538		Bryan	Capture Alice Hargreaves	357	7out05.odm	357	7out05.odm	-5120	-20096		after 534; either 536; done q1594 q1595
+539	Find the lost meditation spot in the Dwarven Barrows.	0	Antagarich	539		Bryan	The Lost Meditation Spot	377	7out02.odm	394	out11.odm	-13824	20080		done q1572 q1573
+540	Go to the Temple of Baa in Avlee and kill the High Priest of Baa, then return to Bartholomew Hume in Harmondale.	0	Antagarich	540		Bryan	The High Priest of Baa	377	7out02.odm	377	7out02.odm	-9061	-6064		after 539; either 541; done q1574 q1575
+541	Crack the code in the School of Sorcery in the Bracada Desert to reveal the location of the Tomb of Ashwar Nog'Nogoth.  Discover the tomb's location, enter it, and then return it to Stephan Sand in the Pit.	0	Antagarich	541		Bryan	The Tomb of Ashwar Nog'Nogoth	378	7out05.odm	378	7out05.odm	18912	6108		after 539; either 540; done q1576 q1577
+542	Retrieve the Perfect Bow from the Titans' Stronghold in Avlee and return it to Lawrence Mark in Harmondale.	0	Antagarich	542		Bryan	The Perfect Bow (Mark)	379	7out02.odm	379	7out02.odm	-14760	8296		after 543; either 544; done q1586 q1587
+543	Sabotage the lift in the Red Dwarf Mines in the Bracada Desert then return to Steagal Snick in Avlee.	0	Antagarich	543		Bryan	Sabotage the Red Dwarf Lift	380	out14.odm	380	out14.odm	13824	21408		done q1584 q1585
+544	Retrieve the Perfect Bow from the Titans' Stronghold in Avlee and return it to Steagal Snick in Avlee.	0	Antagarich	544		Bryan	The Perfect Bow (Snick)	380	out14.odm	380	out14.odm	13824	21408		after 543; either 542; done q1588 q1589
+545	Win five arena challenges then return to Leda Rowan in the Bracada Desert.	0	Antagarich	545		Bryan	Five Arena Challenges	381	7out06.odm	381	7out06.odm	1688	-6424		after 546; either 547; done q1568 q1569
+546	Destroy all the undead in the Haunted House in the Barrow Downs and return to Frederick Org in Erathia.	0	Antagarich	546		Bryan	The Haunted House	382	7out03.odm	382	7out03.odm	-7808	8768		done q1566 q1567
+547	Raid the Elven Treasury at Castle Navan in the Tularean Forest and return to Frederick Org in Erathia.	0	Antagarich	547		Bryan	The Elven Treasury	382	7out03.odm	382	7out03.odm	-7808	8768		after 546; either 545; done q1570 q1571
+548	Calm the trees in the Tularean Forest by speaking to the Oldest Tree then return to Lysander Sweet in the Bracada Desert.	0	Antagarich	548		Bryan	Calm the Trees	383	7out06.odm	383	7out06.odm	4384	-6136		after 549; either 550; done q1580 q1581
+549	Solve the secret to the entrance of the Faerie Mound in Avlee and speak to the Faerie King.	0	Antagarich	549		Bryan	The Faerie Mound	384	7out04.odm	391	out14.odm	1550	21181		done q1578 q1579
+550	Collect 10,000 gold worth of bounties from the Bounty Hunts in the town halls, then return to Ebednezer Sower in the Tularean Forest.	0	Antagarich	550		Bryan	10,000 Gold in Bounties	384	7out04.odm	384	7out04.odm	-12864	-5632		after 549; either 548; done q1582 q1583
+551	Find the Heart of the Forest in the Mercenary Guild in Tatalia and return it to the Oldest Tree in the Tularean Forest.	0	Antagarich	551		Bryan	The Heart of the Forest	392	7out04.odm	392	7out04.odm	15104	-16128		done q553 a23
 552		Talked to the Oldest Tree	Antagarich	552		Bryan
 553		Solved Tree quest	Antagarich	553		Bryan
-554	Purify the Altar of Evil in the Temple of the Moon on Evenmorn Isle then return to Rebecca Devine in Celeste.	0	Antagarich	554		Bryan
-555	Find the lost pirate map in the Tidewater Caverns in Tatalia and return to Daedalus Falk in the Deyja Moors.	0	Antagarich	555		Bryan
-556	Deface the Altar of Good in the Temple of the Sun on Evenmorn Isle then return to Daedalus Falk in the Deyja Moors.	0	Antagarich	556		Bryan
-557	Collect the six golem pieces and construct a complete golem, then return to Thomas Grey in the School of Sorcery.	0	Antagarich	557		Bryan
+554	Purify the Altar of Evil in the Temple of the Moon on Evenmorn Isle then return to Rebecca Devine in Celeste.	0	Antagarich	554		Bryan	Purify the Altar of Evil	385	7out06.odm	385	7out06.odm	-9728	10240		after 555; either 556; done q1609 q1610
+555	Find the lost pirate map in the Tidewater Caverns in Tatalia and return to Daedalus Falk in the Deyja Moors.	0	Antagarich	555		Bryan	The Lost Pirate Map	386	7out05.odm	386	7out05.odm	-15920	13456		done q576 q1607 q1608
+556	Deface the Altar of Good in the Temple of the Sun on Evenmorn Isle then return to Daedalus Falk in the Deyja Moors.	0	Antagarich	556		Bryan	Deface the Altar of Good	386	7out05.odm	386	7out05.odm	-15920	13456		after 555; either 554; done q1611 q1612
+557	Collect the six golem pieces and construct a complete golem, then return to Thomas Grey in the School of Sorcery.	0	Antagarich	557		Bryan	The Six Golem Pieces	387	7out06.odm	387	7out06.odm	1536	-16640		done q558 q1619 q1620
 558		Player Castle.  Golem should appear in castle bit.	Antagarich	558		Bryan
-559	Find the Book of Divine Intervention in the Breeding Zone in the Pit and return it to Thomas Grey in the School of Sorcery.	0	Antagarich	559		Bryan
-560	Retrieve the lich jars from the Proving Grounds in Celeste and bring them back to Halfgild Wynac in the Pit.	0	Antagarich	560		Bryan
-561	Visit the three stonehenge monoliths in Tatalia, the Evenmorn Islands, and Avlee, then return to Anthony Green in the Tularean Forest.	0	Antagarich	561		Bryan
+559	Find the Book of Divine Intervention in the Breeding Zone in the Pit and return it to Thomas Grey in the School of Sorcery.	0	Antagarich	559		Bryan	The Book of Divine Intervention	387	7out06.odm	387	7out06.odm	1536	-16640		after 557; either 560; done q1621 q1622
+560	Retrieve the lich jars from the Proving Grounds in Celeste and bring them back to Halfgild Wynac in the Pit.	0	Antagarich	560		Bryan	The Lich Jars	388	7out05.odm	388	7out05.odm	18912	6108		after 557; either 559; done q1624; pays x40000
+561	Visit the three stonehenge monoliths in Tatalia, the Evenmorn Islands, and Avlee, then return to Anthony Green in the Tularean Forest.	0	Antagarich	561		Bryan	The Three Monoliths	389	7out04.odm	389	7out04.odm	544	-6872		done q1613 q1614
 562		Visited all stonehenges	Antagarich	562		
 563		Visited stonehenge 1 (area 9)	Antagarich	563		
 564		Visited stonehenge 2 (area 13)	Antagarich	564		
 565		Visited stonehenge 3 (area 14)	Antagarich	565		
-566	Retrieve the bones of the Dwarf King from the tunnels between Stone City and Nighon and place them in their proper resting place in the Barrow Downs, then return to Anthony Green in the Tularean Forest.	0	Antagarich	566		Bryan
-567	Retrieve the dragon egg from the Dragon Cave in the Land of the Giants and return it to Tor Anwyn in Mount Nighon.	0	Antagarich	567		Bryan
+566	Retrieve the bones of the Dwarf King from the tunnels between Stone City and Nighon and place them in their proper resting place in the Barrow Downs, then return to Anthony Green in the Tularean Forest.	0	Antagarich	566		Bryan	The Dwarf King's Bones	389	7out04.odm	389	7out04.odm	544	-6872		after 561; either 567; done q1615 q1616
+567	Retrieve the dragon egg from the Dragon Cave in the Land of the Giants and return it to Tor Anwyn in Mount Nighon.	0	Antagarich	567		Bryan	The Nighon Dragon Egg	390	out10.odm	390	out10.odm	6136	-14056		after 561; either 566; done q1617 q1618 q1687
 568		Watchtower 6.  Taken the weight from the upper gatehouse.  Spy promo quest	Antagarich	568		
 569		Solved the code puzzle.  Ninja promo quest	Antagarich	569		
 570		Destroyed critter generator in dungeon.  Warrior Mage promo quest.	Antagarich	570		
@@ -585,11 +585,11 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 584		Placed Golem Abbey normal head	Antagarich	584		Bryan
 585		Finished constructing Golem with Abbey normal head	Antagarich	585		Bryan
 586		Finished constructing Golem with normal head	Antagarich	586		Bryan
-587	Clean out Castle Harmondale and return to the Butler in the tavern, On the House, in Harmondale.	Given by butler at the door to the player castle.	Antagarich	587		
-588	Rescue the dwarves from the Red Dwarf Mines and return to the Dwarf King in Stone City in the Barrow Downs.		Antagarich	588		Bryan
-589	Retrieve plans from Fort Riverstride and return them to Eldrich Parson in Castle Navan in the Tularean Forest.		Antagarich	589		Bryan
-590	Rescue Loren Steel from the Tularean Caves in the Tularean Forest and return him to Queen Catherine.		Antagarich	590		Bryan
-591	Retrieve Gryphonheart's Trumpet from the battle in the Tularean Forest and return it to whichever side you choose.		Antagarich	591		Bryan
+587	Clean out Castle Harmondale and return to the Butler in the tavern, On the House, in Harmondale.	Given by butler at the door to the player castle.	Antagarich	587			Clean Out Castle Harmondale	397	7out02.odm	397	7out02.odm	-5184	13120		done a3
+588	Rescue the dwarves from the Red Dwarf Mines and return to the Dwarf King in Stone City in the Barrow Downs.		Antagarich	588		Bryan	The Captive Dwarves	398	out11.odm	398	out11.odm	-2880	3072		after 658; done q610 a4
+589	Retrieve plans from Fort Riverstride and return them to Eldrich Parson in Castle Navan in the Tularean Forest.		Antagarich	589		Bryan	The Riverstride Plans	409	7out04.odm	409	7out04.odm	-18688	-10240		either 606; closed by 877 878 879 883; done q592 q1558
+590	Rescue Loren Steel from the Tularean Caves in the Tularean Forest and return him to Queen Catherine.		Antagarich	590		Bryan	Rescue Loren Steel	408	7out03.odm	408	7out03.odm	-384	9984		either 607; closed by 876 884 885 886; done q593 q1556
+591	Retrieve Gryphonheart's Trumpet from the battle in the Tularean Forest and return it to whichever side you choose.		Antagarich	591		Bryan	Gryphonheart's Trumpet		7out04.odm	408; 406; 407; 409; 413	7out03.odm	-384	9984		done q596 q597 q659
 592		Gave plans to elfking	Antagarich	592		Bryan
 593		Gave Loren to Catherine	Antagarich	593		Bryan
 594		Gave false plans to elfking (betray)	Antagarich	594		Bryan
@@ -604,22 +604,22 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 603		Told Elfking about fake plans	Antagarich	603		Bryan
 604		Fort Riverstride.  Opened chest with plans	Antagarich	604		
 605		Tularean Caves.  Got Loren	Antagarich	605		
-606	Give false Riverstride plans to Eldrich Parson in Castle Navan in the Tularean Forest.		Antagarich	606		Bryan
-607	Return the Loren imposter to Queen Catherine in Castle Gryphonheart in Erathia.		Antagarich	607		Bryan
+606	Give false Riverstride plans to Eldrich Parson in Castle Navan in the Tularean Forest.		Antagarich	606		Bryan	False Plans for Parson	408	7out03.odm	409	7out04.odm	-18688	-10240		either 589; closed by 878 879 883; done q594 q1559
+607	Return the Loren imposter to Queen Catherine in Castle Gryphonheart in Erathia.		Antagarich	607		Bryan	The Loren Imposter	409	7out04.odm	408	7out03.odm	-384	9984		either 590; closed by 876 885 886; done q595 q1557
 608		Built Castle to Level 3 (good)NO LONGER USED(Riki)	Antagarich	608		Bryan
 609		Built Castle to Level 3 (evil)NO LONGER USED(Riki)	Antagarich	609		Bryan
 610		Built Castle to Level 2 (rescued dwarf guy)	Antagarich	610		Bryan
 611		Chose the path of Light	Antagarich	611		Bryan
 612		Chose the path of Dark	Antagarich	612		Bryan
-613	Complete the Walls of Mist without killing a single opponent and return to Gavin Magnus in Castle Lambent in Celeste.		Antagarich	613		Bryan
+613	Complete the Walls of Mist without killing a single opponent and return to Gavin Magnus in Castle Lambent in Celeste.		Antagarich	613		Bryan	The Walls of Mist	418	7out06.odm	418	7out06.odm	-9728	10240		after 664; either 640; done q626 q1605 a6
 614		Completed Proving Grounds without killing a single creature	Antagarich	614		Bryan
-615	Retrieve the altar piece from the Temple of Light in Celeste and the Temple of Dark in the Pit and return them to Resurectra in Castle Lambent in Celeste.		Antagarich	615		Bryan
-616	Go to Colony Zod in the Land of the Giants and slay Xenofex then return to Resurectra in Castle Lambent in Celeste.	0	Antagarich	616		Bryan
+615	Retrieve the altar piece from the Temple of Light in Celeste and the Temple of Dark in the Pit and return them to Resurectra in Castle Lambent in Celeste.		Antagarich	615		Bryan	The Altar Pieces (Light)	419	7out06.odm	419	7out06.odm	-9728	10240		after 613; with 618 620; either 634; done q627
+616	Go to Colony Zod in the Land of the Giants and slay Xenofex then return to Resurectra in Castle Lambent in Celeste.	0	Antagarich	616		Bryan	Slay Xenofex (Light)	419	7out06.odm	419	7out06.odm	-9728	10240		after 621; either 635
 617		Slayed Xenofex	Antagarich	617		0
-618	Investigate the Wine Cellar in Tatalia and return to Crag Hack in Castle Lambent in Celeste.	0	Antagarich	618		Bryan
+618	Investigate the Wine Cellar in Tatalia and return to Crag Hack in Castle Lambent in Celeste.	0	Antagarich	618		Bryan	The Wine Cellar	420	7out06.odm	420	7out06.odm	-9728	10240		after 613; with 615 620; either 637; done q628 a22
 619		Slayed the vampire	Antagarich	619		0
-620	Retrieve the Case of Soul Jars from Castle Gloaming in the Pit and return to Sir Caneghem in Celeste.	0	Antagarich	620		Bryan
-621	Assassinate Tolberti in his house in the Pit and return his control cube to Robert the Wise in Celeste.	0	Antagarich	621		Bryan
+620	Retrieve the Case of Soul Jars from Castle Gloaming in the Pit and return to Sir Caneghem in Celeste.	0	Antagarich	620		Bryan	Soul Jars of Castle Gloaming	421	7out06.odm	421	7out06.odm	-9728	10240		after 613; with 615 618; either 636; done q629
+621	Assassinate Tolberti in his house in the Pit and return his control cube to Robert the Wise in Celeste.	0	Antagarich	621		Bryan	Assassinate Tolberti	422	7out06.odm	422	7out06.odm	-9728	10240		after 615; either 639; done a25
 622		Finished Necro Proving Grounds	Antagarich	622		Bryan
 623		Finished Necro Task 2 - Temple of Light	Antagarich	623		Bryan
 624		Finished Necro Task 3 - Soul Jars	Antagarich	624		Bryan
@@ -632,16 +632,16 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 631		Killed Evil MM3 Person	Antagarich	631		Bryan
 632		Got Hive part	Antagarich	632		Bryan
 633		Got the sci-fi part	Antagarich	633		Bryan
-634	Retrieve the altar piece from the Temple of Light in Celeste and the Temple of Dark in the Pit and return them to Kastore in the Pit.	0	Antagarich	634		Bryan
-635	Go to Colony Zod in the Land of the Giants and slay Xenofex then return to Kastore in the Pit.	0	Antagarich	635		Bryan
-636	Retrieve the Case of Soul Jars from the Warlocks in Thunderfist Mountain and bring them to Maximus in the Pit.	0	Antagarich	636		Bryan
-637	Destroy the magical defenses inside Clanker's Laboratory and return to Dark Shade in the Pit.	0	Antagarich	637		Bryan
+634	Retrieve the altar piece from the Temple of Light in Celeste and the Temple of Dark in the Pit and return them to Kastore in the Pit.	0	Antagarich	634		Bryan	The Altar Pieces (Dark)	423	7out05.odm	423	7out05.odm	18912	6108		after 640; with 636 637; either 615; done q623
+635	Go to Colony Zod in the Land of the Giants and slay Xenofex then return to Kastore in the Pit.	0	Antagarich	635		Bryan	Slay Xenofex (Dark)	423	7out05.odm	423	7out05.odm	18912	6108		after 639; either 616
+636	Retrieve the Case of Soul Jars from the Warlocks in Thunderfist Mountain and bring them to Maximus in the Pit.	0	Antagarich	636		Bryan	Soul Jars of the Warlocks	424	7out05.odm	424	7out05.odm	18912	6108		after 640; with 634 637; either 620; done q624
+637	Destroy the magical defenses inside Clanker's Laboratory and return to Dark Shade in the Pit.	0	Antagarich	637		Bryan	Clanker's Laboratory	425	7out05.odm	425	7out05.odm	18912	6108		after 640; with 634 636; either 618; done q625 a26
 638		Destroyed the magical defenses in Clanker's Lab	Antagarich	638		0
-639	Assassinate Robert the Wise in his house in Celeste and return to Tolberti in the Pit.	0	Antagarich	639		Bryan
-640	Complete the Breeding Zone and return to Archibald in the Pit.	0	Antagarich	640		Bryan
+639	Assassinate Robert the Wise in his house in Celeste and return to Tolberti in the Pit.	0	Antagarich	639		Bryan	Assassinate Robert the Wise	426	7out05.odm	426	7out05.odm	18912	6108		after 634; either 621; done a27
+640	Complete the Breeding Zone and return to Archibald in the Pit.	0	Antagarich	640		Bryan	The Breeding Zone	427	7out05.odm	427	7out05.odm	18912	6108		after 663; either 613; done q622 q1606 a28
 641		Completed Breeding Pit.	Antagarich	641		0
-642	Go to the Lincoln in the sea west of Avlee and retrieve the Oscillation Overthruster and return it to Resurectra in Celeste.	0	Antagarich	642		0
-643	Go to the Lincoln in the sea west of Avlee and retrieve the Oscillation Overthruster and return it to Kastore in the Pit.	0	Antagarich	643		0
+642	Go to the Lincoln in the sea west of Avlee and retrieve the Oscillation Overthruster and return it to Resurectra in Celeste.	0	Antagarich	642		0	The Oscillation Overthruster (Light)	419	7out06.odm	419	7out06.odm	-9728	10240		after 616; either 643
+643	Go to the Lincoln in the sea west of Avlee and retrieve the Oscillation Overthruster and return it to Kastore in the Pit.	0	Antagarich	643		0	The Oscillation Overthruster (Dark)	423	7out05.odm	423	7out05.odm	18912	6108		after 635; either 642
 644		Butler only shows up once (area 2)	Antagarich	644		Pete
 645		Player castle timer only happens once	Antagarich	645		Pete
 646		Arbiter Messenger only happens once	Antagarich	646		Pete
@@ -656,20 +656,20 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 655		Killed all monsters in Bandit cave	Antagarich	655		Bryan
 656		Alice Hargreaves in building only once	Antagarich	656		Bryan
 657		Membership to the School of Sorcery Scroll Shop	Antagarich	657		Bryan
-658	Talk to the Dwarves in Stone City in the Barrow Downs to find a way to repair Castle Harmondale.	0	Antagarich	658		0
+658	Talk to the Dwarves in Stone City in the Barrow Downs to find a way to repair Castle Harmondale.	0	Antagarich	658		0	The Dwarves of Stone City	397	7out02.odm	398	out11.odm	-2880	3072		after 587; done q742 q610 a4
 659		Gave artifact to arbiter	Antagarich	659		Bryan
 660		Got Lich Jar from Walls of Mist	Antagarich	660		Bryan
 661		Got Lich Jar from Thunderfist Mountain	Antagarich	661		Bryan
 662		Got Lich Jar from Castle Gloaming	Antagarich	662		Bryan
-663	Enter the Pit from the Hall of the Pit in the Deyja Moors, then talk to Archibald in Castle Gloaming in the Pit.	0	Antagarich	663		0
-664	Enter Celeste from the grand teleporter in the Bracada Desert, then talk to Gavin Magnus in Castle Lambent in Celeste.	0	Antagarich	664		0
-665	Choose a judge to succeed Judge Grey as Arbiter in Harmondale.	0	Antagarich	665		0
+663	Enter the Pit from the Hall of the Pit in the Deyja Moors, then talk to Archibald in Castle Gloaming in the Pit.	0	Antagarich	663		0	Enter the Pit		7out02.odm	427	7out05.odm	18912	6108		after 665; either 664
+664	Enter Celeste from the grand teleporter in the Bracada Desert, then talk to Gavin Magnus in Castle Lambent in Celeste.	0	Antagarich	664		0	Enter Celeste		7out02.odm	418	7out06.odm	-9728	10240		after 665; either 663
+665	Choose a judge to succeed Judge Grey as Arbiter in Harmondale.	0	Antagarich	665		0	Choose the Next Arbiter		7out02.odm		7out02.odm	20992	-6336		after 591; done q611 q612
 666		Got Scroll of Waves	Antagarich	666		0
-667	Retrieve the Lantern of Light from the Barrow Downs and return it to Tarin Withern in Harmondale.	Barrow Lantern Quest	Antagarich	667		James
-668	Retrieve Haldar's Remains from the Maze in Nighon and return them to Mazim Dusk in Nighon.	Haldar's Remains Quest	Antagarich	668		James
-669	Retrieve Davrik's Signet ring from the Bandit Caves in the northeast of Erathia and return it to Davrik Peladium in Harmondale.	Davrik's Ring Quest	Antagarich	669		James
-670	Take Sealed Letter to Lord Markham in Lord Markham's Manor in Tatalia for collector Norbert Thrush.		Antagarich	670		James
-671	Return Parson's Quill to Norbert Thrush in Erathia.		Antagarich	671		James
+667	Retrieve the Lantern of Light from the Barrow Downs and return it to Tarin Withern in Harmondale.	Barrow Lantern Quest	Antagarich	667		James	The Lantern of Light	432	7out02.odm	432	7out02.odm	-13050	10752		done a30
+668	Retrieve Haldar's Remains from the Maze in Nighon and return them to Mazim Dusk in Nighon.	Haldar's Remains Quest	Antagarich	668		James	Haldar's Remains	433	out10.odm	433	out10.odm	-640	-13176		done a32
+669	Retrieve Davrik's Signet ring from the Bandit Caves in the northeast of Erathia and return it to Davrik Peladium in Harmondale.	Davrik's Ring Quest	Antagarich	669		James	Davrik's Signet Ring	434	7out02.odm	434	7out02.odm	-5184	13120		done a34
+670	Take Sealed Letter to Lord Markham in Lord Markham's Manor in Tatalia for collector Norbert Thrush.		Antagarich	670		James	A Letter to Lord Markham	435	7out03.odm	340	7out13.odm	11000	-14976
+671	Return Parson's Quill to Norbert Thrush in Erathia.		Antagarich	671		James	Parson's Quill	340	7out13.odm	435	7out03.odm	-15472	8176		after 670; done a38
 672		Got Signet ring out of chest	Antagarich	672		Tim
 673		Got magic dust out of chest 	Antagarich	673		Tim
 674		Got lantern of light	Antagarich	674		Tim
@@ -689,33 +689,33 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 688		Visited Obelisk in Area 14	Antagarich	688		Riki
 689		Visited Obelisk in Area 39	Antagarich	689		Riki
 690		Open final Obelisk Chest	Antagarich	690		Riki
-691	Take the sealed letter to the Faerie King in the Hall under the Hill in Avlee.		Antagarich	691		Bryan
-692	Take the Faerie Pipes to Johann Kerrid in the Tularean Forest.		Antagarich	692		Bryan
-693	Go to the Mercenary Guild in Tatalia and talk to Niles Stantley within two weeks.	Goto Merc Guild	Antagarich	693		Bryan
-694	Steal the Tapestry from your associate's Castle and return it to Niles Stantley in the Mercenary Guild in Tatalia.	Do the Merc Guild Quest	Antagarich	694		Bryan
+691	Take the sealed letter to the Faerie King in the Hall under the Hill in Avlee.		Antagarich	691		Bryan	A Letter to the Faerie King	436	7out04.odm	391	out14.odm	1550	21181
+692	Take the Faerie Pipes to Johann Kerrid in the Tularean Forest.		Antagarich	692		Bryan	The Faerie Pipes	391	out14.odm	436	7out04.odm	-14320	-7536		after 691; done a39
+693	Go to the Mercenary Guild in Tatalia and talk to Niles Stantley within two weeks.	Goto Merc Guild	Antagarich	693		Bryan	Meet Niles Stantley	437	7out02.odm	438	7out13.odm	17920	16902		closed by 0
+694	Steal the Tapestry from your associate's Castle and return it to Niles Stantley in the Mercenary Guild in Tatalia.	Do the Merc Guild Quest	Antagarich	694		Bryan	Steal the Tapestry	438	7out13.odm	438	7out13.odm	17920	16902		after 693; closed by 0; done q702
 695		Failed either goto or do guild quest	Antagarich	695		Bryan
 696		Killed all castle monsters	Antagarich	696		Bryan
 697		Killed all outdoor monsters	Antagarich	697		Bryan
-698	Kill all the Troglodytes underneath Stone City and return to Spark Burnkindle in Stone City.	0	Antagarich	698		Bryan
-699	Kill all the Griffins in Erathia and the Bracada Desert and return to Seth Drakkson in the Deyja Moors.	0	Antagarich	699		Bryan
+698	Kill all the Troglodytes underneath Stone City and return to Spark Burnkindle in Stone City.	0	Antagarich	698		Bryan	Troglodytes Under Stone City	439	out11.odm	439	out11.odm	-2880	3072		done a40
+699	Kill all the Griffins in Erathia and the Bracada Desert and return to Seth Drakkson in the Deyja Moors.	0	Antagarich	699		Bryan	The Griffins	623	7out05.odm	623	7out05.odm	-19400	14456		done a51
 700		Killed all Erathian Griffins	Antagarich	700		Bryan
 701		Killed all Bracada Desert Griffins	Antagarich	701		Bryan
 702		Finished with Malwick & Assc.	Antagarich	702		Riki
 703		Turn on map in mdtXX(Dwarven Barrow)	Antagarich	703		Riki
 704		Turn on map in mdkXX(Dwarven Barrow)	Antagarich	704		Riki
 705		Turn on map in mdrXX(Dwarven Barrow)	Antagarich	705		Riki
-706	Find the fate of Darron's brother in the White Cliff Caves, then return to Darron Temper in Harmondale.	0	Antagarich	706		0
-707	Retrieve the Seasons' Stole from the Hall of the Pit and return it to Gary Zimm in the Bracada Desert.	0	Antagarich	707		0
+706	Find the fate of Darron's brother in the White Cliff Caves, then return to Darron Temper in Harmondale.	0	Antagarich	706		0	Darron's Brother	624	7out02.odm	624	7out02.odm	-7360	8896
+707	Retrieve the Seasons' Stole from the Hall of the Pit and return it to Gary Zimm in the Bracada Desert.	0	Antagarich	707		0	The Seasons' Stole	625	7out06.odm	625	7out06.odm	-1280	20032		done a52
 708		Find second entrance to Watchtower6	Antagarich	708		James
 709		Entered Faerie Mound	Antagarich	709		James
 710		Archibald in Clankers Lab now	Antagarich	710		0
 711		Take the Associate's Tapestry	Antagarich	711		0
-712	Retrieve the three statuettes and place them on the shrines in the Bracada Desert, Tatalia, and Avlee, then return to Thom Lumbra in the Tularean Forest.		Antagarich	712		0
+712	Retrieve the three statuettes and place them on the shrines in the Bracada Desert, Tatalia, and Avlee, then return to Thom Lumbra in the Tularean Forest.		Antagarich	712		0	The Three Statuettes	627	7out04.odm	627	7out04.odm	-11072	-6016		done a53
 713		Placed item 617 in out14(statue)	Antagarich	713		0
 714		Place item 618 in out13(statue)	Antagarich	714		0
 715		Place item 619 in out06(statue)	Antagarich	715		0
-716	Retrieve the three paintings and return them to Ferdinand Visconti in Tatalia.	0	Antagarich	716		0
-717	Win a game of Arcomage in all thirteen taverns, then return to Gina Barnes in Erathia.	0	Antagarich	717		0
+716	Retrieve the three paintings and return them to Ferdinand Visconti in Tatalia.	0	Antagarich	716		0	The Three Paintings	628	7out13.odm	628	7out13.odm	12384	-9344		done a55
+717	Win a game of Arcomage in all thirteen taverns, then return to Gina Barnes in Erathia.	0	Antagarich	717		0	Arcomage Across Antagarich	629	7out03.odm	629	7out03.odm	-13994	11968		done q756
 718		TP Buff Harmondale	Antagarich	718		0
 719		TP Buff Erathia	Antagarich	719		0
 720		TP Buff Tularean Forest	Antagarich	720		0
@@ -755,7 +755,7 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 754		Opened chest with shadow mask	Antagarich	754		0
 755		Killed High Preist of Baa	Antagarich	755		0
 756		Finished ArcoMage Quest - Get the treasure	Antagarich	756		0
-757	Congratulations	For Blinging	Antagarich	757		0
+757	Congratulations	For Blinging	Antagarich	757		0	-
 758		Visited The Land of the giants	Antagarich	758		0
 759		Control Cube only once	Antagarich	759		0
 760		Took area 2 hill fort	Antagarich	760		0
@@ -1103,71 +1103,71 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 1102		Lisa	Enroth	1102		
 1103		Lisa	Enroth	1103		
 1104		Lisa	Enroth	1104		
-1105	Show Sulman's letter to Andover Potbello in New Sorpigal.	Set when the party starts	Enroth	1105		Show Sulman's letter to Andover Potbello in New Sorpigal
-1106	Bring Sulman's letter to Regent Wilbur Humphrey at Castle Ironfist.	Set by Andover after you show him the letter	Enroth	1106		Bring Sulman's letter to Regent Wilbur Humphrey at Castle Ironfist
-1107	Find the Combination to the vault door in Goblinwatch and return to the Town Hall in New Sorpigal.	Set by Town Hall	Enroth	1107		Find the Combination to the vault door in Goblinwatch
-1108	Get the Chime of Harmony from the Temple of Baa and return to the New Sorpigal Town Hall.	Paul	Enroth	1108		Destroy the Altar of Evil in the Temple of Baa and return with the Chime of Harmony
+1105	Show Sulman's letter to Andover Potbello in New Sorpigal.	Set when the party starts	Enroth	1105		Show Sulman's letter to Andover Potbello in New Sorpigal	Sulman's Letter		oute3.odm	786	oute3.odm	-8704	-8690		closed by 1322
+1106	Bring Sulman's letter to Regent Wilbur Humphrey at Castle Ironfist.	Set by Andover after you show him the letter	Enroth	1106		Bring Sulman's letter to Regent Wilbur Humphrey at Castle Ironfist	A Letter for the Regent	786	oute3.odm	789	outd3.odm	17160	17032		after 1105; done a100
+1107	Find the Combination to the vault door in Goblinwatch and return to the Town Hall in New Sorpigal.	Set by Town Hall	Enroth	1107		Find the Combination to the vault door in Goblinwatch	The Goblinwatch Combination	1076	oute3.odm	1076	oute3.odm	-11240	-6536		done a95
+1108	Get the Chime of Harmony from the Temple of Baa and return to the New Sorpigal Town Hall.	Paul	Enroth	1108		Destroy the Altar of Evil in the Temple of Baa and return with the Chime of Harmony	The Chime of Harmony	1076	oute3.odm	1076	oute3.odm	-11240	-6536		after 1107; done a96
 1109		Paul	Enroth	1109		Discovered Combination in Goblin Watch
-1110	Find Lord Kilburn's Shield and return to Wilbur Humphrey in Castle Ironfist to report.	Paul	Enroth	1110		Find Lord Kilburn's Shield
+1110	Find Lord Kilburn's Shield and return to Wilbur Humphrey in Castle Ironfist to report.	Paul	Enroth	1110		Find Lord Kilburn's Shield	Lord Kilburn's Shield	789	outd3.odm	789	outd3.odm	17160	17032		after 1106; done a57
 1111		Paul	Enroth	1111		Talked to Traitor
-1112	Rescue a Damsel in Distress and return with her to Wilbur Humphrey in Castle Ironfist.	Paul	Enroth	1112		Rescue a Damsel in Distress
-1113	Slay Longfang Witherhide in his cave near Castle Darkmoor and return to Wilbur Humphrey in Castle Ironfist.	Paul	Enroth	1113		Slay Longfang Witherhide
-1114	Entertain Nicolai.	Paul	Enroth	1114		Entertain Nicolai
+1112	Rescue a Damsel in Distress and return with her to Wilbur Humphrey in Castle Ironfist.	Paul	Enroth	1112		Rescue a Damsel in Distress	A Damsel in Distress	789	outd3.odm	789	outd3.odm	17160	17032		done q1635 q1636
+1113	Slay Longfang Witherhide in his cave near Castle Darkmoor and return to Wilbur Humphrey in Castle Ironfist.	Paul	Enroth	1113		Slay Longfang Witherhide	Longfang Witherhide	789	outd3.odm	789	outd3.odm	17160	17032		after 1112; done q1637 q1638
+1114	Entertain Nicolai.	Paul	Enroth	1114		Entertain Nicolai	Entertain Nicolai	798	outd3.odm
 1115		91 D12 John Silver only talks to you once.	Enroth	1115		D12 John Silver only talks to you once.
 1116		92 D17, Given when Paladin Ghost tells party where Tiger Statue is.	Enroth	1116		D17, Given when Paladin Ghost tells party where Tiger Statue is.
 1117		93 D17, Used when QB 18 corpses buried.	Enroth	1117		D17, Used when QB 18 corpses buried.
 1118		94 D17, Used when QB 19 corpses buried.	Enroth	1118		D17, Used when QB 19 corpses buried.
-1119	Find and return Prince Nicolai to Castle Ironfist.	Walt	Enroth	1119		Find and return the Prince
-1120	Find the Third Eye and bring it to Prince Nicolai in Castle Ironfist.	Walt	Enroth	1120		Find the Third Eye
+1119	Find and return Prince Nicolai to Castle Ironfist.	Walt	Enroth	1119		Find and return the Prince	The Missing Prince		outd3.odm		outd3.odm	17160	17032		after 1114
+1120	Find the Third Eye and bring it to Prince Nicolai in Castle Ironfist.	Walt	Enroth	1120		Find the Third Eye	The Third Eye	798	outd3.odm	798	outd3.odm	17160	17032		after 1259; done q1221 q1201
 1121		Walt	Enroth	1121		Dark Containment quest taken by Archibald in Library
-1122	Capture the Prince of Thieves and bring him to Lord Anthony Stone at Castle Stone.	NPC	Enroth	1122		Capture the Prince of Thieves
+1122	Capture the Prince of Thieves and bring him to Lord Anthony Stone at Castle Stone.	NPC	Enroth	1122		Capture the Prince of Thieves	The Prince of Thieves	801	outc1.odm	801	outc1.odm	11280	-3088		done a60
 1123		Oracle	Enroth	1123		
 1124		Oracle	Enroth	1124		Oracle, when memory crystal alpha inserted
 1125		Oracle	Enroth	1125		Oracle, when memory crystal beta inserted
 1126		Oracle	Enroth	1126		Oracle, when memory crystal delta inserted
 1127		Oracle	Enroth	1127		Oracle, when memory crystal epsilon inserted
 1128		CD3	Enroth	1128		Given when you get memory crystal epsilon
-1129	Hire a Stonecutter and a Carpenter, bring them to Temple Stone in Free Haven to repair the Temple, and then return to Lord Anthony Stone at Castle Stone.	NPC	Enroth	1129		Rebuild Temple Stone
+1129	Hire a Stonecutter and a Carpenter, bring them to Temple Stone in Free Haven to repair the Temple, and then return to Lord Anthony Stone at Castle Stone.	NPC	Enroth	1129		Rebuild Temple Stone	Rebuild Temple Stone	801	outc1.odm	801	outc1.odm	11280	-3088		done q1647 q1648
 1130		NPC	Enroth	1130		Rebuilt Temple Stone Complete
-1131	Take the Sacred Chalice from the monks in their island temple east of Free Haven, return it to Temple Stone in Free Haven, and then return to Lord Stone at Castle Stone.	NPC	Enroth	1131		Find and replace the Sacred Chalice
+1131	Take the Sacred Chalice from the monks in their island temple east of Free Haven, return it to Temple Stone in Free Haven, and then return to Lord Stone at Castle Stone.	NPC	Enroth	1131		Find and replace the Sacred Chalice	The Sacred Chalice	801	outc1.odm	801	outc1.odm	11280	-3088		after 1129; done q1649 q1650
 1132		NPC	Enroth	1132		Placed Chalice in Temple
 1133		NPC	Enroth	1133		Marton Ferris sets cleric quest
-1134	Find and return the Hourglass of Time to Lord Albert Newton in Mist.	NPC	Enroth	1134		Retrieve the Hourglass of Time
-1135	Drink from the Fountain of Magic and return to Lord Albert Newton in Mist.	NPC	Enroth	1135		Drink from the Fountain of Magic
-1136	Retrieve the Crystal of Terrax and return to Lord Albert Newton in Mist.	NPC	Enroth	1136		Retrieve the Crystal of Terrax
-1137	Destroy the Devil's Outpost and return to Lord Osric Temper at Castle Temper.	NPC	Enroth	1137		Destroy the Devil's Outpost
-1138	Get Knight's nomination from Chadwick and return to Lord Osric Temper at Castle Temper.	NPC	Enroth	1138		Get nomination from Chadwick
-1139	Defeat the Warlord and bring proof to Osric Temper	NPC	Enroth	1139		Defeat the Warlord
-1140	Fix the prices of all 9 stables in the Kingdom and return to Lady Fleise in Silver Cove.	NPC	Enroth	1140		Fix the prices of all the stables in the Kingdom
+1134	Find and return the Hourglass of Time to Lord Albert Newton in Mist.	NPC	Enroth	1134		Retrieve the Hourglass of Time	The Hourglass of Time	790	oute2.odm	790	oute2.odm	-5368	-5920		done a58
+1135	Drink from the Fountain of Magic and return to Lord Albert Newton in Mist.	NPC	Enroth	1135		Drink from the Fountain of Magic	The Fountain of Magic	790	oute2.odm	790	oute2.odm	-5368	-5920		done q1639 q1640
+1136	Retrieve the Crystal of Terrax and return to Lord Albert Newton in Mist.	NPC	Enroth	1136		Retrieve the Crystal of Terrax	The Crystal of Terrax	790	oute2.odm	790	oute2.odm	-5368	-5920		after 1135; done q1641 q1642
+1137	Destroy the Devil's Outpost and return to Lord Osric Temper at Castle Temper.	NPC	Enroth	1137		Destroy the Devil's Outpost	The Devil's Outpost	791	outc2.odm	791	outc2.odm	16896	-12288		done a59
+1138	Get Knight's nomination from Chadwick and return to Lord Osric Temper at Castle Temper.	NPC	Enroth	1138		Get nomination from Chadwick	A Knight's Nomination	791	outc2.odm	791	outc2.odm	16896	-12288		done q1643 q1644
+1139	Defeat the Warlord and bring proof to Osric Temper	NPC	Enroth	1139		Defeat the Warlord	Defeat the Warlord	791	outc2.odm	791	outc2.odm	16896	-12288		after 1138; done q1645 q1646
+1140	Fix the prices of all 9 stables in the Kingdom and return to Lady Fleise in Silver Cove.	NPC	Enroth	1140		Fix the prices of all the stables in the Kingdom	Fix the Stable Prices	799	outd1.odm	799	outd1.odm	16384	-14064		done a61
 1141		NPC	Enroth	1141		visited all the stables for price fixing quest
-1142	Visit the Altar of the Sun in the circle of stones north of Silver Cove on an equinox or solstice (HINT:  March 20th is an equinox).	NPC	Enroth	1142		Visit the Altar of the Sun on an equinox or solstice
-1143	Visit the Altar of the Moon in the Temple of the Moon at midnight of a full moon.	NPC	Enroth	1143		Visit the Altar of the Moon at midnight of a full moon
-1144	End winter for Lord Stromgard at Castle Stromgard, and return to him with the good news.	NPC	Enroth	1144		End winter for Lord Stromgard
-1145	Retrieve the key to the Dragon Towers from Icewind Keep south of Whitecap, and bring it to Lord Stromgard at Castle Stromgard.	NPC	Enroth	1145		Retrieve the key to the Dragon Towers
-1146	Reset all of the Dragon Towers at each town and return to Lord Stromgard in Castle Stromgard.	NPC	Enroth	1146		Reset all of the Dragon Towers
+1142	Visit the Altar of the Sun in the circle of stones north of Silver Cove on an equinox or solstice (HINT:  March 20th is an equinox).	NPC	Enroth	1142		Visit the Altar of the Sun on an equinox or solstice	The Altar of the Sun	799	outd1.odm	1090	outd1.odm	15336	6520		done q1197
+1143	Visit the Altar of the Moon in the Temple of the Moon at midnight of a full moon.	NPC	Enroth	1143		Visit the Altar of the Moon at midnight of a full moon	The Altar of the Moon	799	outd1.odm	1091	outc2.odm	-18200	19528		after 1142; done q1198
+1144	End winter for Lord Stromgard at Castle Stromgard, and return to him with the good news.	NPC	Enroth	1144		End winter for Lord Stromgard	End the Winter	800	outc1.odm	800	outc1.odm	13824	16384		done q1199 a62
+1145	Retrieve the key to the Dragon Towers from Icewind Keep south of Whitecap, and bring it to Lord Stromgard at Castle Stromgard.	NPC	Enroth	1145		Retrieve the key to the Dragon Towers	The Dragon Tower Key	800	outc1.odm	800	outc1.odm	13824	16384		done q1655 q1656
+1146	Reset all of the Dragon Towers at each town and return to Lord Stromgard in Castle Stromgard.	NPC	Enroth	1146		Reset all of the Dragon Towers	Reset the Dragon Towers	800	outc1.odm	800	outc1.odm	13824	16384		after 1145; done q1657 q1658
 1147		NPC	Enroth	1147		visited all the towers
-1148	Kill Snergle in Snergle's Caverns and return with his axe to Avinril Smythers at The Haunt tavern in the Mire of the Damned.	NPC	Enroth	1148		Kill Snergle and return with his axe
-1149	Storm the Silver Helm Outpost near Mist and return with evidence of their corruption to the Constable of Mist.	NPC	Enroth	1149		silver helms are bad quest
-1150	Retrieve the candelabra from the Abandoned Temple for Andover Potbello in New Sorpigal.	NPC	Enroth	1150		Retrieve the candelabra for Andover Potbello
+1148	Kill Snergle in Snergle's Caverns and return with his axe to Avinril Smythers at The Haunt tavern in the Mire of the Damned.	NPC	Enroth	1148		Kill Snergle and return with his axe	Snergle's Axe	817	outc3.odm	817	outc3.odm	-20296	12928		done q1051 a79
+1149	Storm the Silver Helm Outpost near Mist and return with evidence of their corruption to the Constable of Mist.	NPC	Enroth	1149		silver helms are bad quest	The Silver Helm Outpost	822	oute2.odm	822	oute2.odm	5184	-15032		done a80
+1150	Retrieve the candelabra from the Abandoned Temple for Andover Potbello in New Sorpigal.	NPC	Enroth	1150		Retrieve the candelabra for Andover Potbello	The Candelabra	786	oute3.odm	786	oute3.odm	-8704	-8690		done a81
 1151		NPC	Enroth	1151		rescued melody
-1152	Retrieve the harp from the Dragoon's Caverns south of Castle Ironfist and return it to Andrew Besper in Castle Ironfist.	NPC	Enroth	1152		Retreive Andrew Besper's harp 
-1153	Retrieve Ethric's skull from his tomb west of Free Haven for Gabriel Cartman in Free Haven.	NPC	Enroth	1153		Retrieve Ethric's skull for Gabriel Cartman in Free Haven
-1154	Kill the Queen of the Spiders in the Abandoned Temple in New Sorpigal and return with her heart to Buford T. Allman in New Sorpigal.	NPC	Enroth	1154		kill the queen of the spiders
-1155	Deface the altar in the Monolith west of Silver Cove and return to Eleanor Vanderbilt in Silver Cove.	NPC	Enroth	1155		deface the altar quest
+1152	Retrieve the harp from the Dragoon's Caverns south of Castle Ironfist and return it to Andrew Besper in Castle Ironfist.	NPC	Enroth	1152		Retreive Andrew Besper's harp 	Andrew Besper's Harp	862	outd3.odm	862	outd3.odm	14064	5120		done a82
+1153	Retrieve Ethric's skull from his tomb west of Free Haven for Gabriel Cartman in Free Haven.	NPC	Enroth	1153		Retrieve Ethric's skull for Gabriel Cartman in Free Haven	Ethric's Skull	956	outc2.odm	956	outc2.odm	-1776	14800		done a83
+1154	Kill the Queen of the Spiders in the Abandoned Temple in New Sorpigal and return with her heart to Buford T. Allman in New Sorpigal.	NPC	Enroth	1154		kill the queen of the spiders	The Queen of the Spiders	992	oute3.odm	992	oute3.odm	-7014	-5648		done a84
+1155	Deface the altar in the Monolith west of Silver Cove and return to Eleanor Vanderbilt in Silver Cove.	NPC	Enroth	1155		deface the altar quest	The Monolith Altar	1052	outd1.odm	1052	outd1.odm	15488	-11296		done a85
 1156		NPC	Enroth	1156		successfully defaced the altar bit
 1157		NPC	Enroth	1157		bat guano quest
-1158	Destroy the crystal in the Temple of the Fist and return to Winston Schezar in Bootleg Bay.	NPC	Enroth	1158		give destroy crystal quest
+1158	Destroy the crystal in the Temple of the Fist and return to Winston Schezar in Bootleg Bay.	NPC	Enroth	1158		give destroy crystal quest	The Crystal of the Fist	1075	outd2.odm	1075	outd2.odm	-12792	-11240		done a87
 1159		NPC	Enroth	1159		destroyed the crystal bit
-1160	Rescue Emmanuel from the Temple of the Snake near Blackshire and return him to Joanne Cravitz in Blackshire.	NPC	Enroth	1160		find the husband quest
-1161	Find the lost artifact in the Dragoons' Keep near Castle Temper and return it to Zoltan Phelps in Free Haven.	NPC	Enroth	1161		give retrieve lost artifact quest
-1162	Rescue Sharry from the Shadow Guild Hideout and return with her to Frank Fairchild in New Sorpigal.	NPC	Enroth	1162		save sharry quest
-1163	Rescue Angela from the Abandoned Temple and return her to Violet Dawson in New Sorpigal.	NPC	Enroth	1163		save angela quest
-1164	Rescue Sherell from the cannibals on the islands east of Free Haven and return with her to Carlo Tormini in Free Haven.	NPC	Enroth	1164		rescue the prisoner quest
-1165	Destroy the Werewolf's altar in the Lair of the Wolf and return to Maria Trepan in Blackshire.	NPC	Enroth	1165		werewolf quest
+1160	Rescue Emmanuel from the Temple of the Snake near Blackshire and return him to Joanne Cravitz in Blackshire.	NPC	Enroth	1160		find the husband quest	Rescue Emmanuel	903	outb2.odm	903	outb2.odm	-14400	6976		done a88
+1161	Find the lost artifact in the Dragoons' Keep near Castle Temper and return it to Zoltan Phelps in Free Haven.	NPC	Enroth	1161		give retrieve lost artifact quest	The Lost Artifact	861	outc2.odm	861	outc2.odm	7344	9024		done a89
+1162	Rescue Sharry from the Shadow Guild Hideout and return with her to Frank Fairchild in New Sorpigal.	NPC	Enroth	1162		save sharry quest	Rescue Sharry	788	oute3.odm	788	oute3.odm	-11240	-6536		done a90
+1163	Rescue Angela from the Abandoned Temple and return her to Violet Dawson in New Sorpigal.	NPC	Enroth	1163		save angela quest	Rescue Angela	939	oute3.odm	939	oute3.odm	-6112	-5648		done a91
+1164	Rescue Sherell from the cannibals on the islands east of Free Haven and return with her to Carlo Tormini in Free Haven.	NPC	Enroth	1164		rescue the prisoner quest	Rescue Sherell	985	outc2.odm	985	outc2.odm	10304	13360		done a92
+1165	Destroy the Werewolf's altar in the Lair of the Wolf and return to Maria Trepan in Blackshire.	NPC	Enroth	1165		werewolf quest	The Werewolf's Altar	997	outb2.odm	997	outb2.odm	-14440	10360		done a94
 1166		NPC	Enroth	1166		set pearl active
-1167	Find the Pearl of Putrescence in the Lair of the Wolf and bring it to the Ghost of Balthasar, also in the Lair of the Wolf.	NPC	Enroth	1167		give pearl quest
-1168	Retrieve the jewelled egg from Castle Kriegspire and return it to Emil Lime in Kriegspire village.	NPC	Enroth	1168		give egg quest
-1169	Unward the doors in the Hall of the Fire Lord and return to the Lord of Fire, also in the Hall of the Fire Lord.	NPC	Enroth	1169		unward the doors quest
+1167	Find the Pearl of Putrescence in the Lair of the Wolf and bring it to the Ghost of Balthasar, also in the Lair of the Wolf.	NPC	Enroth	1167		give pearl quest	The Pearl of Putrescence	1080	outb2.odm	1080	outb2.odm	-13056	1787		done q1059 a93
+1168	Retrieve the jewelled egg from Castle Kriegspire and return it to Emil Lime in Kriegspire village.	NPC	Enroth	1168		give egg quest	The Jewelled Egg	986	outb1.odm	986	outb1.odm	12664	-16734		done a97
+1169	Unward the doors in the Hall of the Fire Lord and return to the Lord of Fire, also in the Hall of the Fire Lord.	NPC	Enroth	1169		unward the doors quest	The Hall of the Fire Lord	1083	outd2.odm	1083	outd2.odm	16384	-20096		done q1383 a99
 1170		NPC	Enroth	1170		unwarded the doors for fire lord
 1171		NPC	Enroth	1171		visited stable 1
 1172		NPC	Enroth	1172		visited stable 2
@@ -1184,11 +1184,11 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 1183		NPC	Enroth	1183		dragon tower 4
 1184		NPC	Enroth	1184		dragon tower 5
 1185		NPC	Enroth	1185		dragon tower 6
-1186	Find Memory Crystal Alpha in the Supreme Temple of Baa and restore it to a module altar at the Oracle beneath the High Council..	NPC	Enroth	1186		Restore Memory Crystal Alpha
-1187	Find Memory Crystal Beta in Castle Alamos and restore it to a module altar at the Oracle beneath the High Council.	NPC	Enroth	1187		Restore Memory Crystal Beta
-1188	Find Memory Crystal Delta in Castle Darkmoor and restore it to a module altar at the Oracle beneath the High Council.	NPC	Enroth	1188		Restore Memory Crystal Delta
-1189	Find Memory Crystal Epsilon in Castle Kriegspire and restore it to a module altar at the Oracle beneath the High Council.	NPC	Enroth	1189		Restore Memory Crystal Epsilon
-1190	Retrieve the Control Cube from the Tomb of Varn in Dragonsand and return to the Oracle beneath the High Council.	NPC	Enroth	1190		Retrieve the Control Cube
+1186	Find Memory Crystal Alpha in the Supreme Temple of Baa and restore it to a module altar at the Oracle beneath the High Council..	NPC	Enroth	1186		Restore Memory Crystal Alpha	Memory Crystal Alpha	793	outc2.odm	793	outc2.odm	12488	5368		after 1225; with 1187 1188 1189; done a75
+1187	Find Memory Crystal Beta in Castle Alamos and restore it to a module altar at the Oracle beneath the High Council.	NPC	Enroth	1187		Restore Memory Crystal Beta	Memory Crystal Beta	793	outc2.odm	793	outc2.odm	12488	5368		with 1186 1188 1189; done a75
+1188	Find Memory Crystal Delta in Castle Darkmoor and restore it to a module altar at the Oracle beneath the High Council.	NPC	Enroth	1188		Restore Memory Crystal Delta	Memory Crystal Delta	793	outc2.odm	793	outc2.odm	12488	5368		with 1186 1187 1189; done a75
+1189	Find Memory Crystal Epsilon in Castle Kriegspire and restore it to a module altar at the Oracle beneath the High Council.	NPC	Enroth	1189		Restore Memory Crystal Epsilon	Memory Crystal Epsilon	793	outc2.odm	793	outc2.odm	12488	5368		with 1186 1187 1188; done a75
+1190	Retrieve the Control Cube from the Tomb of Varn in Dragonsand and return to the Oracle beneath the High Council.	NPC	Enroth	1190		Retrieve the Control Cube	The Control Cube	793	outc2.odm	793	outc2.odm	12488	5368		after 1186; done a76
 1191		NPC	Enroth	1191		satisfied the council and exposed the traitor (you're allowed in)
 1192		NPC	Enroth	1192		exposed the traitor
 1193		NPC	Enroth	1193		you have the cube and are allowed to enter the sci fi dungeon
@@ -1222,11 +1222,11 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 1221		Quest item bits for seer	Enroth	1221		Tanir's Bell
 1222		Quest item bits for seer	Enroth	1222		Dark Containment
 1223		Quest item bits for seer	Enroth	1223		Key to Gharik's Laboratory
-1224	Find a cure for Slicker Silvertongue in the Superior Temple of Baa east of Castle Kriegspire and return to Wilbur Humphrey with the good news.	Wilbur Humphrey	Enroth	1224		Expose the Traitor Quest
-1225	Bring the the letter detailing Silvertongue's treason to the High Council in Free Haven.	NPC	Enroth	1225		
+1224	Find a cure for Slicker Silvertongue in the Superior Temple of Baa east of Castle Kriegspire and return to Wilbur Humphrey with the good news.	Wilbur Humphrey	Enroth	1224		Expose the Traitor Quest	A Cure for Silvertongue	789	outd3.odm	789; 1089	outd3.odm	17160	17032		done q1192 a63
+1225	Bring the the letter detailing Silvertongue's treason to the High Council in Free Haven.	NPC	Enroth	1225			Silvertongue's Treason	789	outd3.odm	1089	outc2.odm	12488	5368		after 1224; done q1192 a63
 1226		NPC	Enroth	1226		Killed Demon Queen
 1227		NPC	Enroth	1227		Once Emmanuel is found.
-1228	Find and destroy the Book of Liches in Castle Darkmoor and return to Terry Ros in Darkmoor village.	NPC	Enroth	1228		Lich Quest
+1228	Find and destroy the Book of Liches in Castle Darkmoor and return to Terry Ros in Darkmoor village.	NPC	Enroth	1228		Lich Quest	The Book of Liches	1115	outc3.odm	1115	outc3.odm	-17608	11520		done a102
 1229		NPC	Enroth	1229		Seer quest - On the quest for this month
 1230		NPC	Enroth	1230		Seer quest - Completed the quest this month
 1231		NPC	Enroth	1231		Seer quest - Finished January at least once
@@ -1241,7 +1241,7 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 1240		NPC	Enroth	1240		Seer quest - Finished October at least once
 1241		NPC	Enroth	1241		Seer quest - Finished November at least once
 1242		NPC	Enroth	1242		Seer quest - Finished December at least once
-1243	Place the statuettes in Sweet Water, Kriegspire, Dragonsand, Mire of the Damned, and Bootleg Bay and return to Twillen in Blackshire.	NPC	Enroth	1243		Statuette Quest
+1243	Place the statuettes in Sweet Water, Kriegspire, Dragonsand, Mire of the Damned, and Bootleg Bay and return to Twillen in Blackshire.	NPC	Enroth	1243		Statuette Quest	Twillen's Statuettes	872	outb2.odm	826	outb2.odm	-10216	13560		done q1245 a98
 1244		NPC	Enroth	1244		Give statuette chest
 1245		NPC	Enroth	1245		Give reward chest
 1246		NPC	Enroth	1246		Placed tiger
@@ -1257,7 +1257,7 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 1256		Quest item bits for seer	Enroth	1256		Navigator's Scroll
 1257		Quest item bits for seer	Enroth	1257		Engineer's Scroll
 1258		Quest item bits for seer	Enroth	1258		Communication Officer's Scroll
-1259	Obtain Arcane Magic from Archibald in the Royal Library in Castle Ironfist	NPC	Enroth	1259		Archibald bit for Oracle Quest
+1259	Obtain Arcane Magic from Archibald in the Royal Library in Castle Ironfist	NPC	Enroth	1259		Archibald bit for Oracle Quest	Archibald's Arcane Magic	793	outc2.odm	797	outd3.odm	17160	16776		after 1190; done q1201 q1222
 1260		NPC	Enroth	1260		Sparkle for Wizard Quest
 1261		NPC	Enroth	1261		No more Hive after you win
 1262		NPC	Enroth	1262		
@@ -1513,15 +1513,15 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 1512		NPC	Enroth	1512		
 1513		NPC	Enroth	1513		
 1514		NPC	Enroth	1514		
-1515	Price fixing: King's Highway in Kriegspire has not yet agreed to raise its prices.	NPC	Enroth	1140	1515	Loretta Fleise stable, shown while the quest is open
-1516	Price fixing: Blackshire Coach and Buggy in Blackshire has not yet agreed to raise its prices.	NPC	Enroth	1140	1516	Loretta Fleise stable, shown while the quest is open
-1517	Price fixing: White Cap Transport Co. in the Frozen Highlands has not yet agreed to raise its prices.	NPC	Enroth	1140	1517	Loretta Fleise stable, shown while the quest is open
-1518	Price fixing: Free Haven Travel East in Free Haven has not yet agreed to raise its prices.	NPC	Enroth	1140	1518	Loretta Fleise stable, shown while the quest is open
-1519	Price fixing: Free Haven Travel West in Free Haven has not yet agreed to raise its prices.	NPC	Enroth	1140	1519	Loretta Fleise stable, shown while the quest is open
-1520	Price fixing: Darkmoor Travel in the Mire of the Damned has not yet agreed to raise its prices.	NPC	Enroth	1140	1520	Loretta Fleise stable, shown while the quest is open
-1521	Price fixing: Abdul's Discount Travel in Silver Cove has not yet agreed to raise its prices.	NPC	Enroth	1140	1521	Loretta Fleise stable, shown while the quest is open
-1522	Price fixing: Royal Lines in Castle Ironfist has not yet agreed to raise its prices.	NPC	Enroth	1140	1522	Loretta Fleise stable, shown while the quest is open
-1523	Price fixing: New Sorpigal Coach Company in New Sorpigal has not yet agreed to raise its prices.	NPC	Enroth	1140	1523	Loretta Fleise stable, shown while the quest is open
+1515	Price fixing: King's Highway in Kriegspire has not yet agreed to raise its prices.	NPC	Enroth	1140	1515	Loretta Fleise stable, shown while the quest is open	Fix the Stable Prices
+1516	Price fixing: Blackshire Coach and Buggy in Blackshire has not yet agreed to raise its prices.	NPC	Enroth	1140	1516	Loretta Fleise stable, shown while the quest is open	Fix the Stable Prices
+1517	Price fixing: White Cap Transport Co. in the Frozen Highlands has not yet agreed to raise its prices.	NPC	Enroth	1140	1517	Loretta Fleise stable, shown while the quest is open	Fix the Stable Prices
+1518	Price fixing: Free Haven Travel East in Free Haven has not yet agreed to raise its prices.	NPC	Enroth	1140	1518	Loretta Fleise stable, shown while the quest is open	Fix the Stable Prices
+1519	Price fixing: Free Haven Travel West in Free Haven has not yet agreed to raise its prices.	NPC	Enroth	1140	1519	Loretta Fleise stable, shown while the quest is open	Fix the Stable Prices
+1520	Price fixing: Darkmoor Travel in the Mire of the Damned has not yet agreed to raise its prices.	NPC	Enroth	1140	1520	Loretta Fleise stable, shown while the quest is open	Fix the Stable Prices
+1521	Price fixing: Abdul's Discount Travel in Silver Cove has not yet agreed to raise its prices.	NPC	Enroth	1140	1521	Loretta Fleise stable, shown while the quest is open	Fix the Stable Prices
+1522	Price fixing: Royal Lines in Castle Ironfist has not yet agreed to raise its prices.	NPC	Enroth	1140	1522	Loretta Fleise stable, shown while the quest is open	Fix the Stable Prices
+1523	Price fixing: New Sorpigal Coach Company in New Sorpigal has not yet agreed to raise its prices.	NPC	Enroth	1140	1523	Loretta Fleise stable, shown while the quest is open	Fix the Stable Prices
 1524		marks quest items	Enroth	1524		scroll of dark containment
 1525		marks quest items	Enroth	1525		
 1526		marks quest items	Enroth	1526		
@@ -1710,10 +1710,10 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 1709		Replacement for HasNPCProfession ¹63 ver. 6	Shared	1709		
 1710		Replacement for NeedToTestIt ¹0 ver. 6	Shared	1710		
 1711		Replacement for NeedToTestIt ¹31 ver. 6	Shared	1711		
-1712	Mysterious woman asked you to travel in time and fulfill destinies of other heroes. Well...	Cross Continent Q	Shared	1712		
-1713	Enter The Controlled Breach, find Runaway Chaos and bring it to the Uneasy Origin Matter.	Cross Continent Q	Shared	1713		
-1714	Find your friends.	Cross Continent Q	Shared	1714		
-1715	Find entrance to the main Breach structure.	Cross Continent Q	Shared	1715		
+1712	Mysterious woman asked you to travel in time and fulfill destinies of other heroes. Well...	Cross Continent Q	Shared	1712			The Mysterious Woman
+1713	Enter The Controlled Breach, find Runaway Chaos and bring it to the Uneasy Origin Matter.	Cross Continent Q	Shared	1713			The Runaway Chaos
+1714	Find your friends.	Cross Continent Q	Shared	1714			Find Your Friends
+1715	Find entrance to the main Breach structure.	Cross Continent Q	Shared	1715			The Breach Entrance
 1716		Cross Continent Q	Shared	1716		
 1717		Cross Continent Q	Shared	1717		
 1718		Cross Continent Q	Shared	1718		

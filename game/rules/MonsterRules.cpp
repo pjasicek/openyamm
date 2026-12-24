@@ -55,6 +55,31 @@ void scaleMonster(GameplayMonsterBolsterResult &result, const DoomfallDifficulty
     result.spell1SkillLevel = scaleSkill(result.spell1SkillLevel);
     result.spell2SkillLevel = scaleSkill(result.spell2SkillLevel);
 }
+
+// A placed monster's own numbers raise the ones its row and the bolster gave it, and never lower them: against a strong
+// party the bolster can pass them. The facts keep the hit points, so that a save tells the monster's wounds from the
+// time before it had them.
+void applyPlacedNumbers(GameplayMonsterBolsterResult &result, const MonsterTable::PlacedMonsterNumbers &own)
+{
+    result.maxHp = std::max(result.maxHp, own.hitPoints);
+    result.rulesetFacts.maxHp = result.maxHp;
+    result.rulesetFacts.level = std::max(result.rulesetFacts.level, own.level);
+    result.armorClass = std::max(result.armorClass, own.armorClass);
+    const int rolls = own.damage.diceRolls;
+    const int sides = own.damage.diceSides;
+    const int bonus = own.damage.bonus;
+
+    if (rolls * (sides + 1) + 2 * bonus
+        <= result.attack1DamageDiceRolls * (result.attack1DamageDiceSides + 1) + 2 * result.attack1DamageBonus)
+    {
+        return;
+    }
+
+    result.attack1DamageDiceRolls = rolls;
+    result.attack1DamageDiceSides = sides;
+    result.attack1DamageBonus = bonus;
+    result.attack1MissileType = own.missileType;
+}
 }
 
 GameplayMonsterBolsterResult MonsterRules::resolveMonster(
@@ -82,6 +107,7 @@ void MonsterRules::limitGuardStrength(GameplayMonsterBolsterResult &guard, int b
 
     // Resolve each distinct troop type once at the map's current difficulty, without the guard's unique/boss rolls.
     context.pExistingFacts = nullptr;
+    context.uniqueNameId = 0;
     std::map<int16_t, int> counts;
     for (int16_t id : opponents)
     {
@@ -175,6 +201,21 @@ GameplayMonsterBolsterResult MonsterRules::resolveMonsterByRules(
     const MonsterEntry *pMonsterEntry) const
 {
     GameplayMonsterBolsterResult result = resolveGameplayMonsterBolster(context, stats, pMonsterEntry);
+
+    if (context.pMonsterTable != nullptr)
+    {
+        if (const MonsterTable::PlacedMonsterNumbers *pOwn = context.pMonsterTable->placedNumbers(context.uniqueNameId))
+        {
+            applyPlacedNumbers(result, *pOwn);
+
+            // A script's summon under such a name keeps the health it asked for (applySpawnRules).
+            if (context.pExistingFacts != nullptr && context.pExistingFacts->bossAffix == 0)
+            {
+                result.rulesetFacts.bossHealthMultiplier = context.pExistingFacts->bossHealthMultiplier;
+                scaleMonster(result, {result.rulesetFacts.bossHealthMultiplier, 1, 1, 1});
+            }
+        }
+    }
 
     if (context.pExistingFacts != nullptr && context.pExistingFacts->bossAffix != 0)
     {

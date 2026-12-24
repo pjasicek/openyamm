@@ -61,7 +61,7 @@ Per skill point, by mastery N/E/M/G:
 
 | Skill | Attack/pt | Recovery %/pt | AC (% of weapon bonus per (skill+10)) | Res (same basis) | Damage | Special (by mastery) |
 |---|---|---|---|---|---|---|
-| Staff | 1/2/3/4 | 0/0/0/0 | 0/2/3/4 | 0/2/3/4 (**party-wide**: every equipped staff adds to all) | +2 %/pt (min 1/pt) | M: stun (the paralysis buff) 10 % × s/estimateSkill(lvl) for 2 s; G: 4 s stun, usable with Unarmed (half the Unarmed skill replaces Armsmaster, and the full Unarmed attack and +2/pt damage are added too, `IT:3189-3199`) |
+| Staff | 1/2/3/4 | 0/0/0/0 | 0/2/3/4 | 0/2/3/4 (**party-wide**: every equipped staff adds to all) | +2 %/pt (min 1/pt) | M: stun (the paralysis buff) 10 % × s/estimateSkill(lvl) for 2 s; G: 4 s stun, usable with Unarmed (half the Unarmed skill replaces Armsmaster, and the full Unarmed attack and +4/pt damage are added too, `IT:3189-3199`) |
 | Sword | 1/2/3/4 | 0/1/1/2 | 0/0/1/2 | — | +2 %/pt | M: dual wield (not for Seraphim) |
 | Dagger | 1/2/3/4 | 0/0/0/1 | — | — | +2 %/pt | E: dual wield; M+: crit +5 % plus 1 %/pt divided by min(1+monLvl/200, 4) (only the per-point part is divided), per hand (`zzMaw-Stats.lua:83-95`) |
 | Axe | 1/2/3/4 | 0/1/1/1 | — | — | +2 %/pt | G: +1 % crit **damage** per point (`AXE_CRIT_DAMAGE_PER_SKILL`, `zzMaw-Stats.lua:52,100-110`) |
@@ -69,7 +69,7 @@ Per skill point, by mastery N/E/M/G:
 | Bow | 1/2/3/4 | 0/1/1/2 | — | — | **+4 %/pt** + flat +1/pt | M: 2 arrows; G: fire arrows (highest of fire/phys) |
 | Mace | 1/2/3/4 | 0 | — | — | +2 %/pt | M: stun 15 % × s/estimateSkill(lvl) × speedMult / min(1+lvl/150,3), 2 s; G: 4 s (both are the paralysis buff; `const.Minute*2`, 2 s per game minute, halved at M; `MC/Damage.lua:266-300`) |
 | Blaster | 1/2/3/4 | 0 | — | — | +4 %/pt | fixed 40 recovery, 0.4 melee mult |
-| Unarmed | 2/2/3/3 | 0/1/1/2 | — | — | +2 flat/pt (all four damage fields) | |
+| Unarmed | 2/2/3/3 | 0/1/1/2 | — | — | +4 flat/pt (all four damage fields) | |
 
 - **Base weapon recovery** (S:25-35, 425-440): Bow 100, Blaster 40, Staff 120, Axe 140, Sword 80, Spear 120,
   Mace 100, Dagger 60, × `(0.75 + itemLevel/500)` (item level capped 600), rounded to 10; two-handed ×1.25.

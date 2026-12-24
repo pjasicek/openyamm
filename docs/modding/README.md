@@ -7,7 +7,8 @@ command below from the core's root unless it says otherwise; `<mod repo>` is the
 ## Check support in this build
 
 Use the game and Map Studio from the same checkout. This guide describes v3.30.
-v3.29 lacks `api: "1.2"` and what needs it: a target's hit points in the damage hook, `evt.GetMapActorHp`, `evt.SetMapActorHp`,
+v3.29 lacks `api: "1.2"` and what needs it: the title, place and link fields of `quests`
+([Tables](TABLES.md)), a target's hit points in the damage hook, `evt.GetMapActorHp`, `evt.SetMapActorHp`,
 `evt.ReviveMapActor`, `evt.QuestGold`, `evt.ShareGift`, `evt.LearnSpell`, `ReputationInCurrentLocation`, a price
 multiplier with decimals, an item description over 200 bytes, MAW's `excluded_affixes` and topic titles from a script
 ([Lua](LUA.md#stock-event-functions-in-a-mod)). It asks the player to update the game for such a mod. In v3.29 a mod's

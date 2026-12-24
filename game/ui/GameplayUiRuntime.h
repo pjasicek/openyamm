@@ -272,6 +272,7 @@ public:
         int screenHeight,
         float fallbackWidth,
         float fallbackHeight) const;
+    EventDialogTopicLayout &eventDialogTopicLayout();
     std::optional<GameplayHudTextureHandle> ensureHudTextureLoaded(const std::string &textureName);
     std::optional<GameplayHudTextureHandle> ensureItemIconTextureLoaded(const std::string &textureName);
     std::optional<std::string> iconAnimationFrameTextureName(
@@ -541,6 +542,7 @@ private:
         std::optional<GameplayResolvedHudLayoutElement>,
         HudLayoutResolutionCacheKeyHash,
         HudLayoutResolutionCacheKeyEqual> m_hudLayoutResolutionCache;
+    EventDialogTopicLayout m_eventDialogTopicLayout;
     std::vector<GameplayHudTextureData> m_hudTextureHandles;
     // UV scales of cooked HUD art padded to whole 4x4 blocks, by texture handle (see GameplayHudTextureData::uScale).
     // How a texture draws through the HUD draw list, for the handles that need more than their own texture as it

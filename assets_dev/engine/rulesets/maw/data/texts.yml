@@ -71,8 +71,8 @@ spells:
       Drops a Fire Spike on the ground that waits for a creature to get near it before exploding. Fire Spikes last
       until you leave the map or they are triggered.
     expert: "Causes 1-<good>{mastery_dice}</> points of damage per point of skill, 5 spikes maximum"
-    master: "Causes 1-<good>{mastery_dice}</> points of damage per point of skill, 5 spikes maximum"
-    grandmaster: "Causes 1-<good>{mastery_dice}</> points of damage per point of skill, 5 spikes maximum"
+    master: "Causes 1-<good>{mastery_dice}</> points of damage per point of skill, 7 spikes maximum"
+    grandmaster: "Causes 1-<good>{mastery_dice}</> points of damage per point of skill, 9 spikes maximum"
   8:
     description: >-
       An aura: surrounds your characters with a very hot fire that is only harmful to others. It deals {add} + 1-{dice}
@@ -544,7 +544,7 @@ spells:
       with its Fire or Dark resistance, whichever is lower. Damage is {add} points plus 1-{dice} per point of skill.
   111:
     description: >-
-      Lifedrain damages the target and heals the vampire by a third of the damage done. It does {add} + 1-{dice}
+      Lifedrain damages the target and heals the vampire for part of the damage done. It does {add} + 1-{dice}
       points of damage per point of skill.
     master: "Damage {mastery_add} + 1-<good>{mastery_dice}</> per point of skill"
     grandmaster: "Damage {mastery_add} + 1-<good>{mastery_dice}</> per point of skill"
@@ -643,7 +643,8 @@ classes:
       grandmaster: "Deals <good>{percent}</> % of weapon damage"
     90:
       description: >-
-        A deadly bolt that deals <good>{percent}</> % of your weapon damage and heals you on a hit by twice your life leech.
+        A deadly bolt that deals <good>{percent}</> % of your weapon damage. A hit heals you as a 20 % life leech would,
+        or a 30 % one from Master.
       normal: ""
       expert: "Deals <good>{percent}</> % of weapon damage"
       master: "Deals <good>{percent}</> % of weapon damage"
@@ -747,10 +748,10 @@ classes:
 skills:
   Staff:
     append: >-
-      Each point raises the damage of the staff by 4 % (never less than 1 per point). At Grandmaster, Unarmed adds half
-      its skill to a staff's damage. From Expert, a staff in hand also adds Armor Class, and as much to the whole
-      party's resistances: the percent below of the staff's guard (it grows with the staff's power) for each point of
-      skill, counted as if you had 10 more points. {stun_line}{guard_line}
+      Each point raises the damage of the staff by 4 % (never less than 1 per point). At Grandmaster, Unarmed adds its
+      damage to a staff's, and half its skill adds damage as Armsmaster does. From Expert, a staff in hand also adds Armor
+      Class, and as much to the whole party's resistances: the percent below of the staff's guard (it grows with the staff's
+      power) for each point of skill, counted as if you had 10 more points. {stun_line}{guard_line}
     normal: "Attack +1 per point"
     expert: "Attack +2 per point; Armor Class and party resistances 2 % of the guard per point"
     master: "Attack +3 per point; Armor Class and party resistances 3 % of the guard per point; a chance to paralyse
@@ -796,10 +797,10 @@ skills:
   Bow:
     append: >-
       Each point adds 1 to the bow's damage and raises it by 4 % (never less than 1 per point).
-    normal: "Attack +1 per point"
-    expert: "Attack +2, speed +1 % per point"
-    master: "Attack +3, speed +1 % per point; shoots 2 arrows"
-    grandmaster: "Attack +4, speed +2 % per point; shoots fire arrows, dealing the higher of fire and physical damage"
+    normal: "Attack +2 per point"
+    expert: "Attack +3, speed +1 % per point"
+    master: "Attack +4, speed +1 % per point; shoots 2 arrows"
+    grandmaster: "Attack +5, speed +2 % per point; shoots fire arrows, dealing the higher of fire and physical damage"
   Mace:
     append: >-
       Each point raises the damage of the mace, Armsmaster and special abilities by 4 % (never less than 1 per point).
@@ -817,7 +818,7 @@ skills:
     grandmaster: "Attack +4 per point"
   Unarmed:
     append: >-
-      Unarmed blows deal 2 extra damage per point.
+      Unarmed blows deal 4 extra damage per point.
     normal: "Attack +2 per point"
     expert: "Attack +2, speed +1 % per point"
     master: "Attack +3, speed +1 % per point"
@@ -828,7 +829,7 @@ skills:
     normal: "Armor Class +4 %, resistances +4 % per point"
     expert: "Armor Class +6 %, resistances +6 % per point; no recovery penalty"
     master: "Armor Class +8 %, resistances +8 % per point"
-    grandmaster: "Armor Class +10 %, resistances +10 % per point; 15 % less damage taken"
+    grandmaster: "Armor Class +10 %, resistances +10 % per point; 15 % less magic damage taken"
   LeatherArmor:
     append: >-
       Wearing leather armor, the skill raises the Armor Class and resistances of all the armor you wear by a percent
@@ -854,6 +855,8 @@ skills:
     master: "Armor Class +5 %, resistances +2 % per point"
     grandmaster: "Armor Class +6 %, resistances +3 % per point; no recovery penalty"
   Dodging:
+    description: >-
+      Dodging raises your Armor Class while you wear no body armor. You may carry a shield.
     normal: "Armor Class +6 per point"
     expert: "Armor Class +8 per point"
     master: "Armor Class +10 per point; usable with leather armor"
@@ -889,8 +892,8 @@ skills:
       Current meditation: <mana>{med_now:1}</> spell points per second (<mana>{med_next:1}</> with one more point); twice that 20
       seconds after spell points last dropped, four times more again with no enemy near.
     normal: "Regains spell points over time"
-    expert: "A quarter more"
-    master: "Half again as much"
+    expert: "A third more"
+    master: "Two thirds more"
     grandmaster: "Twice as much"
   Learning:
     append: |-
@@ -951,7 +954,8 @@ class_skills:
     BodyMagic:
       description: >-
         Blood, only for Death Knights: physical damage taken falls by <good>{school_cut:1}</> %. Its mastery unlocks Blood
-        Leech, Regeneration, Asphyxiate and Superior Blood Leech; while Blood Leech is on, your blows leech life.
+        Leech, Regeneration, Asphyxiate and Superior Blood Leech. Your blows always leech a little life, and more
+        while Blood Leech is on.
       normal: "Effects vary per spell"
       expert: "Effects vary per spell"
       master: "Effects vary per spell"
@@ -1329,16 +1333,17 @@ stats:
 #   protection                                        Day of Protection's resistance at the potion's power
 #   meditation                                        the Meditation skill bonus
 #   step, skill_points, best_step, best_skill_points  Transcendence's step at this power and the best one drunk
-# Gems (Tooltip.lua:141-163): tier, max_power, skill_max, two_handed, body, helm, ring (the caps by item class),
-# drop_max_tier, tiers, combine.
+# Gems (Tooltip.lua:141-163): tier, max_power, two_handed, body, helm, ring (the caps by item class), skill_max,
+# two_handed_skill, body_skill, helm_skill, ring_skill (the same for a skill), drop_max_tier, tiers, combine.
 items:
-  gem: "A special Gem that raises an item's Enchant Strength: +3, +1 on a skill (choose it on the Workbench with an
-    item that has a base enchantment).\nMax Power is the highest Enchant Strength a Primordial item can roll, scaled by
-    the gem's tier.\n\n{combine} gems of a tier combine into 1 of the next on the Workbench. Gems drop up to tier
-    {drop_max_tier} below level 500 and up to tier {upper_drop_max_tier} from level 500. Combine gems to reach tier
-    {tiers}.\n\nTier: <value>{tier}</>\nMax Power: <value>{max_power}</>\n
-    Skills Max Power: <value>{skill_max}</>\n\nItem Modifier:\nTwo Handed Weapons: <value>{two_handed}</>\nBody Armor:
-    <value>{body}</>\nHelm-Boots-Gloves-Bow: <value>{helm}</>\nRings: <value>{ring}</>"
+  gem: "Raises one base enchantment of an item by 3, or by 1 if it is a skill, up to a limit set by the gem's tier. Use
+    it on the Workbench. If the item has two, the one with the smaller share of its limit rises.\n\n{combine} gems of a
+    tier combine into 1 of the next on the Workbench. Gems drop up to tier {drop_max_tier} below level 500 and up to tier
+    {upper_drop_max_tier} from level 500. Combine gems to reach tier {tiers}.\n\nTier: <value>{tier}</>\n\nHighest
+    strength this gem can reach:\nTwo-handed weapons: <value>{two_handed}</>, skills
+    <value>{two_handed_skill}</>\nBody armor: <value>{body}</>, skills <value>{body_skill}</>\nHelms, boots, gloves,
+    bows: <value>{helm}</>, skills <value>{helm_skill}</>\nRings: <value>{ring}</>, skills
+    <value>{ring_skill}</>\nOther items: <value>{max_power}</>, skills <value>{skill_max}</>"
   222: "<value>Heals {heal_small} Hit Points</>"
   223: "<value>Restores {mana_small} Spell Points</>"
   224: "Cures and prevents Weakness and induced Sleep for 6 hours."
@@ -1356,8 +1361,7 @@ items:
   236: "Hardens an item so that it breaks less easily."
   237: "Grants 5 charges of Protection from Magic, plus 1 for every 10 points of potion power, for 6 hours.\nFrom 50
     power it also protects from death and eradication."
-  238: "Adds one enchantment to an item that has none; the potion's power decides how strong it is.\nNeeds at least 20
-    power to work."
+  238: "Adds one enchantment to an item that has none; the potion's power decides how strong it is."
   239: "Cures and prevents the Stoned condition for 6 hours.\nRequires 20 power to work."
   240: "Raises Might and Accuracy by 10 plus the potion's power for 6 hours."
   241: "Raises Intellect and Personality by 10 plus the potion's power for 6 hours."
@@ -1382,14 +1386,14 @@ items:
   254: "Permanently raises Endurance, Speed and Luck by 20 for every 50 points of potion power. Only the part above
     the strongest potion of this kind already drunk is added.\n\nAt this power: step {step}. Best step already drunk:
     {best_step}."
-  255: "Permanently adds a random tier 3 elemental damage enchant to a weapon.\nRequires 50 power to work."
+  255: "Permanently adds a random tier 3 elemental damage enchant to a weapon.\nRequires 55 power to work."
   256: "Permanently gives a weapon with no enchantment the 'of Darkness' property.\nNeeds 100 power to work."
   257: "Increases all seven of your Statistics by {stat_light}% for 6 hours."
-  258: "Fixes the character's age at 60.\nRequires 50 power to work."
+  258: "Fixes the character's age at 60."
   259: "Permanently grants {skill_points} skill points (step {step}; one step for every 50 points of potion
     power).\nOnly the part above the strongest potion of this kind already drunk is added.\n\nBest step already drunk: {best_step}
     ({best_skill_points} skill points)"
-  260: "Fixes the character's age at 20.\nRequires 50 power to work."
+  260: "Fixes the character's age at 20."
   261: "Permanently raises Fire, Air, Water and Earth Resistance by 30 for every 50 points of potion power. Only the
     part above the strongest potion of this kind already drunk is added.\n\nAt this power: step {step}. Best step
     already drunk: {best_step}."

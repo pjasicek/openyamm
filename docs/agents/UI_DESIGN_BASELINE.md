@@ -129,6 +129,10 @@ earlier studies. Read it before changing the look or layout of any UI screen.
   jewelry/magnifier, context illustrations and teleport Close buttons, and removes the legacy shop frame fallback.
   Spellbook art remains intentional. Preserve the separate menu implementation when revisiting gameplay UI.
 
+- **The journal's Quests page** is a book of two leaves (user, 2026-12-22): mockup D of
+  [the study](../../level_generation/ui/quest_journal_20261222/README.md), with the giver's speech folded, the people
+  as rows above a large map. It supersedes the Quests page of the journal revision above. Behaviour:
+  [Quests page](../QUEST_JOURNAL.md).
 - The user approved **Carved Obsidian menus revision 03** (2026-09-28), including main/pause, save/load,
   continent/party creation, Settings, keyboard and credits. Start with the
   [approved menu study](../../level_generation/ui/menu_study_20260928/README.md) and its

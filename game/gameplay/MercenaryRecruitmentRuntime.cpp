@@ -44,23 +44,6 @@ constexpr std::array<uint32_t, 8> JadameBaseClassIds = {5, 8, 16, 20, 38, 40, 44
 constexpr std::array<uint32_t, 10> AntagarichBaseClassIds = {0, 4, 12, 16, 22, 26, 30, 34, 42, 48};
 constexpr std::array<uint32_t, 7> EnrothBaseClassIds = {0, 4, 12, 16, 26, 42, 48};
 
-uint32_t averagePartyLevel(const Party &party)
-{
-    if (party.members().empty())
-    {
-        return 1;
-    }
-
-    uint32_t totalLevel = 0;
-
-    for (const Character &member : party.members())
-    {
-        totalLevel += std::max<uint32_t>(1, member.level);
-    }
-
-    return std::max<uint32_t>(1, totalLevel / static_cast<uint32_t>(party.members().size()));
-}
-
 const ClassMultiplierEntry *classEntryForId(const ClassMultiplierTable *pClassMultiplierTable, uint32_t classId)
 {
     if (pClassMultiplierTable == nullptr)
@@ -1100,7 +1083,7 @@ EventRuntimeState::GeneratedMercenaryRecruit generateMercenary(
     character.portraitPictureId = pDoll != nullptr && pDoll->id > 0 ? pDoll->id - 1 : 0;
     character.portraitTextureName = portraitTextureNameForDoll(pDoll);
 
-    const uint32_t baseLevel = averagePartyLevel(party);
+    const uint32_t baseLevel = party.averageLevel();
     std::uniform_int_distribution<int> levelOffset(-5, 8);
     character.level = static_cast<uint32_t>(std::max<int>(1, static_cast<int>(baseLevel) + levelOffset(rng)));
     character.experience = static_cast<uint64_t>(character.level) * static_cast<uint64_t>(character.level - 1) * 500u;

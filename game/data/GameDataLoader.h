@@ -2,6 +2,7 @@
 
 #include "engine/AssetFileSystem.h"
 #include "game/arcomage/ArcomageTypes.h"
+#include "game/gameplay/QuestJournal.h"
 #include "game/gameplay/TrainerDirectory.h"
 #include "game/content/ContentModHandIns.h"
 #include "game/content/ContentModMapAdditions.h"
@@ -279,6 +280,7 @@ public:
     const MergedTeacherTopicTable &getMergedTeacherTopicTable() const;
     const MergedTeacherAutonoteTable &getMergedTeacherAutonoteTable() const;
     const TrainerDirectory &getTrainerDirectory() const;
+    const QuestJournalTable &getQuestJournalTable() const;
     const MergedNpcProfessionTable &getMergedNpcProfessionTable() const;
     const MergedNpcNameTable &getMergedNpcNameTable() const;
     const MergedNpcBtbTable &getMergedNpcBtbTable() const;
@@ -464,6 +466,7 @@ private:
     // Every skill teacher from the loaded tables, with trainer_places.txt (and the mounted worlds' own rows), the
     // Ledger of Teachers' teacher_ledger.yml and, when MM9 is mounted, Chedian's actor teachers.
     bool loadTrainerDirectory(const Engine::AssetFileSystem &assetFileSystem);
+    bool loadQuestJournalTable(const Engine::AssetFileSystem &assetFileSystem);
     // The mounted worlds' map entrances (tableContributions `map_entrances`, mode append), checked against map stats;
     // no contribution, no entrance markers.
     bool loadMapEntranceTable(const Engine::AssetFileSystem &assetFileSystem);
@@ -668,6 +671,7 @@ private:
     MergedTeacherTopicTable m_mergedTeacherTopicTable;
     MergedTeacherAutonoteTable m_mergedTeacherAutonoteTable;
     TrainerDirectory m_trainerDirectory;
+    QuestJournalTable m_questJournalTable;
     MergedNpcProfessionTable m_mergedNpcProfessionTable;
     MergedNpcNameTable m_mergedNpcNameTable;
     MergedNpcBtbTable m_mergedNpcBtbTable;

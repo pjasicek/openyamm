@@ -864,6 +864,8 @@ struct EventRuntimeState
     std::unordered_map<uint32_t, uint32_t> npcPictureOverrides;
     std::unordered_map<uint32_t, uint32_t> npcProfessionOverrides;
     std::unordered_map<std::string, uint32_t> generatedNpcIdsByActorKey;
+    // The generated NPCs who are women. Set again whenever a talk with one opens, so saves need not hold it.
+    std::unordered_set<uint32_t> femaleGeneratedNpcIds;
     std::unordered_map<uint32_t, GeneratedMercenaryRecruit> generatedMercenaryRecruitsByNpcId;
     std::unordered_map<uint32_t, uint32_t> npcItemOverrides;
     std::unordered_map<uint32_t, uint32_t> actorItemOverrides;

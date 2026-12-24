@@ -362,6 +362,9 @@ std::vector<MonsterModifierInfo> buildCatalogue()
                 number("pod_cooldown_max", 10.0f, 0.0f, 600.0f, "longest time between launches"),
                 number("pod_total", 0.0f, 0.0f, 1000.0f, "how many pods a turret launches in all (0: no limit)"),
                 number("pod_alive", 5.0f, 1.0f, 100.0f, "how many of its pods live at once at most"),
+                number("full_shot_level", 0.0f, 0.0f, 200.0f,
+                    "the average party level its attack missiles need for full damage; below it they deal less, "
+                    "down to half (0: always full)"),
                 number("melee_window_seconds", 0.0f, 0.0f, 60.0f,
                     "how long it is undead (immune) during each melee pass (0: never)"),
                 boolean("spawn_in", false, "a spawned one (p0 = 1) appears with its spawn clip"),
@@ -780,6 +783,7 @@ bool applyModifier(const ParsedModifier &parsed, const std::string &line, Monste
         profile.podCooldownMaxSeconds = parsed.numberOf("pod_cooldown_max");
         profile.podTotal = int16_t(parsed.numberOf("pod_total"));
         profile.podAlive = int16_t(parsed.numberOf("pod_alive"));
+        profile.fullShotLevel = int16_t(parsed.numberOf("full_shot_level"));
         profile.meleeWindowSeconds = parsed.numberOf("melee_window_seconds");
         profile.spawnIn = parsed.flagOf("spawn_in");
         profile.deathSpawnMonsterId = int16_t(parsed.numberOf("death_spawn"));

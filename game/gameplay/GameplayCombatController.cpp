@@ -9,6 +9,7 @@
 #include "game/party/SpellIds.h"
 #include "game/party/SpellSchool.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
+#include "game/gameplay/Mm9ActorRules.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemRuntime.h"
 #include "game/rules/ClassResources.h"
@@ -804,6 +805,28 @@ bool applyMemberHit(const GameplayCombatController::PendingCombatEventContext &c
     const bool applied = context.party.applyDamageToMember(index, amount, "", allowUnconscious);
     pWorld->finishDamage(hit, member.health, !dead && member.conditions.test(size_t(CharacterCondition::Dead)));
     return applied;
+}
+
+// The damage of a monster's hit on this party: less for the attack missiles of a monster that spares low-level parties
+// (Mm9AiProfile::fullShotLevel).
+int shotDamageForPartyLevel(
+    const GameplayCombatController::PendingCombatEventContext &context,
+    const GameplayCombatController::CombatEvent &event,
+    const GameplayCombatActorInfo &sourceActor)
+{
+    if (event.type != GameplayCombatController::CombatEventType::PartyProjectileImpact || event.spellId != 0
+        || event.damage <= 0)
+    {
+        return event.damage;
+    }
+
+    const MonsterTable *pMonsterTable = context.pWorldRuntime->monsterTable();
+    const MonsterModifierSet *pModifiers =
+        pMonsterTable != nullptr ? pMonsterTable->findModifiers(sourceActor.monsterId) : nullptr;
+
+    return pModifiers != nullptr && pModifiers->mm9Ai
+        ? mm9ShotDamage(event.damage, int(context.party.averageLevel()), pModifiers->mm9Ai->fullShotLevel)
+        : event.damage;
 }
 
 // The member's personal shield takes the hit first (Physical and Energy; every school at Shield Tech Master); what
@@ -2091,8 +2114,10 @@ void GameplayCombatController::handlePendingCombatEvents(
         }
     }
 
-    for (const CombatEvent &event : events)
+    for (const CombatEvent &recordedEvent : events)
     {
+        CombatEvent event = recordedEvent;
+
         if (event.type == CombatEventType::PartyProjectileActorImpact)
         {
             const Character *pSourceMember = context.party.combatant(event.sourcePartyMemberIndex);
@@ -2357,6 +2382,7 @@ void GameplayCombatController::handlePendingCombatEvents(
         if (sourceActor)
         {
             sourceAttackPreferences = sourceActor->attackPreferences;
+            event.damage = shotDamageForPartyLevel(context, event, *sourceActor);
         }
 
         std::optional<size_t> targetMemberIndex = context.coveringMember;
@@ -2409,7 +2435,7 @@ void GameplayCombatController::handlePendingCombatEvents(
                     {
                         const Character *pTarget = context.party.combatant(*targetMemberIndex);
 
-                        if (pTarget != nullptr && context.coverByOthers(event, *pTarget))
+                        if (pTarget != nullptr && context.coverByOthers(recordedEvent, *pTarget))
                         {
                             if (context.pRuntime != nullptr)
                             {

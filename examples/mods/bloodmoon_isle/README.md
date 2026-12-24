@@ -1,6 +1,6 @@
 # Bloodmoon Isle: the example content mod
 
-**Version 1.2.0 requires OpenYAMM 3.29 or later** (content API and mod Lua API 1.1). A save made with 1.1.2 goes
+**Version 1.3.0 requires OpenYAMM 3.30 or later** (content API 1.2, mod Lua API 1.1). A save made with 1.1.2 goes
 on with it; Evenmorn Island is rebuilt once. For saves started with 1.1.1, keep that version installed.
 On your first visit to the House of the Blood Moon, a bell calls a guard into the well. Defeat Abbot Corvin
 and ask Sister Vela about the silent bell.
@@ -200,7 +200,7 @@ From the repository root, an isolated game run with the example's mods folder an
     --mods "$PWD/examples/mods/bloodmoon_isle/mods" --set video.vsync=true --set debug.console=true --seconds 0
 ```
 
-The run's `game.log` says `Mods: bloodmoon_isle 1.2.0 is on`, and the console's `mods` command lists it. Add
+The run's `game.log` says `Mods: bloodmoon_isle 1.3.0 is on`, and the console's `mods` command lists it. Add
 `--set gameplay.language=cs` to play it in Czech. To install it into a user data folder the way a player does, use
 `oymap mod install <mod folder or .zip> --mods <user data>/mods --layout named` and `oymap mod enable bloodmoon_isle
 --mods <user data>/mods --layout named` ([NAMED_MODS.md](../../../docs/NAMED_MODS.md)). A save made with the mod loads only with it.

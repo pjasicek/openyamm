@@ -490,6 +490,11 @@ bool MawMapLevels::lists(const std::string &mapFileName) const
     return m_bands.contains(lowerCopy(mapFileName));
 }
 
+bool MawMapLevels::placeholderBand(const std::string &mapFileName) const
+{
+    return band(mapFileName) == std::array<double, 3>{1, 1, 1};
+}
+
 bool MawMapLevels::isHorizontalStarterMap(const std::string &mapFileName) const
 {
     return m_horizontalStarterMaps.contains(lowerCopy(mapFileName));

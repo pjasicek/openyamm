@@ -274,11 +274,15 @@ public:
     // chosen ruleset's rules, never given to the party the game starts with; Standard's for Standard.
     const GameRules &creationRules();
     // What the class line with the race can reach in the skill: the class table's caps, lifted where the game's
-    // rules lift them (MAW's Lone Discipline in a solo run).
+    // rules lift them (MAW's Lone Discipline in a solo run, a lone character's utility skills).
     CreationSkillReach ruledSkillReach(const std::string &className, uint32_t raceId, const std::string &skill);
+    // The same for the party's numbers and the class table.
+    CreationPartyCoverage ruledPartyCoverage(const std::vector<CreationPartyMember> &members);
+    std::function<SkillMastery(const std::string &className, const std::string &skill)> ruledClassReach(
+        uint32_t raceId);
     // The class/skill matrix of a character's class line with its race: the best cap of each skill, best first; a skill
     // that needs a promotion for it carries a "*".
-    std::vector<std::pair<std::string, uint32_t>> creationSkillMatrixLines(const Character &character) const;
+    std::vector<std::pair<std::string, uint32_t>> creationSkillMatrixLines(const Character &character);
     std::optional<TexturePixelsBgra> buildCreationPreviewDollPixels(
         const CharacterDollEntry &entry,
         const CharacterDollTypeEntry *pDollType);
@@ -345,7 +349,8 @@ public:
     // The portrait grid's filter: 0 everyone, 1 men, 2 women.
     int m_portraitFilter = 0;
     // The portrait picker's world filter: a world id (CharacterDollEntry::worldId), or empty for every world.
-    std::string m_portraitWorldFilter;
+    // No value: every world; an empty id: the Custom group (portraits of no world's set).
+    std::optional<std::string> m_portraitWorldFilter;
     uint32_t m_classPreviewId = 0;
     // The skill under the pointer and for how long, for the skill card.
     std::string m_hoverSkill;

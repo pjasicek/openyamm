@@ -38,6 +38,15 @@ public:
     // A solo run's bar key under the held right button that holds a potion or scroll (the one it would use) or a
     // weapon (the equipped one it attacks with or swaps to).
     static bool tryPopulateItemInspectOverlayFromSoloBar(GameplayScreenRuntime &context, int width, int height);
+    // Whose level, set pieces and comparison the item popup shows: the owner of an item in a bag or worn (also at the
+    // Adventurers' Inn, where memberIndex is empty), else the member the open screen shows, which is the active one in
+    // a shop, a chest and the world.
+    struct ItemInspectViewer
+    {
+        const Character *pCharacter = nullptr;
+        std::optional<size_t> memberIndex;
+    };
+    static ItemInspectViewer itemInspectViewer(const GameplayScreenRuntime &context);
 
     static void updateCharacterInspectOverlay(
         GameplayScreenRuntime &context,

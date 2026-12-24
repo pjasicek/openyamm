@@ -160,6 +160,8 @@ TEST_CASE("the generated MM9 profiles map known rows to their archetypes")
     CHECK(lobber.podLaunchMonsterId == 9084);
     CHECK(lobber.podAlive == 3);
     CHECK(generatedProfile(9106).podAlive == 5);
+    CHECK(lobber.fullShotLevel == 10);
+    CHECK(generatedProfile(9106).fullShotLevel == 0);
     CHECK(lobber.runSpeed == 0.0f);
     CHECK(generatedProfile(9084).alwaysEvade);
 

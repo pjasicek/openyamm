@@ -2594,7 +2594,10 @@ TEST_CASE("saves of version 233 load their five members' buffs, and a party of s
     const std::vector<size_t> cuts = SaveIndoorResetCarryCuts::sixthMemberBuffOffsets(save);
     // The shared pouch of version 241 comes after the buffs' row.
     SaveIndoorResetCarryCuts::eraseSharedPouch(save, bytes);
-    bytes.erase(bytes.begin() + std::ptrdiff_t(cuts.front()), bytes.begin() + std::ptrdiff_t(cuts.back() + 1));
+    for (auto it = cuts.rbegin(); it != cuts.rend(); ++it)
+    {
+        bytes.erase(bytes.begin() + std::ptrdiff_t(*it));
+    }
     SaveIndoorResetCarryCuts::eraseSummaryContentMods(bytes);
     const uint32_t version = 233;
     std::memcpy(bytes.data() + 8, &version, sizeof(version));

@@ -4,6 +4,7 @@
 
 #include <SDL3/SDL_scancode.h>
 
+#include <cstddef>
 #include <optional>
 #include <string>
 
@@ -76,6 +77,12 @@ public:
     // (its endless tab), or the bags again when it shows already. False, with nothing changed, elsewhere or under rules
     // without pouches.
     static bool togglePouchTab(GameplayScreenRuntime &context, ItemPouch pouch);
+    // Escape over a shop's or chest's party inventory showing a pouch: back to the bags. False, with nothing changed,
+    // when none shows or an event's window covers the chest (the window takes the Escape).
+    static bool closeNestedPouchFromEscape(GameplayScreenRuntime &context);
+    // The Adventurers' Inn roster's first member after a wheel step: a notch is a row of two, down for a negative
+    // delta, starting at a row's first member except at an odd list's end.
+    static size_t adventurersInnScrollAfterWheel(size_t offset, size_t memberCount, float wheelDelta);
     // The Held Item to Pouch key (T by default) on the inventory page or a shop's or chest's party inventory, while the
     // party has the loot pouch (the Gameplay setting New loot pouch, or a ruleset with pouches): the held item goes to
     // the loot pouch, or to its own pouch when it has one (Party::pouchFor: potions, reagents, quest items). True

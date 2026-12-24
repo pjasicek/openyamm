@@ -62,6 +62,13 @@ inline bool isKindPouchBag(uint8_t bag)
     return isPouchBag(bag) && bag != LootPouchBag && bag != SharedPouchBag;
 }
 
+// Names an item of a member's bag. A pouch's items are the party's, so they are always named as the first member's:
+// the same item keeps its name whichever member is active.
+inline BagItemRef itemRef(size_t memberIndex, uint8_t bag, const InventoryItem &item)
+{
+    return {isPouchBag(bag) ? 0 : memberIndex, bag, item.gridX, item.gridY};
+}
+
 inline uint8_t pouchBag(ItemPouch pouch)
 {
     return CraftingPouchBag + static_cast<uint8_t>(pouch);

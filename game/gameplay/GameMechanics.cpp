@@ -24,6 +24,7 @@
 #include <cctype>
 #include <limits>
 #include <string_view>
+#include <vector>
 
 namespace OpenYAMM::Game
 {
@@ -2707,11 +2708,11 @@ CharacterSheetSummary GameMechanics::buildCharacterSheetSummary(
     const int armorActual = armorTotal + implantShareOf(armorTotal, character.implantArmorClassPercent);
     summary.armorClass = makeSheetValue(std::max(0, armorBase), armorActual);
 
-    const int levelBonus = character.levelModifier + character.equippedLevelBonus;
-    const int displayedActualLevel = levelBonus != 0
-        ? static_cast<int>(levelWithModifier(character.level, levelBonus))
-        : static_cast<int>(maximumTrainableLevelFromExperience(character, experienceRules));
-    summary.level = makeSheetValue(static_cast<int>(character.level), displayedActualLevel);
+    // Like the attributes, the level counts the items in its base ("of Power") and shows what a well or a potion adds.
+    // Experience enough for more levels is not a bonus: canTrainToNextLevel tells it (GH-109).
+    summary.level = makeSheetValue(
+        static_cast<int>(levelWithModifier(character.level, character.equippedLevelBonus)),
+        static_cast<int>(levelWithModifier(character.level, character.levelModifier + character.equippedLevelBonus)));
 
     const bool leatherGrandmaster =
         equippedItems.pArmor != nullptr
@@ -4357,8 +4358,10 @@ std::optional<std::string> GameMechanics::equipRefusalReason(
         && requiresLearnedSkillToEquip(itemDefinition)
         && !character.hasSkill(boundGameRules().items.weaponSkill(character, itemDefinition)))
     {
+        // The skill the rule asks for: Bow for a blaster in a MAW Marksman's hands.
+        const std::string skill = boundGameRules().items.weaponSkill(character, itemDefinition);
         return Engine::tr("Requires the {skill} skill",
-            {{"skill", Engine::localize(displaySkillName(itemDefinition.skillGroup), "skill")}});
+            {{"skill", Engine::localize(displaySkillName(skill), "skill")}});
     }
 
     const int actualMight = static_cast<int>(character.might)
@@ -4383,6 +4386,109 @@ std::optional<std::string> GameMechanics::equipRefusalReason(
     }
 
     return ItemRuntime::wearRequirementText(itemDefinition);
+}
+
+std::string GameMechanics::wetsuitRefusalText(uint32_t itemId)
+{
+    return itemId == Mm7WetsuitItemId ? Engine::tr("Take off all other equipment first")
+                                      : Engine::tr("Nothing else can be worn with the wetsuit");
+}
+
+std::optional<CharacterEquipPlan> GameMechanics::resolveEitherHandEquipPlan(
+    const Character &character,
+    const ItemDefinition &itemDefinition,
+    const ItemTable *pItemTable,
+    const CharacterDollTypeEntry *pCharacterDollType)
+{
+    const std::optional<CharacterEquipPlan> plan = resolveCharacterEquipPlan(
+        character, itemDefinition, pItemTable, pCharacterDollType, std::nullopt, false);
+    return plan ? plan
+                : resolveCharacterEquipPlan(
+                    character, itemDefinition, pItemTable, pCharacterDollType, std::nullopt, true);
+}
+
+std::optional<std::string> GameMechanics::equipPlanRefusalReason(
+    const Character &character,
+    const ItemDefinition &itemDefinition,
+    const ItemTable *pItemTable,
+    const CharacterDollTypeEntry *pCharacterDollType,
+    std::optional<EquipmentSlot> explicitSlot,
+    bool preferOffHand)
+{
+    // The rule itself answers: the reason is the change to the character that makes it find a place.
+    const auto planFor = [&](const Character &wearer)
+    {
+        return resolveCharacterEquipPlan(
+            wearer, itemDefinition, pItemTable, pCharacterDollType, explicitSlot, preferOffHand);
+    };
+
+    if (planFor(character))
+    {
+        return std::nullopt;
+    }
+
+    if (!canCharacterEquipItem(character, itemDefinition, pCharacterDollType))
+    {
+        return equipRefusalReason(character, itemDefinition, pCharacterDollType);
+    }
+
+    Character wearer = character;
+    wearer.equipment = {};
+    wearer.equipmentRuntime = {};
+
+    if (!planFor(wearer))
+    {
+        return std::nullopt;
+    }
+
+    if (isWetsuitItem(itemDefinition) || hasWetsuitEquipped(character))
+    {
+        return wetsuitRefusalText(itemDefinition.itemId);
+    }
+
+    // The hands: the lowest mastery of a held weapon's skill that would free one. A mastery that only swaps the other
+    // hand's item for this one (a shield for a two-handed halberd) does not: both hands are full.
+    wearer = character;
+    std::vector<std::string> skills = {boundGameRules().items.weaponSkill(character, itemDefinition)};
+
+    for (EquipmentSlot slot : {EquipmentSlot::MainHand, EquipmentSlot::OffHand})
+    {
+        if (const ItemDefinition *pHeld = getEquippedItem(character, slot, pItemTable))
+        {
+            skills.push_back(boundGameRules().items.weaponSkill(character, *pHeld));
+        }
+    }
+
+    // A halberd trained on another skill still counts as a spear in the hands.
+    skills.push_back("Spear");
+
+    for (SkillMastery mastery : {SkillMastery::Expert, SkillMastery::Master, SkillMastery::Grandmaster})
+    {
+        for (const std::string &skill : skills)
+        {
+            if (skill.empty() || skillMastery(character, skill) >= mastery)
+            {
+                continue;
+            }
+
+            wearer.skills = character.skills;
+            CharacterSkill &trained = wearer.skills[skill];
+            trained.name = skill;
+            trained.level = std::max<uint32_t>(trained.level, 1);
+            trained.mastery = mastery;
+
+            const std::optional<CharacterEquipPlan> plan = planFor(wearer);
+
+            if (plan && plan->displacedSlot.value_or(plan->targetSlot) == plan->targetSlot)
+            {
+                return Engine::tr("Needs {skill} at {mastery} to hold something in the other hand",
+                    {{"skill", Engine::localize(displaySkillName(skill), "skill")},
+                        {"mastery", Engine::localize(masteryDisplayName(mastery), "mastery")}});
+            }
+        }
+    }
+
+    return Engine::tr("Both hands are full");
 }
 
 int GameMechanics::characterAge(const Character &character)

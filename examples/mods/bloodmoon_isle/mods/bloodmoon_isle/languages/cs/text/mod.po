@@ -60,12 +60,22 @@ msgid ""
 msgstr ""
 "Najděte Pečeť krvavého měsíce v pokladnici pod Domem krvavého měsíce na Ostrově krvavého měsíce a přineste ji sestře Vele do její chýše na ostrově."
 
+#: tables/quests.yml:3
+msgctxt "qbit:140001.title"
+msgid "The Blood Moon Seal"
+msgstr "Pečeť krvavého měsíce"
+
 #: tables/quests.yml:8
 msgctxt "qbit:140002.text"
 msgid ""
 "You brought Sister Vela the Blood Moon Seal and broke the pact of the Blood Moon cult."
 msgstr ""
 "Přinesli jste sestře Vele Pečeť krvavého měsíce a zlomili smlouvu kultu krvavého měsíce."
+
+#: tables/quests.yml:8
+msgctxt "qbit:140002.title"
+msgid "The Blood Moon Seal"
+msgstr "Pečeť krvavého měsíce"
 
 #: tables/quests.yml:11
 msgctxt "qbit:140010.text"
@@ -74,6 +84,11 @@ msgid ""
 msgstr ""
 "Zničili jste opata Corvina, Zjevení v kostnici pod Domem krvavého měsíce."
 
+#: tables/quests.yml:11
+msgctxt "qbit:140010.title"
+msgid "Abbot Corvin"
+msgstr "Opat Corvin"
+
 #: tables/quests.yml:14
 msgctxt "qbit:140011.text"
 msgid ""
@@ -81,11 +96,21 @@ msgid ""
 msgstr ""
 "Vyhrajte partii Arcomage v hostinci U Červené lucerny na Ostrově krvavého měsíce a vyzvedněte si měšec v sudu před hostincem."
 
+#: tables/quests.yml:14
+msgctxt "qbit:140011.title"
+msgid "The Red Lantern Wager"
+msgstr "Sázka U Červené lucerny"
+
 #: tables/quests.yml:16
 msgctxt "qbit:140012.text"
 msgid "You won the Red Lantern wager and collected the moon hunters' purse."
 msgstr ""
 "Vyhráli jste sázku U Červené lucerny a vyzvedli jste si měšec měsíčních lovců."
+
+#: tables/quests.yml:16
+msgctxt "qbit:140012.title"
+msgid "The Red Lantern Wager"
+msgstr "Sázka U Červené lucerny"
 
 #: tables/quests.yml:19
 msgctxt "qbit:140020.text"
@@ -94,15 +119,30 @@ msgid ""
 msgstr ""
 "Vyčisti jižní pobřeží Evenmornu od ghúlů. Ysolde čeká v hospodě The Laughing Monk."
 
+#: tables/quests.yml:19
+msgctxt "qbit:140020.title"
+msgid "Ysolde's Shore Watch"
+msgstr "Ysoldina pobřežní hlídka"
+
 #: tables/quests.yml:22
 msgctxt "qbit:140022.text"
 msgid "You cleared Evenmorn's south shore, and Ysolde gave you her talisman."
 msgstr "Jižní pobřeží Evenmornu je čisté a Ysolde ti dala svůj talisman."
 
+#: tables/quests.yml:22
+msgctxt "qbit:140022.title"
+msgid "Ysolde's Shore Watch"
+msgstr "Ysoldina pobřežní hlídka"
+
 #: tables/quests.yml:25
 msgctxt "qbit:140023.text"
 msgid "You killed the horned one that guarded the skull altar."
 msgstr "Rohatý, který střežil oltář s lebkou, je mrtev."
+
+#: tables/quests.yml:25
+msgctxt "qbit:140023.title"
+msgid "The Skull Altar"
+msgstr "Oltář s lebkou"
 
 #: tables/quests.yml:28
 msgctxt "qbit:140024.text"
@@ -110,6 +150,11 @@ msgid ""
 "The altar on Evenmorn answered you. The Blood Moon's pact is broken for good."
 msgstr ""
 "Oltář na Evenmornu ti odpověděl. Smlouva Krvavého měsíce je zlomena navždy."
+
+#: tables/quests.yml:28
+msgctxt "qbit:140024.title"
+msgid "The Altar on Evenmorn"
+msgstr "Oltář na Evenmornu"
 
 #: tables/items.yml:8
 msgctxt "item:14001.name"

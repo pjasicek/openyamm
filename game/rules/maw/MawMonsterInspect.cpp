@@ -37,7 +37,7 @@ std::string specialAttackName(MonsterSpecialAttackKind kind)
         case MonsterSpecialAttackKind::Paralyze: return Engine::tr("Paralysis");
         case MonsterSpecialAttackKind::Unconscious: return Engine::tr("Unconscious");
         case MonsterSpecialAttackKind::Dead: return Engine::tr("Death");
-        case MonsterSpecialAttackKind::Petrify: return Engine::tr("Stone");
+        case MonsterSpecialAttackKind::Petrify: return Engine::trc("condition", "Stone");
         case MonsterSpecialAttackKind::Eradicate: return Engine::tr("Eradication");
         case MonsterSpecialAttackKind::Aging: return Engine::tr("Premature ageing");
         case MonsterSpecialAttackKind::ManaDrain: return Engine::tr("Spell drain");

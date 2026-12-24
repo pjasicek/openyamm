@@ -29,6 +29,9 @@ struct GameplayBolsterRuntimeContext
     const ActorRulesetFacts *pExistingFacts = nullptr;
     // A map's initial placement and each refill get a fresh draw for Doomfall bosses.
     uint32_t visitSeed = 0;
+    // The place_mon name of the monster (0 for none), which may give it numbers of its own
+    // (MonsterTable::placedNumbers).
+    int32_t uniqueNameId = 0;
 };
 
 struct GameplayMonsterBolsterResult
@@ -46,6 +49,8 @@ struct GameplayMonsterBolsterResult
     bool copyAttack1DamageToAttack2 = false;
     std::string generatedAttack2MissileType;
     int generatedAttack2Chance = 0;
+    // The missile the first attack throws in place of the row's blow (a placed monster's own, indoors); else empty.
+    std::string attack1MissileType;
     uint32_t generatedSpell1Id = 0;
     uint32_t generatedSpell2Id = 0;
     int generatedSpell1UseChance = 0;

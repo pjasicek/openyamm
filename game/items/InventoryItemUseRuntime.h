@@ -174,6 +174,12 @@ public:
     // minutes per Alchemy point of the party's best Grandmaster alchemist. A solo run's are at least the table's solo
     // time (plus that alchemist's minutes).
     static float potionDurationSeconds(const Party &party, const PotionEffectTable &effects, int power);
+    // The line a timed potion's description needs in a solo run whose drinks last longer than the description says
+    // (PotionEffectTable::soloDurationSeconds); empty for other potions and parties.
+    static std::string soloPotionDurationText(
+        const Party &party,
+        const PotionEffectTable &effects,
+        const InventoryItem &item);
     // Whether a drink costs a ready member recovery under the rules' potion effects.
     static bool drinkRecoveryApplies(const MergedPotionSettingTable *pPotionSettingTable);
     // Who pays a drink's recovery: the drinker if ready (unless the active member pays), else the active member, else

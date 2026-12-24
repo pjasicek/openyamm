@@ -383,6 +383,17 @@ class Model:
         return tuple(ref.split('.', 1)) if '.' in ref else (stem, ref)
 
 
+PAGE_KEYS = ('title', 'given_by', 'given_in', 'turn_in_to', 'turn_in_map', 'x', 'y', 'z', 'links')
+
+
+def quest_page(page: dict, where: str) -> list:
+    """The journal page columns of a quest line (source/quest_pages.yml), in quests.txt's order after Author."""
+    unknown = set(page) - set(PAGE_KEYS)
+    if unknown:
+        raise xeenlib.BuildError(f"{where}: quest_pages.yml has unknown keys {', '.join(sorted(unknown))}")
+    return [page.get(key, '') for key in PAGE_KEYS]
+
+
 def clean(text) -> str:
     """One line, single spaces after full stops (the source's double spaces removed)."""
     text = ' '.join(str(text).split())
@@ -897,6 +908,7 @@ def build(ctx: xeenlib.BuildContext):
             continue
         text_table.add([text_id, xeenlib.quote_text(text), origin, 'Xeen'], origin=origin)
 
+    pages = dict((xeenlib.load_yaml(xeenlib.SOURCE / 'quest_pages.yml') or {})['quest_pages'])
     for quest in model.quests:
         if not live(quest):
             continue
@@ -912,7 +924,8 @@ def build(ctx: xeenlib.BuildContext):
                         for ref in entry.get('journal_while') or []] or [entry['id']]
             quest_table.add([entry['id'], xeenlib.quote_text(clean(journal)), f"{quest['id']} {name}", 'Xeen',
                              ','.join(str(value) for value in required if value),
-                             ','.join(str(value) for value in until if value), 'A3'],
+                             ','.join(str(value) for value in until if value), 'A3',
+                             *quest_page(pages.pop(entry['id'], {}), f'{stem}.{name}')],
                             origin=f'{stem}.{name}')
         for name, entry in (quest.get('autonotes') or {}).items():
             note_table.add([entry['id'], xeenlib.quote_text(clean(entry['text'])), entry.get('category', 'Misc'),
@@ -920,6 +933,9 @@ def build(ctx: xeenlib.BuildContext):
         for name, entry in (quest.get('awards') or {}).items():
             award_table.add([entry['id'], xeenlib.quote_text(clean(entry['text'])), entry.get('sort', 2),
                              f"{quest['id']} {name}"], origin=f'{stem}.{name}')
+
+    if pages:
+        ctx.warn(f"quest_pages.yml names no quest line: {', '.join(map(str, pages))}")
 
     news_table = ctx.table('npc_news.txt', sources=sources, domain='npc_topics', engine='npc_news.txt')
     for data in model.npc_files:

@@ -2974,6 +2974,25 @@ const ItemTable *Party::itemTable() const
     return m_pItemTable;
 }
 
+const Party::QuestMark &Party::questMark(uint32_t qbitId) const
+{
+    static const QuestMark None;
+    const auto mark = m_questMarks.find(qbitId);
+    return mark != m_questMarks.end() ? mark->second : None;
+}
+
+void Party::setQuestMark(uint32_t qbitId, const QuestMark &mark)
+{
+    if (mark.bookmarked || !mark.note.empty())
+    {
+        m_questMarks[qbitId] = mark;
+    }
+    else
+    {
+        m_questMarks.erase(qbitId);
+    }
+}
+
 const JournalQuestTable *Party::journalQuestTable() const
 {
     return m_pJournalQuestTable;
@@ -2992,8 +3011,14 @@ const SpecialItemEnchantTable *Party::specialItemEnchantTable() const
 size_t Party::equippedItemSetPieceCount(size_t memberIndex, const std::string &setId) const
 {
     const Character *pMember = member(memberIndex);
+    return pMember != nullptr ? equippedItemSetPieceCount(*pMember, setId) : 0;
+}
 
-    if (pMember == nullptr || m_pItemTable == nullptr || setId.empty())
+size_t Party::equippedItemSetPieceCount(const Character &character, const std::string &setId) const
+{
+    const Character *pMember = &character;
+
+    if (m_pItemTable == nullptr || setId.empty())
     {
         return 0;
     }
@@ -3159,6 +3184,7 @@ Party::Snapshot Party::characterSnapshot() const
     snapshot.everOwnedItemIds = m_everOwnedItemIds;
     snapshot.chosenMm9RudeRows = m_chosenMm9RudeRows;
     snapshot.teacherLedgers = m_teacherLedgers;
+    snapshot.questMarks = m_questMarks;
     snapshot.explosiveMixes = m_explosiveMixes;
     snapshot.pouches = m_pouches;
     snapshot.rulesetState = m_rulesetState;
@@ -3368,6 +3394,7 @@ void Party::assignSnapshotFields(const Snapshot &snapshot)
     m_everOwnedItemIds = snapshot.everOwnedItemIds;
     m_chosenMm9RudeRows = snapshot.chosenMm9RudeRows;
     m_teacherLedgers = snapshot.teacherLedgers;
+    m_questMarks = snapshot.questMarks;
     m_explosiveMixes = snapshot.explosiveMixes;
     m_pouches = snapshot.pouches;
     m_rulesetState = snapshot.rulesetState;
@@ -3401,6 +3428,7 @@ void Party::seed(const PartySeed &seed)
     m_everOwnedItemIds.clear();
     m_chosenMm9RudeRows.clear();
     m_teacherLedgers.clear();
+    m_questMarks.clear();
     m_explosiveMixes.clear();
     m_waitingGivenItems.clear();
     m_pouches = {};
@@ -7801,7 +7829,7 @@ bool Party::takeEquippedItemFromMember(size_t memberIndex, EquipmentSlot slot, I
     item = makeInventoryItem(m_pItemTable, itemId, equippedItemRuntimeState(pMember->equipmentRuntime, slot));
     ::OpenYAMM::Game::equippedItemId(pMember->equipment, slot) = 0;
     equippedItemRuntimeState(pMember->equipmentRuntime, slot) = {};
-    rebuildMagicalBonusesFromBuffs();
+    refreshAfterGearChange(memberIndex);
     noteEquipmentChange(memberIndex, slot, itemId);
     m_lastStatus = Engine::trNoop("item unequipped");
     return true;
@@ -7819,7 +7847,7 @@ bool Party::replaceEquippedItem(size_t memberIndex, EquipmentSlot slot, const In
     const uint32_t itemId = m_observeEquipment ? equippedItemId(memberIndex, slot) : 0;
     ::OpenYAMM::Game::equippedItemId(pMember->equipment, slot) = item.objectDescriptionId;
     copyItemToEquippedRuntimeState(item, equippedItemRuntimeState(pMember->equipmentRuntime, slot));
-    rebuildMagicalBonusesFromBuffs();
+    refreshAfterGearChange(memberIndex);
     noteEquipmentChange(memberIndex, slot, itemId);
     return true;
 }
@@ -7842,9 +7870,78 @@ bool Party::forceEquippedItem(size_t memberIndex, EquipmentSlot slot, const Inve
         copyItemToEquippedRuntimeState(item, equippedItemRuntimeState(pMember->equipmentRuntime, slot));
     }
 
-    rebuildMagicalBonusesFromBuffs();
+    refreshAfterGearChange(memberIndex);
     noteEquipmentChange(memberIndex, slot, itemId);
     return true;
+}
+
+std::optional<std::string> Party::equipRefusal(
+    size_t memberIndex,
+    EquipmentSlot targetSlot,
+    const InventoryItem &item,
+    std::optional<EquipmentSlot> displacedSlot) const
+{
+    const Character *pMember = member(memberIndex);
+    const ItemDefinition *pItemDefinition =
+        m_pItemTable != nullptr ? m_pItemTable->get(item.objectDescriptionId) : nullptr;
+
+    if (pMember == nullptr || pItemDefinition == nullptr)
+    {
+        return Engine::tr("cannot equip");
+    }
+
+    if (!ItemRuntime::characterMeetsClassRestriction(*pMember, *pItemDefinition)
+        || !ItemRuntime::characterMeetsRaceRestriction(*pMember, *pItemDefinition))
+    {
+        return ItemRuntime::wearRequirementText(*pItemDefinition).value_or(Engine::tr("cannot equip"));
+    }
+
+    if (std::optional<std::string> refusal = rules().items.wearRefusal(item))
+    {
+        return refusal;
+    }
+
+    // The class's weapon rules (ClassWeapons.h): no shield or melee weapon for a class without them.
+    if (std::optional<std::string> refusal = ClassWeapons::equipRefusal(*pMember, *pItemDefinition))
+    {
+        return refusal;
+    }
+
+    if (!GameMechanics::isEquipmentAllowedWithWetsuit(
+            *pMember, m_pItemTable, targetSlot, item.objectDescriptionId, displacedSlot))
+    {
+        return GameMechanics::wetsuitRefusalText(item.objectDescriptionId);
+    }
+
+    return std::nullopt;
+}
+
+std::optional<std::string> Party::wearRefusal(size_t memberIndex, const InventoryItem &item) const
+{
+    const Character *pMember = member(memberIndex);
+    const ItemDefinition *pItemDefinition =
+        m_pItemTable != nullptr ? m_pItemTable->get(item.objectDescriptionId) : nullptr;
+
+    if (pMember == nullptr || pItemDefinition == nullptr)
+    {
+        return Engine::tr("Can't equip that item");
+    }
+
+    const CharacterDollEntry *pDoll =
+        m_pCharacterDollTable != nullptr ? m_pCharacterDollTable->getCharacter(pMember->characterDataId) : nullptr;
+    const CharacterDollTypeEntry *pDollType =
+        pDoll != nullptr ? m_pCharacterDollTable->getDollType(pDoll->dollTypeId) : nullptr;
+    const std::optional<CharacterEquipPlan> plan =
+        GameMechanics::resolveEitherHandEquipPlan(*pMember, *pItemDefinition, m_pItemTable, pDollType);
+
+    if (!plan)
+    {
+        return GameMechanics::equipPlanRefusalReason(
+            *pMember, *pItemDefinition, m_pItemTable, pDollType, std::nullopt, false)
+            .value_or(Engine::tr("Can't equip that item"));
+    }
+
+    return equipRefusal(memberIndex, plan->targetSlot, item, plan->displacedSlot);
 }
 
 bool Party::tryEquipItemOnMember(
@@ -7864,31 +7961,13 @@ bool Party::tryEquipItemOnMember(
         return false;
     }
 
-    const ItemDefinition *pItemDefinition = m_pItemTable != nullptr ? m_pItemTable->get(item.objectDescriptionId) : nullptr;
-
-    if (pItemDefinition == nullptr
-        || !ItemRuntime::characterMeetsClassRestriction(*pMember, *pItemDefinition)
-        || !ItemRuntime::characterMeetsRaceRestriction(*pMember, *pItemDefinition))
+    if (std::optional<std::string> refusal = equipRefusal(memberIndex, targetSlot, item, displacedSlot))
     {
-        m_lastStatus = pItemDefinition != nullptr
-            ? ItemRuntime::wearRequirementText(*pItemDefinition).value_or(Engine::tr("cannot equip"))
-            : Engine::tr("cannot equip");
+        m_lastStatus = std::move(*refusal);
         return false;
     }
 
-    if (const std::optional<std::string> refusal = rules().items.wearRefusal(item))
-    {
-        m_lastStatus = *refusal;
-        return false;
-    }
-
-    // The class's weapon rules (ClassWeapons.h): no shield or melee weapon for a class without them.
-    if (const std::optional<std::string> refusal = ClassWeapons::equipRefusal(*pMember, *pItemDefinition))
-    {
-        m_lastStatus = *refusal;
-        return false;
-    }
-
+    const ItemDefinition *pItemDefinition = m_pItemTable->get(item.objectDescriptionId);
     const int requiredLevel = rules().items.levelRequirement(*pItemDefinition, item.rulesetFields);
 
     if (requiredLevel > 0 && pMember->level < uint32_t(requiredLevel))
@@ -7907,17 +7986,6 @@ bool Party::tryEquipItemOnMember(
     if (!displacedSlot && ::OpenYAMM::Game::equippedItemId(pMember->equipment, targetSlot) != 0)
     {
         displacedSlot = targetSlot;
-    }
-
-    if (!GameMechanics::isEquipmentAllowedWithWetsuit(
-            *pMember,
-            m_pItemTable,
-            targetSlot,
-            item.objectDescriptionId,
-            displacedSlot))
-    {
-        m_lastStatus = Engine::tr("cannot equip");
-        return false;
     }
 
     std::array<uint32_t, size_t(EquipmentSlot::Ring6) + 1> before;
@@ -8012,7 +8080,7 @@ bool Party::tryEquipItemOnMember(
         m_lastStatus = Engine::trNoop("item equipped");
     }
 
-    rebuildMagicalBonusesFromBuffs();
+    refreshAfterGearChange(memberIndex);
     if (m_observeEquipment)
     {
         for (size_t i = 0; i < before.size(); ++i)
@@ -8826,7 +8894,7 @@ bool Party::tryRepairEquippedItem(
 
     if (repaired)
     {
-        rebuildMagicalBonusesFromBuffs();
+        refreshAfterGearChange(memberIndex);
         m_lastStatus = Engine::trNoop("item repaired");
     }
 
@@ -8951,7 +9019,7 @@ bool Party::repairEquippedItem(size_t memberIndex, EquipmentSlot slot, std::stri
 
     if (repaired)
     {
-        rebuildMagicalBonusesFromBuffs();
+        refreshAfterGearChange(memberIndex);
         m_lastStatus = Engine::trNoop("item repaired");
     }
 
@@ -9124,6 +9192,34 @@ void Party::refreshMemberResources(size_t memberIndex)
     }
 }
 
+void Party::refreshAfterGearChange(size_t memberIndex)
+{
+    Character *pMember = member(memberIndex);
+    const int health = pMember != nullptr ? pMember->health : 0;
+    const int spellPoints = pMember != nullptr ? pMember->spellPoints : 0;
+    rebuildMagicalBonusesFromBuffs();
+
+    if (pMember == nullptr || m_pClassMultiplierTable == nullptr)
+    {
+        return;
+    }
+
+    const int maxHealth = GameMechanics::calculateBaseCharacterMaxHealth(*pMember, m_pClassMultiplierTable);
+    const int maxSpellPoints = GameMechanics::calculateBaseCharacterMaxSpellPoints(*pMember, m_pClassMultiplierTable);
+
+    if (pMember->maxHealth == maxHealth && pMember->maxSpellPoints == maxSpellPoints)
+    {
+        return;
+    }
+
+    pMember->maxHealth = maxHealth;
+    pMember->maxSpellPoints = maxSpellPoints;
+    // The rebuild above held the current points to the old maximum; this one holds them to the new one alone.
+    pMember->health = health;
+    pMember->spellPoints = spellPoints;
+    rebuildMagicalBonusesFromBuffs();
+}
+
 bool Party::applyLichTransformation(size_t memberIndex)
 {
     Character *pMember = member(memberIndex);
@@ -9230,6 +9326,23 @@ bool Party::hasActableMember() const
     }
 
     return false;
+}
+
+uint32_t Party::averageLevel() const
+{
+    if (m_members.empty())
+    {
+        return 1;
+    }
+
+    uint32_t totalLevel = 0;
+
+    for (const Character &member : m_members)
+    {
+        totalLevel += std::max<uint32_t>(1, member.level);
+    }
+
+    return totalLevel / uint32_t(m_members.size());
 }
 
 uint8_t Party::resolveInventoryWidth(uint32_t objectDescriptionId) const

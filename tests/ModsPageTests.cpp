@@ -5,8 +5,8 @@
 #include "game/content/NamedMods.h"
 #include "game/maps/SaveGame.h"
 #include "game/ui/ModsPageText.h"
-#include "tests/ContentModsTestSupport.h"
 #include "tests/SaveIndoorResetCarryCuts.h"
+#include "tests/ContentModsTestSupport.h"
 
 #include <doctest/doctest.h>
 
@@ -283,6 +283,13 @@ TEST_CASE("content mod saves: the summary of version 237 names the mods, and a s
     std::vector<uint8_t> bytes = readBytes(path);
     SaveIndoorResetCarryCuts::eraseSharedPouch(save, bytes);
     SaveIndoorResetCarryCuts::eraseSummaryLoneHero(bytes);
+    const std::vector<size_t> historyCuts = SaveIndoorResetCarryCuts::questHistoryOffsets(save);
+
+    for (auto it = historyCuts.rbegin(); it != historyCuts.rend(); ++it)
+    {
+        bytes.erase(bytes.begin() + std::ptrdiff_t(*it));
+    }
+
     // Remove the v238 fixed owner count and the two pairs of map signatures.
     bytes.resize(bytes.size() - sizeof(uint32_t) - 4 * sizeof(uint64_t));
     const uint32_t previous = 237;

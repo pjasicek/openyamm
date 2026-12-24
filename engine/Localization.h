@@ -66,7 +66,8 @@ void setModTexts(std::vector<ModTextPackage> packages, std::unordered_map<std::s
 // its context-free entry, else the English (marked under qps). Never the game's catalogue or another mod's.
 std::string localizeOwned(std::string_view english, std::string_view owner, std::string_view context);
 // A displayed field of a table record ("item", 14002, "name"): the mod that supplied the field, when one did,
-// translates it by its context "<kind>:<name>.<field>"; the game's own text goes through localize(english,
+// translates it by its context "<kind>:<name>.<field>". The game's own text takes the language's entry with that
+// context when it has one ("item:258.name", where equal English needs two translations), else localize(english,
 // shippedContext). A mod's catalogue never reaches a text it did not supply.
 std::string localizeRecord(std::string_view english, std::string_view kind, std::string_view name,
                            std::string_view field, std::string_view shippedContext = {});

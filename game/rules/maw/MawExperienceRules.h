@@ -28,6 +28,7 @@ public:
     // size goes to the bank. MAW banks every member's share on the next tick, so all of them are scaled by the level
     // before the reward; here the shares are banked together after the scaling.
     int64_t eventExperience(Party &party, int64_t value, uint32_t continentId, size_t recipientCount) const override;
+    int64_t eventExperiencePreview(const Party &party, int64_t value, uint32_t continentId) const override;
     // calculateGold (GLOBAL.lua:5-75).
     int questGoldBonus(int gold, uint32_t continentId) const override;
     // Halls train to round(cap^1.5 / 20) x 10 (/ 10 in Beyond Madness), in two days (TRAINERS_SKILLS.md §3).
@@ -51,6 +52,8 @@ public:
     std::optional<std::string> loadWarning() const override;
 
 private:
+    // The whole party's, before the shares.
+    double scaledEventExperience(int64_t value, uint32_t continentId) const;
     // A dimension run's map cleared again: the quest's tier counts it, and the next map drops.
     std::string completeDimensionRun(Party &party, MawDimensionRun &run) const;
     void resetForMadness(Character &character) const;

@@ -1511,17 +1511,33 @@ const GameRules &NewGameScreen::creationRules()
 CreationSkillReach NewGameScreen::ruledSkillReach(
     const std::string &className, uint32_t raceId, const std::string &skill)
 {
-    CreationSkillReach reach = creationSkillReach(m_pGameData->classSkillTable(), className, raceId, skill);
+    const CreationSkillReach reach = creationSkillReach(m_pGameData->classSkillTable(), className, raceId, skill);
     Character character = {};
     character.className = className;
     character.raceId = raceId;
-    const SkillRules &skills = creationRules().skills;
-    reach.now = skills.masteryCap(character, skill, reach.now);
-    reach.best = std::max(reach.now, skills.promotedMasteryCap(character, skill, reach.best));
-    return reach;
+    return creationRules().skills.masteryReach(character, skill, reach.now, reach.best, m_partySize);
 }
 
-std::vector<std::pair<std::string, uint32_t>> NewGameScreen::creationSkillMatrixLines(const Character &character) const
+CreationPartyCoverage NewGameScreen::ruledPartyCoverage(const std::vector<CreationPartyMember> &members)
+{
+    return creationPartyCoverage(
+        [this](const CreationPartyMember &member, const std::string &skill)
+        {
+            return ruledSkillReach(member.className, member.raceId, skill);
+        },
+        members);
+}
+
+std::function<SkillMastery(const std::string &className, const std::string &skill)> NewGameScreen::ruledClassReach(
+    uint32_t raceId)
+{
+    return [this, raceId](const std::string &className, const std::string &skill)
+    {
+        return ruledSkillReach(className, raceId, skill).now;
+    };
+}
+
+std::vector<std::pair<std::string, uint32_t>> NewGameScreen::creationSkillMatrixLines(const Character &character)
 {
     std::vector<std::pair<std::string, uint32_t>> lines;
 
@@ -1530,7 +1546,6 @@ std::vector<std::pair<std::string, uint32_t>> NewGameScreen::creationSkillMatrix
         return lines;
     }
 
-    const ClassSkillTable &table = m_pGameData->classSkillTable();
     std::array<std::string, 5> skillsByCap;
     bool promoted = false;
 
@@ -1541,9 +1556,7 @@ std::vector<std::pair<std::string, uint32_t>> NewGameScreen::creationSkillMatrix
             continue;
         }
 
-        const SkillMastery start = table.getEffectiveCap(character.className, character.raceId, skill);
-        const SkillMastery best =
-            std::max(start, table.getHighestPromotionEffectiveCap(character.className, character.raceId, skill));
+        const auto [start, best] = ruledSkillReach(character.className, character.raceId, skill);
 
         if (best == SkillMastery::None)
         {

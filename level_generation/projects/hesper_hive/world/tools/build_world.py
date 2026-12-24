@@ -414,7 +414,7 @@ def build_directives(ctx):
         ctx.in_range('qbits', entry['done'], where)
         ctx.in_range('qbits', entry['journal'], where)
         quests.add([entry['journal'], entry['text'], f"Directive: {entry['name']}", source.get('owner', ''),
-                    qbits['arrived'], entry['done'], 'W'], origin=where)
+                    qbits['arrived'], entry['done'], 'W', entry['name'], '', entry.get('land', '')], origin=where)
         reward_items = resolve_reward_items(entry, items, where)
         trigger = dict(entry.get('when') or {})
         carried = resolve_carried(entry, items, where, bool(trigger.get('killed')))

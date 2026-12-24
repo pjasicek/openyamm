@@ -535,7 +535,7 @@ TEST_CASE("MAW damage enchantments show the range they roll at the item's level"
         "Adds 2 points of Body damage.");
 }
 
-TEST_CASE("MAW's Shielding and Storm name what they do, not the table's half missile damage")
+TEST_CASE("MAW's Shielding names what it does, not the table's half missile damage")
 {
     MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData());
     const ItemRules &items = rules.gameRules().items;
@@ -545,9 +545,6 @@ TEST_CASE("MAW's Shielding and Storm name what they do, not the table's half mis
     item.specialEnchantId = 36;
     const std::string shielding = "Reduces physical damage taken by 15% (does not stack).";
     CHECK_EQ(inspectLine(items, item, longsword, nullptr, shielding), shielding);
-
-    item.specialEnchantId = 69;
-    CHECK_EQ(inspectLine(items, item, longsword, nullptr, "+20 Air Resistance."), "+20 Air Resistance.");
 }
 
 TEST_CASE("MAW base enchantments apply both slots through the read transforms")
@@ -633,6 +630,62 @@ TEST_CASE("MAW loot filter facts and shop rerolls")
     CHECK_FALSE(items.lootFilterFacts(item, questSpear).has_value());
     CHECK(standardItemRules().lootFilter() == nullptr);
     CHECK_FALSE(standardItemRules().lootFilterFacts(item, sword).has_value());
+
+    // Every source of a skill bonus under MAW marks the item for Sell trash (OY-1192); the filter's verdict stays.
+    item.rulesetFields.lootRarity = uint8_t(MawRarity::Uncommon);
+    const auto skilled = [&items](const InventoryItem &own, const ItemDefinition &definition)
+    {
+        const std::optional<LootFilterFacts> found = items.lootFilterFacts(own, definition);
+        REQUIRE(found);
+        CHECK_EQ(isSellTrash(*found, 30), !found->skillBonus);
+        CHECK(evaluateLootFilter(*items.lootFilter(), *found, 30) == LootFilterVerdict::Gold);
+        return found->skillBonus;
+    };
+    CHECK_FALSE(skilled(item, sword));
+
+    for (uint16_t enchant = 1; enchant <= 24; ++enchant)
+    {
+        CAPTURE(enchant);
+        InventoryItem first = item;
+        first.standardEnchantId = enchant;
+        CHECK_EQ(skilled(first, sword), enchant >= 17);
+        InventoryItem second = item;
+        second.standardEnchantId = 1;
+        second.rulesetFields.secondStandardEnchantId = enchant;
+        CHECK_EQ(skilled(second, sword), enchant >= 17);
+    }
+
+    // The specials that raise a skill are those MAW's own effects raise one for, worn by one who has them all.
+    Character expert;
+
+    for (const char *pSkill : {"AirMagic", "BodyMagic", "DarkMagic", "EarthMagic", "FireMagic", "LightMagic",
+             "MindMagic", "SpiritMagic", "WaterMagic", "ArcaneMagic", "Summoning", "Meditation", "IdentifyItem",
+             "IdentifyMonster", "Alchemy", "Stealing", "DisarmTraps", "Dodging", "Unarmed"})
+    {
+        expert.skills[pSkill] = CharacterSkill{pSkill, 20, SkillMastery::Grandmaster};
+    }
+
+    for (uint16_t special = 1; special <= 82; ++special)
+    {
+        CAPTURE(special);
+        InventoryItem own = item;
+        own.specialEnchantId = special;
+        EquippedItemRuntimeState worn;
+        worn.specialEnchantId = special;
+        worn.rulesetFields = own.rulesetFields;
+        Character bonuses;
+        items.applyEquippedEnchantEffects(sword, worn, nullptr, nullptr, expert, bonuses);
+        const bool raised = std::any_of(bonuses.itemSkillBonuses.begin(), bonuses.itemSkillBonuses.end(),
+            [](const auto &bonus) { return bonus.second > 0; });
+        CHECK_EQ(skilled(own, sword), raised);
+    }
+
+    // By nature: a world's set piece (MM9's Prize Gladius); a penalty (Screever's Learning -3) is no bonus.
+    ItemDefinition setPiece = sword;
+    setPiece.contentEffect.skillBonuses = {{"Bodybuilding", 2}, {"Learning", -3}};
+    CHECK(skilled(item, setPiece));
+    setPiece.contentEffect.skillBonuses = {{"Learning", -3}};
+    CHECK_FALSE(skilled(item, setPiece));
 
     HouseEntry shop;
     shop.type = "Weapon Shop";

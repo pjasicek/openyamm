@@ -156,7 +156,6 @@ add_library(openyamm_game STATIC
     gameplay/HouseServiceRuntime.cpp
     gameplay/SharedPouch.cpp
     gameplay/JournalArcomageRuntime.cpp
-    gameplay/JournalQuestRuntime.cpp
     gameplay/NpcFollowerRuntime.cpp
     gameplay/ReputationRuntime.cpp
     gameplay/StealingRuntime.cpp
@@ -237,6 +236,8 @@ add_library(openyamm_game STATIC
     tables/MapStats.cpp
     gameplay/MasteryTeacherDialog.cpp
     gameplay/HiveMindServices.cpp
+    gameplay/QuestJournal.cpp
+    gameplay/QuestScriptIndex.cpp
     gameplay/TrainerDirectory.cpp
     gameplay/HouseDoors.cpp
     gameplay/QuestHandInMarkers.cpp
@@ -433,6 +434,7 @@ add_library(openyamm_game STATIC
     ui/GameplayCraftingBenchView.cpp
     ui/GameplayJournalAuras.cpp
     ui/GameplayJournalProgress.cpp
+    ui/GameplayJournalQuests.cpp
     ui/GameplayJournalTrainers.cpp
     ui/GameplayMapEntrances.cpp
     ui/GameplayMapProgressBar.cpp

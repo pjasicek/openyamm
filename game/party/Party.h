@@ -588,6 +588,14 @@ public:
     // formulas (armour from speed, saves and resistance rolls from luck) add nothing to its row's values.
     static constexpr uint32_t Mm9HirelingPrimaryStat = 13;
 
+    // What the player put on a quest in the journal: a bookmark and an own line. The party's, not the campaign's: in a
+    // game of several players each keeps their own.
+    struct QuestMark
+    {
+        bool bookmarked = false;
+        std::string note;
+    };
+
     struct Snapshot
     {
         // The game's own record (Party::campaign), saved with the party.
@@ -640,6 +648,8 @@ public:
         // none.
         std::vector<SummonedPet> summonedPets;
         PetMode petMode = PetMode::Defend;
+        // The player's bookmarks and notes in the quest journal, by quests.txt QBit (Party::questMark).
+        std::unordered_map<uint32_t, QuestMark> questMarks;
     };
 
     struct PendingAudioRequest
@@ -710,9 +720,13 @@ public:
         const SpecialItemEnchantTable *pSpecialItemEnchantTable);
     const ItemTable *itemTable() const;
     const JournalQuestTable *journalQuestTable() const;
+    // The player's mark on the quest of this quests.txt row; an empty one when it has none.
+    const QuestMark &questMark(uint32_t qbitId) const;
+    void setQuestMark(uint32_t qbitId, const QuestMark &mark);
     const StandardItemEnchantTable *standardItemEnchantTable() const;
     const SpecialItemEnchantTable *specialItemEnchantTable() const;
     size_t equippedItemSetPieceCount(size_t memberIndex, const std::string &setId) const;
+    size_t equippedItemSetPieceCount(const Character &character, const std::string &setId) const;
     int fineGold() const;
     void addFineGold(int amount);
     void clearFineGold();
@@ -1205,6 +1219,16 @@ public:
         std::optional<EquipmentSlot> displacedSlot,
         bool autoStoreDisplacedItem,
         std::optional<InventoryItem> &heldReplacement);
+    // Why tryEquipItemOnMember would refuse the item for this slot, as its status says it; nothing when it would not or
+    // when only the member's level is too low (ItemRules::levelRequirement).
+    std::optional<std::string> equipRefusal(
+        size_t memberIndex,
+        EquipmentSlot targetSlot,
+        const InventoryItem &item,
+        std::optional<EquipmentSlot> displacedSlot) const;
+    // Why the item would not go on when dropped on either half of the member's paperdoll, as the status line says it;
+    // nothing when it would or when only the member's level is too low. The item popup shows the same sentence.
+    std::optional<std::string> wearRefusal(size_t memberIndex, const InventoryItem &item) const;
     std::optional<InventoryItem> equippedItem(size_t memberIndex, EquipmentSlot slot) const;
     // Implant sockets (Character::implants, the implants overlay): fits an implant item (equip stat Implant with an
     // implants row naming this socket) into the member's open socket, handing back the implant it replaces in
@@ -1328,6 +1352,9 @@ public:
     void arrangeDefaultFormationByHealth();
     // Recomputes a member's maximum HP and SP from their class (after the rules' class numbers changed).
     void refreshMemberResources(size_t memberIndex);
+    // The bonuses and the member's maximum HP and SP after something worn changed: the maximums count Bodybuilding and
+    // Meditation with the levels the gear adds. The current points are only held to the new maximum, never raised.
+    void refreshAfterGearChange(size_t memberIndex);
     bool applyLichTransformation(size_t memberIndex);
     const Character *member(size_t memberIndex) const;
     Character *member(size_t memberIndex);
@@ -1338,6 +1365,8 @@ public:
     std::optional<size_t> quickRecoveryReadyMember(float repeatSeconds) const;
     bool hasSelectableMemberInGameplay() const;
     bool hasActableMember() const;
+    // The mean of the members' levels, rounded down, at least 1.
+    uint32_t averageLevel() const;
     bool setActiveMemberIndex(size_t memberIndex);
     bool canSpendSpellPoints(size_t memberIndex, int amount) const;
     bool spendSpellPoints(size_t memberIndex, int amount);
@@ -1595,6 +1624,7 @@ private:
     std::array<const std::vector<InventoryItem> *, ItemPouchCount> pouchStorages() const;
     std::unordered_set<uint64_t> m_chosenMm9RudeRows;
     std::unordered_set<uint32_t> m_teacherLedgers;
+    std::unordered_map<uint32_t, QuestMark> m_questMarks;
     std::unordered_set<uint64_t> m_explosiveMixes;
     std::vector<InventoryItem> m_waitingGivenItems;
     uint64_t m_dialogueEligibilityRevision = 1;

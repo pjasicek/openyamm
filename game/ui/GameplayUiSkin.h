@@ -18,9 +18,19 @@ constexpr uint32_t Gold = 0xff93c7e4u;
 constexpr uint32_t Bonus = 0xff8bdf85u;
 constexpr uint32_t Penalty = 0xff7582eeu;
 constexpr uint32_t Low = 0xff6cc3e6u;
+// A skill's mastery the class reaches only after a promotion, and one it never does: the originals' yellow and red,
+// apart from each other and from white at a glance where Low and Penalty are not (OY-205).
+constexpr uint32_t MasteryAfterPromotion = 0xff3ce6ffu;
+constexpr uint32_t MasteryNever = 0xff4854ffu;
 constexpr uint32_t Learnable = 0xfffabc8eu;
 constexpr uint32_t Hover = 0xffffe0c5u;
 constexpr uint32_t MapSurface = 0xff1d211bu;
+
+// A mastery's availability in the skill popup and on the creation card: 0 now (`now`), 1 after a promotion, 2 never.
+constexpr uint32_t masteryAvailabilityColor(int availability, uint32_t now)
+{
+    return availability == 1 ? MasteryAfterPromotion : availability == 2 ? MasteryNever : now;
+}
 
 inline float combatDamageTextOriginZ(float actorZ, float actorHeight)
 {

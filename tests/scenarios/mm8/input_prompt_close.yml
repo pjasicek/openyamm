@@ -1,0 +1,40 @@
+# A question that waits for a typed answer can be left without a keyboard.
+#   build/game/openyamm --headless-run-scenario tests/scenarios/mm8/input_prompt_close.yml --scenario-no-color
+id: mm8.input_prompt_close
+title: "Typed question: the Close button and a gamepad's B leave it, and it can be asked again"
+world: mm8
+mode: faithful
+tags: [dialogue, input, android, gamepad, regression]
+steps:
+  - note:
+      text: >-
+        Reported on Android on 2026-12-22 (a crew code of MM6's Tomb of VARN): with the on-screen keyboard put away
+        there is no Enter and no Escape, and the Close button took no press while the question waited, so the player
+        had to kill the app. The gamepad step presses Close as a finger does (A at the pointer) and B as Escape.
+  - new_game_flow:
+      start_map: out01.odm
+  - lua_event: {source: "evt._BeginEvent(1); evt.AskQuestion(1, 10, 44, 14, 43, 43, 'What is the code?', {'krik', 'krik'})"}
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - assert:
+      dialog: {active: true}
+      input_prompt: {active: true}
+  # Down from the middle of the screen is Close.
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [a]}
+  - gamepad: {seconds: 0.2}
+  - assert:
+      dialog: {active: false}
+      input_prompt: {active: false}
+  - lua_event: {source: "evt._BeginEvent(1); evt.AskQuestion(1, 10, 44, 14, 43, 43, 'What is the code?', {'krik', 'krik'})"}
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - assert:
+      dialog: {active: true}
+      input_prompt: {active: true}
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [b]}
+  - gamepad: {seconds: 0.2}
+  - assert:
+      dialog: {active: false}
+      input_prompt: {active: false}

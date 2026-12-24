@@ -166,6 +166,10 @@ The world's record is the class `CampaignState` (`game/party/CampaignState.{h,cp
 
 - **Content:** the `Party` part above as a snapshot, the character's part of the MAW state, a random 128-bit
   character id, the ruleset it was made under, the save version.
+- **Its content mods** (since 2026-12-23): the file names the mods the character carries something of
+  (`contentModsOfCharacter`: portrait, voice, items, recruit, followers, a beacon on a mod's map; awards and script
+  bits do not count). A game without one of them at that version refuses to join with the character and names the mod,
+  before a connection opens (`CoopSession::readJoinCharacter`). Older files name none and are not refused.
 - **Where:** `saves/characters/`, beside the saves. One file per character, replaced atomically (a temporary file,
   then a rename), with the previous copy kept.
 - **Made by:** creating a character for co-op, or copying the character out of one of the player's solo run saves.

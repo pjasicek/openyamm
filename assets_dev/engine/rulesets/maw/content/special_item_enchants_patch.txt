@@ -1,6 +1,6 @@
 key	column	value
 6	Bonus Stat	Explosive Impact!
-19	Bonus Stat	Leech 10% of physical and magical damage
+19	Bonus Stat	Leech 10% of melee and magical damage, 5% of ranged damage
 21	Bonus Stat	Disease and Curse Immunity
 22	Bonus Stat	Insanity and SP drain Immunity
 23	Bonus Stat	Paralysis and fear Immunity
@@ -9,5 +9,8 @@ key	column	value
 26	Bonus Stat	Stone and premature ageing Immunity
 28	Bonus Stat	Death and Eradication Immunity
 39	Bonus Stat	Reduces Physical damage taken by 15%
+40	Bonus Stat	Regenerates at least 0.2% of full Hit points per second, more out of combat.
 43	Bonus Stat	Leech 10% of magical damage, increases cast speed (does not stack)
-44	Bonus Stat	Leech 10% of physical damage, increases attack speed
+44	Bonus Stat	Leech 10% of melee damage, 5% of ranged damage. Attack speed +15%, or +30% with a two-handed or ranged weapon.
+61	Bonus Stat	Increased Value.
+62	Bonus Stat	Attack speed +15%, or +30% with a two-handed or ranged weapon.

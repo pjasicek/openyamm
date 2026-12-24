@@ -17,6 +17,19 @@ enum class SkillMastery
     Grandmaster = 4,
 };
 
+// The mastery a skill reaches now and the best it reaches through the class's promotions.
+struct SkillMasteryReach
+{
+    SkillMastery now = SkillMastery::None;
+    SkillMastery best = SkillMastery::None;
+};
+
+// 0: the mastery is reachable now, 1: after a promotion, 2: never.
+constexpr int masteryAvailability(const SkillMasteryReach &reach, SkillMastery mastery)
+{
+    return reach.now >= mastery ? 0 : reach.best >= mastery ? 1 : 2;
+}
+
 enum class StartingSkillAvailability
 {
     None,

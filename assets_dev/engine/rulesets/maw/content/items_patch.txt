@@ -492,7 +492,7 @@ key	column	value
 260	Pic File	item182
 261	Pic File	item182
 290	Name	Dimension Map
-290	Notes	A map of a place another dimension has rewritten. Using it takes the party to its entrance. On the Workbench an Eye of Void or a Creator's Hourglass unlocks its next affix, a Crafting Cube moves it to another cleared place of the same kind and an Emerald of Power raises its level by 50.
+290	Notes	A map of a place another dimension has rewritten. Using it takes the party to its entrance. On the Workbench an Eye of Void or a Creator's Hourglass unlocks its next affix, a Crafting Cube moves it to another cleared place of the same kind and an Emerald of Power raises its level by 50. It is kept with the party's crafting materials in the inventory.
 46	Equip Stat	Weapon2
 47	Equip Stat	Weapon2
 48	Equip Stat	Weapon2

@@ -430,6 +430,14 @@ TEST_CASE("MAW monster rules size a spawn from its family's B level")
     CHECK_EQ(facts.familyLevel, 17);
     CHECK_EQ(facts.tier, 3);
 
+    // MAW sizes a placed monster itself: hit points of its own (MM6's Q) count in Standard only.
+    MonsterTable named = exampleMonsters();
+    REQUIRE(named.loadUniqueNamesFromRows({{"123", "Q", "16000"}}));
+    GameplayBolsterRuntimeContext namedContext = context;
+    namedContext.pMonsterTable = &named;
+    namedContext.uniqueNameId = 123;
+    CHECK_EQ(rules.gameRules().monsters.resolveMonster(namedContext, *pStrong, nullptr).maxHp, strong.maxHp);
+
     // Without a party the model sizes for five; every example row has the same HP, so the tier ratio is 1.
     MawBalanceModel model(mawModelConfig(RulesetOptions{}, 5));
     CHECK_EQ(strong.maxHp, int(mawRound(model.monsterHealth(17))));

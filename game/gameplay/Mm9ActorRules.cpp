@@ -362,6 +362,19 @@ float mm9TurretScanTurnRadians(float angleUnit, float sideUnit)
     return sign * degrees * DegreesToRadians;
 }
 
+int mm9ShotDamage(int damage, int partyLevel, int fullShotLevel)
+{
+    constexpr float LeastShare = 0.5f;
+
+    if (damage <= 0 || fullShotLevel <= 0 || partyLevel >= fullShotLevel)
+    {
+        return damage;
+    }
+
+    const float share = std::max(LeastShare, float(partyLevel) / float(fullShotLevel));
+    return std::max(1, int(std::lround(float(damage) * share)));
+}
+
 bool mm9TurretCanLob(
     bool attackReady, int livePods, int podAlive, int launchedPods, int podTotal, float cooldownSeconds)
 {

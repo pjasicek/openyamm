@@ -100,6 +100,7 @@ directives:
     name: Beachhead
     done: 120001
     journal: 120201
+    land: hh_kreegfall.odm
     text: "Beachhead: kill every Kreegan on the Gate Mesa."
     when: {group_killed: 1, map: hh_kreegfall.odm}
     experience: 50000
@@ -111,6 +112,7 @@ directives:
     name: Douse the Crucible
     done: 120002
     journal: 120202
+    land: hh_kreegfall.odm
     text: "Douse the Crucible: kill the Crucible Mother in the Imp Crucible."
     when: {killed: [crucible_mother]}
     experience: 100000
@@ -123,6 +125,7 @@ directives:
     name: Empty the Kennels
     done: 120003
     journal: 120203
+    land: hh_kreegfall.odm
     text: "Empty the Kennels: kill Three-Jaws, the alpha of the Kennels."
     when: {killed: [three_jaws]}
     experience: 100000
@@ -134,6 +137,7 @@ directives:
     name: Strip the Derelict
     done: 120004
     journal: 120204
+    land: hh_kreegfall.odm
     text: "Strip the Derelict: reach the armoury of the Ancient ship on the ridge."
     when: {called: armoury}
     experience: 100000
@@ -145,6 +149,7 @@ directives:
     name: First Ward
     done: 120005
     journal: 120205
+    land: hh_kreegfall.odm
     text: "First Ward: break the Ward Heart in the Hall of Sins."
     when: {called: ward 1}
     experience: 150000
@@ -155,6 +160,7 @@ directives:
     name: "Burn the Pods: Kreegfall"
     done: 120006
     journal: 120206
+    land: hh_kreegfall.odm
     text: "Burn the Pods: destroy all twelve spawning pods in Kreegfall, six in each half."
     when: {pods: all}
     experience: 100000
@@ -168,6 +174,7 @@ directives:
     name: Raze Ashgate
     done: 120007
     journal: 120207
+    land: hh_kreegfall.odm
     text: "Raze Ashgate: kill every defender of the war camp and burn its four brood tents."
     when: {called: raze}
     experience: 150000
@@ -179,6 +186,7 @@ directives:
     name: Crack the Clutch
     done: 120008
     journal: 120208
+    land: hh_kreegfall.odm
     text: "Crack the Clutch: kill the Brood Mother in the Spawning Pits."
     # Lane HF: only the Spawning Pits' Brood Mother. D05's Brood Court places a second one (the same row); her kill
     # completes nothing and must not hide D04's boss (Hesper.keepDead reads the same map scope).
@@ -193,6 +201,7 @@ directives:
     name: Cut out the Gullet
     done: 120009
     journal: 120209
+    land: hh_kreegfall.odm
     text: "Cut out the Gullet: kill the Gullet Maw in the living throat of the Rib Forest."
     when: {killed: [gullet_maw]}
     experience: 150000
@@ -205,6 +214,7 @@ directives:
     name: Second Ward
     done: 120010
     journal: 120210
+    land: hh_kreegfall.odm
     text: "Second Ward: break the Ward Heart in the Ossuary of the Eaten."
     when: {called: ward 2}
     experience: 200000
@@ -216,6 +226,7 @@ directives:
     name: The Ossuary Tyrant
     done: 120011
     journal: 120211
+    land: hh_kreegfall.odm
     text: "The Ossuary Tyrant: kill the Pit Lord who keeps the Ossuary."
     when: {killed: [ossuary_tyrant]}
     experience: 150000
@@ -229,6 +240,7 @@ directives:
     optional: true
     done: 120023
     journal: 120223
+    land: hh_kreegfall.odm
     text: "Marked: Ashjaw, an alpha hound, hunts Glassfall at night. Kill it."
     when: {killed: [ashjaw]}
     experience: 50000
@@ -241,6 +253,7 @@ directives:
     name: Break the Gap Fort
     done: 120019
     journal: 120219
+    land: hh_kreegfall.odm
     text: "Break the Gap Fort: kill the garrison of the fort that holds the Brimstone Gap."
     # The fort's garrison is the Hesper monsters inside the fort's box (design cells 118-134 x 26-40; no group in
     # Kreegfall's build, so no map rebuild is needed): none alive there and at least one dead.
@@ -254,6 +267,7 @@ directives:
     name: Silence the Guns
     done: 120012
     journal: 120212
+    land: hh_vharakesh.odm
     text: "Silence the Guns: destroy the six siege turrets on the gun ridges."
     when: {group_killed: 60, map: hh_vharakesh.odm}
     experience: 150000
@@ -264,6 +278,7 @@ directives:
     name: "Burn the Pods: the Shelf"
     done: 120013
     journal: 120213
+    land: hh_vharakesh.odm
     text: "Burn the Pods: destroy the eight spawning pods on the Brimstone Shelf."
     when: {pods: shelf}
     experience: 150000
@@ -275,6 +290,7 @@ directives:
     name: Purge the Ruins
     done: 120014
     journal: 120214
+    land: hh_vharakesh.odm
     text: "Purge the Ruins: destroy the Ruin Warden in the Ruins of the Eaten."
     when: {killed: [ruin_warden]}
     experience: 200000
@@ -285,6 +301,7 @@ directives:
     name: Bank the Forge
     done: 120015
     journal: 120215
+    land: hh_vharakesh.odm
     text: "Bank the Forge: kill the Forgemaster in the Hellforge."
     when: {killed: [forgemaster]}
     experience: 250000
@@ -298,6 +315,7 @@ directives:
     optional: true
     done: 120024
     journal: 120224
+    land: hh_vharakesh.odm
     text: "Slay the Matriarch: kill the Cinder Matriarch in the Hellwyrm Roost."
     when: {killed: [cinder_matriarch]}
     experience: 250000
@@ -309,6 +327,7 @@ directives:
     name: Ground the Storm
     done: 120016
     journal: 120216
+    land: hh_vharakesh.odm
     text: "Ground the Storm: break the Ward Heart on the Storm Spire."
     when: {called: ward 3}
     experience: 300000
@@ -320,6 +339,7 @@ directives:
     name: Break the Crown
     done: 120017
     journal: 120217
+    land: hh_vharakesh.odm
     text: "Break the Crown: break all three Ward Hearts; the Crown's shield falls."
     when: {called: crown}
     experience: 300000
@@ -331,6 +351,7 @@ directives:
     name: Shut the Gate
     done: 120018
     journal: 120218
+    land: hh_vharakesh.odm
     text: "Shut the Gate: kill the Gatekeeper of the Demon Gate."
     when: {killed: [gatekeeper]}
     experience: 300000
@@ -342,6 +363,7 @@ directives:
     name: Depose the Court
     done: 120020
     journal: 120220
+    land: hh_vharakesh.odm
     text: "Depose the Court: kill Lady Ssekh, Lord Mraal and Lord Xith in the Forsaken Palace."
     when: {bits: [120045, 120046, 120047]}
     experience: 300000
@@ -353,6 +375,7 @@ directives:
     name: Annihilate Hornholt
     done: 120026
     journal: 120226
+    land: hh_vharakesh.odm
     text: "Annihilate Hornholt: kill every defender of the hive city and its six brood hearts."
     when: {called: hornholt}
     experience: 400000
@@ -364,6 +387,7 @@ directives:
     name: Kill the Ship
     done: 120027
     journal: 120227
+    land: hh_vharakesh.odm
     text: "Kill the Ship: destroy the Hive-Ship's reactor."
     when: {called: ship}
     experience: 400000
@@ -375,6 +399,7 @@ directives:
     name: End the Brood
     done: 120028
     journal: 120228
+    land: hh_vharakesh.odm
     text: "End the Brood: kill the Hive Queen in the Brood Throne."
     when: {called: brood}
     experience: 500000
@@ -387,6 +412,7 @@ directives:
     optional: true
     done: 120025
     journal: 120225
+    land: hh_vharakesh.odm
     text: "Marked: Huntmaster Vreth waits in the Blooding Ring. Kill him."
     when: {killed: [vreth]}
     experience: 150000

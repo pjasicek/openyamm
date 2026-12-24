@@ -847,6 +847,11 @@ def main():
     if source == ROOT / "assets_source" and (not args.output or args.output.resolve() in production_outputs):
         mounted_worlds = {manifest.parent.name for manifest in (ROOT / "assets_dev/worlds").glob("*/world.yml")}
     paths = source_models(source, args.only, mounted_worlds)
+    if not paths and not args.only and source == ROOT / "assets_source":
+        # A clone without the assets_source submodule: the repository holds the desktop models already cooked, and
+        # pruning against no sources would delete them.
+        print("Model cook: assets_source is not checked out; the committed cooked models are kept")
+        return 0
     if not paths:
         raise SystemExit(f"No source models under {args.source}")
     if args.plan:

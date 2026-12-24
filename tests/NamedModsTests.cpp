@@ -733,6 +733,19 @@ TEST_CASE("content mods: an envelope this build does not read is refused with it
     REQUIRE_MESSAGE(noAttach, error);
     CHECK(textContains(contentModTableProblem(*noAttach), "attach"));
 
+    // A field that came with a later API asks for that API; the table's older fields do not.
+    std::optional<ContentModManifest> quests = parseContentModManifest(
+        contentManifestText("a_mod", "tables:\n  - {table: quests, append: tables/a.yml}\n"), "a_mod", error);
+    REQUIRE_MESSAGE(quests, error);
+    REQUIRE(quests->tables.size() == 1);
+    quests->apiMinor = 1;
+    quests->tables[0].text = "- number: 150001\n  text: Find the seal.\n";
+    CHECK(contentModTableProblem(*quests).empty());
+    quests->tables[0].text += "  title: The Seal\n";
+    CHECK(textContains(contentModTableProblem(*quests), "tables/a.yml:3: title needs content API 1.2"));
+    quests->apiMinor = 2;
+    CHECK(contentModTableProblem(*quests).empty());
+
     // Both spellings of the placed-name domain are one lookup.
     CHECK(canonicalContentIdDomain("monster_names") == canonicalContentIdDomain("placed_monster_names"));
     CHECK_FALSE(canonicalContentIdDomain("spells"));

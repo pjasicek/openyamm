@@ -267,7 +267,9 @@ std::optional<GameplayAlchemyBenchModel> GameplayAlchemyBenchView::buildModel(Ga
 
         if ((!state.showAllRecipes && !brewable)
             || !AlchemyBenchRuntime::matchesSearch(
-                pResult != nullptr ? Engine::localize(pResult->name) : std::string(), state.recipeSearch))
+                pResult != nullptr ? Engine::localizeRecord(pResult->name, "item", pResult->itemId, "name")
+                                   : std::string(),
+                state.recipeSearch))
         {
             continue;
         }

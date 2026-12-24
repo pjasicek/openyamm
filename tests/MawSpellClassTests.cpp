@@ -1141,6 +1141,25 @@ TEST_CASE("MAW Assassins lose their Assassination bonus to a crowd and without e
     CHECK(mawAssassinationBonus(rules, bare, items) == doctest::Approx(0));
     CHECK(mawAssassinationBonus(rules, member("Brom", "Knight", 20), items) == doctest::Approx(0));
 
+    // A Grandmaster staff takes 4 for each point of half Unarmed in Armsmaster's place, whatever Unarmed's mastery
+    // (MAW 493eb20d): (4 x 5 + 90) x 1.4. A lesser staff takes none.
+    uint32_t staffId = 0;
+
+    for (uint32_t id = 1; id < 2200 && staffId == 0; ++id)
+    {
+        const ItemDefinition *pItem = items.get(id);
+        staffId = pItem != nullptr && canonicalSkillName(pItem->skillGroup) == "Staff" ? id : 0;
+    }
+
+    REQUIRE(staffId != 0);
+    Character staffBearer = assassin;
+    staffBearer.equipment.mainHand = staffId;
+    staffBearer.skills["Unarmed"] = {"Unarmed", 10, SkillMastery::Expert};
+    staffBearer.skills["Staff"] = {"Staff", 10, SkillMastery::Grandmaster};
+    CHECK(mawAssassinationBonus(rules, staffBearer, items) == doctest::Approx(154));
+    staffBearer.skills["Staff"].mastery = SkillMastery::Master;
+    CHECK(mawAssassinationBonus(rules, staffBearer, items) == doctest::Approx(126));
+
     const auto blow = [&](int near, int spellPoints)
     {
         assassin.spellPoints = spellPoints;

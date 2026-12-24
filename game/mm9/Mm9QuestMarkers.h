@@ -108,6 +108,11 @@ class Mm9QuestMarkerResolver
                                   const Mm9RudeDialogueTable &rudeDialogueTable,
                                   const Mm9QuestInteractionTable &interactionTable,
                                   const Mm9TrainerMarkerTables *pTrainerTables = nullptr) const;
+    // Whether the person of that name takes the active journal entry from the party now, on whatever map they stand;
+    // anybody, when the dialogue calls no taker of the entry that.
+    bool takesNow(const std::string &name, uint32_t journalEntry, const Party &party,
+                  const Mm9RudeDialogueTable &rudeDialogueTable,
+                  const Mm9QuestInteractionTable &interactionTable) const;
 };
 
 struct Mm9QuestEligibilityStamp

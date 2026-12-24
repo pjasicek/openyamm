@@ -84,7 +84,7 @@ Lua tables written `{[0]=a, b, c, d, e}` have index 1 = `b`. Tables written `{a,
 | `skillRecovery` Axe | 0 | 1 | 1 | 1 | | |
 | `skillRecovery` Dagger | 0 | 0 | 0 | 1 | | |
 | `skillRecovery` Staff, Spear, Mace, Blaster | 0 | 0 | 0 | 0 | | |
-| `skillDamage` % per point (all masteries): 2, Bow and Blaster 4 | | | | | | `:72-83` |
+| `skillDamage` % per point (all masteries): 4 since MAW `493eb20d`; Unarmed's 4 is flat damage | | | | | | `:99-110` |
 | `skillAC` (% of weapon attack per point+10): Staff | 0 | 2 | 3 | 4 | | `:86-103` |
 | `skillAC` Sword | 0 | 0 | 1 | 2 | | |
 | `skillAC` Spear | 0 | 4 | 6 | 8 | | |
@@ -375,7 +375,7 @@ mult    = 1 + s2·skillDamage[skill]/100
 side    = sides·mult;  add = bonus·mult
 armsDmg = armsmasterSkill.Damage[m]·s·mult
 two axes held: side, add ×= (1 − 0.1 per two-handed axe)
-Staff: armsDmg = 2·s·mult  (= sUnarmed·mult at GM staff)
+Staff: armsDmg = 4·s·mult  (= 2·sUnarmed·mult at GM staff; MAW 493eb20d)
 class terms added to armsDmg (each ×mult):
     Death Knight: GV(dkDamageSkill, sWater, mWater)·sWater + GV(dkDamageSkill, sDark, mDark)·sDark
     Seraphim:     sMind·(mMind + 1)/2
@@ -403,7 +403,7 @@ hands.
 - Armsmaster (`m > 0` and the main hand holds an item that is not a staff, `MawArmsmasterApplies`,
   `General/zzMAW-Skills.lua:157-160`): row 40 += `s`·1. Unarmed characters get no Armsmaster attack or speed.
 - Unarmed rows apply when `mUnarmed ≥ 1` and both hands are empty, or when the main hand is a staff and Staff `m ≥ 4`:
-  row 40 += `skillAttack[Unarmed][m]·s`, rows 41/42/43 += `2·s` (`:3183-3209`). This is on top of the staff's
+  row 40 += `skillAttack[Unarmed][m]·s`, rows 41/42/43 += `4·s` (`:3287-3290`, 2 before MAW `493eb20d`). This is on top of the staff's
   `armsDmg` above: a GM staff gets both.
 
 ### 3.3 Armour class and resistance rows
@@ -683,14 +683,14 @@ and `÷2^(monRes(Phys)/100)` → stage 27 aura and enchant of that hand → leec
 
 ### 6.3 Unarmed
 
-No weapon rows. Unarmed rows (3.2): attack `skillAttack[Unarmed][m]·s`, damage +`2·s` to min/max; Hammerhands
+No weapon rows. Unarmed rows (3.2): attack `skillAttack[Unarmed][m]·s`, damage +`4·s` to min/max; Hammerhands
 multiplier on the rows (3.5); base recovery 100, `skillRecovery[Unarmed][m]·s` bonus. The engine's own fist damage is
 added by the engine (not covered, 14). The engine's Unarmed GM evasion is suppressed (7.1).
 
 ### 6.4 Staff with GM Unarmed
 
-Staff GM: Armsmaster never applies to staves (neither damage, speed nor attack). Instead `armsDmg = sUnarmed·mult`
-(mult from Staff skill) **and** the unarmed rows (+`2·sUnarmed` damage, unarmed attack) both apply, and the unarmed
+Staff GM: Armsmaster never applies to staves (neither damage, speed nor attack). Instead `armsDmg = 2·sUnarmed·mult`
+(mult from Staff skill) **and** the unarmed rows (+`4·sUnarmed` damage, unarmed attack) both apply, and the unarmed
 recovery bonus is paid. Hammerhands' multiplier also applies.
 
 ### 6.5 Bow

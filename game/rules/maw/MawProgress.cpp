@@ -107,6 +107,23 @@ std::optional<RulesetProgressSummary> MawMonsterRules::progressSummary(const Rul
             {
                 continue;
             }
+
+            // Nor has a map with MAW's placeholder band, whatever families the map table names (the Oracle's
+            // PeasantM1): its row would wait for a clear for ever (OY-672). It keeps the row where the party did meet
+            // monsters or cleared it (a mod's map, an adventure since left out).
+            if (m_rules.mapLevels().placeholderBand(file) && !state.completedMaps.contains(file))
+            {
+                const auto visit = state.mapVisits.find(file);
+                const int counted = file == currentMap ? query.currentMap->countedMonsters
+                    : visit != state.mapVisits.end()   ? visit->second.counted
+                                                       : 0;
+
+                if (counted <= 0)
+                {
+                    continue;
+                }
+            }
+
             entry.resets = state.resetCount(file);
             entry.clearedSinceRefill = state.clearedSinceRefill.contains(file);
             entry.completedOnce = state.completedMaps.contains(file);

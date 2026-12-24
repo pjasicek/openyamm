@@ -1118,7 +1118,8 @@ void GameplayItemService::learnRecipeScroll(
     {
         const ItemDefinition *pPotion = tables.itemTable.get(*potionItemId);
         runtime.setStatusBarEvent(Engine::tr("Learned recipe: {potion}",
-            {{"potion", pPotion != nullptr ? pPotion->name : Engine::tr("potion")}}));
+            {{"potion", pPotion != nullptr
+                ? Engine::localizeRecord(pPotion->name, "item", pPotion->itemId, "name") : Engine::tr("potion")}}));
     }
 }
 
@@ -1513,7 +1514,8 @@ bool GameplayItemService::mixAlchemyBench(GameplayScreenRuntime &runtime, bool m
     }
 
     const ItemDefinition *pBrewed = tables.itemTable.get(brewedItem.objectDescriptionId);
-    const std::string brewedName = pBrewed != nullptr ? Engine::localize(pBrewed->name) : Engine::tr("potion");
+    const std::string brewedName = pBrewed != nullptr
+        ? Engine::localizeRecord(pBrewed->name, "item", pBrewed->itemId, "name") : Engine::tr("potion");
     const bool discovery = untried && lastResult.success && lastResult.unlockedAutonoteId != 0;
 
     if (bottleOverflow)
@@ -1627,7 +1629,8 @@ bool GameplayItemService::brewAlchemyChain(GameplayScreenRuntime &runtime, bool 
 
     InventoryItemMixResult result = outcome.lastMix.result;
     const ItemDefinition *pBrewed = tables.itemTable.get(outcome.lastBrewed.objectDescriptionId);
-    const std::string brewedName = pBrewed != nullptr ? Engine::localize(pBrewed->name) : Engine::tr("potion");
+    const std::string brewedName = pBrewed != nullptr
+        ? Engine::localizeRecord(pBrewed->name, "item", pBrewed->itemId, "name") : Engine::tr("potion");
     const std::string steps =
         Engine::trn("{count} step", "{count} steps", uint64_t(outcome.stepsDone),
             {{"count", int64_t(outcome.stepsDone)}});

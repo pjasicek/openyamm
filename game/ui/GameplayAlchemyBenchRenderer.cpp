@@ -3,6 +3,7 @@
 
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
+#include "game/items/InventoryItemUseRuntime.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/ItemRules.h"
 #include "game/tables/ItemTable.h"
@@ -597,16 +598,23 @@ void GameplayAlchemyBenchRenderer::render(GameplayScreenRuntime &context, int wi
                 result.objectDescriptionId = preview.resultItemId;
                 result.standardEnchantPower = preview.resultPower;
 
-                const std::optional<std::string> effect = boundGameRules().items.itemDescription(result, nullptr);
+                const std::optional<AlchemyBenchTables> benchTables = GameplayAlchemyBenchView::tables(context);
+                std::optional<std::string> effect = boundGameRules().items.itemDescription(result, nullptr);
                 float effectY = bodyY;
 
                 if (effect)
                 {
+                    if (benchTables && context.partyReadOnly() != nullptr)
+                    {
+                        const std::string soloDuration = InventoryItemUseRuntime::soloPotionDurationText(
+                            *context.partyReadOnly(), benchTables->potionSettingTable.effects(), result);
+                        *effect += (soloDuration.empty() ? "" : "\n") + soloDuration;
+                    }
+
                     effectY = painter.paragraph("AlchemyBenchStatus", *effect, DimTextColor, bodyY + 3 * status->scale);
                 }
 
                 // A best-step potion (MAW's black potions): the step it reaches and who it would raise.
-                const std::optional<AlchemyBenchTables> benchTables = GameplayAlchemyBenchView::tables(context);
                 const PotionDefinition *pPotion = benchTables
                     ? benchTables->potionSettingTable.effects().find(preview.resultItemId)
                     : nullptr;

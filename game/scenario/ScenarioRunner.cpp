@@ -4286,18 +4286,17 @@ bool runCoopJoin(
     // `coop character save <name>`) and not with the character of its game.
     if (step.payload && step.payload.IsMap() && step.payload["character"])
     {
-        const std::optional<std::filesystem::path> path =
-            characterFilePath(step.payload["character"].as<std::string>());
-        std::optional<CharacterFile> file = path ? readCharacterFile(*path, failure) : std::nullopt;
+        std::filesystem::path path;
+        std::optional<CharacterFile> file =
+            guest.coopSession().readJoinCharacter(step.payload["character"].as<std::string>(), path, failure);
 
         if (!file)
         {
-            failures.push_back(stepLocation(step) + ": coop_join character: "
-                + (failure.empty() ? std::string("no such character file") : failure));
+            failures.push_back(stepLocation(step) + ": coop_join character: " + failure);
             return false;
         }
 
-        guest.coopSession().setJoinCharacter(std::move(*file), *path);
+        guest.coopSession().setJoinCharacter(std::move(*file), std::move(path));
     }
 
     float elapsedSeconds = 0.0f;

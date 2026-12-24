@@ -1149,6 +1149,11 @@ std::optional<GameplayResolvedHudLayoutElement> GameplayUiRuntime::resolveHudLay
     return resolved;
 }
 
+EventDialogTopicLayout &GameplayUiRuntime::eventDialogTopicLayout()
+{
+    return m_eventDialogTopicLayout;
+}
+
 std::optional<GameplayHudTextureHandle> GameplayUiRuntime::ensureHudTextureLoaded(const std::string &textureName)
 {
     if (textureName.empty() || !canUseBgfxResources())

@@ -567,7 +567,7 @@ def build(ctx):
 
     # Names of placed indoor monsters (place_mon, merge point 17): a studio `name:` takes the row of that name.
     place_names = ctx.table('english/place_mon.txt', sources=[f'source/{SOURCE}'], contribution='place_mon',
-                            domain='placed_monster_names', engine='english/place_mon.txt', header_rows=1)
+                            domain='placed_monster_names', engine='english/place_mon.txt', header=[['#', 'Name']])
     seen_names = set()
     for entry in source.get('placed_names') or []:
         where = f"{SOURCE} placed_names {entry.get('id')}"

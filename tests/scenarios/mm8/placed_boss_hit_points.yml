@@ -1,0 +1,46 @@
+id: mm8.placed_boss_hit_points
+title: "Old Loeb and the Unicorn King have their map records' hit points in Standard"
+world: mm8
+mode: faithful
+tags: [mm8, content]
+steps:
+  # Their hit points are in place_mon.txt: more than their rows have. They never lower a bolstered boss, and MAW keeps
+  # its own (docs/MONSTER_MODIFIERS.md, "Placed monsters with numbers of their own").
+  - new_game_flow: {start_map: out01.odm}
+  - load_map: {map: d47.blv}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == 2000 and maximum == 2000, "Old Loeb, standard: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 1)
+  - assert:
+      state_dump_map_var: {index: 60, value: 1}
+  - load_map: {map: out07.odm}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == 800 and maximum == 800, "the Unicorn King, standard: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 2)
+  - assert:
+      state_dump_map_var: {index: 60, value: 2}
+  - new_game_flow: {start_map: out01.odm, ruleset: maw}
+  - load_map: {map: d47.blv}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == maximum and maximum ~= 2000, "Old Loeb, maw: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 3)
+  - assert:
+      state_dump_map_var: {index: 60, value: 3}
+  - load_map: {map: out07.odm}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == maximum and maximum ~= 800, "the Unicorn King, maw: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 4)
+  - assert:
+      state_dump_map_var: {index: 60, value: 4}

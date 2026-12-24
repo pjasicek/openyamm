@@ -68,7 +68,8 @@ struct CharacterDollEntry
     uint32_t npcPictureId = 0;
     int32_t raceId = -1;
     // character_data.txt World: the world whose portrait set it comes from (mm6, mm7, mm8, mm9), for the portrait
-    // picker's world filter. MMerge's own additions drawn for MM8 (elves, dragons, liches) count as mm8.
+    // picker's world filter. MMerge's own additions drawn for MM8 (dragons, liches) count as mm8. Empty for a portrait
+    // of no world's set (OpenYAMM's own additions, a mod's character that names no world): the picker's Custom group.
     std::string worldId;
 };
 

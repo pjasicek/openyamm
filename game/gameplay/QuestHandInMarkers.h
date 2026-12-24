@@ -89,6 +89,8 @@ public:
     // The doors with a marker.
     const std::vector<QuestMarkerDoor> &doorMarkers() const;
     uint64_t rebuildCount() const;
+    // Whether the NPC, on whatever map, takes the active journal quest from the party now (the journal's Quests page).
+    bool takesNow(uint32_t npcId, uint32_t qbitId, const QuestHandInMarkerSources &sources);
 
 private:
     uint64_t itemSignature(const Party &party) const;

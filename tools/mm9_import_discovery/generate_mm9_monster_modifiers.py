@@ -62,9 +62,12 @@ LOBBER_POD_COOLDOWN = (5.0, 10.0)
 # end; the engine now runs the 5-10 s wait above and stops a Lobber after this many).
 LOBBER_POD_TOTAL = 10
 # Pods alive at once below MM9's five (the native CanLob): the Lobber's three, since a new party meets it in Beethoven
-# (OY-586). It thins the crowd of pods only: the party falls as soon as with five, to the Lobber's own 2D7+10 shots,
-# and a pod it does not launch is one more of those. The Ice Lobber keeps five (Yanmir hunts its pods).
+# (OY-586). It thins the crowd of pods only: a pod it does not launch is one more shot of its own
+# (LOBBER_FULL_SHOT_LEVEL). The Ice Lobber keeps five (Yanmir hunts its pods).
 LOBBER_POD_ALIVE = {86: 3}
+# The average party level from which the Lobber's own shots deal their full 2D7+10; weaker parties take less, down to half
+# (OY-586, user 2026-12-22: the shots, not the pods, kill the new parties that meet it in Beethoven).
+LOBBER_FULL_SHOT_LEVEL = {86: 10}
 # Scripts whose rows are a boss (docs/mm9_rework/MM9_MONSTER_AI.md "What is genuinely per-monster").
 BOSS_SCRIPTS = frozenset({'dragon.scr', 'yanmirbase.scr'})
 # Scripts with no base loop that never move (the Magic Mine's script is missing from SCRIPTS.REZ; its velocities are 0).
@@ -485,6 +488,8 @@ def mm9_ai_profile(row: list[str], header: dict[str, int], chain: frozenset, bod
         profile['pod_total'] = LOBBER_POD_TOTAL
         if row_number in LOBBER_POD_ALIVE:
             profile['pod_alive'] = LOBBER_POD_ALIVE[row_number]
+        if row_number in LOBBER_FULL_SHOT_LEVEL:
+            profile['full_shot_level'] = LOBBER_FULL_SHOT_LEVEL[row_number]
     if traits['melee_window_seconds']:
         profile['melee_window_seconds'] = traits['melee_window_seconds']
     if traits['spawn_in']:

@@ -1320,7 +1320,7 @@ GameplayUiOverlayInputResult GameplayScreenController::handleStandardUiInput(
         || GameplayUiController::spellbookSearchActive(context.spellbookReadOnly())
         || GameplaySoloBarSelector::isOpen(context);
     const bool mapShortcutPressed = !journalTyping
-        && (input.isScancodeHeld(SDL_SCANCODE_M) || input.action(KeyboardAction::MapBook).held)
+        && input.action(KeyboardAction::MapBook).held
         && !(input.action(KeyboardAction::SkillManaShield).held
             && GameplayPartyOverlayInputController::skillSwitchForAction(context, KeyboardAction::SkillManaShield));
     const bool storyShortcutPressed = !journalTyping && input.action(KeyboardAction::History).held

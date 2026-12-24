@@ -1,0 +1,21 @@
+id: npcs.guard_threat_own_sex
+title: "A threatened guardswoman draws her own sword"
+world: mm6
+mode: faithful
+tags: [mm6, content]
+steps:
+  # New Sorpigal's actor 0 is a woman by her monster row; the "%03" of a guard's answer to a threat is her or his
+  # (OY-631: it was printed raw).
+  - new_game_flow: {start_map: oute3.odm}
+  - lua_event: {source: "AddValue(ReputationInCurrentLocation, 20)"}
+  - interact_actor: {actor_index: 0}
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - assert: {dialog: {active: true}}
+  - press_action: {action: escape}
+  # Whoever she was drawn to be, she is a guard now.
+  - lua_event: {source: "for i = 1184, 1223 do evt.SetNPCProfession(i, 73) end"}
+  - interact_actor: {actor_index: 0}
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - select_topic: {match_label: "Threat"}
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - assert: {dialog: {text_contains: "<drawing her sword> Threaten me"}}

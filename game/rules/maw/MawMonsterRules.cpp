@@ -2314,7 +2314,8 @@ RulesTopicReply repeatQuestMap(MawRules &rules, Party &party, const IGameplayWor
     // The rift is gone with its portal; the session drops its state (liveMapInstances).
     state.dimensionRuns.clear();
     party.removeItem(data.portalItemId(), uint32_t(std::max(party.inventoryItemCount(data.portalItemId()), 0)));
-    reply.text = Engine::tr("The rift in {map} is closed. Take this map: it opens {target} anew (Map Level {level}).",
+    reply.text = Engine::tr("The rift in {map} is closed. Take this map: it opens {target} anew (Map Level {level}). "
+                            "You will find it among the crafting materials in your inventory.",
         {{"map", mapName}, {"target", Engine::localize(questMap->mapName)}, {"level", questMap->mapLevel}});
     return reply;
 }

@@ -2201,7 +2201,7 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
         if (const MonsterTable::MonsterStatsEntry *pStats = config.pMonsterTable->findStatsById(target->monsterId))
         {
             attackContext.targetKindFlags = pStats->kindFlags;
-            attackContext.targetLevel = pStats->level;
+            attackContext.targetLevel = target->rulesetFacts.level > 0 ? target->rulesetFacts.level : pStats->level;
             attackContext.targetEarthResistance = pStats->earthResistance;
         }
     }

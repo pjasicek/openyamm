@@ -82,6 +82,13 @@ public:
     // Right after join or joinOn: the character to join with is this file's and not the game in progress's. It is
     // written back to `path` every few minutes and on leaving, and the game in progress comes back as it was.
     void setJoinCharacter(CharacterFile file, std::filesystem::path path);
+    // The character file of that name (saves/characters) to join with, and its path. Nothing, with the reason, when it
+    // cannot be read or the character carries something of a content mod this game does not have on: the others could
+    // not show its portrait or would hold items they do not know. Asked before a join opens a connection.
+    std::optional<CharacterFile> readJoinCharacter(
+        const std::string &name,
+        std::filesystem::path &path,
+        std::string &error) const;
     // Writes the character file of a guest that joined with one, now. False with the reason when it cannot.
     bool writeJoinCharacter(std::string &error);
     // The file a guest joined with, else null.

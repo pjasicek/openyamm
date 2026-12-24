@@ -182,8 +182,13 @@ TEST_CASE("of Arcane Magic and of Summoning are Standard's specials 74 and 75, r
     {
         CHECK_EQ(pEntry->slotWeights, pFire->slotWeights);
         CHECK_EQ(pEntry->rarityLevel, pFire->rarityLevel);
-        CHECK_EQ(pEntry->description, pFire->description);
     }
+
+    // What the popup says: the amount and the school each one raises, not the authors' notes of the table's last
+    // column ("50% increase of spell effect and duration") (OY-705).
+    CHECK_EQ(pFire->description, "+50% skill in Fire Magic");
+    CHECK_EQ(pArcane->description, "+50% skill in Arcane Magic");
+    CHECK_EQ(pSummoning->description, "+50% skill in Summoning");
 
     // The specials before them keep their ids; nothing follows them (the next free id is 76).
     CHECK_EQ(table.get(73)->suffix, "of Sparking");
@@ -219,6 +224,26 @@ TEST_CASE("Standard: a school special of Arcane Magic or Summoning adds half the
     CHECK_EQ(party.member(Sorcerer)->skillBonus("ArcaneMagic"), 0);
     REQUIRE(party.forceEquippedItem(Sorcerer, EquipmentSlot::Ring1, ring(ArcaneSpecial, 0)));
     CHECK_EQ(party.member(Sorcerer)->skillBonus("ArcaneMagic"), 5);
+}
+
+TEST_CASE("Standard: of Protection and of Doom raise all six resistances, Mind and Body too")
+{
+    Character member;
+    ItemEnchantRuntime::applySpecialEnchantBonus(member, SpecialItemEnchantKind::Protection);
+    CHECK_EQ(member.magicalBonuses.resistances.fire, 10);
+    CHECK_EQ(member.magicalBonuses.resistances.air, 10);
+    CHECK_EQ(member.magicalBonuses.resistances.water, 10);
+    CHECK_EQ(member.magicalBonuses.resistances.earth, 10);
+    CHECK_EQ(member.magicalBonuses.resistances.mind, 10);
+    CHECK_EQ(member.magicalBonuses.resistances.body, 10);
+
+    ItemEnchantRuntime::applySpecialEnchantBonus(member, SpecialItemEnchantKind::Doom);
+    CHECK_EQ(member.magicalBonuses.resistances.fire, 11);
+    CHECK_EQ(member.magicalBonuses.resistances.air, 11);
+    CHECK_EQ(member.magicalBonuses.resistances.water, 11);
+    CHECK_EQ(member.magicalBonuses.resistances.earth, 11);
+    CHECK_EQ(member.magicalBonuses.resistances.mind, 11);
+    CHECK_EQ(member.magicalBonuses.resistances.body, 11);
 }
 
 TEST_CASE("MAW: of Arcane Magic and of Summoning (81, 82) add MAW's school bonus, capped by the trained skill")

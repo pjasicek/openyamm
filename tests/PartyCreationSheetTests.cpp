@@ -84,9 +84,9 @@ TEST_CASE("party creation sheet reads a class line from the class table")
     const CreationSkillReach sword = creationSkillReach(table, "Knight", 0, "Sword");
     CHECK(sword.now == SkillMastery::Master);
     CHECK(sword.best == SkillMastery::Grandmaster);
-    CHECK(creationMasteryAvailability(table, "Knight", 0, "Sword", SkillMastery::Master) == 0);
-    CHECK(creationMasteryAvailability(table, "Knight", 0, "Sword", SkillMastery::Grandmaster) == 1);
-    CHECK(creationMasteryAvailability(table, "Knight", 0, "FireMagic", SkillMastery::Normal) == 2);
+    CHECK(masteryAvailability(sword, SkillMastery::Master) == 0);
+    CHECK(masteryAvailability(sword, SkillMastery::Grandmaster) == 1);
+    CHECK(masteryAvailability(creationSkillReach(table, "Knight", 0, "FireMagic"), SkillMastery::Normal) == 2);
 
     // A Human's +1 mastery rank in Learning is the race's; Sword is the class's alone.
     CHECK(creationRaceChangesSkill(table, "Knight", 0, "Learning"));
@@ -146,7 +146,12 @@ TEST_CASE("party creation coverage counts what the party starts with")
     knight.optionalSkills = {"Axe", "Spear", "Shield"};
     knight.chosenSkills = {"Spear"};
 
-    const CreationPartyCoverage one = creationPartyCoverage(table, {knight});
+    const CreationReach byTable =
+        [&table](const CreationPartyMember &member, const std::string &skill)
+        {
+            return creationSkillReach(table, member.className, member.raceId, skill);
+        };
+    const CreationPartyCoverage one = creationPartyCoverage(byTable, {knight});
     CHECK(one.covered == 3);
     CHECK(one.reachable > one.covered);
     // Sword and Spear reach Grandmaster through the Knight's promotions; Leather Armor does not.
@@ -154,7 +159,18 @@ TEST_CASE("party creation coverage counts what the party starts with")
 
     CreationPartyMember second = knight;
     second.chosenSkills = {"Shield"};
-    const CreationPartyCoverage two = creationPartyCoverage(table, {knight, second});
+    const CreationPartyCoverage two = creationPartyCoverage(byTable, {knight, second});
     CHECK(two.covered == 4);
     CHECK(two.reachable == one.reachable);
+
+    // The game's rules may lift what a member reaches (MAW's solo run); the numbers follow them.
+    const CreationPartyCoverage lifted = creationPartyCoverage(
+        [&byTable](const CreationPartyMember &member, const std::string &skill)
+        {
+            return skill == "LeatherArmor"
+                ? CreationSkillReach{SkillMastery::Grandmaster, SkillMastery::Grandmaster} : byTable(member, skill);
+        },
+        {knight});
+    CHECK(lifted.covered == 3);
+    CHECK(lifted.grandmaster == 3);
 }

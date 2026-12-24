@@ -429,7 +429,6 @@ void GameSession::setCoopSession(bool coopSession)
 {
     m_coopSession = coopSession;
     setQuestPouchShared(coopSession);
-
     setCoopRules(coopSession ? SessionCoopRules : CoopRules{});
 }
 
@@ -3471,6 +3470,62 @@ void GameSession::updateQuestHandInMarkerCache()
         .pSceneEventContext = m_pActiveWorldRuntime->sceneEventContext(),
     };
     m_questHandInMarkerCache.update(stamp, m_questMarkerHouseDoors, actors, sources);
+}
+
+std::shared_ptr<const QuestJournal> GameSession::buildQuestJournal()
+{
+    Party *pParty = m_pActiveWorldRuntime != nullptr ? m_pActiveWorldRuntime->party() : nullptr;
+
+    if (m_pDataRepository == nullptr || !m_pDataRepository->isBound() || pParty == nullptr)
+    {
+        return nullptr;
+    }
+
+    const QuestHandInMarkerSources sources = {
+        .pParty = pParty,
+        .pJournalQuestTable = &data().journalQuestTable(),
+        .pNpcDialogTable = &data().npcDialogTable(),
+        .pHouseTable = &data().houseTable(),
+        .pEventRuntimeState = std::as_const(*m_pActiveWorldRuntime).eventRuntimeState(),
+        .pGlobalProgram = m_pActiveWorldRuntime->globalEventProgram(),
+        .pSceneEventContext = m_pActiveWorldRuntime->sceneEventContext(),
+    };
+    const bool eventsLoaded =
+        sources.pEventRuntimeState != nullptr && sources.pGlobalProgram != nullptr && *sources.pGlobalProgram;
+    const JournalQuestTable &quests = data().journalQuestTable();
+    const Mm9RudeDialogueTable &rudeDialogue = data().mm9RudeDialogueTable();
+    const Mm9QuestInteractionTable &interactions = data().mm9QuestInteractionTable();
+    const auto handInReady = [&](const QuestPerson &person, uint32_t qbitId)
+    {
+        const JournalQuestEntry *pEntry = quests.find(qbitId);
+
+        if (pEntry != nullptr && !pEntry->links.needs.empty())
+        {
+            return questNeedsHold(pEntry->links.needs, *pParty);
+        }
+
+        return person.npcId != 0
+            ? eventsLoaded && m_questHandInMarkerCache.takesNow(person.npcId, qbitId, sources)
+            : Mm9QuestMarkerResolver().takesNow(person.name, qbitId, *pParty, rudeDialogue, interactions);
+    };
+    return std::make_shared<const QuestJournal>(Game::buildQuestJournal(quests, *pParty,
+        {
+            .pDetails = &data().questJournalTable(),
+            .pNpcDialogTable = &data().npcDialogTable(),
+            .pGlobalProgram = eventsLoaded ? &**sources.pGlobalProgram : nullptr,
+            .pMm9RudeDialogueTable = &rudeDialogue,
+            .pMm9QuestInteractionTable = &interactions,
+            .handInReady = handInReady,
+            .continentOfMap = [this, pParty](const std::string &mapFileName)
+            {
+                const MapStatsEntry *pMap = data().mapStats().findByFileName(mapFileName);
+                const TrainerDirectory *pDirectory =
+                    pParty->trainerDirectory() != nullptr ? &pParty->trainerDirectory()->forParty(*pParty) : nullptr;
+                const std::optional<uint32_t> continent = pMap != nullptr && pDirectory != nullptr
+                    ? pDirectory->cardContinent(pMap->mergedContinentId) : std::nullopt;
+                return continent ? pDirectory->continentName(*continent) : std::string();
+            },
+        }));
 }
 
 void GameSession::clearSharedInputFrameResult(bool blockWorldInput)

@@ -41,7 +41,21 @@ def journal_text(title: str, description: str) -> str:
     return title or normalized_description
 
 
-def generate_quest_overlay(source_path: Path) -> str:
+# The columns of the journal's Quests page after Author (docs/QUEST_JOURNAL.md). They are written by hand in the overlay
+# itself, as NPC997.rude has no such data; a regeneration carries them over.
+PAGE_COLUMNS = ["Title", "Given by", "Given in", "Turn in to", "Turn-in map", "Turn-in X", "Turn-in Y", "Turn-in Z",
+                "Links"]
+FIRST_PAGE_COLUMN = 7
+INSTALLED_OVERLAY = Path("assets_dev/worlds/mm9/data_tables/english/quests_overlay.txt")
+
+
+def read_page_columns(overlay_path: Path) -> dict[str, list[str]]:
+    with overlay_path.open(newline="", encoding="utf-8") as overlay:
+        return {row[0]: row[FIRST_PAGE_COLUMN:] for row in csv.reader(overlay, delimiter="\t")
+                if any(row[FIRST_PAGE_COLUMN:]) and row[0].isdigit()}
+
+
+def generate_quest_overlay(source_path: Path, page_columns: dict[str, list[str]] | None = None) -> str:
     with source_path.open(newline="", encoding="latin-1") as source:
         rows = list(csv.reader(source))
 
@@ -52,6 +66,8 @@ def generate_quest_overlay(source_path: Path) -> str:
         "Owner",
         "Required QBits",
         "Forbidden QBits",
+        "Author",
+        *PAGE_COLUMNS,
     ]]
     seen_entry_ids: set[int] = set()
 
@@ -83,6 +99,14 @@ def generate_quest_overlay(source_path: Path) -> str:
             ";".join(str(qbit) for qbit in required_qbits),
             ";".join(str(qbit) for qbit in forbidden_qbits),
         ])
+        page = (page_columns or {}).get(str(MM9_QBIT_BASE + entry_id))
+
+        if page:
+            output_rows[-1] += ["", *page]
+
+    lost = set(page_columns or {}) - {row[0] for row in output_rows}
+    if lost:
+        raise ValueError(f"the overlay's hand-written page columns have no quest any more: {', '.join(sorted(lost))}")
 
     stream = io.StringIO(newline="")
     writer = csv.writer(stream, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_MINIMAL)
@@ -99,12 +123,12 @@ def main() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("assets_dev/worlds/mm9/data_tables/english/quests_overlay.txt"))
+        default=INSTALLED_OVERLAY)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
     try:
-        generated = generate_quest_overlay(args.source)
+        generated = generate_quest_overlay(args.source, read_page_columns(INSTALLED_OVERLAY))
     except (OSError, ValueError) as exception:
         print(exception)
         return 1

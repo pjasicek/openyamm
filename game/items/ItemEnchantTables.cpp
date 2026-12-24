@@ -701,7 +701,8 @@ bool SpecialItemEnchantTable::load(const std::vector<std::vector<std::string>> &
         entry.priceModifier = parsePriceModifier(getCell(row, 14));
         const std::string rarityText = getCell(row, 15);
         entry.rarityLevel = rarityText.empty() ? 0 : rarityText[0];
-        entry.description = getCell(row, 16);
+        // Shown to the player, as the original does (MM8-Rel.exe); column 16 holds the authors' notes.
+        entry.description = entry.name;
         entry.displayAsPrefix = !toLowerCopy(entry.suffix).starts_with("of ");
         m_entries.push_back(std::move(entry));
     }

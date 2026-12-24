@@ -173,6 +173,14 @@ TEST_CASE("MAW monster hits on the Champion match the worked examples")
     CHECK(monsterHit(HellDifficulty, 150, fireball, CombatDamageType::Fire, 136, 110) == 1271);
 }
 
+TEST_CASE("A whole Meteor Shower of a MAW monster is worth about two of its Fireballs")
+{
+    // 13-14 of a Master's 16 stones reach a party that stands still; MAW's own 0.3 a stone made it eight Fireballs.
+    constexpr double StonesOnParty = 13.5;
+    const double shower = StonesOnParty * mawMonsterSpellMultiplier(9);
+    CHECK(shower == doctest::Approx(2.0 * mawMonsterSpellMultiplier(6)).epsilon(0.05));
+}
+
 TEST_CASE("MAW mitigation keeps a hundredth of the hit and honours immunities")
 {
     MawMitigationInputs inputs;

@@ -224,6 +224,17 @@ public:
         bool hasKind(MonsterKind kind) const;
     };
 
+    // A placed monster that outranks its row (place_mon.txt), from its map record. 0 or empty: as in its row.
+    struct PlacedMonsterNumbers
+    {
+        int hitPoints = 0;
+        int level = 0;
+        int armorClass = 0;
+        // Its first attack: this missile, of its element ("Air"; indoor maps only), or without one its blow.
+        MonsterStatsEntry::DamageProfile damage = {};
+        std::string missileType;
+    };
+
     struct MonsterDisplayNameEntry
     {
         int id = 0;
@@ -259,6 +270,8 @@ public:
     bool applyKindFlagsFromBolsterMonsterTable(const MergedBolsterMonsterTable &bolsterMonsterTable);
     bool loadDeathDropsFromRows(const std::vector<std::vector<std::string>> &rows);
     bool loadRelationsFromRows(const std::vector<std::vector<std::string>> &rows);
+    // place_mon.txt: number, name and, for a monster whose map record outranks its row, its own numbers
+    // (PlacedMonsterNumbers). Fails on numbers that cannot be read, or that come without hit points.
     bool loadUniqueNamesFromRows(const std::vector<std::vector<std::string>> &rows);
     // After loadEntriesFromRows: fails when a monster names a material the table lacks.
     bool loadMeleeHitMaterialsFromRows(const std::vector<std::vector<std::string>> &materialRows);
@@ -273,6 +286,8 @@ public:
     const MonsterEntry *findByDisplayEntryId(int id) const;
     std::optional<std::string> findDisplayNameByInternalName(const std::string &internalName) const;
     std::optional<std::string> getUniqueName(int32_t uniqueNameIndex) const;
+    // The numbers of its own a placed monster of that name has over its row's; null: its row's alone.
+    const PlacedMonsterNumbers *placedNumbers(int32_t uniqueNameIndex) const;
     // Relations: a world's relations.yml add-on (relationAddOns) decides where it has a rule, then the current map's
     // own cells of hostile.txt (setMapFactionRelation), else hostile.txt.
     int getRelationToParty(int16_t monsterId) const;
@@ -349,6 +364,7 @@ private:
     std::vector<int16_t> m_entryIndexByDisplayId;
     std::unordered_map<std::string, size_t> m_displayNameIndexByPictureName;
     std::vector<std::string> m_uniqueNames;
+    std::unordered_map<int32_t, PlacedMonsterNumbers> m_placedNumbers;
     std::unordered_map<int, MonsterStatsEntry> m_statsById;
     std::unordered_map<int, std::vector<MonsterDeathDropEntry>> m_deathDropsByMonsterId;
     std::unordered_map<std::string, int> m_statsIdByPictureName;

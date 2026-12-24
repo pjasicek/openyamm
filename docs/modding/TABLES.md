@@ -93,6 +93,23 @@ the player earns it. A weight is relative to the other eligible items at that le
   `npc_greetings` number with `first` and optional `again` text. For readable items, use the item number
   in `scrolls` and `equip_stat: Mscroll` on the item. For a destination prompt, give `transitions` a number
   and text, then link it with `transition_map_texts` using `map: cave.blv` and `transition: <number>`.
+- **Quests.** A `quests` line needs only `number` and `text`. With `api: "1.2"` (v3.30) it may also say where
+  the quest is turned in, for the map in the journal: `turn_in_map: out09.odm` with `turn_in_x` and `turn_in_y`.
+  Without them the journal says that the location is unknown. `title` names the quest, `given_in` lists it as `???`
+  before the party has it, and `given_by` and `turn_in_to` take an `npcs` number or a name; without those two the
+  journal shows the NPCs whose topics set and clear the QBit. A line that tells that a quest is over ("You brought
+  her the seal") takes the same `title` as the quest and `links: finished`; else it stands as an open quest. All fields, with `links` for story chains:
+  [the Quests page](../QUEST_JOURNAL.md#the-optional-columns-of-queststxt).
+
+  ```yaml
+  - number: 140001
+    text: Bring Sister Vela the Blood Moon Seal.
+    title: The Blood Moon Seal
+    given_in: out09.odm
+    turn_in_map: out09.odm
+    turn_in_x: 10240
+    turn_in_y: -3072
+  ```
 - **Travel.** For [your own outdoor edges](MAPS.md#the-edge-of-an-outdoor-map), use `map_navigation`.
   For the merged travel table use `outdoor_travels` with a source `map` and e.g. `up_map: reef.odm`,
   `up_side: down` and `up_days: 1`. Its patch key includes the extension, e.g.

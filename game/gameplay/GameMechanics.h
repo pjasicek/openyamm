@@ -493,6 +493,25 @@ public:
         const CharacterDollTypeEntry *pCharacterDollType,
         std::optional<EquipmentSlot> explicitSlot,
         bool preferOffHand);
+    // Why resolveCharacterEquipPlan finds no place for the item, as the status line says it: equipRefusalReason's
+    // reasons, then what the character already wears (a wetsuit, full hands, a spear that needs both). Nothing when
+    // there is a place, or when the item simply does not go there (another slot, a body that cannot wear it).
+    static std::optional<std::string> equipPlanRefusalReason(
+        const Character &character,
+        const ItemDefinition &itemDefinition,
+        const ItemTable *pItemTable,
+        const CharacterDollTypeEntry *pCharacterDollType,
+        std::optional<EquipmentSlot> explicitSlot,
+        bool preferOffHand);
+    // The refusal when the item and what is worn exclude each other because of the wetsuit.
+    static std::string wetsuitRefusalText(uint32_t itemId);
+    // Where the paperdoll takes the item: dropped on its left half, or on its right half (the off hand first) when only
+    // that one does.
+    static std::optional<CharacterEquipPlan> resolveEitherHandEquipPlan(
+        const Character &character,
+        const ItemDefinition &itemDefinition,
+        const ItemTable *pItemTable,
+        const CharacterDollTypeEntry *pCharacterDollType);
     // MM7's Wetsuit worn as armour: its wearer takes no water damage (OY-309).
     static bool hasWetsuitEquipped(const Character &character);
     // A character's age: the game's years so far from the starting year, less the birth year, plus magical ageing

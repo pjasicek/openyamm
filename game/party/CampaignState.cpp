@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <random>
+#include <utility>
 
 namespace OpenYAMM::Game
 {
@@ -32,6 +33,8 @@ CampaignState::Snapshot CampaignState::snapshot() const
     snapshot.worldCompletionsUntracked = m_worldCompletionsUntracked;
     snapshot.continentReputations = m_continentReputations;
     snapshot.questBits = m_questBits;
+    snapshot.clearedQuestBits = m_clearedQuestBits;
+    snapshot.questHistoryUntracked = m_questHistoryUntracked;
     snapshot.autonotes = m_autonotes;
     snapshot.historyEventTimesByContinent = m_historyEventTimesByContinent;
     snapshot.journalMapNotes = m_journalMapNotes;
@@ -65,6 +68,8 @@ void CampaignState::restoreSnapshot(const Snapshot &snapshot)
     m_worldCompletionsUntracked = snapshot.worldCompletionsUntracked;
     m_continentReputations = snapshot.continentReputations;
     m_questBits = snapshot.questBits;
+    m_clearedQuestBits = snapshot.clearedQuestBits;
+    m_questHistoryUntracked = snapshot.questHistoryUntracked;
     m_autonotes = snapshot.autonotes;
     m_historyEventTimesByContinent = snapshot.historyEventTimesByContinent;
     m_journalMapNotes = snapshot.journalMapNotes;
@@ -95,6 +100,8 @@ void CampaignState::resetForNewParty()
     m_foundArtifactItems.clear();
     m_continentReputations.clear();
     m_questBits.clear();
+    m_clearedQuestBits.clear();
+    m_questHistoryUntracked = false;
     m_autonotes.clear();
     m_historyEventTimesByContinent.clear();
     m_journalMapNotes.clear();
@@ -130,6 +137,7 @@ void CampaignState::setQuestBit(uint32_t questBitId, bool value)
         const bool inserted = m_questBits.insert(questBitId).second;
         if (inserted)
         {
+            m_clearedQuestBits.erase(questBitId);
             ++m_questRevision;
             GAMEPLAY_DEBUG_TRACE("qbit_set id=" + std::to_string(questBitId));
         }
@@ -139,10 +147,31 @@ void CampaignState::setQuestBit(uint32_t questBitId, bool value)
         const size_t erased = m_questBits.erase(questBitId);
         if (erased != 0)
         {
+            m_clearedQuestBits[questBitId] = m_runningTopicEvent;
             ++m_questRevision;
             GAMEPLAY_DEBUG_TRACE("qbit_cleared id=" + std::to_string(questBitId));
         }
     }
+}
+
+bool CampaignState::everHadQuestBit(uint32_t questBitId) const
+{
+    return hasQuestBit(questBitId) || m_clearedQuestBits.contains(questBitId);
+}
+
+const std::unordered_map<uint32_t, uint32_t> &CampaignState::clearedQuestBits() const
+{
+    return m_clearedQuestBits;
+}
+
+bool CampaignState::questHistoryUntracked() const
+{
+    return m_questHistoryUntracked;
+}
+
+uint32_t CampaignState::setRunningTopicEvent(uint32_t eventId)
+{
+    return std::exchange(m_runningTopicEvent, eventId);
 }
 
 uint64_t CampaignState::questRevision() const

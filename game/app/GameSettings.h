@@ -513,6 +513,8 @@ struct GameSettings
     // On by default; only MM9 marks quest givers, so the other worlds show nothing either way.
     bool questMarkers = true;
     bool entranceMarkers = true;
+    // How the journal lists quests the party has not met: "rows" (a ??? each), "hint" (and where to ask) or "count".
+    std::string unmetQuests = "rows";
     // Maps with a painted map (MM9's) show it on the minimap and the journal map; false shows the MM6-MM8 line map
     // where the map also has outlines (MM9's dungeons, the default). Maps without outlines always show the painted map.
     bool paintedMaps = false;

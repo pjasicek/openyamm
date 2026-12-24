@@ -413,13 +413,12 @@ float drawLineTable(ClassInfoCanvas &canvas, const ClassSkillTable &classTable, 
 
         for (const std::string &skill : group.skills)
         {
-            Row row{skill, {}, classTable.getEffectiveCap(line.lineClass, line.raceId, skill),
-                StartingSkillAvailability::None};
+            Row row{skill, {}, line.reach(line.lineClass, skill), StartingSkillAvailability::None};
             SkillMastery best = SkillMastery::None;
 
             for (const std::string &className : classes)
             {
-                row.caps.push_back(classTable.getEffectiveCap(className, line.raceId, skill));
+                row.caps.push_back(line.reach(className, skill));
                 best = std::max(best, row.caps.back());
             }
 

@@ -992,7 +992,88 @@ TEST_CASE("wetsuit equip rules require empty equipment except blasters")
         std::nullopt,
         false,
         heldReplacement));
-    CHECK_EQ(party.lastStatus(), "cannot equip");
+    CHECK_EQ(party.lastStatus(), "Nothing else can be worn with the wetsuit");
+}
+
+TEST_CASE("a refused item says why: the wetsuit, full hands, the spear's mastery (OY-943)")
+{
+    using namespace OpenYAMM::Game;
+    const ItemTable &items = requireRegressionGameData().itemTable;
+    Character character = {};
+    character.skills["Shield"] = {"Shield", 1, SkillMastery::Normal};
+    character.skills["Spear"] = {"Spear", 1, SkillMastery::Normal};
+    character.skills["Sword"] = {"Sword", 1, SkillMastery::Normal};
+    character.skills["Dagger"] = {"Dagger", 1, SkillMastery::Expert};
+    const auto reason = [&](uint32_t itemId, std::optional<EquipmentSlot> slot = std::nullopt, bool offHand = false)
+    {
+        const ItemDefinition *pItem = items.get(itemId);
+        REQUIRE(pItem != nullptr);
+        return GameMechanics::equipPlanRefusalReason(character, *pItem, &items, nullptr, slot, offHand);
+    };
+    constexpr uint32_t Wetsuit = 1406;
+    constexpr uint32_t Ring = 138;
+    constexpr uint32_t Helm = 109;
+    constexpr uint32_t Shield = 104;
+    constexpr uint32_t Spear = 52;
+    constexpr uint32_t Dagger = 30;
+    constexpr uint32_t LongSword = 1;
+    constexpr uint32_t TwoHandedSword = 6;
+    const std::string spearText = "Needs Spear at Master to hold something in the other hand";
+
+    // What goes on has no reason; an item over another slot is told by the caller.
+    CHECK_FALSE(reason(Wetsuit));
+    CHECK_FALSE(reason(Helm, EquipmentSlot::Boots));
+    character.equipment.ring1 = Ring;
+    CHECK_EQ(reason(Wetsuit).value_or(""), "Take off all other equipment first");
+    CHECK_EQ(reason(Wetsuit, EquipmentSlot::Armor).value_or(""), "Take off all other equipment first");
+    character.equipment = {};
+    character.equipment.armor = Wetsuit;
+    CHECK_EQ(reason(Ring).value_or(""), "Nothing else can be worn with the wetsuit");
+    CHECK_EQ(reason(Helm, EquipmentSlot::Helm).value_or(""), "Nothing else can be worn with the wetsuit");
+
+    character.equipment = {};
+    character.equipment.mainHand = LongSword;
+    character.equipment.offHand = Shield;
+    CHECK_EQ(reason(TwoHandedSword).value_or(""), "Both hands are full");
+    CHECK_EQ(reason(Spear).value_or(""), spearText);
+    character.equipment = {};
+    character.equipment.mainHand = Spear;
+    CHECK_EQ(reason(Shield).value_or(""), spearText);
+    CHECK_EQ(reason(Dagger, std::nullopt, true).value_or(""), spearText);
+    character.skills["Spear"].mastery = SkillMastery::Master;
+    CHECK_FALSE(reason(Shield));
+
+    // A skill the character lacks keeps its own reason.
+    character.skills.erase("Shield");
+    CHECK_EQ(reason(Shield), GameMechanics::equipRefusalReason(character, *items.get(Shield), nullptr));
+}
+
+TEST_CASE("Party::wearRefusal agrees with the attempt to wear the item (OY-572, OY-943)")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    Party party = makeRegressionParty(gameData);
+    Character *pMember = party.member(0);
+    REQUIRE(pMember != nullptr);
+    pMember->equipment = {};
+    pMember->equipmentRuntime = {};
+    InventoryItem suit;
+    suit.objectDescriptionId = 1406;
+    suit.identified = true;
+    InventoryItem ring = suit;
+    ring.objectDescriptionId = 138;
+    CHECK_FALSE(party.wearRefusal(0, suit));
+    CHECK_FALSE(party.wearRefusal(0, ring));
+
+    pMember->equipment.ring1 = 138;
+    CHECK_EQ(party.wearRefusal(0, suit).value_or(""), "Take off all other equipment first");
+    std::optional<InventoryItem> held;
+    CHECK_FALSE(party.tryEquipItemOnMember(0, EquipmentSlot::Armor, suit, std::nullopt, false, held));
+    CHECK_EQ(party.lastStatus(), "Take off all other equipment first");
+
+    pMember->equipment = {};
+    pMember->equipment.armor = 1406;
+    CHECK_EQ(party.wearRefusal(0, ring).value_or(""), "Nothing else can be worn with the wetsuit");
 }
 
 TEST_CASE("blaster shotgun fans seven half-strength bolts with slower recovery than the blaster rifle")
@@ -1315,6 +1396,47 @@ TEST_CASE("artifact shield blocks condition application")
         CHECK_FALSE(party.applyMemberCondition(0, condition));
         CHECK_FALSE(pMember->conditions.test(static_cast<size_t>(condition)));
     }
+}
+
+TEST_CASE("gear with Meditation levels moves the maximum spell points at once and never fills them (OY-572)")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    Party party = makeRegressionParty(gameData);
+    Character &sorceress = *party.member(3);
+    sorceress.skills["Meditation"] = {"Meditation", 4, SkillMastery::Normal};
+    party.refreshMemberResources(3);
+    const int bareMaximum = sorceress.maxSpellPoints;
+    sorceress.spellPoints = 5;
+
+    // Ethric's Staff: Meditation +15.
+    InventoryItem staff = ItemGenerator::makeInventoryItem(1317, gameData.itemTable, ItemGenerationMode::Generic);
+    REQUIRE(party.forceEquippedItem(3, EquipmentSlot::MainHand, staff));
+    REQUIRE_EQ(sorceress.skillBonus("Meditation"), 15);
+    const int staffMaximum = sorceress.maxSpellPoints;
+    CHECK_GT(staffMaximum, bareMaximum);
+    CHECK_EQ(staffMaximum,
+        GameMechanics::calculateBaseCharacterMaxSpellPoints(sorceress, &gameData.classMultiplierTable));
+    CHECK_EQ(sorceress.spellPoints, 5);
+
+    // Full with the staff on: broken or taken off, the points are cut to the maximum left.
+    sorceress.spellPoints = GameMechanics::calculateEffectiveCharacterMaxSpellPoints(sorceress);
+    staff.broken = true;
+    REQUIRE(party.replaceEquippedItem(3, EquipmentSlot::MainHand, staff));
+    CHECK_EQ(sorceress.maxSpellPoints, bareMaximum);
+    CHECK_EQ(sorceress.spellPoints, GameMechanics::calculateEffectiveCharacterMaxSpellPoints(sorceress));
+    staff.broken = false;
+    REQUIRE(party.replaceEquippedItem(3, EquipmentSlot::MainHand, staff));
+    CHECK_EQ(sorceress.maxSpellPoints, staffMaximum);
+    REQUIRE(party.takeEquippedItemFromMember(3, EquipmentSlot::MainHand, staff));
+    CHECK_EQ(sorceress.maxSpellPoints, bareMaximum);
+
+    // Full without it: putting it on makes room and fills nothing.
+    const int bareFull = GameMechanics::calculateEffectiveCharacterMaxSpellPoints(sorceress);
+    sorceress.spellPoints = bareFull;
+    REQUIRE(party.forceEquippedItem(3, EquipmentSlot::MainHand, staff));
+    CHECK_GT(GameMechanics::calculateEffectiveCharacterMaxSpellPoints(sorceress), bareFull);
+    CHECK_EQ(sorceress.spellPoints, bareFull);
 }
 
 TEST_CASE("special antidotes enchant blocks poison application")
@@ -1998,6 +2120,9 @@ TEST_CASE("a MAW Lizardfolk pairs two spears below Spear Master; a shield still 
     CHECK(offHandSpear->targetSlot == EquipmentSlot::OffHand);
     CHECK_FALSE(offHandSpear->displacedSlot.has_value());
     CHECK_FALSE(plan(*pShield, true).has_value());
+    CHECK_EQ(GameMechanics::equipPlanRefusalReason(
+        lizard, *pShield, &gameData.itemTable, nullptr, std::nullopt, true).value_or(""),
+        "Needs Spear at Master to hold something in the other hand");
     // A sword (Novice) cannot go in the off hand: it takes the spear's place.
     std::optional<CharacterEquipPlan> sword = plan(*pSword, true);
     REQUIRE(sword.has_value());
@@ -2020,6 +2145,13 @@ TEST_CASE("a MAW Lizardfolk pairs two spears below Spear Master; a shield still 
     std::optional<CharacterEquipPlan> humanSpear = plan(*pWarSpear, true);
     REQUIRE(humanSpear.has_value());
     CHECK(humanSpear->targetSlot == EquipmentSlot::MainHand);
+
+    // A halberd MAW trains on Axe is still a spear in the hands: the reason names the skill the rule asks for.
+    lizard.equipment.mainHand = 46;
+    lizard.skills["Axe"] = {"Axe", 10, SkillMastery::Master};
+    const std::optional<std::string> halberd = GameMechanics::equipPlanRefusalReason(
+        lizard, *pShield, &gameData.itemTable, nullptr, std::nullopt, true);
+    CHECK_EQ(halberd.value_or(""), "Needs Spear at Master to hold something in the other hand");
 
     bindGameRules(nullptr);
 }

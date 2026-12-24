@@ -174,6 +174,7 @@ Engine and gameplay
 - Turn-based combat and its scenarios: [Turn-based combat audit](docs/TURN_BASED_COMBAT_AUDIT.md)
 - Battle orders and the upkeep list: [Battle orders](docs/BATTLE_ORDERS.md)
 - MM6–MM8 quest markers (`questHandIns` metadata, door and NPC `?`): [Quest markers](docs/QUEST_MARKERS.md)
+- The journal's Quests page (states, optional `quests.txt` columns for titles and turn-in places): [Quests page](docs/QUEST_JOURNAL.md)
 - Scripted monsters and bosses (per-actor Lua): [Actor scripting](docs/ACTOR_SCRIPTING_INVESTIGATION.md)
 - Monster `modifiers.yml`: [Monster modifiers](docs/MONSTER_MODIFIERS.md); `shields.yml`, `relations.yml`:
   [Energy shields and relations](docs/ENERGY_SHIELDS_AND_RELATIONS.md)

@@ -26,6 +26,7 @@
 #include "game/ui/GameplayHudOverlaySupport.h"
 #include "game/ui/GameplayJournalAuras.h"
 #include "game/ui/GameplayJournalProgress.h"
+#include "game/ui/GameplayJournalQuests.h"
 #include "game/ui/GameplayJournalTrainers.h"
 #include "game/ui/GameplayMm9TalkBar.h"
 #include "game/ui/GameplayTransportSchedule.h"
@@ -180,7 +181,7 @@ bool handleSellTrashClick(GameplayScreenRuntime &view, const HouseEntry &houseEn
         return cell.has_value();
     }
 
-    const BagItemRef ref = {memberIndex, cell->bag, pItem->gridX, pItem->gridY};
+    const BagItemRef ref = InventoryBags::itemRef(memberIndex, cell->bag, *pItem);
     const auto picked = std::find(overlay.sellTrashItems.begin(), overlay.sellTrashItems.end(), ref);
 
     if (picked != overlay.sellTrashItems.end())
@@ -287,6 +288,36 @@ bool hasPendingInputPrompt(const GameplayScreenRuntime &view)
 void latchGameplayMenuEscape(GameplayScreenRuntime &view)
 {
     view.interactionState().menuToggleLatch = true;
+}
+
+std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> dialogueCloseButtonRect(
+    const GameplayScreenRuntime &view,
+    int screenWidth,
+    int screenHeight)
+{
+    const GameplayScreenRuntime::HudLayoutElement *pLayout = view.findHudLayoutElement("DialogueGoodbyeButton");
+    return pLayout != nullptr
+        ? view.resolveHudLayoutElement(
+            "DialogueGoodbyeButton", screenWidth, screenHeight, pLayout->width, pLayout->height)
+        : std::nullopt;
+}
+
+GameplayDialoguePointerTarget dialogueCloseTargetAt(
+    const GameplayScreenRuntime &view,
+    int screenWidth,
+    int screenHeight,
+    float x,
+    float y)
+{
+    const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> rect =
+        dialogueCloseButtonRect(view, screenWidth, screenHeight);
+
+    if (rect && x >= rect->x && x < rect->x + rect->width && y >= rect->y && y < rect->y + rect->height)
+    {
+        return {GameplayDialoguePointerTargetType::CloseButton, 0};
+    }
+
+    return {};
 }
 
 void latchControlsEscape(GameplayScreenRuntime &view)
@@ -710,6 +741,49 @@ void handlePointerClickRelease(
     else
     {
         pressedTarget = noneTarget;
+    }
+}
+
+// A question that waits for a typed answer: GameApplication takes the typing, Enter and the keyboard's Escape. The
+// Close button and a gamepad's Escape leave it here, as a phone whose on-screen keyboard was put away has neither key.
+void handleInputPromptClose(GameplayScreenRuntime &view, const GameplayInputFrame &input)
+{
+    const int screenWidth = input.screenWidth;
+    const int screenHeight = input.screenHeight;
+
+    if (input.pGamepadTargets != nullptr)
+    {
+        if (const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> rect =
+                dialogueCloseButtonRect(view, screenWidth, screenHeight))
+        {
+            input.addGamepadTarget(rect->x, rect->y, rect->width, rect->height);
+        }
+    }
+
+    const HudPointerState pointerState = {input.pointerX, input.pointerY, input.leftMouseButton.held};
+    bool closeRequested = false;
+    handlePointerClickRelease(
+        pointerState,
+        view.interactionState().dialogueClickLatch,
+        view.interactionState().dialoguePressedTarget,
+        GameplayDialoguePointerTarget{},
+        [&view, screenWidth, screenHeight](float x, float y)
+        {
+            return dialogueCloseTargetAt(view, screenWidth, screenHeight, x, y);
+        },
+        [&closeRequested](const GameplayDialoguePointerTarget &target)
+        {
+            closeRequested = target.type == GameplayDialoguePointerTargetType::CloseButton;
+        });
+
+    const bool escapeHeld = input.keyboardState()[SDL_SCANCODE_ESCAPE];
+    closeRequested = closeRequested || (escapeHeld && !view.interactionState().closeOverlayLatch);
+    view.interactionState().closeOverlayLatch = escapeHeld;
+
+    if (closeRequested)
+    {
+        view.handleDialogueCloseRequest();
+        latchGameplayMenuEscape(view);
     }
 }
 
@@ -2685,6 +2759,13 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
         finishJournalMapNoteEdit(view, journalScreen, true);
     }
 
+    if (!journalScreen.active || journalScreen.view != GameplayUiController::JournalView::Quests)
+    {
+        finishJournalQuestNote(view, journalScreen);
+        journalScreen.quests.searchActive = false;
+        journalScreen.quests.drag = GameplayUiController::JournalQuestPageState::Drag::None;
+    }
+
     if (!journalScreen.active)
     {
         view.interactionState().journalClickLatch = false;
@@ -2707,18 +2788,7 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
     const auto adjustPage =
         [&journalScreen](int delta)
         {
-            if (journalScreen.view == GameplayUiController::JournalView::Quests)
-            {
-                if (delta < 0 && journalScreen.questPage > 0)
-                {
-                    --journalScreen.questPage;
-                }
-                else if (delta > 0)
-                {
-                    ++journalScreen.questPage;
-                }
-            }
-            else if (journalScreen.view == GameplayUiController::JournalView::Story)
+            if (journalScreen.view == GameplayUiController::JournalView::Story)
             {
                 if (delta < 0 && journalScreen.storyPage > 0)
                 {
@@ -2777,6 +2847,11 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
             {
                 finishJournalMapNoteEdit(view, journalScreen, false);
             }
+            else if (journalScreen.view == GameplayUiController::JournalView::Quests
+                && escapeJournalQuests(journalScreen))
+            {
+                // The quest page folded its map up, or left its search or note.
+            }
             else if (GameplayUiController::journalSearchActive(journalScreen))
             {
                 journalScreen.notesSearchActive = false;
@@ -2814,7 +2889,8 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
     {
         editJournalMapNote(view, journalScreen, input);
     }
-    else if (GameplayUiController::journalSearchActive(journalScreen))
+    else if (journalScreen.view != GameplayUiController::JournalView::Quests
+        && GameplayUiController::journalSearchActive(journalScreen))
     {
         editJournalNotesSearch(journalScreen, input);
     }
@@ -2878,9 +2954,20 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
                 : std::nullopt;
         };
 
+    const auto resolveQuestPage =
+        [&view, screenWidth, screenHeight]() -> std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement>
+        {
+            const GameplayScreenRuntime::HudLayoutElement *pLayout = view.findHudLayoutElement("JournalQuestPage");
+            return pLayout != nullptr
+                ? view.resolveHudLayoutElement("JournalQuestPage", screenWidth, screenHeight, pLayout->width,
+                    pLayout->height)
+                : std::nullopt;
+        };
+
     const auto findJournalPointerTarget =
         [
             &view,
+            &resolveQuestPage,
             &resolveTrainerPage,
             &journalScreen,
             &resolveJournalTarget,
@@ -2957,6 +3044,20 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
                 {
                     return target;
                 }
+            }
+
+            if (journalScreen.view == GameplayUiController::JournalView::Quests)
+            {
+                const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> page = resolveQuestPage();
+                const JournalQuestTarget target =
+                    page ? journalQuestTargetAt(view, journalScreen, *page, pointerX, pointerY) : JournalQuestTarget{};
+
+                if (target.kind == JournalQuestTargetKind::None)
+                {
+                    return {};
+                }
+
+                return {GameplayJournalPointerTargetType::QuestPage, packJournalQuestTarget(target)};
             }
 
             if (journalOwnerTabsShown(journalScreen))
@@ -3189,6 +3290,21 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
         scrollJournalAuras(view, journalScreen, mouseWheelDelta);
     }
 
+    // The quest page: its keys, and the wheel on the leaf or the map under the pointer.
+    if (journalScreen.view == GameplayUiController::JournalView::Quests)
+    {
+        if (const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> page = resolveQuestPage())
+        {
+            handleJournalQuestKeys(view, journalScreen, *page, input);
+
+            if (mouseWheelDelta != 0.0f)
+            {
+                scrollJournalQuests(
+                    view, journalScreen, *page, journalPointerState.x, journalPointerState.y, mouseWheelDelta);
+            }
+        }
+    }
+
     // The trainer finder: the wheel turns the list's pages, or zooms a trainer's map as on the Map view.
     if (journalTrainersShown(journalScreen) && mouseWheelDelta != 0.0f)
     {
@@ -3203,11 +3319,19 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
     }
 
     const auto activateJournalTarget =
-        [&view, &journalScreen, &adjustPage, &resolveTrainerPage, &zoomMap](
+        [&view, &journalScreen, &adjustPage, &resolveTrainerPage, &resolveQuestPage, &zoomMap](
             const GameplayJournalPointerTarget &target)
         {
             switch (target.type)
             {
+            case GameplayJournalPointerTargetType::QuestPage:
+                if (const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> page = resolveQuestPage())
+                {
+                    activateJournalQuestTarget(view, journalScreen, *page, unpackJournalQuestTarget(target.noteId));
+                }
+
+                break;
+
             case GameplayJournalPointerTargetType::TrainerFinder:
                 if (const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> page = resolveTrainerPage())
                 {
@@ -3249,11 +3373,7 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
                 break;
 
             case GameplayJournalPointerTargetType::JournalContinent:
-                if (journalScreen.view == GameplayUiController::JournalView::Quests)
-                    journalScreen.questContinent = target.noteId;
-                else
-                    journalScreen.notesContinent = target.noteId;
-                journalScreen.questPage = 0;
+                journalScreen.notesContinent = target.noteId;
                 journalScreen.notesPage = 0;
                 break;
 
@@ -3422,6 +3542,7 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
             case GameplayJournalPointerTargetType::MapNote:
             case GameplayJournalPointerTargetType::CloseButton:
             case GameplayJournalPointerTargetType::TrainerFinder:
+            case GameplayJournalPointerTargetType::QuestPage:
                 return false;
             }
 
@@ -3525,6 +3646,25 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
         return true;
     }
 
+    // The quest page's scroll bars and unfolded map follow the held pointer.
+    if (journalScreen.quests.drag != GameplayUiController::JournalQuestPageState::Drag::None)
+    {
+        const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> page = resolveQuestPage();
+
+        if (journalPointerState.leftButtonPressed && page)
+        {
+            continueJournalQuestDrag(view, journalScreen, *page, journalPointerState.x, journalPointerState.y);
+        }
+        else
+        {
+            journalScreen.quests.drag = GameplayUiController::JournalQuestPageState::Drag::None;
+            view.interactionState().journalClickLatch = false;
+            view.interactionState().journalPressedTarget = noneJournalTarget;
+        }
+
+        return true;
+    }
+
     if (journalScreen.mapDragActive && journalTrainerMapShown(journalScreen))
     {
         const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> page = resolveTrainerPage();
@@ -3617,6 +3757,21 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
             view.interactionState().journalClickLatch = true;
             view.interactionState().journalPressedTarget = noneJournalTarget;
             return true;
+        }
+
+        // A press on the quest page's scroll bars or unfolded map holds it.
+        if (pressedTarget.type == GameplayJournalPointerTargetType::QuestPage)
+        {
+            const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> page = resolveQuestPage();
+
+            if (page
+                && beginJournalQuestDrag(view, journalScreen, *page, unpackJournalQuestTarget(pressedTarget.noteId),
+                    journalPointerState.x, journalPointerState.y))
+            {
+                view.interactionState().journalClickLatch = true;
+                view.interactionState().journalPressedTarget = noneJournalTarget;
+                return true;
+            }
         }
 
         // A press on the Progress list's scroll bar drags its thumb.
@@ -3905,28 +4060,7 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
         const auto findDialogueCloseTarget =
             [&view, screenWidth, screenHeight](float mouseX, float mouseY) -> GameplayDialoguePointerTarget
             {
-                const GameplayScreenRuntime::HudLayoutElement *pGoodbyeLayout =
-                    view.findHudLayoutElement("DialogueGoodbyeButton");
-                const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> resolvedGoodbye =
-                    pGoodbyeLayout != nullptr
-                    ? view.resolveHudLayoutElement(
-                        "DialogueGoodbyeButton",
-                        screenWidth,
-                        screenHeight,
-                        pGoodbyeLayout->width,
-                        pGoodbyeLayout->height)
-                    : std::nullopt;
-
-                if (resolvedGoodbye
-                    && mouseX >= resolvedGoodbye->x
-                    && mouseX < resolvedGoodbye->x + resolvedGoodbye->width
-                    && mouseY >= resolvedGoodbye->y
-                    && mouseY < resolvedGoodbye->y + resolvedGoodbye->height)
-                {
-                    return {GameplayDialoguePointerTargetType::CloseButton, 0};
-                }
-
-                return {};
+                return dialogueCloseTargetAt(view, screenWidth, screenHeight, mouseX, mouseY);
             };
 
         if (padAmount && input.leftMouseButton.pressed && !view.houseBankState().inputText.empty()
@@ -3957,7 +4091,8 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
 
         if (closePressed)
         {
-            if (!view.interactionState().closeOverlayLatch)
+            if (!view.interactionState().closeOverlayLatch
+                && !GameplayPartyOverlayInputController::closeNestedPouchFromEscape(view))
             {
                 view.handleDialogueCloseRequest();
                 latchGameplayMenuEscape(view);
@@ -4020,9 +4155,7 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
     if (hasPendingInputPrompt(view))
     {
         view.interactionState().eventDialogAcceptLatch = true;
-        view.interactionState().dialogueClickLatch = false;
-        view.interactionState().dialoguePressedTarget = {};
-        view.interactionState().closeOverlayLatch = false;
+        handleInputPromptClose(view, input);
         return;
     }
 
@@ -4597,70 +4730,24 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
 
             if (isResidentSelectionMode)
             {
-                const GameplayScreenRuntime::HudLayoutElement *pEventDialogLayout =
-                    view.findHudLayoutElement("DialogueEventDialog");
-                const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> resolvedEventDialog =
-                    showEventDialogPanel && pEventDialogLayout != nullptr
-                    ? view.resolveHudLayoutElement(
-                        "DialogueEventDialog",
-                        screenWidth,
-                        screenHeight,
-                        pEventDialogLayout->width,
-                        pEventDialogLayout->height)
-                    : std::nullopt;
+                const std::vector<EventDialogPortraitRect> portraits =
+                    GameplayDialogueRenderer::residentPortraits(view, screenWidth, screenHeight, pHostHouseEntry);
 
-                if (resolvedEventDialog)
+                for (size_t actionIndex = 0; actionIndex < portraits.size(); ++actionIndex)
                 {
-                    const float panelScale = resolvedEventDialog->scale;
-                    const float panelPaddingX = 10.0f * panelScale;
-                    const float panelPaddingY = 10.0f * panelScale;
-                    const float panelInnerX = resolvedEventDialog->x + panelPaddingX;
-                    const float panelInnerWidth = resolvedEventDialog->width - panelPaddingX * 2.0f;
-                    const float portraitBorderSize = 80.0f * panelScale;
-                    const float sectionGap = 8.0f * panelScale;
-                    const float nameHeight = 20.0f * panelScale;
-                    float contentY = resolvedEventDialog->y + panelPaddingY;
+                    const EventDialogPortraitRect &portrait = portraits[actionIndex];
 
-                    if (pHostHouseEntry != nullptr)
+                    if (listGamepadTargets)
                     {
-                        contentY += 20.0f * panelScale + sectionGap;
+                        input.addGamepadTarget(portrait.x, portrait.y, portrait.width, portrait.height);
                     }
 
-                    const size_t residentCount = view.activeEventDialog().actions.size();
-                    const bool useTwoColumns = residentCount > 3;
-                    const size_t columnCount = useTwoColumns ? 2u : 1u;
-                    const float columnWidth = useTwoColumns ? panelInnerWidth / 2.0f : panelInnerWidth;
-                    const float rowStep = portraitBorderSize + nameHeight + sectionGap;
-
-                    for (size_t actionIndex = 0; actionIndex < residentCount; ++actionIndex)
+                    if (mouseX >= portrait.x
+                        && mouseX < portrait.x + portrait.width
+                        && mouseY >= portrait.y
+                        && mouseY < portrait.y + portrait.height)
                     {
-                        const size_t column = useTwoColumns ? actionIndex % columnCount : 0u;
-                        const size_t row = useTwoColumns ? actionIndex / columnCount : actionIndex;
-                        const float columnX = useTwoColumns
-                            ? panelInnerX + static_cast<float>(column) * columnWidth
-                            : panelInnerX;
-                        const float portraitX =
-                            std::round(columnX + (columnWidth - portraitBorderSize) * 0.5f);
-                        const float portraitY = std::round(
-                            useTwoColumns ? contentY + static_cast<float>(row) * rowStep : contentY);
-
-                        if (listGamepadTargets)
-                        {
-                            input.addGamepadTarget(portraitX, portraitY, portraitBorderSize, portraitBorderSize);
-                        }
-
-                        if (mouseX >= portraitX
-                            && mouseX < portraitX + portraitBorderSize
-                            && mouseY >= portraitY
-                            && mouseY < portraitY + portraitBorderSize)
-                        {
-                            return {GameplayDialoguePointerTargetType::Action, actionIndex};
-                        }
-
-                        if (!useTwoColumns)
-                        {
-                            contentY += rowStep;
-                        }
+                        return {GameplayDialoguePointerTargetType::Action, actionIndex};
                     }
                 }
             }
@@ -4815,7 +4902,7 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                     const float availableHeight =
                         resolvedEventDialog->y + resolvedEventDialog->height - panelPaddingY - contentY;
 
-                    const GameplayDialogueRenderer::EventTopicRows topicRows =
+                    const EventDialogTopicRows &topicRows =
                         GameplayDialogueRenderer::layoutEventTopicRows(
                             view,
                             screenWidth,
@@ -4825,11 +4912,7 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                             GameplayDialogueRenderer::eventTopicLabels(view.activeEventDialog()),
                             availableHeight,
                             view.eventDialogSelectionIndex());
-                    const float totalHeight = topicRows.totalHeight;
-
-                    const float topicListCenterOffsetY = 8.0f * panelScale;
-                    float rowY = contentY + std::max(0.0f, (availableHeight - totalHeight) * 0.5f)
-                        - topicListCenterOffsetY;
+                    float rowY = contentY + topicRows.top;
 
                     for (size_t rowIndex = 0; rowIndex < topicRows.rowHeights.size(); ++rowIndex)
                     {
@@ -4948,7 +5031,8 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
 
     if (closePressed)
     {
-        if (!view.interactionState().closeOverlayLatch)
+        if (!view.interactionState().closeOverlayLatch
+            && !GameplayPartyOverlayInputController::closeNestedPouchFromEscape(view))
         {
             // The conversation bar's Esc takes its exit row (the talk's goodbye, or Back), as a click on it would.
             const std::optional<size_t> exitAction =
@@ -5684,7 +5768,8 @@ void GameplayOverlayInputController::handleLootOverlayInput(
 
     if (closePressed)
     {
-        if (!view.interactionState().closeOverlayLatch)
+        if (!view.interactionState().closeOverlayLatch
+            && !GameplayPartyOverlayInputController::closeNestedPouchFromEscape(view))
         {
             if (view.inventoryNestedOverlay().active)
             {

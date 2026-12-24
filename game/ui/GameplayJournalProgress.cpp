@@ -82,6 +82,9 @@ float continentCardWidth(size_t cardCount)
 constexpr float DetailTop = 140;
 constexpr float DetailBottom = 404;
 constexpr float FooterTop = 436;
+// The Close button's left edge, less a small gap.
+constexpr float FooterRight = 520;
+constexpr float FooterGap = 14;
 constexpr float TextHeight = 9.5f;
 // The player's guide link at the header's right.
 constexpr float GuideLinkTop = 14;
@@ -168,13 +171,41 @@ float textWidth(const GameplayScreenRuntime &context, const std::string &font, c
     return context.measureHudTextWidth(font, text) * scale;
 }
 
+// The height at which a text `measured` wide at scale 1 fits the width (page units): its own, or down to half.
+float shrunkHeight(const GameplayScreenRuntime &context, const std::string &font, float height, float measured,
+    float width, float scale)
+{
+    if (measured * fontScale(context, font, height, scale) <= width * scale)
+    {
+        return height;
+    }
+
+    const float fontHeight = float(std::max(1, context.hudFontHeight(font)));
+    return fontHeight
+        * GameplayHudCommon::fittedTextScale(measured, height / fontHeight, width, scale, 0.5f);
+}
+
+// The text height of the filters' row: smaller where a language's chips would run into "All continents".
+float chipTextHeight(const GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &page)
+{
+    float measured = context.measureHudTextWidth(TextFont, Engine::tr("All continents"));
+
+    for (const std::string_view name : FilterNames)
+    {
+        measured += context.measureHudTextWidth(TextFont, Engine::tr(name));
+    }
+
+    const float room = ListRight - ListLeft - (FilterNames.size() + 1) * 2 * ChipPad - FilterNames.size() * ChipGap;
+    return shrunkHeight(context, TextFont, TextHeight, measured, room, page.scale);
+}
+
 // The filter chips' boxes, laid out left to right by their text.
 std::array<Rect, JournalProgressFilterCount> chipRects(
     const GameplayScreenRuntime &context,
     const GameplayResolvedHudLayoutElement &page)
 {
     std::array<Rect, JournalProgressFilterCount> rects = {};
-    const float scale = fontScale(context, TextFont, TextHeight, page.scale);
+    const float scale = fontScale(context, TextFont, chipTextHeight(context, page), page.scale);
     float x = ListLeft;
 
     for (size_t index = 0; index < FilterNames.size(); ++index)
@@ -191,7 +222,7 @@ std::array<Rect, JournalProgressFilterCount> chipRects(
 // The "All continents" chip, at the list's right end of the filters' row.
 Rect allContinentsChipRect(const GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &page)
 {
-    const float scale = fontScale(context, TextFont, TextHeight, page.scale);
+    const float scale = fontScale(context, TextFont, chipTextHeight(context, page), page.scale);
     const float width = textWidth(context, TextFont, Engine::tr("All continents"), scale) / page.scale + 2 * ChipPad;
     return pageRect(page, ListRight - width, ChipTop, width, ChipHeight);
 }
@@ -296,6 +327,12 @@ public:
         m_context.renderHudTextLine(font, colour, value, std::round(left), std::round(m_page.y + y * m_page.scale),
             scale);
         return width / m_page.scale;
+    }
+
+    // The height at which the text fits the width (page units): its own, or less for one that is too long.
+    float fittedHeight(const std::string &font, float height, const std::string &value, float width) const
+    {
+        return shrunkHeight(m_context, font, height, m_context.measureHudTextWidth(font, value), width, m_page.scale);
     }
 
     // The value shortened with an ellipsis to fit the width (page units).
@@ -756,18 +793,26 @@ void renderJournalProgress(
         paint.frame(card, selected ? SelectedBorder : PanelBorder);
         paint.text("Fondamento", 13, Label, Engine::localizeKnown(continent.name), x + 7, CardTop + 3);
         paint.text(TextFont, 8, Muted, continent.world, x + cardWidth - 7, CardTop + 6, 2);
-        const auto row = [&](float y, const std::string &key, const std::string &value, uint32_t colour)
+        const auto row = [&](float y, std::string_view name, const std::string &value, uint32_t colour)
         {
-            paint.text(TextFont, TextHeight, Body, key, x + 7, y);
+            const float valueWidth =
+                textWidth(context, TextFont, value, fontScale(context, TextFont, TextHeight, page.scale)) / page.scale;
+            // A long label shrinks to end before its value, on the same baseline, and is cut where the letters cannot
+            // get smaller.
+            const std::string key = Engine::tr(name);
+            const float room = cardWidth - 14 - valueWidth - 3;
+            const float height = paint.fittedHeight(TextFont, TextHeight, key, room);
+            paint.text(TextFont, height, Body, paint.fitted(TextFont, height, key, room), x + 7,
+                y + (TextHeight - height) * 0.75f);
             paint.text(TextFont, TextHeight, colour, value, x + cardWidth - 7, y, 2);
         };
-        row(CardTop + 21, Engine::tr("Monster levels"),
+        row(CardTop + 21, Engine::trNoop("Monster levels"),
             continent.levelHigh > 0
                 ? std::to_string(continent.levelLow) + " - " + std::to_string(continent.levelHigh) : std::string("-"),
             Ivory);
-        row(CardTop + 33, Engine::tr("Levels banked here"),
+        row(CardTop + 33, Engine::trNoop("Levels banked here"),
             "+" + std::to_string(int(std::lround(continent.levelsBanked))), Amount);
-        row(CardTop + 45, Engine::tr("Maps cleared"),
+        row(CardTop + 45, Engine::trNoop("Maps cleared"),
             std::to_string(continent.mapsCleared) + " / " + std::to_string(continent.maps.size()), Ivory);
         const float barWidth = cardWidth - 14;
         paint.fill(paint.rect(x + 7, CardTop + 62, barWidth, 6), BarTrack);
@@ -777,22 +822,24 @@ void renderJournalProgress(
 
     // The filters.
     const std::array<Rect, JournalProgressFilterCount> chips = chipRects(context, page);
+    const float chipHeight = chipTextHeight(context, page);
+    const float chipTextTop = ChipTop + 2.5f + (TextHeight - chipHeight) / 2;
 
     for (size_t index = 0; index < chips.size(); ++index)
     {
         const bool on = index == journal.progressFilter;
         paint.fill(chips[index], on ? SelectedFill : PanelFill);
         paint.frame(chips[index], on ? SelectedBorder : PanelBorder);
-        paint.text(TextFont, TextHeight, on ? Ivory : Body, Engine::tr(FilterNames[index]),
-            (chips[index].x - page.x) / page.scale + ChipPad, ChipTop + 2.5f);
+        paint.text(TextFont, chipHeight, on ? Ivory : Body, Engine::tr(FilterNames[index]),
+            (chips[index].x - page.x) / page.scale + ChipPad, chipTextTop);
     }
 
     const bool combined = journal.progressAllContinents;
     const Rect allChip = allContinentsChipRect(context, page);
     paint.fill(allChip, combined ? SelectedFill : PanelFill);
     paint.frame(allChip, combined ? SelectedBorder : PanelBorder);
-    paint.text(TextFont, TextHeight, combined ? Ivory : Body, Engine::tr("All continents"),
-        (allChip.x - page.x) / page.scale + ChipPad, ChipTop + 2.5f);
+    paint.text(TextFont, chipHeight, combined ? Ivory : Body, Engine::tr("All continents"),
+        (allChip.x - page.x) / page.scale + ChipPad, chipTextTop);
 
     // The map list.
     paint.text(TextFont, 8, Muted, Engine::tr("Map"), ListLeft + 4, HeaderTop);
@@ -959,21 +1006,34 @@ void renderJournalProgress(
         }
     }
 
-    // The dimension and bounty records.
-    float x = ListLeft;
-    const auto record = [&](const std::string &key, const std::string &value)
+    // The dimension and bounty records, in smaller letters where a language's would run under the Close button.
+    const std::array<std::pair<std::string, std::string>, 4> records = {{
+        {Engine::tr("Dimension quest"), summary.dimensionQuest},
+        {Engine::tr("Dimension runs"), summary.highestDimensionLevel > 0
+                ? Engine::tr("{count} cleared, best {level}",
+                      {{"count", summary.dimensionRunsCleared}, {"level", summary.highestDimensionLevel}})
+                : Engine::tr("{count} cleared", {{"count", summary.dimensionRunsCleared}})},
+        {Engine::tr("Current run"), summary.currentRun},
+        {Engine::tr("Bounties"), Engine::tr("{count} claimed, {gold} gold",
+            {{"count", summary.bountiesClaimed}, {"gold", summary.bountyGold}})},
+    }};
+    float recordsWidth = 0;
+
+    for (const auto &[key, value] : records)
     {
-        x += paint.text(TextFont, TextHeight, Body, key + " ", x, FooterTop);
-        x += paint.text(TextFont, TextHeight, Ivory, value, x, FooterTop) + 14;
-    };
-    record(Engine::tr("Dimension quest"), summary.dimensionQuest);
-    record(Engine::tr("Dimension runs"), summary.highestDimensionLevel > 0
-            ? Engine::tr("{count} cleared, best {level}",
-                  {{"count", summary.dimensionRunsCleared}, {"level", summary.highestDimensionLevel}})
-            : Engine::tr("{count} cleared", {{"count", summary.dimensionRunsCleared}}));
-    record(Engine::tr("Current run"), summary.currentRun);
-    record(Engine::tr("Bounties"), Engine::tr("{count} claimed, {gold} gold",
-        {{"count", summary.bountiesClaimed}, {"gold", summary.bountyGold}}));
+        recordsWidth += context.measureHudTextWidth(TextFont, key + " ") + context.measureHudTextWidth(TextFont, value);
+    }
+
+    const float recordHeight = shrunkHeight(context, TextFont, TextHeight, recordsWidth,
+        FooterRight - ListLeft - (records.size() - 1) * FooterGap, page.scale);
+    const float recordTop = FooterTop + (TextHeight - recordHeight) * 0.75f;
+    float x = ListLeft;
+
+    for (const auto &[key, value] : records)
+    {
+        x += paint.text(TextFont, recordHeight, Body, key + " ", x, recordTop);
+        x += paint.text(TextFont, recordHeight, Ivory, value, x, recordTop) + FooterGap;
+    }
 
     // The name of the flag under the pointer.
     if (hoveredFlag)

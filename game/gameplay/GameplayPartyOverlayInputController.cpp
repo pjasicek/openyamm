@@ -61,6 +61,13 @@ constexpr float MaxUiScale = 8.0f;
 constexpr size_t AdventurersInnVisibleColumns = 2;
 constexpr size_t AdventurersInnVisiblePortraits = 4 * AdventurersInnVisibleColumns;
 
+// What worn gear gives through the party's auras (MAW: a staff's resistance) at once: the game is paused behind the
+// open sheet, and its half-second aura update with it.
+void applyGearAuras(Party &party)
+{
+    party.rules().spells.updateAuras(party, 0.0f);
+}
+
 // The Adventurer's Inn's visible portrait `visibleIndex` (0 to AdventurersInnVisiblePortraits - 1) on screen, for the
 // pointer and for a gamepad's D-pad.
 GameplayResolvedHudLayoutElement adventurersInnPortraitRect(int screenWidth, int screenHeight, size_t visibleIndex)
@@ -2288,6 +2295,47 @@ void GameplayPartyOverlayInputController::openFirstBagsInOverview(GameplayScreen
     }
 }
 
+bool GameplayPartyOverlayInputController::closeNestedPouchFromEscape(GameplayScreenRuntime &context)
+{
+    const std::optional<ItemPouch> pouch = GameplayHudOverlaySupport::nestedPouchShown(context);
+
+    if (!pouch
+        || (context.inventoryNestedOverlay().mode == GameplayUiController::InventoryNestedOverlayMode::ChestTransfer
+            && context.activeEventDialog().isActive))
+    {
+        return false;
+    }
+
+    togglePouchTab(context, *pouch);
+    latchGameplayMenuEscape(context);
+    context.interactionState().closeOverlayLatch = true;
+    return true;
+}
+
+size_t GameplayPartyOverlayInputController::adventurersInnScrollAfterWheel(
+    size_t offset, size_t memberCount, float wheelDelta)
+{
+    const size_t maximum =
+        memberCount > AdventurersInnVisiblePortraits ? memberCount - AdventurersInnVisiblePortraits : 0;
+    offset = std::min(offset, maximum);
+
+    if (wheelDelta == 0.0f)
+    {
+        return offset;
+    }
+
+    const size_t rows = std::max<size_t>(1, size_t(std::lround(std::fabs(wheelDelta))));
+
+    if (wheelDelta < 0.0f)
+    {
+        return std::min((offset / AdventurersInnVisibleColumns + rows) * AdventurersInnVisibleColumns, maximum);
+    }
+
+    // From a position between two rows (the arrows' and an odd list's end) up to the row above it.
+    const size_t row = (offset + AdventurersInnVisibleColumns - 1) / AdventurersInnVisibleColumns;
+    return row > rows ? (row - rows) * AdventurersInnVisibleColumns : 0;
+}
+
 bool GameplayPartyOverlayInputController::togglePouchTab(GameplayScreenRuntime &context, ItemPouch pouch)
 {
     const Party *pParty = context.partyReadOnly();
@@ -2679,6 +2727,13 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
         }
     }
 
+    // The Adventurers' Inn roster scrolls by rows with the wheel, wherever the pointer is.
+    if (context.isAdventurersInnScreenActive() && pParty != nullptr && input.mouseWheelDelta != 0.0f)
+    {
+        screen.adventurersInnScrollOffset = adventurersInnScrollAfterWheel(
+            screen.adventurersInnScrollOffset, pParty->adventurersInnMembers().size(), input.mouseWheelDelta);
+    }
+
     // A pouch's tab scrolls by rows: the wheel over the grid, and its scrollbar's thumb.
     if (GameplayHudOverlaySupport::inventoryPouchShown(context))
     {
@@ -2748,7 +2803,16 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
     {
         if (!context.interactionState().closeOverlayLatch)
         {
-            closeScreen();
+            if (const std::optional<ItemPouch> pouch = GameplayHudOverlaySupport::inventoryPouchShown(context))
+            {
+                togglePouchTab(context, *pouch);
+                latchGameplayMenuEscape(context);
+                context.interactionState().closeOverlayLatch = true;
+            }
+            else
+            {
+                closeScreen();
+            }
         }
         return;
     }
@@ -4561,6 +4625,7 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
 
                     if (pParty->takeEquippedItemFromMember(memberIndex, target.equipmentSlot, unequippedItem))
                     {
+                        applyGearAuras(*pParty);
                         setHeldItem(unequippedItem);
                     }
 
@@ -4606,7 +4671,8 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 if (!plan.has_value())
                 {
                     context.setStatusBarEvent(
-                        GameMechanics::equipRefusalReason(*pCharacter, *pItemDefinition, pActiveCharacterDollType)
+                        GameMechanics::equipPlanRefusalReason(*pCharacter, *pItemDefinition, context.itemTable(),
+                            pActiveCharacterDollType, target.equipmentSlot, false)
                             .value_or(Engine::tr("Can't equip that item there")));
                     context.playSpeechReaction(memberIndex, SpeechId::CantEquip, true);
                     return;
@@ -4632,6 +4698,8 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                         true);
                     return;
                 }
+
+                applyGearAuras(*pParty);
 
                 if (heldReplacement.has_value())
                 {
@@ -4711,8 +4779,9 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
 
                 if (!plan.has_value())
                 {
-                    context.setStatusBarEvent(GameMechanics::equipRefusalReason(
-                        *pCharacter, *pItemDefinition, pActiveCharacterDollType)
+                    context.setStatusBarEvent(
+                        GameMechanics::equipPlanRefusalReason(*pCharacter, *pItemDefinition, context.itemTable(),
+                            pActiveCharacterDollType, std::nullopt, preferOffHand)
                             .value_or(Engine::tr("Can't equip that item")));
                     context.playSpeechReaction(memberIndex, SpeechId::CantEquip, true);
                     return;
@@ -4738,6 +4807,8 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                         true);
                     return;
                 }
+
+                applyGearAuras(*pParty);
 
                 if (heldReplacement.has_value())
                 {

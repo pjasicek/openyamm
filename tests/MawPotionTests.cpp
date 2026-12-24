@@ -255,6 +255,24 @@ TEST_CASE("a solo run's potions last a game day")
     drink(party, potions, 228, 120);
     REQUIRE_FALSE(party.members()[0].rulesetState.potionEffects.empty());
     CHECK_EQ(party.members()[0].rulesetState.potionEffects.front().remainingSeconds, 24 * 3600.0f);
+
+    // Its description says 6 hours: one line more gives the real time (OY-734), for timed potions only.
+    const PotionEffectTable effects = mawPotionEffects();
+    InventoryItem haste;
+    haste.objectDescriptionId = 228;
+    haste.standardEnchantPower = 120;
+    InventoryItem healing;
+    healing.objectDescriptionId = 222;
+    healing.standardEnchantPower = 120;
+    CHECK_EQ(InventoryItemUseRuntime::soloPotionDurationText(party, effects, haste),
+        "In a solo game its effect lasts 24 hours.");
+    CHECK(InventoryItemUseRuntime::soloPotionDurationText(party, effects, healing).empty());
+    // A Grandmaster alchemist adds 6 minutes a point.
+    party.member(0)->skills["Alchemy"] = {"Alchemy", 25, SkillMastery::Grandmaster};
+    CHECK_EQ(InventoryItemUseRuntime::soloPotionDurationText(party, effects, haste),
+        "In a solo game its effect lasts 26.5 hours.");
+    party.setSoloRun(false);
+    CHECK(InventoryItemUseRuntime::soloPotionDurationText(party, effects, haste).empty());
 }
 
 TEST_CASE("MAW healing potions heal by the expected pool of a character of the potion's level")

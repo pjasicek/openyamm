@@ -4,6 +4,7 @@
 
 #include <array>
 #include <cstdint>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -39,11 +40,7 @@ struct CreationSkillGroup
 const std::vector<CreationSkillGroup> &creationSkillGroups();
 
 // The mastery a skill reaches now and the best it reaches through the class line's promotions.
-struct CreationSkillReach
-{
-    SkillMastery now = SkillMastery::None;
-    SkillMastery best = SkillMastery::None;
-};
+using CreationSkillReach = SkillMasteryReach;
 
 CreationSkillReach creationSkillReach(
     const ClassSkillTable &table, const std::string &className, uint32_t raceId, const std::string &skill);
@@ -58,11 +55,6 @@ CreationSkillState creationSkillState(
 // Whether the race changes what the class line can reach in the skill (the skill's race tag).
 bool creationRaceChangesSkill(
     const ClassSkillTable &table, const std::string &className, uint32_t raceId, const std::string &skill);
-
-// For a mastery level: 0 the class has it now, 1 a promotion brings it, 2 never.
-int creationMasteryAvailability(
-    const ClassSkillTable &table, const std::string &className, uint32_t raceId, const std::string &skill,
-    SkillMastery mastery);
 
 // The class line from a starting class: the class, then its first promotions, then the second ones (by class id).
 std::vector<std::vector<std::string>> creationClassLine(const ClassSkillTable &table, const std::string &className);
@@ -160,7 +152,10 @@ struct CreationPartyCoverage
     size_t grandmaster = 0;
 };
 
-CreationPartyCoverage creationPartyCoverage(const ClassSkillTable &table,
+// What a member reaches in a skill, by the game's rules.
+using CreationReach = std::function<CreationSkillReach(const CreationPartyMember &member, const std::string &skill)>;
+
+CreationPartyCoverage creationPartyCoverage(const CreationReach &reachOf,
                                             const std::vector<CreationPartyMember> &members);
 
 std::string portraitTextureNameForEntry(const CharacterDollEntry &entry);

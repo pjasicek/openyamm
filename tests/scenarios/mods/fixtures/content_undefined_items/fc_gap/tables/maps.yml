@@ -1,0 +1,6 @@
+- number: 9695
+  world: mm7
+  file: fc_gap.blv
+  name: The Gap
+  refill_days: 168
+  environment: CAVE

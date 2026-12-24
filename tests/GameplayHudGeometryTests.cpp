@@ -900,3 +900,37 @@ TEST_CASE("a popup too tall for the screen widens only as far as its text needs"
     fit = GameplayHudCommon::widenPopupToFit(10.0f, -5.0f, heightAt);
     CHECK_EQ(fit.extraWidth, 0.0f);
 }
+
+// The journal's German buttons lost their last letters ("Schließe"): a longer translation shrinks to its place.
+TEST_CASE("a label too long for its place shrinks and one that fits keeps its scale")
+{
+    // Fits: the label's own scale, exactly.
+    CHECK_EQ(GameplayHudCommon::fittedTextScale(100.0f, 0.4f, 60.0f, 1.875f, 0.5f), 0.4f);
+    // Too long: no wider than its place, and never below the smallest share.
+    const float fitted = GameplayHudCommon::fittedTextScale(200.0f, 0.4f, 60.0f, 1.875f, 0.5f);
+    CHECK_LT(fitted, 0.4f);
+    CHECK_LE(200.0f * fitted, 60.01f);
+    CHECK_EQ(GameplayHudCommon::fittedTextScale(1000.0f, 0.4f, 60.0f, 1.875f, 0.5f), doctest::Approx(0.2f));
+    // Just below a whole font scale a bitmap font snaps up to it and would be cut again: clear of the snap.
+    CHECK_LT(GameplayHudCommon::fittedTextScale(105.0f, 1.0f, 100.0f, 2.0f, 0.5f) * 2.0f, 1.9f);
+}
+
+// OY-205: the skill popup and the creation card drew "after a promotion" and "never" in the HUD's soft amber and rose,
+// too close to each other and to white; the originals write them in plain yellow and red.
+TEST_CASE("a mastery out of reach is clearly yellow or red")
+{
+    namespace Skin = OpenYAMM::Game::GameplayUiSkin;
+    const uint32_t now = 0xffffffffu;
+    const auto channel = [](uint32_t abgr, int shift) { return int(abgr >> shift & 0xffu); };
+    const uint32_t later = Skin::masteryAvailabilityColor(1, now);
+    const uint32_t never = Skin::masteryAvailabilityColor(2, now);
+
+    CHECK_EQ(Skin::masteryAvailabilityColor(0, now), now);
+    // Yellow: red and green high, blue low. Red: only red high.
+    CHECK(channel(later, 0) >= 240);
+    CHECK(channel(later, 8) >= 220);
+    CHECK(channel(later, 16) <= 80);
+    CHECK(channel(never, 0) >= 240);
+    CHECK(channel(never, 8) <= 100);
+    CHECK(channel(never, 16) <= 100);
+}

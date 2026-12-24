@@ -81,17 +81,30 @@ void loadModCatalogs()
     }
 }
 
-// The text of a record's field when a content mod supplied it, translated by that mod; nullopt for the game's own.
-std::optional<std::string> localizeModRecord(std::string_view english, std::string_view kind, std::string_view name,
+bool hasNonAsciiByte(std::string_view text)
+{
+    return std::any_of(text.begin(), text.end(), [](char character) { return (unsigned char)character >= 0x80; });
+}
+
+// Whether a record's own context can translate anything: a content mod is on, or the language translates some record
+// apart from its English. Neither in English, so nothing is built or looked up there.
+bool hasRecordTexts()
+{
+    return !modTexts().owners.empty() || activeLanguage().catalog.hasRecordContexts();
+}
+
+// The text of a record's field translated by its own context "<kind>:<name>.<field>": by the content mod that supplied
+// it, or by the language's own entry for that record (the potion "Twilight" and the cloak "Twilight" are equal in
+// English only); nullopt for a text without either.
+std::optional<std::string> localizeOwnRecord(std::string_view english, std::string_view kind, std::string_view name,
                                              std::string_view field)
 {
-    const ModTexts &texts = modTexts();
-
-    if (texts.owners.empty() || english.empty())
+    if (english.empty() || !hasRecordTexts())
     {
         return std::nullopt;
     }
 
+    const ModTexts &texts = modTexts();
     std::string context;
     context.reserve(kind.size() + name.size() + field.size() + 2);
     context += kind;
@@ -99,14 +112,22 @@ std::optional<std::string> localizeModRecord(std::string_view english, std::stri
     context += name;
     context += '.';
     context += field;
-    const auto owner = texts.owners.find(context);
 
-    if (owner == texts.owners.end())
+    if (const auto owner = texts.owners.find(context); owner != texts.owners.end())
+    {
+        return localizeOwned(english, owner->second, context);
+    }
+
+    const TextCatalog &catalog = activeLanguage().catalog;
+
+    if (!catalog.hasRecordContext(context))
     {
         return std::nullopt;
     }
 
-    return localizeOwned(english, owner->second, context);
+    const std::string *pTranslation =
+        catalog.find(context, hasNonAsciiByte(english) ? Utf8::normalized(english) : std::string(english));
+    return pTranslation != nullptr ? std::optional<std::string>(*pTranslation) : std::nullopt;
 }
 
 // OPENYAMM_UNTRANSLATED_TEXT_LOG=<file>: each text the active language lacks, once, for translators.
@@ -172,11 +193,6 @@ UntranslatedTextLog &untranslatedTextLog()
 {
     static UntranslatedTextLog log;
     return log;
-}
-
-bool hasNonAsciiByte(std::string_view text)
-{
-    return std::any_of(text.begin(), text.end(), [](char character) { return (unsigned char)character >= 0x80; });
 }
 
 // The translation of English in the most specific context that has one: the caller's, the world's, then none; last,
@@ -545,7 +561,7 @@ std::string localizeOwned(std::string_view english, std::string_view owner, std:
 std::string localizeRecord(std::string_view english, std::string_view kind, std::string_view name,
                            std::string_view field, std::string_view shippedContext)
 {
-    if (std::optional<std::string> text = localizeModRecord(english, kind, name, field))
+    if (std::optional<std::string> text = localizeOwnRecord(english, kind, name, field))
     {
         return std::move(*text);
     }
@@ -556,9 +572,9 @@ std::string localizeRecord(std::string_view english, std::string_view kind, std:
 std::string localizeRecord(std::string_view english, std::string_view kind, uint32_t id, std::string_view field,
                            std::string_view shippedContext)
 {
-    if (!modTexts().owners.empty())
+    if (hasRecordTexts())
     {
-        if (std::optional<std::string> text = localizeModRecord(english, kind, std::to_string(id), field))
+        if (std::optional<std::string> text = localizeOwnRecord(english, kind, std::to_string(id), field))
         {
             return std::move(*text);
         }
@@ -569,9 +585,9 @@ std::string localizeRecord(std::string_view english, std::string_view kind, uint
 
 std::string localizeKnownRecord(std::string_view english, std::string_view kind, uint32_t id, std::string_view field)
 {
-    if (!modTexts().owners.empty())
+    if (hasRecordTexts())
     {
-        if (std::optional<std::string> text = localizeModRecord(english, kind, std::to_string(id), field))
+        if (std::optional<std::string> text = localizeOwnRecord(english, kind, std::to_string(id), field))
         {
             return std::move(*text);
         }
@@ -582,7 +598,7 @@ std::string localizeKnownRecord(std::string_view english, std::string_view kind,
 
 std::string localizeMapName(std::string_view english, std::string_view mapFileName, bool known)
 {
-    if (!modTexts().owners.empty())
+    if (hasRecordTexts())
     {
         // mapTextContext gives "map:oute3", the kind and name of the map's row.
         const std::string mapContext = mapTextContext(mapFileName);
@@ -590,7 +606,7 @@ std::string localizeMapName(std::string_view english, std::string_view mapFileNa
 
         if (mapContext.size() > MapPrefix.size())
         {
-            if (std::optional<std::string> text = localizeModRecord(english, "map",
+            if (std::optional<std::string> text = localizeOwnRecord(english, "map",
                     std::string_view(mapContext).substr(MapPrefix.size()), "name"))
             {
                 return std::move(*text);

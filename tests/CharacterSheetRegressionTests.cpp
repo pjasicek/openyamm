@@ -307,8 +307,33 @@ TEST_CASE("character sheet marks experience as trainable at the OE threshold")
 
     CHECK(summary.canTrainToNextLevel);
     CHECK_EQ(summary.experienceText, "10000");
+    // The originals say so in the experience line's and the Quick Reference's green; the level line has only the level
+    // and its bonuses. Until GH-109 it showed the trainable level, "5 / 4" in green, as if a well had raised it.
     CHECK_EQ(summary.level.base, 4);
-    CHECK_EQ(summary.level.actual, 5);
+    CHECK_EQ(summary.level.actual, 4);
+}
+
+TEST_CASE("the level line shows bonuses only, with the items in its base like the attributes")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+
+    OpenYAMM::Game::Character character = {};
+    character.level = 8;
+    character.experience = 46000;
+    character.equippedLevelBonus = 5;
+
+    OpenYAMM::Game::CharacterSheetSummary summary =
+        OpenYAMM::Game::GameMechanics::buildCharacterSheetSummary(character, &gameData.itemTable);
+
+    CHECK(summary.canTrainToNextLevel);
+    CHECK_EQ(summary.level.base, 13);
+    CHECK_EQ(summary.level.actual, 13);
+
+    character.levelModifier = 10;
+    summary = OpenYAMM::Game::GameMechanics::buildCharacterSheetSummary(character, &gameData.itemTable);
+
+    CHECK_EQ(summary.level.base, 13);
+    CHECK_EQ(summary.level.actual, 23);
 }
 
 TEST_CASE("temporary level bonus raises displayed level and effective resources")

@@ -1,0 +1,23 @@
+# --world mm7 --map 7out01.odm --seconds 45
+output_dir: ../images
+exit: true
+steps:
+- wait: 2
+- console: qbit set 587 589 590 606 607 693 694
+- wait: 0.35
+- action: quest_book
+- wait: 0.35
+- wait: 0.6
+- pointer_move: [744, 26]
+- capture: mm7-01-todo
+- wait: 0.35
+- click: [470, 322]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm7-02-second
+- wait: 0.35
+- click: [611, 122]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm7-03-log
+- wait: 0.35

@@ -439,6 +439,8 @@ void ItemEnchantRuntime::applySpecialEnchantBonus(Character &member, SpecialItem
             member.magicalBonuses.resistances.air += 10;
             member.magicalBonuses.resistances.water += 10;
             member.magicalBonuses.resistances.earth += 10;
+            member.magicalBonuses.resistances.mind += 10;
+            member.magicalBonuses.resistances.body += 10;
             break;
 
         case SpecialItemEnchantKind::Gods:
@@ -580,6 +582,8 @@ void ItemEnchantRuntime::applySpecialEnchantBonus(Character &member, SpecialItem
             member.magicalBonuses.resistances.air += 1;
             member.magicalBonuses.resistances.water += 1;
             member.magicalBonuses.resistances.earth += 1;
+            member.magicalBonuses.resistances.mind += 1;
+            member.magicalBonuses.resistances.body += 1;
             break;
 
         case SpecialItemEnchantKind::Earth:

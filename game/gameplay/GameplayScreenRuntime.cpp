@@ -2662,7 +2662,7 @@ void GameplayScreenRuntime::openJournalOverlay()
     journalScreen.notesCategory = GameplayUiController::JournalNotesCategory::Potion;
     journalScreen.questContinent = 0;
     journalScreen.notesContinent = 0;
-    journalScreen.questPage = 0;
+    journalScreen.quests = {};
     journalScreen.storyPage = 0;
     journalScreen.notesPage = 0;
     journalScreen.progress.reset();
@@ -5539,6 +5539,16 @@ std::vector<GameplayKnownMapEntrance> GameplayScreenRuntime::knownMapEntrances()
 
     return gameplayKnownMapEntrances(m_session.data().mapEntranceTable(), currentMapFileName(), minimapState,
         pWorldRuntime->journalMapFullyRevealedCells());
+}
+
+std::shared_ptr<const QuestJournal> GameplayScreenRuntime::buildQuestJournal()
+{
+    return m_session.buildQuestJournal();
+}
+
+const QuestJournalTable *GameplayScreenRuntime::questJournalTable() const
+{
+    return m_session.data().isBound() ? &m_session.data().questJournalTable() : nullptr;
 }
 
 const std::vector<QuestMarkerDoor> &GameplayScreenRuntime::questMarkerDoors() const

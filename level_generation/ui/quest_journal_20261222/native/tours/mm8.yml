@@ -1,0 +1,100 @@
+# --world mm8 --map out01.odm --seconds 60
+output_dir: ../images
+exit: true
+steps:
+- wait: 2
+- console: qbit set 3 5 11 85 101 109 111 113 137
+- wait: 0.35
+- console: qbit clear 3 5 11 85 101 109 113
+- wait: 0.35
+- console: qbit set 7 9 13 14 16 31 33 41 42 43 44 119 121 135 176 177 178
+- wait: 0.35
+- console: item give 605
+- wait: 0.35
+- action: quest_book
+- wait: 0.35
+- wait: 0.6
+- pointer_move: [744, 26]
+- wait: 0.3
+- capture: mm8-01-todo
+- wait: 0.35
+- key: Down
+- wait: 0.35
+- key: Down
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm8-02-keys-down
+- wait: 0.35
+- click: [611, 122]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm8-03-log
+- wait: 0.35
+- click: [408, 227]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm8-04-filter-ready
+- wait: 0.35
+- click: [678, 227]
+- wait: 0.35
+- capture: mm8-05-filter-unmet
+- wait: 0.35
+- click: [588, 227]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm8-06-filter-done
+- wait: 0.35
+- click: [318, 227]
+- wait: 0.35
+- click: [432, 174]
+- wait: 0.35
+- text: dragon
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm8-07-search
+- wait: 0.35
+- key: Return
+- wait: 0.35
+- click: [386, 122]
+- wait: 0.35
+- click: [470, 274]
+- wait: 0.35
+- key: Return
+- wait: 0.35
+- pointer_move: [744, 26]
+- wait: 0.5
+- capture: mm8-08-map
+- wait: 0.35
+- click: [1136, 722]
+- wait: 0.35
+- click: [1136, 722]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm8-09-map-zoom
+- wait: 0.35
+- pointer_down: [639, 472]
+- pointer_move: [695, 510]
+- pointer_move: [789, 585]
+- pointer_up: [789, 585]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm8-10-map-drag
+- wait: 0.35
+- key: Escape
+- wait: 0.35
+- click: [1201, 107]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm8-11-bookmark
+- wait: 0.35
+- click: [976, 840]
+- wait: 0.35
+- text: Ask the smith first
+- wait: 0.35
+- capture: mm8-12-note-typing
+- wait: 0.35
+- key: Return
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm8-13-note
+- wait: 0.35

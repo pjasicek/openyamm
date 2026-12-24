@@ -5,6 +5,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <string>
+#include <utility>
+#include <vector>
 
 namespace OpenYAMM::Game
 {
@@ -36,7 +39,7 @@ struct JournalTrainerTarget
     size_t index = 0;
 };
 
-// The Quests and Notes pages' owner tabs: the new-game cards' continents in the cards' order (Xeen, Enroth,
+// The Notes pages' owner tabs, which the Quests page lays out itself (GameplayJournalQuests.h): the new-game cards' continents in the cards' order (Xeen, Enroth,
 // Antagarich, Jadame, Chedian with every world mounted), then Shared. A tab's target is its card continent's id, or
 // JournalSharedOwner; 0 is the party's continent.
 constexpr uint32_t JournalSharedOwner = 0xffffffffu;
@@ -45,6 +48,8 @@ bool journalOwnerTabsShown(const GameplayUiController::JournalScreenState &journ
 // The owner the page shows: a quests.txt / autonote.txt Owner, its card's English title, or "Shared".
 std::string journalOwner(const GameplayScreenRuntime &context,
     const GameplayUiController::JournalScreenState &journal);
+// The tabs: each continent card's id and English title, then JournalSharedOwner's "Shared".
+std::vector<std::pair<uint32_t, std::string>> journalOwnerTabs(const GameplayScreenRuntime &context);
 uint32_t journalOwnerTargetAt(const GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &page,
     float x, float y);
 void renderJournalOwners(GameplayScreenRuntime &context, const GameplayUiController::JournalScreenState &journal,

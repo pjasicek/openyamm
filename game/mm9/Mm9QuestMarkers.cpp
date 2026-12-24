@@ -524,6 +524,36 @@ Mm9QuestMarkerState Mm9QuestMarkerResolver::markerFor(const Mm9QuestActorIdentit
     return result;
 }
 
+bool Mm9QuestMarkerResolver::takesNow(const std::string &name, uint32_t journalEntry, const Party &party,
+                                      const Mm9RudeDialogueTable &rudeDialogueTable,
+                                      const Mm9QuestInteractionTable &interactionTable) const
+{
+    bool known = false;
+    bool named = false;
+    bool anybody = false;
+
+    for (const Mm9QuestInteraction &interaction : interactionTable.interactions())
+    {
+        const std::vector<uint32_t> &completed = interaction.completedJournalEntries;
+
+        if (!interaction.handoff || interaction.keyStates
+            || std::find(completed.begin(), completed.end(), journalEntry) == completed.end())
+        {
+            continue;
+        }
+
+        const bool own = rudeDialogueTable.npcName(interaction.rudeId).starts_with(name);
+        const bool takes = interaction.scrPredicate
+            ? scrPredicatePasses(interaction, party)
+            : rowIsReachable(interaction.rudeId, interaction.rudeRowIndex, party, rudeDialogueTable);
+        known = known || own;
+        named = named || (own && takes);
+        anybody = anybody || takes;
+    }
+
+    return known ? named : anybody;
+}
+
 void Mm9LoadedLocationQuestMarkerCache::loadLocation(bool mm9Active,
                                                      const std::vector<Mm9LoadedQuestMarkerActor> &actors,
                                                      Mm9QuestEligibilityStamp stamp, const Party &party,

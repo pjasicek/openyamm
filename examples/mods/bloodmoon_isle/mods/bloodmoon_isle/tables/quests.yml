@@ -1,29 +1,63 @@
-# Journal lines: each shows while its QBit is set. 140001 is the quest taken; 140002 is the quest done.
+# Journal lines: each shows while its QBit is set. 140001 is the quest taken; 140002 is the quest done. Lines with one
+# title are one quest of the journal's Quests page: `links: finished` marks the line that says it is over, given_in lists
+# it as ??? before the party has it (a deed, whose only line is a finished one, shows once it is done), and turn_in_*
+# marks where to return on the map (docs/QUEST_JOURNAL.md). Who gives and takes a quest is read from the topics
+# (hand_ins.yml).
 - number: 140001
   text: >-
     Find the Blood Moon Seal in the treasury under the House of the Blood Moon on Bloodmoon Isle and bring it to
     Sister Vela in her hut on the isle.
+  title: The Blood Moon Seal
+  given_in: bloodmoonisle.odm
+  turn_in_map: bloodmoonisle.odm
+  turn_in_x: 5760
+  turn_in_y: 3840
   notes: "Given by Sister Vela (topic 61002); taken by her (topic 61003)."
 - number: 140002
   text: You brought Sister Vela the Blood Moon Seal and broke the pact of the Blood Moon cult.
+  title: The Blood Moon Seal
+  links: finished
   notes: "Set by the hand-in of topic 61003."
 - number: 140010
   text: You destroyed Abbot Corvin, the Revenant in the ossuary under the House of the Blood Moon.
+  title: Abbot Corvin
+  given_in: bloodmoonisle.odm
+  links: finished
   notes: "Set by scripts/revenant.lua when the party kills it (mod.yml alias revenant_destroyed)."
 - number: 140011
   text: Win a game of Arcomage at the Red Lantern on Bloodmoon Isle, then claim the purse from the barrel outside.
+  title: The Red Lantern Wager
+  given_in: bloodmoonisle.odm
+  turn_in_map: bloodmoonisle.odm
+  turn_in_x: -369
+  turn_in_y: 6359
 - number: 140012
   text: You won the Red Lantern wager and collected the moon hunters' purse.
+  title: The Red Lantern Wager
+  links: finished
 # Ysolde's shore watch (hand_ins.yml 61009 and 61010; the kill is maps/out09.yml, shore_ghouls).
 - number: 140020
   text: Clear the ghouls from Evenmorn's south shore for Ysolde, who waits in The Laughing Monk.
+  title: Ysolde's Shore Watch
+  given_in: out09.odm
+  turn_in_map: out09.odm
+  turn_in_x: 12416
+  turn_in_y: 3376
   notes: "Given by Ysolde (topic 61009); taken by her (topic 61010)."
 - number: 140022
   text: You cleared Evenmorn's south shore, and Ysolde gave you her talisman.
+  title: Ysolde's Shore Watch
+  links: finished
   notes: "Set by the hand-in of topic 61010."
 - number: 140023
   text: You killed the horned one that guarded the skull altar.
+  title: The Skull Altar
+  given_in: bloodmoonisle.odm
+  links: finished
   notes: "Set by tables/kill_credits.yml."
 - number: 140024
   text: The altar on Evenmorn answered you. The Blood Moon's pact is broken for good.
+  title: The Altar on Evenmorn
+  given_in: out09.odm
+  links: finished
   notes: "Set by scripts/evenmorn.lua."

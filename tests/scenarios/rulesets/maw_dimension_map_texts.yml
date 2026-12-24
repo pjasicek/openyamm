@@ -1,0 +1,36 @@
+id: rulesets.maw_dimension_map_texts
+title: Ruleset - the giver of MAW's dimension maps says where a new map and a repeated one are kept (OY-1284)
+world: mm6
+mode: faithful
+tags: [rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Seer, class: Knight, level: 120, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {main_hand: 1}}
+  - ruleset_banks: {mm6: 0, completed_maps: [6d01.blv]}
+  - speak_npc: {source_id: 794}
+  - select_topic: {action_id: 10040}
+  - assert:
+      dialog: {text_contains: "You will find it among the crafting materials in your inventory."}
+      inventory_any_member: [{item_id: 290, count: 1}]
+  # The rift opened and most of its monsters slain, the party comes back: she closes it and gives the map again.
+  - press_action: {action: cancel_dialog}
+  - use_item: {item_id: 290}
+  - advance_runtime: {seconds: 1}
+  - assert: {map: 6d01.blv}
+  - damage_actor: {all: true, spare: 10, amount: 100000000}
+  - advance_runtime: {seconds: 2}
+  - use_item: {item_id: 1071}
+  - advance_runtime: {seconds: 1}
+  - speak_npc: {source_id: 794}
+  - select_topic: {action_id: 10040}
+  - select_topic: {action_id: 10041}
+  - answer_input: {text: "yes", expect_before: {input_prompt: {event_id: 10041}}}
+  - assert:
+      dialog: {text_contains: "You will find it among the crafting materials in your inventory."}
+      inventory_any_member: [{item_id: 290, count: 1}]

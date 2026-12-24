@@ -469,7 +469,7 @@ party utility formulas, the four new skills) and [data/mastery_requirements.yml]
 | Bow | atk 1-4; speed 0/1/1/2 %; dmg +4 % and +1 flat | M two arrows; G fire arrows |
 | Mace | atk 1-4; dmg +2 % | M stun 2 s, G 4 s (both paralyse) |
 | Blaster | atk 1-4; dmg +4 % | recovery fixed 40, melee ×0.4 |
-| Unarmed | atk 2/2/3/3; speed 0/1/1/2 %; +2 flat damage | |
+| Unarmed | atk 2/2/3/3; speed 0/1/1/2 %; +4 flat damage | |
 | Leather / Chain / Plate | AC 3/4/5/6 % of worn armour AC; res 2-5, 1-4, 0-3 % | penalty % (none/N/E/M/G) (2) |
 | Shield | AC and res 4/6/8/10 % of shield AC | penalty 10/10/0/0/0 %; G ×0.85 damage (twice for magic) |
 | Dodging | flat AC 4/5/6/6 | M with Leather; G dodge `1 − 1/(1 + (s+10)/200)` |
@@ -984,7 +984,7 @@ Not applied; listed for whoever revises those files.
 - **SKILLS_SPELLS_ALCHEMY.md:61, 67**: says Staff/Mace stun "2 s (1 s at M)". Code: 4 s at GM, 2 s at Master
   (`const.Minute*2`, 2 s per game minute); both are the paralysis buff.
 - **SKILLS_SPELLS_ALCHEMY.md:61**: says GM Staff adds Unarmed "at ½ effect". Code: half Unarmed replaces Armsmaster,
-  and the full Unarmed attack and +2/pt damage are added too (`IT:3189-3199`).
+  and the full Unarmed attack and +4/pt damage are added too (`IT:3189-3199`).
 - **SKILLS_SPELLS_ALCHEMY.md:63**: says dagger crit "+5 % +1 %/pt, divided by min(1+lvl/200, 4)". Code: only the
   per-point part is divided.
 - **SKILLS_SPELLS_ALCHEMY.md:117**: says Cover: N physical melee, E projectiles, M spells. Code: N physical attacks, E

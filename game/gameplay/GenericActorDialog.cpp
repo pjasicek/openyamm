@@ -236,6 +236,7 @@ std::optional<GenericActorDialogResolution> resolveGeneratedActorDialog(
     resolution.opensNpcTalk = true;
     resolution.generatedNpc = true;
     resolution.generatedActorKey = actorKey;
+    resolution.generatedFemale = pBolsterMonster->gender == "F";
 
     if (runtimeState.generatedNpcIdsByActorKey.contains(actorKey))
     {
@@ -482,6 +483,7 @@ void refreshGenericActorNpcRoster(EventRuntimeState &runtimeState, float gameMin
         runtimeState.npcNameOverrides.erase(npcId);
         runtimeState.npcPictureOverrides.erase(npcId);
         runtimeState.npcProfessionOverrides.erase(npcId);
+        runtimeState.femaleGeneratedNpcIds.erase(npcId);
         runtimeState.npcGreetingDisplayCounts.erase(npcId);
         actorIt = runtimeState.generatedNpcIdsByActorKey.erase(actorIt);
     }
@@ -600,6 +602,15 @@ void applyGenericActorDialogResolution(
     runtimeState.npcNameOverrides[resolution.npcId] = resolution.generatedName;
     runtimeState.npcPictureOverrides[resolution.npcId] = resolution.portraitPictureId;
     runtimeState.npcProfessionOverrides[resolution.npcId] = resolution.generatedProfessionId;
+
+    if (resolution.generatedFemale)
+    {
+        runtimeState.femaleGeneratedNpcIds.insert(resolution.npcId);
+    }
+    else
+    {
+        runtimeState.femaleGeneratedNpcIds.erase(resolution.npcId);
+    }
 }
 
 std::optional<std::string> generatedNpcGroupNewsText(

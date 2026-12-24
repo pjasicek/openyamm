@@ -56,6 +56,10 @@ public:
         const std::string &challengeMode) const;
     // Whether MAW lists the map (it has a band): the maps the Journal's Progress tab counts.
     bool lists(const std::string &mapFileName) const;
+    // Whether the map's band is {1, 1, 1}, which is no level but MAW's placeholder for a map without monsters of its
+    // own (the arenas, the Tutorial, the Oracle, the Merchant House of Alvar). An adventure that brings monsters there
+    // gives it a real band (`band_overrides`: Rise of Baa's Oracle).
+    bool placeholderBand(const std::string &mapFileName) const;
     // Hesper's Implants under MAW (a world balance file's `implants`): the stage II threshold is multiplied by
     // evolveFactor (DECISIONS H-91: 250 -> 750). MAW's per-part values are the implants table's maw_ columns.
     struct ImplantScale

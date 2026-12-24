@@ -37,6 +37,9 @@ struct LootFilterFacts
     int itemLevel = 0;
     // Legendary, Celestial, artifacts and the like: never filtered.
     bool alwaysKept = false;
+    // The item raises a skill (Alchemy, a magic school, Armsmaster, ...). Sell trash leaves it to the player; the
+    // filter does not look at it.
+    bool skillBonus = false;
 };
 
 // The filter's decision is what a Custom rule does: keep, gold or ground.
@@ -80,7 +83,7 @@ std::string lootFilterCellText(RulesetLootFilterPreset preset, LootFilterGroup g
 LootFilterVerdict evaluateLootFilter(const RulesetLootFilter &filter, const LootFilterFacts &facts, int partyLevel);
 // Whether a shop's Sell trash picks the item (MAW): Common and Uncommon weapons and armour, Rare ones 10+ levels below
 // the party and Epic ones 20+ below; Common jewellery, Uncommon 10+ below and Rare 20+ below; every gem. The player
-// changes the pick before selling; never anything the loot filter always keeps.
+// changes the pick before selling; never anything the loot filter always keeps, nor gear that raises a skill.
 bool isSellTrash(const LootFilterFacts &facts, int partyLevel);
 
 // A drop the filter saw this session, for the window's "your last 50 drops" (not saved).

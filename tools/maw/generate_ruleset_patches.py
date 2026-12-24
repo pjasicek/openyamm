@@ -77,8 +77,10 @@ TABLES = [
     # Rows from 77 (ids from 74) are MAW's whole rows whatever the engine table holds there: OpenYAMM's own rows
     # (of Arcane Magic and of Summoning, 74 and 75) take MAW's class specials' ids under Standard, and MAW has them
     # at 81 and 82 (content/special_item_enchants_schools_patch.txt).
+    # Rows 42 and 43 (ids 39 and 40) are MAW's too: it renames both, and our texts for Standard's differ from MMMerge's.
     Table("special_item_enchants.txt", "lod:SPCITEMS.TXT", key="row", header_row=2,
-          fixes={("Name Add", "WarriorMage'"): "Warrior Mages'"}, maw_keys=lambda key: int(key) >= 77,
+          fixes={("Name Add", "WarriorMage'"): "Warrior Mages'"},
+          maw_keys=lambda key: int(key) >= 77 or key in ("42", "43"),
           note="Rows are enchantment ids, so MAW's new ones replace the notes under the table and OpenYAMM's own "
                "rows after the MM table (MAW's rows from 77 are taken whole). MAW turns 39 and 40 "
                "(Ogre and Dragon Slaying) into of Ascension and Lichs', which the engine knows by suffix; their "

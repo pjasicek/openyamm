@@ -1383,6 +1383,14 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gameplay", "unmet_quests"))
+    {
+        if (*value == "rows" || *value == "hint" || *value == "count")
+        {
+            settings.unmetQuests = *value;
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "gameplay", "indoor_minimap_arrow"))
     {
         if (*value == "white" || *value == "green" || *value == "cyan")
@@ -3023,6 +3031,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("quest_markers", boolValue(settings.questMarkers));
     serializer.add("entrance_markers", boolValue(settings.entranceMarkers));
     serializer.add("map_style", settings.paintedMaps ? "painted" : "lines");
+    serializer.add("unmet_quests", settings.unmetQuests);
     serializer.add("indoor_minimap_arrow", settings.indoorMinimapArrow);
     serializer.add("save_list_order", settings.saveListNewestFirst ? "newest" : "name");
     serializer.add("quicksave_slots", std::clamp(settings.quickSaveSlots, 1, 20));

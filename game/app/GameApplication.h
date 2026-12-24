@@ -639,6 +639,8 @@ private:
     std::string m_pendingInputText;
     std::string m_pendingInputStatusText;
     bool m_pendingInputTextActive = false;
+    // A finger was lifted while the answer line was open: a tap brings back an on-screen keyboard that was put away.
+    bool m_pendingInputTapped = false;
     bool m_skipGameplayUpdateUntilPromptSubmitKeysReleased = false;
     bool m_loadingSavedGameRuntime = false;
     bool m_loadingNewGameMap = false;

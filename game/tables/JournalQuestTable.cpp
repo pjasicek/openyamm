@@ -78,6 +78,17 @@ bool parseQBitList(
 }
 }
 
+void JournalQuestTable::setMod(uint32_t qbitId, const std::string &mod)
+{
+    for (JournalQuestEntry &entry : m_entries)
+    {
+        if (entry.qbitId == qbitId)
+        {
+            entry.mod = mod;
+        }
+    }
+}
+
 bool JournalQuestTable::loadFromRows(const std::vector<std::vector<std::string>> &rows)
 {
     m_entries.clear();
@@ -133,6 +144,13 @@ bool JournalQuestTable::loadFromRows(const std::vector<std::vector<std::string>>
             && (!parseQBitList(getCell(row, 4), entry.requiredQBitIds, rowIndex, "required")
                 || !parseQBitList(getCell(row, 5), entry.forbiddenQBitIds, rowIndex, "forbidden")))
         {
+            hasValidationError = true;
+            continue;
+        }
+
+        if (const std::string problem = readQuestPageColumns(row, entry); !problem.empty())
+        {
+            std::cerr << "Invalid quests.txt row " << (rowIndex + 1) << " (QBit " << qbitId << "): " << problem << '\n';
             hasValidationError = true;
             continue;
         }

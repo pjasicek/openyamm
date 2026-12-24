@@ -65,6 +65,7 @@ bool GameplayUiController::journalSearchActive(const JournalScreenState &screen)
 {
     return screen.active
         && ((screen.view == JournalView::Notes && screen.notesSearchActive)
+            || (screen.view == JournalView::Quests && (screen.quests.searchActive || screen.quests.noteEditing))
             || (screen.view == JournalView::Map && screen.mapNoteEditing));
 }
 

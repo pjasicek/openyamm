@@ -11,6 +11,8 @@ namespace OpenYAMM::Game
 class GameplayScreenRuntime;
 class Party;
 struct EventDialogContent;
+struct EventDialogPortraitRect;
+struct EventDialogTopicRows;
 struct HouseEntry;
 
 class GameplayDialogueRenderer
@@ -83,25 +85,9 @@ public:
         bool renderAboveHud,
         const std::vector<std::string> &dialogueBodyLines);
 
-    // The buttons of the event panel, laid out once for the panel that draws them and the input that hit-tests them.
-    // Up to five rows keep the topic row template's size; more (an event's choice box, Kore S-3; a shop that teaches
-    // eight skills, GH-219) stand closer and are drawn smaller, in steps, until they fit the height the panel leaves
-    // them. When the smallest does not fit, the rows are one page of the list with a "Next" row at its end.
-    struct EventTopicRows
-    {
-        // The action of the first row; the rows after it are the actions after it, but for the "Next" row.
-        size_t firstAction = 0;
-        // Set when the last row is "Next": the action it selects, whose page then shows.
-        std::optional<size_t> nextPageAction;
-        float scale = 1.0f;
-        float lineHeight = 0.0f;
-        float rowGap = 0.0f;
-        std::vector<std::vector<std::string>> lines;
-        std::vector<float> rowHeights;
-        std::vector<float> textHeights;
-        float totalHeight = 0.0f;
-    };
-    static EventTopicRows layoutEventTopicRows(
+    // The buttons of the event panel (layoutEventDialogTopicRows), laid out once for the panel that draws them and the
+    // input that hit-tests them. Valid until the next call.
+    static const EventDialogTopicRows &layoutEventTopicRows(
         GameplayScreenRuntime &context,
         int width,
         int height,
@@ -122,6 +108,13 @@ public:
         float templateHeight,
         float scale,
         const std::string &label);
+    // The portraits of a house with several residents, one for each action, for the panel that draws them and the input
+    // that hit-tests them.
+    static std::vector<EventDialogPortraitRect> residentPortraits(
+        const GameplayScreenRuntime &context,
+        int width,
+        int height,
+        const HouseEntry *pHostHouseEntry);
 
 private:
     // The popup over the scene that offers to reset a cleared dungeon on the way in (transitionResetPopupOpen).

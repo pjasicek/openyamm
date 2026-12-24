@@ -1,0 +1,28 @@
+# OY-943: an item dropped on the paperdoll that cannot go on names its reason. The wetsuit (1406) goes on a bare member
+# only, identified or not, and nothing goes on over it; MAW's Doom asks for an
+# identified item first.
+id: maw_doom_wetsuit
+title: "MAW Doom: an unidentified wetsuit must be identified, then goes on a bare member"
+world: mm7
+mode: faithful
+tags: [items, paperdoll, regression]
+steps:
+  - new_game_flow:
+      start_map: 7out01.odm
+      ruleset: {id: maw, challenge_mode: doom}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 2, mastery: 1}, {name: LeatherArmor, level: 2, mastery: 1}, {name: Spear, level: 2, mastery: 1}, {name: Shield, level: 2, mastery: 1}, {name: Axe, level: 2, mastery: 1}], equipment: {}}
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 2, mastery: 1}, {name: LeatherArmor, level: 2, mastery: 1}, {name: Spear, level: 2, mastery: 1}, {name: Shield, level: 2, mastery: 1}, {name: Axe, level: 2, mastery: 1}], equipment: {}}
+          - {name: C, class: Knight, level: 10, skills: [{name: Sword, level: 2, mastery: 1}, {name: LeatherArmor, level: 2, mastery: 1}, {name: Spear, level: 2, mastery: 1}, {name: Shield, level: 2, mastery: 1}, {name: Axe, level: 2, mastery: 1}], equipment: {}}
+          - {name: D, class: Knight, level: 10, skills: [{name: Sword, level: 2, mastery: 1}, {name: LeatherArmor, level: 2, mastery: 1}, {name: Spear, level: 2, mastery: 1}, {name: Shield, level: 2, mastery: 1}, {name: Axe, level: 2, mastery: 1}], equipment: {}}
+  - grant_item: {item_id: 1406, member_index: 0, identified: false}
+  - equip_item: {item_id: 1406, member_index: 0, slot: armor, paperdoll: true, expect: refused, status: "Identify the item first"}
+  - grant_item: {item_id: 1406, member_index: 1, identified: true}
+  - equip_item: {item_id: 1406, member_index: 1, slot: armor, paperdoll: true}
+  - grant_item: {item_id: 109, member_index: 2, identified: true}
+  - equip_item: {item_id: 109, member_index: 2, slot: helm, paperdoll: true}
+  - grant_item: {item_id: 1406, member_index: 2, identified: true}
+  - equip_item: {item_id: 1406, member_index: 2, slot: armor, paperdoll: true, expect: refused, status: "Take off all other equipment first"}

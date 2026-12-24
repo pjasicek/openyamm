@@ -341,7 +341,7 @@ Run `python3 tools/xeen/build_world.py` (`--check` to compare). It:
 | --- | --- |
 | `npc_topic.txt` | topic id, label, 0, quest id, text id of the first state, NPC name, NPC id (column 6 must never read `teacher hint`) |
 | `npc_topic_text.txt` | every state's and hook's text, by text id |
-| `english/quests.txt` | one row per qbit with a journal line: id, line, quest id, `Xeen`, required (itself, or its `journal_while`), forbidden (its `until`), `A3` |
+| `english/quests.txt` | one row per qbit with a journal line: id, line, quest id, `Xeen`, required (itself, or its `journal_while`), forbidden (its `until`), `A3`, then the journal page's columns from `source/quest_pages.yml` ([Quests page](../../QUEST_JOURNAL.md#the-optional-columns-of-queststxt)) |
 | `english/autonote.txt`, `english/awards.txt` | id, text, category or sort |
 | `npc_news.txt` | street lines |
 

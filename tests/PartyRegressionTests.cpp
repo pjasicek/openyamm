@@ -3,7 +3,7 @@
 #include "game/gameplay/GameMechanics.h"
 #include "game/events/EventRuntime.h"
 #include "game/events/EvtEnums.h"
-#include "game/gameplay/JournalQuestRuntime.h"
+#include "tests/JournalQuestTexts.h"
 #include "game/items/ItemRuntime.h"
 #include "game/maps/SaveGame.h"
 #include "engine/TextTable.h"

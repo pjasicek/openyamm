@@ -761,6 +761,93 @@ TEST_CASE("co-op net: a character file keeps the character, what its ruleset hol
     std::filesystem::remove_all(folder, fileError);
 }
 
+TEST_CASE("co-op net: a character file names the content mods its character carries something of")
+{
+    ContentModManifest faces;
+    faces.id = "faces";
+    faces.versionText = "1.1";
+    faces.saveSchema = 1;
+    faces.gameplayFingerprint = std::string(64, 'a');
+    faces.idRanges = {{"characters", 8501, 8599}, {"player_bits", 700, 709}, {"awards", 900, 909}};
+    ContentModManifest relics;
+    relics.id = "relics";
+    relics.versionText = "2.0";
+    relics.saveSchema = 1;
+    relics.gameplayFingerprint = std::string(64, 'b');
+    relics.idRanges = {{"items", 14000, 14099}, {"npcs", 7100, 7109}, {"voices", 500, 509}, {"roster", 7101, 7109}};
+    relics.maps.push_back({});
+    relics.maps.back().file = "vale.odm";
+    relics.maps.back().kind = "new";
+    const std::vector<ContentModManifest> mods = {faces, relics};
+    const auto neededIds = [&mods](const Party::Snapshot &party)
+    {
+        std::vector<std::string> ids;
+
+        for (const SavedContentMod &mod : contentModsOfCharacter(party, mods))
+        {
+            ids.push_back(mod.id);
+        }
+
+        return ids;
+    };
+    using Ids = std::vector<std::string>;
+
+    // A hero who only played the mods: an award and a script's bit do nothing in a game without them.
+    Party::Snapshot party = oneCharacter(60, 345);
+    party.members[0].characterDataId = 38;
+    party.members[0].portraitPictureId = 37;
+    party.members[0].inventory.push_back(itemOf(9));
+    party.members[0].awards.insert(900);
+    party.members[0].playerBits.insert(700);
+    CHECK(neededIds(party).empty());
+
+    const auto with = [&party](const std::function<void(Party::Snapshot &)> &change)
+    {
+        Party::Snapshot changed = party;
+        change(changed);
+        return changed;
+    };
+    CHECK(neededIds(with([](auto &p) { p.members[0].characterDataId = 8501; })) == Ids{"faces"});
+    CHECK(neededIds(with([](auto &p) { p.members[0].characterDataId = 8600; })).empty());
+    CHECK(neededIds(with([](auto &p) { p.members[0].inventory.push_back(itemOf(14099)); })) == Ids{"relics"});
+    CHECK(neededIds(with([](auto &p) { p.members[0].equipment.ring6 = 14000; })) == Ids{"relics"});
+    CHECK(neededIds(with([](auto &p) { p.pouches[0].push_back(itemOf(14001)); })) == Ids{"relics"});
+    CHECK(neededIds(with([](auto &p) { p.waitingGivenItems.push_back(itemOf(14001)); })) == Ids{"relics"});
+    CHECK(neededIds(with([](auto &p) { p.members[0].voiceId = 500; })) == Ids{"relics"});
+    CHECK(neededIds(with([](auto &p) { p.members[0].rosterId = 7101; })) == Ids{"relics"});
+    CHECK(neededIds(with([](auto &p) { p.hiredNpcFollowers.push_back({.npcId = 7100}); })) == Ids{"relics"});
+    CHECK(neededIds(with([](auto &p) { p.members[0].lloydsBeacons[0] = LloydBeacon{.mapName = "Vale.odm"}; }))
+        == Ids{"relics"});
+
+    // The file keeps the record, and only for the one character that goes along.
+    const std::filesystem::path folder = std::filesystem::temp_directory_path()
+        / ("oyamm_character_mods_" + std::to_string(std::random_device{}()));
+    party.members[0].characterDataId = 8501;
+    party.members.push_back(party.members[0]);
+    party.members[1].inventory.push_back(itemOf(14001));
+    CharacterFile file = makeCharacterFile(party, {}, mods);
+    REQUIRE(file.contentMods.size() == 1);
+    CHECK(file.contentMods[0].id == "faces");
+    std::string error;
+    REQUIRE_MESSAGE(writeCharacterFile(folder / "andover.oychar", file, error), error);
+    const std::optional<CharacterFile> read = readCharacterFile(folder / "andover.oychar", error);
+    REQUIRE_MESSAGE(read.has_value(), error);
+    CHECK(read->contentMods == file.contentMods);
+
+    // It joins where the mod is on at the same version and files, whatever else is on.
+    const SavedContentMod same = file.contentMods[0];
+    SavedContentMod other = same;
+    other.version = "1.2";
+    SavedContentMod unrelated = same;
+    unrelated.id = "unrelated";
+    CHECK_FALSE(missingContentModOfCharacter(read->contentMods, {unrelated, same}).has_value());
+    CHECK(missingContentModOfCharacter(read->contentMods, {unrelated}) == same);
+    CHECK(missingContentModOfCharacter(read->contentMods, {other}) == same);
+    CHECK_FALSE(missingContentModOfCharacter({}, {}).has_value());
+    std::error_code fileError;
+    std::filesystem::remove_all(folder, fileError);
+}
+
 TEST_CASE("co-op net: Rise of Baa must match even when the host sets the difficulty")
 {
     RulesetSelection game;

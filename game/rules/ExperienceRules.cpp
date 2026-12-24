@@ -53,6 +53,11 @@ int64_t ExperienceRules::eventExperience(Party &, int64_t value, uint32_t, size_
     return value;
 }
 
+int64_t ExperienceRules::eventExperiencePreview(const Party &, int64_t value, uint32_t) const
+{
+    return value;
+}
+
 uint64_t ExperienceRules::maximumExperience() const
 {
     return 4000000000ull;

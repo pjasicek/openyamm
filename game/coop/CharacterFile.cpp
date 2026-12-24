@@ -8,7 +8,9 @@
 #include <fstream>
 #include <iterator>
 #include <random>
+#include <set>
 #include <system_error>
+#include <utility>
 
 namespace OpenYAMM::Game
 {
@@ -54,7 +56,126 @@ std::optional<std::filesystem::path> characterFilePath(const std::string &name)
     return characterFileFolder() / (fileName + CharacterFileExtension);
 }
 
-CharacterFile makeCharacterFile(const Party::Snapshot &party, const RulesetSelection &ruleset)
+std::vector<SavedContentMod> contentModsOfCharacter(
+    const Party::Snapshot &character,
+    const std::vector<ContentModManifest> &mods)
+{
+    // What the character carries, as the id ranges of mod.yml name it.
+    std::set<std::pair<std::string, uint32_t>> carried;
+    std::set<std::string> beaconMaps;
+    const auto carry = [&carried](const char *pDomain, uint32_t id)
+    {
+        if (id != 0)
+        {
+            carried.emplace(pDomain, id);
+        }
+    };
+    const auto carryItems = [&carry](const auto &items)
+    {
+        for (const InventoryItem &item : items)
+        {
+            carry("items", item.objectDescriptionId);
+        }
+    };
+
+    for (const Character &member : character.members)
+    {
+        carry("characters", member.characterDataId != 0 ? member.characterDataId : member.portraitPictureId + 1);
+        carry("roster", member.rosterId);
+
+        if (member.voiceId > 0)
+        {
+            carry("voices", uint32_t(member.voiceId));
+        }
+
+        carryItems(member.inventory);
+        carryItems(member.implants);
+
+        for (const auto &[bag, items] : member.rulesetState.storedBags)
+        {
+            carryItems(items);
+        }
+
+        const CharacterEquipment &equipment = member.equipment;
+
+        for (const uint32_t itemId : {equipment.offHand, equipment.mainHand, equipment.bow, equipment.armor,
+                 equipment.helm, equipment.belt, equipment.cloak, equipment.gauntlets, equipment.boots,
+                 equipment.amulet, equipment.ring1, equipment.ring2, equipment.ring3, equipment.ring4,
+                 equipment.ring5, equipment.ring6})
+        {
+            carry("items", itemId);
+        }
+
+        for (const std::optional<LloydBeacon> &beacon : member.lloydsBeacons)
+        {
+            if (beacon)
+            {
+                std::string map = beacon->mapName;
+                std::transform(map.begin(), map.end(), map.begin(),
+                    [](unsigned char value) { return static_cast<char>(std::tolower(value)); });
+                beaconMaps.insert(std::move(map));
+            }
+        }
+    }
+
+    for (const std::vector<InventoryItem> &pouch : character.pouches)
+    {
+        carryItems(pouch);
+    }
+
+    carryItems(character.waitingGivenItems);
+
+    for (const HiredNpcFollower &follower : character.hiredNpcFollowers)
+    {
+        carry("npcs", follower.npcId);
+    }
+
+    std::vector<SavedContentMod> needed;
+
+    for (const ContentModManifest &mod : mods)
+    {
+        const bool ownsSomething = !mod.isTranslationAddOn()
+            && (std::any_of(mod.idRanges.begin(), mod.idRanges.end(),
+                    [&carried](const ContentModIdRange &range)
+                    {
+                        const auto first = carried.lower_bound({range.domain, range.begin});
+                        return first != carried.end() && first->first == range.domain && first->second <= range.end;
+                    })
+                || std::any_of(mod.maps.begin(), mod.maps.end(),
+                    [&beaconMaps](const ContentModMapEntry &map)
+                    {
+                        return map.kind == "new" && beaconMaps.contains(map.file);
+                    }));
+
+        if (ownsSomething)
+        {
+            needed.push_back(
+                {mod.id, mod.versionText, mod.apiMajor, mod.apiMinor, mod.saveSchema, mod.gameplayFingerprint});
+        }
+    }
+
+    return needed;
+}
+
+std::optional<SavedContentMod> missingContentModOfCharacter(
+    const std::vector<SavedContentMod> &needed,
+    const std::vector<SavedContentMod> &current)
+{
+    for (const SavedContentMod &mod : needed)
+    {
+        if (std::find(current.begin(), current.end(), mod) == current.end())
+        {
+            return mod;
+        }
+    }
+
+    return std::nullopt;
+}
+
+CharacterFile makeCharacterFile(
+    const Party::Snapshot &party,
+    const RulesetSelection &ruleset,
+    const std::vector<ContentModManifest> &mods)
 {
     CharacterFile file;
     std::random_device device;
@@ -75,6 +196,7 @@ CharacterFile makeCharacterFile(const Party::Snapshot &party, const RulesetSelec
     }
 
     file.character.activeMemberIndex = 0;
+    file.contentMods = contentModsOfCharacter(file.character, mods);
     return file;
 }
 
@@ -86,6 +208,7 @@ bool writeCharacterFile(const std::filesystem::path &path, CharacterFile &file, 
     carrier.party = file.character;
     carrier.party.campaign = {};
     carrier.ruleset = file.ruleset;
+    carrier.contentMods.mods = file.contentMods;
 
     if (!file.ruleset.isStandard())
     {
@@ -192,6 +315,7 @@ std::optional<CharacterFile> readCharacterFile(const std::filesystem::path &path
     }
 
     file.ruleset = carrier->ruleset;
+    file.contentMods = std::move(carrier->contentMods.mods);
     file.character = std::move(carrier->party);
     file.character.campaign = {};
     return file;

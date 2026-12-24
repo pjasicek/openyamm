@@ -301,6 +301,33 @@ TEST_CASE("MM7's elf portraits and its humans added by MMerge belong to Antagari
     }
 }
 
+// The portraits OpenYAMM added to MMMerge's (the lizardfolk, the minotaur women, MM6's Heather Mitchell) belong to no
+// world: the picker lists them under Custom. They must survive the drop of unmounted worlds' portraits.
+TEST_CASE("OpenYAMM's own portraits belong to no world and MMMerge's to theirs")
+{
+    using namespace OpenYAMM::Game;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    OpenYAMM::Engine::AssetFileSystem assets;
+    REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1, "mm6"));
+    GameDataLoader loader;
+    REQUIRE(loader.loadForHeadlessGameplay(assets));
+    GameDataRepository data;
+    data.bind(loader);
+
+    for (uint32_t characterId = 79; characterId <= 89; ++characterId)
+    {
+        const CharacterDollEntry *pEntry = data.characterDollTable().getCharacter(characterId);
+        REQUIRE(pEntry != nullptr);
+        CHECK(pEntry->availableAtStart);
+        CHECK_MESSAGE(pEntry->worldId.empty(), "portrait ", characterId);
+    }
+
+    for (const auto &[characterId, entry] : data.characterDollTable().characters())
+    {
+        CHECK_MESSAGE(entry.worldId.empty() == (characterId >= 79 && characterId <= 89), "portrait ", characterId);
+    }
+}
+
 // A mounted world's continent with a card (docs/xeen/lanes/TABLES.md, new-game continents): on the screen and
 // chosen. Runs where the git-ignored Xeen world is installed in assets_dev.
 TEST_CASE("the new-game screen offers a mounted world's own continent card")

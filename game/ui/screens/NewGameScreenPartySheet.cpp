@@ -4,6 +4,7 @@
 
 #include "engine/Localization.h"
 #include "engine/Utf8Text.h"
+#include "game/gameplay/MasteryTeacherDialog.h"
 #include "game/rules/GameRules.h"
 #include "game/ui/AloneEmblems.h"
 #include "game/ui/ClassInfoPanel.h"
@@ -396,8 +397,7 @@ void NewGameScreen::drawCreationHeader()
 
     if (m_pGameData != nullptr && !isGodLichSelected())
     {
-        const CreationPartyCoverage coverage =
-            creationPartyCoverage(m_pGameData->classSkillTable(), creationPartyMembers());
+        const CreationPartyCoverage coverage = ruledPartyCoverage(creationPartyMembers());
         summary = Engine::tr("Party covers {covered} of {reachable} reachable skills · {grandmaster} to Grandmaster",
                              {{"covered", coverage.covered}, {"reachable", coverage.reachable},
                               {"grandmaster", coverage.grandmaster}})
@@ -1473,6 +1473,13 @@ void NewGameScreen::drawCreationSkillCard(size_t slotIndex, const std::string &s
         text = rules.skills.skillTooltip(party, *party.member(0), skill, text);
     }
 
+    if (const std::string need = secondMasteryRequirementText(
+            creationRules().skills, character, canonicalSkillName(skill), SkillMastery::Grandmaster);
+        !need.empty())
+    {
+        text.masteryLines[3] += " (" + need + ")";
+    }
+
     const ClassSkillTable &table = m_pGameData->classSkillTable();
     const std::string className = classNameForState(state);
     const uint32_t raceId = candidateForState(state).raceId;
@@ -1529,17 +1536,7 @@ void NewGameScreen::drawCreationSkillCard(size_t slotIndex, const std::string &s
         LevelRow row;
         row.mastery = SkillMastery(level);
         row.description = text.masteryLines[size_t(level - 1)];
-        row.availability = creationMasteryAvailability(table, className, raceId, skill, row.mastery);
-
-        // Where the rules lift the class's reach, the level comes sooner than the class table says.
-        if (reach.now >= row.mastery)
-        {
-            row.availability = 0;
-        }
-        else if (row.availability == 2 && reach.best >= row.mastery)
-        {
-            row.availability = 1;
-        }
+        row.availability = masteryAvailability(reach, row.mastery);
 
         if (row.availability == 0)
         {
@@ -1610,12 +1607,12 @@ void NewGameScreen::drawCreationSkillCard(size_t slotIndex, const std::string &s
     for (const LevelRow &row : rows)
     {
         const bool never = row.availability == 2;
-        const uint32_t textColour = never ? GameplayUiSkin::Penalty : 0xffb5cfd9u;
+        const uint32_t textColour = GameplayUiSkin::masteryAvailabilityColor(row.availability, 0xffb5cfd9u);
         drawSolidRect({panel.x + pad, y, inner, std::max(1.0f, designScale() * 0.5f)}, Separator);
         const float top = y + 4 * u;
         sheetText({panel.x + pad, top, levelWidth, bodySize * designScale()},
                   Engine::tr(MasteryNames[size_t(row.mastery)]),
-                  "menu_lucida", 15, never ? GameplayUiSkin::Penalty : masteryColour(row.mastery));
+                  "menu_lucida", 15, never ? GameplayUiSkin::MasteryNever : masteryColour(row.mastery));
         const float descriptionHeightRow =
             textBlockHeight(row.description, "menu_lucida", bodySize, descriptionWidth);
         textInRect({panel.x + pad + levelWidth, top, descriptionWidth, descriptionHeightRow}, row.description,
@@ -1634,7 +1631,7 @@ void NewGameScreen::drawCreationSkillCard(size_t slotIndex, const std::string &s
             const float reachSize = 13 * BrowserToLogical * FaithfulFontScale;
             textInRect({reachRect.x, top, reachWidth, textBlockHeight(row.reach, "menu_lucida", reachSize,
                                                                       reachWidth)},
-                       row.reach, "menu_lucida", reachSize, never ? GameplayUiSkin::Penalty : 0xffb5cfd9u);
+                       row.reach, "menu_lucida", reachSize, textColour);
         }
 
         y += row.height;
@@ -1758,14 +1755,15 @@ void NewGameScreen::drawPortraitPicker()
         }
     }
 
-    // World filter: the worlds whose portraits are offered here, named after their new-game cards' short titles (a world's card
-    // is the continent whose start map is in it), in the cards' order.
+    // World filter: the worlds whose portraits are offered here, named after their new-game cards' short titles (a
+    // world's card is the continent whose start map is in it), in the cards' order. Custom, last, holds the portraits
+    // of no world.
     struct PortraitWorld
     {
-        std::string worldId;
+        std::optional<std::string> worldId;
         std::string label;
     };
-    std::vector<PortraitWorld> worlds = {{"", Engine::tr("All worlds")}};
+    std::vector<PortraitWorld> worlds = {{std::nullopt, Engine::tr("All worlds")}};
     std::vector<const MergedCharacterSelectionContinent *> cards;
     for (const MergedCharacterSelectionContinent &continent : m_pGameData->mergedCharacterSelectionTable().continents())
     {
@@ -1792,6 +1790,7 @@ void NewGameScreen::drawPortraitPicker()
             worlds.push_back({pMap->worldId, Engine::localize(pCard->cardShortTitle)});
         }
     }
+    worlds.push_back({std::string(), Engine::tr("Custom")});
     // A button fits its label: Fondamento at the button's 13.87 logical size, plus its padding. The buttons sit between
     // the World caption and Close; when they do not fit there (more worlds, longer translations), they drop their
     // minimum width and part of the padding, and when even that is too wide they take a row of their own under the
@@ -1805,7 +1804,7 @@ void NewGameScreen::drawPortraitPicker()
 
     for (const PortraitWorld &world : worlds)
     {
-        bool offered = world.worldId.empty();
+        bool offered = !world.worldId.has_value();
 
         for (size_t index = 0; index < candidateCount() && !offered; ++index)
         {
@@ -1860,12 +1859,12 @@ void NewGameScreen::drawPortraitPicker()
 
     for (const WorldButton &worldButton : worldButtons)
     {
-        const std::string &worldId = worldButton.pWorld->worldId;
+        const std::optional<std::string> &worldId = worldButton.pWorld->worldId;
+        const std::string buttonId = !worldId ? "all" : worldId->empty() ? "custom" : *worldId;
         const float width = std::max(minWidth, worldButton.labelWidth + padding);
         const Rect rect = sheetRect(worldX, worldY, width, 34);
 
-        if (button("world-" + (worldId.empty() ? std::string("all") : worldId), rect, worldButton.pWorld->label,
-                   "button_small"))
+        if (button("world-" + buttonId, rect, worldButton.pWorld->label, "button_small"))
         {
             m_portraitWorldFilter = worldId;
             m_popupScroll = 0;
@@ -1926,7 +1925,7 @@ void NewGameScreen::drawPortraitPicker()
 
             if ((m_portraitFilter == 1 && pEntry->defaultSex != 0)
                 || (m_portraitFilter == 2 && pEntry->defaultSex != 1)
-                || (!m_portraitWorldFilter.empty() && pEntry->worldId != m_portraitWorldFilter))
+                || (m_portraitWorldFilter && pEntry->worldId != *m_portraitWorldFilter))
             {
                 continue;
             }
@@ -2288,7 +2287,7 @@ void NewGameScreen::drawClassPicker()
         {
             for (const std::string &skill : group.skills)
             {
-                if (creationSkillReach(table, className, candidate.raceId, skill).best == SkillMastery::Grandmaster)
+                if (ruledSkillReach(className, candidate.raceId, skill).best == SkillMastery::Grandmaster)
                 {
                     grandmaster.push_back(Engine::localize(displaySkillName(skill)));
                 }
@@ -2353,7 +2352,8 @@ void NewGameScreen::drawClassPicker()
     const float detailY = DetailTop - m_tableScroll / BrowserToLogical;
     const float textHeight = ClassInfoPanel::drawText(canvas, content, panelX, detailY, panelWidth - 14);
     const float tableHeight = ClassInfoPanel::drawLineTable(canvas, table,
-        {previewName, candidate.raceId, previewName, {}}, panelX, detailY + textHeight + TableGap, panelWidth - 14);
+        {previewName, candidate.raceId, previewName, {}, ruledClassReach(candidate.raceId)}, panelX,
+        detailY + textHeight + TableGap, panelWidth - 14);
     m_tableContentHeight = (textHeight + TableGap + tableHeight) * BrowserToLogical;
     setDesignClip(std::nullopt);
 }
@@ -2382,7 +2382,8 @@ void NewGameScreen::drawMasteryTablePopup()
     NewGameScreenClassCanvas canvas(*this);
     const float height = m_pGameData == nullptr ? 0.0f
         : ClassInfoPanel::drawLineTable(canvas, m_pGameData->classSkillTable(),
-              {selectedClassName(), selectedCandidate().raceId, selectedClassName(), {}}, X + 44,
+              {selectedClassName(), selectedCandidate().raceId, selectedClassName(), {},
+                  ruledClassReach(selectedCandidate().raceId)}, X + 44,
               tableTop - m_popupScroll / BrowserToLogical, W - 88 - 20);
     m_popupContentHeight = height * BrowserToLogical;
     setDesignClip(std::nullopt);
@@ -2401,9 +2402,8 @@ void NewGameScreen::drawPartyBoard()
     }
 
     const float u = sheetPx(1);
-    const ClassSkillTable &table = m_pGameData->classSkillTable();
     const std::vector<CreationPartyMember> members = creationPartyMembers();
-    const CreationPartyCoverage coverage = creationPartyCoverage(table, members);
+    const CreationPartyCoverage coverage = ruledPartyCoverage(members);
     sheetText(sheetRect(X + 300, Y + 38, 900, 34),
               upperCase(Engine::tr("Party covers {covered} of {reachable} reachable skills · {grandmaster} to "
                                    "Grandmaster",
@@ -2468,7 +2468,7 @@ void NewGameScreen::drawPartyBoard()
 
                 for (const CreationPartyMember &member : members)
                 {
-                    reaches.push_back(creationSkillReach(table, member.className, member.raceId, skill));
+                    reaches.push_back(ruledSkillReach(member.className, member.raceId, skill));
                     states.push_back(creationSkillState(member.fixedSkills, member.optionalSkills, member.chosenSkills,
                                                         reaches.back(), skill));
                     partyBest = std::max(partyBest, reaches.back().best);

@@ -83,7 +83,8 @@ D-pad steps among last frame's list; the smallest target under the pointer is th
   MM9's talk bar;
 - the character page's skill rows and switches, the inn's portraits, the implant sockets, and with an item in hand
   every cell it can go to (bag, bag overview, pouch, a chest and the inventory beside it) and the jewellery sockets;
-- the journal's tabs, Close and map zoom; the potion and scroll popups' rows.
+- the journal's tabs, Close and map zoom; everything that can be pressed on its Quests page; the potion and scroll
+  popups' rows.
 
 Adding a screen means drawing its buttons through one of those, or calling `addHudGamepadTargets` or
 `input.addGamepadTarget` where its input handler resolves them.

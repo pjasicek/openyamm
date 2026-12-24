@@ -2,6 +2,7 @@
 #include "engine/Localization.h"
 
 #include "game/gameplay/GameMechanics.h"
+#include "game/items/PotionUpkeep.h"
 #include "game/tables/ItemTable.h"
 #include "game/tables/MergedBaseTables.h"
 #include "game/party/SpellIds.h"
@@ -12,6 +13,7 @@
 #include <cctype>
 #include <cmath>
 #include <random>
+#include <sstream>
 
 namespace OpenYAMM::Game
 {
@@ -907,6 +909,25 @@ float InventoryItemUseRuntime::potionDurationSeconds(const Party &party, const P
 
     return std::max(effects.fixedDurationSeconds(), soloSeconds)
         + effects.grandmasterAlchemySecondsPerSkill() * static_cast<float>(bestGrandmasterSkill);
+}
+
+std::string InventoryItemUseRuntime::soloPotionDurationText(
+    const Party &party,
+    const PotionEffectTable &effects,
+    const InventoryItem &item)
+{
+    const PotionDefinition *pPotion = effects.find(item.objectDescriptionId);
+
+    if (!party.soloRun() || party.worldShared() || pPotion == nullptr || !PotionUpkeep::isUpkeepPotion(*pPotion)
+        || effects.soloDurationSeconds() <= effects.fixedDurationSeconds())
+    {
+        return {};
+    }
+
+    const float hours = potionDurationSeconds(party, effects, PotionUpkeep::bottlePower(effects, item)) / 3600.0f;
+    std::ostringstream text;
+    text << std::round(hours * 10.0f) / 10.0f;
+    return Engine::tr("In a solo game its effect lasts {hours} hours.", {{"hours", text.str()}});
 }
 
 bool InventoryItemUseRuntime::usedForGood(const InventoryItem &item, const ItemTable &itemTable)

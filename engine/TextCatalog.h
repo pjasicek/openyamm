@@ -6,6 +6,7 @@
 #include <string>
 #include <string_view>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 // Translations of the game's English text (docs/LOCALIZATION.md). The English text is the key: a catalogue maps it,
@@ -99,6 +100,10 @@ public:
     // The translation a world's file gives the text, for a world's text shown in another world (an MM9 item carried
     // to Jadame, where "world:mm9" is not the active context): the first file context, in name order, that has one.
     const std::string *findInWorldFiles(std::string_view english) const;
+    // Whether an entry has the context of one table record's field ("item:258.name"), and whether any entry has such a
+    // context: most languages translate no or few records apart, so a drawn name is asked for only when it can hit.
+    bool hasRecordContext(const std::string &context) const;
+    bool hasRecordContexts() const;
 
     size_t size() const;
     bool empty() const;
@@ -109,6 +114,8 @@ private:
     std::unordered_map<std::string, std::vector<std::string>> m_translations;
     // The default contexts of the files added ("world:mm7"), sorted.
     std::vector<std::string> m_fileContexts;
+    // The contexts "<kind>:<record>.<field>" among the entries.
+    std::unordered_set<std::string> m_recordContexts;
     std::optional<PluralRule> m_pluralRule;
 };
 }

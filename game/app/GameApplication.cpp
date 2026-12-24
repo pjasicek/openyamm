@@ -60,6 +60,7 @@
 #include "game/maps/MapLayoutIdentity.h"
 #include "game/outdoor/OutdoorOldGround.h"
 #include "game/maps/SceneOverlayPaths.h"
+#include "game/gameplay/QuestJournal.h"
 #include "game/tables/CharacterDollTable.h"
 #include "game/tables/ClassMultiplierTable.h"
 #include "game/tables/ClassSkillTable.h"
@@ -3932,16 +3933,15 @@ void GameApplication::registerDebugConsoleCommands()
             {
                 std::string error;
                 std::optional<CharacterFile> character;
-                std::optional<std::filesystem::path> characterPath;
+                std::filesystem::path characterPath;
 
                 if (context.args.size() == 5)
                 {
-                    characterPath = characterFilePath(context.args[4]);
-                    character = characterPath ? readCharacterFile(*characterPath, error) : std::nullopt;
+                    character = m_pCoopSession->readJoinCharacter(context.args[4], characterPath, error);
 
                     if (!character)
                     {
-                        return commandResult(false, error.empty() ? "that is no character file's name" : error);
+                        return commandResult(false, error);
                     }
                 }
 
@@ -3953,7 +3953,7 @@ void GameApplication::registerDebugConsoleCommands()
 
                 if (character)
                 {
-                    m_pCoopSession->setJoinCharacter(std::move(*character), *characterPath);
+                    m_pCoopSession->setJoinCharacter(std::move(*character), std::move(characterPath));
                 }
 
                 return commandResult(true, "asking the lobby at " + context.args[3] + " for " + context.args[2]);
@@ -3970,16 +3970,15 @@ void GameApplication::registerDebugConsoleCommands()
 
                 std::string error;
                 std::optional<CharacterFile> character;
-                std::optional<std::filesystem::path> characterPath;
+                std::filesystem::path characterPath;
 
                 if (context.args.size() == 3)
                 {
-                    characterPath = characterFilePath(context.args[2]);
-                    character = characterPath ? readCharacterFile(*characterPath, error) : std::nullopt;
+                    character = m_pCoopSession->readJoinCharacter(context.args[2], characterPath, error);
 
                     if (!character)
                     {
-                        return commandResult(false, error.empty() ? "that is no character file's name" : error);
+                        return commandResult(false, error);
                     }
                 }
 
@@ -3991,7 +3990,7 @@ void GameApplication::registerDebugConsoleCommands()
                 if (character)
                 {
                     const std::string who = character->describe();
-                    m_pCoopSession->setJoinCharacter(std::move(*character), *characterPath);
+                    m_pCoopSession->setJoinCharacter(std::move(*character), std::move(characterPath));
                     return commandResult(true, "joining " + context.args[1] + " as " + who);
                 }
 
@@ -4201,7 +4200,8 @@ void GameApplication::registerDebugConsoleCommands()
                         return commandResult(false, "a guest's character is written with coop character write");
                     }
 
-                    CharacterFile file = makeCharacterFile(pParty->snapshot(), m_gameSession.ruleset());
+                    CharacterFile file = makeCharacterFile(pParty->snapshot(), m_gameSession.ruleset(),
+                        m_gameDataLoader.contentMods());
 
                     if (!writeCharacterFile(*path, file, error))
                     {
@@ -12316,6 +12316,11 @@ bool GameApplication::handlePendingInputPromptSdlEvent(const SDL_Event &event)
         return true;
     }
 
+    if (event.type == SDL_EVENT_FINGER_UP)
+    {
+        m_pendingInputTapped = true;
+    }
+
     if (event.type != SDL_EVENT_KEY_DOWN)
     {
         return false;
@@ -12368,6 +12373,7 @@ void GameApplication::clearPendingInputPromptUi(bool clearStatusBar)
 #endif
 
     m_pendingInputTextActive = false;
+    m_pendingInputTapped = false;
     m_pendingInputText.clear();
     m_pendingInputStatusText.clear();
 
@@ -12448,6 +12454,21 @@ void GameApplication::updatePendingInputPrompt()
                     pWorldRuntime->gameMinutes()));
         }
     }
+
+#if defined(__ANDROID__) || defined(OPENYAMM_IOS)
+    // The tap did not close the question. SDL still counts the text input as active after the player hides the
+    // keyboard, so it is stopped here and EngineApplication starts it again, which shows the keyboard.
+    if (m_pendingInputTapped)
+    {
+        SDL_Window *pWindow = SDL_GetKeyboardFocus();
+
+        if (pWindow != nullptr && !SDL_ScreenKeyboardShown(pWindow))
+        {
+            SDL_StopTextInput(pWindow);
+        }
+    }
+#endif
+    m_pendingInputTapped = false;
 
     const std::string statusText = Engine::tr("Answer: {answer}_", {{"answer", m_pendingInputText}});
 
@@ -17607,6 +17628,16 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
         return fail(error, switchesRuleset);
     }
 
+    // With every package of the save loaded, an item without a definition is one that never existed (a mod's map or
+    // script names it), not one of a mod that is off.
+    if (validateRequiredContentPackageSchemas(*saveData, m_gameDataLoader.getLoadedContentPackageSchemas(), error))
+    {
+        for (const std::string &line : dropUndefinedWorldItems(*saveData, m_gameDataLoader.getItemTable()))
+        {
+            std::cerr << "Load: " << line << '\n';
+        }
+    }
+
     if (!validateRequiredContentPackages(
             *saveData,
             m_gameDataLoader.getItemTable(),
@@ -17627,6 +17658,11 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
         traceSaveDataStateDump("load_file", path, *saveData, &m_gameDataLoader.getItemTable());
     );
     pumpLoadingOverlayAnimation();
+
+    if (pPath != nullptr)
+    {
+        rememberFinishedQuests(m_gameDataLoader.getJournalQuestTable(), saveData->party);
+    }
 
     m_gameSession.restoreFromSaveData(*saveData);
 
@@ -18168,19 +18204,22 @@ void GameApplication::openCoopMenuScreen()
 
             if (pMember != nullptr)
             {
-                state.players.push_back(pMember->name + " (" + Engine::localizeKnown(pMember->className, "class") + " "
+                state.players.push_back(pMember->name + " ("
+                    + Engine::localizeKnown(displayClassName(pMember->className), "class") + " "
                     + std::to_string(pMember->level) + ") - " + Engine::tr("you"));
             }
 
             for (size_t index = 0; index < memberCount; ++index)
             {
                 const Character &member = pParty->members()[index];
-                state.ownMembers.push_back(member.name + " (" + Engine::localizeKnown(member.className, "class") + ")");
+                state.ownMembers.push_back(
+                    member.name + " (" + Engine::localizeKnown(displayClassName(member.className), "class") + ")");
             }
 
             for (const CoopSession::OtherPlayer &player : m_pCoopSession->otherPlayers())
             {
-                state.players.push_back(player.name + " (" + Engine::localizeKnown(player.className, "class") + " "
+                state.players.push_back(player.name + " ("
+                    + Engine::localizeKnown(displayClassName(player.className), "class") + " "
                     + std::to_string(player.level) + ")"
                     + (player.id == LocalPlayer ? " - " + Engine::tr("the host") : std::string())
                     + (player.away ? " - " + Engine::tr("away") : player.loadingMap
@@ -18205,55 +18244,44 @@ void GameApplication::openCoopMenuScreen()
     };
     actions.joinPassword = [this](const std::string &password) { m_pCoopSession->setJoinPassword(password); };
     actions.setAvatar = [this](size_t member) { setCoopAvatarMember(member); };
-    const auto joinCharacter = [this](const std::string &character, std::string &error)
+    // Joins through `join`, with the character file of that name when one is given: read first, so that a character
+    // that cannot go along opens no connection.
+    const auto joinAs = [this](const std::string &character, std::string &error, const std::function<bool()> &join)
     {
-        if (character.empty())
+        std::filesystem::path path;
+        std::optional<CharacterFile> file;
+
+        if (!character.empty())
         {
-            return true;
+            file = m_pCoopSession->readJoinCharacter(character, path, error);
+
+            if (!file)
+            {
+                return false;
+            }
         }
 
-        const std::optional<std::filesystem::path> path = characterFilePath(character);
-        std::optional<CharacterFile> file = path ? readCharacterFile(*path, error) : std::nullopt;
-
-        if (!file)
+        if (!join())
         {
             return false;
         }
 
-        m_pCoopSession->setJoinCharacter(std::move(*file), *path);
+        if (file)
+        {
+            m_pCoopSession->setJoinCharacter(std::move(*file), std::move(path));
+        }
+
         return true;
     };
-    actions.joinAddress = [this, joinCharacter](const std::string &address, const std::string &character,
+    actions.joinAddress = [this, joinAs](const std::string &address, const std::string &character,
         std::string &error)
     {
-        if (!m_pCoopSession->join(address, error))
-        {
-            return false;
-        }
-
-        if (!joinCharacter(character, error))
-        {
-            m_pCoopSession->leave();
-            return false;
-        }
-
-        return true;
+        return joinAs(character, error, [&]() { return m_pCoopSession->join(address, error); });
     };
-    actions.joinCode = [this, joinCharacter](const std::string &lobby, const std::string &code,
+    actions.joinCode = [this, joinAs](const std::string &lobby, const std::string &code,
         const std::string &character, std::string &error)
     {
-        if (!m_pCoopSession->joinByCode(lobby, code, error))
-        {
-            return false;
-        }
-
-        if (!joinCharacter(character, error))
-        {
-            m_pCoopSession->leave();
-            return false;
-        }
-
-        return true;
+        return joinAs(character, error, [&]() { return m_pCoopSession->joinByCode(lobby, code, error); });
     };
     actions.leave = [this]() { m_pCoopSession->leave(); };
     actions.stepOut = [this](std::string &error) { return m_pCoopSession->stepOut(std::nullopt, error); };
@@ -18270,7 +18298,8 @@ void GameApplication::openCoopMenuScreen()
             return false;
         }
 
-        CharacterFile file = makeCharacterFile(pParty->snapshot(), m_gameSession.ruleset());
+        CharacterFile file = makeCharacterFile(pParty->snapshot(), m_gameSession.ruleset(),
+            m_gameDataLoader.contentMods());
         return writeCharacterFile(*path, file, error);
     };
     actions.keepWorld = [this](const std::string &name, std::string &error)

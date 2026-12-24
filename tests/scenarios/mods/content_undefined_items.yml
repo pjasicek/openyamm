@@ -1,0 +1,51 @@
+# A mod's map and scripts that name an item no items table defines (4004) leave a game that saves and loads:
+# fixtures/content_undefined_items turns on fc_gap, a new map (a copy of the Arena's geometry) with a goblin that
+# carries 4004, another 4004 on the floor and a ruby (203) beside it. The map loads without the undefined items; an event that
+# gives one to a monster, indoors and outdoors, puts it in the save, whose load takes it off again.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_undefined_items.yml --scenario-no-color
+id: mods.content_undefined_items
+title: "Content mods: a save of a map that names items the mod does not have still loads"
+world: mm7
+mode: faithful
+tags: [mods, items, save]
+mods:
+  fixture: fixtures/content_undefined_items
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_gap 1.0.0: on, content mod"}
+  - load_map: {map: fc_gap.blv}
+  - advance_runtime: {seconds: 0.5}
+  # Only the ruby lies there, before and after a save.
+  - assert: {actor_count: {monster_id: 214, min: 1, max: 1}}
+  - play_lua: {source: "assert(ground_items(4004) == 0 and ground_items(203) == 1)"}
+  - save_game: {name: arrived}
+  - load_game: {name: arrived}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: fc_gap.blv, actor_count: {monster_id: 214, min: 1, max: 1}}
+  - play_lua: {source: "assert(ground_items(4004) == 0 and ground_items(203) == 1)"}
+
+  # An event gives the goblin the item: saved with it, loaded without it, and saved and loaded again.
+  - lua_event: {source: "evt.SetMonsterItem(0, 4004)"}
+  - advance_runtime: {seconds: 0.5}
+  - save_game: {name: given}
+  - load_game: {name: given}
+  - advance_runtime: {seconds: 0.5}
+  # Killed after the load, it leaves nothing of it.
+  - damage_actor: {actor_index: 0, amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "assert(ground_items(4004) == 0 and ground_items(203) == 1)"}
+  - save_game: {name: killed}
+  - load_game: {name: killed}
+
+  # Outdoors, with the dungeon's state in the same save.
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "evt.SetMonsterItem(0, 4004)"}
+  - advance_runtime: {seconds: 0.5}
+  - save_game: {name: outside}
+  - load_game: {name: outside}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: out09.odm}

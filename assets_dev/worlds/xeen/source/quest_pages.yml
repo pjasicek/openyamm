@@ -1,0 +1,126 @@
+# The journal page columns of the quest lines (quests.txt after Author; docs/QUEST_JOURNAL.md), by quest QBit. Every key is
+# optional. A line without an entry is listed under its text's start once the party has it, at an unknown location.
+# given_by and turn_in_to are npc ids; x and y the spot on turn_in_map.
+quest_pages:
+  111020: {title: "Vermin in Vertigo", given_by: "4003", given_in: "xeen_x1.odm", turn_in_to: "4003", turn_in_map: "xeen_x1.odm", x: -7808, y: 11648, links: "needs i12002"}
+  111022: {title: "A Message in a Bottle", given_in: "xeen_x1.odm"}
+  111040: {title: "Joe the Exterminator", given_by: "4030", given_in: "xeen_x1.odm", turn_in_to: "4003", turn_in_map: "xeen_x1.odm", x: -7808, y: 11648, links: "after 111020; needs i12002"}
+  111060: {title: "The Mad Dwarf Clan", given_by: "4003", given_in: "xeen_x1.odm", turn_in_to: "4003", turn_in_map: "xeen_x1.odm", x: -7808, y: 11648, links: "after 111040; needs q110030"}
+  111080: {title: "The Alacorn of Falista", given_by: "4044", given_in: "xeen_x1.odm", turn_in_to: "4044", turn_in_map: "xeen_x1.odm", x: 7552, y: -4032, links: "after 111020; needs i12033 q110046"}
+  111100: {title: "The Sixth Mirror", given_by: "4401", given_in: "xeen_x4.odm", links: "after 111080"}
+  111120: {title: "Find Crodo", given_by: "4402", given_in: "xeen_x4.odm", links: "after 111100"}
+  110100: {title: "The Land Below the Land", given_by: "4402", given_in: "xeen_x4.odm", links: "after 111120"}
+  111160: {title: "The Deed to Newcastle", given_by: "4201", given_in: "xeen_x3.odm", turn_in_to: "4403", turn_in_map: "xeen_x4.odm", x: -1024, y: 7139, links: "after 111100; needs q111180 i12192*5"}
+  111180: {title: "The Walls of Newcastle", given_by: "4403", given_in: "xeen_x4.odm", turn_in_to: "4403", turn_in_map: "xeen_x4.odm", x: -1024, y: 7139, links: "after 111160; needs q111180 i12192*5"}
+  111181: {title: "The Walls of Newcastle", given_by: "4403", given_in: "xeen_x4.odm", turn_in_to: "4201", turn_in_map: "xeen_x3.odm", x: 11930, y: 11140, links: "needs q111181"}
+  111182: {title: "The Walls of Newcastle", given_by: "4201", given_in: "xeen_x4.odm"}
+  111200: {title: "King's Megacredits", given_by: "4403", given_in: "xeen_x4.odm", turn_in_to: "4403", turn_in_map: "xeen_x4.odm", x: -1024, y: 7139, links: "after 111180; needs i12307 i12192*5"}
+  111220: {title: "The Keep of Newcastle", given_by: "4403", given_in: "xeen_x4.odm", turn_in_to: "4403", turn_in_map: "xeen_x4.odm", x: -1024, y: 7139, links: "after 111180; needs q111220 i12192*5 q111181"}
+  111221: {title: "The Keep of Newcastle", given_by: "4403", given_in: "xeen_x4.odm", turn_in_to: "4201", turn_in_map: "xeen_x3.odm", x: 11930, y: 11140, links: "needs q111221 q111181"}
+  111222: {title: "The Keep of Newcastle", given_by: "4201", given_in: "xeen_x4.odm"}
+  111241: {title: "The Enchanted Key", given_by: "4402", given_in: "xeen_x4.odm", links: "after 111120"}
+  111240: {title: "The Enchanted Key", given_in: "xeen_x4.odm"}
+  111260: {title: "The Skeleton Key", given_in: "xeen_x3.odm", links: "after 111241"}
+  111280: {title: "Into Castleview", given_in: "xeen_d1.odm", links: "after 110100"}
+  111300: {title: "The Glowing Orb", given_by: "4904", given_in: "xeen_d1.odm", turn_in_to: "4921", turn_in_map: "xeen_d1.odm", x: -2944, y: 7232, links: "after 111280; needs i12331"}
+  111301: {title: "The Glowing Orb", given_by: "4921", given_in: "xeen_d1.odm", turn_in_to: "4954", turn_in_map: "xeen_d1.odm", x: 3261, y: 9267, links: "needs i12331"}
+  111320: {title: "Nadia's Necklace", given_by: "4922", given_in: "xeen_d1.odm", turn_in_to: "4922", turn_in_map: "xeen_d1.odm", x: -4992, y: 4512, links: "after 111300; needs i12332"}
+  111342: {title: "The Castle Out of Phase", given_by: "4954", given_in: "xeen_d1.odm", turn_in_to: "4954", turn_in_map: "xeen_d1.odm", x: 3261, y: 9267, links: "after 111320; needs i12334*5"}
+  111360: {title: "The Energy Disks", given_by: "4954", given_in: "xeen_d1.odm", turn_in_to: "4954", turn_in_map: "xeen_d1.odm", x: 3261, y: 9267, links: "after 111342; needs q111382 i12334*5"}
+  111381: {title: "Castle Kalindra Returns", given_by: "4954", given_in: "xeen_d1.odm", turn_in_to: "4954", turn_in_map: "xeen_d1.odm", x: 3261, y: 9267, links: "after 111342; needs q111381 i12334*5 q111342"}
+  111382: {title: "Castle Kalindra Returns", given_by: "4954", given_in: "xeen_d1.odm", turn_in_to: "4954", turn_in_map: "xeen_d1.odm", x: 3261, y: 9267, links: "needs i12334*5"}
+  111400: {title: "The Songbird of Serenity", given_by: "5005", given_in: "xeen_d1.odm", turn_in_to: "5004", turn_in_map: "xeen_d1.odm", x: -10457, y: -3072, links: "after 111381; needs i12526"}
+  110501: {title: "The Sword under Newcastle", given_in: "xeen_x2.odm", turn_in_to: "4403", turn_in_map: "xeen_x4.odm", x: -1024, y: 7139, links: "after 111260; needs i12307 i12192*5"}
+  111440: {title: "The Excavation Permit", given_by: "4402", given_in: "xeen_x4.odm", turn_in_to: "4403", turn_in_map: "xeen_x4.odm", x: -1024, y: 7139, links: "needs i12307 i12192*5"}
+  111442: {title: "The Excavation Permit", given_by: "4403", given_in: "xeen_x4.odm", turn_in_to: "4402; 4403", turn_in_map: "xeen_x4.odm", x: -1024, y: 7139, links: "after 110501; waits; done q111441"}
+  111460: {title: "The Xeen Slayer Sword", given_by: "4403", given_in: "xeen_x4.odm", links: "after 111442"}
+  111462: {title: "The Xeen Slayer Sword", given_in: "xeen_x4.odm"}
+  111481: {title: "The Captive Queen", given_by: "5004", given_in: "xeen_d1.odm", turn_in_to: "5004", turn_in_map: "xeen_d1.odm", x: -10457, y: -3072, links: "after 111400"}
+  111500: {title: "Ambrose's Griffin", given_by: "5004", given_in: "xeen_d1.odm", turn_in_to: "5512", turn_in_map: "xeen_d6.odm", x: -1536, y: -15872, z: 2464, links: "after 111481; needs q111500"}
+  111501: {title: "Ambrose's Griffin", given_by: "5512", given_in: "xeen_d1.odm", turn_in_to: "5218", turn_in_map: "xeen_d3.odm", x: -14208, y: 19264}
+  111502: {title: "Ambrose's Griffin", given_by: "5218", given_in: "xeen_d1.odm", turn_in_to: "5512", turn_in_map: "xeen_d6.odm", x: -1536, y: -15872, z: 2464, links: "needs i12347"}
+  111503: {title: "Ambrose's Griffin", given_by: "5512", given_in: "xeen_d1.odm"}
+  111521: {title: "Castle Kalindra Returns", given_by: "4954", given_in: "xeen_d1.odm", turn_in_to: "4954", turn_in_map: "xeen_d1.odm", x: 3261, y: 9267, links: "needs q111521 i12334*5 q111382"}
+  111522: {title: "Castle Kalindra Returns", given_by: "4954", given_in: "xeen_d1.odm", turn_in_to: "5001", turn_in_map: "xeen_d4.odm", x: 6477, y: 5619, links: "needs i12374"}
+  111542: {title: "The Queen's Crown", given_by: "5001", given_in: "xeen_d4.odm"}
+  111543: {title: "The Queen's Crown", given_by: "5001", given_in: "xeen_d4.odm", turn_in_to: "5001", turn_in_map: "xeen_d4.odm", x: 6477, y: 5619, links: "after 111500; needs i12374"}
+  111560: {title: "The Great Pyramid", given_in: "xeen_d5.odm", turn_in_to: "5453", turn_in_map: "xeen_d5.odm", x: 0, y: -7552, links: "after 111543; needs i12331"}
+  111563: {title: "The Great Pyramid", given_by: "5453", given_in: "xeen_d5.odm"}
+  111580: {title: "The Second Meteor", given_by: "5453", given_in: "xeen_d5.odm", links: "after 111560"}
+  111582: {title: "The Second Meteor", given_in: "xeen_d5.odm", turn_in_to: "5453", turn_in_map: "xeen_d5.odm", x: 0, y: -7552, links: "needs q111582"}
+  111600: {title: "The Chosen Ones", given_by: "5453", given_in: "xeen_d5.odm", links: "after 111580"}
+  111620: {title: "The Soul Box", given_in: "xeen_d1.odm", links: "after 111600"}
+  111621: {title: "The Soul Box", given_in: "xeen_d1.odm", turn_in_to: "5513", turn_in_map: "xeen_d6.odm", x: 4788, y: -2230, links: "needs i12363"}
+  111640: {title: "To Castle Alamar", given_by: "5513", given_in: "xeen_d6.odm", links: "after 111620"}
+  111662: {title: "The Cube of Power", given_in: "xeen_d6.odm", turn_in_to: "5453", turn_in_map: "xeen_d5.odm", x: 0, y: -7552, links: "after 111640; needs q111662 q111707 !q111840"}
+  111680: {title: "The Cupie Doll", given_in: "xeen_x2.odm", links: "after 110501"}
+  111685: {title: "The Cupie Doll", given_in: "xeen_x2.odm"}
+  111700: {title: "Castle Xeen", given_in: "xeen_x2.odm", links: "after 111460"}
+  111707: {title: "Castle Xeen", given_in: "xeen_x2.odm", turn_in_to: "4401", turn_in_map: "xeen_x4.odm", x: -1024, y: 7139, links: "needs q111707"}
+  111720: {title: "The Destiny of Xeen", given_by: "5453", given_in: "xeen_d5.odm", links: "after 111662"}
+  111740: {title: "The Air Reflector", given_in: "xeen_x6.odm", links: "after 111720; with 111741 111742 111743"}
+  111741: {title: "The Fire Reflector", given_in: "xeen_x7.odm", links: "after 111720; with 111740 111742 111743"}
+  111742: {title: "The Earth Reflector", given_in: "xeen_x5.odm", links: "after 111720; with 111740 111741 111743"}
+  111743: {title: "The Water Reflector", given_in: "xeen_x1.odm", links: "after 111720; with 111740 111741 111742"}
+  111760: {title: "The Fire Sleeper", links: "after 111720; with 111761 111762 111763"}
+  111761: {title: "The Air Sleeper", links: "after 111720; with 111760 111762 111763"}
+  111762: {title: "The Earth Sleeper", links: "after 111720; with 111760 111761 111763"}
+  111763: {title: "The Water Sleeper", links: "after 111720; with 111760 111761 111762"}
+  111781: {title: "The Southern Sphinx", given_in: "xeen_d6.odm", turn_in_to: "5704", turn_in_map: "xeen_x6.odm", x: -12552, y: -10240, links: "after 111662; needs i12315"}
+  111801: {title: "The Chime of Opening", given_by: "5704", given_in: "xeen_x6.odm", links: "after 111781"}
+  111820: {title: "The Clouds of the Ancients", given_in: "xeen_x5.odm", links: "after 111781"}
+  112020: {title: "The Seasons Relay", given_by: "4601", given_in: "xeen_x6.odm", turn_in_to: "4048", turn_in_map: "xeen_x1.odm", x: -18842, y: 1638, z: 640, links: "needs i12512"}
+  112040: {title: "Barok's Pendant", given_by: "4151", given_in: "xeen_x2.odm", turn_in_to: "4151", turn_in_map: "xeen_x2.odm", x: -10144, y: 13392, links: "needs i12152"}
+  112060: {title: "Princess Roxanne's Tiara", given_by: "4404", given_in: "xeen_x4.odm", turn_in_to: "4404", turn_in_map: "xeen_x4.odm", x: -1024, y: 7139, links: "needs i12150"}
+  112080: {title: "The Ninja Pagoda", given_by: "4521", given_in: "xeen_x5.odm", turn_in_to: "4521", turn_in_map: "xeen_x5.odm", x: 1280, y: 16960, links: "needs q112081"}
+  112100: {title: "The Snakes of Asp", given_by: "4301; 4302", given_in: "xeen_x4.odm"}
+  112120: {title: "The Ghosts of Winterkill", given_by: "4502", given_in: "xeen_x5.odm", turn_in_to: "4502", turn_in_map: "xeen_x5.odm", x: -14029, y: 10752, z: 1008, links: "needs q112124 q112125"}
+  112140: {title: "The Count of Nightshadow", given_in: "xeen_x3.odm"}
+  112160: {title: "The Scroll of Insight", given_by: "4608", given_in: "xeen_x6.odm", turn_in_to: "4608", turn_in_map: "xeen_x6.odm", x: -9523, y: 9728, z: 1472, links: "needs i12316"}
+  112163: {title: "The Scroll of Insight", given_by: "4608", given_in: "xeen_x6.odm"}
+  112180: {title: "The Sphinx's Name", given_in: "xeen_x6.odm", links: "after 112160"}
+  112200: {title: "The Scarab of Imaging", given_by: "4303", given_in: "xeen_x4.odm", turn_in_to: "4303", turn_in_map: "xeen_x4.odm", x: -12160, y: 5454, links: "needs i12312"}
+  112220: {title: "The Crystals of Piezoelectricity", given_by: "4304", given_in: "xeen_x4.odm", turn_in_to: "4304", turn_in_map: "xeen_x4.odm", x: 18304, y: 1344, links: "needs i12313"}
+  110101: {title: "Mirabeth's Elixir", given_by: "4202", given_in: "xeen_x3.odm", turn_in_to: "4202", turn_in_map: "xeen_x3.odm", x: 11059, y: -8704, z: 864, links: "needs i12191"}
+  112260: {title: "The Lake Beasts", given_by: "4152", given_in: "xeen_x2.odm", turn_in_to: "4152", turn_in_map: "xeen_x2.odm", x: -7552, y: 448, links: "needs q110201"}
+  112280: {title: "Lava for the Water Clock", given_by: "4526", given_in: "xeen_x5.odm", turn_in_to: "4526", turn_in_map: "xeen_x5.odm", x: 15194, y: 7264, links: "needs i12314"}
+  112300: {title: "The Trolls and the Trees", given_by: "4528", given_in: "xeen_x5.odm", turn_in_to: "4528", turn_in_map: "xeen_x5.odm", x: 4915, y: -2867, z: 870, links: "needs q112301"}
+  112320: {title: "The Cyclops Outpost", given_by: "4524", given_in: "xeen_x5.odm", turn_in_to: "4524", turn_in_map: "xeen_x5.odm", x: -10496, y: -8244, links: "needs q112321"}
+  112340: {title: "The Wand of Faery Magic", given_by: "4154", given_in: "xeen_x2.odm", turn_in_to: "4154", turn_in_map: "xeen_x2.odm", x: -3840, y: -9114, z: 1024, links: "needs i12310"}
+  112360: {title: "The Holy Book of Elvenkind", given_by: "4153", given_in: "xeen_x2.odm", turn_in_to: "4153", turn_in_map: "xeen_x2.odm", x: 7488, y: -5888, links: "needs i12524"}
+  112381: {title: "Ligono's Skull", given_by: "4155", given_in: "xeen_x2.odm", turn_in_to: "4155", turn_in_map: "xeen_x2.odm", x: -18944, y: -19456, z: 1024, links: "needs i12311"}
+  112400: {title: "The Bone Whistle", given_by: "4047", given_in: "xeen_x1.odm", turn_in_to: "4047", turn_in_map: "xeen_x1.odm", x: -845, y: 589, z: 576, links: "needs i12308"}
+  112420: {title: "Phirna Roots", given_by: "4042", given_in: "xeen_x1.odm", turn_in_to: "4042", turn_in_map: "xeen_x1.odm", x: 5376, y: -4556, links: "needs i12309"}
+  112440: {title: "Rescue Celia", given_by: "4046", given_in: "xeen_x1.odm", turn_in_to: "4046", turn_in_map: "xeen_x1.odm", x: -11674, y: -6963, z: 640, links: "needs q112441 !q112443"}
+  112460: {title: "The Ogre Boulders", given_by: "4113", given_in: "xeen_x2.odm", turn_in_to: "4113", turn_in_map: "xeen_x2.odm", x: 6960, y: 4240, links: "needs q110340"}
+  112480: {title: "Joe's Treasure Maps", given_by: "4956", given_in: "xeen_d1.odm", turn_in_to: "4919", turn_in_map: "xeen_d1.odm", x: -4480, y: 7072, links: "needs i12355"}
+  112508: {title: "The Dragon Tax", given_by: "5702", given_in: "xeen_x7.odm", turn_in_to: "5702", turn_in_map: "xeen_x7.odm", x: -3840, y: 17728}
+  113020: {title: "The Gremlin Court", given_by: "4916", given_in: "xeen_d1.odm", turn_in_to: "4916", turn_in_map: "xeen_d1.odm", x: 1840, y: 5888, links: "needs q113021"}
+  113040: {title: "Jasper in Jail", given_by: "4919", given_in: "xeen_d1.odm", turn_in_to: "4919", turn_in_map: "xeen_d1.odm", x: -4480, y: 7072, links: "needs q113041"}
+  113060: {title: "The Drawkcab Way", given_by: "4923", given_in: "xeen_d1.odm", turn_in_to: "4950", turn_in_map: "xeen_d1.odm", x: -3328, y: -16192, links: "needs q113065 q111400"}
+  113080: {title: "Public Storage", given_by: "4920", given_in: "xeen_d1.odm", turn_in_to: "4920", turn_in_map: "xeen_d1.odm", x: 128, y: 1216, links: "needs q113081 q113082"}
+  113100: {title: "Rooka the Queen Rat", given_by: "4957", given_in: "xeen_d1.odm", turn_in_to: "4957", turn_in_map: "xeen_d1.odm", x: 1792, y: 3328, links: "needs q113101"}
+  113120: {title: "The Heretics of Mok", given_by: "4905", given_in: "xeen_d1.odm", turn_in_to: "4905", turn_in_map: "xeen_d1.odm", x: 3392, y: 2048, links: "needs q113125 q113123"}
+  113140: {title: "The Gemsmiths", given_by: "4945; 4946; 4947; 4948", given_in: "xeen_d1.odm"}
+  113160: {title: "Vespar's Staff", given_by: "4949", given_in: "xeen_d1.odm", turn_in_to: "4949", turn_in_map: "xeen_d1.odm", x: 14128, y: 14664, links: "needs i12345"}
+  113180: {title: "Nibbler's Melons", given_by: "5106", given_in: "xeen_d2.odm", turn_in_to: "5106", turn_in_map: "xeen_d2.odm", x: -9685, y: -5888, links: "needs i12343*3"}
+  113200: {title: "Princess Sheewana", given_by: "5101", given_in: "xeen_d2.odm", turn_in_to: "5101", turn_in_map: "xeen_d2.odm", x: -19489, y: -10606, links: "needs q113206 q113201 !q113203"}
+  113220: {title: "Graalg's Ogres", given_by: "4914; 5108", given_in: "xeen_d1.odm", turn_in_to: "4914", turn_in_map: "xeen_d1.odm", x: 4144, y: 5904}
+  113240: {title: "Yog's Barbarians", given_by: "4953", given_in: "xeen_d1.odm", turn_in_to: "4953", turn_in_map: "xeen_d1.odm", x: 12902, y: 20480, z: 1536, links: "needs !q113241 !q113242"}
+  113260: {title: "Hobstadt's Trolls", given_in: "xeen_d2.odm"}
+  113280: {title: "The Wizard Quarter", given_by: "5217", given_in: "xeen_d3.odm", turn_in_to: "5217", turn_in_map: "xeen_d3.odm", x: -12800, y: 21056, links: "needs q113283 q113284"}
+  113300: {title: "Caleb's Magnifying Glass", given_by: "5245", given_in: "xeen_d3.odm", turn_in_to: "5245", turn_in_map: "xeen_d3.odm", x: -1664, y: 9136, links: "needs i12352"}
+  113321: {title: "Gurodel's Hall", given_by: "5452", given_in: "xeen_d5.odm"}
+  113340: {title: "The Chalice of Protection", given_by: "5401", given_in: "xeen_d5.odm", turn_in_to: "5401", turn_in_map: "xeen_d5.odm", x: -1656, y: 9088, links: "needs i12525 !q113344"}
+  113360: {title: "The Jewel of Ages", given_by: "5246", given_in: "xeen_d3.odm", turn_in_to: "5246", turn_in_map: "xeen_d3.odm", x: 8768, y: -5504, links: "after 113380; needs i12527"}
+  113380: {title: "The Southern Tower", given_by: "5246", given_in: "xeen_d3.odm", turn_in_to: "5246", turn_in_map: "xeen_d3.odm", x: 8768, y: -5504, links: "needs q113381"}
+  113400: {title: "Luna's Statuettes", given_by: "4952", given_in: "xeen_d1.odm", turn_in_to: "4952", turn_in_map: "xeen_d1.odm", x: -17408, y: 1024, z: 1088, links: "needs q113404 q113405 q113406"}
+  113420: {title: "Ector's Ring", given_by: "5320", given_in: "xeen_d4.odm", turn_in_to: "5320", turn_in_map: "xeen_d4.odm", x: -15155, y: -4403, z: 1440, links: "needs i12522"}
+  113440: {title: "The Coven of Lakeside", given_by: "5318", given_in: "xeen_d4.odm", turn_in_to: "5318", turn_in_map: "xeen_d4.odm", x: 3379, y: -13363, z: 1128, links: "needs q113447 q113443 q113444 q113445 q113446"}
+  113460: {title: "Sandro's Heart", given_in: "xeen_d6.odm", links: "after 113440"}
+  113462: {title: "Sandro's Heart", given_in: "xeen_d6.odm"}
+  114020: {title: "Alister's Dragon Egg", given_by: "5705", given_in: "xeen_x7.odm", turn_in_to: "5705", turn_in_map: "xeen_x7.odm", x: -17920, y: 16541, links: "needs i12375"}
+  114040: {title: "The Dungeon of Death", given_in: "xeen_x7.odm", links: "after 113460"}
+  114520: {title: "The Liches of Castle Kalindra", given_by: "5004", given_in: "xeen_d1.odm", turn_in_to: "5004", turn_in_map: "xeen_d1.odm", x: -10457, y: -3072, links: "needs q114521"}
+  114541: {title: "Shinobu's Promise", given_by: "4530", given_in: "xeen_x5.odm", turn_in_to: "4530", turn_in_map: "xeen_x5.odm", x: 193, y: 9472}
+  115000: {title: "Oslo's Son", given_by: "4039", given_in: "xeen_x1.odm", turn_in_to: "4039", turn_in_map: "xeen_x1.odm", x: -14902, y: 2268, links: "needs q110052"}

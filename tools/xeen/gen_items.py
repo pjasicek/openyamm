@@ -10,7 +10,8 @@ The armour ladder (`armour`, DECISIONS U-20, 2026-12-01) and the second delivery
 12800-12899, U-21, D-246, D-247) are the exceptions to "no new equipment": contributed items with art of their own
 (tools/xeen/armour_art.py installs icons_x2/xeen_item_<id>*.png and source/item_dolls.yml), each normal row World:xeen
 with its own random_items weights; every other new item still wears an engine item's look.
-random_items.txt holds the spellbooks' weights (MM8's) and the armour ladder's.
+random_items.txt holds the spellbooks' weights (MM8's) and the contributed equipment's, raised by `loot_share`
+(raise_loot_share, U-25).
 Spellbooks: every world has its own book of each spell (docs/LOOT_POOL.md; a book is World:-flagged, and a guild sells
 and random loot drops only its own world's, ItemTable::spellbookItemIdForSpell). Xeen had none, so every Xeen guild's
 shelf was empty (feedback F7, 2026-11-21). Xeen copies MM8's original and Arcane books under id_base + spell id:
@@ -321,6 +322,47 @@ def add_armour(items, armour, section='armour', id_range=ARMOUR_ID_RANGE, slots=
         items.random.add([str(item_id), spec['icon']] + [str(w) for w in weights] + [spec['name']], origin=key)
 
 
+def raise_loot_share(items, spec):
+    """Xeen's own equipment drops more often in Xeen (DECISIONS U-25). The rows' `weights` are those of an MM6-MM8
+    item of the same family; per equip slot and treasure level they are multiplied so that Xeen's items hold `target`
+    of the slot's weight in Xeen's pool (its own items and the merged base's), but by `max_factor` at most, as a level
+    with one or two of them would otherwise drop little else. Weights are never lowered, and a 0 stays 0."""
+    where = f'{SOURCE} loot_share'
+    if not isinstance(spec, dict) or set(spec) != {'target', 'max_factor'}:
+        raise BuildError(f'{where}: target and max_factor')
+    target, max_factor = spec['target'], spec['max_factor']
+    if not 0 < target < 1 or max_factor < 1:
+        raise BuildError(f'{where}: target is between 0 and 1, max_factor 1 or more')
+
+    engine_weights = {}
+    for row in xeenlib.engine_table('random_items.txt'):
+        item = items.engine.get(xeenlib.parse_int(xeenlib.cell(row, 0)))
+        if item is None or xeenlib.cell(item, 8) in BORROWED_RARITIES:
+            continue
+        flags = xeenlib.cell(item, 20).split('|')
+        worlds = [flag for flag in flags if flag.startswith('World:')]
+        if 'NoRandom' in flags or (worlds and f'World:{xeenlib.WORLD_ID}' not in worlds):
+            continue
+        totals = engine_weights.setdefault(xeenlib.cell(item, 4), [0] * 6)
+        for level in range(6):
+            totals[level] += xeenlib.parse_int(xeenlib.cell(row, 2 + level)) or 0
+
+    own_ranges = (ARMOUR_ID_RANGE, ACCESSORY_ID_RANGE, WEAPON_ID_RANGE)
+    slots = {int(row[0]): row[4] for row in items.items.rows if any(int(row[0]) in ids for ids in own_ranges)}
+    rows_by_slot = {}
+    for row in items.random.rows:
+        if int(row[0]) in slots:
+            rows_by_slot.setdefault(slots[int(row[0])], []).append(row)
+    for slot, rows in rows_by_slot.items():
+        for level in range(6):
+            own = sum(int(row[2 + level]) for row in rows)
+            wanted = engine_weights.get(slot, [0] * 6)[level] * target / (1 - target)
+            factor = min(max_factor, wanted / own) if own else 1
+            if factor > 1:
+                for row in rows:
+                    row[2 + level] = str(round(int(row[2 + level]) * factor))
+
+
 def build(ctx):
     source = ctx.load_source(SOURCE)
     items = Items(ctx)
@@ -399,6 +441,7 @@ def build(ctx):
     add_armour(items, source.get('armour') or {})
     add_armour(items, source.get('accessories') or {}, 'accessories', ACCESSORY_ID_RANGE, ACCESSORY_SLOTS)
     add_armour(items, source.get('weapons') or {}, 'weapons', WEAPON_ID_RANGE, WEAPON_SLOTS)
+    raise_loot_share(items, source.get('loot_share'))
 
     if any(source.get(field) for field in ('bases', 'ladders', 'material_names', 'prices')):
         raise BuildError(f'{SOURCE}: the world adds no equipment bases beyond `armour` and `accessories` '

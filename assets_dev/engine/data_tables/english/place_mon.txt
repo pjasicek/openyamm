@@ -1,11 +1,11 @@
-#	Name
+#	Name	Hit points	Level	Armor class	Damage	Missile
 1	Blackwell Cooper
 2	Jeric Whistlebone
 3	Dragon Hunter Pet
 4	Admiral Nelson
 5	Captain Zyrain
 6	Admiral Clausewitz
-7	Unicorn King
+7	Unicorn King	800
 8	Lizardman Lookout
 9	Lizardman Lookout
 10	Guard
@@ -106,7 +106,7 @@
 105	Tracy Iwata
 106	Walter Johnson
 107	Yaardrake
-108	Old Loeb
+108	Old Loeb	2000
 109	Ilsingore
 110	guard
 111	Cleric of Baa
@@ -121,7 +121,7 @@
 120	Tolberti
 121	Grognard
 122	Hairbaugh
-123	Q
+123	Q	16000	100	60	10D5+2	Air
 124	Queen Spider
 125	Fallen Defender
 126	Snergle
@@ -132,8 +132,8 @@
 131	Agar
 132	Slicker Silvertongue
 133	Q
-134	Lich King
-135	Lurch
+134	Lich King	600
+135	Lurch	2000
 136	Sentinel of Varn
 137	Longfang Witherhide
 138	Devil of Baa

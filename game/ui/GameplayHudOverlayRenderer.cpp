@@ -622,7 +622,7 @@ void GameplayHudOverlayRenderer::renderInventoryNestedOverlay(
 
                 const bool picked = sellTrashPicking
                     && std::find(overlay.sellTrashItems.begin(), overlay.sellTrashItems.end(),
-                           BagItemRef{activeMemberIndex, bag, item.gridX, item.gridY})
+                           InventoryBags::itemRef(activeMemberIndex, bag, item))
                         != overlay.sellTrashItems.end();
                 const float cellsX = std::round(gridMetrics.x + float(item.gridX) * gridMetrics.cellWidth);
                 const float cellsY = std::round(gridMetrics.y + float(item.gridY) * gridMetrics.cellHeight);

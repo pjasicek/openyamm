@@ -22,12 +22,14 @@
 #include <functional>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
 
 namespace OpenYAMM::Game
 {
+struct QuestJournal;
 struct RulesetProgressSummary;
 struct TrainerEntry;
 
@@ -495,16 +497,75 @@ public:
         std::vector<SaveSlotSummary> slots;
     };
 
+    // The journal's Quests page (GameplayJournalQuests.h): what it shows and where it is scrolled.
+    struct JournalQuestPageState
+    {
+        enum class Selection : uint8_t
+        {
+            None,
+            Quest,
+            // A place of the log, and the unmet quests of a place shown as one line.
+            Place,
+            Unmet,
+        };
+
+        enum class Drag : uint8_t
+        {
+            None,
+            ListBar,
+            EntryBar,
+            Map,
+        };
+
+        // Every quest with its state, rebuilt when the party's quests change (modelStamp).
+        std::shared_ptr<const QuestJournal> pModel;
+        uint64_t modelStamp = 0;
+        bool log = false;
+        // The log's filter: 0 all, else 1 + a QuestState (done takes the closed ones along).
+        uint8_t filter = 0;
+        Selection selection = Selection::None;
+        uint32_t selectedQuest = 0;
+        // Map file names; "" is the place of the quests without one.
+        std::string selectedPlace;
+        std::set<std::string> openPlaces;
+        // The land the open places are of: another one opens at the party's place.
+        std::string openPlacesLand;
+        // While a filter is on every place stands open but these.
+        std::set<std::string> foldedPlaces;
+        std::string search;
+        bool searchActive = false;
+        // The first item shown of the left page, and the right page's scroll in page units.
+        size_t listFirst = 0;
+        float entryScroll = 0.0f;
+        // Bring the selected item into view when the list is next laid out.
+        bool revealSelection = false;
+        bool speechOpen = false;
+        // Which of the quest's people the map shows: the giver instead of who takes it.
+        bool showGiver = false;
+        bool noteEditing = false;
+        std::string noteText;
+        // The unfolded map (a map file name, empty while folded), its zoom and its picture's offset in page units.
+        std::string openMap;
+        float mapZoom = 1.0f;
+        float mapX = 0.0f;
+        float mapY = 0.0f;
+        Drag drag = Drag::None;
+        float dragPointerX = 0.0f;
+        float dragPointerY = 0.0f;
+        float dragMapX = 0.0f;
+        float dragMapY = 0.0f;
+    };
+
     struct JournalScreenState
     {
         bool active = false;
         JournalView view = JournalView::Map;
         JournalNotesCategory notesCategory = JournalNotesCategory::Potion;
-        size_t questPage = 0;
         size_t storyPage = 0;
         size_t notesPage = 0;
         // 0 opens on the current continent (Shared for recipes); 4 is Shared.
         uint32_t questContinent = 0;
+        JournalQuestPageState quests;
         uint32_t notesContinent = 0;
         // Case-insensitive filter over the notes of the selected category; typing goes to it while active.
         std::string notesSearch;

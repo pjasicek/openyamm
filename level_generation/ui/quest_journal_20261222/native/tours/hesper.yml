@@ -1,0 +1,18 @@
+# --world hesper --map hh_kreegfall.odm --seconds 45
+output_dir: ../images
+exit: true
+steps:
+- wait: 2
+- console: qbit set 120000 120001 120002
+- wait: 0.35
+- action: quest_book
+- wait: 0.35
+- wait: 0.6
+- pointer_move: [744, 26]
+- capture: hesper-01-todo
+- wait: 0.35
+- click: [611, 122]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: hesper-02-log
+- wait: 0.35

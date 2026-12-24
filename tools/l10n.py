@@ -70,9 +70,9 @@ TABLE_TEXT_COLUMNS = {
     "npc_topic.txt": (1, [1]),
     "npc_topic_text.txt": (1, [1]),
     "roster.txt": (2, [1, 123]),   # name; Blurb (the Adventurer's Inn biography, issue #84)
-    "special_item_enchants.txt": (3, [1, 16]),
+    "special_item_enchants.txt": (3, [0, 1]),   # column 16 is the authors' notes
     "spells.txt": (2, [2, 4, 5, 6, 7, 8, 9]),
-    "standard_item_enchants.txt": (3, [1]),
+    "standard_item_enchants.txt": (3, [0, 1]),
     "town_portal_switch.txt": (2, [13]),
     "transport_locations.txt": (1, [15]),   # Name: a route's place, else its map's name (a world's rows)
     "english/Global.txt": (1, [1]),
@@ -86,7 +86,7 @@ TABLE_TEXT_COLUMNS = {
     "english/place_mon.txt": (1, [1]),
     "english/potion.txt": (1, [1, 2, 3]),
     "english/potnotes.txt": (1, [1, 2, 3]),
-    "english/quests.txt": (1, [1]),
+    "english/quests.txt": (1, [1, 7]),   # the text; the journal page's title
     "english/scroll.txt": (1, [1, 3]),
     "english/skill_des.txt": (1, [1, 2, 3, 4, 5]),
     "english/spells.txt": (2, [2, 4, 5, 6, 7, 8, 9]),
@@ -101,13 +101,30 @@ PATCH_TEXT_COLUMNS = {
     "class": {"Class name", "Class description"},
     "npc_topic": {"Topic"},
     "npc_topic_text": {"Text"},
-    "special_item_enchants": {"Name Add", "Description fo special Bonuses and values"},
+    "special_item_enchants": {"Name Add", "Bonus Stat"},
     "map_stats": {"Name"},
     "monster_data": {"Name"},
     "house_data": {"Name", "Proprieter Name", "Title", "Text"},
-    "quests": {"Quest Note Text"},
+    "quests": {"Quest Note Text", "Title"},
     "place_mon": {"Name"},
     "character_data": {"Name", "Description"},
+}
+# Cells of the enchantment table nobody sees: the notes below its rows, and the bonus texts MAW replaces with numbers of
+# its own (mawSpecialText, MawItemRules::specialText).
+UNSHOWN_ENCHANT_TEXTS = {
+    "Treasure Level", "A= 3 to 4", "B= 3 to 5", "C= 4 to 5", "D= 5 to 6", "Spell damage+int/pers",
+    "Spells Drain Hit points from target and Increased Spell speed.",
+    "+10 Spell points and Regenerate Spell points over time.",
+    "+30 Fire Resistance and Regenerate Hit points over time.", "Explosive Impact!",
+    "Reduces Physical damage taken by 15%", "Leech 10% of magical damage, increases cast speed (does not stack)",
+    "Increases effect of all Arcane spells.", "Increases effect of all Summoning spells.",
+}
+# Records whose English another text shares with another meaning ("Twilight" is a cloak, "Dawn" a time of day and a
+# woman's name; these two are MAW's black potions): (patched table, key, column) to the context localizeRecord asks
+# first.
+OWN_RECORD_CONTEXTS = {
+    ("items", "258", "Name"): "item:258.name",
+    ("items", "260", "Name"): "item:260.name",
 }
 # Lua calls whose string arguments are shown. A literal joined with .. is a fragment: `check` lists those. The
 # question calls and NPCText (a topic's text, else the literal after its id) are also called without `evt.`.
@@ -177,8 +194,15 @@ def text_tokens(text):
     return sorted(placeholders), printf, sorted(story), sorted(colors)
 
 
+# The pronouns of the party's leader in MM8's history: a language may need none of them, or one more than once.
+LEADER_PRONOUNS = {"%32", "%33", "%34"}
+
+
 def mismatch(english, translation):
     want, have = text_tokens(english), text_tokens(translation)
+    optional = LEADER_PRONOUNS.intersection(want[2])
+    want, have = (tuple([code for code in codes if code not in optional] for codes in tokens)
+                  for tokens in (want, have))
     names = ("placeholders", "printf values", "story codes", "colour codes")
     problems = [f"{name} {' '.join(w) or 'none'} became {' '.join(h) or 'none'}"
                 for name, w, h in zip(names, want, have) if w != h]
@@ -745,7 +769,8 @@ def extract_table(template, path, skip, columns, domain="engine"):
         for column in columns:
             if column < len(row):
                 value = row[column].strip("\r")
-                if is_text(value) and not re.fullmatch(r"[\w.\-]*\d[\w.\-]*", value):
+                if is_text(value) and not re.fullmatch(r"[\w.\-]*\d[\w.\-]*", value) \
+                        and not (path.name == "special_item_enchants.txt" and value.strip() in UNSHOWN_ENCHANT_TEXTS):
                     template.add(domain, value.strip(), f"{relative(path)}:{line}")
 
 
@@ -762,8 +787,10 @@ def extract_patch(template, path, table, domain="engine", positions=()):
         if len(row) < 3:
             continue
         position = re.fullmatch(r"#(\d+)", row[1])
-        if row[1] in names or (position and int(position.group(1)) in positions):
-            template.add(domain, row[2].strip(), f"{relative(path)}:{line}")
+        if (row[1] in names or (position and int(position.group(1)) in positions)) \
+                and not (table == "special_item_enchants" and row[2].strip() in UNSHOWN_ENCHANT_TEXTS):
+            template.add(domain, row[2].strip(), f"{relative(path)}:{line}",
+                         OWN_RECORD_CONTEXTS.get((table, row[0].strip(), row[1]), ""))
 
 
 def ruleset_table_files(ruleset, manifest_name="ruleset.yml"):
@@ -786,7 +813,7 @@ WORLD_TABLE_TEXT_COLUMNS = {
     "monster_data.txt": {"Name", "Type"},
     "decoration_data.txt": {"Hint"},
     "readable_items.txt": {"message text", "Item Name"},
-    "english/quests_overlay.txt": {"Quest Note Text"},
+    "english/quests_overlay.txt": {"Quest Note Text", "Title"},
     "hirelings.txt": {"name", "attack1_missile", "attack2_missile"},
     "transport_routes.txt": {"DestinationName", "DockName"},
     "service_venues.txt": {"name", "location"},
@@ -802,7 +829,7 @@ WORLD_TABLE_TEXT_COLUMNS = {
     "roster.txt": {"Name", "Blurb"},
     "map_stats.txt": {"Name"},
     "house_data.txt": {"Name", "Proprieter Name", "Title", "Text"},
-    "english/quests.txt": {"Quest Note Text"},
+    "english/quests.txt": {"Quest Note Text", "Title"},
     "english/autonote.txt": {"Autonote Text"},
     "english/awards.txt": {"Awards"},
     "english/award_texts.txt": {"Awards"},
@@ -1943,7 +1970,7 @@ MMMERGE_TABLES = {
     "PlaceMonTxt": ("english/place_mon.txt", "id", {"": 1}),
     "QuestsTxt": ("english/quests.txt", "id", {"": 1}),
     "SpcItemsTxtNames": ("special_item_enchants.txt", "index", {"NameAdd": 1}),
-    "SpcItemsTxtStats": ("special_item_enchants.txt", "index", {"BonusStat": 16}),
+    "SpcItemsTxtStats": ("special_item_enchants.txt", "index", {"BonusStat": 0}),
     "StdItemsTxtNames": ("standard_item_enchants.txt", "index", {"NameAdd": 1}),
     "TransTxt": ("english/trans.txt", "id", {"": 1}),
     "GlobalTxt": ("english/Global.txt", "id", {"": 1}),

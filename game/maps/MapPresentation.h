@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <optional>
 #include <string>
 #include <vector>
@@ -30,6 +31,14 @@ struct MapPresentation
 std::optional<MapPresentation> loadMapPresentationFromCatalog(
     const std::string &catalogText,
     const std::string &mapFileName,
+    std::string &errorMessage);
+
+// The catalogue's entries of the given maps, read in one pass; a map it does not have is skipped. False on a malformed
+// catalogue.
+bool loadMapPresentationsFromCatalog(
+    const std::string &catalogText,
+    const std::vector<std::string> &mapFileNames,
+    const std::function<void(const std::string &mapFileName, MapPresentation presentation)> &add,
     std::string &errorMessage);
 
 const MapPresentationVariant *resolveMapPresentationVariant(

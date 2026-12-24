@@ -290,6 +290,7 @@ struct ActorStatsFacts
     int spell1UseChance = 0;
     int spell2UseChance = 0;
     int attack2Chance = 0;
+    std::string attack1MissileTypeOverride;
     std::string attack2MissileTypeOverride;
     AttackDamageFacts attack1Damage = {};
     AttackDamageFacts attack2Damage = {};

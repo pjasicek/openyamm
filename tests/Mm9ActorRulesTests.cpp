@@ -2126,3 +2126,17 @@ TEST_CASE("MM9 animal on the civilian loop never looks for anyone to chat with")
     CHECK(actor.runtime.mm9.chatPhase == Mm9ChatPhase::Startup);
 }
 
+TEST_CASE("A Lobber's shots spare a low-level party (OY-586)")
+{
+    using namespace OpenYAMM::Game;
+    // Full damage from level 10, less in step with the level below it, never less than half.
+    CHECK_EQ(mm9ShotDamage(20, 10, 10), 20);
+    CHECK_EQ(mm9ShotDamage(20, 60, 10), 20);
+    CHECK_EQ(mm9ShotDamage(20, 8, 10), 16);
+    CHECK_EQ(mm9ShotDamage(20, 5, 10), 10);
+    CHECK_EQ(mm9ShotDamage(20, 1, 10), 10);
+    CHECK_EQ(mm9ShotDamage(1, 1, 10), 1);
+    CHECK_EQ(mm9ShotDamage(0, 1, 10), 0);
+    // A monster without the setting deals all of it.
+    CHECK_EQ(mm9ShotDamage(20, 1, 0), 20);
+}

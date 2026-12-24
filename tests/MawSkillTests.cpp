@@ -743,7 +743,7 @@ TEST_CASE("MAW skill popups fill every number for every class line and keep the 
     const SkillTooltipText bow = skills.skillTooltip(party, party.members()[0], "Bow", table);
     // Grandmaster bows shoot fire arrows; the table's "skill added to damage" is not MAW's (TXT-2-2).
     CHECK_EQ(bow.masteryLines[3],
-        "Attack +4, speed +2 % per point; shoots fire arrows, dealing the higher of fire and physical damage");
+        "Attack +5, speed +2 % per point; shoots fire arrows, dealing the higher of fire and physical damage");
     const SkillTooltipText blood = skills.skillTooltip(party, party.members()[1], "BodyMagic", table);
     CHECK(blood.description.starts_with("Blood, only for Death Knights"));
     CHECK(withoutColor(blood.description).find("16.7 %") != std::string::npos);

@@ -294,6 +294,20 @@ void QuestHandInMarkerCache::clear()
     m_pEventRuntime.reset();
 }
 
+bool QuestHandInMarkerCache::takesNow(uint32_t npcId, uint32_t qbitId, const QuestHandInMarkerSources &sources)
+{
+    if (m_pEventRuntime == nullptr)
+    {
+        m_pEventRuntime = std::make_unique<EventRuntime>();
+    }
+
+    std::vector<uint32_t> watchedItems;
+    std::vector<QuestMarkerHandIn> handIns;
+    questHandInMarkerForNpc(npcId, sources, *m_pEventRuntime, watchedItems, &handIns);
+    return std::any_of(handIns.begin(), handIns.end(), [qbitId](const QuestMarkerHandIn &handIn)
+        { return handIn.qbitId == qbitId && handIn.state == Mm9QuestMarkerState::Ready; });
+}
+
 bool QuestHandInMarkerCache::active() const
 {
     return m_active;

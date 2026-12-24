@@ -374,6 +374,21 @@ float GameplayHudCommon::snappedHudFontScale(float scale)
     return std::max(1.0f, scale);
 }
 
+float GameplayHudCommon::fittedTextScale(
+    float measuredWidth, float textScale, float availableWidth, float resolvedScale, float minimumShare)
+{
+    const float naturalWidth = measuredWidth * textScale;
+    const float fittedScale =
+        textScale * std::clamp(availableWidth / std::max(1.0f, naturalWidth), minimumShare, 1.0f);
+    const float fontScale = resolvedScale * fittedScale;
+    const float wholeScale = std::round(fontScale);
+    const bool snapsUp = fontScale >= 1.0f && wholeScale > fontScale
+        && wholeScale - fontScale <= HudFontIntegerSnapThreshold;
+    const float shownWidth = naturalWidth * fittedScale / textScale;
+    return snapsUp && shownWidth * wholeScale / fontScale > availableWidth
+        ? (wholeScale - HudFontIntegerSnapThreshold - 0.01f) / resolvedScale : fittedScale;
+}
+
 GameplayResolvedHudLayoutElement GameplayHudCommon::resolveAttachedHudLayoutRect(
     UiLayoutManager::LayoutAttachMode attachTo,
     const GameplayResolvedHudLayoutElement &parent,

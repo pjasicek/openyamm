@@ -93,6 +93,7 @@ void GameDataRepository::clear()
     m_pMergedRaceSkillTable = nullptr;
     m_pMergedTeacherAutonoteTable = nullptr;
     m_pTrainerDirectory = nullptr;
+    m_pQuestJournalTable = nullptr;
     m_pLoader = nullptr;
     m_contentModTranslations.clear();
     Engine::setModTexts({}, {});
@@ -192,6 +193,7 @@ void GameDataRepository::bindTables(const GameDataLoader &loader)
     m_pMergedRaceSkillTable = &loader.getMergedRaceSkillTable();
     m_pMergedTeacherAutonoteTable = &loader.getMergedTeacherAutonoteTable();
     m_pTrainerDirectory = &loader.getTrainerDirectory();
+    m_pQuestJournalTable = &loader.getQuestJournalTable();
     m_pLoader = &loader;
 }
 
@@ -603,6 +605,11 @@ const MergedRaceSkillTable &GameDataRepository::mergedRaceSkillTable() const
 const MergedTeacherAutonoteTable &GameDataRepository::mergedTeacherAutonoteTable() const
 {
     return requireBound(m_pMergedTeacherAutonoteTable);
+}
+
+const QuestJournalTable &GameDataRepository::questJournalTable() const
+{
+    return requireBound(m_pQuestJournalTable);
 }
 
 const TrainerDirectory &GameDataRepository::trainerDirectory() const

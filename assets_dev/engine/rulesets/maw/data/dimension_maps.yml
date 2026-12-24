@@ -28,7 +28,8 @@ quest:
     level %d.
   text_give: >-
     I have looked beyond the veil and found a place the other side has rewritten. Take this map: it will open %s anew,
-    filled with creatures from another dimension (Map Level %d). Clear it, then return to me.
+    filled with creatures from another dimension (Map Level %d). You will find it among the crafting materials in your
+    inventory. Clear it, then return to me.
   text_not_cleared: The rift I showed you still stands. Clear it, then return to me.
   text_reward: "The rift in %s is sealed. Accept this reward: %d gold."
 # Map table ids a map may open, once the party has completed them (mapDungeons).

@@ -72,7 +72,7 @@ const std::array<KeyboardBindingDefinition, KeyboardActionCount> KeyboardBinding
         {InputBindingKind::Keyboard, SDL_SCANCODE_E, 0}, true},
     {KeyboardAction::MapBook, "map_book", Engine::trNoop("Map Book"),
         KeyboardBindingPage::Page2, KeyboardBindingColumn::Left, 4,
-        {InputBindingKind::Keyboard, SDL_SCANCODE_L, 0}, true},
+        {InputBindingKind::Keyboard, SDL_SCANCODE_M, 0}, true},
     {KeyboardAction::AlwaysRun, "always_run_toggle", Engine::trNoop("Always Run"), KeyboardBindingPage::Page2,
         KeyboardBindingColumn::Left, 5, {InputBindingKind::Keyboard, SDL_SCANCODE_U, 0}, true},
     {KeyboardAction::LookUp, "look_up", Engine::trNoop("Look Up"),
@@ -254,6 +254,9 @@ const std::array<KeyboardBindingDefinition, KeyboardActionCount> KeyboardBinding
         KeyboardBindingColumn::Left, 0, {}, true},
     {KeyboardAction::HiveMind, "hive_mind", Engine::trNoop("Hive Mind"), KeyboardBindingPage::Hidden,
         KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_H, 0}, true},
+    {KeyboardAction::AdventurersInn, "adventurers_inn", Engine::trNoop("Adventurer's Inn"),
+        KeyboardBindingPage::Hidden,
+        KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_P, 0}, true},
 }};
 
 const std::array<KeyboardScancodeName, 98> KeyboardScancodeNames = {{

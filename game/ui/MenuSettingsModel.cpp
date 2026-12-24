@@ -94,6 +94,11 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.paintedMaps ? "painted" : "lines";
     }
+    if (id == "unmet_quests")
+    {
+        return settings.unmetQuests;
+    }
+
     if (id == "indoor_minimap_arrow")
     {
         return settings.indoorMinimapArrow;
@@ -576,6 +581,17 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
         settings.paintedMaps = value == "painted";
         return true;
     }
+    if (id == "unmet_quests")
+    {
+        if (value != "rows" && value != "hint" && value != "count")
+        {
+            return false;
+        }
+
+        settings.unmetQuests = value;
+        return true;
+    }
+
     if (id == "indoor_minimap_arrow")
     {
         if (value != "white" && value != "green" && value != "cyan")

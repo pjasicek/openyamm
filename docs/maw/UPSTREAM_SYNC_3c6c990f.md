@@ -44,6 +44,8 @@ The shared changes to MAW classes, spells and equipment below apply across MAW m
   The spell roll and its preview use the same mastery coefficients, including fractional Austerity values.
   Updated Ascension, Shaman schools and costs, Seraph mitigation, Dragon attacks, Dodge, Armsmaster,
   Assassin and Death Knight scaling. Shaman remains available outside Austerity (deviation 199).
+- `493eb20d` doubles Unarmed's damage to 4 per point. The sync took it for staves only; bare hands and an
+  Assassin's staff follow since 2026-12-23.
 - Updated spell friendly fire to use the rolled hit and character defenses, including critical hits.
   Austerity Immolation checks sight. Focused Immolation uses the Fire skill roll without the old flat bonus.
   Divine Intervention resets at the game day's 03:00 boundary. Party-wide event damage is halved.

@@ -85,12 +85,30 @@ int64_t MawExperienceRules::eventExperience(
         return value;
     }
 
+    const int64_t each = eventExperiencePreview(party, value, continentId);
+    const double partyCount = double(std::max<size_t>(1, party.members().size()));
+    m_rules.state().addBankedExperience(
+        scaledEventExperience(value, continentId) / partyCount * double(recipientCount), continentId);
+    return each;
+}
+
+double MawExperienceRules::scaledEventExperience(int64_t value, uint32_t continentId) const
+{
     const double partyLevel = m_rules.options().challengeMode == RulesetChallengeMode::BeyondMadness
         ? m_rules.state().totalLevel()
         : m_rules.state().levelOutside(continentId);
-    const double total = double(value) * (1 + partyLevel / 100) + 500 * partyLevel;
+    return double(value) * (1 + partyLevel / 100) + 500 * partyLevel;
+}
+
+int64_t MawExperienceRules::eventExperiencePreview(const Party &party, int64_t value, uint32_t continentId) const
+{
+    if (value <= 0)
+    {
+        return value;
+    }
+
+    const double total = scaledEventExperience(value, continentId);
     const double partyCount = double(std::max<size_t>(1, party.members().size()));
-    m_rules.state().addBankedExperience(total / partyCount * double(recipientCount), continentId);
     const double shares = party.members().size() == 1 && oneHeroChallenge(party.members().front()) ? 5 : partyCount;
     return int64_t(std::min(std::floor(total * 5 / shares), double(std::numeric_limits<int32_t>::max())));
 }

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from generate_mm9_quest_overlay import generate_quest_overlay
+from generate_mm9_quest_overlay import PAGE_COLUMNS, generate_quest_overlay
 
 
 def rude_row(entry_id: int, title: str, description: str, required: int, forbidden: int) -> list[str]:
@@ -34,10 +34,13 @@ class Mm9QuestOverlayTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             source_path = Path(directory) / "NPC997.rude"
             source_path.write_text(source_stream.getvalue(), encoding="latin-1")
-            output = generate_quest_overlay(source_path)
+            page = ["", "Yrsa the Troll", *[""] * 7]
+            output = generate_quest_overlay(source_path, {"90002": page})
+            with self.assertRaises(ValueError):
+                generate_quest_overlay(source_path, {"90003": page})
 
         rows = list(csv.reader(io.StringIO(output), delimiter="\t"))
-        self.assertEqual(rows[0][4:], ["Required QBits", "Forbidden QBits"])
+        self.assertEqual(rows[0][4:], ["Required QBits", "Forbidden QBits", "Author", *PAGE_COLUMNS])
         self.assertEqual(rows[1][0], "90001")
         self.assertEqual(rows[1][1], "Complete training.\n\nRead the scroll.")
         self.assertEqual(rows[1][4], "")
@@ -45,6 +48,7 @@ class Mm9QuestOverlayTests(unittest.TestCase):
         self.assertEqual(rows[2][0], "90002")
         self.assertEqual(rows[2][4], "90473")
         self.assertEqual(rows[2][5], "90480")
+        self.assertEqual(rows[2][7:], page)
 
 
 if __name__ == "__main__":

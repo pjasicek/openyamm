@@ -4295,13 +4295,15 @@ bool ScenarioRuntimeDriver::equipCarriedItemByPaperdoll(
     // As GameplayPartyOverlayInputController's drop on the paperdoll (no doll type: no doll's own restriction): a
     // hand has no slot of its own there, the doll's right half prefers the off hand.
     const bool hand = slot == EquipmentSlot::MainHand || slot == EquipmentSlot::OffHand;
-    const std::optional<CharacterEquipPlan> plan = GameMechanics::resolveCharacterEquipPlan(*pMember,
-        *pItemDefinition, pParty->itemTable(), nullptr, hand ? std::nullopt : std::optional<EquipmentSlot>(slot),
-        slot == EquipmentSlot::OffHand);
+    const std::optional<EquipmentSlot> explicitSlot = hand ? std::nullopt : std::optional<EquipmentSlot>(slot);
+    const bool preferOffHand = slot == EquipmentSlot::OffHand;
+    const std::optional<CharacterEquipPlan> plan = GameMechanics::resolveCharacterEquipPlan(
+        *pMember, *pItemDefinition, pParty->itemTable(), nullptr, explicitSlot, preferOffHand);
 
     if (!plan)
     {
-        status = GameMechanics::equipRefusalReason(*pMember, *pItemDefinition, nullptr)
+        status = GameMechanics::equipPlanRefusalReason(
+            *pMember, *pItemDefinition, pParty->itemTable(), nullptr, explicitSlot, preferOffHand)
                      .value_or(Engine::tr("Can't equip that item there"));
         return true;
     }
@@ -4321,10 +4323,10 @@ bool ScenarioRuntimeDriver::equipCarriedItemByPaperdoll(
     if (!pParty->tryEquipItemOnMember(
             memberIndex, plan->targetSlot, item, plan->displacedSlot, plan->autoStoreDisplacedItem, held))
     {
+        status = pParty->lastStatus();
         std::optional<InventoryItem> replaced;
         InventoryBags::placeInBag(
             *pParty, found->memberIndex, found->bag, bagCount, item, found->gridX, found->gridY, replaced);
-        status = pParty->lastStatus();
         return true;
     }
 

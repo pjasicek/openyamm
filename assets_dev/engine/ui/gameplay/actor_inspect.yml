@@ -71,7 +71,7 @@ elements:
     anchor: top_left
     offset_x: 274
     offset_y: 64
-    width: 90
+    width: 82
     height: 14
     text:
       value: '{hit_points}'
@@ -95,7 +95,7 @@ elements:
     anchor: top_left
     offset_x: 274
     offset_y: 82
-    width: 90
+    width: 82
     height: 14
     text:
       value: '{armor_class}'

@@ -55,7 +55,8 @@ std::vector<GameplayPotionEffectLine> gameplayPotionEffectLines(const Character 
         Engine::trNoop("Drunkenness"), Engine::trNoop("Insanity"), Engine::trNoop("Poison"),
         Engine::trNoop("Disease"), Engine::trNoop("Poison"), Engine::trNoop("Disease"), Engine::trNoop("Poison"),
         Engine::trNoop("Disease"), Engine::trNoop("Paralysis"), Engine::trNoop("Unconsciousness"),
-        Engine::trNoop("Death"), Engine::trNoop("Stone"), Engine::trNoop("Eradication"), Engine::trNoop("Zombie"),
+        Engine::trNoop("Death"), Engine::trcNoop("condition", "Stone"), Engine::trNoop("Eradication"),
+        Engine::trNoop("Zombie"),
     };
     std::vector<GameplayPotionEffectLine> lines;
     std::vector<std::string_view> immuneNames;

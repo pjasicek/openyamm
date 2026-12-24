@@ -29,6 +29,7 @@ struct GenericActorDialogResolution
     std::string generatedActorKey;
     std::string generatedName;
     uint32_t generatedProfessionId = 0;
+    bool generatedFemale = false;
 };
 
 void refreshGenericActorNpcRoster(EventRuntimeState &runtimeState, float gameMinutes);

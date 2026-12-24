@@ -1,13 +1,14 @@
 format: 2
 id: bloodmoon_isle
 name: Bloodmoon Isle
-version: "1.2.0"
-api: "1.1"
+version: "1.3.0"
+# Content API 1.2 (v3.30): the quests' titles, places and links in tables/quests.yml.
+api: "1.2"
 save_schema: 1
 # A save made with 1.1.2 goes on with this release: no number changed its meaning (docs/modding/README.md, "Updating a
 # mod").
 compatible_from: "1.1.2"
-# This release puts a cache, a letter and ghouls on Evenmorn. An older save's Evenmorn does not have them, so the map is
+# Release 1.2.0 put a cache, a letter and ghouls on Evenmorn. An older save's Evenmorn does not have them, so the map is
 # rebuilt once, on the next visit. What the quests already paid is QBits, which a rebuild keeps.
 map_state_revisions:
   out09.odm: 2

@@ -50,7 +50,8 @@ is updated. The game never shows a key, a placeholder name or an empty text in i
 
 ### A bad translation entry is rejected at load
 
-An entry whose translation drops, adds or renames a placeholder (`{item}`), a story code (`%01`–`%34`), a colour
+An entry whose translation drops, adds or renames a placeholder (`{item}`), a story code (`%01`–`%35`; the pronouns
+`%32`–`%34` may be dropped or repeated), a colour
 code or a printf value is refused, logged once, and English is used for it. A malformed file is logged and left out;
 the language's other files still load. Nothing in a pack can garble or crash the game.
 
@@ -107,6 +108,10 @@ differs for the house adds a `msgctxt "house"` entry next to the plain one (zh-c
 plain entry is the queen), and `update` keeps it. NPC profession names (`npc_professions.txt`) are looked up the same
 way with the context `profession`: "Merchant" is also the skill and two houses, so cs, de, fr, pl, ru and zh-cn name
 the hireling in a `msgctxt "profession"` entry (obchodník, not the skill Obchodování; issue #145).
+
+A table record of the game's own whose English equals another's can have its own translation under
+`<kind>:<record>.<field>`, as `item:258.name`. The monster condition Stone is looked up with the context `condition`,
+apart from the material (issue #31).
 
 A text found in none of these is looked up last in the other worlds' files (`TextCatalog::findInWorldFiles`, in the
 files' name order): a world's own text is also shown outside its world, as when the party carries an MM9 item to

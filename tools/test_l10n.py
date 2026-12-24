@@ -70,6 +70,14 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(files["engine"][1][0].msgstr, ["Hexe des Zirkels"])
             self.assertEqual(files["xeen"][1][0].msgstr, ["Zirkelhexe"])
 
+    def test_only_the_leader_pronouns_may_be_dropped_or_repeated(self):
+        english = "%31 told %32 companions what %33 saw on %30."
+        self.assertFalse(l10n.mismatch(english, "%31 na %30."))
+        self.assertFalse(l10n.mismatch(english, "%33 %31 %32 %32 %30"))
+        self.assertTrue(l10n.mismatch(english, "%31 %32 %33 %34 %30"))
+        self.assertTrue(l10n.mismatch(english, "%32 %33 %30"))
+        self.assertTrue(l10n.mismatch("It passes to %35.", "Es geht."))
+
 
 if __name__ == "__main__":
     unittest.main()

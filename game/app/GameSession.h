@@ -545,6 +545,8 @@ public:
     Mm9QuestMarkerState questMarkerForActor(size_t actorIndex) const;
     // The loaded map's house doors with a quest hand-in marker (QuestHandInMarkers.h); empty with the setting off.
     const std::vector<QuestMarkerDoor> &questMarkerDoors() const;
+    // Every quest with its state for the party now, for the journal's Quests page; null while no world is loaded.
+    std::shared_ptr<const QuestJournal> buildQuestJournal();
     const GameplayInputFrame *currentGameplayInputFrame() const;
     void bindCurrentGameplayInputFrame(const GameplayInputFrame *pInputFrame);
     // Fast mode's factor on the gameplay delta (1 in scenarios): overheard talk runs its timeline at real pace,

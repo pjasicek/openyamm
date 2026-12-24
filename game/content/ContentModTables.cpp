@@ -1,5 +1,6 @@
 #include "game/content/ContentModTables.h"
 #include "engine/BoundedYaml.h"
+#include "game/tables/JournalQuestEntry.h"
 
 #include <yaml-cpp/yaml.h>
 
@@ -759,6 +760,11 @@ static std::string rowProblem(const ContentModTableDescriptor &descriptor, const
     else if (descriptor.table == "houses" && (set(20) != set(21) || (set(22) && !set(20))))
     {
         return "an extra exit needs both exit_picture and exit_map";
+    }
+    else if (descriptor.table == "quests")
+    {
+        JournalQuestEntry entry;
+        return readQuestPageColumns(row, entry);
     }
     else if (descriptor.table == "outdoor_travels")
     {

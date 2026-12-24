@@ -1,7 +1,7 @@
 # A content mod's journal lines (tables/quests.yml) show only while their QBit is set, as the game's own do: the
 # example mod's quest line (140001) and its done line (140002) before the quest, once it is taken, and the done line
 # still hidden then (review S5#10 "check the visible journal entry", package RT2). The journal reads them as the
-# journal screen does (journal_quest: JournalQuestTable::isVisible, which buildCurrentQuestTexts uses).
+# journal screen does (journal_quest: JournalQuestTable::isVisible).
 #
 # KNOWN BUG, failing on purpose (2026-12-20, RT2): both lines show from the start of the game. The mod's rows reach
 # english/quests.txt with empty "Required QBits" and "Forbidden QBits" cells, so JournalQuestTable takes them as rows
@@ -20,7 +20,7 @@ steps:
   - new_game_flow:
       start_map: bloodmoonisle.odm
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.2.0: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.3.0: on, content mod"}
   - assert: {qbit_clear: [140001, 140002]}
   - play_lua:
       source: |

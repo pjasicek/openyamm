@@ -2,6 +2,7 @@
 
 #include "engine/ModTextCatalogs.h"
 #include "game/arcomage/ArcomageTypes.h"
+#include "game/gameplay/QuestJournal.h"
 #include "game/gameplay/TrainerDirectory.h"
 #include "game/items/ItemEnchantTables.h"
 #include "game/mm9/Mm9MapTransition.h"
@@ -153,6 +154,7 @@ public:
     const MergedRaceSkillTable &mergedRaceSkillTable() const;
     const MergedTeacherAutonoteTable &mergedTeacherAutonoteTable() const;
     const TrainerDirectory &trainerDirectory() const;
+    const QuestJournalTable &questJournalTable() const;
     // What a save made with these tables records of the content mods (GameDataLoader::contentModSaveRecord).
     ContentModSaveRecord contentModSaveRecord(const GameSaveData &save) const;
 
@@ -236,6 +238,7 @@ private:
     const MergedRaceSkillTable *m_pMergedRaceSkillTable = nullptr;
     const MergedTeacherAutonoteTable *m_pMergedTeacherAutonoteTable = nullptr;
     const TrainerDirectory *m_pTrainerDirectory = nullptr;
+    const QuestJournalTable *m_pQuestJournalTable = nullptr;
     const GameDataLoader *m_pLoader = nullptr;
 };
 } // namespace OpenYAMM::Game

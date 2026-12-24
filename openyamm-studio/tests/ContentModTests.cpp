@@ -382,6 +382,38 @@ TEST_CASE("content mods: mod check notes a new map on its world's continent and 
     std::filesystem::remove_all(root);
 }
 
+TEST_CASE("content mods: mod check names the undefined items of a new map's scene and of map additions")
+{
+    // The scenario's fixture: a goblin that carries item 4004 and another on the floor, beside a ruby.
+    ModCheckRequest request;
+    request.modFolder = StudioRepository / "tests" / "scenarios" / "mods" / "fixtures" / "content_undefined_items"
+        / "fc_gap";
+    request.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+    ModCheckReport report;
+    std::string error;
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    CHECK_FALSE(report.clean());
+    REQUIRE_MESSAGE(report.problems.size() == 2, allLines(report.problems));
+    CHECK(report.problems[0] == "maps/fc_gap.scene.yml: monster 0 carries item 4004, which neither the game nor the "
+        "mod has (items.txt)");
+    CHECK(report.problems[1] == "maps/fc_gap.scene.yml: ground item 0 is item 4004, which neither the game nor the "
+        "mod has (items.txt)");
+
+    // An addition to a shipped map: the chest holds an item of the game, one of a world's and one of nobody's.
+    const std::filesystem::path root = modScratch("undefined_items");
+    writeModFile(root / "chest" / "mod.yml", "format: 2\nid: chest\nname: Chest\nversion: \"1.0.0\"\napi: \"1.0\"\n"
+        "save_schema: 1\nworlds: [mm7]\nmaps:\n"
+        "  - {world: mm7, file: out09.odm, kind: overlay, operations: maps/out09.yml}\n");
+    writeModFile(root / "chest" / "maps" / "out09.yml", "- id: gap\n  add: chest\n  decoration: bag01\n"
+        "  at: [9000, -3400]\n  items: [101, 10002, 4004]\n");
+    request.modFolder = root / "chest";
+    REQUIRE_MESSAGE(checkContentMod(request, report, error), error);
+    REQUIRE_MESSAGE(report.problems.size() == 1, allLines(report.problems));
+    CHECK(report.problems[0] == "maps/out09.yml:1: gap names item 4004, which neither the game nor the mod has "
+        "(items.txt)");
+    std::filesystem::remove_all(root);
+}
+
 TEST_CASE("content mods: mod check reports collision")
 {
     const std::filesystem::path root = modScratch("collision");

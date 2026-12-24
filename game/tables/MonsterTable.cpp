@@ -261,6 +261,41 @@ std::vector<std::string> parseMonsterSpellDescriptorTokens(const std::string &va
 
     return tokens;
 }
+
+// The own numbers of a placed monster (place_mon.txt, from the third column on); none without hit points. Nothing for a
+// number, dice or missile that cannot be read, and for a level, armour or attack without hit points.
+std::optional<MonsterTable::PlacedMonsterNumbers> parsePlacedMonsterNumbers(const std::vector<std::string> &row)
+{
+    constexpr size_t MaxDigits = 9;
+    MonsterTable::PlacedMonsterNumbers numbers;
+    int *const values[] = {&numbers.hitPoints, &numbers.level, &numbers.armorClass};
+    const auto cell = [&row](size_t column)
+    {
+        return column < row.size() ? row[column] : std::string();
+    };
+
+    for (size_t index = 0; index < std::size(values); ++index)
+    {
+        const std::string value = cell(2 + index);
+
+        if (!value.empty() && (!isNumericString(value) || value.size() > MaxDigits))
+        {
+            return std::nullopt;
+        }
+
+        *values[index] = value.empty() ? 0 : std::stoi(value);
+    }
+
+    const std::string damage = cell(5);
+    numbers.missileType = cell(6);
+    numbers.damage = parseDamageProfile(damage);
+    const bool damageRead = damage.empty() || numbers.damage.diceRolls > 0;
+    const bool missileRead = numbers.missileType.empty()
+        || (isSupportedMonsterMissileToken(numbers.missileType) && !damage.empty());
+    const bool alone = numbers.hitPoints == 0 && (numbers.level > 0 || numbers.armorClass > 0 || !damage.empty());
+    return damageRead && missileRead && !alone ? std::optional(numbers) : std::nullopt;
+}
+
 }
 
 MonsterTable::MonsterStatsEntry::DamageProfile parseDamageProfile(const std::string &value)
@@ -1331,6 +1366,7 @@ bool MonsterTable::loadUniqueNamesFromRows(const std::vector<std::vector<std::st
 
     m_uniqueNames.clear();
     m_uniqueNames.resize(maxIndex + 1);
+    m_placedNumbers.clear();
 
     for (const std::vector<std::string> &row : rows)
     {
@@ -1349,6 +1385,18 @@ bool MonsterTable::loadUniqueNamesFromRows(const std::vector<std::vector<std::st
         if (index < m_uniqueNames.size())
         {
             m_uniqueNames[index] = row[1];
+        }
+
+        const std::optional<PlacedMonsterNumbers> numbers = parsePlacedMonsterNumbers(row);
+
+        if (!numbers)
+        {
+            return false;
+        }
+
+        if (numbers->hitPoints > 0)
+        {
+            m_placedNumbers[int32_t(index)] = *numbers;
         }
     }
 
@@ -1526,6 +1574,12 @@ std::optional<std::string> MonsterTable::findDisplayNameByInternalName(const std
     }
 
     return m_displayNames[iterator->second].displayName;
+}
+
+const MonsterTable::PlacedMonsterNumbers *MonsterTable::placedNumbers(int32_t uniqueNameIndex) const
+{
+    const auto found = m_placedNumbers.find(uniqueNameIndex);
+    return found != m_placedNumbers.end() ? &found->second : nullptr;
 }
 
 std::optional<std::string> MonsterTable::getUniqueName(int32_t uniqueNameIndex) const

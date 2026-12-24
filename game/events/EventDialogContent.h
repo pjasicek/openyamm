@@ -11,6 +11,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <string>
 #include <vector>
@@ -188,6 +189,112 @@ EventDialogTopicPage eventDialogTopicPage(
     float nextRowHeight,
     float availableHeight,
     size_t selectedAction);
+
+// What the rows of a dialog's panel are laid out by, in pixels: the interface unit, the topic row template's measures,
+// its font and the height from the first row's place to the panel's inner frame line.
+struct EventDialogTopicSpace
+{
+    float unit = 1.0f;
+    float scale = 1.0f;
+    float textScale = 1.0f;
+    float textPadX = 0.0f;
+    float rowWidth = 0.0f;
+    float rowHeight = 0.0f;
+    float height = 0.0f;
+    // The font by name, height (0: none, the labels stay whole) and texture, and the interface language: what the
+    // measured widths come from.
+    std::string font;
+    std::string language;
+    int fontHeight = 0;
+    uint16_t fontTexture = 0;
+
+    bool operator==(const EventDialogTopicSpace &) const = default;
+};
+
+struct EventDialogTopicRows
+{
+    // The action of the first row; the rows after it are the actions after it, but for the "Next" row.
+    size_t firstAction = 0;
+    // Set when the last row is "Next": the action it selects, whose page then shows.
+    std::optional<size_t> nextPageAction;
+    float scale = 1.0f;
+    float lineHeight = 0.0f;
+    float rowGap = 0.0f;
+    std::vector<std::vector<std::string>> lines;
+    std::vector<float> rowHeights;
+    std::vector<float> textHeights;
+    float totalHeight = 0.0f;
+    // The first row's place, from the top of the space (EventDialogTopicSpace::height): a little above the middle, and
+    // above the top only as far as the last row's text needs to stay inside the frame.
+    float top = 0.0f;
+};
+
+// Wraps a text to a width in the font's own pixels.
+using EventDialogTextWrap = std::function<std::vector<std::string>(const std::string &text, float width)>;
+
+// The buttons of a dialog's panel. Up to five rows keep the topic row template's size while their text stays inside
+// the panel's frame (OY-938: long Russian and German rows ran over it). Otherwise, and always for more rows (an event's
+// choice box, Kore S-3; a shop that teaches eight skills, GH-219), they stand closer and are drawn smaller, in steps,
+// until they fit. When the smallest does not fit, the rows are one page of the list with a "Next" row at its end.
+EventDialogTopicRows layoutEventDialogTopicRows(
+    const EventDialogTopicSpace &space,
+    const std::vector<std::string> &labels,
+    const std::string &nextLabel,
+    size_t selectedAction,
+    const EventDialogTextWrap &wrap);
+
+// The last list laid out. The panel's two drawing passes and its hit test ask for the same rows every frame, and the
+// text is measured again only when something the rows come from has changed.
+class EventDialogTopicLayout
+{
+public:
+    // Valid until the next call.
+    const EventDialogTopicRows &rows(
+        const EventDialogTopicSpace &space,
+        const std::vector<std::string> &labels,
+        const std::string &nextLabel,
+        size_t selectedAction,
+        const EventDialogTextWrap &wrap);
+
+private:
+    std::optional<EventDialogTopicRows> m_rows;
+    EventDialogTopicSpace m_space;
+    std::vector<std::string> m_labels;
+    std::string m_nextLabel;
+    size_t m_selectedAction = 0;
+};
+
+// Up to this many residents of a house stand under each other with their names; more stand in two columns without.
+constexpr size_t EventDialogNamedResidents = 3;
+
+// What the residents' portraits in a dialog's panel are placed by, in pixels.
+struct EventDialogPortraitSpace
+{
+    float left = 0.0f;
+    float width = 0.0f;
+    // The first portrait's top.
+    float top = 0.0f;
+    // The left edge of portraits in one column.
+    float portraitX = 0.0f;
+    float portraitWidth = 0.0f;
+    float portraitHeight = 0.0f;
+    // A name's top from its portrait's.
+    float nameOffset = 0.0f;
+    float gap = 0.0f;
+};
+
+struct EventDialogPortraitRect
+{
+    float x = 0.0f;
+    float y = 0.0f;
+    float width = 0.0f;
+    float height = 0.0f;
+};
+
+// One portrait for each name height (0: no name), where the panel draws it and a click finds it.
+std::vector<EventDialogPortraitRect> eventDialogResidentPortraits(
+    const EventDialogPortraitSpace &space, const std::vector<float> &nameHeights);
+
 // Cancel of the reset popup: the dialog goes on as an ordinary transition without the reset.
 void dismissTransitionResetPopup(EventDialogContent &dialog);
 

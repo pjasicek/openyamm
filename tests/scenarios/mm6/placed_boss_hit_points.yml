@@ -1,0 +1,46 @@
+id: mm6.placed_boss_hit_points
+title: "The Lich King and Lurch have their map records' hit points in Standard"
+world: mm6
+mode: faithful
+tags: [mm6, content]
+steps:
+  # Their hit points are in place_mon.txt: more than their rows have. They never lower a bolstered boss, and MAW keeps
+  # its own (docs/MONSTER_MODIFIERS.md, "Placed monsters with numbers of their own").
+  - new_game_flow: {start_map: oute3.odm}
+  - load_map: {map: cd2.blv}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == 600 and maximum == 600, "the Lich King, standard: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 1)
+  - assert:
+      state_dump_map_var: {index: 60, value: 1}
+  - load_map: {map: cd3.blv}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == 2000 and maximum == 2000, "Lurch, standard: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 2)
+  - assert:
+      state_dump_map_var: {index: 60, value: 2}
+  - new_game_flow: {start_map: oute3.odm, ruleset: maw}
+  - load_map: {map: cd2.blv}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == maximum and maximum ~= 600, "the Lich King, maw: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 3)
+  - assert:
+      state_dump_map_var: {index: 60, value: 3}
+  - load_map: {map: cd3.blv}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == maximum and maximum ~= 2000, "Lurch, maw: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 4)
+  - assert:
+      state_dump_map_var: {index: 60, value: 4}

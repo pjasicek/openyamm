@@ -8,6 +8,7 @@
 
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayInputFrame.h"
+#include "game/gameplay/MasteryTeacherDialog.h"
 #include "game/gameplay/SummoningSpellCasts.h"
 #include "game/items/InventoryBags.h"
 #include "game/items/QuickItemSlots.h"
@@ -616,10 +617,10 @@ CharacterSkillUiData buildCharacterSkillUiData(const Character *pCharacter)
     return data;
 }
 
-// 0: reachable now, 1: after a promotion, 2: never. The rules may lift the class's cap (MAW's solo Lone Discipline).
+// masteryAvailability for the character: the rules may lift the class's caps (SkillRules::masteryReach).
 int skillMasteryAvailability(
     const ClassSkillTable *pClassSkillTable,
-    const SkillRules *pSkillRules,
+    const Party *pParty,
     const Character *pCharacter,
     const std::string &skillName,
     SkillMastery mastery)
@@ -629,22 +630,14 @@ int skillMasteryAvailability(
         return 0;
     }
 
-    SkillMastery now = pClassSkillTable->getEffectiveCap(pCharacter->className, pCharacter->raceId, skillName);
-    SkillMastery promoted =
-        pClassSkillTable->getHighestPromotionEffectiveCap(pCharacter->className, pCharacter->raceId, skillName);
-
-    if (pSkillRules != nullptr)
-    {
-        now = pSkillRules->masteryCap(*pCharacter, skillName, now);
-        promoted = pSkillRules->promotedMasteryCap(*pCharacter, skillName, promoted);
-    }
-
-    if (now >= mastery)
-    {
-        return 0;
-    }
-
-    return promoted >= mastery ? 1 : 2;
+    return masteryAvailability(
+        gameRulesFor(pParty).skills.masteryReach(
+            *pCharacter,
+            skillName,
+            pClassSkillTable->getEffectiveCap(pCharacter->className, pCharacter->raceId, skillName),
+            pClassSkillTable->getHighestPromotionEffectiveCap(pCharacter->className, pCharacter->raceId, skillName),
+            pParty != nullptr ? pParty->members().size() : 0),
+        mastery);
 }
 }
 
@@ -1158,6 +1151,13 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
                     overlay.footer = ruled.footer;
                 }
 
+                if (pCharacter != nullptr)
+                {
+                    const std::string need = secondMasteryRequirementText(gameRulesFor(context.partyReadOnly()).skills,
+                        *pCharacter, row.canonicalName, SkillMastery::Grandmaster);
+                    grandmasterDescription += need.empty() ? "" : " (" + need + ")";
+                }
+
                 if (row.canonicalName == "Cover" && context.coversOtherPlayers())
                 {
                     overlay.body += "\n\n" + Engine::tr(
@@ -1174,12 +1174,11 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
                     }
                 }
 
-                const SkillRules *popupSkillRules =
-                    context.partyReadOnly() != nullptr ? &gameRulesFor(context.partyReadOnly()).skills : nullptr;
+                const Party *pPopupParty = context.partyReadOnly();
                 overlay.normal.text = Engine::tr("Normal: {effect}", {{"effect", normalDescription}});
                 overlay.normal.availability = skillMasteryAvailability(
                     context.classSkillTable(),
-                    popupSkillRules,
+                    pPopupParty,
                     pCharacter,
                     row.canonicalName,
                     SkillMastery::Normal);
@@ -1187,7 +1186,7 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
                 overlay.expert.text = Engine::tr("Expert: {effect}", {{"effect", expertDescription}});
                 overlay.expert.availability = skillMasteryAvailability(
                     context.classSkillTable(),
-                    popupSkillRules,
+                    pPopupParty,
                     pCharacter,
                     row.canonicalName,
                     SkillMastery::Expert);
@@ -1195,7 +1194,7 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
                 overlay.master.text = Engine::tr("Master: {effect}", {{"effect", masterDescription}});
                 overlay.master.availability = skillMasteryAvailability(
                     context.classSkillTable(),
-                    popupSkillRules,
+                    pPopupParty,
                     pCharacter,
                     row.canonicalName,
                     SkillMastery::Master);
@@ -1203,7 +1202,7 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
                 overlay.grandmaster.text = Engine::tr("Grandmaster: {effect}", {{"effect", grandmasterDescription}});
                 overlay.grandmaster.availability = skillMasteryAvailability(
                     context.classSkillTable(),
-                    popupSkillRules,
+                    pPopupParty,
                     pCharacter,
                     row.canonicalName,
                     SkillMastery::Grandmaster);
@@ -1242,6 +1241,19 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
     tryShowSkillPopup("CharacterSkillsTechListRegion", "CharacterSkillsTechLevelHeader", skillUiData.techRows);
 }
 
+// The screens whose page covers the whole HUD: the portraits, gems and bars under it take no hover.
+static bool screenCoversHud(GameplayHudScreenState state)
+{
+    return state == GameplayHudScreenState::Journal
+        || state == GameplayHudScreenState::SaveGame
+        || state == GameplayHudScreenState::LoadGame
+        || state == GameplayHudScreenState::Controls
+        || state == GameplayHudScreenState::Keyboard
+        || state == GameplayHudScreenState::VideoOptions
+        || state == GameplayHudScreenState::TownPortal
+        || state == GameplayHudScreenState::LloydsBeacon;
+}
+
 void GameplayHudOverlaySupport::updateBuffInspectOverlay(
     GameplayScreenRuntime &context, int width, int height, bool showGameplayHud)
 {
@@ -1250,7 +1262,7 @@ void GameplayHudOverlaySupport::updateBuffInspectOverlay(
     const Party *pParty = context.partyReadOnly();
     const GameplayInputFrame *pInput = context.currentGameplayInputFrame();
     if (width <= 0 || height <= 0 || pParty == nullptr || pInput == nullptr || !showGameplayHud
-        || context.itemInspectOverlayReadOnly().active)
+        || screenCoversHud(context.currentHudScreenState()) || context.itemInspectOverlayReadOnly().active)
     {
         return;
     }
@@ -2307,6 +2319,28 @@ bool GameplayHudOverlaySupport::nestedInventoryTabsShown(const GameplayScreenRun
     const Party *pParty = context.partyReadOnly();
     return pParty != nullptr && context.inventoryNestedOverlay().active && pParty->activeMember() != nullptr
         && InventoryBags::tabCount(gameRulesFor(pParty).items.bagCount(*pParty)) > 1;
+}
+
+GameplayHudOverlaySupport::ItemInspectViewer GameplayHudOverlaySupport::itemInspectViewer(
+    const GameplayScreenRuntime &context)
+{
+    const Party *pParty = context.partyReadOnly();
+
+    if (pParty == nullptr)
+    {
+        return {};
+    }
+
+    if (context.isAdventurersInnCharacterSourceActive())
+    {
+        return {.pCharacter = context.selectedCharacterScreenCharacter(), .memberIndex = std::nullopt};
+    }
+
+    const GameplayUiController::ItemInspectOverlayState &overlay = context.itemInspectOverlayReadOnly();
+    const bool owned = overlay.sourceType == GameplayUiController::ItemInspectSourceType::Inventory
+        || overlay.sourceType == GameplayUiController::ItemInspectSourceType::Equipment;
+    const size_t memberIndex = owned ? overlay.sourceMemberIndex : context.selectedCharacterScreenSourceIndex();
+    return {.pCharacter = pParty->member(memberIndex), .memberIndex = memberIndex};
 }
 
 std::optional<ItemPouch> GameplayHudOverlaySupport::inventoryPouchShown(const GameplayScreenRuntime &context)

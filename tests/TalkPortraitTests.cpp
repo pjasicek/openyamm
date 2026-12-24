@@ -1,6 +1,7 @@
 #include "game/events/EventDialogContent.h"
 #include "game/fx/TalkPortraitFrame.h"
 #include "game/gameplay/Mm9DialogueSpeaker.h"
+#include "game/gameplay/StoryTextFormatter.h"
 #include "game/party/Party.h"
 #include "game/tables/MergedBaseTables.h"
 
@@ -8,6 +9,8 @@
 
 #include <algorithm>
 #include <array>
+#include <string>
+#include <utility>
 #include <vector>
 
 using namespace OpenYAMM::Game;
@@ -116,4 +119,69 @@ TEST_CASE("npc greetings address the active character by sex: %09 his or her, %1
     party.member(0)->sexId = 1;
     CHECK(formatNpcProfessionText(text, npc, profession, &party, 0, std::nullopt, 0.0f)
         == "My Lady, Zoltan has lost her way. Lady Zoltan!");
+}
+
+TEST_CASE("npc lines name the speaker's own sex: %03 his or her")
+{
+    NpcEntry npc;
+    npc.name = "Marsha";
+    const MergedNpcProfessionEntry profession;
+    const std::string text = "<drawing %03 sword>";
+
+    CHECK(formatNpcProfessionText(text, npc, profession, nullptr, 0, std::nullopt, 0.0f) == "<drawing his sword>");
+    npc.female = true;
+    CHECK(formatNpcProfessionText(text, npc, profession, nullptr, 0, std::nullopt, 0.0f) == "<drawing her sword>");
+}
+
+namespace
+{
+// A party of the given members, each a name and whether it is a woman.
+Party storyParty(const std::vector<std::pair<std::string, bool>> &members)
+{
+    PartySeed seed;
+    for (const std::pair<std::string, bool> &entry : members)
+    {
+        Character member = {};
+        member.name = entry.first;
+        member.className = "Knight";
+        member.sexId = entry.second ? 1 : 0;
+        seed.members.push_back(member);
+    }
+
+    Party party = {};
+    party.seed(seed);
+    return party;
+}
+}
+
+TEST_CASE("story texts of Jadame speak of the party's leader: %32 his or her, %33 he or she, %34 him or her")
+{
+    constexpr uint32_t Jadame = 1;
+    const std::string text = "%31 told %32 companions how %33 saved the land, and they cheered %34.";
+
+    // The other members' names and sexes change nothing, and a lone hero needs no other member.
+    const Party man = storyParty({{"Arn", false}, {"Bess", true}, {"Cora", true}});
+    CHECK(StoryTextFormatter::format(text, man, 0, Jadame)
+        == "Arn told his companions how he saved the land, and they cheered him.");
+    const Party woman = storyParty({{"Anna", true}, {"Bert", false}, {"Carl", false}, {"Dirk", false}});
+    CHECK(StoryTextFormatter::format(text, woman, 0, Jadame)
+        == "Anna told her companions how she saved the land, and they cheered her.");
+    const Party solo = storyParty({{"Anna", true}});
+    CHECK(StoryTextFormatter::format(text, solo, 0, Jadame)
+        == "Anna told her companions how she saved the land, and they cheered her.");
+}
+
+TEST_CASE("story texts of other continents name the members: %31 to %34 one each, %35 all")
+{
+    constexpr uint32_t Erathia = 2;
+    const Party four = storyParty({{"Anna", true}, {"Bert", false}, {"Carl", false}, {"Dora", true}});
+    CHECK(StoryTextFormatter::format("%31, %32, %33, and %34.", four, 0, Erathia) == "Anna, Bert, Carl, and Dora.");
+
+    const std::string rule = "the rule passes to %35.";
+    CHECK(StoryTextFormatter::format(rule, four, 0, Erathia) == "the rule passes to Anna, Bert, Carl and Dora.");
+    CHECK(StoryTextFormatter::format(rule, storyParty({{"Anna", true}}), 0, Erathia) == "the rule passes to Anna.");
+    CHECK(StoryTextFormatter::format(rule, storyParty({{"Anna", true}, {"Bert", false}}), 0, Erathia)
+        == "the rule passes to Anna and Bert.");
+    const Party five = storyParty({{"A", true}, {"B", false}, {"C", false}, {"D", true}, {"E", true}});
+    CHECK(StoryTextFormatter::format(rule, five, 0, Erathia) == "the rule passes to A, B, C, D and E.");
 }

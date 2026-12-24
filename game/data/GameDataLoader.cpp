@@ -29,6 +29,7 @@
 #include "game/maps/DecorationModelManifest.h"
 #include "game/maps/MapBackFaceCulling.h"
 #include "game/maps/MapIdentity.h"
+#include "game/maps/UndefinedMapItems.h"
 #include "game/outdoor/OutdoorDecorationMeshCollision.h"
 #include "game/party/SpellSchool.h"
 #include "game/rules/GameRules.h"
@@ -4142,7 +4143,8 @@ bool GameDataLoader::loadInternal(
         }
     }
 
-    if (!loadMapEntranceTable(assetFileSystem) || !loadTrainerDirectory(assetFileSystem))
+    if (!loadMapEntranceTable(assetFileSystem) || !loadTrainerDirectory(assetFileSystem)
+        || !loadQuestJournalTable(assetFileSystem))
     {
         return false;
     }
@@ -4809,6 +4811,11 @@ const MergedTeacherAutonoteTable &GameDataLoader::getMergedTeacherAutonoteTable(
     return m_mergedTeacherAutonoteTable;
 }
 
+const QuestJournalTable &GameDataLoader::getQuestJournalTable() const
+{
+    return m_questJournalTable;
+}
+
 const TrainerDirectory &GameDataLoader::getTrainerDirectory() const
 {
     return m_trainerDirectory;
@@ -4847,6 +4854,83 @@ bool GameDataLoader::loadMapEntranceTable(const Engine::AssetFileSystem &assetFi
         }
     }
 
+    return true;
+}
+
+bool GameDataLoader::loadQuestJournalTable(const Engine::AssetFileSystem &assetFileSystem)
+{
+    const std::vector<WorldManifest> *pManifests = mountedWorldManifests(assetFileSystem);
+
+    if (pManifests == nullptr)
+    {
+        return false;
+    }
+
+    QuestJournalTable table;
+    std::string scripts;
+    std::string path;
+    std::set<std::string> mapFileNames;
+
+    for (const JournalQuestEntry &entry : m_journalQuestTable.entries())
+    {
+        mapFileNames.insert(entry.givenInMapFileName);
+
+        for (const JournalQuestPlace &place : entry.turnInPlaces)
+        {
+            mapFileNames.insert(place.mapFileName);
+        }
+    }
+
+    mapFileNames.erase(std::string());
+
+    for (const std::string &mapFileName : mapFileNames)
+    {
+        if (const MapStatsEntry *pMap = m_mapStats.findByFileName(mapFileName);
+            pMap != nullptr && !pMap->contentOwner.empty())
+        {
+            table.setMapPicture(mapFileName, contentModMinimapName(pMap->contentOwner, mapFileName));
+        }
+    }
+
+    // Every mounted world's topics, whichever world the game is in: the journal lists all their quests.
+    for (const WorldManifest &manifest : *pManifests)
+    {
+        scripts += readExistingTexts(assetFileSystem,
+            buildLuaWorldCommonPathCandidates(assetFileSystem, manifest.id, {}), path).value_or("") + "\n";
+
+        // Painted maps with their own bounds and floors (MM9's); every other map is a classic outdoor picture.
+        const std::string catalogPath = "worlds/" + manifest.id + "/ui/maps/catalog.yml";
+        const std::optional<std::string> catalog = assetFileSystem.readTextFile(catalogPath);
+        std::string error;
+
+        if (catalog && !loadMapPresentationsFromCatalog(*catalog, {mapFileNames.begin(), mapFileNames.end()},
+                [&table](const std::string &mapFileName, MapPresentation presentation)
+                {
+                    table.setMapPresentation(mapFileName, std::move(presentation));
+                },
+                error))
+        {
+            std::cerr << "Failed to load " << catalogPath << ": " << error << '\n';
+            return false;
+        }
+    }
+
+    // The global program's text as a map load puts it together.
+    if (const std::optional<std::string> global =
+            readFirstExistingText(assetFileSystem, buildLuaScriptPathCandidates("Global", true), path))
+    {
+        scripts += appendLuaGlobalScriptOverlays(assetFileSystem, activeRulesetRoot(), *global, path,
+            activeScenarioRoot());
+    }
+
+    table.readScripts(scripts);
+
+    for (const ContentModHandIn &handIn : m_contentHandIns)
+    {
+        table.addHandIn(handIn);
+    }
+
+    m_questJournalTable = std::move(table);
     return true;
 }
 
@@ -5528,11 +5612,21 @@ bool GameDataLoader::preflightContentMods(
     if (pCandidate->loadContentModTables(assetFileSystem, pSave != nullptr))
     {
         std::string error;
-        if (pSave && !validateRequiredContentPackages(*pSave, pCandidate->getItemTable(), pCandidate->getHouseTable(),
-                pCandidate->getLoadedContentPackageSchemas(), error))
+        const auto fits = [&pCandidate, &error](const GameSaveData &save)
         {
-            problems.push_back(error);
-            return false;
+            return validateRequiredContentPackages(save, pCandidate->getItemTable(), pCandidate->getHouseTable(),
+                pCandidate->getLoadedContentPackageSchemas(), error);
+        };
+        if (pSave && !fits(*pSave))
+        {
+            // The load takes undefined items off the save's maps (dropUndefinedWorldItems): judged as it will be then.
+            const std::unique_ptr<GameSaveData> repaired = std::make_unique<GameSaveData>(*pSave);
+
+            if (dropUndefinedWorldItems(*repaired, pCandidate->getItemTable()).empty() || !fits(*repaired))
+            {
+                problems.push_back(error);
+                return false;
+            }
         }
         if (pSave)
         {
@@ -6726,6 +6820,17 @@ bool GameDataLoader::loadJournalTables(const Engine::AssetFileSystem &assetFileS
     {
         std::cerr << "Failed to parse journal quest table\n";
         return false;
+    }
+
+    for (const ContentModRecordOrigin &record : m_contentModProvenance["quests"].records)
+    {
+        uint32_t qbitId = 0;
+        const size_t name = record.key.rfind('/') + 1;
+
+        if (std::from_chars(record.key.data() + name, record.key.data() + record.key.size(), qbitId).ec == std::errc())
+        {
+            m_journalQuestTable.setMod(qbitId, record.source.mod);
+        }
     }
 
     if (!m_journalHistoryTable.loadFromRows(historyRows))
@@ -10482,6 +10587,24 @@ bool GameDataLoader::loadSelectedMap(
             if (minimap.empty())
             {
                 minimap = contentModMinimapName(pOwner->id, selectedMap->fileName);
+            }
+        }
+    }
+
+    if (mapLoadPurpose == MapLoadPurpose::FullGameplay || mapLoadPurpose == MapLoadPurpose::HeadlessGameplay)
+    {
+        for (std::optional<MapDeltaData> *pMapDelta : {&loadedMap->outdoorMapDeltaData, &loadedMap->indoorMapDeltaData})
+        {
+            if (!*pMapDelta)
+            {
+                continue;
+            }
+
+            for (const UndefinedMapItem &item : dropUndefinedMapItems((*pMapDelta)->actors, (*pMapDelta)->spriteObjects,
+                     [this](uint32_t itemId) { return m_itemTable.get(itemId) != nullptr; }))
+            {
+                std::cerr << "Map " << selectedMap->fileName << ": " << item.holder << " item " << item.itemId
+                          << ", which no items table defines; the map loads without it\n";
             }
         }
     }

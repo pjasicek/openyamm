@@ -112,6 +112,7 @@ add_executable(openyamm_unit_tests
     MawMadnessLedgerTests.cpp
     MawTrainerHintTests.cpp
     TrainerDirectoryTests.cpp
+    QuestJournalTests.cpp
     CombatLogTests.cpp
     LootFilterTests.cpp
     WorldItemSpotterTests.cpp
@@ -402,15 +403,17 @@ add_executable(openyamm_unit_tests
     ../game/gameplay/HouseServiceRuntime.cpp
     ../game/gameplay/SharedPouch.cpp
     ../game/gameplay/JournalArcomageRuntime.cpp
-    ../game/gameplay/JournalQuestRuntime.cpp
     ../game/gameplay/MasteryTeacherDialog.cpp
     ../game/gameplay/HiveMindServices.cpp
+    ../game/gameplay/QuestJournal.cpp
+    ../game/gameplay/QuestScriptIndex.cpp
     ../game/gameplay/TrainerDirectory.cpp
     ../game/gameplay/HouseDoors.cpp
     ../game/gameplay/QuestHandInMarkers.cpp
     ../game/gameplay/NpcFollowerRuntime.cpp
     ../game/gameplay/ReputationRuntime.cpp
     ../game/gameplay/StealingRuntime.cpp
+    ../game/gameplay/StoryTextFormatter.cpp
     ../game/gameplay/GameplayProjectileService.cpp
     ../game/gameplay/GameplaySaveLoadUiSupport.cpp
     ../game/gameplay/GameplayScreenState.cpp

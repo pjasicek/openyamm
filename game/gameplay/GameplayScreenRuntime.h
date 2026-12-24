@@ -51,6 +51,8 @@ class ItemTable;
 class MergedComplexItemPictureTable;
 class MonsterProjectileTable;
 class MapStats;
+class QuestJournalTable;
+struct QuestJournal;
 class MonsterTable;
 class Mm9HirelingTable;
 class Mm9TransportRouteTable;
@@ -572,6 +574,9 @@ public:
     std::vector<GameplayKnownMapEntrance> knownMapEntrances() const;
     // The current map's house doors with a quest hand-in marker (GameSession::questMarkerDoors).
     const std::vector<QuestMarkerDoor> &questMarkerDoors() const;
+    // Every quest with its state for the party now (GameSession::buildQuestJournal), and the tables behind it.
+    std::shared_ptr<const QuestJournal> buildQuestJournal();
+    const QuestJournalTable *questJournalTable() const;
     bool ensureTownPortalDestinationsLoaded();
     bool ensureDimensionDoorDestinationsLoaded();
     // Makes the request the door it names, as this game's list has it for the party. False: no such door here.

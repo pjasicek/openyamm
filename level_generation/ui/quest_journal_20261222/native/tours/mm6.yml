@@ -1,0 +1,27 @@
+# --world mm6 --map oute3.odm --seconds 45
+output_dir: ../images
+exit: true
+steps:
+- wait: 2
+- console: qbit set 1105 1107 1108 1112
+- wait: 0.35
+- console: qbit clear 1105 1107 1108
+- wait: 0.35
+- console: qbit set 1106 1110 1113 1114 1120 1129 1140 1515 1516
+- wait: 0.35
+- action: quest_book
+- wait: 0.35
+- wait: 0.6
+- pointer_move: [744, 26]
+- capture: mm6-01-todo
+- wait: 0.35
+- click: [611, 122]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm6-02-log
+- wait: 0.35
+- click: [470, 281]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm6-03-place
+- wait: 0.35

@@ -154,6 +154,18 @@ public:
     // "after a promotion"). Standard: that cap.
     virtual SkillMastery promotedMasteryCap(
         const Character &character, const std::string &canonicalSkill, SkillMastery promotedClassCap) const;
+    // Whether a known skill gains every mastery by its level alone, whatever the class, in a party of this many
+    // members. Standard: none; MAW: a lone character's utility skills (MawSoloMasterySkills).
+    virtual bool masteriesByLevel(const std::string &canonicalSkill, size_t partySize) const;
+    // What the character reaches in the skill now and through its class's promotions, given the class table's caps: the
+    // skill popup and party creation show it. Never less than the mastery the character has. What a teacher teaches is
+    // masteryCap alone.
+    SkillMasteryReach masteryReach(
+        const Character &character,
+        const std::string &canonicalSkill,
+        SkillMastery classCap,
+        SkillMastery promotedClassCap,
+        size_t partySize) const;
 
     // What resetting the character's skills costs, or nothing when the rules have no reset (Standard).
     virtual std::optional<int> skillResetCost(const Character &character) const;

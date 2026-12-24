@@ -1,0 +1,24 @@
+id: coop.net_own_hit_points_indoor
+title: "Co-op - a guest sees the full hit points of a monster that has its own"
+world: mm6
+mode: faithful
+tags: [coop, mm6, regression]
+steps:
+  # Q (actor 0 of the Temple of the Snake) has 16000 hit points from place_mon.txt instead of his row's 17 (OY-631).
+  - new_game_flow: {start_map: oute3.odm}
+  - load_map: {map: 6t8.blv}
+  - advance_runtime: {seconds: 0.5}
+  - coop_guest: {}
+  - new_game_flow: {start_map: oute3.odm}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: 0, current_hp: 16000, max_hp: 16000}}
+  - assert: {actor_visible: {actor_index: 0, current_hp: 16000, max_hp: 16000}}
+    game: guest
+  # Wounds reach the guest; the maximum stays.
+  - damage_actor: {actor_index: 0, amount: 7000}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_visible: {actor_index: 0, current_hp: 9000, max_hp: 16000}}
+  - assert: {actor_visible: {actor_index: 0, current_hp: 9000, max_hp: 16000}}
+    game: guest

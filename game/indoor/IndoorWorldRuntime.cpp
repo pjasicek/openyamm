@@ -8196,10 +8196,10 @@ bool IndoorWorldRuntime::applyIndoorActorProjectileRequest(const ActorProjectile
     }
 
     MonsterTable::MonsterStatsEntry projectileStats = *pStats;
-    if (!projectileRequest.projectileTokenOverride.empty()
-        && projectileRequest.ability == GameplayActorAttackAbility::Attack2)
+    if (!projectileRequest.projectileTokenOverride.empty())
     {
-        projectileStats.attack2MissileType = projectileRequest.projectileTokenOverride;
+        (projectileRequest.ability == GameplayActorAttackAbility::Attack1 ? projectileStats.attack1MissileType
+            : projectileStats.attack2MissileType) = projectileRequest.projectileTokenOverride;
     }
 
     if (!definitionResolved
@@ -12707,6 +12707,7 @@ std::optional<GameplayMonsterBolsterResult> IndoorWorldRuntime::resolveActorBols
         .bolsterMonstersEnabled = m_bolsterMonstersEnabled,
         .playerCount = healthPlayerCountFor(actor),
         .pExistingFacts = &actor.rulesetFacts,
+        .uniqueNameId = actor.uniqueNameIndex,
     };
     const MonsterRules &rules = gameRulesFor(m_pParty).monsters;
     GameplayMonsterBolsterResult bolster = rules.resolveMonster(
@@ -12875,7 +12876,8 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
     facts.stats.hasSpell2 = pStats->hasSpell2 || bolster.generatedSpell2Id != 0;
     facts.stats.spell1Name = pStats->spell1Name;
     facts.stats.spell2Name = pStats->spell2Name;
-    facts.stats.attack1DamageType = aiState.attack1DamageType;
+    facts.stats.attack1DamageType = bolster.attack1MissileType.empty()
+        ? aiState.attack1DamageType : GameMechanics::parseCombatDamageType(bolster.attack1MissileType);
     facts.stats.attack2DamageType = aiState.attack2DamageType;
     facts.stats.spell1Id = aiState.spell1Id;
     facts.stats.spell1DamageType = aiState.spell1DamageType;
@@ -12921,15 +12923,16 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
     facts.stats.attack2Damage.diceSides =
         bolster.copyAttack1DamageToAttack2 ? bolster.attack1DamageDiceSides : bolster.attack2DamageDiceSides;
     facts.stats.attack2Damage.bonus = bolster.attack2DamageBonus;
-    facts.stats.attackConstraints.attack1IsRanged = pStats->attack1HasMissile;
+    facts.stats.attackConstraints.attack1IsRanged = pStats->attack1HasMissile || !bolster.attack1MissileType.empty();
+    facts.stats.attack1MissileTypeOverride = bolster.attack1MissileType;
     facts.stats.attackConstraints.attack2IsRanged = pStats->attack2HasMissile || bolster.generatedAttack2IsRanged;
     facts.stats.attack2MissileTypeOverride = bolster.generatedAttack2MissileType;
     facts.stats.attackConstraints.blindActive = aiState.spellEffects.blindRemainingSeconds > 0.0f;
     facts.stats.attackConstraints.darkGraspActive = aiState.spellEffects.darkGraspRemainingSeconds > 0.0f;
     facts.stats.attackConstraints.silenced = aiState.spellEffects.silenceRemainingSeconds > 0.0f;
     facts.stats.attackConstraints.spellSilenced = aiState.spellEffects.arcane.silenceRemainingSeconds > 0.0f;
-    facts.stats.attackConstraints.attack1IsMagical = aiState.attack1DamageType != CombatDamageType::Physical;
-    facts.stats.attackConstraints.attack2IsMagical = aiState.attack2DamageType != CombatDamageType::Physical;
+    facts.stats.attackConstraints.attack1IsMagical = facts.stats.attack1DamageType != CombatDamageType::Physical;
+    facts.stats.attackConstraints.attack2IsMagical = facts.stats.attack2DamageType != CombatDamageType::Physical;
     facts.stats.attackConstraints.rangedCommitAllowed = true;
 
     facts.runtime.motionState = aiState.motionState;
@@ -18514,6 +18517,7 @@ bool IndoorWorldRuntime::actorInspectState(
     state.attack1Damage.diceRolls = bolster.attack1DamageDiceRolls;
     state.attack1Damage.diceSides = bolster.attack1DamageDiceSides;
     state.attack1Damage.bonus = bolster.attack1DamageBonus;
+    state.attack1MissileType = bolster.attack1MissileType;
     state.attack2Damage.diceRolls =
         bolster.copyAttack1DamageToAttack2 ? bolster.attack1DamageDiceRolls : bolster.attack2DamageDiceRolls;
     state.attack2Damage.diceSides =
@@ -18704,6 +18708,7 @@ std::optional<GameplayCombatActorInfo> IndoorWorldRuntime::combatActorInfoById(u
                     .bolsterMonstersEnabled = m_bolsterMonstersEnabled,
                     .playerCount = pActor != nullptr ? healthPlayerCountFor(*pActor) : m_monsterHealthPlayerCount,
                     .pExistingFacts = pActor != nullptr ? &pActor->rulesetFacts : nullptr,
+                    .uniqueNameId = pActor != nullptr ? pActor->uniqueNameIndex : 0,
                 },
                 *pStats,
                 pMonsterEntry);
@@ -21532,6 +21537,7 @@ int IndoorWorldRuntime::effectiveIndoorActorArmorClass(
                 .bolsterMonstersEnabled = m_bolsterMonstersEnabled,
                 .playerCount = healthPlayerCountFor(actor),
                 .pExistingFacts = &actor.rulesetFacts,
+                .uniqueNameId = actor.uniqueNameIndex,
             },
             stats,
             pMonsterEntry);
@@ -22637,7 +22643,10 @@ void IndoorWorldRuntime::refreshRulesetMonsters(uint32_t onlyGroup)
     {
         const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
 
-        if (actor.hp > 0 && (onlyGroup ? actor.group == onlyGroup : !actor.rulesetFacts.empty()))
+        const bool sizedByRules = !actor.rulesetFacts.empty()
+            || (m_pMonsterTable != nullptr && m_pMonsterTable->placedNumbers(actor.uniqueNameIndex) != nullptr);
+
+        if (actor.hp > 0 && (onlyGroup ? actor.group == onlyGroup : sizedByRules))
         {
             refreshRulesetMonster(actorIndex);
         }
@@ -23330,9 +23339,6 @@ void IndoorWorldRuntime::refreshRulesetMonster(size_t actorIndex)
 
     MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
     MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
-    const int previousMaxHp = actor.rulesetFacts.maxHp > 0 ? actor.rulesetFacts.maxHp
-        : aiState.bolster                                   ? aiState.bolster->maxHp
-                                                            : actor.hp;
     const std::optional<GameplayMonsterBolsterResult> bolster = resolveActorBolster(actor);
 
     if (!bolster)
@@ -23340,8 +23346,30 @@ void IndoorWorldRuntime::refreshRulesetMonster(size_t actorIndex)
         return;
     }
 
-    // Keep the share of health the actor has left.
-    const float healthFraction = previousMaxHp > 0 ? float(actor.hp) / float(previousMaxHp) : 1.0f;
+    // A save from before the actor had hit points of its own (MonsterTable::placedNumbers): it had what its row and
+    // the monster bolster give. With its row's own hit points it was unhurt, though the bolster may be on by now.
+    const bool newHitPoints = actor.rulesetFacts.maxHp <= 0 && bolster->rulesetFacts.maxHp > 0
+        && m_pMonsterTable != nullptr && m_pMonsterTable->placedNumbers(actor.uniqueNameIndex) != nullptr;
+    std::optional<GameplayMonsterBolsterResult> unnamedBolster;
+
+    if (newHitPoints)
+    {
+        MapDeltaActor unnamed = actor;
+        unnamed.uniqueNameIndex = 0;
+        unnamedBolster = resolveActorBolster(unnamed);
+    }
+
+    const int previousMaxHp = unnamedBolster ? unnamedBolster->maxHp
+        : actor.rulesetFacts.maxHp > 0     ? actor.rulesetFacts.maxHp
+        : aiState.bolster                  ? aiState.bolster->maxHp
+                                           : actor.hp;
+
+    // Keep the share of health the actor has left; the row's hit points may have been bolstered.
+    const float healthShare = previousMaxHp > 0 ? float(actor.hp) / float(previousMaxHp) : 1.0f;
+    const MonsterTable::MonsterStatsEntry *pStats =
+        newHitPoints ? findIndoorActorStats(m_pMonsterTable, actor) : nullptr;
+    const bool unhurt = pStats != nullptr && actor.hp == pStats->hitPoints;
+    const float healthFraction = unhurt ? 1.0f : newHitPoints ? std::min(1.0f, healthShare) : healthShare;
     actor.hp = actor.hp > 0 ? std::max(1, int(std::lround(healthFraction * float(bolster->maxHp)))) : actor.hp;
     if (actor.rulesetFacts.bossAffix != bolster->rulesetFacts.bossAffix)
     {
@@ -28687,6 +28715,7 @@ void IndoorWorldRuntime::applyMapReentryReset()
                             .playerCount = healthPlayerCountFor(actor),
                             // The rules keep what they rolled for the actor (a boss, a risen monster).
                             .pExistingFacts = &actor.rulesetFacts,
+                            .uniqueNameId = actor.uniqueNameIndex,
                         },
                         *pStats,
                         pMonsterEntry)

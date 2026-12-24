@@ -352,6 +352,7 @@ enum class MasteryRequirementFailure
     IntellectTooLow,
     PersonalityTooLow,
     EnduranceTooLow,
+    SecondSkillTooLow,
 };
 
 MasteryRequirementFailure masteryRequirementFailure(
@@ -440,20 +441,12 @@ MasteryRequirementFailure masteryRequirementFailure(
             return MasteryRequirementFailure::General;
         }
 
-        if (skillName == "Dodging")
+        if (const std::optional<SecondMasteryRequirement> second = secondMasteryRequirement(skillName, targetMastery))
         {
-            const CharacterSkill *pUnarmed = character.findSkill("Unarmed");
-            return pUnarmed != nullptr && pUnarmed->level >= 10
+            const CharacterSkill *pSecond = character.findSkill(second->skillName);
+            return pSecond != nullptr && pSecond->level >= second->level
                 ? MasteryRequirementFailure::None
-                : MasteryRequirementFailure::General;
-        }
-
-        if (skillName == "Unarmed")
-        {
-            const CharacterSkill *pDodging = character.findSkill("Dodging");
-            return pDodging != nullptr && pDodging->level >= 10
-                ? MasteryRequirementFailure::None
-                : MasteryRequirementFailure::General;
+                : MasteryRequirementFailure::SecondSkillTooLow;
         }
 
         return MasteryRequirementFailure::None;
@@ -478,6 +471,39 @@ std::string joinPromotionClassNames(const std::vector<std::string> &classNames)
 
     return result;
 }
+}
+
+std::optional<SecondMasteryRequirement> secondMasteryRequirement(
+    const std::string &skillName,
+    SkillMastery targetMastery
+)
+{
+    if (targetMastery == SkillMastery::Grandmaster && skillName == "Dodging")
+    {
+        return SecondMasteryRequirement{"Unarmed", SecondGrandmasterSkillLevel};
+    }
+
+    if (targetMastery == SkillMastery::Grandmaster && skillName == "Unarmed")
+    {
+        return SecondMasteryRequirement{"Dodging", SecondGrandmasterSkillLevel};
+    }
+
+    return std::nullopt;
+}
+
+std::string secondMasteryRequirementText(
+    const SkillRules &rules,
+    const Character &character,
+    const std::string &skillName,
+    SkillMastery targetMastery
+)
+{
+    const std::optional<SecondMasteryRequirement> second = secondMasteryRequirement(skillName, targetMastery);
+    return second
+        ? Engine::tr("needs skill {level} in {skill}",
+            {{"level", second->level},
+             {"skill", Engine::localize(rules.skillDisplayName(character, second->skillName), "skill")}})
+        : std::string {};
 }
 
 std::optional<MasteryTeacherEvaluation> evaluateMasteryTeacherTopic(
@@ -604,6 +630,17 @@ std::optional<MasteryTeacherEvaluation> evaluateSkillMasteryTraining(
         {
             evaluation.displayText =
                 Engine::tr("You must have at least 50 base Endurance to learn Master Bodybuilding.");
+        }
+        else if (requirementFailure == MasteryRequirementFailure::SecondSkillTooLow)
+        {
+            const SecondMasteryRequirement second =
+                *secondMasteryRequirement(evaluation.skillName, evaluation.targetMastery);
+            const SkillRules &rules = party.rules().skills;
+            evaluation.displayText = Engine::tr(
+                "You must have at least skill {level} in {second_skill} to become a Grandmaster of {skill}.",
+                {{"level", second.level},
+                 {"second_skill", Engine::localize(rules.skillDisplayName(*pCharacter, second.skillName), "skill")},
+                 {"skill", Engine::localize(rules.skillDisplayName(*pCharacter, evaluation.skillName), "skill")}});
         }
         else
         {

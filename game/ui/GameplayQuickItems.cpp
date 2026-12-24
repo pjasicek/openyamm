@@ -176,38 +176,6 @@ struct PickerLayout
     float unit = 1;
 };
 
-std::optional<PickerLayout> pickerLayout(GameplayScreenRuntime &context, int width, int height, size_t member)
-{
-    const std::optional<RingLayout> ring = ringLayout(context, width, height, member);
-
-    if (!ring)
-    {
-        return std::nullopt;
-    }
-
-    PickerLayout layout;
-    const float u = ring->unit;
-    layout.unit = u;
-    const float panelWidth = 300 * u;
-    const float panelHeight = 2 * ring->backdrop.radius;
-    const bool right = ring->backdrop.x < float(width) / 2;
-    const float x = right ? ring->backdrop.x + ring->backdrop.radius + 8 * u
-                          : ring->backdrop.x - ring->backdrop.radius - 8 * u - panelWidth;
-    const float y = std::clamp(ring->backdrop.y - ring->backdrop.radius, 4 * u, float(height) - panelHeight - 4 * u);
-    layout.panel = {std::clamp(x, 4 * u, float(width) - panelWidth - 4 * u), y, panelWidth, panelHeight};
-    const Box &panel = layout.panel;
-    layout.rules[1] = {panel.x + panel.width - 10 * u - 84 * u, panel.y + 10 * u, 84 * u, 22 * u};
-    layout.rules[0] = {layout.rules[1].x - 4 * u - 84 * u, panel.y + 10 * u, 84 * u, 22 * u};
-    const float footerHeight = 30 * u;
-    layout.list = {panel.x + 8 * u, panel.y + 40 * u, panel.width - 24 * u, panel.height - 40 * u - footerHeight - 6 * u};
-    layout.rowHeight = 38 * u;
-    layout.visibleRows = size_t(std::max(1.0f, std::floor(layout.list.height / layout.rowHeight)));
-    layout.track = {layout.list.x + layout.list.width + 4 * u, layout.list.y, 5 * u, layout.list.height};
-    layout.close = {panel.x + panel.width - 10 * u - 76 * u, panel.y + panel.height - footerHeight, 76 * u, 22 * u};
-    layout.clear = {layout.close.x - 6 * u - 90 * u, layout.close.y, 90 * u, 22 * u};
-    return layout;
-}
-
 int bagCount(const Party &party)
 {
     return std::max(1, party.rules().items.bagCount(party));
@@ -385,6 +353,55 @@ private:
     GameplayScreenRuntime &m_context;
 };
 
+std::optional<PickerLayout> pickerLayout(GameplayScreenRuntime &context, int width, int height, size_t member)
+{
+    const std::optional<RingLayout> ring = ringLayout(context, width, height, member);
+
+    if (!ring)
+    {
+        return std::nullopt;
+    }
+
+    PickerLayout layout;
+    const float u = ring->unit;
+    layout.unit = u;
+    // The buttons fit their labels, and the panel its buttons: some languages' are wider than the English ones.
+    const Painter paint(context);
+    const auto ruleWidth = [&](const std::string &label)
+    {
+        return std::max(84 * u, paint.width(TextFont, 11 * u, label) + 10 * u);
+    };
+    const auto buttonWidth = [&](const std::string &label, float least)
+    {
+        return std::max(least * u, paint.width("Fondamento", 14 * u, label) + 12 * u);
+    };
+    const std::array<float, 2> ruleWidths = {
+        ruleWidth(Engine::tr("Weakest first")), ruleWidth(Engine::tr("Strongest first"))};
+    const float clearWidth = buttonWidth(Engine::tr("Clear slot"), 90);
+    const float closeWidth = buttonWidth(Engine::tr("Close"), 76);
+    const float titleWidth = paint.width("Fondamento", 18 * u, Engine::tr("Slot {slot}", {{"slot", int64_t(6)}}));
+    const float panelWidth = std::max({300 * u, 34 * u + titleWidth + ruleWidths[0] + ruleWidths[1],
+        26 * u + clearWidth + closeWidth});
+    const float panelHeight = 2 * ring->backdrop.radius;
+    const bool right = ring->backdrop.x < float(width) / 2;
+    const float x = right ? ring->backdrop.x + ring->backdrop.radius + 8 * u
+                          : ring->backdrop.x - ring->backdrop.radius - 8 * u - panelWidth;
+    const float y = std::clamp(ring->backdrop.y - ring->backdrop.radius, 4 * u, float(height) - panelHeight - 4 * u);
+    layout.panel = {std::clamp(x, 4 * u, float(width) - panelWidth - 4 * u), y, panelWidth, panelHeight};
+    const Box &panel = layout.panel;
+    layout.rules[1] = {panel.x + panel.width - 10 * u - ruleWidths[1], panel.y + 10 * u, ruleWidths[1], 22 * u};
+    layout.rules[0] = {layout.rules[1].x - 4 * u - ruleWidths[0], panel.y + 10 * u, ruleWidths[0], 22 * u};
+    const float footerHeight = 30 * u;
+    layout.list = {panel.x + 8 * u, panel.y + 40 * u, panel.width - 24 * u, panel.height - 40 * u - footerHeight - 6 * u};
+    layout.rowHeight = 38 * u;
+    layout.visibleRows = size_t(std::max(1.0f, std::floor(layout.list.height / layout.rowHeight)));
+    layout.track = {layout.list.x + layout.list.width + 4 * u, layout.list.y, 5 * u, layout.list.height};
+    layout.close = {
+        panel.x + panel.width - 10 * u - closeWidth, panel.y + panel.height - footerHeight, closeWidth, 22 * u};
+    layout.clear = {layout.close.x - 6 * u - clearWidth, layout.close.y, clearWidth, 22 * u};
+    return layout;
+}
+
 // The member's state as the hub says it: ready, recovering (and who gives the next drink, where drinks cost
 // recovery), or nobody ready.
 std::string hubState(GameplayScreenRuntime &context, const Party &party, size_t member)
@@ -501,14 +518,14 @@ void renderPicker(GameplayScreenRuntime &context, const Party &party, const Char
         paint.fill({layout.track.x, layout.track.y + offset, layout.track.width, thumb}, Thumb);
     }
 
-    const auto button = [&](const Box &box, const char *pLabel)
+    const auto button = [&](const Box &box, const std::string &label)
     {
         paint.fill(box, ChipFill);
         paint.frame(box, std::max(1.0f, u), ChipOnBorder);
-        paint.text("Fondamento", 14 * u, abgr(0xe8d1a4), pLabel, box.x + box.width / 2, box.y + 3 * u, 1);
+        paint.text("Fondamento", 14 * u, abgr(0xe8d1a4), label, box.x + box.width / 2, box.y + 3 * u, 1);
     };
-    button(layout.clear, Engine::tr("Clear slot").c_str());
-    button(layout.close, Engine::tr("Close").c_str());
+    button(layout.clear, Engine::tr("Clear slot"));
+    button(layout.close, Engine::tr("Close"));
 }
 
 // The picker's clicks and wheel: true when the pointer was over it.
@@ -2056,7 +2073,8 @@ void GameplayQuickItems::renderHud(GameplayScreenRuntime &context, int width, in
             paint.frame(badge, std::max(1.0f, unit), count == 0 ? Bad : count <= 2 ? Warn : BadgeBorder);
             paint.text("Lucida", 13 * unit, count == 0 ? Bad : count <= 2 ? Warn : Ivory, countText,
                 badge.x + badge.width / 2, badge.y + 3 * unit, 1);
-            paint.text("Lucida", 12 * unit, Body, pItem->name, circle.x, circle.y + circle.radius + 4 * unit, 1);
+            paint.text("Lucida", 12 * unit, Body, Engine::localizeRecord(pItem->name, "item", pItem->itemId, "name"),
+                circle.x, circle.y + circle.radius + 4 * unit, 1);
         }
         else
         {
@@ -2081,7 +2099,14 @@ void GameplayQuickItems::renderHud(GameplayScreenRuntime &context, int width, in
 
     paint.disc(layout->hub, abgr(0x0d1716));
     paint.ring(layout->hub, 3.0f, false);
-    paint.text("Fondamento", 19 * unit, Label, pMember->displayName(), layout->hub.x, layout->hub.y - 16 * unit, 1);
+    // A long name shrinks to stay inside the hub, and is cut where its letters would get too small.
+    const std::string memberName = pMember->displayName();
+    const float nameRoom = 2 * layout->hub.radius - 14 * unit;
+    const float nameShare = std::clamp(
+        nameRoom / std::max(1.0f, paint.width("Fondamento", 19 * unit, memberName)), 0.6f, 1.0f);
+    const float nameHeight = 19 * unit * nameShare;
+    paint.text("Fondamento", nameHeight, Label, paint.fitted("Fondamento", nameHeight, memberName, nameRoom),
+        layout->hub.x, layout->hub.y - 16 * unit + (19 * unit - nameHeight) * 0.75f, 1);
     const std::string stateText = hubState(context, *pParty, state.quickItemRingMember);
     paint.text("Lucida", 11 * unit, stateText == Engine::tr("nobody ready") ? Warn : Muted, stateText, layout->hub.x,
         layout->hub.y + 8 * unit, 1);

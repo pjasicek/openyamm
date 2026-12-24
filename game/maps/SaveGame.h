@@ -249,6 +249,12 @@ bool validateRequiredContentPackageSchemas(
     const GameSaveData &data,
     const std::unordered_map<std::string, uint32_t> &loadedPackageSchemas,
     std::string &error);
+// Takes items that no items table defines off the saved maps: what monsters carry or left in their corpses, what lies
+// on the floor and what an event gave an NPC. Such a number comes from a map or a script that names an item the mod
+// does not have, and the save would not load for it. What the party owns (its packs, chests, stores and dropped items)
+// stays, for validateRequiredContentPackages to refuse. Call once the save's packages are known to be loaded. Returns
+// a line for the log for each item taken off.
+std::vector<std::string> dropUndefinedWorldItems(GameSaveData &data, const ItemTable &itemTable);
 bool validateRequiredContentPackages(
     const GameSaveData &data,
     const ItemTable &itemTable,

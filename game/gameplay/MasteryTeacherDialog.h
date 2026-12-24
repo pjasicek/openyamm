@@ -13,6 +13,8 @@ namespace OpenYAMM::Game
 class NpcDialogTable;
 class Party;
 class MergedTeacherTopicTable;
+class SkillRules;
+struct Character;
 
 struct MasteryTeacherEvaluation
 {
@@ -45,6 +47,28 @@ struct SkillMasteryTrainingRequest
     bool checkGold = true;
 };
 
+// Grandmaster Dodging and Grandmaster Unarmed each need skill 10 in the other.
+inline constexpr uint32_t SecondGrandmasterSkillLevel = 10;
+
+struct SecondMasteryRequirement
+{
+    std::string skillName;
+    uint32_t level = 0;
+};
+
+// The other skill a mastery needs besides its own level; none for most masteries.
+std::optional<SecondMasteryRequirement> secondMasteryRequirement(
+    const std::string &skillName,
+    SkillMastery targetMastery
+);
+// That need in words for the skill cards and the Trainers page, the skill named as the character's sheet names it (a
+// MAW Dragon's Unarmed is Fangs); empty when there is none.
+std::string secondMasteryRequirementText(
+    const SkillRules &rules,
+    const Character &character,
+    const std::string &skillName,
+    SkillMastery targetMastery
+);
 std::optional<MasteryTeacherTopicDefinition> resolveMasteryTeacherTopic(
     uint32_t topicId,
     const MergedTeacherTopicTable *pTeacherTopicTable

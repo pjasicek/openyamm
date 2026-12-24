@@ -262,7 +262,7 @@ std::string mawTrainerHintText(
         }
     }
 
-    query.soloMastery = party.members().size() == 1 && mawIsSoloMasterySkill(canonicalSkill);
+    query.soloMastery = rules.gameRules().skills.masteriesByLevel(canonicalSkill, party.members().size());
 
     if (pCurrentMap != nullptr)
     {

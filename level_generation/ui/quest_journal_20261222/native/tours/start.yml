@@ -1,0 +1,18 @@
+# --world mm8 --map out01.odm --seconds 40 (each unmet_quests setting)
+output_dir: ../images
+exit: true
+steps:
+- wait: 2
+- action: quest_book
+- wait: 0.35
+- wait: 0.6
+- pointer_move: [744, 26]
+- capture: start-01-todo
+- wait: 0.35
+- click: [611, 122]
+- wait: 0.35
+- click: [678, 227]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: start-02-unmet
+- wait: 0.35

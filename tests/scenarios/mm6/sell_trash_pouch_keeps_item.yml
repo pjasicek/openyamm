@@ -1,0 +1,38 @@
+id: mm6.sell_trash_pouch_keeps_item
+title: "Sell trash on the New loot tab: an item clicked to be kept is kept, also after choosing another member"
+world: mm6
+mode: faithful
+tags: [mm6, shop, inventory]
+steps:
+  # The pouch is the party's: its picks do not belong to the member who was active when they were made (OY-1192).
+  - new_game_flow:
+      start_map: oute3.odm
+      party_pouches: true
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Kni, class: Knight, level: 30, skills: [{name: Merchant, level: 1, mastery: 1}], equipment: {}}
+          - {name: Cle, class: Cleric, level: 30, skills: [{name: Merchant, level: 1, mastery: 1}], equipment: {}}
+  # Three swords as loot.
+  - console: {line: "coop pouch find 1"}
+  - console: {line: "coop pouch find 2"}
+  - console: {line: "coop pouch find 3"}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 13}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Display Equipment"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Sell"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        local before = gold()
+        hud_click(349, 12) -- The New loot tab.
+        hud_click(548, 263) -- Sell trash: all three.
+        hud_click(152, 432) -- Another member.
+        hud_click(20, 45) -- Keep the first sword.
+        hud_click(548, 221) -- Sell the picked items.
+        local message = status()
+        log("after: gold +" .. (gold() - before) .. ", " .. message)
+        assert(gold() > before and string.find(message, "Sold 2 items", 1, true), message)

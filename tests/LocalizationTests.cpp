@@ -65,7 +65,9 @@ struct ModTextFixture
         writeTextFile(assets / "languages" / "ts" / "language.yml", "name: Test\n");
         writeTextFile(assets / "languages" / "ts" / "text" / "engine.po",
                       "msgid \"Long Sword\"\nmsgstr \"Dlouhy mec\"\n\n"
-                      "msgid \"Seal\"\nmsgstr \"Pecet hry\"\n");
+                      "msgid \"Seal\"\nmsgstr \"Pecet hry\"\n\n"
+                      "msgctxt \"item:3.name\"\nmsgid \"Seal\"\nmsgstr \"Tulen\"\n\n"
+                      "msgctxt \"map:out01.name\"\nmsgid \"Seal\"\nmsgstr \"Tuleni zatoka\"\n");
         // The isle's own item, a text of the game's item 1 it has no right to, its topic answer, and a context-free
         // "Seal" the cove also translates.
         writeTextFile(root / "mods" / "isle" / "languages" / "ts" / "text" / "mod.po",
@@ -143,6 +145,30 @@ TEST_CASE("Localization: two content mods translate the same English apart")
     CHECK(localizeRecord("Seal", "item", 15002, "name") == "Znak zatoky");
     CHECK(localizeOwned("Seal", "isle", "item:14004.name") == "Pecet ostrova");
     CHECK(localizeRecord("Seal", "item", 2, "name") == "Pecet hry");
+}
+
+TEST_CASE("Localization: the game's own record with a translation of its own keeps it apart from equal English")
+{
+    ModTextFixture fixture;
+    const auto check = []()
+    {
+        // The animal, not the stamp: item 3's entry comes before the context-free one, for that item alone.
+        CHECK(localizeRecord("Seal", "item", 3, "name") == "Tulen");
+        CHECK(localizeKnownRecord("Seal", "item", 3, "name") == "Tulen");
+        CHECK(OpenYAMM::Game::ItemRuntime::localizedName(itemOf(3, "Seal")) == "Tulen");
+        CHECK(localizeMapName("Seal", "out01.odm") == "Tuleni zatoka");
+        CHECK(localizeRecord("Seal", "item", 2, "name") == "Pecet hry");
+        CHECK(localizeRecord("Seal", "spell", 3, "name") == "Pecet hry");
+        CHECK(localize("Seal") == "Pecet hry");
+        // A ruleset that renamed the item: its new English is looked up as usual.
+        CHECK(localizeRecord("Long Sword", "item", 3, "name") == "Dlouhy mec");
+    };
+    check();
+    // The same without content mods, the usual game.
+    setModTexts({}, {});
+    check();
+    REQUIRE(activateLanguage(fixture.fs, EnglishLanguageId));
+    CHECK(localizeRecord("Seal", "item", 3, "name") == "Seal");
 }
 
 TEST_CASE("Localization: _ModText speaks the owning mod's translation")
@@ -430,6 +456,18 @@ TEST_CASE("Localization: contexts, world files and plurals in a catalogue")
     REQUIRE(catalog.findInWorldFiles("Celeste") != nullptr);
     CHECK(*catalog.findInWorldFiles("Celeste") == "天界");
     CHECK(catalog.findInWorldFiles("Door") == nullptr);
+}
+
+TEST_CASE("Localization: a translation may drop or repeat the leader's pronouns, and no other story code")
+{
+    const std::string english = "%31 told %32 companions what %33 saw on %30.";
+    CHECK(translationMismatch(english, "%31 vyprávěl na %30, co viděl.").empty());
+    CHECK(translationMismatch(english, "%33 %31 %32 %32 %30").empty());
+    // One the English lacks would print a pronoun nobody meant; the name and the date have to stay.
+    CHECK_FALSE(translationMismatch(english, "%31 %32 %33 %34 %30").empty());
+    CHECK_FALSE(translationMismatch(english, "%32 %33 %30").empty());
+    CHECK_FALSE(translationMismatch(english, "%31 %32 %33").empty());
+    CHECK_FALSE(translationMismatch("It passes to %35.", "Es geht über.").empty());
 }
 
 TEST_CASE("Localization: placeholders are filled by name and unknown braces stay")

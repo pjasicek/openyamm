@@ -20,11 +20,13 @@
 
 #include <doctest/doctest.h>
 
+#include <algorithm>
 #include <chrono>
 #include <filesystem>
 #include <optional>
 #include <random>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -208,6 +210,91 @@ TEST_CASE("content mod relic never rolls, and a mod item is its mod's package")
 
     CHECK(rolls(shippedRelic));
     CHECK_FALSE(rolls(14001));
+}
+
+TEST_CASE("a save drops undefined items from its maps and still refuses one the party holds")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    AssetFileSystem assetFileSystem;
+    REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1, "mm7"));
+    GameDataLoader loader;
+    REQUIRE(loader.loadCommonForGameplay(assetFileSystem));
+    const ItemTable &items = loader.getItemTable();
+    REQUIRE(items.get(4004) == nullptr);
+    GameSaveData save;
+    std::string error;
+    const auto loads = [&]()
+    {
+        return validateRequiredContentPackages(
+            save, items, loader.getHouseTable(), loader.getLoadedContentPackageSchemas(), error);
+    };
+
+    // Indoors: a carrier, a corpse, an event's gifts and the floor, each beside an item that exists.
+    IndoorSceneRuntime::Snapshot &scene = save.indoorSceneStates["castle.blv"];
+    MapDeltaData &map = scene.mapDeltaData.emplace();
+    map.actors.resize(2);
+    map.actors[0].carriedItemId = 4004;
+    map.actors[1].carriedItemId = 1;
+    map.spriteObjects.resize(3);
+    writeSpriteObjectContainedItemPayload(map.spriteObjects[0].rawContainingItem, 4004);
+    writeSpriteObjectContainedItemPayload(map.spriteObjects[1].rawContainingItem, 1);
+    map.spriteObjects[2].heldItem.emplace().objectDescriptionId = 4004;
+    auto &corpse = scene.worldRuntime.mapActorCorpseViews.emplace_back().emplace();
+    corpse.items.resize(3);
+    corpse.items[0].item.objectDescriptionId = 4004;
+    corpse.items[1].item.objectDescriptionId = 1;
+    corpse.items[2].isGold = true;
+    EventRuntimeState &events = scene.eventRuntimeState.emplace();
+    events.actorItemOverrides = {{0, 4004}, {1, 1}};
+    events.actorExtraItemOverrides[0] = {4004, 1};
+
+    // Outdoors: a carrier and the ground.
+    OutdoorWorldRuntime::Snapshot &outside = save.outdoorWorldStates["out09.odm"];
+    outside.mapActors.emplace_back().specialItemId = 4004;
+    outside.worldItems.resize(2);
+    outside.worldItems[0].item.objectDescriptionId = 4004;
+    outside.worldItems[1].item.objectDescriptionId = 1;
+    save.party.campaign.npcItemOverrides[7] = 4004;
+
+    CHECK_FALSE(loads());
+    CHECK(error == "save references missing item definition 4004");
+    const std::vector<std::string> lines = dropUndefinedWorldItems(save, items);
+    CHECK(lines.size() == 8);
+    CHECK(std::find(lines.begin(), lines.end(), "castle.blv: monster 0 carries item 4004, which no items table "
+        "defines; it was removed") != lines.end());
+    CHECK_MESSAGE(loads(), error);
+
+    // The items that exist stay where they were.
+    CHECK(map.actors[0].carriedItemId == 0);
+    CHECK(map.actors[1].carriedItemId == 1);
+    CHECK((map.spriteObjects[0].attributes & SpriteAttrRemoved) != 0);
+    CHECK((map.spriteObjects[1].attributes & SpriteAttrRemoved) == 0);
+    CHECK((map.spriteObjects[2].attributes & SpriteAttrRemoved) != 0);
+    REQUIRE(corpse.items.size() == 2);
+    CHECK(corpse.items[0].item.objectDescriptionId == 1);
+    CHECK(corpse.items[1].isGold);
+    CHECK(events.actorItemOverrides == std::unordered_map<uint32_t, uint32_t>{{1, 1}});
+    CHECK(events.actorExtraItemOverrides[0] == std::vector<uint32_t>{1});
+    CHECK(outside.mapActors[0].specialItemId == 0);
+    REQUIRE(outside.worldItems.size() == 1);
+    CHECK(outside.worldItems[0].item.objectDescriptionId == 1);
+    CHECK(save.party.campaign.npcItemOverrides[7] == 0);
+    CHECK(dropUndefinedWorldItems(save, items).empty());
+
+    // What the party dropped or holds is its own: never taken, and the load is refused as before.
+    outside.worldItems[0].item.objectDescriptionId = 4004;
+    outside.worldItems[0].attributes = SpriteAttrDroppedByPlayer;
+    map.spriteObjects[1].attributes = SpriteAttrDroppedByPlayer;
+    writeSpriteObjectContainedItemPayload(map.spriteObjects[1].rawContainingItem, 4004);
+    CHECK(dropUndefinedWorldItems(save, items).empty());
+    CHECK_FALSE(loads());
+    outside.worldItems.clear();
+    map.spriteObjects.clear();
+    CHECK_MESSAGE(loads(), error);
+    save.party.waitingGivenItems.emplace_back().objectDescriptionId = 4004;
+    CHECK(dropUndefinedWorldItems(save, items).empty());
+    CHECK_FALSE(loads());
 }
 
 TEST_CASE("content mod item_effects give signed bonuses to a mod's own item and refuse a foreign item")

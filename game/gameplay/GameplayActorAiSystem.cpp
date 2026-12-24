@@ -3554,9 +3554,10 @@ void applyAttackImpactOutcome(const ActorAiFacts &actor, ActorAiUpdate &update)
         request.skillLevel = actor.stats.spell2SkillLevel;
         request.skillMastery = actor.stats.spell2SkillMastery;
     }
-    else if (actor.runtime.queuedAttackAbility == GameplayActorAttackAbility::Attack2)
+    else
     {
-        request.projectileTokenOverride = actor.stats.attack2MissileTypeOverride;
+        request.projectileTokenOverride = actor.runtime.queuedAttackAbility == GameplayActorAttackAbility::Attack2
+            ? actor.stats.attack2MissileTypeOverride : actor.stats.attack1MissileTypeOverride;
     }
 
     if (attackImpact.action == AttackImpactAction::RangedRelease)

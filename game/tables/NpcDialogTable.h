@@ -51,6 +51,8 @@ struct NpcEntry
     // npc.txt's optional "Title" column after Notes (a world's rows): a talk reads "{name}, {title}". Empty: the
     // profession's "{name} the {profession}", or the name.
     std::string title;
+    // Known for the generated townsfolk of a running game only: the "%03" of their lines is "her" instead of "his".
+    bool female = false;
 };
 
 // An NPC as its talk's title names it, localized: "{name}, {title}" with a title, else the profession's

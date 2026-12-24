@@ -1057,13 +1057,15 @@ std::optional<Party::Snapshot> CoopSession::guestCharacterToKeep() const
 
 namespace
 {
-// The guest's own game with its party as the host has it now. That game's own quests and journal stay, and its inn
+// The guest's own game with its party as the host has it now. That game's own quests and journal stay with its marks on them, and its inn
 // roster, which did not travel. A solo host took the party's first character alone: the others waited at home and are
 // back in their places behind it.
 void putCharacterIntoOwnGame(GameSaveData &game, Party::Snapshot character)
 {
     character.campaign = std::move(game.party.campaign);
     character.adventurersInnMembers = std::move(game.party.adventurersInnMembers);
+    // The bookmarks and notes made in the session are on the host's quests.
+    character.questMarks = std::move(game.party.questMarks);
 
     for (size_t index = character.members.size(); index < game.party.members.size(); ++index)
     {
@@ -1128,6 +1130,39 @@ void CoopSession::waitForOwnGameWrite()
     {
         m_guestOwnGameWrite.wait();
     }
+}
+
+std::optional<CharacterFile> CoopSession::readJoinCharacter(
+    const std::string &name,
+    std::filesystem::path &path,
+    std::string &error) const
+{
+    const std::optional<std::filesystem::path> filePath = characterFilePath(name);
+
+    if (!filePath)
+    {
+        error = "that is no character file's name";
+        return std::nullopt;
+    }
+
+    std::optional<CharacterFile> file = readCharacterFile(*filePath, error);
+
+    if (!file)
+    {
+        return std::nullopt;
+    }
+
+    if (const std::optional<SavedContentMod> missing = missingContentModOfCharacter(
+            file->contentMods, m_application.m_gameDataLoader.contentModSaveRecord().mods))
+    {
+        error = Engine::tr("This character needs the mod {mod} {version}, which is not on in this game. Join with "
+            "another character.",
+            {{"mod", m_application.contentModName(missing->id)}, {"version", missing->version}});
+        return std::nullopt;
+    }
+
+    path = *filePath;
+    return file;
 }
 
 void CoopSession::setJoinCharacter(CharacterFile file, std::filesystem::path path)

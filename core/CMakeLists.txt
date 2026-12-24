@@ -37,6 +37,7 @@ add_library(openyamm_core STATIC
     ../game/content/ContentModSelection.cpp
     ../game/party/SkillData.cpp
     ../game/content/ContentModTables.cpp
+    ../game/tables/JournalQuestEntry.cpp
     ../game/content/ContentModTableCatalog.cpp
     # Map event scripts.
     ../engine/scripting/LuaStateOwner.cpp
@@ -50,6 +51,7 @@ add_library(openyamm_core STATIC
     ../game/outdoor/OutdoorMapData.cpp
     ../game/indoor/IndoorMapData.cpp
     ../game/maps/MapDeltaData.cpp
+    ../game/maps/UndefinedMapItems.cpp
     ../game/maps/MapIdentity.cpp
     ../game/maps/DecorationGroundPlacement.cpp
     ../game/maps/ActorModelBindingCheck.cpp

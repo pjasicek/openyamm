@@ -101,6 +101,9 @@ constexpr float RowHeight = 14;
 constexpr float BlockPad = 4;
 constexpr float StatusTop = 316;
 constexpr float StatusHeight = 24;
+// The list's strip when its text needs two lines, between the list and the page number.
+constexpr float TallStatusTop = 311;
+constexpr float TallStatusHeight = 30;
 constexpr float PageNumberTop = 344;
 constexpr float HeaderHeight = 20;
 constexpr float CloseWidth = 60;
@@ -288,12 +291,21 @@ std::string requirementText(const Party &party, const TrainerEntry &entry)
     int price = entry.requiredGold != 0 ? int(entry.requiredGold) : masteryTeacherStandardCost(entry.skill,
         entry.mastery);
 
-    if (const Character *pMember = party.activeMember())
+    const Character *pMember = party.activeMember();
+
+    if (pMember != nullptr)
     {
         price = skills.masteryTeacherCost(*pMember, entry.skill, entry.mastery, price);
     }
 
     std::string text = Engine::tr("skill {level}", {{"level", level}});
+
+    // A second skill the mastery asks for (Grandmaster Dodging and Unarmed), before the price: the strip cuts the end.
+    if (pMember != nullptr)
+    {
+        const std::string second = secondMasteryRequirementText(skills, *pMember, entry.skill, entry.mastery);
+        text += second.empty() ? "" : ", " + second;
+    }
 
     if (price > 0)
     {
@@ -802,6 +814,32 @@ void renderStatus(const Painter &paint, const std::string &text)
         StatusTop + (StatusHeight - LabelText - 1) / 2);
 }
 
+// The list's strip: a text too long for one line (a house, two skills, a price and the mastery before) takes two.
+void renderListStatus(const Painter &paint, const std::string &text)
+{
+    constexpr float LineHeight = LabelText + 1;
+    constexpr float TextWidth = PageWidth - 16;
+    const std::vector<std::string> lines = paint.wrapped(LabelFont, LineHeight, text, TextWidth);
+
+    if (lines.size() < 2 || paint.width(LabelFont, LineHeight, text) <= TextWidth)
+    {
+        renderStatus(paint, text);
+        return;
+    }
+
+    std::string rest = lines[1];
+
+    for (size_t index = 2; index < lines.size(); ++index)
+    {
+        rest += " " + lines[index];
+    }
+
+    const float top = TallStatusTop + (TallStatusHeight - 2 * LineHeight) / 2;
+    paint.texture("obsidian_journal_note_bar", paint.rect(0, TallStatusTop, PageWidth, TallStatusHeight));
+    paint.text(LabelFont, LineHeight, Ink, lines.front(), 8, top);
+    paint.text(LabelFont, LineHeight, Ink, paint.fitted(LabelFont, LineHeight, rest, TextWidth), 8, top + LineHeight);
+}
+
 void renderMap(
     GameplayScreenRuntime &context,
     GameplayUiController::JournalScreenState &journal,
@@ -907,10 +945,9 @@ void renderMap(
 
 bool journalOwnerTabsShown(const GameplayUiController::JournalScreenState &journal)
 {
-    return journal.view == GameplayUiController::JournalView::Quests
-        || (journal.view == GameplayUiController::JournalView::Notes
-            && journal.notesCategory != GameplayUiController::JournalNotesCategory::Trainer
-            && journal.notesCategory != GameplayUiController::JournalNotesCategory::Arcomage);
+    return journal.view == GameplayUiController::JournalView::Notes
+        && journal.notesCategory != GameplayUiController::JournalNotesCategory::Trainer
+        && journal.notesCategory != GameplayUiController::JournalNotesCategory::Arcomage;
 }
 
 std::string journalOwner(const GameplayScreenRuntime &context,
@@ -929,15 +966,32 @@ std::string journalOwner(const GameplayScreenRuntime &context,
     return name.empty() ? "Shared" : name;
 }
 
+std::vector<std::pair<uint32_t, std::string>> journalOwnerTabs(const GameplayScreenRuntime &context)
+{
+    std::vector<std::pair<uint32_t, std::string>> tabs;
+
+    for (const TrainerContinent &continent : journalContinents(context))
+    {
+        tabs.emplace_back(continent.id, continent.name);
+    }
+
+    tabs.emplace_back(JournalSharedOwner, "Shared");
+    return tabs;
+}
+
 uint32_t journalOwnerTargetAt(const GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &page,
     float x, float y)
 {
-    // The continents' tabs, then Shared.
-    const std::vector<TrainerContinent> &continents = journalContinents(context);
-    const size_t count = continents.size() + 1;
-    for (size_t i = 0; i < count; ++i)
-        if (tabRect(page, i, count).contains(x, y))
-            return i < continents.size() ? continents[i].id : JournalSharedOwner;
+    const std::vector<std::pair<uint32_t, std::string>> tabs = journalOwnerTabs(context);
+
+    for (size_t i = 0; i < tabs.size(); ++i)
+    {
+        if (tabRect(page, i, tabs.size()).contains(x, y))
+        {
+            return tabs[i].first;
+        }
+    }
+
     return 0;
 }
 
@@ -946,12 +1000,12 @@ void renderJournalOwners(GameplayScreenRuntime &context, const GameplayUiControl
 {
     Painter paint(context, page);
     const std::string selected = journalOwner(context, journal);
-    const std::vector<TrainerContinent> &continents = journalContinents(context);
-    const size_t count = continents.size() + 1;
-    for (size_t i = 0; i < count; ++i)
+    const std::vector<std::pair<uint32_t, std::string>> tabs = journalOwnerTabs(context);
+
+    for (size_t i = 0; i < tabs.size(); ++i)
     {
-        const std::string name = i < continents.size() ? continents[i].name : "Shared";
-        const Rect tab = tabRect(page, i, count);
+        const std::string &name = tabs[i].second;
+        const Rect tab = tabRect(page, i, tabs.size());
         paint.button(tab, name == "Shared" ? Engine::tr("Shared") : Engine::localizeKnown(name),
             name == selected, tab.contains(x, y), false);
     }
@@ -1327,9 +1381,12 @@ void renderJournalTrainers(
     if (pHovered != nullptr && pParty != nullptr)
     {
         const TrainerEntry &entry = *pHovered->pEntry;
-        // The list already names the town, so a quest teacher's line has room for the requirement.
-        status = (entry.afterQuest ? afterQuestText() : trainerPlace(entry)) + " \xB7 "
-            + requirementText(*pParty, entry);
+        // The list already names the town, so a line that needs the room for the requirement leaves it out: a quest
+        // teacher's, and one that asks for a second skill, which names the house alone.
+        const std::string place = entry.afterQuest ? afterQuestText()
+            : secondMasteryRequirement(entry.skill, entry.mastery) ? Engine::localize(entry.houseName)
+            : trainerPlace(entry);
+        status = place + (place.empty() ? "" : " \xB7 ") + requirementText(*pParty, entry);
     }
     else
     {
@@ -1352,7 +1409,7 @@ void renderJournalTrainers(
             : Engine::tr("Try another word, or clear the search.");
     }
 
-    renderStatus(paint, status);
+    renderListStatus(paint, status);
 
     if (model.pages.size() > 1)
     {

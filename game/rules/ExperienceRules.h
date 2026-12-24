@@ -78,6 +78,8 @@ public:
     // continent (MAW: more for a party with levels banked elsewhere, the rest banked once for all of them, so every
     // recipient gets the same). Standard: the value.
     virtual int64_t eventExperience(Party &party, int64_t value, uint32_t continentId, size_t recipientCount) const;
+    // What eventExperience would give each member now, for display: nothing is banked.
+    virtual int64_t eventExperiencePreview(const Party &party, int64_t value, uint32_t continentId) const;
     // Extra gold for an NPC topic that paid gold and experience (MAW: gold x L / 100 + 250 L for the levels L banked
     // outside the continent). Standard: none.
     virtual int questGoldBonus(int gold, uint32_t continentId) const;

@@ -1,0 +1,34 @@
+# --world mm9 --map isleofashes.blv --seconds 60
+output_dir: ../images
+exit: true
+steps:
+- wait: 2
+- console: qbit set 90001 90002 90005
+- wait: 0.35
+- console: qbit clear 90001 90002
+- wait: 0.35
+- console: qbit set 90007 90009 90020 90030
+- wait: 0.35
+- action: quest_book
+- wait: 0.35
+- wait: 0.6
+- pointer_move: [744, 26]
+- capture: mm9-01-todo
+- wait: 0.35
+- click: [470, 274]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm9-02-first
+- wait: 0.35
+- key: Return
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm9-03-map
+- wait: 0.35
+- key: Return
+- wait: 0.35
+- click: [611, 122]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: mm9-04-log
+- wait: 0.35

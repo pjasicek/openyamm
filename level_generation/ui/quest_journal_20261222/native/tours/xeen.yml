@@ -1,0 +1,24 @@
+# --world xeen --map xeen_x1.odm --seconds 45
+output_dir: ../images
+exit: true
+steps:
+- wait: 2
+- key: Escape
+- wait: 0.6
+- console: qbit set 111020 111022
+- wait: 0.35
+- console: qbit clear 111020
+- wait: 0.35
+- console: qbit set 111040 111080
+- wait: 0.35
+- action: quest_book
+- wait: 0.35
+- wait: 0.6
+- pointer_move: [744, 26]
+- capture: xeen-01-todo
+- wait: 0.35
+- click: [611, 122]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: xeen-02-log
+- wait: 0.35

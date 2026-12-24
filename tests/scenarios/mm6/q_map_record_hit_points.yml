@@ -1,0 +1,88 @@
+id: mm6.q_map_record_hit_points
+title: "Temple of the Snake: Q is his map record in Standard, level 100 with 16000 hit points"
+world: mm6
+mode: faithful
+tags: [mm6, content]
+steps:
+  # MMMerge's 6t8.lua leaves Q (actor 0) out of the monster bolster, so he keeps his map record's 16000 hit points,
+  # level 100, armour class 60 and ranged 10D5+2 Air attack. They are columns of place_mon.txt (OY-631).
+  - new_game_flow: {start_map: oute3.odm}
+  - load_map: {map: 6t8.blv}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == 16000 and maximum == 16000, "first visit: " .. hp .. "/" .. maximum)
+        evt.SetMapActorHp(0, 9000)
+        SetValue(MapVar(60), 1)
+  - assert:
+      state_dump_map_var: {index: 60, value: 1}
+  # A loaded save keeps his wounds and his maximum.
+  - save_game: {name: q_wounded}
+  - load_game: q_wounded
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == 9000 and maximum == 16000, "loaded: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 2)
+  - assert:
+      state_dump_map_var: {index: 60, value: 2}
+  # Also when his wounds leave him his row's 17 hit points.
+  - lua_event: {source: 'evt.SetMapActorHp(0, 17)'}
+  - save_game: {name: q_at_17}
+  - load_game: q_at_17
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == 17 and maximum == 16000, "loaded at 17: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 3)
+  - assert:
+      state_dump_map_var: {index: 60, value: 3}
+  # Raised from the dead he is whole.
+  - lua_event: {source: 'evt.KillMapActor(0)'}
+  - advance_runtime: {seconds: 3}
+  - lua_event: {source: 'evt.ReviveMapActor(0)'}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == 16000 and maximum == 16000, "revived: " .. hp .. "/" .. maximum)
+        evt.SetMapActorHp(0, 9000)
+        SetValue(MapVar(60), 4)
+  - assert:
+      state_dump_map_var: {index: 60, value: 4}
+  # Back on the map he is healed, like every monster.
+  - load_map: {map: oute3.odm}
+  - load_map: {map: 6t8.blv}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == 16000 and maximum == 16000, "second visit: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 5)
+  - assert:
+      state_dump_map_var: {index: 60, value: 5}
+  # Doomfall's health factor (Doom: 4) reaches him as every monster.
+  - new_game_flow: {start_map: oute3.odm, ruleset: "standard:df_doom"}
+  - load_map: {map: 6t8.blv}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == 64000 and maximum == 64000, "Doom: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 6)
+  - assert:
+      state_dump_map_var: {index: 60, value: 6}
+  # MAW has its own hit points for him.
+  - new_game_flow: {start_map: oute3.odm, ruleset: maw}
+  - load_map: {map: 6t8.blv}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        local hp, maximum = evt.GetMapActorHp(0)
+        assert(hp == maximum and maximum < 1000, "MAW: " .. hp .. "/" .. maximum)
+        SetValue(MapVar(60), 7)
+  - assert:
+      state_dump_map_var: {index: 60, value: 7}

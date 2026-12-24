@@ -222,6 +222,18 @@ TEST_CASE("Sell trash picks plain gear, gear far below the party and gems")
     LootFilterFacts kept = gear(G::Weapons, 1);
     kept.alwaysKept = true;
     CHECK_FALSE(isSellTrash(kept, 60));
+
+    // Gear that raises a skill stays whatever its rarity and level (OY-1192); the loot filter does not spare it.
+    for (LootFilterFacts skilled : {gear(G::Weapons, 1), gear(G::Armour, 2), gear(G::Armour, 4, 10),
+             gear(G::Jewellery, 1), gear(G::Jewellery, 3, 10)})
+    {
+        REQUIRE(isSellTrash(skilled, 60));
+        const LootFilterVerdict plain =
+            evaluateLootFilter(rulesetLootFilterWithPreset(RulesetLootFilterPreset::Strict), skilled, 60);
+        skilled.skillBonus = true;
+        CHECK_FALSE(isSellTrash(skilled, 60));
+        CHECK(evaluateLootFilter(rulesetLootFilterWithPreset(RulesetLootFilterPreset::Strict), skilled, 60) == plain);
+    }
 }
 
 TEST_CASE("loot filter item types: weapons and body armour by skill, the other slots and kinds by equip stat")

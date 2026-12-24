@@ -14,6 +14,7 @@ namespace
 constexpr int DaysPerMonth = 28;
 constexpr int MonthsPerYear = 12;
 constexpr int StartingYear = 1168;
+constexpr uint32_t JadameHistoryContinentId = 1;
 
 std::string memberNameOrFallback(const Party &party, size_t memberIndex)
 {
@@ -25,6 +26,45 @@ std::string memberNameOrFallback(const Party &party, size_t memberIndex)
     }
 
     return pMember->displayName();
+}
+
+// %32, %33 and %34 of Jadame's history.
+std::string leaderPronoun(const Party &party, int token)
+{
+    constexpr uint32_t CharacterSexFemale = 1;
+    const Character *pLeader = party.member(0);
+    const bool female = pLeader != nullptr && pLeader->sexId == CharacterSexFemale;
+
+    if (token == 32)
+    {
+        return female ? Engine::trc("possessive of the party's leader", "her")
+                      : Engine::trc("possessive of the party's leader", "his");
+    }
+
+    if (token == 33)
+    {
+        return female ? Engine::trc("the party's leader as subject", "she")
+                      : Engine::trc("the party's leader as subject", "he");
+    }
+
+    return female ? Engine::trc("the party's leader as object", "her")
+                  : Engine::trc("the party's leader as object", "him");
+}
+
+std::string memberNames(const Party &party)
+{
+    const size_t memberCount = std::max<size_t>(1, party.members().size());
+    std::string names = memberNameOrFallback(party, 0);
+
+    for (size_t memberIndex = 1; memberIndex + 1 < memberCount; ++memberIndex)
+    {
+        names += ", " + memberNameOrFallback(party, memberIndex);
+    }
+
+    return memberCount == 1
+        ? names
+        : Engine::tr("{list} and {last}",
+                     {{"list", names}, {"last", memberNameOrFallback(party, memberCount - 1)}});
 }
 
 std::string formatHistoryDate(int32_t unlockedGameMinutes)
@@ -47,7 +87,11 @@ std::string formatHistoryDate(int32_t unlockedGameMinutes)
 }
 }
 
-std::string StoryTextFormatter::format(const std::string &text, const Party &party, int32_t unlockedGameMinutes)
+std::string StoryTextFormatter::format(
+    const std::string &text,
+    const Party &party,
+    int32_t unlockedGameMinutes,
+    uint32_t historyContinentId)
 {
     std::string result;
     result.reserve(text.size() + 32);
@@ -75,6 +119,18 @@ std::string StoryTextFormatter::format(const std::string &text, const Party &par
         if (token == 30)
         {
             result += formatHistoryDate(unlockedGameMinutes);
+            continue;
+        }
+
+        if (token >= 32 && token <= 34 && historyContinentId == JadameHistoryContinentId)
+        {
+            result += leaderPronoun(party, token);
+            continue;
+        }
+
+        if (token == 35)
+        {
+            result += memberNames(party);
             continue;
         }
 

@@ -20,16 +20,6 @@ elements:
     z_index: 0
     asset:
       default: obsidian_journal_background
-  - id: JournalQuestsTopLeftArt
-    anchor: top_left
-    offset_x: 39.466667
-    offset_y: 27.733333
-    width: 47.466667
-    height: 47.466667
-    z_index: 10
-    asset:
-      default: obsidian_journal_icon_quests
-    notes: Use staged icon at this restrained size; retain conditional view visibility.
   - id: JournalStoryTopLeftArt
     anchor: top_left
     offset_x: 39.466667
@@ -408,6 +398,15 @@ elements:
         align_y: middle
   # The Progress tab's page: the renderer lays out its header, continent cards, map list, details and footer
   # inside this area (game/ui/GameplayJournalProgress.cpp).
+  # The Quests page (level_generation/ui/quest_journal_20261222, mockup D): the renderer lays out its land tabs, the
+  # book's two leaves and the unfolded map inside this area (game/ui/GameplayJournalQuests.cpp).
+  - id: JournalQuestPage
+    anchor: top_left
+    offset_x: 34
+    offset_y: 12
+    width: 518
+    height: 456
+    z_index: 20
   - id: JournalProgressPage
     anchor: top_left
     offset_x: 34

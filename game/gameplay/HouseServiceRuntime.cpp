@@ -1528,7 +1528,10 @@ std::string buildRepairPhrase(
         return {};
     }
 
-    const bool rulesPrice = gameRulesFor(&party).items.shopServicePrice(party, houseEntry, false).has_value();
+    const ItemRules &rules = gameRulesFor(&party).items;
+    const bool rulesPrice = rules.shopServicePrice(party, houseEntry, false).has_value();
+    // The listed price takes the multiplier the charged one does (MAW's Doom repairs at 5 in every shop).
+    const float multiplier = rules.shopServiceMultiplier(itemDefinition, false, houseEntry.priceMultiplier);
     const int actualPrice = shopServicePrice(party, pActiveMember, houseEntry, item, itemDefinition,
         pStandardItemEnchantTable, pSpecialItemEnchantTable, effectiveReputation, false);
     const int listedPrice = std::max(
@@ -1536,12 +1539,13 @@ std::string buildRepairPhrase(
         static_cast<int>(static_cast<float>(std::max(
             1,
             PriceCalculator::itemValue(item, itemDefinition, pStandardItemEnchantTable, pSpecialItemEnchantTable)))
-        / (6.0f - houseEntry.priceMultiplier)));
+        / (6.0f - multiplier)));
     const int realValue = std::max(
         1,
         PriceCalculator::itemValue(item, itemDefinition, pStandardItemEnchantTable, pSpecialItemEnchantTable));
 
-    if (rulesPrice || !hasMerchantSkillForPhrase(pActiveMember))
+    // A bad reputation can cost more than the merchant saves: no favour to speak of then.
+    if (rulesPrice || !hasMerchantSkillForPhrase(pActiveMember) || actualPrice >= listedPrice)
     {
         return Engine::tr("This {item} is nearly beyond repair. It will take a superhuman effort to fix it! "
                           "I'll have to charge {price} gold.",
@@ -1766,7 +1770,8 @@ std::string HouseServiceRuntime::buildBuyHoverText(
     const std::string itemName =
         ItemRuntime::displayName(item, *pItemDefinition, &standardItemEnchantTable, &specialItemEnchantTable);
 
-    if (!hasMerchantSkillForPhrase(pActiveMember))
+    // As for a repair (buildRepairPhrase): no bargain to speak of where a bad reputation costs more than it saves.
+    if (!hasMerchantSkillForPhrase(pActiveMember) || actualPrice >= listedPrice)
     {
         return Engine::tr("An excellent choice! This {item} is of the finest quality. "
                           "I am willing to virtually give it away for {price} gold.",
@@ -2265,16 +2270,13 @@ std::vector<BagItemRef> HouseServiceRuntime::findLootPouchTrash(
         return result;
     }
 
-    // The pouch is the party's; its items are named as the active member's, as a click on the tab names them.
-    const size_t memberIndex = std::min(party.activeMemberIndex(), party.members().size() - 1);
-
     for (const InventoryItem &item : party.pouchItems(pouch))
     {
         const bool trash = pouch != ItemPouch::Shared || countsAsTrash(party, itemTable, item);
 
         if (trash && canSellTrashItem(party, itemTable, houseEntry, item))
         {
-            result.push_back({memberIndex, InventoryBags::pouchBag(pouch), item.gridX, item.gridY});
+            result.push_back(InventoryBags::itemRef(0, InventoryBags::pouchBag(pouch), item));
         }
     }
 

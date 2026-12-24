@@ -1,0 +1,54 @@
+# --world mm8 --map out01.odm --seconds 45
+output_dir: ../images
+exit: true
+steps:
+- wait: 2
+- console: qbit set 5 14 28 91
+- wait: 0.35
+- console: qbit clear 5 14 91
+- wait: 0.35
+- console: qbit set 15 41 42 43 44 135
+- wait: 0.35
+- action: quest_book
+- wait: 0.9
+- key: "/"
+- wait: 0.35
+- text: WWWWWWWWWWWWWWWWWWWWWWWWWWWWWend
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: details-01-long-search
+- wait: 0.35
+- key: Escape
+- wait: 0.35
+- click: [697, 174]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: details-02-search-cleared
+- wait: 0.35
+- key: Down
+- wait: 0.35
+- key: Return
+- wait: 0.35
+- key: "="
+- wait: 0.35
+- key: "="
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: details-03-map-zoomed
+- wait: 0.35
+- key: Escape
+- wait: 0.35
+- click: [976, 840]
+- wait: 0.35
+- text: Averylongwordwithoutanyspaceswhichhastobebrokenovertwolinesofthenotebook and more
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: details-04-long-note
+- wait: 0.35
+- key: Return
+- wait: 0.35
+- click: [611, 122]
+- wait: 0.35
+- pointer_move: [744, 26]
+- capture: details-05-log
+- wait: 0.35

@@ -4,6 +4,7 @@
 #include "engine/Localization.h"
 #include "game/ui/GameplayBattleOrders.h"
 #include "game/ui/GameplayFormationBuilder.h"
+#include "game/ui/GameplayHudOverlaySupport.h"
 #include "game/ui/GameplayMenuRing.h"
 #include "game/ui/GameplayPetHud.h"
 #include "game/ui/GameplaySoloBarSelector.h"
@@ -117,6 +118,12 @@ bool closeActiveLootViewFromEscape(GameplayScreenRuntime &context, IGameplayWorl
         || context.activeEventDialog().isActive)
     {
         return false;
+    }
+
+    // A pouch in the party's inventory goes back to the bags first.
+    if (GameplayPartyOverlayInputController::closeNestedPouchFromEscape(context))
+    {
+        return true;
     }
 
     if (context.inventoryNestedOverlay().active)
@@ -298,17 +305,23 @@ void GameplayInputController::handleStandardUiHotkeys(
             return;
         }
 
-        // An open alchemy bench, an inventory item search (cleared by it) and a solo run's Talents page (back to the
-        // Skills page) take this Escape themselves and leave the character screen open.
+        // The bench, search, pouch and Talents page handle Escape inside the character screen.
         const GameplayUiController::CharacterScreenState &characterScreen = context.characterScreenReadOnly();
 
         if (characterScreenOpen && !characterScreen.alchemyBench.active
             && !(characterScreen.page == GameplayUiController::CharacterPage::Inventory
-                && !characterScreen.inventorySearch.empty())
+                && (characterScreen.inventorySearchActive || !characterScreen.inventorySearch.empty()
+                    || GameplayHudOverlaySupport::inventoryPouchShown(context)))
             && !GameplaySoloTalentsPage::pageShown(context))
         {
             context.closeCharacterScreen();
             context.interactionState().menuToggleLatch = true;
+            return;
+        }
+
+        // A pouch in a shop's party inventory goes back to the bags first.
+        if (GameplayPartyOverlayInputController::closeNestedPouchFromEscape(context))
+        {
             return;
         }
 
@@ -723,7 +736,8 @@ void GameplayInputController::handleSharedGameplayHotkeys(
     const bool yellKeyHeld = isActionHeld(context, KeyboardAction::Yell, config.pInputFrame, config.pKeyboardState);
     const bool alwaysRunKeyHeld =
         isActionHeld(context, KeyboardAction::AlwaysRun, config.pInputFrame, config.pKeyboardState);
-    const bool adventurersInnKeyHeld = config.pKeyboardState[SDL_SCANCODE_P];
+    const bool adventurersInnKeyHeld =
+        isActionHeld(context, KeyboardAction::AdventurersInn, config.pInputFrame, config.pKeyboardState);
 
     // A key held while a search field or a screen over play has the keys was pressed for that field or screen (Return
     // closing a message, a letter typed into a search): its toggle stays latched until the key is let go, so the press

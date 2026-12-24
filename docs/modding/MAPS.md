@@ -360,6 +360,8 @@ operations: maps/<stem>.yml}` (or `<stem>.blv`). The grammar is the comment at t
 - Up to 256 additions per mod per map. Entrances, chests and kill hooks get map events 62000–64899, in mod order;
   the game writes their handlers, and an entrance's or a chest's hint goes into the mod's translation template.
   Every name, item, monster, point and target is checked before play; a bad one refuses the mod with its reason.
+  `oymap mod check` names an item that does not exist here and in a new map's scene (carried, on the floor, in a
+  chest). The game loads such a new map without the item and says so in its log.
 - An addition to an indoor map gives z, and its point (each of a spawn's) must lie in a sector of the map, on or
   over a floor. An entrance into an indoor map must arrive at a point in a sector; one onto an outdoor map within its
   terrain (x and y from -22528 to 22528).

@@ -1,22 +1,28 @@
 #include "doctest/doctest.h"
 
 #include "engine/TextTable.h"
+#include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayBolsterRuntime.h"
 #include "game/party/Party.h"
+#include "game/rules/GameRules.h"
+#include "game/rules/MonsterRules.h"
 #include "game/tables/MapStats.h"
 #include "game/tables/MergedBaseTables.h"
 
+#include <cctype>
 #include <filesystem>
 #include <fstream>
+#include <map>
+#include <optional>
 #include <sstream>
 
 using namespace OpenYAMM::Game;
 
 namespace
 {
-std::vector<std::vector<std::string>> mm9TableRows(const char *pName)
+std::vector<std::vector<std::string>> sourceTableRows(const std::filesystem::path &path)
 {
-    std::ifstream file(std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/worlds/mm9/data_tables" / pName);
+    std::ifstream file(std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev" / path);
     REQUIRE(file.good());
     std::ostringstream stream;
     stream << file.rdbuf();
@@ -30,6 +36,11 @@ std::vector<std::vector<std::string>> mm9TableRows(const char *pName)
     }
 
     return rows;
+}
+
+std::vector<std::vector<std::string>> mm9TableRows(const char *pName)
+{
+    return sourceTableRows(std::filesystem::path("worlds/mm9/data_tables") / pName);
 }
 
 std::vector<std::string> monsterStatsRow(
@@ -1072,4 +1083,117 @@ TEST_CASE("the kinds of MM9's monsters change none of their numbers")
             CHECK_EQ(left.monsterAllowsReplicate, right.monsterAllowsReplicate);
         }
     }
+}
+
+TEST_CASE("a placed monster's own numbers raise its row's in Standard and never lower them (OY-631)")
+{
+    MonsterTable monsters = makeMonsterTable();
+    REQUIRE(monsters.loadUniqueNamesFromRows({
+        {"#", "Name", "Hit points", "Level", "Armor class", "Damage", "Missile"},
+        {"123", "Q", "16000"},
+        {"124", "Queen Spider"},
+        {"125", "Fallen Defender", ""},
+        {"126", "Snergle", "60"},
+        {"127", "Rogue Leader", "500", "100", "60", "10D5+2", "Air"},
+        {"128", "Lesser Genie", "500", "", "", "1D1"},
+    }));
+    REQUIRE(monsters.placedNumbers(123) != nullptr);
+    CHECK_EQ(monsters.placedNumbers(123)->hitPoints, 16000);
+    CHECK(monsters.placedNumbers(124) == nullptr);
+    CHECK(monsters.placedNumbers(125) == nullptr);
+    CHECK(monsters.placedNumbers(0) == nullptr);
+    CHECK_EQ(monsters.getUniqueName(123), std::optional<std::string>("Q"));
+
+    MonsterTable broken = makeMonsterTable();
+    CHECK_FALSE(broken.loadUniqueNamesFromRows({{"123", "Q", "many"}}));
+    CHECK_FALSE(broken.loadUniqueNamesFromRows({{"123", "Q", "16000", "high"}}));
+    CHECK_FALSE(broken.loadUniqueNamesFromRows({{"123", "Q", "", "100"}}));
+    CHECK_FALSE(broken.loadUniqueNamesFromRows({{"123", "Q", "16000", "100", "60", "hard"}}));
+    CHECK_FALSE(broken.loadUniqueNamesFromRows({{"123", "Q", "16000", "100", "60", "10D5+2", "Pebble"}}));
+
+    Party party;
+    party.seed(Party::createDefaultSeed());
+    const MonsterRules &rules = party.rules().monsters;
+    const MonsterTable::MonsterStatsEntry *pStats = monsters.findStatsById(451);
+    REQUIRE(pStats != nullptr);
+    GameplayBolsterRuntimeContext context = {.pMonsterTable = &monsters, .pParty = &party};
+    const GameplayMonsterBolsterResult plain = rules.resolveMonster(context, *pStats, nullptr);
+    CHECK_EQ(plain.maxHp, 100);
+    CHECK_EQ(plain.rulesetFacts.maxHp, 0);
+
+    context.uniqueNameId = 124;
+    CHECK_EQ(rules.resolveMonster(context, *pStats, nullptr).maxHp, 100);
+
+    // The facts, which a save and a co-op guest get, carry the maximum; the rest of the monster and its reward stay.
+    context.uniqueNameId = 123;
+    const GameplayMonsterBolsterResult own = rules.resolveMonster(context, *pStats, nullptr);
+    CHECK_EQ(own.maxHp, 16000);
+    CHECK_EQ(own.rulesetFacts.maxHp, 16000);
+    CHECK_EQ(own.armorClass, plain.armorClass);
+    CHECK_EQ(own.rewardMultiplier, plain.rewardMultiplier);
+    CHECK_EQ(own.attack1DamageDiceRolls, plain.attack1DamageDiceRolls);
+    CHECK(own.attack1MissileType.empty());
+
+    // Hit points or an attack below the row's change nothing.
+    context.uniqueNameId = 126;
+    CHECK_EQ(rules.resolveMonster(context, *pStats, nullptr).maxHp, 100);
+    context.uniqueNameId = 128;
+    CHECK_EQ(rules.resolveMonster(context, *pStats, nullptr).attack1DamageDiceSides, plain.attack1DamageDiceSides);
+
+    // A whole record: level, armour class and the attack, thrown.
+    context.uniqueNameId = 127;
+    const GameplayMonsterBolsterResult record = rules.resolveMonster(context, *pStats, nullptr);
+    CHECK_EQ(record.maxHp, 500);
+    CHECK_EQ(record.rulesetFacts.level, 100);
+    CHECK_EQ(record.armorClass, 60);
+    CHECK_EQ(record.attack1DamageDiceRolls, 10);
+    CHECK_EQ(record.attack1DamageDiceSides, 5);
+    CHECK_EQ(record.attack1DamageBonus, 2);
+    CHECK_EQ(record.attack1MissileType, "Air");
+    CHECK_FALSE(record.generatedAttack2);
+    context.uniqueNameId = 123;
+
+    // Doomfall's health factor applies to them as to a row's, and once only when the actor is resolved again.
+    party.setDoomfall({4, 3});
+    const GameplayMonsterBolsterResult scaled = rules.resolveMonster(context, *pStats, nullptr);
+    CHECK_EQ(scaled.maxHp, 32000);
+    context.pExistingFacts = &scaled.rulesetFacts;
+    const GameplayMonsterBolsterResult reloaded = rules.resolveMonster(context, *pStats, nullptr);
+    CHECK_EQ(reloaded.maxHp, 32000);
+    CHECK_EQ(reloaded.rulesetFacts.maxHp, 32000);
+
+    // A script's summon under such a name keeps the health it asked for, also when it is resolved again.
+    party.setDoomfall({});
+    ActorRulesetFacts summoned = own.rulesetFacts;
+    summoned.bossHealthMultiplier = 0.5f;
+    context.pExistingFacts = &summoned;
+    const GameplayMonsterBolsterResult half = rules.resolveMonster(context, *pStats, nullptr);
+    CHECK_EQ(half.maxHp, 8000);
+    CHECK_EQ(half.rulesetFacts.maxHp, 8000);
+    context.pExistingFacts = &half.rulesetFacts;
+    CHECK_EQ(rules.resolveMonster(context, *pStats, nullptr).maxHp, 8000);
+}
+
+TEST_CASE("place_mon.txt gives Q his map record and four bosses their hit points")
+{
+    const std::vector<std::vector<std::string>> rows =
+        sourceTableRows("engine/data_tables/english/place_mon.txt");
+    // The Unicorn King, Old Loeb, Q, the Lich King and Lurch.
+    const std::map<std::string, int> expected = {
+        {"7", 800}, {"108", 2000}, {"123", 16000}, {"134", 600}, {"135", 2000}};
+    MonsterTable monsters;
+    REQUIRE(monsters.loadUniqueNamesFromRows(rows));
+
+    for (const std::vector<std::string> &row : rows)
+    {
+        if (!row.empty() && !row[0].empty() && std::isdigit(static_cast<unsigned char>(row[0][0])))
+        {
+            CAPTURE(row[0]);
+            const MonsterTable::PlacedMonsterNumbers *pOwn = monsters.placedNumbers(std::stoi(row[0]));
+            CHECK_EQ(pOwn != nullptr ? pOwn->hitPoints : 0, expected.contains(row[0]) ? expected.at(row[0]) : 0);
+            CHECK_EQ(pOwn != nullptr ? pOwn->level : 0, row[0] == "123" ? 100 : 0);
+        }
+    }
+
+    CHECK_EQ(monsters.getUniqueName(123), std::optional<std::string>("Q"));
 }

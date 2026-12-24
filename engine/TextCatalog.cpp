@@ -207,6 +207,32 @@ TextTokens tokensOf(std::string_view text)
     return tokens;
 }
 
+// The pronouns of the party's leader in MM8's history ("%32" his or her, "%33" he or she, "%34" him or her). A language
+// may need none of them, or need one more than once.
+bool leaderPronounCode(const std::string &code)
+{
+    return code == "%32" || code == "%33" || code == "%34";
+}
+
+// What a translation has to match of the English text's story codes: all but the pronouns, of which only one the
+// English does not hold counts.
+std::vector<std::string> storyCodesToMatch(
+    const std::vector<std::string> &codes,
+    const std::vector<std::string> &englishCodes)
+{
+    std::vector<std::string> kept;
+
+    for (const std::string &code : codes)
+    {
+        if (!leaderPronounCode(code) || !std::binary_search(englishCodes.begin(), englishCodes.end(), code))
+        {
+            kept.push_back(code);
+        }
+    }
+
+    return kept;
+}
+
 std::string joined(const std::vector<std::string> &values)
 {
     std::string text;
@@ -1011,7 +1037,8 @@ std::string translationMismatch(std::string_view english, std::string_view trans
 
     compare("placeholders", expected.placeholders, actual.placeholders);
     compare("printf values", expected.printf, actual.printf);
-    compare("story codes", expected.storyCodes, actual.storyCodes);
+    compare("story codes", storyCodesToMatch(expected.storyCodes, expected.storyCodes),
+            storyCodesToMatch(actual.storyCodes, expected.storyCodes));
     compare("colour codes", expected.colorCodes, actual.colorCodes);
     return mismatch;
 }
@@ -1231,6 +1258,13 @@ void TextCatalog::add(const PoFile &file, std::string_view fileName, std::string
 
         const std::string_view context = entry.context.empty() ? defaultContext : std::string_view(entry.context);
         m_translations[key(context, entry.english)] = entry.translations;
+
+        // "item:258.name"; a map's or a world's context ("map:7out01") names no field.
+        if (const size_t colon = context.find(':');
+            colon != std::string_view::npos && context.find('.', colon) != std::string_view::npos)
+        {
+            m_recordContexts.insert(std::string(context));
+        }
     }
 }
 
@@ -1276,6 +1310,16 @@ const std::string *TextCatalog::findInWorldFiles(std::string_view english) const
     }
 
     return nullptr;
+}
+
+bool TextCatalog::hasRecordContext(const std::string &context) const
+{
+    return m_recordContexts.contains(context);
+}
+
+bool TextCatalog::hasRecordContexts() const
+{
+    return !m_recordContexts.empty();
 }
 
 size_t TextCatalog::size() const

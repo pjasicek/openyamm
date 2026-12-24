@@ -474,6 +474,8 @@ struct GameplayActorInspectState
     int maxHp = 0;
     int armorClass = 0;
     MonsterTable::MonsterStatsEntry::DamageProfile attack1Damage = {};
+    // The missile, and so the element, of a first attack that is not its row's (a placed monster's own); else empty.
+    std::string attack1MissileType;
     MonsterTable::MonsterStatsEntry::DamageProfile attack2Damage = {};
     int attack2Chance = 0;
     bool hasSpell1 = false;

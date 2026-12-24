@@ -5,6 +5,7 @@
 #include "game/ui/screens/PartyCreationSheet.h"
 
 #include <cstdint>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -121,6 +122,8 @@ struct LineTable
     std::string startingClass;
     // The column that stands out (the character's own step); empty for none.
     std::string currentClass;
+    // The mastery a class of the line reaches in a skill, by the game's rules.
+    std::function<SkillMastery(const std::string &className, const std::string &skill)> reach;
 };
 
 // The line's skill table: a row for each skill the line learns, a column for the class and each promotion, shaded
