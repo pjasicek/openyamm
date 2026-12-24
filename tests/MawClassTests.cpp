@@ -1121,7 +1121,7 @@ TEST_CASE("MAW solo recovery stacks with Onslaught once for real attacks, previe
     CHECK_EQ(game.spells.recoveryTicks(cast, 100), 65);
 }
 
-TEST_CASE("MAW one-hero challenge locks new parties only and leaves dedicated solo runs alone")
+TEST_CASE("MAW one-hero challenge starts only when chosen and leaves dedicated solo runs alone")
 {
     ClassMultiplierEntry entry;
     entry.className = "Sorcerer";
@@ -1167,8 +1167,16 @@ TEST_CASE("MAW one-hero challenge locks new parties only and leaves dedicated so
         // A pre-existing party of one stays recruitable.
         check(false);
         CHECK_FALSE(party.isFull());
+        // Starting alone is an open party: nothing starts the challenge by itself (issue #218).
         game.experience.prepareNewParty(party);
+        check(false);
+        CHECK_FALSE(party.loneHero());
+        CHECK_FALSE(party.isFull());
+        CHECK_EQ(game.experience.eventExperience(party, 1000, 1, 1), 5000);
+        makeLoneHeroParty(party);
         check(!soloRun);
+        CHECK_EQ(party.loneHero(), !soloRun);
+        CHECK_EQ(party.members().front().actionBar[0].kind, ActionBarSlotKind::Weapon);
         CHECK_EQ(game.experience.eventExperience(party, 1000, 1, 1), soloRun ? 5000 : 1000);
         if (!soloRun)
         {

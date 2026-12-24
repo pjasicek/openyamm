@@ -5774,9 +5774,14 @@ int Party::withdrawAllBankGold()
     return withdrawBankGold(m_bankGold);
 }
 
+bool Party::loneHero() const
+{
+    return !m_soloRun && m_members.size() == 1 && rules().experience.oneHeroChallenge(m_members.front());
+}
+
 bool Party::recruitmentLocked() const
 {
-    return m_soloRun || (m_members.size() == 1 && rules().experience.oneHeroChallenge(m_members.front()));
+    return m_soloRun || loneHero();
 }
 
 bool Party::isFull() const
@@ -11512,6 +11517,19 @@ void makeSoloRunParty(Party &party)
     // floor triggers around the MM7 start dock turned the world black in a solo run (Discord, 2026-12-11).
     constexpr uint32_t NoMoreDocentBabbleQBit = 529;
     party.campaign().setQuestBit(NoMoreDocentBabbleQBit, true);
+}
+
+void makeLoneHeroParty(Party &party)
+{
+    if (party.members().size() != 1)
+    {
+        return;
+    }
+
+    Character &hero = *party.member(0);
+    hero.rulesetState.oneHeroChallenge = true;
+    GameMechanics::refreshCharacterBaseResources(hero, true, party.classMultiplierTable());
+    prefillSoloActionBar(hero);
 }
 
 void giveSoloRunStartScrolls(Party &party)

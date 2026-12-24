@@ -55,7 +55,7 @@ preserving their combat behaviour. MAW saves keep their stored choice.
 | MAW's classes, auras, crafting, Ascension | MAW | both | — |
 | Arcane Magic (skill 49, spells 133-143) | both, own numbers each | both, own solo rules | base game |
 | Talents (Arms, Archery, Arcana) | MAW today | solo only | — |
-| [One-hero bonuses](maw/UPSTREAM_SYNC_3c6c990f.md) | MAW | regular party started with one hero, recruitment locked, never Solo | — |
+| [Lone hero](maw/UPSTREAM_SYNC_3c6c990f.md) | MAW | a party of one that chose it: MAW's one-hero bonuses, no recruiting, first person and the solo HUD, no talents, never a Solo run | — |
 | Doomfall sliders (difficulty, density, bosses) | both | both | [Saved mutators](hotn/MUTATORS.md) |
 | Rise of Baa | both | both | [Adventure scenario](hotn/RISE_OF_BAA.md) |
 | Mandate of the Hive (Kreegan race 12, classes 77-84, Ashfall start) | both | both | [Adventure scenario](kreegan/README.md), `kreegan` |

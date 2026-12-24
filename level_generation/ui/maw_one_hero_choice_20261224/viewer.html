@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Starting alone mockups</title>
+<meta name="claude:search" content="Review page for starting a MAW game with one hero in OpenYAMM: captures of the built game first, then the mockups. Pick a state to see the live 1600x900 screen: party creation with Open party, Solo run and Lone hero, a comparison table, the challenge in first person, draft emblems on the HUD, Load screen and completion certificates, a two-checkbox alternative and the Adventurer's Inn. Dark carved stone and brass game style.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: Fondamento; src: url(assets/fonts/Fondamento-Regular.ttf); }
+:root { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #0b1112; color: #eadfc6; font: 16px/1.55 system-ui, sans-serif; overflow-x: clip; }
+h1, h2, nav h3 { font-family: Fondamento, serif; font-weight: normal; margin: 0; }
+header { padding: 18px 24px 14px; border-bottom: 1px solid #3d453b; }
+h1 { font-size: 36px; line-height: 1.1; color: #efe0bc; }
+header p { margin: 4px 0 0; color: #a9b0a4; font-size: 15px; }
+main { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 22px; padding: 18px 24px 40px; max-width: 1700px; margin: auto; }
+nav h3 { font-size: 19px; color: #d8bb7c; margin: 14px 0 4px; }
+nav h3:first-child { margin-top: 0; }
+nav button { display: block; width: 100%; min-height: 44px; text-align: left; padding: 8px 12px; border: 1px solid transparent; background: none;
+  color: #cfd2c4; font: 15px system-ui, sans-serif; cursor: pointer; }
+nav button:hover { background: #b8a25d16; }
+nav button[aria-current=true] { border-color: #a28d5e; background: #a18a4430; color: #f5dfae; }
+:focus-visible { outline: 2px solid #f0d7a2; outline-offset: 2px; }
+.frame { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #5d5640; background: #04090b; }
+.frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.bar { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; margin-top: 12px; }
+h2 { font-size: 26px; color: #efe0bc; }
+a { color: #e3c98f; }
+#about { margin: 4px 0 0; max-width: 75ch; }
+section { margin-top: 30px; max-width: 80ch; }
+section p, section li { margin: 8px 0; }
+.caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+.caps a { color: #cfd2c4; font-size: 14px; text-decoration: none; }
+.caps img { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #3d453b; margin-bottom: 4px; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; } nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav h3 { width: 100%; } nav button { width: auto; flex: 1 1 150px; border-color: #3d453b; } }
+</style></head>
+<body>
+<header><h1>Starting alone in MAW</h1><p>Issue 218, built on 24 December 2026. The first group shows the real game; the rest are the mockups it was built from.</p></header>
+<main>
+  <nav id="nav" aria-label="Screens and states"></nav>
+  <div>
+    <div class="frame"><iframe id="live" title="Live mockup"></iframe></div>
+    <div class="bar"><h2 id="label"></h2><a id="full" target="_blank" rel="noopener">Open full size</a><a id="cap" target="_blank" rel="noopener">Capture</a></div>
+    <p id="about"></p>
+    <section><h2>Lone hero gets the arms and the solo HUD</h2>
+      <p>Both ways of playing one fixed hero now look the same: first person, unit frame and action bar. They differ in power. Solo run has talents and full experience; Lone hero has MAW's bonuses and a fifth of the experience.</p>
+      <p>With the arms come their controls. A hero holding a sword swings at the air when a target is out of reach, and shoots only after swapping to the bow.</p></section>
+    <section><h2>Talents stay in Solo run only</h2>
+      <p>Solo run keeps its talents, and Lone hero gets none. Talents replace the companions a solo run gives up. Lone hero already has MAW's own answer to that: double base HP and SP, double training points and 70 % recovery.</p>
+      <p>Giving it both would stack two power systems and leave MAW's balance behind. Their talent page and talent slots stay hidden. A Lone hero who wants talents can become a Solo run in Settings, Rules, and then gives up the challenge bonuses.</p></section>
+    <section><h2>Decided</h2><p>One choice of three rows, the name Lone hero, arms and solo HUD for it. It is chosen once, at the start, and stays; older saves get no special handling.</p>
+      <p>The badge is the corner crest: the name frame's own stone and gold grow round a shield for a Lone hero and round a medal for a Solo run, and the frame's right side runs straight up past it. The painted emblems mark party creation, the Load screen and the certificates.</p>
+      <p>A certificate shows how the hero was playing when the story ended.</p></section>
+    <section style="max-width:none"><h2>All captures</h2><div class="caps" id="caps"></div></section>
+  </div>
+</main>
+<script src="mock.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const screens = Object.values(MOCK.SCREENS);
+  const all = Object.assign({}, ...screens.map(s => s.states));
+  $('nav').innerHTML = screens.map(s => `<h3>${s.title}</h3>` + Object.entries(s.states).map(([k, v]) => `<button data-key="${k}">${v.label}</button>`).join('')).join('');
+  $('caps').innerHTML = screens.map(s => Object.entries(s.states).map(([k, v]) => `<a href="captures/${k}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="captures/${k}.jpg" alt="">${s.title}: ${v.label}</a>`).join('')).join('');
+  const show = key => {
+    $('label').textContent = all[key].label;
+    $('about').textContent = all[key].about;
+    $('full').href = `mock.html#${key}`;
+    $('cap').href = `captures/${key}.jpg`;
+    for (const b of $('nav').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.key === key);
+    if (location.hash.slice(1) !== key) history.replaceState(null, '', `#${key}`);
+  };
+  const pick = key => { const k = all[key] ? key : 'g-lone'; $('live').src = `mock.html#${k}`; show(k); };
+  $('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.key); });
+  addEventListener('message', e => { if (e.source === $('live').contentWindow && all[e.data?.mock]) show(e.data.mock); });
+  addEventListener('hashchange', () => pick(location.hash.slice(1)));
+  pick(location.hash.slice(1));
+}
+</script></body></html>

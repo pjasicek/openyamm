@@ -699,7 +699,8 @@ bool ScenarioRuntimeDriver::startNewGame(
     const std::string &startMapFileName,
     std::string &failure,
     const PartySeed *pSeed,
-    const RulesetSelection &ruleset)
+    const RulesetSelection &ruleset,
+    bool loneHero)
 {
     if (!initialize(failure))
     {
@@ -752,6 +753,10 @@ bool ScenarioRuntimeDriver::startNewGame(
     {
         makeSoloRunParty(sessionParty);
         giveSoloRunStartScrolls(sessionParty);
+    }
+    else if (loneHero)
+    {
+        makeLoneHeroParty(sessionParty);
     }
     session.setGameMinutes(9.0f * 60.0f);
     static_cast<void>(continentId);

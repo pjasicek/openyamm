@@ -77,6 +77,10 @@ struct CounterHit
 // them (GameplayPetHud).
 float buffRowsBottom(GameplayScreenRuntime &context, int width, int height);
 std::optional<CounterHit> counterAt(GameplayScreenRuntime &context, int width, int height, float x, float y);
+// The emblem of the way of playing in the unit frame's corner under a point (screen pixels): where it is drawn, for its
+// popup.
+std::optional<GameplayResolvedHudLayoutElement> crestAt(GameplayScreenRuntime &context, int width, int height, float x,
+    float y);
 // Whether a point (screen pixels) is on the unit frame's weapon socket, while the member carries a bow: a click or tap
 // there swaps the melee weapon and the bow, as the swap key does (a touch screen has no wheel).
 bool weaponSocketAt(GameplayScreenRuntime &context, int width, int height, float x, float y);

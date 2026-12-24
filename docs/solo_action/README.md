@@ -10,6 +10,11 @@ research and the user's decisions: [ARCHETYPES_RESEARCH.md](ARCHETYPES_RESEARCH.
 
 ## Direction (user, 2026-11-13)
 
+MAW's **Lone hero** challenge (2026-12-24) shares this presentation, action bar and bow controls, but not the talents or
+the other solo rules ([details](../maw/UPSTREAM_SYNC_3c6c990f.md)). Presentation asks `firstPersonHero()`, rules ask
+`soloRun()`. The emblem in the corner of the unit frame tells the two apart (`AloneEmblems`; the designs and the vote:
+`level_generation/ui/maw_one_hero_choice_20261224/README.md`).
+
 Experimental and parallel to the normal game. "Solo" is chosen at new game. It makes a party of one and turns on the
 first-person presentation (arms, weapons, the solo HUD and action bar). Under MAW it also turns on the talents; under
 Standard there are none. The mechanics stay those of the ruleset for a party of one: the same attacks, to-hit, damage

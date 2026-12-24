@@ -533,9 +533,24 @@ inline std::vector<size_t> summonerPetOffsets(const OpenYAMM::Game::GameSaveData
     return cuts;
 }
 
-// Version 237 ends the summary with the content mods' count (none in a test's save): cuts it, for a save stamped older.
+// Version 242 ends the summary with whether the party is MAW's Lone hero.
+inline void eraseSummaryLoneHero(std::vector<uint8_t> &bytes)
+{
+    constexpr size_t SizeOffset = 12;
+    uint32_t size = 0;
+    REQUIRE(bytes.size() >= SizeOffset + sizeof(size));
+    std::memcpy(&size, bytes.data() + SizeOffset, sizeof(size));
+    REQUIRE(size >= sizeof(bool));
+    REQUIRE(SizeOffset + sizeof(size) + size <= bytes.size());
+    size -= uint32_t(sizeof(bool));
+    bytes.erase(bytes.begin() + std::ptrdiff_t(SizeOffset + sizeof(size) + size));
+    std::memcpy(bytes.data() + SizeOffset, &size, sizeof(size));
+}
+
+// Before it, version 237 wrote the content mods' count (none in a test's save): cuts both, for a save stamped older.
 inline void eraseSummaryContentMods(std::vector<uint8_t> &bytes)
 {
+    eraseSummaryLoneHero(bytes);
     constexpr size_t SizeOffset = 12;
     uint32_t size = 0;
     REQUIRE(bytes.size() >= SizeOffset + sizeof(size));

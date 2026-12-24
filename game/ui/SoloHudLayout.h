@@ -45,6 +45,10 @@ struct SoloUnitFrameLayout
     // edge over the bars, right of the weapon socket (MAW's map progress holds the bottom band).
     float counterX = 0;
     float counterY = 0;
+    // The box's top right corner grown round the emblem of the way of playing (AloneEmblems), and the emblem's window
+    // in it, which the pointer explains.
+    SoloHudRect crest;
+    SoloHudRect crestWindow;
     float buffX = 0;
     float buffY = 0;
     float debuffY = 0;
@@ -68,7 +72,11 @@ inline SoloUnitFrameLayout soloUnitFrameLayout()
     layout.weapon = {57.6f, layout.box.y - 4.3f, 14.9f, 14.9f};
     layout.scrollSocket = {-4.3f, 0, 18.1f, 18.1f};
     layout.potionSocket = {-7.5f, 22.4f, 18.1f, 18.1f};
-    layout.counterX = innerX + innerWidth / 2;
+    layout.crest = {184.5f, -6.4f, 53.3f, 53.3f};
+    layout.crestWindow = {193.4f, -1.7f, 25.8f, 25.8f};
+    // The gems stand on the top edge between the weapon socket and the leaf where the emblem begins (187.5), with room
+    // for the number right of a row of ten.
+    layout.counterX = 121.5f;
     layout.counterY = layout.box.y;
     layout.buffX = 71.5f;
     layout.buffY = layout.box.y + layout.box.height + 5.3f;

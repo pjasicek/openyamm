@@ -1773,6 +1773,30 @@ TEST_CASE("saves keep each character's ruleset state: toggles, elemental progres
     CHECK(restored->party.members[0].rulesetState == member.rulesetState);
 }
 
+TEST_CASE("saves tell the Load screen whether the game is a Lone hero")
+{
+    const std::filesystem::path path = makeTemporaryRoot("lone_hero").replace_extension(".oysav");
+
+    for (const bool loneHero : {false, true})
+    {
+        for (const bool soloRun : {false, true})
+        {
+            OpenYAMM::Game::GameSaveData save = minimalSave();
+            save.ruleset.id = "maw";
+            save.ruleset.options.soloRun = soloRun;
+            save.party.members.resize(1);
+            save.party.members.front().rulesetState.oneHeroChallenge = loneHero;
+            std::string error;
+            REQUIRE_MESSAGE(OpenYAMM::Game::saveGameDataToPath(path, save, error), error);
+            const auto summary = OpenYAMM::Game::loadGameSaveSummaryFromPath(path, error);
+            REQUIRE_MESSAGE(summary.has_value(), error);
+            CHECK_EQ(summary->loneHero, loneHero && !soloRun);
+        }
+    }
+
+    std::filesystem::remove(path);
+}
+
 TEST_CASE("saves keep the MAW level banks, loot counters and each actor's ruleset facts")
 {
     OpenYAMM::Game::GameSaveData save = minimalSave();

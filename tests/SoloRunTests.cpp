@@ -167,6 +167,12 @@ TEST_CASE("solo hud: recovery and buff sweeps run from 0 to 1")
     }
     const PortraitGemPlace badge = counterGemRowBadgePlace(10, 18.0f, 9.2f, layout.counterX, layout.counterY);
     CHECK(badge.x + 9.0f < layout.box.x + layout.box.width);
+
+    // The emblem of the way of playing sits in the box's top right corner: above the meters, clear of the gems.
+    CHECK(layout.crestWindow.y + layout.crestWindow.height < layout.health.y);
+    CHECK(layout.crestWindow.x + layout.crestWindow.width > layout.box.x + layout.box.width);
+    CHECK(layout.crest.contains(layout.crestWindow.x, layout.crestWindow.y));
+    CHECK(badge.x + 9.0f < layout.crestWindow.x - 10.0f);
 }
 
 TEST_CASE("solo run: a recovery's total is the longest applied since the member was ready")

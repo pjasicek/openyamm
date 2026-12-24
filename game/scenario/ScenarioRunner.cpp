@@ -3403,8 +3403,9 @@ bool runNewGameFlow(
 
         context.runtimeDriver->setPartyPouches(step.payload["party_pouches"].as<bool>(false));
 
-        if (!context.runtimeDriver->startNewGame(
-                0, startMap, failure, hasExplicitParty ? &seed : nullptr, ruleset))
+        // `lone_hero: true` starts MAW's one-hero challenge, as the Lone hero row of party creation does.
+        if (!context.runtimeDriver->startNewGame(0, startMap, failure, hasExplicitParty ? &seed : nullptr, ruleset,
+                step.payload["lone_hero"].as<bool>(false)))
         {
             failures.push_back(stepLocation(step) + ": " + failure);
             return context.mode != ScenarioMode::Faithful;

@@ -46,6 +46,8 @@ private:
         float gapAbove = 0.0f;
         // The wordmark, title and headline, which stay at the top of the zone.
         bool header = false;
+        // A texture before the text, as high as the line; the text is then smaller than the line and centred on it.
+        std::string emblem;
     };
 
     void drawScreen(float deltaSeconds) override;

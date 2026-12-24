@@ -9457,6 +9457,31 @@ struct CharacterOverlayFrameData
     CharacterSkillUiData skillUiData;
 };
 
+namespace
+{
+// Text wrapped to a box, from `y` units under its top, `size` units high.
+void renderInnText(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &box,
+    const std::string &fontName, const std::string &value, float y, float size, uint32_t color)
+{
+    const std::optional<GameplayHudFontHandle> font = context.findHudFont(fontName);
+
+    if (!font)
+    {
+        return;
+    }
+
+    const float fontScale = size * box.scale / float(std::max(1, font->fontHeight));
+    float lineY = box.y + y * box.scale;
+
+    for (const std::string &line : context.wrapHudTextToWidth(*font, value, box.width / fontScale))
+    {
+        context.renderHudFontLayer(*font, font->shadowLayer(), line, box.x, lineY, fontScale);
+        context.renderHudFontLayer(*font, context.hudFontMainLayer(*font, color), line, box.x, lineY, fontScale);
+        lineY += size * 1.15f * box.scale;
+    }
+}
+}
+
 void GameplayPartyOverlayRenderer::renderCharacterOverlay(
     GameplayScreenRuntime &context,
     int width,
@@ -12043,6 +12068,17 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                 }
             }
         }
+
+        if (party.recruitmentLocked())
+        {
+            // Where Hire stands in other games: why it is not here.
+            renderInnText(context, {uiViewport.x + 500 * baseScale, uiViewport.y + 380 * baseScale, 125 * baseScale,
+                50 * baseScale, baseScale}, "SMALLNUM", party.loneHero()
+                    ? Engine::tr("A Lone hero takes no companions. You can still take their belongings.")
+                    : Engine::tr("A solo run takes no companions. You can still take their belongings."),
+                0, 9.5f, GameplayUiSkin::Ivory);
+        }
+
     }
 }
 

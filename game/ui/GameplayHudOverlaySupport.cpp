@@ -1333,6 +1333,20 @@ void GameplayHudOverlaySupport::updateBuffInspectOverlay(
             overlay.above = false;
             anchor(hit->rect);
         }
+        else if (const std::optional<GameplayResolvedHudLayoutElement> crest =
+                     GameplaySoloHud::crestAt(context, width, height, pInput->pointerX, pInput->pointerY))
+        {
+            // The emblem in the unit frame's corner: which way of playing this is.
+            overlay.title = pParty->soloRun() ? Engine::tr("Solo run") : Engine::tr("Lone hero");
+            overlay.body = pParty->loneHero()
+                ? Engine::tr("MAW's challenge for one adventurer: double base HP and SP, a fifth of the experience, "
+                             "no companions.")
+                : context.soloTalents()
+                ? Engine::tr("One adventurer in first person, with talents in place of companions.")
+                : Engine::tr("One adventurer in first person, without companions.");
+            overlay.above = false;
+            anchor(*crest);
+        }
     }
     for (size_t i = 0;
          !soloGameplay && !overlay.active && i < std::min(Party::MaxMembers, pParty->members().size()); ++i)

@@ -20,6 +20,7 @@
 #include "game/rules/GameRules.h"
 #include "game/tables/ItemTable.h"
 #include "game/tables/SpellTable.h"
+#include "game/ui/AloneEmblems.h"
 #include "game/ui/GameplayBuffHud.h"
 #include "game/ui/GameplayHudCommon.h"
 #include "game/ui/GameplayMapProgressBar.h"
@@ -649,6 +650,11 @@ void renderUnitFrame(GameplayScreenRuntime &context, const Party &party, size_t 
     // The box: the native Obsidian frame pieces at half the menu border.
     const GameplayObsidianRect box = painter.at(layout.box);
     GameplayUiSkin::renderPanel(context, resolved(box, scale), false, 0.5f);
+    if (party.soloRun() || party.loneHero())
+    {
+        painter.texture(party.soloRun() ? AloneEmblems::SoloRunCrest : AloneEmblems::LoneHeroCrest,
+            painter.at(layout.crest));
+    }
     painter.fill(painter.rect(layout.name.x, layout.name.y + layout.name.height, layout.name.width, 0.6f), BoxRule);
 
     const std::string name = painter.fitted("Fondamento", 10.5f, member.displayName(), layout.name.width * 0.62f);
@@ -1354,12 +1360,30 @@ std::optional<GameplaySoloHud::CounterHit> GameplaySoloHud::counterAt(GameplaySc
     return CounterHit{std::move(counter), *bounds};
 }
 
+std::optional<GameplayResolvedHudLayoutElement> GameplaySoloHud::crestAt(GameplayScreenRuntime &context, int width,
+    int height, float x, float y)
+{
+    const Party *pParty = context.partyReadOnly();
+    const std::optional<GameplayResolvedHudLayoutElement> frame =
+        pParty != nullptr && context.soloHud() && AloneEmblems::forParty(*pParty) != nullptr
+        ? context.resolveHudLayoutElement("SoloUnitFrame", width, height, 0, 0)
+        : std::nullopt;
+    if (!frame)
+    {
+        return std::nullopt;
+    }
+    const SoloHudRect window = soloUnitFrameLayout().crestWindow;
+    const GameplayResolvedHudLayoutElement rect = {frame->x + window.x * frame->scale,
+        frame->y + window.y * frame->scale, window.width * frame->scale, window.height * frame->scale, frame->scale};
+    return GameplayHudCommon::isPointerInsideResolvedElement(rect, x, y) ? std::optional(rect) : std::nullopt;
+}
+
 bool GameplaySoloHud::weaponSocketAt(GameplayScreenRuntime &context, int width, int height, float x, float y)
 {
     const Party *pParty = context.partyReadOnly();
     const Character *pMember = pParty != nullptr ? pParty->activeMember() : nullptr;
     const std::optional<GameplayResolvedHudLayoutElement> frame =
-        pMember != nullptr && pMember->equipment.bow != 0 && context.soloRun() && context.soloHud()
+        pMember != nullptr && pMember->equipment.bow != 0 && context.firstPersonHero()
         ? context.resolveHudLayoutElement("SoloUnitFrame", width, height, 0, 0)
         : std::nullopt;
     if (!frame || frame->scale <= 0)

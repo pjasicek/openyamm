@@ -5,14 +5,18 @@ On 2026-12-12 the local `Maw-Mod-MMMerge` checkout fast-forwarded 89 commits fro
 `3c6c990f5f2f2d62f664f57cf86e47778791e9a6` on `origin/main`. The last gameplay change is
 `810ae2f8` (Equality). The tip updates the manifest.
 
-## A party of one and Solo
+## Lone hero, Solo run and an open party of one
 
 MAW calls its optional one-character challenge Solo. OpenYAMM already has a separate Solo mode with talents.
-Starting a **regular MAW party with one hero** activates the challenge and locks recruitment. The
-creation screen warns players before they start. Upstream offers a separate toggle for this challenge.
-OpenYAMM uses the initial roster and reserves its Solo checkbox for dedicated Solo.
+OpenYAMM calls the challenge **Lone hero** and, as upstream, starts it only when the player chooses it. A party
+of one picks one of three ways at party creation ("Starting alone", with a Compare table): **Open party**, the default,
+an ordinary party that can recruit at once; **Solo run**; or **Lone hero**. Until 2026-12-24 every regular MAW party
+started with one hero got the challenge by itself, which players took for a bug (issue 218).
 
-| Rule | Regular MAW party of one | Dedicated Solo |
+A Lone hero plays in first person with the solo HUD, the action bar and the solo bow controls
+(`GameplayScreenRuntime::firstPersonHero`), without talents and the other Solo run extras.
+
+| Rule | Lone hero | Dedicated Solo |
 |---|---|---|
 | Class base HP and base SP for mana users | Doubled, with normal per-level growth | Existing Solo rules |
 | Skill points from training | Doubled | Existing Solo rules |
@@ -22,10 +26,11 @@ OpenYAMM uses the initial roster and reserves its Solo checkbox for dedicated So
 
 Weapon-paced spells inherit the attack delay, so both modes apply the recovery bonus once.
 
-`MawExperienceRules::prepareNewParty` marks the starting hero. `Party::recruitmentLocked` keeps companions
+`makeLoneHeroParty` marks the starting hero. `Party::recruitmentLocked` keeps companions
 out of the party. Accepted companions wait at the Adventurer's Inn. Double-click a portrait, then click
 a pack item or piece of equipment to move it to the hero. Dismissing companions later cannot
-start the challenge. Older saves stay recruitable. Converting to dedicated Solo clears the flag and
+start the challenge. The choice is made once, at the start; the inn shows no
+Hire and says why. Saves from versions 224 to 241 keep the challenge they started with. Older saves stay recruitable. Converting to dedicated Solo clears the flag and
 refreshes resources. No challenge effects apply in dedicated Solo or Standard.
 
 The Austerity crowd-control duration follows upstream's separate party-size check. A regular party
@@ -65,6 +70,6 @@ available to refresh the 4,920 reference rows. Both tools use the local MAW chec
 
 `MawClassTests.cpp` covers the lock, dismissal and conversion to dedicated Solo. The crowd-control
 tests cover the Austerity distinction. `MawDimensionMapTests.cpp` covers the record. The ruleset scenario
-`maw_equality.yml` exercises both answers through the NPC dialogue. `maw_one_hero.yml` tests a blocked
-recruitment, a regular party that can recruit, then the original party after reloading.
+`maw_equality.yml` exercises both answers through the NPC dialogue. `maw_one_hero.yml` tests an open
+party of one that recruits and a Lone hero's blocked recruitment, also after reloading.
 `xeen/own_blast_every_map_maw.yml` checks Fireball damage on three maps at two distances.

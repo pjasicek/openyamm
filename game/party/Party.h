@@ -368,6 +368,9 @@ void makeSoloRunParty(Party &party);
 // A new solo run's travel scrolls, one each of Water Walk, Jump, Town Portal, Fly and Lloyd's Beacon (user,
 // 2026-11-15). Every new game path that starts a solo run gives them once; turning an existing game solo does not.
 void giveSoloRunStartScrolls(Party &party);
+// Starts MAW's one-hero challenge (Lone hero) for a new party of one: its flag, the resources that go with it and a
+// filled action bar. Every new game path that chose it calls it once, after the ruleset's own start.
+void makeLoneHeroParty(Party &party);
 
 struct SpellEntry;
 
@@ -1118,6 +1121,8 @@ public:
     int withdrawBankGold(int amount);
     int depositAllGoldToBank();
     int withdrawAllBankGold();
+    // Whether the party is a Lone hero: one adventurer in MAW's one-hero challenge (docs/GAME_MODES.md).
+    bool loneHero() const;
     // Both dedicated Solo and a one-hero challenge block recruitment.
     bool recruitmentLocked() const;
     bool isFull() const;

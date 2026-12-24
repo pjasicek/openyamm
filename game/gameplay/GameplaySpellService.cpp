@@ -734,7 +734,7 @@ GameplaySpellService::SpellRequestResolution GameplaySpellService::resolveSpellR
 
     resolution.castResult = m_session.playerCommands().castSpell(LocalPlayer, runtime, request);
 
-    // A solo run has one character: a heal, cure or buff that wants a character goes to the hero without asking.
+    // A first-person hero is alone: a heal, cure or buff that wants a character goes to the hero without asking.
     // MM9 hirelings, which come along but never act, are not picked this way.
     if (resolution.castResult.status == PartySpellCastStatus::NeedCharacterTarget)
     {
@@ -745,7 +745,8 @@ GameplaySpellService::SpellRequestResolution GameplaySpellService::resolveSpellR
         const std::optional<CoopCharacterTarget> other = pParty != nullptr
             ? coopCharacterTarget(runtime, request.casterMemberIndex, request.spellId, true) : std::nullopt;
 
-        if (pParty != nullptr && (other || pParty->soloRun()) && pParty->member(request.casterMemberIndex) != nullptr)
+        if (pParty != nullptr && (other || runtime.firstPersonHero())
+            && pParty->member(request.casterMemberIndex) != nullptr)
         {
             request.targetCharacterIndex = other ? other->memberIndex : request.casterMemberIndex;
             request.targetPlayer = other ? other->player : std::nullopt;

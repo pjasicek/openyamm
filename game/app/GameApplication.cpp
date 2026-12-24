@@ -18915,6 +18915,10 @@ bool GameApplication::startNewSessionFromCharacterCreation(
         makeSoloRunParty(sessionParty);
         giveSoloRunStartScrolls(sessionParty);
     }
+    else if (options.loneHero && !options.ruleset.isStandard())
+    {
+        makeLoneHeroParty(sessionParty);
+    }
 
     setDebugTownPortalUnlocks(sessionParty, false);
     pumpLoadingOverlayAnimation();

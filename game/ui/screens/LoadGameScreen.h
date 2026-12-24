@@ -101,6 +101,8 @@ class LoadGameScreen : public MenuDesignScreen
         std::string difficultyName;
         // "MAW · Hell difficulty · Horizontal progression"; empty for the Standard ruleset.
         std::string rulesetBadge;
+        // The emblem of a solo run or a Lone hero (AloneEmblems); nothing for a party.
+        const char *pEmblem = nullptr;
         // Empty: a save that names no playthrough.
         std::string playthroughId;
         // "6 h 05 min", or "-" for a save from before the statistics.

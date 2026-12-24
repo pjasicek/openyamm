@@ -954,6 +954,12 @@ bool GameplayScreenRuntime::soloRun() const
     return m_session.ruleset().options.soloRun;
 }
 
+bool GameplayScreenRuntime::firstPersonHero() const
+{
+    const Party *pParty = partyReadOnly();
+    return soloRun() || (pParty != nullptr && pParty->loneHero());
+}
+
 bool GameplayScreenRuntime::soloTalents() const
 {
     return soloTalentsActive(m_session.ruleset());
@@ -962,7 +968,7 @@ bool GameplayScreenRuntime::soloTalents() const
 bool GameplayScreenRuntime::soloHud() const
 {
     // (A session without settings, as the spell service tests make, has no preview.)
-    return soloRun() || (m_pSettings != nullptr && m_pSettings->soloHudPreview);
+    return firstPersonHero() || (m_pSettings != nullptr && m_pSettings->soloHudPreview);
 }
 
 bool GameplayScreenRuntime::petCompartmentShown() const

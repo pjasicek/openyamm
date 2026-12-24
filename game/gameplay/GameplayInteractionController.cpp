@@ -1101,12 +1101,12 @@ float attackRecoverySeconds(GameplayScreenRuntime &runtime, const Party *pParty,
     return seconds;
 }
 
-// A solo run shoots at any range with the bow swapped in or an archer's empty main hand.
+// A first-person hero shoots at any range with the bow swapped in or an archer's empty main hand.
 bool soloBowDrawn(GameplayScreenRuntime &runtime, const Character *pMember)
 {
     const bool archer = pMember != nullptr && pMember->equipment.bow != 0 && !pMember->equipmentRuntime.bow.broken
         && (pMember->equipment.mainHand == 0 || pMember->equipmentRuntime.mainHand.broken);
-    return runtime.soloRun() && (runtime.viewModelLink().bowSelected || archer);
+    return runtime.firstPersonHero() && (runtime.viewModelLink().bowSelected || archer);
 }
 
 // Whether a solo dragon's attack press shows the breath rather than the claws: it can breathe and its target is out of
@@ -1413,7 +1413,7 @@ GameplayActionController::PartyAttackExecutionResult executePartyAttack(
             .chainShare = chainShare,
             .chainRadius = chainRadius,
             .preferBow = bowDrawn && !spin,
-            .preferMelee = (runtime.soloRun() && !bowDrawn) || spin,
+            .preferMelee = (runtime.firstPersonHero() && !bowDrawn) || spin,
             .useTalentOrder = soloAttack ? useTalentOrder : std::function<bool(const std::string &)>{},
             .sweepAround = soloAttack && !bowDrawn ? sweepAround : std::function<void(size_t)>{},
         });
@@ -3572,14 +3572,14 @@ GameplayInteractionController::updateWorldInteractionFrame(
         result.attackAttempted = true;
     }
 
-    // A solo run's weapon cycling (its keys or the action bar's swap slot): the arms draw the next of the melee weapon
-    // and the bow (of two weapons the next and the previous are the same one), and with the bow drawn Attack shoots
+    // A first-person hero's weapon cycling (its keys or the action bar's swap slot): the arms draw the next of the
+    // melee weapon and the bow (of two weapons the next and the previous are the same one), and with the bow drawn Attack shoots
     // even at melee range. Not while a swing waits for its blow, nor again within the wheel's guard, nor with the
     // right button held: the wheel then scrolls the inspected item's text.
     const bool swapRequested = input.action(KeyboardAction::NextWeapon).pressed
         || input.action(KeyboardAction::PreviousWeapon).pressed
         || std::exchange(runtime.interactionState().soloWeaponSwapRequested, false);
-    if (swapRequested && runtime.soloRun() && !viewModel.swingWaiting && !rightMousePressed
+    if (swapRequested && runtime.firstPersonHero() && !viewModel.swingWaiting && !rightMousePressed
         && pWorldRuntime != nullptr && pWorldRuntime->party() != nullptr
         && currentTickNanoseconds - viewModel.weaponCycleTickNanoseconds >= WeaponCycleGuardNanoseconds)
     {

@@ -2530,8 +2530,8 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
                         .partyBlast = dragonBreathBlastFacts(party, *pAttacker, config.pSpellTable, attack),
                     });
 
-                // A solo dragon's view kicks up as the breath leaves its mouth.
-                if (attacked && party.soloRun() && config.pRuntime != nullptr
+                // A first-person dragon's view kicks up as the breath leaves its mouth.
+                if (attacked && config.pRuntime != nullptr && config.pRuntime->firstPersonHero()
                     && config.pRuntime->settingsSnapshot().meleeCameraKick)
                 {
                     config.pWorldRuntime->actorHitFeedback().triggerCameraKick(0.0f, 1.0f, BreathCameraKickRadians);

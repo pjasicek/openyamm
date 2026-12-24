@@ -303,6 +303,7 @@ reports in play come first.
 | 196 | `SaveVersionMawMapsInCraftingPouch` | no new data: dimension maps lie in the Crafting pouch (2026-11-17); an older save's move there from the Quest pouch, where the Workbench did not list them |
 | 206 | `SaveVersionMawDailyLimits` | each member's next Divine Intervention and the gold the ordinary Arena bouts paid (MAW 88a9d7b4 sync, 2026-11-26); older saves have neither |
 | 224 | `SaveVersionMawOneHero` | One-hero challenge and highest qualifying Dimension level. Earlier saves have neither. |
+| 242 | `SaveVersionLoneHero` | The summary says whether the game is a Lone hero, for the Load screen; an older save shows it after its next save. |
 
 `RulesetTests.cpp` carries the round trips and the legacy-save tests. A new version needs a round trip test and,
 for a reader change, a test of the older layout.

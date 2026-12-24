@@ -29,6 +29,11 @@ constexpr float GrandTextBottom = 750.0f;
 // An original game's certificate background.
 constexpr float OriginalArtWidth = 640.0f;
 constexpr float OriginalArtHeight = 480.0f;
+// The emblem of a hero who stood alone: at the lower right of OpenYAMM's design, above the text on an original.
+constexpr float DesignEmblemCenterX = 1332.0f;
+constexpr float DesignEmblemCenterY = 714.0f;
+constexpr float DesignEmblemSize = 176.0f;
+constexpr float OriginalEmblemSize = 54.0f;
 constexpr float CloseDelaySeconds = 0.6f;
 constexpr const char *SealTexture = "hud_x2/menus/omenu_seal.png";
 constexpr const char *HeadingFont = "fondamento";
@@ -138,6 +143,13 @@ std::vector<WinGameScreen::TextLine> WinGameScreen::layoutLines(float zoneWidth)
         add(m_certificate.headline, pHeadingFont, original ? 76.0f : 62.0f, inkColor, original ? 0.0f : 14.0f);
     }
     header = false;
+
+    // An original's art has no free corner: the emblem of a hero who stood alone opens the text.
+    if (original && !m_certificate.aloneEmblem.empty())
+    {
+        lines.push_back({m_certificate.aloneLine, pHeadingFont, OriginalEmblemSize, inkColor, 0.0f, false,
+            m_certificate.aloneEmblem});
+    }
 
     for (size_t index = 0; index < m_certificate.worldLines.size(); ++index)
     {
@@ -258,6 +270,19 @@ void WinGameScreen::drawScreen(float deltaSeconds)
             SealTexture,
             {artX + DesignSealCenterX * scale - sealSize * 0.5f, artY + DesignSealCenterY * scale - sealSize * 0.5f,
              sealSize, sealSize});
+
+        // A second seal at the lower right for a hero who stood alone, its name under it.
+        if (!m_certificate.aloneEmblem.empty())
+        {
+            const float size = DesignEmblemSize * scale;
+            const float centerX = artX + DesignEmblemCenterX * scale;
+            const float top = artY + DesignEmblemCenterY * scale - size * 0.5f;
+            drawTexture(m_certificate.aloneEmblem, {centerX - size * 0.5f, top, size, size});
+            const auto [textScale, width] =
+                fitText(BodyFont, m_certificate.aloneLine, 26.0f * scale, DesignEmblemSize * 1.4f * scale);
+            drawText(BodyFont, m_certificate.aloneLine, std::round(centerX - width * 0.5f),
+                std::round(top + size + 6 * scale), InkColor, textScale, false);
+        }
     }
 
     // The header stays at the top of the zone and the rest is centred below it; the lines shrink together when a
@@ -290,6 +315,23 @@ void WinGameScreen::drawScreen(float deltaSeconds)
 
         y += line.gapAbove * fit;
         const float size = line.size * fit;
+
+        if (!line.emblem.empty())
+        {
+            const float side = size * scale;
+            const float gap = side * 0.2f;
+            const float height = side * 0.5f;
+            const auto [textScale, width] =
+                fitText(line.fontName, line.text, height, zoneWidth * scale - side - gap);
+            const float left = artX + (zoneLeft + zoneWidth * 0.5f) * scale - (side + gap + width) * 0.5f;
+            const float top = artY + y * scale;
+            drawTexture(line.emblem, {left, top, side, side});
+            drawText(line.fontName, line.text, std::round(left + side + gap), std::round(top + (side - height) * 0.5f),
+                line.colorAbgr, textScale, false);
+            y += size;
+            continue;
+        }
+
         const auto [textScale, width] = fitText(line.fontName, line.text, size * scale, zoneWidth * scale);
         const float x = std::round(artX + (zoneLeft + zoneWidth * 0.5f) * scale - width * 0.5f);
         drawText(line.fontName, line.text, x, std::round(artY + y * scale), line.colorAbgr, textScale, false);

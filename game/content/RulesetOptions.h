@@ -282,5 +282,7 @@ bool rulesetOptionsValid(const RulesetOptions &options);
 
 // The Load-screen badge, such as "MAW · Hell difficulty · Horizontal progression" or
 // "MAW · Nightmare difficulty · Free progression · Doom". Both rulesets show solo and Doomfall when active.
-std::string describeRulesetSelection(const RulesetSelection &selection, const std::string &rulesetName);
+// `loneHero`: the party is in MAW's one-hero challenge, which the party keeps and not the options (Party::loneHero).
+std::string describeRulesetSelection(
+    const RulesetSelection &selection, const std::string &rulesetName, bool loneHero = false);
 }

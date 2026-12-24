@@ -1348,14 +1348,14 @@ bool rollMonsterHitCondition(const MonsterHitCondition &condition, std::mt19937 
         || std::uniform_int_distribution<int>(0, 99)(rng) < condition.chancePercent;
 }
 
-// A solo run's held weapon (main hand, off hand, bow) that the rules' auto-repair would mend anyway (MAW's Repair skill)
-// does not break: it would only swap the arms to the other weapon until the next repair tick (user, 2026-11-16).
+// A first-person hero's held weapon (main hand, off hand, bow) that the rules' auto-repair would mend anyway (MAW's
+// Repair skill) does not break: it would only swap the arms to the other weapon until the next repair tick (user, 2026-11-16).
 bool soloKeepsAutoRepairedWeapon(const Party &party, const BreakItemCandidate &candidate)
 {
     const bool weapon = candidate.slot
         && (*candidate.slot == EquipmentSlot::MainHand || *candidate.slot == EquipmentSlot::OffHand
             || *candidate.slot == EquipmentSlot::Bow);
-    return weapon && candidate.pItemDefinition != nullptr && party.soloRun()
+    return weapon && candidate.pItemDefinition != nullptr && (party.soloRun() || party.loneHero())
         && party.rules().combat.autoRepairs(party, *candidate.pItemDefinition);
 }
 

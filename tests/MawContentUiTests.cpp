@@ -345,6 +345,7 @@ TEST_CASE("MAW's inspect panel: level, 95 % damage ranges after the viewer's def
     MawRules rules(RulesetOptions{}, MawMapLevels{});
     Party party = mawParty(rules, 1);
     rules.gameRules().experience.prepareNewParty(party);
+    makeLoneHeroParty(party);
     MonsterTable::MonsterStatsEntry stats;
     stats.attack1Type = "Phys";
     stats.attack2Type = "Fire";

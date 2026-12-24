@@ -131,10 +131,12 @@ public:
     const ItemTable *itemTable() const;
     // The active ruleset's player's guide address, empty for none.
     const std::string &rulesetGuideUrl() const;
-    // The augmented solo run (RulesetOptions::soloRun, chosen at new game): the one flag the solo presentation, the
-    // solo HUD and (later) the talents read. It changes no rule.
+    // The augmented solo run (RulesetOptions::soloRun, chosen at new game). It changes no rule.
     bool soloRun() const;
-    // Whether the solo HUD replaces the party frame: a solo run, or the [debug] solo_hud preview on any game.
+    // One hero played in first person: a solo run or MAW's Lone hero (Party::loneHero). The solo HUD, the arms, the
+    // bow swap and the other first-person controls go by it.
+    bool firstPersonHero() const;
+    // Whether the solo HUD replaces the party frame: a first-person hero, or the [debug] solo_hud preview on any game.
     bool soloHud() const;
     // Whether the party basebar carries the pet orders' compartment (PetHudLayout.h): while the party has a pet, off a
     // solo HUD; and the style chosen in Settings, Interface, Pet orders.

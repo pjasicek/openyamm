@@ -56,6 +56,9 @@ struct CompletionCertificate
     std::string dateLine;
     // The rules the game was played by, beside the OpenYAMM wordmark (certificateRulesetLabel); empty for Standard.
     std::string rulesetLabel;
+    // How the hero stood alone when the story ended: "Solo run" or "Lone hero" and its emblem; empty for a party.
+    std::string aloneLine;
+    std::string aloneEmblem;
 };
 
 // The certificates of the mounted worlds, then the grand one when certificates.yml names only mounted worlds that

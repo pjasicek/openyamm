@@ -1,15 +1,25 @@
 id: rulesets.maw_one_hero
-title: "MAW keeps the one-hero recruitment lock across a save and reload"
+title: "MAW: starting alone is open to companions; the Lone hero challenge locks recruitment across a save"
 world: mm6
 mode: faithful
 tags: [rulesets, maw]
 steps:
+  # Issue #218: a party of one that did not choose the challenge recruits as any party.
   - new_game_flow:
       start_map: oute3.odm
       party:
         members:
           - {name: Ben, class: Knight, level: 1, skills: [], equipment: {}}
       ruleset: {id: maw}
+  - console: {line: "player add Knight Ada", expect_contains: "Added Ada"}
+  # The challenge, chosen at the start.
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        members:
+          - {name: Ben, class: Knight, level: 1, skills: [], equipment: {}}
+      ruleset: {id: maw}
+      lone_hero: true
   - console: {line: "player add Knight Ada", expect_refusal: "Party is full"}
   - save_game: one_hero
   - new_game_flow:

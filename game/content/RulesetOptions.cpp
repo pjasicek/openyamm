@@ -487,7 +487,7 @@ std::string rulesetDifficultyLabel(RulesetDifficulty difficulty, RulesetChalleng
     return rulesetChallengeModeDifficulty(challengeMode) ? modeName : modeName + ", " + difficultyName;
 }
 
-std::string describeRulesetSelection(const RulesetSelection &selection, const std::string &rulesetName)
+std::string describeRulesetSelection(const RulesetSelection &selection, const std::string &rulesetName, bool loneHero)
 {
     std::string badge;
     if (!selection.isStandard())
@@ -512,13 +512,13 @@ std::string describeRulesetSelection(const RulesetSelection &selection, const st
             badge += Engine::tr("Randomizer");
         }
     }
-    if (selection.options.soloRun)
+    if (selection.options.soloRun || loneHero)
     {
         if (!badge.empty())
         {
             badge += " · ";
         }
-        badge += Engine::tr("Solo run");
+        badge += selection.options.soloRun ? Engine::tr("Solo run") : Engine::tr("Lone hero");
     }
 
     if (selection.options.scenario != AdventureScenario::Original)

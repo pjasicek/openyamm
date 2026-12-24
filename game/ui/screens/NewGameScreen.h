@@ -128,6 +128,15 @@ public:
         Class,
         MasteryTable,
         PartyBoard,
+        StartingAlone,
+    };
+
+    // How a party of one starts (issue #218): open to companions, a solo run, or MAW's one-hero challenge.
+    enum class AloneStyle
+    {
+        OpenParty,
+        SoloRun,
+        LoneHero
     };
 
     // A right-button explanation (attributes, the class) drawn over the sheet.
@@ -220,8 +229,12 @@ public:
     void resetStateForCandidate(size_t candidateIndex);
     void rebuildCandidates();
     void refreshSkillChoices(bool applyCandidateDefaults);
-    // Turns the solo run on or off and brings the adventurer's starting skills in line with it.
-    void setSoloRun(bool soloRun);
+    // Chooses how a party of one starts and brings the adventurer's starting skills in line with it.
+    void setAloneStyle(AloneStyle style);
+    bool soloRunChosen() const;
+    // The rows that choose it, below the button that adds an adventurer; true when one was clicked.
+    bool drawAloneStyles(const Rect &roster, float top, bool input);
+    void drawStartingAlonePopup();
     size_t candidateCount() const;
     const CreationCandidate &candidateAt(size_t candidateIndex) const;
     void beginNameEditing();
@@ -310,8 +323,8 @@ public:
     std::array<std::vector<std::string>, 8> m_pcNameColumns;
     CreationState m_state = {};
     size_t m_partySize = 1;
-    // The augmented solo run (RulesetOptions::soloRun): offered while the party is one adventurer, and it keeps it one.
-    bool m_soloRun = false;
+    // Offered while the party is one adventurer; a solo run and a Lone hero keep it one.
+    AloneStyle m_aloneStyle = AloneStyle::OpenParty;
     size_t m_activePartySlot = 0;
     std::mt19937 m_nameRng;
     bool m_pcNamesLoaded = false;

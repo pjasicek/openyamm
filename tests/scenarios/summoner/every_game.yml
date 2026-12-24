@@ -35,7 +35,6 @@ steps:
   - new_game_flow:
       start_map: oute3.odm
       ruleset: {id: maw, difficulty: hell, progression: horizontal}
-      # Starting MAW with one hero locks recruitment.
       party:
         members:
           - *sorcerer

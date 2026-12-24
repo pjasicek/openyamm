@@ -34,7 +34,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 241;
+constexpr uint32_t SaveVersion = 242;
 // The players' shared pouch of a co-op world (CampaignState::sharedPouch), at the end of the party's record. 240 is the
 // quest history's.
 constexpr uint32_t SaveVersionSharedPouch = 241;
@@ -6237,7 +6237,8 @@ bool readSummaryFields(BinaryReader &reader, GameSaveSummary &value)
         return false;
     }
 
-    return reader.version() < SaveVersionSummaryContentMods || readSavedContentMods(reader, value.contentMods);
+    return (reader.version() < SaveVersionSummaryContentMods || readSavedContentMods(reader, value.contentMods))
+        && (reader.version() < SaveVersionLoneHero || readValue(reader, value.loneHero));
 }
 
 void writeBindings(BinaryWriter &writer, const std::vector<ContentIdAssignment> &entries)
@@ -6326,6 +6327,13 @@ bool readContentModRecord(BinaryReader &reader, GameSaveData &save)
     return true;
 }
 
+// Party::loneHero, told from the saved party.
+bool savedLoneHero(const GameSaveData &data)
+{
+    return !data.ruleset.isStandard() && !data.ruleset.options.soloRun && data.party.members.size() == 1
+        && data.party.members.front().rulesetState.oneHeroChallenge;
+}
+
 void writeValue(BinaryWriter &writer, const GameSaveData &value)
 {
     BinaryWriter summary;
@@ -6337,6 +6345,7 @@ void writeValue(BinaryWriter &writer, const GameSaveData &value)
     writeValue(summary, value.playthroughId);
     writeValue(summary, value.playthroughPlayedSeconds);
     writeSavedContentMods(summary, value.contentMods.mods);
+    writeValue(summary, savedLoneHero(value));
     const uint32_t summaryByteCount = uint32_t(summary.bytes().size());
     writeValue(writer, summaryByteCount);
     writer.writeBytes(summary.bytes().data(), summary.bytes().size());
@@ -8160,6 +8169,7 @@ std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(
         summary.previewBmp = data->previewBmp;
         summary.playthrough = savePlaythroughInfo(*data);
         summary.contentMods = data->contentMods.mods;
+        summary.loneHero = savedLoneHero(*data);
 
         if (pWholeSave != nullptr)
         {
@@ -8293,7 +8303,8 @@ std::optional<SaveContentModsSummary> loadSaveContentModsFromPath(
             {
                 decoded = size_t(input.gcount()) == tail.size() && readValue(tailReader, playthrough.id)
                     && readValue(tailReader, playthrough.playedSeconds)
-                    && readSavedContentMods(tailReader, contentMods.contentMods);
+                    && readSavedContentMods(tailReader, contentMods.contentMods)
+                    && (version < SaveVersionLoneHero || readValue(tailReader, summary.loneHero));
             }
             catch (const std::exception &)
             {

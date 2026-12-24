@@ -257,7 +257,8 @@ public:
         const std::string &startMapFileName,
         std::string &failure,
         const PartySeed *pSeed = nullptr,
-        const RulesetSelection &ruleset = {});
+        const RulesetSelection &ruleset = {},
+        bool loneHero = false);
     // The ruleset of the running session.
     const RulesetSelection &ruleset() const;
     // The running MAW game's rules, or nothing (Standard).

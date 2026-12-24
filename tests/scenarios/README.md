@@ -81,7 +81,8 @@ A ruleset also takes `bow_disabled: true`
 bow_disabled}}` checks; `assert: {projectiles: {source: party, ...}}` counts the party's live missiles instead of
 the actors' (`maw_bow_disabled.yml`).
 `new_game_flow: {ruleset: "standard:solo"}` is a solo run under Standard rules (a party of one, as the New Game
-screen's Solo run row starts it); `"standard"` alone is the default. Scenarios play with the Gameplay setting Party
+screen's Solo run row starts it); `"standard"` alone is the default. `new_game_flow: {ruleset: {id: maw}, lone_hero:
+true}` starts MAW's Lone hero challenge (`rulesets/maw_one_hero.yml`). Scenarios play with the Gameplay setting Party
 pouches off whatever settings.ini says; `new_game_flow: {party_pouches: true}` turns it on for that game (Standard's
 alchemy and quest pouches: `rulesets/quest_pouch_lich_promotion.yml`).
 A `new_game_flow` party member may carry `quick_spell: <table name>`, the spell its quick-cast key (`cast_ready`)

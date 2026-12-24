@@ -2,6 +2,7 @@
 
 #include "engine/Localization.h"
 #include "game/party/SkillData.h"
+#include "game/ui/AloneEmblems.h"
 #include "game/ui/CalendarText.h"
 
 #include <yaml-cpp/yaml.h>
@@ -289,6 +290,11 @@ CompletionCertificate buildCompletionCertificate(
     certificate.art = definition.art;
     certificate.grand = !definition.worldIds.empty();
     certificate.originalLayout = definition.layout;
+    if (const char *pEmblem = AloneEmblems::forParty(party))
+    {
+        certificate.aloneEmblem = pEmblem;
+        certificate.aloneLine = party.soloRun() ? Engine::tr("Solo run") : Engine::tr("Lone hero");
+    }
     if (std::ranges::find(definition.scenarios, scenario) != definition.scenarios.end())
     {
         certificate.scenarioLine = Engine::tr(adventureScenarioName(scenario));

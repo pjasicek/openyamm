@@ -484,13 +484,6 @@ std::optional<std::string> MawExperienceRules::loadWarning() const
 
 void MawExperienceRules::prepareNewParty(Party &party) const
 {
-    if (!m_rules.options().soloRun && party.members().size() == 1)
-    {
-        Character &hero = *party.member(0);
-        hero.rulesetState.oneHeroChallenge = true;
-        GameMechanics::refreshCharacterBaseResources(hero, true, party.classMultiplierTable());
-    }
-
     const RulesetChallengeMode mode = m_rules.options().challengeMode;
 
     if (!rulesetChallengeModeDifficulty(mode))

@@ -91,6 +91,8 @@ struct GameSaveSummary
     // The content mods the save was made with, in their order (ContentModSaveRecord::mods): none in saves from before
     // content mods. Saves of version 236 keep them behind the game state, so their summary is read from the whole save.
     std::vector<SavedContentMod> contentMods;
+    // The party is MAW's Lone hero (Party::loneHero); false in saves before version 242, which do not tell.
+    bool loneHero = false;
 };
 
 // MAW games carry four bags a member from this version on; older saves fit theirs into four when loaded
@@ -134,6 +136,10 @@ constexpr uint32_t SaveVersionMawMapsInCraftingPouch = 196;
 // zzzMaw_CraftingBag.lua:2); an older save's lies in the crafting pouch and moves over when loaded
 // (Party::movePouchItemsToTheirPouches).
 constexpr uint32_t SaveVersionMawEndlessPotionInAlchemyPouch = 208;
+
+// MAW's Lone hero (Party::loneHero) plays in first person with the action bar from this version on, and the summary
+// tells the Load screen about it (GameSaveSummary::loneHero).
+constexpr uint32_t SaveVersionLoneHero = 242;
 
 // Saves 220 and 221 (Thunder Bolt replaced Fire Rune on the Jarl's Runes page, rows renumbered in place): Fire Rune's
 // orders and cooldown go, Thunder Rune's and Thunderclap's cooldowns move to their new rows (160 -> 158, 159 -> 160)
