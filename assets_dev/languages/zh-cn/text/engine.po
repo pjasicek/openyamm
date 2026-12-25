@@ -104006,7 +104006,7 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:546
 msgid ""
 "Lifedrain damages the target and heals the vampire for part of the damage done. It does {add} + 1-{dice} points of damage per point of skill."
-msgstr "吸血吸取所造成伤害的一部分来治疗吸血鬼。造成 {add} + 1-{dice} 点伤害（每点技能）。"
+msgstr "吸血会伤害目标，并按所造成伤害的一部分治疗吸血鬼。每点技能造成 {add} + 1-{dice} 点伤害。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/data/texts.yml:549 assets_dev/engine/rulesets/maw/data/texts.yml:550
