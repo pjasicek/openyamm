@@ -1,7 +1,7 @@
 """Bend a free Qwen painting of a composed pose onto the original silhouette, so no detail is cut off or smeared.
 
 usage: python fit_warp.py <qwen.png> <target mask.png> <out.png> [--sigma 60,30,16] [--debug d.png]
-       [--rigid x,y,rx,ry ...] [--grey]
+       [--rigid x,y,rx,ry ...] [--grey] [--free-out free.png] [--no-shadow]
 
 Both pictures show the same frame; the target is the pose's alpha (white on black), the painting stands on flat
 magenta (prompts/backdrop_magenta.txt), or with --grey on Qwen's own grey backdrop (the magenta pass repaints the whole
@@ -10,7 +10,8 @@ moves the painting's outline onto the target's (demons on the two signed distanc
 painting still ends inside the target the nearest painted colour is taken; outside the target it is grey 128.
 --rigid keeps an ellipse of the target (the face) free of bending: there the field is its best scale, turn and shift,
 eased in over the ellipse's rim. --rigid can be given more than once (girld: the face and the bust, whose round outline
-the bending had kinked).
+the bending had kinked; the men: face, hands and feet, which the bending smeared). --free-out writes the moved painting
+with its own silhouette as alpha (not cut to the target), so a hand kept rigid can be shown in its own shape.
 """
 import argparse
 
@@ -29,13 +30,31 @@ def painted_mask(rgb):
     return mask
 
 
-def grey_mask(rgb):
-    """The figure on Qwen's flat grey backdrop: colour away from the border's grey, or saturated."""
+def floor_shadow(rgb, goal, reach=14):
+    """Qwen's floor under the feet, which is no figure (its shadow and lighter patches; the men's prompts ask for none,
+    Qwen paints them anyway): in the lowest 30 % everything farther than reach px outside the target, and inside that
+    band the blue-grey shadow colour (blue above green above red, little colour for its brightness, not black). Colour
+    alone took black and teal shoes and light blue stockings for shadow."""
+    r, g, b = (rgb[..., c] for c in range(3))
+    lum = rgb.mean(2)
+    chroma = rgb.max(2) - rgb.min(2)
+    low = np.zeros(lum.shape, bool)
+    low[int(0.7 * lum.shape[0]):] = True
+    near = ndimage.binary_dilation(goal, iterations=reach)
+    shade = (b - g > 8) & (g - r > 4) & (chroma < 0.8 * lum) & (lum > 55) & (lum < 130) & ~goal
+    return low & (~near | shade)
+
+
+def grey_mask(rgb, goal=None):
+    """The figure on Qwen's flat grey backdrop: colour away from the border's grey, or saturated. With the target
+    (goal) it drops floor_shadow() pixels (the men's paintings, whose shadow was fitted into the standing shin)."""
     ring = np.concatenate([rgb[:8].reshape(-1, 3), rgb[-8:].reshape(-1, 3), rgb[:, :8].reshape(-1, 3),
                            rgb[:, -8:].reshape(-1, 3)])
     backdrop = np.median(ring, 0)
     saturation = rgb.max(2) - rgb.min(2)
     mask = (np.abs(rgb - backdrop).max(2) > 18) | (saturation > 18)
+    if goal is not None:
+        mask &= ~floor_shadow(rgb, goal)
     mask = ndimage.binary_opening(mask, iterations=2)
     labels, _ = ndimage.label(mask)
     mask = labels == np.bincount(labels.ravel())[1:].argmax() + 1
@@ -121,12 +140,14 @@ def main():
     parser.add_argument('--debug')
     parser.add_argument('--rigid', action='append', default=[])
     parser.add_argument('--grey', action='store_true')
+    parser.add_argument('--free-out')
+    parser.add_argument('--no-shadow', action='store_true')
     args = parser.parse_args()
     goal = np.asarray(Image.open(args.target).convert('L')) > 127
     shape = goal.shape
     picture = Image.open(args.qwen).convert('RGB').resize(shape[::-1], Image.LANCZOS)
     rgb = np.asarray(picture).astype(float)
-    source = grey_mask(rgb) if args.grey else painted_mask(rgb)
+    source = grey_mask(rgb, goal if args.no_shadow else None) if args.grey else painted_mask(rgb)
     source, goal = solid_head(source), solid_head(goal)
     dy, dx = fit(source, goal, [float(v) for v in args.sigma.split(',')])
     for ellipse in args.rigid:
@@ -143,6 +164,10 @@ def main():
     print('overlap before %.4f after %.4f' % tuple((goal & m).sum() / (goal | m).sum() for m in (source, covered)))
     soft = np.clip(ndimage.gaussian_filter(goal.astype(float), 2.5) * 3 - 1, 0, 1)[..., None]
     Image.fromarray((moved * soft + 128 * (1 - soft)).round().clip(0, 255).astype(np.uint8)).save(args.out)
+    if args.free_out:
+        alpha = ndimage.map_coordinates(ndimage.gaussian_filter(source.astype(float), 1), where, order=1)
+        free = np.dstack([moved, alpha * 255]).round().clip(0, 255).astype(np.uint8)
+        Image.fromarray(free, 'RGBA').save(args.free_out)
     if args.debug:
         show = moved.copy()
         show[~covered & goal] = (255, 0, 0)
