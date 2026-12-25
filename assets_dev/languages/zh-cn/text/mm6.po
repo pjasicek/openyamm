@@ -2250,7 +2250,7 @@ msgstr "魔法抗性临时 +20"
 # imported from terms.mm6.po
 #: assets_dev/worlds/mm6/events/maps/oute2.lua:178
 msgid "Welcome to Misty Islands"
-msgstr "欢迎来到雾岛"
+msgstr "欢迎来到浓雾岛"
 
 # imported from terms.mm6.po
 #: assets_dev/worlds/mm6/events/maps/oute2.lua:276 assets_dev/worlds/mm6/events/maps/oute2.lua:287 assets_dev/worlds/mm6/events/maps/oute2.lua:298
@@ -2305,7 +2305,7 @@ msgstr "幸运临时 +20"
 
 #: assets_dev/worlds/mm6/events/maps/oute2_1.lua:3
 msgid "Misty Islands guard hostility fixup"
-msgstr "雾岛：修正卫兵敌意"
+msgstr "浓雾岛：修正卫兵敌意"
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/oute3.lua:111

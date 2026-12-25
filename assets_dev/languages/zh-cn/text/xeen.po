@@ -2582,7 +2582,7 @@ msgstr "纽卡斯尔废墟的地契。"
 msgid ""
 "Boots of the Water Sleeper. Forged from dark steel and lined with the fur of some forgotten arctic beast, these massive boots were recovered from the frozen depths of the Elemental Plane of Water, where even the oceans sleep beneath the ice. Crystals of never-melting ice grow from their plates, and every step freezes the water beneath them solid enough to walk upon. Their enchantments grant extraordinary endurance and protection against the cold, but leave the wearer sluggish and dangerously vulnerable to fire. Their owners have never once complained of cold feet, although innkeepers complain constantly about the puddles. (Effects: +40 Endurance, +20 Might, +50 Water resistance, water walking, -25 Speed, -40 Fire resistance)"
 msgstr ""
-"水之沉睡者之靴。这双沉重的靴子以黑钢锻造，内衬某种已被遗忘的极地野兽的毛皮，是从元素之水位面的冰封深处找回的，在那里，连海洋都在冰层下沉睡。永不融化的冰晶从靴甲上生长出来，每走一步，脚下的水都会冻得结结实实，足以在上面行走。附魔赋予穿戴者非凡的耐力与御寒能力，却让人行动迟缓，并且极易被火焰所伤。它的主人们从未抱怨过脚冷，倒是旅店老板们对满地的水洼抱怨个不停。（效果：+40 耐力，+20 力量，+50 水系抗性，水上行走，-25 速度，-40 火系抗性）"
+"水之沉睡者之靴。这双沉重的靴子以黑钢锻造，内衬某种已被遗忘的极地野兽的毛皮，是从元素之水位面的冰封深处找回的，在那里，连海洋都在冰层下沉睡。永不融化的冰晶从靴甲上生长出来，每走一步，脚下的水都会冻得结结实实，足以在上面行走。附魔赋予穿戴者非凡的耐力与御寒能力，却让人行动迟缓，并且极易被火焰所伤。它的主人们从未抱怨过脚冷，倒是旅店老板们对满地的水洼抱怨个不停。（效果：+40 耐力，+20 力量，+50 水系抗性，凌波微步，-25 速度，-40 火系抗性）"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:260
@@ -8042,7 +8042,7 @@ msgstr "篮子。大多是装鱼的。"
 # imported from 28-v3.6-supplement_text_xeen_zz-v3.6.po
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:104
 msgid "Swimming lessons are off. Water Walk scrolls are on, a mere 100 gold."
-msgstr "游泳课停了，水上行走卷轴开卖，区区100金币。"
+msgstr "游泳课停了，凌波微步卷轴开卖，区区100金币。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:104
 msgid "Water's fine."
@@ -15978,12 +15978,12 @@ msgstr "游泳"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1520 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4303
 msgid ""
 "Swimming lessons? In armour? I gave those up after the third student. What I sell now is a Water Walk scroll: read it and you stroll over the lake like a heron. A mere 100 gold."
-msgstr "游泳课？穿着盔甲？带到第三个学生我就不干了。我现在卖的是水上行走卷轴：念一遍，你就能像苍鹭一样在湖面上溜达。区区100金币。"
+msgstr "游泳课？穿着盔甲？带到第三个学生我就不干了。我现在卖的是凌波微步卷轴：念一遍，你就能像苍鹭一样在湖面上溜达。区区100金币。"
 
 # imported from 28-v3.6-supplement_text_xeen_zz-v3.6.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:279 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4306
 msgid "Buy a Water Walk scroll (100 gold)"
-msgstr "购买水上行走卷轴（100金币）"
+msgstr "购买凌波微步卷轴（100金币）"
 
 # imported from 28-v3.6-supplement_text_xeen_zz-v3.6.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1521 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4308

@@ -41711,7 +41711,7 @@ msgstr "鳗鱼水域"
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/map_stats.txt:153 assets_dev/engine/data_tables/town_portal_switch.txt:5
 msgid "Misty Islands"
-msgstr "雾岛"
+msgstr "浓雾岛"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/Global.txt:549 assets_dev/engine/data_tables/map_stats.txt:154 assets_dev/engine/data_tables/npc_topic.txt:1644
@@ -60419,7 +60419,7 @@ msgstr "航船有自己的班次和目的地，不会根据你的意愿改变。
 # imported from pr101_engine.po
 #: assets_dev/engine/data_tables/npc_news.txt:426
 msgid "Walk on Water"
-msgstr "水上行走"
+msgstr "凌波微步"
 
 # imported from pr101_engine.po
 #: assets_dev/engine/data_tables/npc_news.txt:427
@@ -63749,7 +63749,7 @@ msgstr "最近船运公司都停业了，如果要去凯瑟琳·艾恩法斯特�
 # imported from pr101_engine.po
 #: assets_dev/engine/data_tables/npc_news.txt:776
 msgid "Water Walking"
-msgstr "水上行走"
+msgstr "凌波微步"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_news.txt:776
@@ -64468,7 +64468,7 @@ msgstr "我听说有些会凌波微步魔法的巫师在寻找雇主，但要价
 # imported from pr101_engine.po
 #: assets_dev/engine/data_tables/npc_news.txt:852
 msgid "Water Walking Spells"
-msgstr "水上行走魔法"
+msgstr "凌波微步魔法"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_news.txt:853
@@ -64737,7 +64737,7 @@ msgstr "尽管你听不见，但众星划过天际确实会有悠扬歌声。这
 # imported from pr101_engine.po
 #: assets_dev/engine/data_tables/npc_news.txt:882 assets_dev/engine/data_tables/npc_news.txt:884
 msgid "Water walking Spells"
-msgstr "水上行走魔法"
+msgstr "凌波微步魔法"
 
 # imported from pr101_engine.po
 #: assets_dev/engine/data_tables/npc_news.txt:883
@@ -73053,7 +73053,7 @@ msgid ""
 "I studied under Lord Newton in Mist for eight years to learn to tell one magic item from another.\n"
 "I'll work for you for 500 gold to start, plus a %17 percent share of all the gold we find."
 msgstr ""
-"我曾在雾岛跟随牛顿爵士学习了八年，专门分辨各种魔法物品。\n"
+"我曾在浓雾岛跟随牛顿爵士学习了八年，专门分辨各种魔法物品。\n"
 "我受雇的条件是：先付500金币，再加上我们所得金币的百分之%17。"
 
 # imported from zh-cn-todo-2.po
@@ -73434,7 +73434,7 @@ msgid ""
 "My rate is 1000 gold to start and %17 percent of the gold we find."
 msgstr ""
 "古代先知声称有能在水面行走的强大魔法，而我就有幸得到了这个秘密法术。\n"
-"每天一次，我可以为你和所有与你同行的人施放水上行走术。\n"
+"每天一次，我可以为你和所有与你同行的人施放凌波微步术。\n"
 "我的价码是 1000 金币起步，外加我们找到的金币的 %17%。"
 
 # imported from packs (base v1.21)
@@ -100110,13 +100110,13 @@ msgstr "遏制铁拳城堡的瘟疫。猎杀感染者，放过健康的居民。
 # machine translation (Codex), review
 #: assets_dev/engine/layers/rise_of_baa/quests.txt:61
 msgid "Drive the Devotee of Baa and the garrison from the Misty Islands."
-msgstr "把羊鸣教狂热信徒和驻军赶出雾岛。"
+msgstr "把羊鸣教狂热信徒和驻军赶出浓雾岛。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/layers/rise_of_baa/quests.txt:62
 msgid ""
 "Contain the plague in the Misty Islands. Hunt down the infected and spare the healthy townsfolk."
-msgstr "遏制雾岛的瘟疫。猎杀感染者，放过健康的居民。"
+msgstr "遏制浓雾岛的瘟疫。猎杀感染者，放过健康的居民。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/layers/rise_of_baa/quests.txt:63
@@ -103564,7 +103564,7 @@ msgstr "向单一目标发射冰箭。飞弹造成 {add} + 1-{dice} 点伤害（
 #: assets_dev/engine/rulesets/maw/data/texts.yml:172
 msgid ""
 "An aura: only useful outdoors, Water Walk lets your characters walk along the surface of water without sinking."
-msgstr "光环：仅限室外，水上行走让角色可以不沉入水中行走于水面。"
+msgstr "光环：仅限室外，凌波微步让角色可以不沉入水中行走于水面。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/data/texts.yml:179
@@ -104015,7 +104015,7 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:546
 msgid ""
 "Lifedrain damages the target and heals the vampire for part of the damage done. It does {add} + 1-{dice} points of damage per point of skill."
-msgstr "吸血吸取所造成伤害的一部分来治疗吸血鬼。造成 {add} + 1-{dice} 点伤害（每点技能）。"
+msgstr "吸血会伤害目标，并按所造成伤害的一部分治疗吸血鬼。每点技能造成 {add} + 1-{dice} 点伤害。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/data/texts.yml:549 assets_dev/engine/rulesets/maw/data/texts.yml:550
@@ -104813,7 +104813,7 @@ msgstr ""
 msgid ""
 "Frost, only for Death Knights: melee damage rises gradually to +1.5, +2, +2.5 or +3 per point by mastery and attack speed +1 % per point. Its mastery unlocks Icy Touch, Water Walk, Frostbite and Ice Bomb."
 msgstr ""
-"冰霜（仅限死亡骑士）：每点技能提供的近战伤害加成随精通等级逐步提高至 +1.5、+2、+2.5 或 +3，攻击速度每点 +1%。提升精通等级可依次解锁冰冷之触、水上行走、霜冻和冰弹。"
+"冰霜（仅限死亡骑士）：每点技能提供的近战伤害加成随精通等级逐步提高至 +1.5、+2、+2.5 或 +3，攻击速度每点 +1%。提升精通等级可依次解锁冰冷之触、凌波微步、霜冻和冰弹。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:960
@@ -105839,7 +105839,7 @@ msgstr ""
 msgid ""
 "(Dagger skill +5, Disarm skill +5, Water Walking, Luck +100, All Resistances -20)This leather armor was specially built by the Regnan armory for Hareck the First, Lord of Regna, and Emperor of the Endless Ocean.  The armor did everything a glorified pirate like Hareck could hope for, except protect him from poison.  The mighty first Emperor of Regna died just after dinner while wearing the armor, poisoned by his wife's hand."
 msgstr ""
-"（匕首技能 +5，缴械技能 +5，水上行走，运气 +100，全抗性 -20）这件皮甲由雷格南兵工厂为雷格纳第一任领主、无尽海洋皇帝哈雷克一世特制。它做到了哈雷克这样一位虚荣海盗所能期待的一切，唯独没能保护他免受毒害。雷格纳的第一位伟大皇帝刚用完晚餐便死了，被妻子亲手毒杀。"
+"（匕首技能 +5，缴械技能 +5，凌波微步，运气 +100，全抗性 -20）这件皮甲由雷格南兵工厂为雷格纳第一任领主、无尽海洋皇帝哈雷克一世特制。它做到了哈雷克这样一位虚荣海盗所能期待的一切，唯独没能保护他免受毒害。雷格纳的第一位伟大皇帝刚用完晚餐便死了，被妻子亲手毒杀。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:321
@@ -105936,7 +105936,7 @@ msgstr ""
 msgid ""
 "(Water walking, Feather falling, all resistance +10, Female) A magical 'escort' designed by the mage Terrax for one of his female friends who had to travel quite far to reach him.  The ring protects the wearer from elements, falling, and drowning.  Unfortunately, she traveled to Erathia and the ring disappeared soon after."
 msgstr ""
-"（水上行走，羽落，全抗性 +10，女性）法师泰拉克斯为他的一位女性朋友设计的魔法“护卫”——这位朋友须远行才能见到他。戒指保护佩戴者免受元素、坠落与溺水之害。不幸的是，她前往伊拉西亚后不久，戒指便消失了。"
+"（凌波微步，羽落，全抗性 +10，女性）法师泰拉克斯为他的一位女性朋友设计的魔法“护卫”——这位朋友须远行才能见到他。戒指保护佩戴者免受元素、坠落与溺水之害。不幸的是，她前往伊拉西亚后不久，戒指便消失了。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:35 assets_dev/engine/rulesets/maw/tables/english/potion.txt:39
@@ -117559,7 +117559,7 @@ msgstr "冰冷之触"
 #: assets_dev/engine/data_tables/items.txt:329 assets_dev/engine/data_tables/items.txt:429 assets_dev/engine/data_tables/spells.txt:30
 #: game/rules/maw/MawClassSpells.cpp:20 game/rules/maw/MawClassSpells.cpp:51 game/ui/GameplayBuffHud.h:135
 msgid "Water Walk"
-msgstr "水上行走"
+msgstr "凌波微步"
 
 # imported from packs (base v1.21)
 #: game/rules/maw/MawClassSpells.cpp:21
@@ -118768,7 +118768,7 @@ msgstr "体系与心系抗性 +{amount}。"
 # imported from packs (base v1.21)
 #: game/rules/maw/MawItemRules.cpp:653
 msgid "Permanent Water Walk"
-msgstr "永久水上行走"
+msgstr "永久凌波微步"
 
 # imported from packs (base v1.21)
 #: game/rules/maw/MawItemRules.cpp:658
