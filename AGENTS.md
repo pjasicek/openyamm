@@ -206,6 +206,8 @@ Engine and gameplay
 
 Rendering and world look
 
+- Optional original 2D sprites of the MM6–MM8 monsters (off by default; `tools/cook_original_sprites.py`):
+  [Original sprites](docs/ORIGINAL_SPRITES.md)
 - Outdoor sky and sky fog: [Enhanced outdoor sky](level_generation/lighting/SKY_RENDERING.md)
 - Ground mist and fog volumes (scene `mist`): [Mist](docs/MIST.md)
 - Rain, snow, wind, lightning, `weather.yml`: [Outdoor weather](level_generation/lighting/WEATHER_PLAN.md)

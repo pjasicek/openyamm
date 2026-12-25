@@ -3884,6 +3884,8 @@ bool OutdoorRenderer::initializeWorldRenderResources(
     {
         view.m_spriteAtlasCache.setProgram(loadProgramHandle("vs_outdoor_billboard_lit", "fs_sprite_atlas"));
         view.m_spriteAtlasCache.setOutlineProgram(loadProgramHandle("vs_outdoor_billboard_lit", "fs_sprite_outline"));
+        view.m_spriteAtlasCache.setIndexedPrograms(loadProgramHandle("vs_outdoor_billboard_lit", "fs_sprite_indexed"),
+            loadProgramHandle("vs_outdoor_billboard_lit", "fs_sprite_indexed_outline"));
     }
     view.m_worldFxRenderResources.setParticleProgramHandle(loadProgramHandle("vs_particle", "fs_particle"));
     if (!view.m_modelRenderer.initialize(loadProgramHandle("vs_model", "fs_model"),

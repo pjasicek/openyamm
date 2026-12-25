@@ -877,6 +877,17 @@ bool parseManifestRoot(const YAML::Node &root, WorldManifest &manifest, std::str
         manifest.surfaceGlowContent = glowNode.as<bool>();
     }
 
+    if (const YAML::Node spritesNode = root["originalMonsterSprites"])
+    {
+        if (!spritesNode.IsScalar())
+        {
+            errorMessage = "world.yml originalMonsterSprites must be true or false";
+            return false;
+        }
+
+        manifest.originalMonsterSprites = spritesNode.as<bool>();
+    }
+
     if (const YAML::Node cullingNode = root["backFaceCulling"])
     {
         const std::optional<BackFaceCulling> culling =

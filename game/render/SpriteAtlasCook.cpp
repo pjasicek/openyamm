@@ -142,6 +142,37 @@ SpriteAtlasSourcePage prepareSpriteAtlasPage(const Engine::SpriteAtlas &atlas, i
     return result;
 }
 
+PreparedSpriteAtlasPage prepareIndexedSpriteAtlasPage(const Engine::SpriteAtlas &atlas, int pageIndex,
+    std::vector<uint8_t> indices)
+{
+    const Engine::SpriteAtlasPage &description = atlas.pages.at(pageIndex);
+    const auto [width, height] = description.size;
+    if (!atlas.indexed() || indices.size() != spriteAtlasBlockBytes(Engine::TextureBlockCodec::R8, width, height))
+    {
+        throw std::runtime_error("Atlas source dimensions do not match the manifest");
+    }
+    PreparedSpriteAtlasPage result;
+    result.baseCodec = Engine::TextureBlockCodec::R8;
+    result.maskCodec = Engine::TextureBlockCodec::R8;
+    std::vector<uint8_t> coverage(indices.size() * 4);
+    for (size_t texel = 0; texel < indices.size(); ++texel)
+    {
+        coverage[texel * 4 + 3] = indices[texel] != 0 ? 255 : 0;
+    }
+    for (const auto &[name, frame] : atlas.frames)
+    {
+        if (frame.page == pageIndex)
+        {
+            const std::array<int, 4> &rect = frame.rectangle;
+            result.rectangles.emplace(name, rect);
+            result.opacity[name].assignFromBgraRegion(
+                coverage, width, height, rect[0], rect[1], rect[2], rect[3]);
+        }
+    }
+    result.levels.push_back({width, height, std::move(indices), {}});
+    return result;
+}
+
 std::vector<uint8_t> encodeCookedSpriteAtlasPage(const Engine::SpriteAtlas &atlas, int pageIndex,
     uint64_t manifestHash, const PreparedSpriteAtlasPage &page)
 {
@@ -173,7 +204,8 @@ std::vector<uint8_t> encodeCookedSpriteAtlasPage(const Engine::SpriteAtlas &atla
         throw std::runtime_error("Cooked sprite atlas exceeds decompressed byte limit");
     }
     std::vector<uint8_t> compressed(ZSTD_compressBound(body.size()));
-    const size_t size = ZSTD_compress(compressed.data(), compressed.size(), body.data(), body.size(), 9);
+    const size_t size = ZSTD_compress(compressed.data(), compressed.size(), body.data(), body.size(),
+        atlas.indexed() ? 19 : 9);
     if (ZSTD_isError(size))
     {
         throw std::runtime_error(ZSTD_getErrorName(size));
@@ -209,12 +241,15 @@ PreparedSpriteAtlasPage decodeCookedSpriteAtlasPage(std::span<const uint8_t> byt
     result.baseCodec = Engine::TextureBlockCodec(header.integer());
     result.maskCodec = Engine::TextureBlockCodec(header.integer());
     const bool desktop = atlas.textureProfile == "desktop";
-    const Engine::TextureBlockCodec expectedMask = atlas.maskChannels == 4
+    const bool indexed = atlas.indexed();
+    const Engine::TextureBlockCodec expectedMask = indexed ? Engine::TextureBlockCodec::R8 : atlas.maskChannels == 4
         ? (desktop ? Engine::TextureBlockCodec::Bc7 : Engine::TextureBlockCodec::Etc2Rgba)
         : atlas.maskChannels == 2 ? (desktop ? Engine::TextureBlockCodec::Bc5 : Engine::TextureBlockCodec::EacRg)
         : (desktop ? Engine::TextureBlockCodec::Bc4 : Engine::TextureBlockCodec::EacR);
-    if (atlas.schemaVersion != 2 || (atlas.textureProfile != "desktop" && atlas.textureProfile != "android")
-        || result.baseCodec != (desktop ? Engine::TextureBlockCodec::Bc7 : Engine::TextureBlockCodec::Etc2Rgba)
+    const Engine::TextureBlockCodec expectedBase = indexed ? Engine::TextureBlockCodec::R8
+        : (desktop ? Engine::TextureBlockCodec::Bc7 : Engine::TextureBlockCodec::Etc2Rgba);
+    // SpriteAtlas::parse accepts only the profiles an atlas's recolour model has.
+    if (atlas.schemaVersion != 2 || atlas.textureProfile.empty() || result.baseCodec != expectedBase
         || result.maskCodec != expectedMask)
     {
         throw std::runtime_error("Cooked sprite atlas texture profile mismatch");
@@ -270,31 +305,37 @@ PreparedSpriteAtlasPage decodeCookedSpriteAtlasPage(std::span<const uint8_t> byt
             throw std::runtime_error("Invalid cooked sprite opacity mask");
         }
     }
-    if (reader.integer() != SpriteAtlasMaxMip + 1)
+    // Indices cannot be averaged, so an indexed page has no mips; its shader samples the footprint itself.
+    const int maxMip = indexed ? 0 : SpriteAtlasMaxMip;
+    if (reader.integer() != uint64_t(maxMip) + 1)
     {
         throw std::runtime_error("Cooked sprite atlas mip count mismatch");
     }
-    for (int mip = 0; mip <= SpriteAtlasMaxMip; ++mip)
+    for (int mip = 0; mip <= maxMip; ++mip)
     {
         SpriteAtlasTextureLevel level;
         level.width = reader.bounded(maxTextureSize);
         level.height = reader.bounded(maxTextureSize);
         if (level.width == 0 || level.height == 0
-            || (mip == 0 && (level.width % 16 != 0 || level.height % 16 != 0))
+            || (mip == 0 && !indexed && (level.width % 16 != 0 || level.height % 16 != 0))
             || (mip > 0 && (level.width != result.levels.back().width / 2
                 || level.height != result.levels.back().height / 2)))
         {
             throw std::runtime_error("Invalid cooked sprite atlas mip dimensions");
         }
         level.baseBlocks = reader.vector(spriteAtlasBlockBytes(result.baseCodec, level.width, level.height));
-        level.maskBlocks = reader.vector(spriteAtlasBlockBytes(result.maskCodec, level.width, level.height));
+        if (!indexed)
+        {
+            level.maskBlocks = reader.vector(spriteAtlasBlockBytes(result.maskCodec, level.width, level.height));
+        }
         result.levels.push_back(std::move(level));
     }
     const SpriteAtlasTextureLevel &base = result.levels.front();
+    const int gutter = indexed ? 1 : 16;
     for (const auto &[name, rect] : result.rectangles)
     {
-        if (rect[0] < 16 || rect[1] < 16 || rect[0] + rect[2] > base.width - 16
-            || rect[1] + rect[3] > base.height - 16)
+        if (rect[0] < gutter || rect[1] < gutter || rect[0] + rect[2] > base.width - gutter
+            || rect[1] + rect[3] > base.height - gutter)
         {
             throw std::runtime_error("Cooked sprite atlas crop lacks its sampling gutter");
         }

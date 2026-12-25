@@ -3254,6 +3254,8 @@ bool IndoorRenderer::initialize(
     {
         m_spriteAtlasCache.setProgram(loadProgram("vs_outdoor_billboard_lit", "fs_sprite_atlas"));
         m_spriteAtlasCache.setOutlineProgram(loadProgram("vs_outdoor_billboard_lit", "fs_sprite_outline"));
+        m_spriteAtlasCache.setIndexedPrograms(loadProgram("vs_outdoor_billboard_lit", "fs_sprite_indexed"),
+            loadProgram("vs_outdoor_billboard_lit", "fs_sprite_indexed_outline"));
     }
     m_worldFxRenderResources.setParticleProgramHandle(loadProgram("vs_particle", "fs_particle"));
     ParticleRenderer::initializeResources(m_worldFxRenderResources);
@@ -7987,6 +7989,14 @@ void IndoorRenderer::registerBillboardTextureIndex(size_t textureIndex)
 
     const BillboardTextureHandle &texture = m_billboardTextureHandles[textureIndex];
     m_billboardTextureIndexByKey[makeBillboardTextureLookupKey(texture.textureName, texture.paletteId)] = textureIndex;
+}
+
+void IndoorRenderer::forgetAtlasTextures()
+{
+    std::erase_if(m_billboardTextureIndexByKey, [](const std::pair<const BillboardTextureLookupKey, size_t> &entry)
+    {
+        return entry.first.textureName.starts_with("atlas:");
+    });
 }
 
 const IndoorRenderer::BillboardTextureHandle *IndoorRenderer::restoreBillboardTexture(

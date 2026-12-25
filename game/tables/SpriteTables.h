@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -120,6 +121,9 @@ public:
     const SpriteFrameEntry *getFrame(uint16_t spriteId, uint32_t timeTicks) const;
     std::vector<std::string> collectTextureNames(uint16_t spriteId) const;
     std::optional<uint16_t> findFrameIndexBySpriteName(const std::string &spriteName) const;
+    // Renames the native textures for which packageOf names an atlas package to that package's frames
+    // (atlas:<package>/<texture>), each still showing the same bitmaps from every direction.
+    void useAtlases(const std::function<std::optional<std::string>(const std::string &textureName)> &packageOf);
     // Authored timing of monster attack sprites (rendering/sprite_attack_timing.yml).
     bool loadAttackTimingFromYaml(const std::string &yamlText, std::string &errorMessage);
     // Ticks from the start of an attack sprite's animation to its contact frame, when one is authored.

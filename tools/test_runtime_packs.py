@@ -106,6 +106,27 @@ class RuntimePackTests(unittest.TestCase):
                                        content_format=1).read_text())
         self.assertEqual(sorted(pack.get("language", "") for pack in index["packs"]), ["", "de", "ru"])
 
+    def test_second_dir_group_keeps_a_sprite_family_in_one_pack(self):
+        document = json.loads(json.dumps(CONFIG))
+        document["packages"]["engine"]["domains"]["original_sprites"] = {"buckets": 3, "group": "second_dir"}
+        entries = self.engine_entries()
+        entries["original_sprites/index.yml"] = b"index"
+        for family in ("m278", "mm6_goblin", "7m452"):
+            entries[f"original_sprites/atlases/{family}/manifest.json"] = family.encode()
+            entries[f"original_sprites/atlases/{family}/runtime/page-0.oyatlas"] = family.encode() + b" page"
+        for profile in ("desktop", "android"):
+            records = [record for record in build_packs({"engine": entries}, PackConfig(document), profile,
+                                                        self.root / profile) if "original_sprites" in record["id"]]
+            self.assertFalse([record for record in records if record.get("language")])
+            self.assertEqual(sum(record["entries"] for record in records), 7)
+            for family in ("m278", "mm6_goblin", "7m452"):
+                holders = set()
+                for record in records:
+                    with zipfile.ZipFile(self.root / profile / "packs" / record["file"]) as archive:
+                        if any(name.startswith(f"atlases/{family}/") for name in archive.namelist()):
+                            holders.add(record["id"])
+                self.assertEqual(len(holders), 1)
+
     def test_language_text_of_a_world_the_release_leaves_out_does_not_ship(self):
         root = self.root / "languages"
         for name in ("language.yml", "text/engine.po", "text/mm6.po", "text/mm9.po", "engine/fonts/truetype/a.yml"):

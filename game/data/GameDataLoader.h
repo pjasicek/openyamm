@@ -188,6 +188,9 @@ public:
     // Actor models (settings `actor_models`): the merged models/actors.yml of every mounted world, or only
     // overrideManifestPath when it is set. Map loads then skip the sprites of the monsters they bind.
     void setActorModels(bool enabled, const std::string &overrideManifestPath);
+    // Draws the MM6-MM8 monsters from their original sprites where that optional content is installed (settings
+    // `original_monster_sprites`); takes effect at once.
+    void setOriginalMonsterSprites(bool shown);
     // Whether map loads read the surface material maps of face textures (video.surface_materials).
     void setSurfaceMaterials(bool enabled) { m_surfaceMaterials = enabled; }
     // Every map's back-face culling instead of its world's ([debug] back_face_culling); none: the world's.
@@ -607,6 +610,7 @@ private:
     bool m_surfaceMaterials = false;
     std::optional<BackFaceCulling> m_backFaceCullingOverride;
     std::string m_actorModelManifestOverride;
+    bool m_originalMonsterSprites = false;
     std::shared_ptr<const ActorModelManifest> m_pActorModelManifest;
     // The world and asset content m_pActorModelManifest was read for.
     std::string m_actorModelManifestWorldId;

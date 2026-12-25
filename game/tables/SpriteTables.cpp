@@ -902,6 +902,29 @@ std::vector<std::string> SpriteFrameTable::collectTextureNames(uint16_t spriteId
     return textureNames;
 }
 
+void SpriteFrameTable::useAtlases(
+    const std::function<std::optional<std::string>(const std::string &textureName)> &packageOf)
+{
+    for (SpriteFrameEntry &frame : m_frames)
+    {
+        if (frame.textureName.empty() || frame.textureName.starts_with("atlas:"))
+        {
+            continue;
+        }
+        const std::optional<std::string> package = packageOf(frame.textureName);
+        if (!package)
+        {
+            continue;
+        }
+        // buildTextureName: a native name ending in 0 is one picture for every direction, an atlas name never is.
+        if (frame.textureName.back() == '0')
+        {
+            frame.flags |= static_cast<uint32_t>(SpriteFrameFlag::Image1);
+        }
+        frame.textureName = "atlas:" + *package + "/" + toLowerCopy(frame.textureName);
+    }
+}
+
 bool SpriteFrameTable::loadAttackTimingFromYaml(const std::string &yamlText, std::string &errorMessage)
 {
     YAML::Node root;

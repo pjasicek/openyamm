@@ -91,6 +91,8 @@ public:
     IndoorRenderer &operator=(const IndoorRenderer &) = delete;
 
     // Called between the steps of initialize, to keep the loading screen moving.
+    // After SpriteAtlasCache::showOriginalSprites: atlas textures are looked up again when next drawn.
+    void forgetAtlasTextures();
     void setLoadingPump(std::function<void()> pump);
     const std::function<void()> &loadingPump() const
     {

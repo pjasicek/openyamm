@@ -2038,6 +2038,17 @@ void OutdoorBillboardRenderer::invalidateRenderAssets(OutdoorGameView &view)
     view.m_nextPendingSpriteFrameWarmupIndex = 0;
 }
 
+void OutdoorBillboardRenderer::forgetAtlasTextures(OutdoorGameView &view)
+{
+    for (auto &[paletteId, indexByName] : view.m_billboardTextureIndexByPalette)
+    {
+        std::erase_if(indexByName, [](const std::pair<const std::string, size_t> &entry)
+        {
+            return entry.first.starts_with("atlas:");
+        });
+    }
+}
+
 void OutdoorBillboardRenderer::destroyRenderAssets(OutdoorGameView &view)
 {
     for (OutdoorGameView::BillboardTextureHandle &textureHandle : view.m_billboardTextureHandles)

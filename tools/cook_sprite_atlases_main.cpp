@@ -59,7 +59,7 @@ void verify(const std::filesystem::path &root, const std::string &profile)
         if (!variant.lookup.empty())
         {
             expected.insert(variant.lookup);
-            if (read(root / variant.lookup).size() != size_t(variant.lookupSize[0]) * variant.lookupSize[1] * 16)
+            if (read(root / variant.lookup).size() != atlas.lookupBytes(variant))
             {
                 throw std::runtime_error("Invalid atlas palette lookup size");
             }
@@ -100,11 +100,39 @@ int main(int argc, char **argv)
             std::cout << "Verified " << count << " source-free " << argv[3] << " sprite packages\n";
             return 0;
         }
+        // The palette indices of an indexed package's pages, for tools/cook_original_sprites.py --check.
+        if (argc == 4 && std::string(argv[1]) == "--indices")
+        {
+            const std::filesystem::path root = argv[2];
+            const std::vector<uint8_t> manifest = read(root / "manifest.json");
+            const Engine::SpriteAtlas atlas = parse(manifest);
+            if (!atlas.indexed())
+            {
+                throw std::runtime_error("Not an indexed sprite package: " + root.string());
+            }
+            for (size_t i = 0; i < atlas.pages.size(); ++i)
+            {
+                const Game::PreparedSpriteAtlasPage page = Game::decodeCookedSpriteAtlasPage(
+                    read(root / atlas.pages[i].texture), atlas, int(i), Game::spriteAtlasContentHash(manifest),
+                    Game::SpriteAtlasCookTextureLimit);
+                const std::vector<uint8_t> &indices = page.levels.front().baseBlocks;
+                std::ofstream file(std::filesystem::path(argv[3]) / ("page-" + std::to_string(i) + ".r8"),
+                    std::ios::binary);
+                file.write(reinterpret_cast<const char *>(indices.data()), std::streamsize(indices.size()));
+                file.close();
+                if (!file)
+                {
+                    throw std::runtime_error("Cannot write the indices of " + root.string());
+                }
+            }
+            return 0;
+        }
         const bool reuseColour = argc == 5 && std::string(argv[3]) == "--reuse-colour";
         if (argc != 3 && !reuseColour)
         {
             std::cerr << "Usage: openyamm_sprite_atlas_cook SOURCE_PACKAGE STAGED_RUNTIME_PACKAGE\n"
-                << "       openyamm_sprite_atlas_cook --verify RUNTIME_SPRITE_ROOT desktop|android\n"
+                << "       openyamm_sprite_atlas_cook --verify RUNTIME_SPRITE_ROOT desktop|android|indexed\n"
+                << "       openyamm_sprite_atlas_cook --indices INDEXED_PACKAGE OUTPUT_FOLDER\n"
                 << "Deploy with tools/cook_sprite_atlases.py, which creates manifests and publishes packages.\n";
             return 1;
         }
@@ -138,13 +166,9 @@ int main(int argc, char **argv)
         for (size_t i = 0; i < source.pages.size(); ++i)
         {
             const Engine::SpriteAtlasPage &page = source.pages[i];
-            const std::optional<Engine::ImagePixelsBgra> base =
-                Engine::decodeImagePixelsBgra(read(sourceRoot / page.base), page.base);
-            const std::optional<Engine::ImagePixelsBgra> mask =
-                Engine::decodeImagePixelsBgra(read(sourceRoot / page.mask), page.mask);
-            if (!base || !mask || page.size != atlas.pages[i].size)
+            if (page.size != atlas.pages[i].size)
             {
-                throw std::runtime_error("Invalid source atlas image/dimensions");
+                throw std::runtime_error("Invalid source atlas dimensions");
             }
             Game::PreparedSpriteAtlasPage prepared;
             std::vector<uint8_t> bytes;
@@ -156,9 +180,24 @@ int main(int argc, char **argv)
             }
             else
             {
-                prepared = Game::compressSpriteAtlasPage(
-                    Game::prepareSpriteAtlasPage(source, int(i), *base, *mask, Game::SpriteAtlasCookTextureLimit),
-                    source.maskChannels, atlas.textureProfile);
+                if (source.indexed())
+                {
+                    prepared = Game::prepareIndexedSpriteAtlasPage(source, int(i), read(sourceRoot / page.base));
+                }
+                else
+                {
+                    const std::optional<Engine::ImagePixelsBgra> base =
+                        Engine::decodeImagePixelsBgra(read(sourceRoot / page.base), page.base);
+                    const std::optional<Engine::ImagePixelsBgra> mask =
+                        Engine::decodeImagePixelsBgra(read(sourceRoot / page.mask), page.mask);
+                    if (!base || !mask)
+                    {
+                        throw std::runtime_error("Invalid source atlas image");
+                    }
+                    prepared = Game::compressSpriteAtlasPage(
+                        Game::prepareSpriteAtlasPage(source, int(i), *base, *mask, Game::SpriteAtlasCookTextureLimit),
+                        source.maskChannels, atlas.textureProfile);
+                }
                 bytes = Game::encodeCookedSpriteAtlasPage(atlas, int(i),
                     Game::spriteAtlasContentHash(manifest), prepared);
             }

@@ -451,6 +451,53 @@ TEST_CASE("sprite atlas cooked profiles preserve placement picking and GPU block
     }
 }
 
+TEST_CASE("indexed sprite atlas keeps every palette index and reads its opacity from index 0")
+{
+    using namespace OpenYAMM;
+    const std::string manifest = R"({"schema_version": 2, "recolor_model": "indexed_palette_v1",
+        "texture_profile": "indexed", "pixels_per_logical_pixel": 1, "logical_canvas": [64, 64],
+        "logical_pivot": [32, 64], "pages": [{"texture": "runtime/page-0.oyatlas", "size": [32, 32]}],
+        "frames": {"frame": {"page": 0, "atlas_xywh": [2, 3, 7, 9], "crop_origin_px": [4, 12]}},
+        "variants": {"178": {"lookup": "atlas/pal178.rgba8", "lookup_size": [256, 1]}}})";
+    std::string error;
+    const std::optional<Engine::SpriteAtlas> parsed = Engine::SpriteAtlas::parse(manifest, error);
+    REQUIRE_MESSAGE(parsed, error);
+    const Engine::SpriteAtlas &atlas = *parsed;
+    CHECK(atlas.indexed());
+    CHECK(atlas.maskChannels == 0);
+    CHECK(atlas.lookupBytes(atlas.variants.at(178)) == 1024);
+    std::vector<uint8_t> indices(32 * 32);
+    for (int y = 3; y < 12; ++y)
+    {
+        for (int x = 2; x < 9; ++x)
+        {
+            indices[size_t(y * 32 + x)] = uint8_t(x == 5 ? 0 : y * 20 + x);
+        }
+    }
+    const std::vector<uint8_t> bytes = Game::encodeCookedSpriteAtlasPage(atlas, 0, 42,
+        Game::prepareIndexedSpriteAtlasPage(atlas, 0, indices));
+    const Game::PreparedSpriteAtlasPage page = Game::decodeCookedSpriteAtlasPage(bytes, atlas, 0, 42, 512);
+    REQUIRE(page.levels.size() == 1);
+    CHECK(page.levels.front().baseBlocks == indices);
+    CHECK(page.levels.front().maskBlocks.empty());
+    const Game::PreparedSpriteAtlasPage again = Game::prepareIndexedSpriteAtlasPage(atlas, 0, indices);
+    CHECK(page.opacity.at("frame").bits() == again.opacity.at("frame").bits());
+    // The empty column at x 5 must not be picked.
+    std::vector<uint8_t> solid = indices;
+    for (int y = 3; y < 12; ++y)
+    {
+        solid[size_t(y * 32 + 5)] = 1;
+    }
+    CHECK(page.opacity.at("frame").bits()
+        != Game::prepareIndexedSpriteAtlasPage(atlas, 0, solid).opacity.at("frame").bits());
+    CHECK_THROWS(Game::prepareIndexedSpriteAtlasPage(atlas, 0, std::vector<uint8_t>(31 * 32)));
+
+    // The pages are the same on every platform, so no other profile is valid.
+    std::string wrong = manifest;
+    wrong.replace(wrong.find("\"indexed\""), 9, "\"desktop\"");
+    CHECK_FALSE(Engine::SpriteAtlas::parse(wrong, error));
+}
+
 TEST_CASE("sprite atlas GPU encoders retain color alpha and each independent mask channel")
 {
     using namespace OpenYAMM;

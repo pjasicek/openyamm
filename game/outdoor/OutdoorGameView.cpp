@@ -4462,6 +4462,11 @@ void OutdoorGameView::showStatusBarEvent(const std::string &text, float duration
     setStatusBarEvent(text, durationSeconds);
 }
 
+void OutdoorGameView::forgetAtlasTextures()
+{
+    OutdoorBillboardRenderer::forgetAtlasTextures(*this);
+}
+
 void OutdoorGameView::setRenderLayers(const RenderLayers &layers)
 {
     m_renderLayers = layers;

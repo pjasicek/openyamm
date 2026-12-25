@@ -1619,6 +1619,11 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "video", "original_monster_sprites"))
+    {
+        settings.originalMonsterSprites = parseOriginalSpriteSet(*value).value_or(settings.originalMonsterSprites);
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "video", "colored_lights"))
     {
         bool parsed = settings.coloredLights;
@@ -3127,6 +3132,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.section("video");
     serializer.add("blood_splats", boolValue(settings.bloodSplats));
     serializer.add("keep_corpses", boolValue(settings.keepCorpses));
+    serializer.add("original_monster_sprites", std::string(originalSpriteSetId(settings.originalMonsterSprites)));
     serializer.add("colored_lights", boolValue(settings.coloredLights));
     serializer.add("warm_torch_light", boolValue(settings.warmTorchLight));
     serializer.add("tinting", boolValue(settings.tinting));

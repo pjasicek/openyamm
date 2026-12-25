@@ -515,6 +515,9 @@ def main():
     sprites = args.sprites or (args.assets_root.parent / "assets_cooked/android/sprites_new"
                               if args.profile == "android" else installed)
     verify_sprite_profiles(installed, sprites, args.profile, args.cooker.resolve(strict=True))
+    for originals in ("original_sprites", "original_sprites_x2"):
+        subprocess.run([args.cooker.resolve(strict=True), "--verify",
+                        args.assets_root / "engine" / originals / "atlases", "indexed"], check=True)
     dependencies = lighting_archive_dependencies(args.assets_root)
     verify_old_heights(args.assets_root)
     if not args.engine_only:

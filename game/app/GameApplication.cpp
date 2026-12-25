@@ -7706,7 +7706,7 @@ void GameApplication::registerDebugConsoleCommands()
     m_debugConsole.registerCommand({
         .name = "render",
         .description = "Profiling: show or switch outdoor render layers and renderer settings (not saved).",
-        .usage = "render [<layer> on|off|toggle] | render lod <-1..3>",
+        .usage = "render [<layer> on|off|toggle] | render lod <-1..3> | render original_sprites off|x1|x2",
         .callback = [this, commandResult](const DebugConsole::CommandContext &context)
         {
             OutdoorGameView::RenderLayers layers = m_outdoorGameView.renderLayers();
@@ -7719,7 +7719,8 @@ void GameApplication::registerDebugConsoleCommands()
                 {"foliage", &m_renderFoliage}, {"instancing", &m_renderInstancing}, {"shadows", &m_settings.shadows},
                 {"ao", &m_settings.ambientOcclusion}, {"grading", &m_settings.cinematicGrading},
                 {"model_lods", &m_settings.modelLods}, {"lightmaps", &m_settings.lightmaps},
-                {"creature_outlines", &m_settings.creatureOutlines}, {"light_grid", &m_settings.lightGridEnabled},
+                {"creature_outlines", &m_settings.creatureOutlines},
+                {"light_grid", &m_settings.lightGridEnabled},
                 {"baked_lamps", &m_settings.bakedLampsEnabled},
                 {"surface_materials", &m_settings.surfaceMaterials}, {"surface_parallax", &m_settings.surfaceParallax},
                 {"surface_reflections", &m_settings.surfaceReflections},
@@ -7731,7 +7732,8 @@ void GameApplication::registerDebugConsoleCommands()
                 {
                     out << name << '=' << (*pValue ? "on" : "off") << ' ';
                 }
-                out << "lod=" << m_settings.modelLodOverride;
+                out << "lod=" << m_settings.modelLodOverride
+                    << " original_sprites=" << originalSpriteSetId(m_settings.originalMonsterSprites);
                 return out.str();
             };
             if (context.args.empty())
@@ -7747,6 +7749,15 @@ void GameApplication::registerDebugConsoleCommands()
                     return commandResult(false, "Usage: render lod <-1..3>");
                 }
                 m_settings.modelLodOverride = *level;
+            }
+            else if (layer == "original_sprites" && context.args.size() == 2)
+            {
+                const std::optional<OriginalSpriteSet> set = parseOriginalSpriteSet(toLowerCopy(context.args[1]));
+                if (!set)
+                {
+                    return commandResult(false, "Usage: render original_sprites off|x1|x2");
+                }
+                m_settings.originalMonsterSprites = *set;
             }
             else
             {
@@ -12985,6 +12996,7 @@ static void applyModLootFilter(Party &party, const GameSession &session, const G
 void GameApplication::applyCurrentSettingsToActiveRuntime()
 {
     m_gameDataLoader.setActorModels(m_settings.actorModels, m_settings.actorModelsManifest);
+    applyOriginalMonsterSprites();
     m_gameDataLoader.setSurfaceMaterials(m_settings.surfaceMaterials);
     m_gameDataLoader.setBackFaceCullingOverride(m_settings.debugBackFaceCulling);
     m_gameSession.gameplayUiRuntime().bindSpriteAtlasCache(m_spriteAtlasCache);
@@ -13357,6 +13369,7 @@ bool GameApplication::activateRuleset(
     }
 
     m_gameDataLoader.setActiveRuleset(*ruleset, scenario);
+    applyOriginalMonsterSprites();
 
     if (ensureCommonGameDataLoaded())
     {
@@ -13438,6 +13451,20 @@ void GameApplication::updateDeferredMainMenuChildWarmup()
     }
 }
 
+void GameApplication::applyOriginalMonsterSprites()
+{
+    // A scenario (Rise of Baa) puts its own monsters on every map, and those exist as models only.
+    const bool offered = m_activeWorldManifest.originalMonsterSprites
+        && m_gameDataLoader.activeScenario() == AdventureScenario::Original;
+    const OriginalSpriteSet shown = offered ? m_settings.originalMonsterSprites : OriginalSpriteSet::Off;
+    m_gameDataLoader.setOriginalMonsterSprites(shown != OriginalSpriteSet::Off);
+    if (m_spriteAtlasCache.showOriginalSprites(shown))
+    {
+        m_outdoorGameView.forgetAtlasTextures();
+        m_indoorRenderer.forgetAtlasTextures();
+    }
+}
+
 bool GameApplication::activateWorldForMap(const MapStatsEntry &map)
 {
     if (m_pAssetFileSystem == nullptr)
@@ -13450,6 +13477,12 @@ bool GameApplication::activateWorldForMap(const MapStatsEntry &map)
 
     if (currentWorldId != targetWorldId)
     {
+        // Mounting the other world closes every open file: a movie or house video reads its own on its own thread.
+        m_gameSession.gameplayScreenRuntime().stopHouseVideoPlayback();
+        if (CutsceneVideoScreen *pCutscene = dynamic_cast<CutsceneVideoScreen *>(m_screenManager.activeScreen()))
+        {
+            pCutscene->stopPlayback();
+        }
         if (!m_pAssetFileSystem->switchActiveWorld(targetWorldId))
         {
             std::cerr
@@ -13488,6 +13521,7 @@ bool GameApplication::activateWorldForMap(const MapStatsEntry &map)
     Engine::setLocalizationWorld(targetWorldId);
     m_mapMusicAreas = nullptr;
     m_gameDataLoader.setActiveWorldId(targetWorldId);
+    applyOriginalMonsterSprites();
     m_gameDataLoader.setInitialMapFileName(m_activeWorldManifest.start.mapFileName);
 
     // The tables only one world has (MM9's RUDE dialogue, hirelings, trainers, routes) follow the world, as a load

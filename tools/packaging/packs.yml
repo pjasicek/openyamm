@@ -7,6 +7,7 @@
 # Group rules keep files that change together in one bucket:
 #   stem       the file name up to its first dot (oute3.odm, oute3.scene.yml, oute3.bake.json)
 #   first_dir  the first sub-folder (one sprite family)
+#   second_dir the first two folders (one family of original sprites)
 #   model      a GLB together with the cooked textures it references
 # A split routes files by extension into their own bucket set, so large, rarely changed files do not ride along with
 # small, often changed ones.
@@ -36,6 +37,10 @@ packages:
       models:            {buckets: {desktop: 32, android: 16}, group: model}
       sprites:           {buckets: 3}
       sprites_new:       {buckets: 1, group: first_dir}
+      # The original MM6-MM8 monster sprites, plain and at twice the resolution (docs/ORIGINAL_SPRITES.md; 141 and
+      # 440 MiB on every platform).
+      original_sprites:    {buckets: 3, group: second_dir}
+      original_sprites_x2: {buckets: 8, group: second_dir}
       world_items:       {buckets: 3, group: model}
       # The first-person view model (from 2.4): arms, dragon forelegs and held weapon and shield tiers with their
       # textures (2.4: 408 MB desktop, 134 MB android).

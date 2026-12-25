@@ -1,6 +1,7 @@
 #include "game/render/SpriteAtlasCache.h"
 
 #include "engine/ImageAssetLoader.h"
+#include "game/render/OriginalSprites.h"
 #include "game/render/TextureFiltering.h"
 #include "game/render/SpriteAtlasMipmaps.h"
 #include "game/tables/SpriteTables.h"
@@ -47,6 +48,26 @@ void SpriteAtlasCache::beginLevel(const Engine::AssetFileSystem &assets, std::fu
     ++m_level;
     m_statistics = {};
     m_progress = std::move(progress);
+}
+
+bool SpriteAtlasCache::showOriginalSprites(OriginalSpriteSet set)
+{
+    if (set == m_originalSprites)
+    {
+        return false;
+    }
+    m_originalSprites = set;
+    std::erase_if(m_packages, [this](std::map<std::string, Package>::value_type &entry)
+    {
+        if (!isOriginalSpriteFolder(entry.second.root))
+        {
+            return false;
+        }
+        releasePackage(entry.second, true);
+        return true;
+    });
+    m_failed.clear();
+    return true;
 }
 
 void SpriteAtlasCache::releasePackage(Package &package, bool destroyGpu)
@@ -110,6 +131,12 @@ void SpriteAtlasCache::setOutlineProgram(bgfx::ProgramHandle program)
     m_outlineSampler = bgfx::createUniform("s_texColor", bgfx::UniformType::Sampler);
 }
 
+void SpriteAtlasCache::setIndexedPrograms(bgfx::ProgramHandle program, bgfx::ProgramHandle outlineProgram)
+{
+    m_indexedProgram = program;
+    m_indexedOutlineProgram = outlineProgram;
+}
+
 bool SpriteAtlasCache::load(const Engine::AssetFileSystem &assets, const std::string &name, int16_t variant,
     SpriteBillboardTexture &texture)
 {
@@ -138,12 +165,12 @@ bool SpriteAtlasCache::load(const Engine::AssetFileSystem &assets, const std::st
         if (!appearance.lookup.empty() && !package.lookups.contains(appearanceId))
         {
             const std::optional<std::vector<uint8_t>> bytes = assets.readBinaryFile(root + appearance.lookup);
-            const size_t expected = size_t(appearance.lookupSize[0]) * appearance.lookupSize[1] * 4 * sizeof(float);
+            const size_t expected = atlas.lookupBytes(appearance);
             if (!bytes || bytes->size() != expected)
             {
                 throw std::runtime_error("Invalid sprite lookup byte count: " + appearance.lookup);
             }
-            for (size_t offset = 0; offset < expected; offset += sizeof(float))
+            for (size_t offset = 0; !atlas.indexed() && offset < expected; offset += sizeof(float))
             {
                 float value;
                 std::memcpy(&value, bytes->data() + offset, sizeof(float));
@@ -154,7 +181,8 @@ bool SpriteAtlasCache::load(const Engine::AssetFileSystem &assets, const std::st
             }
             const bgfx::TextureHandle lookup = bgfx::createTexture2D(
                 uint16_t(appearance.lookupSize[0]), uint16_t(appearance.lookupSize[1]), false, 1,
-                bgfx::TextureFormat::RGBA32F, BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP
+                atlas.indexed() ? bgfx::TextureFormat::RGBA8 : bgfx::TextureFormat::RGBA32F,
+                BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP
                     | BGFX_SAMPLER_MIN_POINT | BGFX_SAMPLER_MAG_POINT | BGFX_SAMPLER_MIP_POINT,
                 bgfx::copy(bytes->data(), uint32_t(bytes->size())));
             if (!bgfx::isValid(lookup))
@@ -207,6 +235,7 @@ bool SpriteAtlasCache::load(const Engine::AssetFileSystem &assets, const std::st
         texture.lookupHandle = appearance.lookup.empty() ? page.mask : package.lookups.at(appearanceId);
         texture.opacityMask = page.opacity.at(reference->frame);
         texture.atlas = true;
+        texture.indexed = atlas.indexed();
         return true;
     }
     catch (const std::exception &exception)
@@ -224,7 +253,11 @@ SpriteAtlasCache::Package &SpriteAtlasCache::findPackage(
     if (existing == m_packages.end())
     {
         Package package;
-        package.root = "engine/sprites_new/" + name + "/";
+        package.root = originalSpriteAtlasFolder(name, m_originalSprites);
+        if (!assets.exists(package.root + "manifest.json"))
+        {
+            package.root = "engine/sprites_new/" + name + "/";
+        }
         const std::optional<std::string> text = assets.readTextFile(package.root + "manifest.json");
         std::string error;
         const std::optional<Engine::SpriteAtlas> atlas = text ? Engine::SpriteAtlas::parse(*text, error) : std::nullopt;
@@ -277,6 +310,20 @@ void SpriteAtlasCache::publishPage(Package &package, int index, PreparedSpriteAt
         }
     }
     page.size = {prepared.levels.front().width, prepared.levels.front().height};
+    if (package.atlas.indexed())
+    {
+        const std::vector<uint8_t> &indices = prepared.levels.front().baseBlocks;
+        trim(indices.size());
+        page.base = bgfx::createTexture2D(uint16_t(page.size[0]), uint16_t(page.size[1]), false, 1, baseFormat,
+            BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP | BGFX_SAMPLER_POINT,
+            bgfx::copy(indices.data(), uint32_t(indices.size())));
+        if (!bgfx::isValid(page.base))
+        {
+            throw std::runtime_error("Unable to allocate atlas textures");
+        }
+        finishPage(package, page, std::move(prepared), indices.size());
+        return;
+    }
     // bgfx allocates the full mip chain; include its small unsampled tail in the cache budget.
     bgfx::TextureInfo baseInfo;
     bgfx::TextureInfo maskInfo;
@@ -310,6 +357,11 @@ void SpriteAtlasCache::publishPage(Package &package, int index, PreparedSpriteAt
         bgfx::updateTexture2D(page.mask, 0, mip, 0, 0, uint16_t(level.width), uint16_t(level.height),
             bgfx::copy(level.maskBlocks.data(), uint32_t(level.maskBlocks.size())));
     }
+    finishPage(package, page, std::move(prepared), gpuBytes);
+}
+
+void SpriteAtlasCache::finishPage(Package &package, Page &page, PreparedSpriteAtlasPage prepared, size_t gpuBytes)
+{
     page.rectangles = std::move(prepared.rectangles);
     page.opacity = std::move(prepared.opacity);
     package.gpuBytes += gpuBytes;
@@ -450,6 +502,11 @@ bgfx::ProgramHandle SpriteAtlasCache::bind(
     {
         return nativeProgram;
     }
+    if (texture.indexed)
+    {
+        bindIndices(texture);
+        return m_indexedProgram;
+    }
     bindTexture(1, m_maskSampler, texture.maskHandle, TextureFilterProfile::Billboard,
         BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP);
     bgfx::setTexture(2, m_lookupSampler, texture.lookupHandle,
@@ -469,12 +526,30 @@ bgfx::ProgramHandle SpriteAtlasCache::bind(
     return m_program;
 }
 
+// Replaces the caller's binding of texture 0: indices must never be filtered.
+void SpriteAtlasCache::bindIndices(const SpriteBillboardTexture &texture) const
+{
+    constexpr uint32_t flags = BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP | BGFX_SAMPLER_POINT;
+    bgfx::setTexture(0, m_outlineSampler, texture.textureHandle, flags);
+    bgfx::setTexture(1, m_lookupSampler, texture.lookupHandle, flags);
+    bgfx::setUniform(m_rectUniform, texture.atlasRect.data());
+    std::array<float, 4> texel = texture.atlasTexel;
+    // The samples per axis over a screen pixel; one with texture filtering off.
+    texel[2] = textureFilteringEnabled() ? 4.0f : 1.0f;
+    bgfx::setUniform(m_texelUniform, texel.data());
+}
+
 bgfx::ProgramHandle SpriteAtlasCache::bindOutline(
     const SpriteBillboardTexture &texture, bgfx::ProgramHandle nativeProgram) const
 {
     if (!texture.atlas)
     {
         return nativeProgram;
+    }
+    if (texture.indexed)
+    {
+        bindIndices(texture);
+        return m_indexedOutlineProgram;
     }
     // Linear alpha sampling smooths the contour independently of the art filtering preference.
     bgfx::setTexture(0, m_outlineSampler, texture.textureHandle, BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP);
@@ -505,9 +580,12 @@ void SpriteAtlasCache::clear(bool destroyGpu)
         {
             bgfx::destroy(m_outlineProgram);
         }
-        if (bgfx::isValid(m_program))
+        for (bgfx::ProgramHandle program : {m_program, m_indexedProgram, m_indexedOutlineProgram})
         {
-            bgfx::destroy(m_program);
+            if (bgfx::isValid(program))
+            {
+                bgfx::destroy(program);
+            }
         }
     }
     m_packages.clear();
@@ -515,6 +593,8 @@ void SpriteAtlasCache::clear(bool destroyGpu)
     m_progress = {};
     m_program = BGFX_INVALID_HANDLE;
     m_outlineProgram = BGFX_INVALID_HANDLE;
+    m_indexedProgram = BGFX_INVALID_HANDLE;
+    m_indexedOutlineProgram = BGFX_INVALID_HANDLE;
     m_outlineSampler = BGFX_INVALID_HANDLE;
     m_maskSampler = BGFX_INVALID_HANDLE;
     m_lookupSampler = BGFX_INVALID_HANDLE;

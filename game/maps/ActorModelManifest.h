@@ -13,6 +13,7 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 namespace OpenYAMM::Engine
@@ -133,6 +134,22 @@ public:
     {
         return monsterId >= 0 && size_t(monsterId) < m_boundMonsterIds.size() && m_boundMonsterIds[size_t(monsterId)];
     }
+    // Whether the player's choice shows a bound monster as its original sprite (OriginalSprites.h) instead of its
+    // model. Only the drawing follows it: the binding still times the attacks and gives the aim heights, so the game
+    // plays the same in both looks, also between the players of a co-op game. It may change while a map is shown.
+    bool drawsOriginalSprite(int16_t monsterId) const
+    {
+        return m_showOriginalSprites && monsterId >= 0 && size_t(monsterId) < m_originalSpriteMonsterIds.size()
+            && m_originalSpriteMonsterIds[size_t(monsterId)];
+    }
+    bool drawsOriginalSprite(const std::string &descriptor) const
+    {
+        return m_showOriginalSprites && m_originalSpriteMonsters.contains(descriptor);
+    }
+    void showOriginalSprites(bool shown) const
+    {
+        m_showOriginalSprites = shown;
+    }
     const std::unordered_map<std::string, Entry> &entries() const
     {
         return m_entries;
@@ -150,6 +167,10 @@ private:
 
     std::unordered_map<std::string, Entry> m_entries;
     std::vector<bool> m_boundMonsterIds;
+    // The bound monsters the original sprites can draw; empty without that content.
+    std::unordered_set<std::string> m_originalSpriteMonsters;
+    std::vector<bool> m_originalSpriteMonsterIds;
+    mutable std::atomic<bool> m_showOriginalSprites = false;
     // By monster id: its entry (null when unbound) and its attack clips, read on first use.
     std::vector<const Entry *> m_entryByMonsterId;
     const Engine::AssetFileSystem *m_pAssets = nullptr;

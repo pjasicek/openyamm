@@ -127,6 +127,8 @@ public:
         bool effects = true;
     };
     void setRenderLayers(const RenderLayers &layers);
+    // After SpriteAtlasCache::showOriginalSprites: atlas textures are looked up again when next drawn.
+    void forgetAtlasTextures();
     // Debug `sky preset`: forces an Enhanced sky preset by name; empty restores automatic selection.
     void setDebugSkyPreset(const std::string &presetName);
     // Rebuilds the materials terrain on its next frame (style or subdivision changed); returns a status line.

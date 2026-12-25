@@ -4,7 +4,12 @@
 #include "world_clip.sh"
 
 SAMPLER2D(s_texColor, 0);
-#if SPRITE_ATLAS
+#if SPRITE_INDEXED
+SAMPLER2D(s_spriteLookup, 1);
+uniform vec4 u_spriteAtlasRect;
+uniform vec4 u_spriteAtlasTexel;
+#include "sprite_indexed.sh"
+#elif SPRITE_ATLAS
 SAMPLER2D(s_spriteMask, 1);
 SAMPLER2D(s_spriteLookup, 2);
 uniform vec4 u_spriteAtlasRect;
@@ -36,7 +41,7 @@ vec3 spriteRgbDisplacement(vec3 color)
 
 vec2 billboardTextureUv(vec2 uv)
 {
-#if SPRITE_ATLAS
+#if SPRITE_ATLAS && !SPRITE_INDEXED
     return clamp(u_spriteAtlasRect.xy + uv * u_spriteAtlasRect.zw,
         u_spriteAtlasRect.xy + u_spriteAtlasTexel.xy * 0.5,
         u_spriteAtlasRect.xy + u_spriteAtlasRect.zw - u_spriteAtlasTexel.xy * 0.5);
@@ -83,7 +88,9 @@ float sampleBillboardAlpha(vec2 uv, float vertexAlpha, float atlasLod)
         return 0.0;
     }
 
-#if SPRITE_ATLAS
+#if SPRITE_INDEXED
+    return spriteIndexAlpha(uv) * vertexAlpha;
+#elif SPRITE_ATLAS
     return texture2DLod(s_texColor, billboardTextureUv(uv), atlasLod).a * vertexAlpha;
 #else
     return texture2D(s_texColor, billboardTextureUv(uv)).a * vertexAlpha;
@@ -94,6 +101,9 @@ void main()
 {
     clipWorldPosition(v_worldPosition);
     float atlasLod = 0.0;
+#if SPRITE_INDEXED
+    vec4 textureColor = spriteIndexedColor(v_texcoord0, dFdx(v_texcoord0), dFdy(v_texcoord0));
+#else
 #if SPRITE_ATLAS
     // Derive the footprint before UV clamping or divergent alpha/outline branches.
     vec2 pixelUv = v_texcoord0 * u_spriteAtlasRect.zw / u_spriteAtlasTexel.xy;
@@ -109,7 +119,8 @@ void main()
 #else
             : texture2D(s_texColor, billboardTextureUv(v_texcoord0));
 #endif
-#if SPRITE_ATLAS
+#endif
+#if SPRITE_ATLAS && !SPRITE_INDEXED
     if (u_spriteChroma.w > 0.5)
     {
         vec4 coverage = texture2DLod(s_spriteMask, billboardTextureUv(v_texcoord0), atlasLod);

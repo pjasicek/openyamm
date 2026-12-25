@@ -595,6 +595,23 @@ elements:
         align_y: middle
         scale: 0.4
         pad_x: 0.0
+    - id: SettingsVideoGroup9
+      anchor: top_left
+      offset_x: 0.0
+      offset_y: 1829.5538
+      width: 525.3333
+      height: 18.1333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Creatures
+        font: fondamento
+        color: '#e0c990'
+        align_x: left
+        align_y: middle
+        scale: 0.4
+        pad_x: 0.0
     - id: SettingsVideoWindowModeLabel
       anchor: top_left
       offset_x: 1.6
@@ -2597,6 +2614,59 @@ elements:
       asset:
         default: hud_x2/menus/omenu_toggle_off.png
         selected: hud_x2/menus/omenu_toggle_on.png
+    - id: SettingsVideoOriginalMonsterSpritesLabel
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 1855.1538
+      width: 395.2
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Original monster sprites
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsVideoOriginalMonsterSpritesDescription
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 1871.3623
+      width: 395.2
+      height: 11.5168
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Might and Magic VI-VIII monsters as their original 2D sprites instead of 3D models; 2x has finer detail.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsVideoOriginalMonsterSpritesControl
+      anchor: top_left
+      offset_x: 412.8
+      offset_y: 1857.2831
+      width: 110.9333
+      height: 23.4667
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_text_field.png
+      text:
+        value: '{original_monster_sprites}'
+        font: menu_lucida
+        color: '#e9dcc0'
+        align_x: left
+        align_y: middle
+        scale: 0.71529
+        pad_x: 6.9333
   - id: SettingsVideoNavigationRule
     anchor: top_left
     offset_x: 201.6

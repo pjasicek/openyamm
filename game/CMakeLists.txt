@@ -312,6 +312,7 @@ add_library(openyamm_game STATIC
     tables/NpcDialogTable.cpp
     tables/ObjectTable.cpp
     render/SpriteAtlasCook.cpp
+    render/OriginalSprites.cpp
     render/SpriteAtlasCache.cpp
     render/ActorModelPreview.cpp
     render/FirstPersonViewModel.cpp

@@ -10,6 +10,23 @@
 
 using namespace OpenYAMM::Game;
 
+TEST_CASE("Original monster sprites are off by default, and the choice persists")
+{
+    GameSettings settings = GameSettings::createDefault();
+    CHECK(menuSettingValue(settings, "original_monster_sprites") == "off");
+    CHECK_FALSE(setMenuSettingValue(settings, "original_monster_sprites", "maybe"));
+    CHECK(settings.originalMonsterSprites == OriginalSpriteSet::Off);
+    REQUIRE(setMenuSettingValue(settings, "original_monster_sprites", "x2"));
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-original-sprites.ini");
+    std::string error;
+    REQUIRE(saveGameSettings(path, settings, error));
+    const std::optional<GameSettings> loaded = loadGameSettings(path, error);
+    REQUIRE_MESSAGE(loaded, error);
+    CHECK(loaded->originalMonsterSprites == OriginalSpriteSet::X2);
+    CHECK(menuSettingValue(*loaded, "original_monster_sprites") == "x2");
+    std::filesystem::remove(path);
+}
+
 TEST_CASE("creature shadow quality and LOD settings validate and persist")
 {
     GameSettings settings = GameSettings::createDefault();

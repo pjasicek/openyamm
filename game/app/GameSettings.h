@@ -5,6 +5,7 @@
 #include "game/app/KeyboardBindings.h"
 #include "game/gameplay/CharacterAttackTuning.h"
 #include "game/maps/BackFaceCulling.h"
+#include "game/render/OriginalSprites.h"
 #include "game/ui/PetHudLayout.h"
 
 #include <SDL3/SDL.h>
@@ -290,6 +291,9 @@ struct GameSettings
     // Slain creatures keep their bodies until looted instead of sinking away and leaving a loot satchel (each body is
     // a creature model or sprite to draw).
     bool keepCorpses = false;
+    // MM6-MM8 monsters as their original sprites, plain or at twice the resolution, instead of 3D models
+    // (docs/ORIGINAL_SPRITES.md).
+    OriginalSpriteSet originalMonsterSprites = OriginalSpriteSet::Off;
     bool coloredLights = true;
     // Torch Light glows firelight orange instead of the original neutral grey.
     bool warmTorchLight = false;

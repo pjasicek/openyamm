@@ -3,6 +3,9 @@ name: MM8
 sourceGame: mm8
 start:
   map: out01.odm
+# "Original monster sprites" (Settings, off by default) may draw this world's maps with the 2D sprites
+# (docs/ORIGINAL_SPRITES.md).
+originalMonsterSprites: true
 # Monsters wider than 60 meet the level indoors, and plan their routes, at radius 60: the original engine let a body
 # through any doorway its centre fitted, and its dungeons have 128-wide passages (docs/ACTOR_PURSUIT_AND_REACH.md).
 actorMovement:
