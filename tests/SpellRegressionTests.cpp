@@ -1519,6 +1519,85 @@ TEST_CASE("regeneration spell heals on OE five-minute ticks")
     CHECK_EQ(pTarget->health, 51);
 }
 
+TEST_CASE("the spell popup's heal is what the cast gives, for one member and for Power Cure's all")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &data = requireRegressionGameData();
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    Character &caster = *party.member(0);
+    const auto preview = [&](SpellId spell)
+    {
+        return PartySpellSystem::healPreview(party, caster, data.spellTable, spellIdValue(spell));
+    };
+    caster.skills.erase("BodyMagic");
+    CHECK_FALSE(preview(SpellId::Heal));
+    CHECK_FALSE(preview(SpellId::PowerCure));
+    caster.skills["BodyMagic"] = {"BodyMagic", 12, SkillMastery::Grandmaster};
+    // A cure and a damage spell name no amount.
+    CHECK_FALSE(preview(SpellId::CurePoison));
+    CHECK_FALSE(preview(SpellId::FlyingFist));
+
+    // Shared Life names what it adds to the hit points it shares out.
+    for (const SkillMastery mastery : {SkillMastery::Master, SkillMastery::Grandmaster})
+    {
+        caster.skills["SpiritMagic"] = {"SpiritMagic", 20, mastery};
+        const int count = int(party.members().size());
+
+        for (int index = 0; index < count; ++index)
+        {
+            party.member(size_t(index))->maxHealth = 500;
+            party.member(size_t(index))->health = 1;
+        }
+
+        const std::optional<PartySpellSystem::HealPreview> pool = preview(SpellId::SharedLife);
+        REQUIRE(pool);
+        CHECK(pool->reach == PartySpellSystem::HealReach::SharedPool);
+        CHECK_EQ(pool->amount, mastery == SkillMastery::Grandmaster ? 80 : 60);
+        PartySpellCastRequest request;
+        request.spellId = spellIdValue(SpellId::SharedLife);
+        request.spendMana = false;
+        request.applyRecovery = false;
+        REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+        CHECK_EQ(party.member(1)->health, 1 + (count + pool->amount) / count);
+    }
+
+    // Power Cure below Grandmaster cannot be cast.
+    caster.skills["BodyMagic"].mastery = SkillMastery::Master;
+    CHECK_FALSE(preview(SpellId::PowerCure));
+    caster.skills["BodyMagic"].mastery = SkillMastery::Grandmaster;
+
+    for (const SpellId spell : {SpellId::Heal, SpellId::PowerCure})
+    {
+        for (size_t index = 0; index < party.members().size(); ++index)
+        {
+            party.member(index)->maxHealth = 500;
+            party.member(index)->health = 1;
+        }
+
+        const std::optional<PartySpellSystem::HealPreview> heal = preview(spell);
+        REQUIRE(heal);
+        const bool everyone = heal->reach == PartySpellSystem::HealReach::EveryMember;
+        CHECK_EQ(everyone, spell == SpellId::PowerCure);
+        PartySpellCastRequest request;
+        request.spellId = spellIdValue(spell);
+        request.spendMana = false;
+        request.applyRecovery = false;
+        request.targetCharacterIndex = everyone ? std::nullopt : std::optional<size_t>(1);
+        REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+
+        for (size_t index = 0; index < party.members().size(); ++index)
+        {
+            CHECK_EQ(party.member(index)->health, 1 + (everyone || index == 1 ? heal->amount : 0));
+        }
+    }
+
+    // Power Cure's number is the popup's alone: quick casts and co-op aid ask healAmount who to point a heal at.
+    CHECK_FALSE(
+        PartySpellSystem::healAmount(party, caster, data.spellTable, spellIdValue(SpellId::PowerCure)).has_value());
+}
+
 TEST_CASE("heal reports the selected character for portrait spell FX")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();

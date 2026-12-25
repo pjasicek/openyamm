@@ -573,6 +573,11 @@ spells:
     expert: "Deals 70 % of breath damage"
     master: "Deals 85 % of breath damage"
     grandmaster: "Deals the full breath damage"
+  138:
+    description: >-
+      Launches a volley of homing missiles of pure magic at the target, one after another. Each missile does {add} +
+      1-{dice} points of damage per point of skill in Arcane Magic and costs {cost} spell points; a missile whose target
+      has died seeks the nearest monster. The caster recovers once the volley has flown.
 
   163:
     description: >-

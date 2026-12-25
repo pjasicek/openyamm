@@ -23,6 +23,12 @@ const std::array<LootFilterPresetDefinition, 6> Presets = {{
         {{{4, 30}, {4, 30}, {3, 20}}}},
     {Engine::trNoop("Your own rules, from the preset you had.").data(), -1, {}},
 }};
+
+// A drop no preset or rule may take.
+bool isSpared(const RulesetLootFilter &filter, const LootFilterFacts &facts)
+{
+    return facts.alwaysKept || (filter.keepSkillBonuses && facts.skillBonus);
+}
 }
 
 const LootFilterPresetDefinition &lootFilterPreset(RulesetLootFilterPreset preset)
@@ -123,6 +129,7 @@ RulesetLootFilter lootFilterAsCustom(const RulesetLootFilter &filter)
     RulesetLootFilter custom;
     custom.preset = RulesetLootFilterPreset::Custom;
     custom.leaveOnGround = filter.leaveOnGround;
+    custom.keepSkillBonuses = filter.keepSkillBonuses;
     const LootFilterAction action = filter.leaveOnGround ? LootFilterAction::Ground : LootFilterAction::Gold;
     // Groups with the same cell share a rule: "Uncommon or below · weapons, armour".
     const auto add = [&custom, action](uint32_t types, int rarityAtMost, int levelsBelow)
@@ -177,7 +184,7 @@ RulesetLootFilter lootFilterAsCustom(const RulesetLootFilter &filter)
 std::optional<size_t> matchingLootFilterRule(const RulesetLootFilter &filter, const LootFilterFacts &facts,
     int partyLevel)
 {
-    if (facts.alwaysKept || !facts.type)
+    if (isSpared(filter, facts) || !facts.type)
     {
         return std::nullopt;
     }
@@ -221,7 +228,7 @@ LootFilterVerdict evaluateLootFilter(const RulesetLootFilter &filter, const Loot
 {
     bool filtered = false;
 
-    if (facts.alwaysKept)
+    if (isSpared(filter, facts))
     {
         return LootFilterVerdict::Keep;
     }
@@ -318,7 +325,7 @@ LootFilterTrial tryLootFilter(const RulesetLootFilter &filter, const std::deque<
             trial.gold += verdict == LootFilterVerdict::Gold ? drop.gold : 0;
         }
 
-        if (filter.preset == RulesetLootFilterPreset::Custom && !drop.facts.alwaysKept)
+        if (filter.preset == RulesetLootFilterPreset::Custom && !isSpared(filter, drop.facts))
         {
             const std::optional<size_t> rule = matchingLootFilterRule(filter, drop.facts, drop.partyLevel);
             ++(rule ? trial.byRule[*rule] : trial.byOtherwise);

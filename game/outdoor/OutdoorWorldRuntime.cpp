@@ -5299,6 +5299,7 @@ void OutdoorWorldRuntime::initialize(
     m_mm9GuardActorIndices.clear();
     m_yellFleeingActorIndices.clear();
     m_spawnPoints.clear();
+    m_friendlyAtFill.clear();
     m_mapActorCorpseViews.clear();
     m_mapActorRevealedLoot.clear();
     m_activeCorpseView.reset();
@@ -20897,42 +20898,78 @@ bool OutdoorWorldRuntime::applyMonsterAttackToMapActor(
 void OutdoorWorldRuntime::growDoomfallPacks()
 {
     const size_t originalCount = m_mapActors.size();
+
     for (size_t index = 0; index < originalCount; ++index)
     {
-        const MapActorState &source = m_mapActors[index];
-        const MonsterTable::MonsterStatsEntry *pStats = m_pMonsterTable->findStatsById(source.monsterId);
-        const MapDeltaActor *pPlacement = index < m_pOutdoorMapDeltaData->actors.size()
-            ? &m_pOutdoorMapDeltaData->actors[index] : nullptr;
-        if (!pStats || !source.hostileToParty || source.isDead || source.isInvisible || source.immobile
-            || source.anchored || source.questTarget || source.dormant || (!pPlacement && !source.fromSpawnPoint)
-            || m_actorBehaviors.scripted(index, source.monsterId))
+        if (m_mapActors[index].hostileToParty)
+        {
+            growDoomfallPack(index);
+        }
+        else
+        {
+            m_friendlyAtFill.push_back(index);
+        }
+    }
+}
+
+void OutdoorWorldRuntime::keepPacksOfHostileAsFilled()
+{
+    std::erase_if(m_friendlyAtFill,
+        [this](size_t index) { return index >= m_mapActors.size() || m_mapActors[index].hostileToParty; });
+}
+
+void OutdoorWorldRuntime::growPacksMadeHostile()
+{
+    for (size_t index : std::exchange(m_friendlyAtFill, {}))
+    {
+        if (index < m_mapActors.size() && m_mapActors[index].hostileToParty)
+        {
+            growDoomfallPack(index);
+        }
+    }
+}
+
+void OutdoorWorldRuntime::growDoomfallPack(size_t index)
+{
+    const MapActorState &source = m_mapActors[index];
+    const MonsterTable::MonsterStatsEntry *pStats = m_pMonsterTable->findStatsById(source.monsterId);
+    const MapDeltaActor *pPlacement = index < m_pOutdoorMapDeltaData->actors.size()
+        ? &m_pOutdoorMapDeltaData->actors[index] : nullptr;
+
+    // Only a placed actor's stillness keeps it alone: a spawn point's Treants never walk either (doomfallPack).
+    if (!pStats || source.isDead || source.isInvisible || (pPlacement && source.immobile) || source.anchored
+        || source.questTarget || source.dormant || (!pPlacement && !source.fromSpawnPoint)
+        || m_actorBehaviors.scripted(index, source.monsterId))
+    {
+        return;
+    }
+
+    DoomfallPack pack = doomfallPack(m_pParty->doomfall(), *pStats, pPlacement, index, m_mapActors.size(),
+        source.preciseX, source.preciseY, float(source.radius));
+
+    for (const auto &[x, y] : pack.candidates)
+    {
+        if (!pack.wanted)
+        {
+            break;
+        }
+
+        const std::optional<float> footZ =
+            checkMapActorSpot(index, x, y, 24.0f, std::nullopt, nullptr, std::nullopt, nullptr);
+
+        if (!footZ)
         {
             continue;
         }
 
-        DoomfallPack pack = doomfallPack(m_pParty->doomfall(), *pStats, pPlacement, index, m_mapActors.size(),
-            source.preciseX, source.preciseY, float(source.radius));
-        for (const auto &[x, y] : pack.candidates)
-        {
-            if (!pack.wanted)
-            {
-                break;
-            }
-            const std::optional<float> footZ =
-                checkMapActorSpot(index, x, y, 24.0f, std::nullopt, nullptr, std::nullopt, nullptr);
-            if (!footZ)
-            {
-                continue;
-            }
-            const MapActorState &anchor = m_mapActors[index];
-            MapActorState actor = buildSpawnedMapActorState(*m_pMonsterTable, m_pSpellTable, m_pOutdoorMapData,
-                *pStats, monsterRulesContext(), m_nextActorId++, 0, true, anchor.spawnPointIndex, anchor.group, 0,
-                x, y, *footZ);
-            actor.hostileToParty = true;
-            appendEncounterActor(std::move(actor), *pStats, resolveMonsterEntry(*m_pMonsterTable,
-                anchor.monsterId, pStats));
-            --pack.wanted;
-        }
+        const MapActorState &anchor = m_mapActors[index];
+        MapActorState actor = buildSpawnedMapActorState(*m_pMonsterTable, m_pSpellTable, m_pOutdoorMapData,
+            *pStats, monsterRulesContext(), m_nextActorId++, 0, true, anchor.spawnPointIndex, anchor.group, 0,
+            x, y, *footZ);
+        actor.hostileToParty = true;
+        appendEncounterActor(std::move(actor), *pStats, resolveMonsterEntry(*m_pMonsterTable,
+            anchor.monsterId, pStats));
+        --pack.wanted;
     }
 }
 

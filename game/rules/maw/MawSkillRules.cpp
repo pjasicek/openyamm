@@ -1307,23 +1307,6 @@ std::string MawSkillRules::statTooltip(
     // Personality counts twice in every caster's pool (MawClassRules::baseMaxSpellPoints, CLS-1).
     values["personality_levels"] = 2 * mawStatEffect(int(personality));
 
-    MawCritInputs crit;
-    crit.luck = sheet.luck.actual;
-    crit.accuracy = sheet.accuracy.actual;
-    crit.intellect = intellect;
-    crit.referenceLevel = reference;
-    crit.fateSkill = m_rules.auraSkill(47);
-    crit.buffScale = m_rules.buffScale();
-    crit.madness = m_rules.options().challengeMode == RulesetChallengeMode::BeyondMadness;
-    // Legendary 14's 10 % counts, and the chance may pass 100 % with it (getCritInfo).
-    crit.overcrit = mawWearsLegendaryAffix(character, 14);
-    const MawCrit weaponCrit = mawCrit(crit);
-    crit.kind = MawCritKind::Spell;
-    const MawCrit spellCrit = mawCrit(crit);
-    values["crit_chance"] = 100 * weaponCrit.chance;
-    values["crit_damage"] = 100 * (weaponCrit.multiplier - 1);
-    values["spell_crit_damage"] = 100 * (spellCrit.multiplier - 1);
-
     values["attack_haste"] = mawSpeedRecoveryBonus(speed);
     values["spell_haste"] = std::floor(speed / 20);
     values["avoid_chance"] = 100 * (1 - mawChanceToBeHit(speed, reference, model));
@@ -1334,8 +1317,19 @@ std::string MawSkillRules::statTooltip(
         : 100 * mawGrandmasterDodgeChance(pDodging->level + character.skillBonus("Dodging"),
             pDodging->mastery >= SkillMastery::Grandmaster);
 
+    // The Luck popup names a Master Dagger's own chance beside the plain one (zzMaw-Stats.lua:447-453).
+    bool daggerCrit = false;
+
     if (party.itemTable() != nullptr)
     {
+        const MawSheetCrits crits = mawSheetCrits(m_rules, character, sheet, *party.itemTable(), reference);
+        values["crit_chance"] = 100 * crits.weapon.chance;
+        values["dagger_crit_chance"] = 100 * crits.melee.chance;
+        // With the Grandmaster Axe's share (zzMaw-Stats.lua:413).
+        values["crit_damage"] = 100 * (crits.melee.multiplier - 1);
+        values["spell_crit_damage"] = 100 * (crits.spell.multiplier - 1);
+        daggerCrit = crits.melee.chance > crits.weapon.chance;
+
         const CharacterCombatRows rows = mawCombatRows(m_rules, character, *party.itemTable(),
             {sheet.might.actual, sheet.accuracy.actual, sheet.luck.actual});
         values["hit_chance"] = 100
@@ -1380,6 +1374,12 @@ std::string MawSkillRules::statTooltip(
     if (pEntry->append)
     {
         text += (text.empty() ? "" : "\n\n") + mawFillText(*pEntry->append, values);
+    }
+
+    if (statName == "Luck" && daggerCrit)
+    {
+        text += "\n"
+            + mawFillText(Engine::tr("With the dagger in hand: <good>{dagger_crit_chance:1}</> %."), values);
     }
 
     return text;

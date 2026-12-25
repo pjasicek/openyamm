@@ -7,6 +7,7 @@
 #include "game/rules/GameRules.h"
 #include "game/ui/GameplayHudCommon.h"
 #include "game/ui/GameplayUiRuntime.h"
+#include "game/ui/TouchHudLayout.h"
 
 #include <SDL3/SDL.h>
 
@@ -114,6 +115,8 @@ struct Layout
     float unit = 1;
     std::optional<Tab> right;
     std::optional<Tab> left;
+    // The tab is a button only: no channel is drawn.
+    bool tabOnly = false;
 };
 
 float fontScale(GameplayScreenRuntime &context, float height)
@@ -152,15 +155,47 @@ std::optional<Tab> fitTab(GameplayScreenRuntime &context, const Layout &layout, 
     return std::nullopt;
 }
 
-// On a cleared map with satchels or spotted ground items left, the gather key loots them all
-// (GameplayActionController::gatherLoot): "G: loot all" with the key it is bound to; empty otherwise.
-std::string lootAllHint(GameplayScreenRuntime &context, const RulesetMapProgress &progress)
+// Whether a touch screen too narrow for the thumb buttons beside the party bar (4:3 to 16:9 with five members) has them
+// above it (GameplayHudCommon::touchPanelVerticalOffset): the right tab would lie under Attack, where the thumb keeps
+// hitting it.
+bool thumbButtonsAboveBar(GameplayScreenRuntime &context, int width, int height)
+{
+    if (!touchHudLayout() || context.soloHud())
+    {
+        return false;
+    }
+
+    const std::optional<GameplayResolvedHudLayoutElement> buttons =
+        context.resolveHudLayoutElement("OutdoorMobileActionPanel", width, height, 0, 0);
+    const std::optional<GameplayResolvedHudLayoutElement> bar =
+        context.resolveHudLayoutElement("OutdoorGameplayBasebar", width, height, 0, 0);
+    return buttons && bar && buttons->y + buttons->height <= bar->y;
+}
+
+// Whether the gather key loots everything now (GameplayActionController::gatherLoot): a cleared map with satchels or
+// spotted ground items left.
+bool lootAllWaits(GameplayScreenRuntime &context, const RulesetMapProgress &progress)
+{
+    const IGameplayWorldRuntime *pWorldRuntime = context.worldRuntime();
+    return progress.complete && progress.kind != RulesetMapProgress::Kind::Arena && context.partyReadOnly() != nullptr
+        && pWorldRuntime != nullptr
+        && (!pWorldRuntime->lootableCorpseActorIndices().empty() || pWorldRuntime->hasSpottedWorldItems());
+}
+
+// Whether the gather key brings kills and crafting items to the party at any time (MAW). A guest's game gathers
+// nothing.
+bool gathersAnytime(GameplayScreenRuntime &context)
 {
     const Party *pParty = context.partyReadOnly();
     const IGameplayWorldRuntime *pWorldRuntime = context.worldRuntime();
+    return pParty != nullptr && pWorldRuntime != nullptr && pParty->rules().items.lootGathering().has_value()
+        && !pWorldRuntime->replica();
+}
 
-    if (!progress.complete || progress.kind == RulesetMapProgress::Kind::Arena || pParty == nullptr
-        || pWorldRuntime == nullptr || (pWorldRuntime->lootableCorpseActorIndices().empty() && !pWorldRuntime->hasSpottedWorldItems()))
+// "G: loot all" with the key it is bound to while that waits; empty otherwise.
+std::string lootAllHint(GameplayScreenRuntime &context, const RulesetMapProgress &progress)
+{
+    if (!lootAllWaits(context, progress))
     {
         return {};
     }
@@ -226,6 +261,17 @@ std::optional<Layout> resolveLayout(GameplayScreenRuntime &context, int width, i
     const float middle = layout.channel.x + layout.channel.width / 2;
     const float leftEdge = layout.channel.x - TabOverhang * u;
     const float rightEdge = layout.channel.x + layout.channel.width + TabOverhang * u;
+
+    // Only a tab to tap shows here (currentProgress), at the left end, away from Attack: a cleared map's loot-all, or
+    // MAW's gathering.
+    if (thumbButtonsAboveBar(context, width, height))
+    {
+        layout.tabOnly = !lootAllWaits(context, progress);
+        layout.left = layout.tabOnly
+            ? fitTab(context, layout, leftEdge, rightEdge, false, {Engine::tr("Gather Loot")}, Ivory)
+            : fitTab(context, layout, leftEdge, rightEdge, false, texts, colour);
+        return layout;
+    }
 
     if (progress.kind == RulesetMapProgress::Kind::DimensionRun)
     {
@@ -332,7 +378,9 @@ void drawTab(Batch &batch, const Tab &tab, float u)
     }
 }
 
-std::optional<RulesetMapProgress> currentProgress(GameplayScreenRuntime &context)
+// The progress to show, if any. Under raised thumb buttons it shows only for a tap that does something: a cleared map's
+// loot-all (user, 2026-12-24), and MAW's gathering at any time (user, 2026-12-25).
+std::optional<RulesetMapProgress> currentProgress(GameplayScreenRuntime &context, int width, int height)
 {
     const Party *pParty = context.partyReadOnly();
 
@@ -345,15 +393,24 @@ std::optional<RulesetMapProgress> currentProgress(GameplayScreenRuntime &context
     // At most a tenth of a second old: the numbers change only when something dies or the map does.
     constexpr uint64_t MaxAgeMilliseconds = 100;
     const IGameplayWorldRuntime *pWorld = context.worldRuntime();
-    return context.interactionState().mapProgress.get(pWorld, SDL_GetTicks(), MaxAgeMilliseconds,
+    const std::optional<RulesetMapProgress> progress = context.interactionState().mapProgress.get(pWorld,
+        SDL_GetTicks(), MaxAgeMilliseconds,
         [pParty, pWorld]() { return pParty->rules().monsters.mapProgress(*pWorld); });
+
+    if (progress && thumbButtonsAboveBar(context, width, height) && !lootAllWaits(context, *progress)
+        && !gathersAnytime(context))
+    {
+        return std::nullopt;
+    }
+
+    return progress;
 }
 }
 
 std::optional<std::array<float, 4>> GameplayMapProgressBar::tabBounds(GameplayScreenRuntime &context, int width,
     int height)
 {
-    const std::optional<RulesetMapProgress> progress = currentProgress(context);
+    const std::optional<RulesetMapProgress> progress = currentProgress(context, width, height);
     const std::optional<Layout> layout = progress ? resolveLayout(context, width, height, *progress) : std::nullopt;
 
     if (!layout || (!layout->right && !layout->left))
@@ -397,7 +454,7 @@ bool GameplayMapProgressBar::gatherTabAt(GameplayScreenRuntime &context, int wid
 
 void GameplayMapProgressBar::renderHud(GameplayScreenRuntime &context, int width, int height)
 {
-    const std::optional<RulesetMapProgress> progress = currentProgress(context);
+    const std::optional<RulesetMapProgress> progress = currentProgress(context, width, height);
 
     if (!progress)
     {
@@ -417,9 +474,13 @@ void GameplayMapProgressBar::renderHud(GameplayScreenRuntime &context, int width
         : progress->kind == RulesetMapProgress::Kind::DimensionRun ? Dimension : Violet;
     const float filled = std::round(channel.width * float(std::clamp(progress->percent / 100, 0.0, 1.0)));
     Batch batch(context);
-    batch.fill(channel, ChannelTrack);
 
-    if (filled > 0)
+    if (!layout->tabOnly)
+    {
+        batch.fill(channel, ChannelTrack);
+    }
+
+    if (filled > 0 && !layout->tabOnly)
     {
         // A soft glow a pixel around the fill, then the fill itself.
         const float glow = std::max(1.0f, std::round(0.6f * u));
@@ -428,7 +489,7 @@ void GameplayMapProgressBar::renderHud(GameplayScreenRuntime &context, int width
     }
 
     // The revival mark: a line through the channel with a diamond above it, red until passed, then ivory.
-    if (progress->revival)
+    if (progress->revival && !layout->tabOnly)
     {
         const uint32_t colour = progress->revivalPassed ? Ivory : RevivalRed;
         const float x = std::round(channel.x + channel.width * progress->revivalPosition);
@@ -476,12 +537,13 @@ std::optional<GameplayMapProgressBar::Popup> GameplayMapProgressBar::popupAt(
 
     // A solo HUD's tab hangs under the channel.
     if (!channel || pointerY < channel->y - TabTop * channel->scale
-        || pointerY > channel->y + channel->height + (context.soloHud() ? SoloTabGap + TabTop : 3) * channel->scale)
+        || pointerY > channel->y + channel->height + (context.soloHud() ? SoloTabGap + TabTop : 3) * channel->scale
+        || thumbButtonsAboveBar(context, width, height))
     {
         return std::nullopt;
     }
 
-    const std::optional<RulesetMapProgress> progress = currentProgress(context);
+    const std::optional<RulesetMapProgress> progress = currentProgress(context, width, height);
     const std::optional<Layout> layout = progress ? resolveLayout(context, width, height, *progress) : std::nullopt;
 
     if (!layout)

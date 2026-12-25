@@ -116,6 +116,13 @@ std::string ruleText(const RulesetLootFilterRule &rule)
     return text;
 }
 
+// The first row of a Custom filter's rules, which the player cannot change.
+std::string sparedText(const RulesetLootFilter &filter)
+{
+    return filter.keepSkillBonuses ? Engine::tr("Legendary, Celestial, artifact or raises a skill")
+                                   : Engine::tr("Legendary, Celestial or artifact");
+}
+
 // The rules editor's item types, row by row: weapons, armour, jewellery and the kinds without rarity. A group's last
 // row ends with a chip that takes or drops the whole group.
 struct TypeRow
@@ -181,7 +188,7 @@ void MainMenuScreen::drawLootFilter()
             }
             else if (!selected)
             {
-                filter = rulesetLootFilterWithPreset(preset, filter.leaveOnGround);
+                filter = rulesetLootFilterWithPreset(preset, filter.leaveOnGround, filter.keepSkillBonuses);
             }
         }
 
@@ -220,7 +227,7 @@ void MainMenuScreen::drawLootFilter()
             textInRect(at(gridX + 288, y, 105, 14), actionText(action), TextFont, 8.5f, actionColor(action));
             y += 15;
         };
-        line(Engine::tr("Legendary, Celestial or artifact"), LootFilterAction::Keep);
+        line(sparedText(filter), LootFilterAction::Keep);
 
         for (const RulesetLootFilterRule &rule : filter.rules)
         {
@@ -284,13 +291,13 @@ void MainMenuScreen::drawLootFilter()
             TextFont, 8.5f, MutedColor);
 
         // The kinds without rarity, each turned into gold or not.
-        textInRect(at(gridX, 230, 395, 16), Engine::tr("Items without rarity: turn into gold"), "fondamento", 13.5f,
+        textInRect(at(gridX, 226, 395, 16), Engine::tr("Items without rarity: turn into gold"), "fondamento", 13.5f,
             HeadingColor);
 
         for (size_t kind = 0; kind < RulesetLootKindCount; ++kind)
         {
             const bool on = filter.turnsKindIntoGold(RulesetLootKind(kind));
-            const Rect chip = at(gridX + float(kind) * 76, 250, 72, 16);
+            const Rect chip = at(gridX + float(kind) * 76, 245, 72, 16);
 
             if (button("loot-kind-" + std::to_string(kind), chip, "", "tab", true, on))
             {
@@ -299,7 +306,7 @@ void MainMenuScreen::drawLootFilter()
 
             outline(chip, RuleColor);
 
-            const Rect box = at(gridX + float(kind) * 76 + 7, 255, 6, 6);
+            const Rect box = at(gridX + float(kind) * 76 + 7, 250, 6, 6);
             outline(box, 0xff8aa4b0u);
 
             if (on)
@@ -309,37 +316,59 @@ void MainMenuScreen::drawLootFilter()
                     ChosenColor);
             }
 
-            textInRect(at(gridX + float(kind) * 76 + 17, 252, 52, 12),
+            textInRect(at(gridX + float(kind) * 76 + 17, 247, 52, 12),
                 Engine::tr(lootFilterKindName(RulesetLootKind(kind))), TextFont, 8.5f, on ? IvoryColor : MutedColor);
         }
 
-        textInRect(at(gridX, 272, 395, 12),
+        textInRect(at(gridX, 265, 395, 12),
             Engine::tr("Always kept: legendary and Celestial items, artifacts, quest items and spellbooks."), TextFont,
             8.5f, MutedColor);
 
         // What becomes of a filtered drop.
-        textInRect(at(gridX, 293, 70, 12), Engine::tr("Filtered items"), TextFont, 8.5f, MutedColor);
+        textInRect(at(gridX, 301, 70, 12), Engine::tr("Filtered items"), TextFont, 8.5f, MutedColor);
 
-        if (button("loot-gold", at(gridX + 72, 290, 92, 16), "", "tab", true, !filter.leaveOnGround))
+        if (button("loot-gold", at(gridX + 72, 298, 92, 16), "", "tab", true, !filter.leaveOnGround))
         {
             filter.leaveOnGround = false;
         }
 
-        outline(at(gridX + 72, 290, 92, 16), RuleColor);
+        outline(at(gridX + 72, 298, 92, 16), RuleColor);
 
-        textInRect(at(gridX + 72, 292, 92, 12), Engine::tr("turn into gold"), TextFont, 8.5f,
+        textInRect(at(gridX + 72, 300, 92, 12), Engine::tr("turn into gold"), TextFont, 8.5f,
             filter.leaveOnGround ? MutedColor : IvoryColor, true);
 
-        if (button("loot-ground", at(gridX + 168, 290, 150, 16), "", "tab", true, filter.leaveOnGround))
+        if (button("loot-ground", at(gridX + 168, 298, 150, 16), "", "tab", true, filter.leaveOnGround))
         {
             filter.leaveOnGround = true;
         }
 
-        outline(at(gridX + 168, 290, 150, 16), RuleColor);
+        outline(at(gridX + 168, 298, 150, 16), RuleColor);
 
-        textInRect(at(gridX + 168, 292, 150, 12), Engine::tr("stay on the ground, greyed"), TextFont, 8.5f,
+        textInRect(at(gridX + 168, 300, 150, 12), Engine::tr("stay on the ground, greyed"), TextFont, 8.5f,
             filter.leaveOnGround ? IvoryColor : MutedColor, true);
     }
+
+    // Under a preset and Custom alike: gear for a skill, worn to brew or to cast, survives the filter.
+    const Rect skillChip = at(gridX, 279, 230, 15);
+
+    if (button("loot-keep-skills", skillChip, "", "tab", true, filter.keepSkillBonuses))
+    {
+        filter.keepSkillBonuses = !filter.keepSkillBonuses;
+    }
+
+    outline(skillChip, RuleColor);
+    const Rect skillBox = at(gridX + 7, 283.5f, 6, 6);
+    outline(skillBox, 0xff8aa4b0u);
+
+    if (filter.keepSkillBonuses)
+    {
+        drawSolidRect({skillBox.x + designScale(), skillBox.y + designScale(), skillBox.width - 2 * designScale(),
+                          skillBox.height - 2 * designScale()},
+            ChosenColor);
+    }
+
+    textInRect(at(gridX + 17, 280.5f, 210, 12), Engine::tr("Keep gear that raises a skill"), TextFont, 8.5f,
+        filter.keepSkillBonuses ? IvoryColor : MutedColor);
 
     // The filter tried on this session's drops.
     drawSolidRect(at(20, 318, 621, 0.6f), RuleColor);
@@ -409,7 +438,8 @@ void MainMenuScreen::drawLootFilterRules()
     constexpr float RowHeight = 19;
     float y = 90;
     textInRect(at(26, y + 3, 12, 13), "1", TextFont, 8.5f, DimColor);
-    textInRect(at(38, y + 3, 168, 13), Engine::tr("Legendary, Celestial or artifact"), TextFont, 8.5f, MutedColor);
+    textInRect(at(38, y + (filter.keepSkillBonuses ? 1 : 3), 168, filter.keepSkillBonuses ? RowHeight - 2 : 13),
+        sparedText(filter), TextFont, filter.keepSkillBonuses ? 7.8f : 8.5f, MutedColor);
     textInRect(at(208, y + 3, 62, 13), actionText(LootFilterAction::Keep), TextFont, 8.5f, KeepTextColor);
     y += RowStep;
     std::optional<std::pair<size_t, size_t>> swap;

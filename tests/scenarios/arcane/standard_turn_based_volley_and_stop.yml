@@ -1,11 +1,11 @@
-# Arcane Missiles and Time Stop in turn-based play (ArcaneSpellRules.h): one action sends the whole volley (an Expert
-# volley of skill 4: three missiles in the air at once). Time Stop ends turn-based mode (user, 2026-12-08): a stop of
+# Arcane Missiles and Time Stop in turn-based play (ArcaneSpellRules.h): one action sends the whole volley, one
+# missile every 0.4 s as in real time (standard_turn_based_volley.yml). Time Stop ends turn-based mode (user, 2026-12-08): a stop of
 # skill 15 freezes Regnan Pirate 11 for 3 + 15 * 0.2 = 6 s of real time, and turn-based mode will not start again
 # until the stop ends.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_turn_based_volley_and_stop.yml \
 #       --scenario-no-color
 id: arcane.standard_turn_based_volley_and_stop
-title: "Arcane Standard: in turn-based play a volley leaves at once and Time Stop ends turn-based mode"
+title: "Arcane Standard: in turn-based play a volley leaves one by one and Time Stop ends turn-based mode"
 world: mm8
 mode: faithful
 tags: [arcane, spells, turn_based]
@@ -21,7 +21,7 @@ steps:
   - advance_runtime: {seconds: 4}
   - assert: {turn_based: {active: true, stage: attack, front_member: "0"}}
   - cast_spell: {member_index: 0, spell_id: 138, skill: 4, mastery: 2, actor_index: 11}
-  - assert: {projectiles: {source: party, homing: true, min_count: 3, max_count: 3}}
+  - assert: {projectiles: {source: party, homing: true, min_count: 1, max_count: 1}}
   - cast_spell: {member_index: 0, spell_id: 143, skill: 15, mastery: 4, expect_status: succeeded}
   - assert: {turn_based: {actor_index: 11, actor_effect: time_stop, effect_min: 5.99, effect_max: 6.01}}
   - advance_runtime: {seconds: 0.1}

@@ -1,0 +1,43 @@
+# Arcane Missiles in turn-based combat: the one action sends an Expert volley's three missiles 0.4 s apart, as in real
+# time, and the turn queue waits for them. Sent all at once they flew inside each other and looked like one missile,
+# most of all a volley cast at a point with no monster there.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_turn_based_volley.yml \
+#       --scenario-no-color
+id: arcane.standard_turn_based_volley
+title: "Arcane Standard: in turn-based combat a volley's missiles leave one by one"
+world: mm6
+mode: faithful
+tags: [arcane, spells, turn_based]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 195, x: -8728, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack, front_member: "0"}}
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 4, mastery: 2, actor_index: last}
+  - assert: {projectiles: {source: party, homing: true, min_count: 1, max_count: 1}}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {homing_ends: {hit: actor, min_count: 3, max_count: 3}}
+  - assert: {turn_based: {active: true}}
+  # At a point 20 m off to the side: the second missile follows the first.
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 4, mastery: 2, target_point: [-9728, -9319, 400],
+                 quick_cast: true}
+  - assert: {projectiles: {source: party, min_count: 1, max_count: 1}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {projectiles: {source: party, min_count: 2, max_count: 2}}

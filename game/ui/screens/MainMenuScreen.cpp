@@ -145,14 +145,17 @@ void setRulesetSettingValue(RulesetOptions &options, const std::string &id, cons
         if (preset)
         {
             options.preferences.lootFilter =
-                rulesetLootFilterWithPreset(*preset, options.preferences.lootFilter.leaveOnGround);
+                rulesetLootFilterWithPreset(*preset, options.preferences.lootFilter.leaveOnGround,
+                    options.preferences.lootFilter.keepSkillBonuses);
             const size_t second = separator == std::string::npos ? std::string::npos : value.find(':', separator + 1);
             if (second != std::string::npos)
             {
                 options.preferences.lootFilter.goldKinds =
                     uint8_t(std::strtoul(value.substr(separator + 1, second - separator - 1).c_str(), nullptr, 10)
                             & ((1u << RulesetLootKindCount) - 1));
-                options.preferences.lootFilter.leaveOnGround = value.substr(second + 1) == "ground";
+                const std::string fate = value.substr(second + 1);
+                options.preferences.lootFilter.leaveOnGround = fate.starts_with("ground");
+                options.preferences.lootFilter.keepSkillBonuses = fate.ends_with(":skills");
             }
         }
     }

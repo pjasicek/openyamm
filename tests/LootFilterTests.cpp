@@ -223,7 +223,7 @@ TEST_CASE("Sell trash picks plain gear, gear far below the party and gems")
     kept.alwaysKept = true;
     CHECK_FALSE(isSellTrash(kept, 60));
 
-    // Gear that raises a skill stays whatever its rarity and level (OY-1192); the loot filter does not spare it.
+    // Gear that raises a skill stays whatever its rarity and level (OY-1192); the loot filter spares it only when told.
     for (LootFilterFacts skilled : {gear(G::Weapons, 1), gear(G::Armour, 2), gear(G::Armour, 4, 10),
              gear(G::Jewellery, 1), gear(G::Jewellery, 3, 10)})
     {
@@ -234,6 +234,50 @@ TEST_CASE("Sell trash picks plain gear, gear far below the party and gems")
         CHECK_FALSE(isSellTrash(skilled, 60));
         CHECK(evaluateLootFilter(rulesetLootFilterWithPreset(RulesetLootFilterPreset::Strict), skilled, 60) == plain);
     }
+}
+
+TEST_CASE("loot filter: keep gear that raises a skill, under a preset and Custom rules")
+{
+    RulesetOptions options;
+    options.preferences.lootFilter = rulesetLootFilterWithPreset(RulesetLootFilterPreset::VeryStrict);
+    MawRules rules(options, MawMapLevels{});
+    Character member;
+    member.level = 50;
+    PartySeed seed;
+    seed.members = {member};
+    Party party;
+    party.seed(seed);
+    party.setRules(&rules.gameRules());
+    ItemDefinition ring = definition(1, "Ring", "Ring");
+    const auto drop = [&](uint16_t enchantId)
+    {
+        InventoryItem item;
+        item.objectDescriptionId = 1;
+        item.standardEnchantId = enchantId;
+        item.standardEnchantPower = 5;
+        item.rulesetFields.lootRarity = uint8_t(MawRarity::Common);
+        return filterDroppedLoot(item, ring, &party, nullptr, nullptr).verdict;
+    };
+    // Standard enchantment 17 is "of Alchemy", 1 "of Might" (standard_item_enchants.txt).
+    CHECK(drop(17) == LootFilterVerdict::Gold);
+    options.preferences.lootFilter.keepSkillBonuses = true;
+    rules.setOptions(options);
+    CHECK(drop(17) == LootFilterVerdict::Keep);
+    CHECK(drop(1) == LootFilterVerdict::Gold);
+    // Custom rules made from the preset keep the switch, and the trial counts no rule for a spared drop.
+    options.preferences.lootFilter = lootFilterAsCustom(options.preferences.lootFilter);
+    options.preferences.lootFilter.otherwise = LootFilterAction::Gold;
+    rules.setOptions(options);
+    CHECK(drop(17) == LootFilterVerdict::Keep);
+    CHECK(drop(1) == LootFilterVerdict::Gold);
+    RecentLootDrops recent;
+    LootFilterFacts skilled = gear(LootFilterGroup::Jewellery, 1);
+    skilled.type = LootItemType::Ring;
+    skilled.skillBonus = true;
+    recent.add({skilled, 50, 100});
+    const LootFilterTrial trial = tryLootFilter(options.preferences.lootFilter, recent.drops());
+    CHECK_EQ(trial.filtered, 0u);
+    CHECK_EQ(trial.byOtherwise, 0u);
 }
 
 TEST_CASE("loot filter item types: weapons and body armour by skill, the other slots and kinds by equip stat")

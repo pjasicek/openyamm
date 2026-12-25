@@ -298,6 +298,14 @@ TEST_CASE("Doomfall scales each type of pack once, preserving protected placemen
     CHECK_EQ(extras(nullptr, 1), 0);
     stats.pictureName = "Xeen Gremlin I";
     CHECK_EQ(extras(nullptr, 1), 3);
+    // Treants never walk: a spawn point's grow, one placed by hand (as a turret is) does not.
+    stats.pictureName = "Treant A";
+    stats.movementType = MonsterTable::MonsterMovementType::Stationary;
+    placed.uniqueNameIndex = 0;
+    CHECK_EQ(extras(nullptr, 1), 3);
+    CHECK_EQ(extras(&placed, 1), 0);
+    stats.movementType = MonsterTable::MonsterMovementType::Short;
+    CHECK_EQ(extras(&placed, 1), 2);
     stats.aiType = MonsterTable::MonsterAiType::Wimp;
     CHECK_EQ(extras(nullptr, 1), 0);
 }

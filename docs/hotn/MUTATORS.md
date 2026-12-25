@@ -98,9 +98,11 @@ can run out of checked positions before the requested level, so Horde and Legion
 
 Elsewhere, during the initial fill, the world checks candidate positions near eligible hostile groups using its
 collision checks. A successful placement creates a fresh monster of the same type. This keeps the original actor
-indices and avoids copying a quest item, NPC identity or script state. The runtime stops adding monsters at 1,500.
-Tight spaces can produce fewer. Refills repeat placement. Saved maps keep their actors and the density is part of
-the layout identity. Summons during play do not grow the pack.
+indices and avoids copying a quest item, NPC identity or script state. Monsters that never walk grow only from spawn
+points (the Tularean Forest's Treants), not where the map places one (turrets). Monsters that the map's load script
+makes hostile, as it does those Treants until their quest is solved, get their packs right after it. The runtime stops
+adding monsters at 1,500. Tight spaces can produce fewer. Refills repeat placement. Saved maps keep their actors and
+the density is part of the layout identity. Summons during play do not grow the pack.
 
 With **Scale XP and gold with density** on, the selected level gives 100%, 75%, 55%, 40% or 30% of normal
 kill XP and rolled monster gold respectively. This depends on the selected level, even on a sparse map.

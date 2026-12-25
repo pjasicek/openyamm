@@ -803,6 +803,11 @@ public:
     void restoreSnapshot(const Snapshot &snapshot);
     void stampLastVisitTime();
     void applyMapReentryReset() override;
+    // After the load events of a map filled anew: the packs of the monsters they made hostile (the Tularean Forest's
+    // Treants), which growDoomfallPacks passed over as friendly.
+    void growPacksMadeHostile();
+    // Before the load events: monsters hostile by now (guards by the party's reputation) are not the events' doing.
+    void keepPacksOfHostileAsFilled();
     void refreshRulesetMonsters(uint32_t onlyGroup = 0) override;
     size_t monsterHealthPlayerCount() const override;
     void resizeMonstersForPlayers(size_t playerCount) override;
@@ -1706,7 +1711,10 @@ private:
     bool steerOutdoorHomingProjectile(ProjectileState &projectile, float deltaSeconds, float partyX, float partyY,
         float partyZ);
     bool monsterNeverStaggers(int16_t monsterId) const;
+    // Doomfall's density on a map filled anew: every hostile monster's pack, noting the friendly ones for
+    // growPacksMadeHostile.
     void growDoomfallPacks();
+    void growDoomfallPack(size_t index);
     void appendEncounterActor(MapActorState actor, const MonsterTable::MonsterStatsEntry &stats,
         const MonsterEntry *pMonsterEntry);
     bool spawnEncounterFromResolvedData(
@@ -2044,6 +2052,8 @@ private:
     std::vector<size_t> m_yellFleeingActorIndices;
     std::vector<size_t> m_mm9GuardActorIndices;
     std::vector<SpawnPointState> m_spawnPoints;
+    // Actors friendly when Doomfall's packs grew (growPacksMadeHostile).
+    std::vector<size_t> m_friendlyAtFill;
     std::vector<MapDeltaChest> m_chests;
     std::vector<bool> m_openedChests;
     std::vector<std::optional<ChestViewState>> m_materializedChestViews;

@@ -77,6 +77,7 @@ const char *turnBasedStageName(TurnBasedCombatStage stage)
 void synchronizeTurnBasedPendingWorldActions(
     TurnBasedCombatRuntime &turnBasedCombatRuntime,
     IGameplayWorldRuntime *pWorldRuntime,
+    size_t missileVolleys,
     size_t &syncedPendingWorldActions)
 {
     if (!turnBasedCombatRuntime.active() || pWorldRuntime == nullptr)
@@ -85,9 +86,10 @@ void synchronizeTurnBasedPendingWorldActions(
         return;
     }
 
-    // The queue waits for a dash as it does for a missile: no monster acts on a party still on its way.
-    const size_t pendingWorldActions =
-        pWorldRuntime->turnBasedPendingWorldActionCount() + (pWorldRuntime->partyDashActive() ? 1 : 0);
+    // The queue waits for a dash as it does for a missile: no monster acts on a party still on its way. It waits for
+    // the missiles a volley has still to send too.
+    const size_t pendingWorldActions = pWorldRuntime->turnBasedPendingWorldActionCount() + missileVolleys
+        + (pWorldRuntime->partyDashActive() ? 1 : 0);
 
     while (syncedPendingWorldActions < pendingWorldActions)
     {
@@ -2611,6 +2613,7 @@ void GameSession::updateGameplay(
         synchronizeTurnBasedPendingWorldActions(
             m_turnBasedCombatRuntime,
             pWorldRuntime,
+            m_playerCommands.missileVolleyCount(),
             m_turnBasedPendingWorldActions);
 
         logTurnBasedFrameTraceIfNeeded(
@@ -2697,6 +2700,12 @@ void GameSession::updateGameplay(
         else if (turnBasedWorldPaused)
         {
             pWorldRuntime->updateTurnBasedPausedActorAnimations(deltaSeconds);
+
+            // A turn's volley flies while the monsters wait.
+            if (!gameplayWorldPaused)
+            {
+                m_playerCommands.updateMissileVolleys(deltaSeconds);
+            }
         }
 
         if (!gameplayWorldPaused)
@@ -2707,6 +2716,7 @@ void GameSession::updateGameplay(
         synchronizeTurnBasedPendingWorldActions(
             m_turnBasedCombatRuntime,
             pWorldRuntime,
+            m_playerCommands.missileVolleyCount(),
             m_turnBasedPendingWorldActions);
 
         // A Time Stop ends turn-based combat: time stands still for the party to act in real time, not turn by turn

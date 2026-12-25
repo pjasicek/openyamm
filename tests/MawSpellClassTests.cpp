@@ -405,6 +405,13 @@ TEST_CASE("quick-cast heals go to the endangered, else where they heal the most,
         PartySpellSystem::healAmount(mawParty, *mawParty.member(0), gameData.spellTable, 68);
     REQUIRE(mawHeal.has_value());
     CHECK_NE(*mawHeal, 105);
+    const auto mawPreview = PartySpellSystem::healPreview(mawParty, *mawParty.member(0), gameData.spellTable, 68);
+    REQUIRE(mawPreview);
+    CHECK_EQ(mawPreview->amount, *mawHeal);
+    // A Death Knight's Blood Leech lies in Heal's slot and heals nobody when cast.
+    mawParty.member(0)->className = "DeathKnight";
+    CHECK_FALSE(PartySpellSystem::healPreview(mawParty, *mawParty.member(0), gameData.spellTable, 68));
+    mawParty.member(0)->className = "Cleric";
     CHECK_EQ(target(mawParty, 68), std::optional<size_t>(1));
 }
 
@@ -899,6 +906,38 @@ TEST_CASE("MAW Invisibility lasts longer and Resurrection only heals the living 
     CHECK(dead.conditions.test(size_t(CharacterCondition::Dead)));
     CHECK_FALSE(dead.conditions.test(size_t(CharacterCondition::Cursed)));
     CHECK_EQ(dead.health, -50);
+
+    // The spell popup's heal is what a cast gives; a known spell above the caster's mastery names none.
+    {
+        const Character casterBefore = caster;
+        const Character targetBefore = dead;
+        caster.skills["BodyMagic"] = {"BodyMagic", 10, SkillMastery::Grandmaster};
+        dead.conditions.reset();
+        dead.maxHealth = 1000000;
+
+        for (const SpellId spell : {SpellId::RemoveCurse, SpellId::Heal, SpellId::CureDisease, SpellId::PowerCure})
+        {
+            CAPTURE(spellIdValue(spell));
+            dead.health = 1;
+            const auto heal =
+                PartySpellSystem::healPreview(party, caster, gameData.spellTable, spellIdValue(spell));
+            REQUIRE(heal);
+            PartySpellCastRequest cast;
+            cast.casterMemberIndex = 1;
+            cast.spellId = spellIdValue(spell);
+            cast.targetCharacterIndex = 2;
+            cast.spendMana = false;
+            cast.applyRecovery = false;
+            REQUIRE(PartySpellSystem::castSpell(party, world, gameData.spellTable, cast).succeeded());
+            CHECK_EQ(dead.health, 1 + heal->amount);
+        }
+
+        caster.skills["BodyMagic"] = {"BodyMagic", 1, SkillMastery::Normal};
+        CHECK_FALSE(
+            PartySpellSystem::healPreview(party, caster, gameData.spellTable, spellIdValue(SpellId::PowerCure)));
+        caster = casterBefore;
+        dead = targetBefore;
+    }
 
     // Quick Resurrection spends Spirit's own cost and heals from 1 HP even after a lethal hit.
     request.spellId = spellIdValue(SpellId::Resurrection);

@@ -8,12 +8,17 @@
 #include "game/tables/NpcDialogTable.h"
 
 #include <algorithm>
+#include <array>
+#include <string_view>
 #include <utility>
 
 namespace OpenYAMM::Game
 {
 namespace
 {
+constexpr uint32_t SmithProfessionId = 1;
+constexpr uint32_t ArmorerProfessionId = 2;
+constexpr uint32_t AlchemistProfessionId = 3;
 constexpr uint32_t SailorProfessionId = 8;
 constexpr uint32_t NavigatorProfessionId = 9;
 constexpr uint32_t HorsemanProfessionId = 35;
@@ -427,21 +432,14 @@ std::string foundGoldStatusText(const FoundGold &foundGold)
 
 bool hiredNpcCanRepairItemKind(std::span<const HiredNpcFollower> followers, const std::string &equipStat)
 {
-    if (equipStat == "Armor" || equipStat == "Shield" || equipStat == "Helm" || equipStat == "Belt"
-        || equipStat == "Cloak" || equipStat == "Gauntlets" || equipStat == "Boots")
-    {
-        return hiredNpcHasProfession(followers, 2);
-    }
+    static constexpr std::array<std::string_view, 19> RepairableKinds = {"Weapon", "Weapon2", "Weapon1or2", "Missile",
+        "Armor", "Shield", "Helm", "Belt", "Cloak", "Gauntlets", "Boots", "Ring", "Amulet", "WeaponW", "Bottle",
+        "Reagent", "Sscroll", "Book", "Mscroll"};
 
-    if (equipStat == "Ring" || equipStat == "Amulet" || equipStat == "WeaponW"
-        || equipStat == "Bottle" || equipStat == "Reagent" || equipStat == "Sscroll"
-        || equipStat == "Book" || equipStat == "Mscroll")
-    {
-        return hiredNpcHasProfession(followers, 3);
-    }
-
-    return (equipStat == "Weapon" || equipStat == "Weapon2" || equipStat == "Weapon1or2"
-        || equipStat == "Missile") && hiredNpcHasProfession(followers, 1);
+    return std::find(RepairableKinds.begin(), RepairableKinds.end(), equipStat) != RepairableKinds.end()
+        && (hiredNpcHasProfession(followers, SmithProfessionId)
+            || hiredNpcHasProfession(followers, ArmorerProfessionId)
+            || hiredNpcHasProfession(followers, AlchemistProfessionId));
 }
 
 }

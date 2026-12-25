@@ -752,7 +752,8 @@ void GameplayDialogueRenderer::renderDialogueOverlay(
                             *view.specialItemEnchantTable(),
                             *pHostHouseEntry,
                             *pItem,
-                            effectiveReputationForView(view));
+                            effectiveReputationForView(view),
+                            view.worldRuntime() != nullptr ? view.worldRuntime()->eventRuntimeState() : nullptr);
 
                         if (!hoverText.empty())
                         {

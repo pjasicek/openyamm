@@ -14055,6 +14055,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             // A replica's host has run the map's load events; their results are in the state it sent.
             if (!m_gameSession.coopReplica())
             {
+                m_pOutdoorWorldRuntime->keepPacksOfHostileAsFilled();
                 pEventRuntimeState->mapEnterCause = mapEnterCause();
                 eventRuntime.executeOnLoadEvents(
                     selectedMap->localEventProgram,
@@ -14073,6 +14074,12 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
 
             m_pOutdoorWorldRuntime->applyEventRuntimeState(true);
             m_pOutdoorPartyRuntime->applyEventRuntimeState(*pEventRuntimeState, false);
+
+            // A saved map keeps its monsters; a replica takes the host's.
+            if (!restoreSavedOutdoorState && !m_gameSession.coopReplica())
+            {
+                m_pOutdoorWorldRuntime->growPacksMadeHostile();
+            }
 
             // A bounty another map's office posted here (an MM9 Jarl's) gets its target now.
             if (!m_gameSession.coopReplica())
@@ -14384,6 +14391,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             // A replica's host has run the map's load events; their results are in the state it sent.
             if (!m_gameSession.coopReplica())
             {
+                pIndoorSceneRuntime->worldRuntime().keepPacksOfHostileAsFilled();
                 pEventRuntimeState->mapEnterCause = mapEnterCause();
                 eventRuntime.executeOnLoadEvents(
                     selectedMap->localEventProgram,
@@ -14402,6 +14410,12 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
 
             pIndoorSceneRuntime->worldRuntime().applyEventRuntimeState(true);
             pIndoorSceneRuntime->party().applyEventRuntimeState(*pEventRuntimeState, false);
+
+            // A saved map keeps its monsters; a replica takes the host's.
+            if (!restoreSavedIndoorState && !m_gameSession.coopReplica())
+            {
+                pIndoorSceneRuntime->worldRuntime().growPacksMadeHostile();
+            }
 
             // A bounty another map's office posted here (an MM9 Jarl's) gets its target now.
             if (!m_gameSession.coopReplica())

@@ -2644,7 +2644,8 @@ void NewGameScreen::drawRulesPanel()
                         if (index >= 0)
                         {
                             m_rulesDraft.preferences.lootFilter = rulesetLootFilterWithPreset(
-                                RulesetLootFilterPreset(index), m_rulesDraft.preferences.lootFilter.leaveOnGround);
+                                RulesetLootFilterPreset(index), m_rulesDraft.preferences.lootFilter.leaveOnGround,
+                                m_rulesDraft.preferences.lootFilter.keepSkillBonuses);
                         }
                     },
                     true);

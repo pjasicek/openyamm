@@ -305,6 +305,7 @@ reports in play come first.
 | 206 | `SaveVersionMawDailyLimits` | each member's next Divine Intervention and the gold the ordinary Arena bouts paid (MAW 88a9d7b4 sync, 2026-11-26); older saves have neither |
 | 224 | `SaveVersionMawOneHero` | One-hero challenge and highest qualifying Dimension level. Earlier saves have neither. |
 | 242 | `SaveVersionLoneHero` | The summary says whether the game is a Lone hero, for the Load screen; an older save shows it after its next save. |
+| 243 | `SaveVersionLootFilterSkillBonus` | The loot filter's "Keep gear that raises a skill"; older saves have it off. |
 
 `RulesetTests.cpp` carries the round trips and the legacy-save tests. A new version needs a round trip test and,
 for a reader change, a test of the older layout.

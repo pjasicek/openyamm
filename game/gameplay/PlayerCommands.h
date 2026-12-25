@@ -173,7 +173,7 @@ public:
     // Arcane Missiles after the first, which leave one by one (PartyMissileVolley): fired here, in the game that runs
     // the world, for the player who cast them. A volley lives only on its map and is not saved: a save, a load or a
     // map change drops what is left of it (dropMissileVolleys). A party paid it whole at the cast; a solo channel's
-    // missiles not fired are not paid.
+    // missiles not fired are not paid. In turn-based combat the queue waits while a volley has missiles to send.
     void updateMissileVolleys(float deltaSeconds);
     void dropMissileVolleys();
     size_t missileVolleyCount() const;
