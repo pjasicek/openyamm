@@ -58,6 +58,40 @@ The regression cases of the wererat (`mm8_smuggler_human_…`) and the MM8 necro
 
 **m294 FINAL outfit INSTALLED 24 Dec afternoon** (user: nothing torn, net stockings stay) with the lighter levels: body 11,911 / 5,027 / 2,237 / 1,457, shadows 1,782 / 1,373 / 930 / 553; small cape fix at the right arm. Back: `mm7_m294_opus/work/before_reduce/`. Do not run its `final.sh`: it brings back the old paint and the heavy levels. Left: the right arm swings about 3 cm through the hanging cape in Walking and Jog; one small tooth at the top of the right stocking at .27 s of Walking. Earlier: **m294 new outfit (user 24 Dec):** textures only, closer to the sprite (bare right arm, net stockings, web of tears over black cloth); replaces the "fully covered" decision of 20 Oct within the limits in `lead_messages/mm7_m294.md`, last section. The user sees pictures before the install.
 
+**Lead C, running since 2026-12-24** (the last five of the next batch; rules: [BATCH3_NOTES.md](BATCH3_NOTES.md); tasks and reviews: `lead_messages/<model>.md`). Claimed with leads A and B; do not start these again. After them comes the rest of section B: `mm6_dwa1` and
+the following rows of the ledger.
+
+**HOLD, the user, 2026-12-24: `mm7_m222`, `mm7_m410`, `mm8_m432`, `mm8_m460` and `mm8_m456` stay out of `assets_dev` until the user says so.** No `install_model.py`, no rows in `actors.yml`, no GLB in `assets_source/worlds/*/models/`. The lead's word alone is not enough. Candidates stay in the project folders; game pictures only with the candidate mounted from there (`candidate.sh`, `ingame.py --cand`).
+
+| Project | State (lead C) |
+|---|---|
+| `mm7_m222` | FINISHED 24 Dec, install list in INSTALL.md, waits for the user (hold) |
+| `mm8_m432` | FINISHED 24 Dec, install list in INSTALL.md, waits for the user (hold) |
+| `mm8_m460` | ACCEPTED 24 Dec, `INSTALL.md` and `proposed_rows.yml` written; waits for the user's word (hold) |
+| `mm7_m410` | FINISHED 24 Dec, install list in INSTALL.md, waits for the user (hold) |
+| `mm8_m456` | ACCEPTED 24 Dec, `INSTALL.md` and `proposed_rows.yml` written; waits for the user's word (hold) |
+
+**All five of lead C are finished and accepted by the lead (24 December); the user has not judged them yet.** Viewer, installed against new, nothing needs installing: `viewer/index.html?set=leadc` (`viewer/build_leadc.py`; `SET=leadc node viewer/shots.mjs <out> all`).
+After the user's word, per character: `<project>/INSTALL.md`, one after the other, one session at a time; then the regression cases of m432, m456 and m460, one build, the validation and one game run with pictures, the job list in `astra_prompts/README.md`, `build_ledger.py`.
+
+**User verdict 25 December (lead C):** `mm8_m456` has a new attack, accepted by the lead, checksum in its `INSTALL.md` valid again; the user on 25 December: "very good" (the attack, no word to install yet). `mm8_m460` has a new face, staff arm, Strike, Cast and calm robe, accepted by the lead 25 December. All five are finished and wait for the user; none is in work. `mm8_m432` has a stronger attack and closed shoulders, accepted by the lead 25 December, checksum in its `INSTALL.md` valid again, waits for the user. `mm7_m222` has a new attack too, accepted by the lead 25 December, checksum in its `INSTALL.md` valid again, waits for the user. Fault lists: `lead_messages/<model>.md`, last section. All INSTALL.md checksums are valid. `mm8_m432` and `mm7_m410` passed the same trace. The hold on `assets_dev` stands.
+
+**Reduction round (lead C, 25 Dec):** user: "OK good enough, reduce triangles on all, mainly lod1-lod3". Looks of all five accepted. Rules and targets: [REDUCTION_BATCH3.md](REDUCTION_BATCH3.md); candidates in `<name>_opus/work/reduce/`, back in `work/before_reduce/`. **Hold lifted by the user, 25 Dec: "you can then install to assets_dev"**, that is after the reduction: the lead installs each of the five once its lighter version is approved (`INSTALL.md` of the project), one session at a time. Older lines here that say "hold" for these five are history. No commit without the user's word. **All five are installed and checked (25 Dec 13:45); the v3.30 release session commits them. The next session starts with the next open characters of `HUMANOID_LEDGER.md`.**
+
+**Lead D, all five INSTALLED 2026-12-25, not committed** (the v3.30 release session commits; file lists: `work/release_leadd/`) (session "Opus wave creature handoff"; rules: [BATCH4_NOTES.md](BATCH4_NOTES.md); tasks and reviews: `lead_messages/<model>.md`). Split agreed with leads A, B and C; do not start these again. Next free after them: `mm6_natf`, then the following rows of the ledger. The user held these five back from `assets_dev` on 24 December and allowed the install on 25 December, after the triangle reduction (see below the table).
+
+| Project | State (lead D) |
+|---|---|
+| `mm6_dwa1` | **INSTALLED 25 Dec** (body, axe, three rows; `opus_wave/install_leadd.sh`), 10,834 / 3,485 / 1,500 / 904, shadows 1,200 / 1,000 / 599 / 350, axe 940 / 276 / 128 / 64; cooked_check 3,409 ok, both regression cases pass unchanged, seen in the game by the lead. Back: `mm6_dwa1_opus/work/before_install/`. Not committed |
+| `mm7_m174` | **INSTALLED 25 Dec** (body, three rows, effect `openyamm:fx/sun_crown`; `opus_wave/install_leadd.sh`), 11,732 / 3,484 / 1,594 / 883, shadows 1,199 / 1,000 / 599 / 349; cooked_check 3,411 ok, gait gate fits, seen in the game by the lead. Back: `mm7_m174_opus/work/before_install/`. Not committed |
+| `mm6_mfp` | **INSTALLED 25 Dec** (body, knife, three rows; `opus_wave/install_leadd.sh`), 11,967 / 3,699 / 1,599 / 800, shadows 1,200 / 1,000 / 600 / 350, knife 263 / 137 / 72 / 35; validated (1,382 descriptors, 0 refused), cooked_check 3,407 ok, regression case passes unchanged, seen in the game by the lead. Back: `mm6_mfp_opus/work/before_install/`. Not committed |
+| `mm6_bar1` | **INSTALLED 25 Dec** (body, sword, three rows; `opus_wave/install_leadd.sh`), 11,888 / 3,846 / 1,529 / 830, shadows 1,200 / 999 / 599 / 350, sword 650 / 324 / 134 / 86; cooked_check 3,411 ok, regression case passes unchanged, seen in the game by the lead. Back: `mm6_bar1_opus/work/before_install/`. Not committed |
+| `mm6_natm` | **INSTALLED 25 Dec** (body, spear, buckler, three rows; `opus_wave/install_leadd.sh`), 11,990 / 3,841 / 1,609 / 898, shadows 1,199 / 999 / 600 / 350, spear 336 / 162 / 80 / 56, buckler 352 / 184 / 112 / 64; cooked_check 3,413 ok, regression case passes unchanged, seen in the game by the lead. Back: `mm6_natm_opus/work/before_install/`. Not committed |
+
+**Reduction round (lead D, 25 Dec):** user: "ok reduce tris, mainly lod1-lod3". Rules and targets: [REDUCTION_BATCH4.md](REDUCTION_BATCH4.md); candidates in `<name>_opus/work/reduce/`, back in `work/before_reduce/`. **Hold lifted for lead D's five (user, 25 Dec: "you can then install btw to assets_dev"):** each is installed by the lead once its reduction is approved. Lead C's five are not covered. No commit yet.
+
+Viewer of lead D's characters, the model before the install (left) against the installed one: `viewer/index.html?set=leadd` (`viewer/build_leadd.py` writes its data; `SET=leadd node viewer/shots.mjs <out> all` checks it).
+
 Run one case: `OPENYAMM_REGRESSION_FILTER=mm8_smuggler_human ./build/game/openyamm --headless-run-regression-suite actors`.
 
 **Open for the lead.** The regression cases that 13 project READMEs propose ("For the lead: regression case") are not in

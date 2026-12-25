@@ -1,0 +1,8 @@
+"""World, monster ids of the tiers a/b/c, scale, frozen moments, views (slot: moment, degrees turned from the camera, tier, corpse) for film.py and cmp.py. Views named g* walk and run against the sky (film.py bright=1). Views named a* film the repaired right arm (Attack, .533 to .700 s), side and front."""
+R = '/home/pjasicek/github/OpenYAMM/level_generation/creatures/'
+V = dict(sf=('F_Stand', 0, 0, 0), ss=('F_Stand', 90, 0, 0), sb=('F_Stand', 180, 0, 0), wk=('F_Walk', 90, 0, 0), rs=('F_Run', -90, 0, 0), rf=('F_Run', 0, 0, 0), up=('F_Lift', 0, 0, 0), ht=('F_Hit', 0, 0, 0), hs=('F_Hit', 90, 0, 0), dh=('F_Death', 90, 0, 0), dd=('F_Dead', 90, 0, 1), bf=('F_Stand', -35, 1, 0), bb=('F_Stand', 180, 1, 0), cf=('F_Stand', -35, 2, 0), cb=('F_Stand', 180, 2, 0))
+A = {f'a{k}{x}': (f'F_A{k}', t, 0, 0) for k in range(16, 22) for x, t in (('s', 90), ('f', 0))}
+M = dict(F_Stand=('Standing', .5), F_Walk=('Walk2', .2), F_Run=('Run2', .133), F_Lift=('Attack', .4), F_Hit=('Attack', .633), F_Death=('Death', .5), F_Dead=('Dead', .5)); M |= {f'F_A{k}': ('Attack', k / 30) for k in range(16, 22)}
+G = {f'g{c}{i}{x}': (f'F_{c}{i}', t, 0, 0) for c in 'WR' for i in range(3) for x, t in (('f', 25), ('b', 155))}; M |= {f'F_{c}{i}': (n, e * i / 3 + .05) for c, n, e in (('W', 'Walk2', .767), ('R', 'Run2', .533)) for i in range(3)}
+CH = {'mm6_dwa1': dict(world='mm6', actor=255, ids=(520, 521, 522), scale=102.8, dir=R + 'mm6_dwa1_opus', views=V | A, sets=dict(main=V, arm=A, gait=G), moments=M)}
+SPOT = {'mm6': ('oute3.odm', 9000., 2700., 160.)}      # flat, x east along the line, camera south of it looking north

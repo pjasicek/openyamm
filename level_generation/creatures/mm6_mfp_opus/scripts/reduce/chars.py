@@ -1,0 +1,5 @@
+"""The cutpurse for film.py and cmp.py (copies from mm7_m218_opus/scripts/reduce, runs from work/private_game). views: (moment, degrees turned from the camera, tier, corpse)."""
+R = '/home/pjasicek/github/OpenYAMM/level_generation/creatures/'
+V = dict(sf=('F_Stand', 0, 0, 0), ss=('F_Stand', 90, 0, 0), sb=('F_Stand', 180, 0, 0), sq=('F_Stand', 330, 0, 0), wk=('F_Walk', 0, 0, 0), ws=('F_Walk', 90, 0, 0), jg=('F_Jog', 330, 0, 0), sp=('F_Sprint', 90, 0, 0), at=('F_Attack', 0, 0, 0), ab=('F_Attack', 90, 0, 0), ar=('F_Attack', 180, 0, 0), dh=('F_Death', 0, 0, 0), dd=('F_Dead', 90, 0, 1), bf=('F_Stand', 330, 1, 0), cf=('F_Stand', 330, 2, 0))
+CH = {'mm6_mfp': dict(world='mm6', actor=255, ids=(601, 602, 603), scale=107.495710585, dir=R + 'mm6_mfp_opus', views=V, moments=dict(F_Stand=('Standing', .5), F_Walk=('Walk2', .533), F_Jog=('Jog', .1), F_Sprint=('Sprint', .1), F_Attack=('Attack', .467), F_Death=('Death', .6), F_Dead=('Dead', .5)))}
+SPOT = {'mm6': ('oute3.odm', 9000., 2700., 160.)}      # flat, x east along the line, camera south of it looking north

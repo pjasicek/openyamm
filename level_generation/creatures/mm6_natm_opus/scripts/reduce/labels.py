@@ -1,0 +1,3 @@
+"""labels.py: the part of every triangle of LOD0 as it stands in the file (body, its turned copies "+back", head) -> work/reduce/lab0.npy, for gaps.py and seen.py"""
+from pathlib import Path; import numpy as np
+P = Path(__file__).resolve().parents[2]; g = np.load(P / 'work/frozen/rig_cover.npz'); b, h = (np.load(P / f'work/frozen/geo_{q}.npz') for q in ('Body', 'Head')); row = np.full(len(g['f']), -1); row[b['fid']] = np.arange(len(b['f'])); L = b['lab'].astype('U24'); o = np.r_[L, np.char.add(L[row[g['cover']]], '+back'), h['lab'].astype('U24')]; np.save(P / 'work/reduce/lab0.npy', o); print(len(o))

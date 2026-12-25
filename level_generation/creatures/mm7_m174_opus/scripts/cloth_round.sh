@@ -1,0 +1,7 @@
+# cloth_round.sh: new cloth motion on the frozen mesh, UVs, weights and LODs: solve (work/r4), fit to the old joints, clear contacts, write the tracks into the GLB, all tests, film strips. 5 min. The body clips must be unchanged.
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m174_opus; export TMPDIR=$P/work/tmp PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1; PY="$P/../claude_shared/gltf_venv/bin/python -W ignore -B"; mkdir -p $P/work/r4; export CLOTH=r4
+OPENBLAS_NUM_THREADS=2 $PY $P/scripts/sim.py > $P/work/logs/u1_sim.log 2>&1; $PY $P/scripts/refit.py > $P/work/logs/u1_refit.log; $PY $P/scripts/fixup.py 26 > $P/work/logs/u1_fixup.log
+B=$P/work/reduce/mm7_m174.glb      # the light model without the second clip names
+$PY $P/scripts/put_clips.py $B $P/work/tmp/new.glb && $PY $P/work/samecheck.py $B $P/work/tmp/new.glb && mv $P/work/tmp/new.glb $B && bash $P/scripts/reduce/finish.sh $B $P/export/mm7_m174.glb && $PY $P/scripts/refresh_frozen.py
+echo "== arm line"; $PY $P/scripts/arm_axis.py; echo "== gate"; $PY $P/scripts/gate.py | grep -v "^=="; $PY $P/scripts/cloth_trace.py > $P/work/user1/trace_after.txt; cut -c1-215 $P/work/user1/trace_after.txt; $PY $P/scripts/flips.py; $PY $P/scripts/mantle_gate.py final | grep "over$" | cut -c1-240; $PY $P/scripts/look_limits.py 30:8; $PY $P/scripts/look_gate.py | tail -4;  $PY $P/scripts/knee_gate.py | tail -1
+bash $P/scripts/final_gates.sh 2>&1 | grep "FAIL\|PASS\|max error" ; grep -h "^SEE Cl" $P/work/logs/fin_see_LOD*.log; $PY $P/scripts/strips.py $P/review/user1 | wc -l

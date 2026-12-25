@@ -1,0 +1,27 @@
+"""Step 2b: samples donor clips at 30 fps as world matrices in Blender axes -> work/donor_<RIG>.npz. donor.py <source/RIG> ...
+Keys are resampled with monotone cubic curves (clips_mm9.pchip). Run with claude_shared/gltf_venv."""
+import sys
+from pathlib import Path
+import numpy as np
+from pygltflib import GLTF2
+HERE = Path(__file__).resolve(); P = HERE.parents[1]; R = HERE.parents[4]; ARGS = sys.argv[1:]
+import keysamp as cm
+C = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.]])
+def rot(q):
+    x, y, z, w = np.moveaxis(np.asarray(q, float), -1, 0)
+    return np.stack([np.stack([1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], -1), np.stack([2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], -1), np.stack([2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)], -1)], -2)
+for rig in ARGS:
+    g = GLTF2().load(str(R / f'anim_library/rigs/{rig}.glb')); N = g.nodes; par = {c: i for i, n in enumerate(N) for c in n.children or []}; js = list(g.skins[0].joints); names = [N[j].name for j in js]
+    ib = cm.read(g, g.skins[0].inverseBindMatrices).reshape(-1, 4, 4).transpose(0, 2, 1); bind = np.linalg.inv(ib); out = {'names': np.array(names), 'bind_R': np.einsum('ij,njk->nik', C, bind[:, :3, :3]), 'bind_p': bind[:, :3, 3] @ C.T, 'parent': np.array([js.index(par[j]) if par.get(j) in js else -1 for j in js])}
+    for a in g.animations:
+        ch = {(c.target.node, c.target.path): (cm.read(g, a.samplers[c.sampler].input)[:, 0], cm.read(g, a.samplers[c.sampler].output)) for c in a.channels}
+        dur = max(t[-1] for t, _ in ch.values()); n = max(2, round(dur * 30) + 1); tq = np.linspace(0, dur, n); Rw, pw = {}, {}
+        for j in js:
+            nd = N[j]; t = np.repeat(np.array(nd.translation or [0, 0, 0.])[None], n, 0); q = np.repeat(np.array(nd.rotation or [0, 0, 0, 1.])[None], n, 0)
+            if (j, 'translation') in ch: k, v = ch[(j, 'translation')]; t = cm.pchip(k, v, tq)
+            if (j, 'rotation') in ch: k, v = ch[(j, 'rotation')]; q = cm.qnorm(cm.pchip(k, cm.quat_continuous(v), tq))
+            r = rot(q); p = par.get(j)
+            if p in Rw: Rw[j] = Rw[p] @ r; pw[j] = pw[p] + np.einsum('nij,nj->ni', Rw[p], t)
+            else: Rw[j] = r; pw[j] = t
+        out[f'{a.name}|R'] = np.stack([C @ Rw[j] for j in js], 1); out[f'{a.name}|p'] = np.stack([pw[j] @ C.T for j in js], 1); out[f'{a.name}|t'] = tq
+    np.savez_compressed(P / f'work/donor_{rig.split("/")[1]}.npz', **out); print(rig, [f'{a.name} {len(out[a.name + "|t"])}' for a in g.animations][:40], len(js), 'joints')

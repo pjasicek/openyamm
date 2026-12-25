@@ -1,0 +1,7 @@
+"""steps.py [clips file] [clip] [from] [to]: degrees every arm bone turns from the frame before, in the world and against its parent; hand and knife path"""
+import sys; A = sys.argv[1:]; sys.argv[1:] = []
+from anim import *
+d = np.load(A[0] if A else P / 'work/clips.npz'); c = A[1] if len(A) > 1 else 'Attack'; a, b = (int(x) for x in (A[2:4] or (20, 38))); R, p = d[c + '|R'], d[c + '|p']; X = p if p.ndim == 3 else r.fk(R, p); par = r.par; ang = lambda M: np.degrees(np.arccos(np.clip((np.trace(M, axis1=-2, axis2=-1) - 1) / 2, -1, 1)))
+W = ang(np.einsum('fjab,fjac->fjbc', R[:-1], R[1:])); L = np.stack([R[:, j] if par[j] < 0 else np.einsum('fab,fac->fbc', R[:, par[j]], R[:, j]) for j in range(len(par))], 1); Lo = ang(np.einsum('fjab,fjac->fjbc', L[:-1], L[1:])); N = [n for n in r.NM if n.startswith('B_R_') and any(k in n for k in ('Clav', 'UpperArm', 'Forearm', 'Hand'))] + ['B_L_UpperArm', 'B_Spine1']; print('frame', ' '.join(n[2:].rjust(16) for n in N), '| hand cm | hand step cm')
+for f in range(max(a, 1), min(b, len(R) - 1) + 1): print(f'{f:4d} ', ' '.join(f'{W[f-1, ix[n]]:7.0f}/{Lo[f-1, ix[n]]:4.0f}   ' for n in N), '|', (X[f, ix['B_R_Hand']] * 100).round(0).astype(int).tolist(), round(float(np.linalg.norm(X[f, ix['B_R_Hand']] - X[f-1, ix['B_R_Hand']]) * 100), 1))
+fr = slice(max(a, 1) - 1, b); print('largest world / local step in the range:', {n[2:]: (round(float(W[fr, ix[n]].max())), round(float(Lo[fr, ix[n]].max()))) for n in r.NM if n in N or 'R_Finger' in n})

@@ -1,0 +1,1 @@
+source $(dirname $0)/env.sh; B cloth.py | cut -c1-400; B parts.py | cut -c1-400; B high.py cloth parts; V=$P/work/high.blend; S $V $P/review/c_cloth.png views=front,left,back,tq zoom=body res=800; S $V $P/review/c_torso.png views=front,tq,btq,low zoom=torso res=800; S $V $P/review/c_boot.png views=front,left,right,tq,back,-25/30 at=.146,-.03,.17 size=.40 res=600; exit 0

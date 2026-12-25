@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# s_low.sh: game mesh with its pictures
+P=$(dirname "$(dirname "$(realpath "$0")")"); bash $P/scripts/run.sh "low.py" "S:game:low:at=0,0,.9 size=1.86 views=front,tqr,left,btq,back res=700" "S:game:low_head:at=0,-.05,1.60 size=.40 views=front,tq,left,back res=700" "S:game:low_wire:at=0,0,1.36 size=.86 views=front,left,back res=900 wire=1" "S:game:low_hands:at=-.50,-.44,1.21 size=.24 views=front,tqr,left,back res=600" "S:game:low_handL:at=.47,-.2,.9 size=.26 views=front,tqr,left,back res=600" "S:game:low_feet:at=0,-.05,.12 size=.55 views=front,tq,left res=600 objs=Foot.L,Foot.R"

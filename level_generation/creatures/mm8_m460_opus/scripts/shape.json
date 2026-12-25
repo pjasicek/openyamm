@@ -1,0 +1,7 @@
+{"macro": {"gender": 1.0, "age": 0.5, "muscle": 0.68, "weight": 0.42, "proportions": 0.80, "height": 0.52, "cupsize": 0.5, "firmness": 0.5, "race": {"asian": 0, "caucasian": 1, "african": 0}},
+ "pose": {"leg": 3.0},
+ "targets": {"head-rectangular": 0.35, "head-square": 0.15, "head-fat-decr": 0.3, "head-scale-vert-incr": 0.12, "eyebrows-trans-forward": 0.35, "eyebrows-trans-down": 0.42, "eyebrows-angle-down": 0.25,
+  "nose-point-up": 0.18, "nose-hump-incr": 0.18, "nose-greek-incr": 0.35, "nose-scale-vert-incr": 0.12, "nose-scale-horiz-decr": 0.22, "nose-point-width-decr": 0.2, "nose-scale-depth-incr": 0.12,
+  "lr-cheek-bones-incr": 0.55, "lr-cheek-volume-decr": 0.25, "lr-cheek-inner-decr": 0.1, "chin-prominent-incr": 0.40, "chin-bones-incr": 0.45, "chin-height-incr": 0.18, "chin-width-incr": 0.25, "chin-cleft-incr": 0.3,
+  "mouth-scale-horiz-incr": 0.18, "mouth-angles-down": 0.10, "mouth-lowerlip-volume-incr": 0.15, "neck-scale-horiz-incr": 0.05,
+  "measure-waist-circ-decr": 0.25, "torso-vshape-incr": 0.25, "lr-hand-fingers-length-incr": 0.2}}

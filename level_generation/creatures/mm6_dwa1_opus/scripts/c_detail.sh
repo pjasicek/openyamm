@@ -1,0 +1,2 @@
+source $(dirname $0)/env.sh; V=$P/work/high.blend      # c_detail.sh: the detailed mesh, whole figure and close, for the review
+S $V $P/review/c_full.png views=front,back at=0,0,.70 size=1.50 res=1500; S $V $P/review/c_torso.png views=front,tq,back at=0,0,.78 size=.80 res=1100; S $V $P/review/c_head.png views=front,tq,left,back at=0,-.02,1.12 size=.62 res=900; S $V $P/review/c_hem.png views=front,60/5,150/5 at=0,0,.50 size=.52 res=1000; exit 0

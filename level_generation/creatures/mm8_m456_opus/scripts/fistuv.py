@@ -1,0 +1,11 @@
+"""fistuv.py: UVs for the two triangles that close the free fist (material `web`). Their own island is a sliver of about 60 texels and cannot hold mail rings, so export.py lays them flat, at the hand's own texel density, on a shaded piece
+of the hand's painted mail. All other UVs stay frozen; the piece is shared by two faces, nothing is painted for it."""
+import numpy as np; from scipy import ndimage; from PIL import Image, ImageDraw
+def place(q, names, img, size=2048):
+    """q: geo_Body (v, f, uv with v upwards, part, mat). Returns {triangle: 3 x 2 UV, v downwards} in glTF's convention."""
+    web = np.where(q['mat'].astype(str) == 'web')[0]; fam = np.array([str(n).split('.')[0] for n in names])[q['part']]; hand = np.where((fam == 'Hand') & (q['mat'].astype(str) == 'mail'))[0]; uv = (q['uv'].astype(float) * [1, -1] + [0, 1]) * size
+    v = q['v'].astype(float)[q['f']]; A3 = lambda t: np.linalg.norm(np.cross(v[t, 1] - v[t, 0], v[t, 2] - v[t, 0]), axis=1); A2 = lambda t: np.abs(np.linalg.det(np.stack([uv[t, 1] - uv[t, 0], uv[t, 2] - uv[t, 0]], 1))); D = np.sqrt(A2(hand).sum() / A3(hand).sum())
+    X = v[web].reshape(-1, 3); c = X.mean(0); e = np.linalg.svd(X - c)[2]; e[1] = np.cross(np.cross(e[0], e[1]), e[0]); p = (X - c) @ e[:2].T * D; r = int(np.ceil(np.linalg.norm(p, axis=1).max())) + 2
+    m = Image.new('1', (size, size)); d = ImageDraw.Draw(m); [d.polygon([tuple(x) for x in uv[t]], fill=1) for t in hand]; lum = np.asarray(Image.open(img).convert('L').resize((size, size)), 'f4'); yy, xx = np.mgrid[-r:r + 1, -r:r + 1]; disc = np.hypot(xx, yy) <= r
+    ok = ndimage.distance_transform_edt(np.array(m)) > r + 1; assert ok.any(), f'no piece of mail {r} texels in radius'; mean = ndimage.uniform_filter(lum, 2 * r + 1); dev = np.sqrt(np.maximum(ndimage.uniform_filter(lum ** 2, 2 * r + 1) - mean ** 2, 0)); s = np.where(ok, dev / np.maximum(mean, 1) - .004 * mean, -9); y, x = np.unravel_index(s.argmax(), s.shape)
+    print('fist fill on hand mail at', (int(x), int(y)), 'radius', r, 'texels; density', round(D / 1000, 2), 'per mm; mean', round(float(mean[y, x])), 'deviation', round(float(dev[y, x])), 'of', int(ok.sum()), 'places'); return dict(zip(web.tolist(), ((p + [x + .5, y + .5]) / size).reshape(-1, 3, 2)))

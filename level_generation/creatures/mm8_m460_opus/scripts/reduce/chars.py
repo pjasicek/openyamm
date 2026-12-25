@@ -1,0 +1,5 @@
+"""World, monster ids of the tiers a/b/c, scale, frozen moments, views (slot: moment, degrees turned from the camera, tier, corpse) for film.py and cmp.py."""
+R = '/home/pjasicek/github/OpenYAMM/level_generation/creatures/'
+V = dict(sf=('F_Stand', 0, 0, 0), ss=('F_Stand', 90, 0, 0), sb=('F_Stand', 180, 0, 0), wk=('F_Walk', 90, 0, 0), rs=('F_Run', -90, 0, 0), rf=('F_Run', 0, 0, 0), rb=('F_Run', 150, 0, 0), st=('F_Strike', 0, 0, 0), sr=('F_Strike', -100, 0, 0), cf=('F_Cast', 0, 0, 0), cs=('F_Cast', -90, 0, 0), dh=('F_Death', 90, 0, 0), dd=('F_Dead', 90, 0, 1), bf=('F_Stand', 0, 1, 0), bb=('F_Stand', 180, 1, 0), gf=('F_Stand', 0, 2, 0), gb=('F_Stand', 180, 2, 0))
+CH = {'mm8_m460': dict(world='mm8', actor=142, ids=(46, 47, 48), scale=103.8, dir=R + 'mm8_m460_opus', views=V, moments=dict(F_Stand=('Standing', .5), F_Walk=('Walking', .2), F_Run=('Jog', .133), F_Strike=('Strike', .57), F_Cast=('Cast', 1.1), F_Death=('Death', .4), F_Dead=('Dead', .5)))}
+SPOT = {'mm8': ('out08.odm', -18200., 13400., 2400.)}      # flat, x east along the line, camera south of it looking north

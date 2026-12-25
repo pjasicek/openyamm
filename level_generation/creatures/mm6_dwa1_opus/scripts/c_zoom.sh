@@ -1,0 +1,1 @@
+source $(dirname $0)/env.sh; V=$P/work/low.blend; S $V $P/review/z_beard.png views=60/-5,100/0,-100/0,0/-30 at=0,-.13,1.03 size=.32 res=900; S $V $P/review/z_boot.png views=front,left,tq,0/-40 at=.146,-.03,.13 size=.36 res=700; S $V $P/review/z_hand.png views=front,left,right,low at=.50,-.03,.56 size=.24 res=700; exit 0

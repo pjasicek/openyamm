@@ -1,0 +1,2 @@
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m222_opus; W=$P/work/reduce; export SKYVIEWS=1
+for q in "kold $P/work/before_reduce/mm7_m222.glb $P/work/before_reduce/mm7_m222_sword_opus.glb" "knew $W/mm7_m222.glb $W/mm7_m222_sword_opus.glb" "kone $W/cand/one/mm7_m222.glb $W/mm7_m222_sword_opus.glb"; do set -- $q; python3 -B $P/scripts/reduce/shoot.py mm7_m222 $1 $2 weapon=$3 shots=1:550,3:88; done; echo KSHOTS done

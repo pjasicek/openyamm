@@ -1,0 +1,6 @@
+{
+ "macro": "work/neutral.npz comes from MPFB (CC0): gender 1, age .5, muscle .78, weight .45, proportions .7, height .52, caucasian/african .5",
+ "pose": {"upper": 36, "lower": 29, "leg": 6},
+ "crown": 1.715, "sole": 0.012,
+ "targets": {"neck-scale-horiz-incr": 0.5, "neck-scale-depth-incr": 0.3, "torso-vshape-incr": 0.6, "torso-muscle-pectoral-incr": 0.5, "torso-muscle-dorsi-incr": 0.5, "measure-shoulder-dist-incr": 0.25, "lr-upperarm-shoulder-muscle-incr": 0.6, "lr-upperarm-muscle-incr": 0.9, "lr-lowerarm-muscle-incr": 0.9, "lr-upperleg-muscle-incr": 0.9, "lr-lowerleg-muscle-incr": 0.6, "buttocks-volume-incr": 0.2}
+}

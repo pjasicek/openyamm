@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# s_skin.sh: skin with its pictures
+P=$(dirname "$(dirname "$(realpath "$0")")"); bash $P/scripts/run.sh "skin.py" "S:skin:skin:views=front,tqr,left,back res=700 gloss=1" "S:skin:skin_head:at=0,-.05,1.64 size=.30 views=front,tq,left res=800 gloss=1" "S:skin:skin_torso:at=0,-.05,1.28 size=.62 views=front,tq,back res=800 gloss=1" "S:skin:skin_hands:at=-.50,-.44,1.21 size=.24 views=front,tqr,left,back res=600 gloss=1" "S:skin:skin_handL:at=.47,-.2,.9 size=.26 views=front,tqr,left,back res=600 gloss=1" "S:skin:skin_feet:at=0,-.05,.12 size=.55 views=front,tq,left res=600 gloss=1"

@@ -1,0 +1,34 @@
+"""The sword with its texture, base colour for each tier (variants bar1_a, bar1_b, bar1_c; the game picks the one named like the skin of the bearer), normal and ORM shared -> work/maps/bar1_sword_*.png (1K), export/mm6_bar1_sword_opus.glb (scale of the figure, own axes, node mm6_bar1_sword). Blade pale polished steel, leaves gold, stone dark red, grip red-brown leather."""
+import json, struct, os
+os.environ.setdefault('UVDIR', 'frozen')
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+import sys
+from uvsets import P, D
+import raster
+from compose import noise3, metal, ss, rgb, T
+from gutter_fill import coverage, pad
+S = 1024; q = np.load(D / 'geo_Sword.npz'); K = 1.693 / float(np.load(D / 'rig.npz')['v'][:, 2].max()); N = [str(x) for x in q['names']]; R = raster.load('Sword', S); own = R['part'] >= 0; near = tuple(ndimage.distance_transform_edt(~own, return_distances=False, return_indices=True)); part, pos, nor = R['part'][near], R['pos'][near].astype(float), R['nor'][near]; nb = np.asarray(Image.open(D / 'Sword_normal.png').convert('RGB'), 'f4') / 127.5 - 1; ao = np.asarray(Image.open(D / 'Sword_ao.png').convert('L'), 'f4') / 255; col = np.zeros((S, S, 3)); orm = np.zeros((S, S, 3)); sl = np.hypot(nb[..., 0], nb[..., 1]); h = np.zeros((S, S))
+m = part == N.index('Blade'); p = pos[m]; w_ = np.abs(q['v'][q['f'][q['part'] == N.index('Blade')]][..., 0]).max(); x = p[:, 0] / w_; z = p[:, 2]; long_ = noise3(p, (1.2, 1.2, 90), 1); long2 = noise3(p, (3.5, 3.5, 260), 2); spot = noise3(p, 9, 3); side = np.where(x * np.sign(nor[m][:, 1] + 1e-9) > 0, 1., -1.)
+l = .66 + .10 * side + .07 * long_ + .10 * long2 + .05 * np.sin(z * 9 + side) + .16 * ss(.80, .96, np.abs(x)) + .14 * np.exp(-(x / .06) ** 2) - .10 * np.exp(-((np.abs(x) - .14) / .07) ** 2) + .03 * spot - .25 * (1 - ao[m]); t = [0, .35, .6, .8, 1]; c = np.array([[28, 40, 56], [84, 108, 130], [142, 168, 188], [194, 214, 226], [240, 248, 250]]) / 255; col[m] = np.stack([np.interp(l, t, c[:, j]) for j in range(3)], -1); orm[m] = np.c_[np.full(m.sum(), .95), np.clip(.27 - .08 * long_, .1, 1), 0 * l]; h[m] = .05 * long_
+BL = dict(a=[[52, 32, 22], [122, 92, 74], [168, 145, 134], [194, 174, 166], [214, 200, 196]], c=[[112, 74, 34], [188, 146, 108], [232, 204, 184], [251, 228, 213], [255, 244, 238]]); COL = {}      # rosy grey and warm white, measured pixel by pixel on the raw sprites (work/tmp/blade.py) at the same places as the blue one
+for k_, c_ in BL.items(): COL[k_] = np.zeros((S, S, 3)); COL[k_][m] = np.stack([np.interp(l, t, np.array(c_)[:, j] / 255) for j in range(3)], -1)
+SV = dict(a=[88, 47, 63], b=T['stone'], c=[48, 68, 160])
+m = part == N.index('Guard'); p = pos[m]; n1, n2 = noise3(p, 9, 5), noise3(p, 1.8, 6); r_ = np.linalg.norm(p[:, :2] * [1, 1], axis=1); l = .60 + .16 * (nor[m][:, 2]) * .5 + .08 * n1 + .06 * n2 - .42 * (1 - ao[m]) - .26 * ss(.22, .8, sl[m]) + .10 * ss(.02, .09, r_); col[m] = metal(np.clip(l, 0, 1)); orm[m] = [.45, .32, 0]; h[m] = .06 * n2
+m = part == N.index('GuardStone'); p = pos[m]; col[m] = rgb(T['stone'])[None] * np.clip(.8 + .2 * noise3(p, 5, 9) + .9 * nb[m][:, 1] - .3 * (1 - ao[m]), .25, 2.2)[:, None]; orm[m] = [.75, .2, 0]
+for k_ in COL: COL[k_][m] = rgb(SV[k_])[None] * (col[m] / rgb(T['stone'])[None])[:, :1]
+m = part == N.index('Grip'); p = pos[m]; n1, n2 = noise3(p, 12, 11), noise3(p, 1.5, 12); col[m] = rgb([88, 44, 36])[None] * np.clip(1 + .2 * n1 + .16 * n2 - .5 * (1 - ao[m]) - .35 * ss(.2, .7, sl[m]), .25, 1.6)[:, None]; orm[m] = [.2, .7, 0]; h[m] = .1 * n2
+for k_ in COL: j_ = ~np.isin(part, (N.index('Blade'), N.index('GuardStone'))); COL[k_][j_] = col[j_]
+bad = np.linalg.norm(nb, axis=2) < .5; nb[bad] = [0, 0, 1]; nb[..., :2] += np.stack([-ndimage.sobel(h, 1), ndimage.sobel(h, 0)], -1) / 8; nb /= np.maximum(np.linalg.norm(nb, axis=2, keepdims=True), 1e-6)
+O = P / 'work/maps'; O.mkdir(exist_ok=True); cov = coverage(q['uv'].reshape(-1, 3, 2) * [1, -1] + [0, 1], S, S); (P / 'export').mkdir(exist_ok=True)
+for A, k, s in ((col, 'basecolor_b', S), (COL['a'], 'basecolor_a', S), (COL['c'], 'basecolor_c', S), (nb * .5 + .5, 'normal', S), (orm, 'orm', 512)): Image.fromarray(pad((np.clip(A[near], 0, 1) * 255 + .5).astype('u1'), cov)).resize((s, s), Image.LANCZOS).save(O / f'bar1_sword_{k}.png')
+doc = dict(asset=dict(version='2.0', generator='OpenYAMM mm6_bar1_opus'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name='mm6_bar1_sword', mesh=0)], meshes=[dict(name='mm6_bar1_sword_LOD0', primitives=[])], accessors=[], bufferViews=[], images=[], textures=[], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)]); blob = bytearray()
+def view(b): blob.extend(b'\0' * (-len(blob) % 4)); doc['bufferViews'].append(dict(buffer=0, byteOffset=len(blob), byteLength=len(b))); blob.extend(b); return len(doc['bufferViews']) - 1
+def acc(A, typ, comp='f4', mm=False):
+    A = np.ascontiguousarray(A, comp); d = dict(bufferView=view(A.tobytes()), componentType={'f4': 5126, 'u2': 5123}[comp], count=len(A), type=typ); mm and d.update(min=A.min(0).tolist(), max=A.max(0).tolist()); doc['accessors'].append(d); return len(doc['accessors']) - 1
+def tex(k): doc['images'].append(dict(name=f'bar1_sword_{k}', mimeType='image/png', bufferView=view((O / f'bar1_sword_{k}.png').read_bytes()))); doc['textures'].append(dict(source=len(doc['images']) - 1, sampler=0)); return dict(index=len(doc['textures']) - 1)
+V, Nn, U = q['v'][q['f']].reshape(-1, 3) * K, q['n'].reshape(-1, 3), q['uv'].reshape(-1, 2) * [1, -1] + [0, 1]; key, inv = np.unique(np.c_[V, Nn, U].round(6), axis=0, return_inverse=True); V, Nn, U = key[:, :3], key[:, 3:6] / np.linalg.norm(key[:, 3:6], axis=1)[:, None], key[:, 6:]
+to, tn = tex('orm'), tex('normal'); doc['materials'] = [dict(name='BarbarianSword_' + k_.upper(), pbrMetallicRoughness=dict(metallicFactor=0, roughnessFactor=1, baseColorTexture=tex('basecolor_' + k_), metallicRoughnessTexture=to), normalTexture=tn, extras=dict(openyamm_specular_mask=True, openyamm_specular=1.0)) for k_ in 'abc']; doc['extensionsUsed'] = ['KHR_materials_variants']; doc['extensions'] = dict(KHR_materials_variants=dict(variants=[dict(name='bar1_' + k_) for k_ in 'abc']))
+doc['meshes'][0]['primitives'].append(dict(attributes=dict(POSITION=acc(V, 'VEC3', mm=True), NORMAL=acc(Nn, 'VEC3'), TEXCOORD_0=acc(U, 'VEC2')), indices=acc(inv.ravel(), 'SCALAR', 'u2'), material=0, extensions=dict(KHR_materials_variants=dict(mappings=[dict(material=i, variants=[i]) for i in range(3)])))); blob.extend(b'\0' * (-len(blob) % 4)); doc['buffers'] = [dict(byteLength=len(blob))]; js = json.dumps(doc, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
+out = P / 'export/mm6_bar1_sword_opus.glb'; out.write_bytes(struct.pack('<III', 0x46546C67, 2, 28 + len(js) + len(blob)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(blob), 0x004E4942) + blob); print('WROTE', out, len(inv) // 3, 'triangles', out.stat().st_size)

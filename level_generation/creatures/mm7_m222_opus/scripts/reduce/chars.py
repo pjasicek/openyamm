@@ -1,0 +1,11 @@
+"""The soldier woman for shoot.py, cmp.py, geomgate.py. Filmed on an empty flat place of MM8 (monster ids are the same in all worlds); views (slot: moment, degrees turned from the camera, tier, corpse)."""
+R = '/home/pjasicek/github/OpenYAMM/level_generation/creatures/'
+V = dict(sf=('F_Stand', 0, 0, 0), ss=('F_Stand', 90, 0, 0), sb=('F_Stand', 180, 0, 0), wk=('F_Walk', 90, 0, 0), rn=('F_Run', 90, 0, 0), rb=('F_Run', 150, 0, 0), au=('F_Up', 0, 0, 0), ah=('F_Hit', 0, 0, 0), as_=('F_Hit', 90, 0, 0), bo=('F_Bow', 0, 0, 0), bs=('F_Bow', -90, 0, 0), dh=('F_Death', 90, 0, 0), dd=('F_Dead', 90, 0, 1), bf=('F_Stand', 0, 1, 0), bb=('F_Stand', 180, 1, 0), cf=('F_Stand', 0, 2, 0), cb=('F_Stand', 180, 2, 0))
+V = {k.strip('_'): v for k, v in V.items()}
+CH = {'mm7_m222': dict(world='mm7', actor=142, ids=(253, 254, 255), scale=96.0, dir=R + 'mm7_m222_opus', weapons=('mm7_m222_sword_opus',), views=V, moments=dict(F_Stand=('Standing', .5), F_Walk=('Walking', .2), F_Run=('Running', .3), F_Up=('Attack', .467), F_Hit=('Attack', .767), F_Bow=('Attack', .967), F_Death=('Death', .6), F_Dead=('Dead', .5)))}
+SPOT = {'mm7': ('out08.odm', -18200., 13400., 2400.)}      # flat, x east along the line, camera south of it looking north
+import os
+if os.environ.get('WORSTVIEWS'):      # the frames and sides with the largest connected holes (clusters.py)
+    CH['mm7_m222'].update(moments=dict(F_a=('Sprint', .45), F_b=('Death', 1.6), F_c=('Death', .53), F_d=('Death', .83), F_e=('Death', .4)), views=dict(sa=('F_a', 45, 0, 0), sc=('F_a', -45, 0, 0), ba=('F_b', 0, 0, 1), bb=('F_b', 45, 0, 1), bc=('F_b', -45, 0, 1), bd=('F_b', 90, 0, 1), be=('F_b', -90, 0, 1), ca=('F_c', 90, 0, 0), cb=('F_c', -90, 0, 0), da=('F_d', 45, 0, 0), db=('F_d', -45, 0, 0), ea=('F_e', 90, 0, 0), eb=('F_e', -90, 0, 0)))
+if os.environ.get('SKYVIEWS'):        # the frames and sides with the largest see-through spots (sky.py), against the sky
+    CH['mm7_m222'].update(moments=dict(F_a=('Walking', .03), F_b=('Fidget', 2.27), F_c=('Fidget', .4), F_d=('Sprint', .45)), views=dict(wa=('F_a', 45, 0, 0), wb=('F_a', -45, 0, 0), fa=('F_b', 45, 0, 0), fb=('F_b', -45, 0, 0), ga=('F_c', 45, 0, 0), gb=('F_c', -45, 0, 0), sa=('F_d', 45, 0, 0), sc=('F_d', -45, 0, 0)))

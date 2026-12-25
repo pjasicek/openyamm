@@ -1122,26 +1122,27 @@ actors:
   yaw_offset: -1.570796327
   skin: m222_a
   animation:
-    run: Jog
-    stride_length: 1.8373
-    run_stride_length: 3.3105
+    run: Running
+    stride_length: 1.619
+    run_stride_length: 2.999
     sprint: Sprint
-    sprint_stride_length: 4.3626
+    sprint_stride_length: 3.700
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+      min_pitch_degrees: -10
     events:
       attack_melee:
-        impact: 1.063
+        impact: 0.77
       attack_ranged:
-        impact: 1.063
+        impact: 0.77
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1149,7 +1150,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m222_sword.glb
+  - model: worlds/mm7/models/mm7_m222_sword_opus.glb
     node: Sword
 - descriptor: Fighter Chain B
   model: worlds/mm7/models/mm7_m222.glb
@@ -1158,26 +1159,27 @@ actors:
   yaw_offset: -1.570796327
   skin: m222_b
   animation:
-    run: Jog
-    stride_length: 1.8373
-    run_stride_length: 3.3105
+    run: Running
+    stride_length: 1.619
+    run_stride_length: 2.999
     sprint: Sprint
-    sprint_stride_length: 4.3626
+    sprint_stride_length: 3.700
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+      min_pitch_degrees: -10
     events:
       attack_melee:
-        impact: 1.063
+        impact: 0.77
       attack_ranged:
-        impact: 1.063
+        impact: 0.77
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1185,7 +1187,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m222_sword.glb
+  - model: worlds/mm7/models/mm7_m222_sword_opus.glb
     node: Sword
 - descriptor: Fighter Chain C
   model: worlds/mm7/models/mm7_m222.glb
@@ -1194,26 +1196,27 @@ actors:
   yaw_offset: -1.570796327
   skin: m222_c
   animation:
-    run: Jog
-    stride_length: 1.8373
-    run_stride_length: 3.3105
+    run: Running
+    stride_length: 1.619
+    run_stride_length: 2.999
     sprint: Sprint
-    sprint_stride_length: 4.3626
+    sprint_stride_length: 3.700
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+      min_pitch_degrees: -10
     events:
       attack_melee:
-        impact: 1.063
+        impact: 0.77
       attack_ranged:
-        impact: 1.063
+        impact: 0.77
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1221,7 +1224,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m222_sword.glb
+  - model: worlds/mm7/models/mm7_m222_sword_opus.glb
     node: Sword
 - descriptor: Fighter Leather A
   model: worlds/mm7/models/mm7_m226.glb
@@ -2031,10 +2034,10 @@ actors:
   skin: m410_a
   animation:
     run: Jog
-    stride_length: 1.863
-    run_stride_length: 3.2109
+    stride_length: 1.66
+    run_stride_length: 3.10
     sprint: Sprint
-    sprint_stride_length: 4.3333
+    sprint_stride_length: 3.35
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2044,9 +2047,9 @@ actors:
       - B_Head
     events:
       attack_melee:
-        impact: 0.92
+        impact: 0.767
       attack_ranged:
-        impact: 0.92
+        impact: 0.767
   clips:
     standing: Standing
     walking: Walking
@@ -2057,8 +2060,10 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m410_dagger.glb
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
     node: Dagger
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
+    node: Dagger_Sheathed
 - descriptor: Thief B
   model: worlds/mm7/models/mm7_m410.glb
   scale: 112.3
@@ -2066,10 +2071,10 @@ actors:
   skin: m410_b
   animation:
     run: Jog
-    stride_length: 1.863
-    run_stride_length: 3.2109
+    stride_length: 1.66
+    run_stride_length: 3.10
     sprint: Sprint
-    sprint_stride_length: 4.3333
+    sprint_stride_length: 3.35
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2079,9 +2084,9 @@ actors:
       - B_Head
     events:
       attack_melee:
-        impact: 0.92
+        impact: 0.767
       attack_ranged:
-        impact: 0.92
+        impact: 0.767
   clips:
     standing: Standing
     walking: Walking
@@ -2092,8 +2097,10 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m410_dagger.glb
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
     node: Dagger
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
+    node: Dagger_Sheathed
 - descriptor: Thief C
   model: worlds/mm7/models/mm7_m410.glb
   scale: 112.3
@@ -2101,10 +2108,10 @@ actors:
   skin: m410_c
   animation:
     run: Jog
-    stride_length: 1.863
-    run_stride_length: 3.2109
+    stride_length: 1.66
+    run_stride_length: 3.10
     sprint: Sprint
-    sprint_stride_length: 4.3333
+    sprint_stride_length: 3.35
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2114,9 +2121,9 @@ actors:
       - B_Head
     events:
       attack_melee:
-        impact: 0.92
+        impact: 0.767
       attack_ranged:
-        impact: 0.92
+        impact: 0.767
   clips:
     standing: Standing
     walking: Walking
@@ -2127,8 +2134,10 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m410_dagger.glb
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
     node: Dagger
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
+    node: Dagger_Sheathed
 - descriptor: Titan A
   model: worlds/mm7/models/mm7_m414.glb
   scale: 374.06
@@ -3691,29 +3700,31 @@ actors:
     fidget: Fidget
 - descriptor: Cleric Sun A
   model: worlds/mm7/models/mm7_m174.glb
-  scale: 148.0
+  scale: 118.7
   yaw_offset: -1.570796327
   skin: m174_a
   animation:
     sockets:
       palm_left: Socket_Palm_L
       palm_right: Socket_Palm_R
+      rays: Socket_Rays
     cast: Cast
-    run: Walking
-    stride_length: 1.319
-    run_stride_length: 1.395
+    run: Running
+    stride_length: 1.215
+    run_stride_length: 1.62
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 40
-      max_pitch_degrees: 15
+      max_yaw_degrees: 30
+      max_pitch_degrees: 8
     events:
       attack_melee:
         impact: 0.6
       attack_ranged:
         impact: 0.6
+        effect: {id: "openyamm:fx/sun_crown", socket: rays, start: 0.4, end: 0.85}
         glow:
         - palm_right
         glow_effect: openyamm:fx/casting_sparkles
@@ -3727,7 +3738,7 @@ actors:
         release: palm_left
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -3736,7 +3747,7 @@ actors:
     fidget: Fidget
 - descriptor: Cleric Sun B
   model: worlds/mm7/models/mm7_m174.glb
-  scale: 148.0
+  scale: 118.7
   scale_reference: Cleric Sun A
   yaw_offset: -1.570796327
   skin: m174_b
@@ -3744,22 +3755,24 @@ actors:
     sockets:
       palm_left: Socket_Palm_L
       palm_right: Socket_Palm_R
+      rays: Socket_Rays
     cast: Cast
-    run: Jog
-    stride_length: 1.319
-    run_stride_length: 2.043
+    run: Running
+    stride_length: 1.215
+    run_stride_length: 1.62
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 40
-      max_pitch_degrees: 15
+      max_yaw_degrees: 30
+      max_pitch_degrees: 8
     events:
       attack_melee:
         impact: 0.6
       attack_ranged:
         impact: 0.6
+        effect: {id: "openyamm:fx/sun_crown", socket: rays, start: 0.4, end: 0.85}
         glow:
         - palm_right
         glow_effect: openyamm:fx/casting_sparkles
@@ -3773,7 +3786,7 @@ actors:
         release: palm_left
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -3782,7 +3795,7 @@ actors:
     fidget: Fidget
 - descriptor: Cleric Sun C
   model: worlds/mm7/models/mm7_m174.glb
-  scale: 148.0
+  scale: 118.7
   scale_reference: Cleric Sun A
   yaw_offset: -1.570796327
   skin: m174_c
@@ -3790,22 +3803,24 @@ actors:
     sockets:
       palm_left: Socket_Palm_L
       palm_right: Socket_Palm_R
+      rays: Socket_Rays
     cast: Cast
-    run: Jog
-    stride_length: 1.319
-    run_stride_length: 2.043
+    run: Running
+    stride_length: 1.215
+    run_stride_length: 1.62
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 40
-      max_pitch_degrees: 15
+      max_yaw_degrees: 30
+      max_pitch_degrees: 8
     events:
       attack_melee:
         impact: 0.6
       attack_ranged:
         impact: 0.6
+        effect: {id: "openyamm:fx/sun_crown", socket: rays, start: 0.4, end: 0.85}
         glow:
         - palm_right
         glow_effect: openyamm:fx/casting_sparkles
@@ -3819,7 +3834,7 @@ actors:
         release: palm_left
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
