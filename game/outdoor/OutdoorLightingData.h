@@ -170,16 +170,16 @@ struct OutdoorLightingData
     // direct page stays empty for a bake without direct-sun pages. False for a bake without land-shade states.
     bool composeLandShadePages(std::vector<uint32_t> &sun, std::vector<uint32_t> &sky,
         std::vector<uint32_t> &direct) const;
-    // True when the probe nearest to a point is an enclosed one: the point is in a closed space (a cave) whose own
-    // probes sampleProbe skips, so the open probes it would use instead say nothing about the light there.
-    bool nearestProbeEnclosed(const std::array<float, 3> &position) const;
     std::vector<uint32_t> decodeDirectSunPage(uint32_t sunPageIndex) const;
     // The two layers of a pair's local light page, each empty without one.
     bool decodeLocalLightPage(uint32_t sunPageIndex, std::vector<uint32_t> &light,
         std::vector<uint32_t> &direction) const;
+    // The four nearest probes with a clear line to the point, weighted. withEnclosed: also the probes that see neither
+    // sky nor sun, which tell a closed space (a cave); lighting leaves them out.
     std::optional<Probe> sampleProbe(
         const std::array<float, 3> &position,
-        const std::function<bool(const std::array<float, 3> &)> &visible) const;
+        const std::function<bool(const std::array<float, 3> &)> &visible,
+        bool withEnclosed = false) const;
 };
 
 uint64_t outdoorLightingContentHash(const std::vector<uint8_t> &bytes);

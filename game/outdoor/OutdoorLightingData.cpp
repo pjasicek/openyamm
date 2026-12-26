@@ -6,7 +6,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <limits>
 #include <set>
 
 namespace OpenYAMM::Game
@@ -145,60 +144,10 @@ void OutdoorLightingData::indexProbes()
     }
 }
 
-bool OutdoorLightingData::nearestProbeEnclosed(const std::array<float, 3> &position) const
-{
-    if (!std::all_of(position.begin(), position.end(),
-            [](float value) { return std::isfinite(value) && std::abs(value) < 10000000.0f; }))
-    {
-        return false;
-    }
-
-    const int32_t cellX = int32_t(std::floor(position[0] / 512.0f));
-    const int32_t cellY = int32_t(std::floor(position[1] / 512.0f));
-    float nearestOpen = std::numeric_limits<float>::max();
-    float nearestEnclosed = std::numeric_limits<float>::max();
-
-    for (int32_t y = cellY - 1; y <= cellY + 1; ++y)
-    {
-        for (int32_t x = cellX - 1; x <= cellX + 1; ++x)
-        {
-            for (const auto *pIndex : {&probesByCell, &enclosedProbesByCell})
-            {
-                const auto found = pIndex->find(probeCellKey(x, y));
-
-                if (found == pIndex->end())
-                {
-                    continue;
-                }
-
-                float &nearest = pIndex == &probesByCell ? nearestOpen : nearestEnclosed;
-
-                for (uint32_t index : found->second)
-                {
-                    float distance = 0.0f;
-
-                    for (size_t axis = 0; axis < 3; ++axis)
-                    {
-                        const float delta = probes[index].position[axis] - position[axis];
-                        distance += delta * delta;
-                    }
-
-                    nearest = std::min(nearest, distance);
-                }
-            }
-        }
-    }
-
-    // Next to a wall the probe inside the building may be the nearer one: an open probe within two grid steps means
-    // the point is outdoors. Checked on the stock MM6-MM8 and Amber bakes: no outdoor point within 128 units of an
-    // open probe counts as enclosed.
-    constexpr float OpenProbeReach = 256.0f;
-    return nearestEnclosed < nearestOpen && nearestOpen > OpenProbeReach * OpenProbeReach;
-}
-
 std::optional<OutdoorLightingData::Probe> OutdoorLightingData::sampleProbe(
     const std::array<float, 3> &position,
-    const std::function<bool(const std::array<float, 3> &)> &visible) const
+    const std::function<bool(const std::array<float, 3> &)> &visible,
+    bool withEnclosed) const
 {
     if (!std::all_of(position.begin(), position.end(),
             [](float value) { return std::isfinite(value) && std::abs(value) < 10000000.0f; }))
@@ -208,27 +157,35 @@ std::optional<OutdoorLightingData::Probe> OutdoorLightingData::sampleProbe(
     const int32_t cellX = int32_t(std::floor(position[0] / 512.0f));
     const int32_t cellY = int32_t(std::floor(position[1] / 512.0f));
     std::vector<std::pair<float, uint32_t>> candidates;
+    const auto addCandidates = [&](const std::unordered_map<uint64_t, std::vector<uint32_t>> &index, uint64_t cell)
+    {
+        const auto found = index.find(cell);
+        if (found == index.end())
+        {
+            return;
+        }
+        for (uint32_t probeIndex : found->second)
+        {
+            float distance = 0.0f;
+            for (size_t axis = 0; axis < 3; ++axis)
+            {
+                const float delta = probes[probeIndex].position[axis] - position[axis];
+                distance += delta * delta;
+            }
+            if (distance <= 2048.0f * 2048.0f)
+            {
+                candidates.emplace_back(distance, probeIndex);
+            }
+        }
+    };
     for (int32_t y = cellY - 1; y <= cellY + 1; ++y)
     {
         for (int32_t x = cellX - 1; x <= cellX + 1; ++x)
         {
-            const auto found = probesByCell.find(probeCellKey(x, y));
-            if (found == probesByCell.end())
+            addCandidates(probesByCell, probeCellKey(x, y));
+            if (withEnclosed)
             {
-                continue;
-            }
-            for (uint32_t index : found->second)
-            {
-                float distance = 0.0f;
-                for (size_t axis = 0; axis < 3; ++axis)
-                {
-                    const float delta = probes[index].position[axis] - position[axis];
-                    distance += delta * delta;
-                }
-                if (distance <= 2048.0f * 2048.0f)
-                {
-                    candidates.emplace_back(distance, index);
-                }
+                addCandidates(enclosedProbesByCell, probeCellKey(x, y));
             }
         }
     }

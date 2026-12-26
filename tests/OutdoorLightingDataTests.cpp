@@ -858,32 +858,58 @@ TEST_CASE("D-241: land-shade states load only over the bake they were made for")
     }
 }
 
-TEST_CASE("outdoor lighting tells a closed space from a wall's far side by the nearest probes")
+TEST_CASE("outdoor lighting probes of closed spaces tell the torch a cave from a roof and a low ceiling")
 {
     using namespace OpenYAMM::Game;
-    OutdoorLightingData lighting;
-    const auto probe = [](float x, bool open)
+    // A closed building from x = 0 to 1536 on open ground, with the probes of the bake: 128 units apart, at 96, 384 and
+    // 1152 over the ground. Lit where they stand outside the building.
+    float roof = 0.0f;
+    const auto inside = [&roof](const std::array<float, 3> &point)
     {
-        OutdoorLightingData::Probe result;
-        result.position = {x, 0.0f, 96.0f};
-        result.sky = open ? std::array<float, 3>{0.35f, 0.35f, 0.35f} : std::array<float, 3>{};
-        result.sunVisibility = open ? 1.0f : 0.0f;
-        return result;
+        return point[0] > 0.0f && point[0] < 1536.0f && point[2] < roof;
     };
-    // Open ground up to x = 0, then a closed space (a cave, or a building) on the 128-unit probe grid.
-    for (int step = -4; step <= 12; ++step)
+    const auto build = [&](float height)
     {
-        lighting.probes.push_back(probe(float(step) * 128.0f, step <= 0));
-    }
-    lighting.indexProbes();
-    CHECK_FALSE(lighting.probesByCell.empty());
-    CHECK_FALSE(lighting.enclosedProbesByCell.empty());
+        roof = height;
+        OutdoorLightingData lighting;
+        for (int step = -8; step <= 20; ++step)
+        {
+            for (float z : {96.0f, 384.0f, 1152.0f})
+            {
+                OutdoorLightingData::Probe probe;
+                probe.position = {float(step) * 128.0f + 64.0f, 0.0f, z};
+                const bool open = !inside(probe.position);
+                probe.sky = open ? std::array<float, 3>{0.35f, 0.35f, 0.35f} : std::array<float, 3>{};
+                probe.sunVisibility = open ? 1.0f : 0.0f;
+                lighting.probes.push_back(probe);
+            }
+        }
+        lighting.indexProbes();
+        return lighting;
+    };
+    // Without a probe in sight the value is the fallback's: over the tall cave every probe near is under the roof.
+    const auto sunVisibility = [&](const OutdoorLightingData &lighting, const std::array<float, 3> &eye)
+    {
+        const std::optional<OutdoorLightingData::Probe> probe = lighting.sampleProbe(eye,
+            [&](const std::array<float, 3> &point) { return inside(point) == inside(eye); }, true);
+        CHECK((probe || eye[2] > 1152.0f));
+        return probe ? probe->sunVisibility : 1.0f;
+    };
 
-    // Deep inside: an enclosed probe is nearest and no open one is within two grid steps.
-    CHECK(lighting.nearestProbeEnclosed({1024.0f, 0.0f, 96.0f}));
-    // Just across the wall from the open ground (the party beside a house): still outdoors.
-    CHECK_FALSE(lighting.nearestProbeEnclosed({100.0f, 0.0f, 96.0f}));
-    CHECK_FALSE(lighting.nearestProbeEnclosed({-200.0f, 0.0f, 96.0f}));
-    // Out of the map's probes altogether: not enclosed.
-    CHECK_FALSE(lighting.nearestProbeEnclosed({50000.0f, 50000.0f, 96.0f}));
+    // A low ceiling (the probes at 384 are over the roof, close to the eye), a hall, and a cave over all three.
+    for (float height : {320.0f, 800.0f, 2000.0f})
+    {
+        CAPTURE(height);
+        const OutdoorLightingData lighting = build(height);
+        CHECK(sunVisibility(lighting, {768.0f, 0.0f, 176.0f}) == doctest::Approx(0.0));
+        CHECK(sunVisibility(lighting, {20.0f, 0.0f, 176.0f}) == doctest::Approx(0.0));
+        // On the roof, in flight over it and beside the wall the closed probes may be the nearest, but not in sight.
+        CHECK(sunVisibility(lighting, {768.0f, 0.0f, height + 176.0f}) == doctest::Approx(1.0));
+        CHECK(sunVisibility(lighting, {768.0f, 0.0f, height + 700.0f}) == doctest::Approx(1.0));
+        CHECK(sunVisibility(lighting, {-20.0f, 0.0f, 176.0f}) == doctest::Approx(1.0));
+        // Lighting keeps leaving the closed probes out, even with nothing between (OY-137).
+        const std::optional<OutdoorLightingData::Probe> lit = lighting.sampleProbe({768.0f, 0.0f, 176.0f},
+            [](const std::array<float, 3> &) { return true; });
+        CHECK((!lit || lit->sunVisibility == doctest::Approx(1.0)));
+    }
 }

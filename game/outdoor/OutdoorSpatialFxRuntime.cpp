@@ -370,17 +370,22 @@ void OutdoorSpatialFxRuntime::syncPartyTorchLight(OutdoorGameView &view)
     if (pLighting != nullptr && !pLighting->probes.empty()
         && (!m_partyTorchShadeSampled || movedSquared > TorchShadeResampleDistance * TorchShadeResampleDistance))
     {
-        // The nearest probes without line-of-sight tests: a leak through a wall only eases the torch in or out.
+        // The nearest probes in sight, those of closed spaces included (a cave, a hall): the ones under a roof do not
+        // darken the party standing on it, nor do the ones above it light the party below. None of the nearest in
+        // sight: full shade under a cover (a closed room), none under the sky (the top of a tall tower).
+        constexpr uint32_t MaximumSightTests = 32;
+        const bx::Vec3 eye = {partyPosition[0], partyPosition[1], partyPosition[2]};
+        uint32_t sightTests = 0;
         const std::optional<OutdoorLightingData::Probe> probe = pLighting->sampleProbe(partyPosition,
-            [](const std::array<float, 3> &)
+            [&view, &eye, &sightTests](const std::array<float, 3> &point)
             {
-                return true;
-            });
-        // In a closed space (a cave) sampleProbe skips the probes there, as it does inside buildings (OY-137), and
-        // reads the open ones outside: the torch would go on and off with every step. Its nearest probe being an
-        // enclosed one means full shade.
-        m_partyTorchShadeTarget = pLighting->nearestProbeEnclosed(partyPosition) ? 1.0f
-            : probe ? std::clamp(1.0f - probe->sunVisibility, 0.0f, 1.0f) : 0.0f;
+                return ++sightTests <= MaximumSightTests && view.m_pOutdoorWorldRuntime->hasClearOutdoorLineOfSight(
+                    eye, {point[0], point[1], point[2]}, true);
+            },
+            true);
+        m_partyTorchShadeTarget = probe ? std::clamp(1.0f - probe->sunVisibility, 0.0f, 1.0f)
+            : sightTests > 0 && !view.m_pOutdoorWorldRuntime->hasClearOutdoorLineOfSight(
+                eye, {eye.x, eye.y, eye.z + 2048.0f}, true) ? 1.0f : 0.0f;
         m_partyTorchShadePosition = partyPosition;
         m_partyTorchShadeSampled = true;
     }
