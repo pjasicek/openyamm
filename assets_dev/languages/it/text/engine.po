@@ -7279,7 +7279,7 @@ msgid ""
 msgstr ""
 "%30\n"
 "\n"
-"I nuovi signori del Castello di Harmondale sono giunti oggi. Per volere di Lord Markham il governo passa a %35. A quanto mi è stato detto, non c'è stata alcuna cerimonia di benvenuto; anzi, un manipolo di goblin si è trasferito nel castello e rifiuta di andarsene senza combattere. Io stesso, mi vedo obbligato a rimanere in una taverna della città finché i goblin non saranno fatti evaquare.\n"
+"I nuovi signori del Castello di Harmondale sono giunti oggi. Per volere di Lord Markham, il governo passa a %35. Mi duole dirlo, ma non c'è stata alcuna cerimonia di benvenuto; anzi, un manipolo di goblin si è trasferito nel castello e rifiuta di andarsene senza combattere. Io stesso sono costretto a restare alla locanda della città finché i goblin non verranno scacciati.\n"
 "\n"
 "Potrei descrivere l'atteggiamento degli abitanti nei confronti dei loro nuovi signori come \"guardingo e ostile\". Nessuno si aspetta che durino più di un paio di mesi, pochi sperano che saranno migliori dei governanti precedenti e molti temono che saranno molto, molto peggiori. Vista la storia di questo posto, non posso biasimarli, ma spero proprio che si sbaglino.\n"
 "\n"
@@ -7625,9 +7625,9 @@ msgid ""
 msgstr ""
 "%30\n"
 "\n"
-"A Deyja regna la discordia, e si è creata una frattura all'interno della Gilda dei Negromanti. Archibald Ironfist si è trasferito nel vecchio laboratorio di Clive Clanker. Fino a questo momento, il laboratorio campava vendendo armi e altri oggetti incantati a chiunque potesse permetterseli, compreso \"l'impero\" pirata di Regna. Avendo assoldato i pirati come mercenari durante la Guerra di Successione di Enroth, Archibald sapeva bene dei ricchi depositi di materiale alchemico. Il fatto che questa ricchezza esistesse è servito da paravento per coprire il vero motivo dell'assalto.\n"
+"A Deyja regna la discordia, e si è creata una frattura all'interno della Gilda dei Negromanti. Archibald Ironfist si è trasferito nel vecchio laboratorio di Clive Clanker. Fino a poco tempo fa, il laboratorio prosperava vendendo armi e altri oggetti incantati a chiunque potesse permetterseli, compreso l’«impero» pirata di Regna. Avendo assoldato i pirati come mercenari durante la Guerra di Successione di Enroth, Archibald conosceva bene i facoltosi alchimisti che li rifornivano. Le loro ricchezze furono un ottimo pretesto per nascondere il vero motivo dell'assalto.\n"
 "\n"
-"Le recenti tensioni tra Archibald e i suoi nuovi consiglieri sono state ampiamente documentate. Divisioni e discordia hanno provocato una situazione insostenibile a Deyja, tanto che una delle due fazioni ha dovuto allontanarsi. I negromanti \"scienziati\" di Archibald hanno attaccato il laboratorio di Clanker non tanto per i suoi tesori alchemici, quanto per lo spazio vitale. Abbiamo scambiato un nemico potente per due più deboli. Spero che questo scambio sia stato conveniente. Chissà che Archibald possa arrivare a un compromesso di pace."
+"Le recenti tensioni tra Archibald e i suoi nuovi consiglieri sono state ampiamente documentate. Divisioni e discordia hanno provocato una situazione insostenibile a Deyja, tanto che una delle due fazioni ha dovuto allontanarsi. I negromanti \"scienziati\" di Archibald hanno attaccato il laboratorio di Clanker non tanto per i suoi tesori alchemici, quanto per lo spazio vitale. Al posto di un nemico potente ora ne abbiamo due più deboli. Spero che questo scambio sia stato conveniente. Chissà che Archibald possa arrivare a un compromesso di pace."
 
 #: assets_dev/engine/data_tables/english/pc_names.txt:10
 msgctxt "player name"
@@ -12778,7 +12778,7 @@ msgstr "L'Avamposto dei Demoni"
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:1139
 msgid "A Knight's Nomination"
-msgstr "La referenza di Cavaliere"
+msgstr "La candidatura a Cavaliere"
 
 #: assets_dev/engine/data_tables/english/quests.txt:1139
 msgid ""
@@ -12808,7 +12808,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/english/quests.txt:1521 assets_dev/engine/data_tables/english/quests.txt:1522 assets_dev/engine/data_tables/english/quests.txt:1523
 #: assets_dev/engine/data_tables/english/quests.txt:1524
 msgid "Fix the Stable Prices"
-msgstr "Accordo sui prezzi delle stalle"
+msgstr "Concordare le tariffe delle stalle"
 
 #: assets_dev/engine/data_tables/english/quests.txt:1141
 msgid ""
@@ -13270,7 +13270,7 @@ msgstr "Formare un'alleanza con la Lega dei Negromanti di Shadowspire."
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:151
 msgid "Dragonbane for Calindril"
-msgstr "Veleno del Drago per Calindril"
+msgstr "Il Fiore del Veleno del Drago per Calindril"
 
 #: assets_dev/engine/data_tables/english/quests.txt:151
 msgid "Find a Dragonbane Flower for Calindril in Garrote Gorge."
@@ -13334,7 +13334,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:153
 msgid "Dragonbane for Balion"
-msgstr "Veleno del Drago per Balion"
+msgstr "Il Fiore del Veleno del Drago per Balion"
 
 #: assets_dev/engine/data_tables/english/quests.txt:153
 msgid ""
@@ -13392,12 +13392,12 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:163
 msgid "Iseldir's Puzzle Box"
-msgstr "Scatola degli Indovinelli di Iseldir"
+msgstr "La scatola degli indovinelli di Iseldir"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:165
 msgid "A Vial of Grave Dirt"
-msgstr "Una Fiala di Terra di Sepolcro"
+msgstr "Una fiala di terra di sepoltura"
 
 #: assets_dev/engine/data_tables/english/quests.txt:165
 msgid "Find a Vial of Grave Dirt. Return it to Halien in Shadowspire."
@@ -13549,7 +13549,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:26
 msgid "Witness to the Lake of Fire"
-msgstr "Un testimone del Lago di Fuoco"
+msgstr "Un testimone della nascita del Lago di Fuoco"
 
 #: assets_dev/engine/data_tables/english/quests.txt:27
 msgid ""
@@ -13618,7 +13618,7 @@ msgstr "L'uovo di Drago (Deftclaw)"
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:37
 msgid "Sink the Regnan Fleet"
-msgstr "Affondare la flotta Regnana"
+msgstr "Affondare la flotta di Regna"
 
 #: assets_dev/engine/data_tables/english/quests.txt:37
 msgid "Sink the Regnan Fleet. Return to the Ravenshore council chamber."
@@ -13748,7 +13748,7 @@ msgstr "Portare uno strumento musicale al giudice su Emerald Island."
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:518
 msgid "Scavenger Hunt: Instrument"
-msgstr "Caccia al tesoro: strumento"
+msgstr "Caccia al tesoro: strumento musicale"
 
 #: assets_dev/engine/data_tables/english/quests.txt:519
 msgid "Return a wealthy hat to the Judge on Emerald Island."
@@ -13885,7 +13885,7 @@ msgstr "L'Arco Perfetto (Mark)"
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:544
 msgid "Sabotage the Red Dwarf Lift"
-msgstr "Sabotare il montacarichi"
+msgstr "Sabotare il montacarichi delle Miniere del Nano Rosso"
 
 #: assets_dev/engine/data_tables/english/quests.txt:544
 msgid ""
@@ -13907,7 +13907,7 @@ msgstr "L'Arco Perfetto (Snick)"
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:546
 msgid "Five Arena Challenges"
-msgstr "Cinque duelli nell'arena"
+msgstr "Cinque sfide nell’arena"
 
 #: assets_dev/engine/data_tables/english/quests.txt:546
 msgid ""
@@ -14152,7 +14152,7 @@ msgstr "L'Avamposto dei Pirati Regnani"
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:607
 msgid "False Plans for Parson"
-msgstr "I finti piani per Parson"
+msgstr "I piani falsi per Parson"
 
 #: assets_dev/engine/data_tables/english/quests.txt:607
 msgid ""
@@ -14225,7 +14225,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:621
 msgid "Soul Jars of Castle Gloaming"
-msgstr "Le urne spirituali del Crepuscolo"
+msgstr "Le urne spirituali del Castello del Crepuscolo"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:622
@@ -14328,7 +14328,7 @@ msgstr "I Nani di Stone City"
 
 #: assets_dev/engine/data_tables/english/quests.txt:664
 msgid "Enter the Pit"
-msgstr "Entrata nel Baratro"
+msgstr "Entrare nel Baratro"
 
 #: assets_dev/engine/data_tables/english/quests.txt:664
 msgid ""
@@ -14408,7 +14408,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:69
 msgid "The Ancient Troll Homeland"
-msgstr "L'Antica Patria Troll"
+msgstr "L’antica patria dei troll"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/quests.txt:692
@@ -63523,7 +63523,7 @@ msgid ""
 "I'll happily join you for 200 gold and %17 percent of all the gold we find.\n"
 "I'll fix any weapon, armor or magic item you ask me to while I work for you."
 msgstr ""
-"Sarei felice di unirmi a voi per 200 monete più il %17 percento di tutto il denaro che troveremo.\n"
+"Sarei felice di unirmi a voi per 200 monete più il %17 per cento di tutto il denaro che troveremo.\n"
 "Finché lavorerò per voi, riparerò tutte le armi, le armature e gli oggetti magici che mi chiederete."
 
 # machine translation (Claude), review
@@ -63538,7 +63538,7 @@ msgid ""
 "You won't regret hiring me!"
 msgstr ""
 "Sto cercando un impiego come riparatore di armi, armature e oggetti magici.\n"
-"Vi chiedo solo 200 monete di anticipo e il %17 percento di tutto il denaro che troveremo.\n"
+"Vi chiedo solo 200 monete di anticipo e il %17 per cento di tutto il denaro che troveremo.\n"
 "Non vi pentirete di avermi assoldato!"
 
 # machine translation (Claude), review
@@ -63550,8 +63550,8 @@ msgid ""
 "I can mend anything broken you have, be it a weapon, a piece of armor or a magic item.\n"
 "My rate is 400 gold to start plus %17 percent of all the gold we find."
 msgstr ""
-"Sono in grado di riparare qualsiasi cosa abbiate di rotto, che sia un'arma, un'armatura o un oggetto magico.\n"
-"Il mio ingaggio è 400 monete più il %17 percento di tutto il denaro che troveremo."
+"Posso riparare qualsiasi oggetto rotto, che sia un’arma, un’armatura o un oggetto magico.\n"
+"Chiedo 400 monete più il %17 per cento di tutto il denaro che troveremo."
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6098
 msgid ""
@@ -63959,7 +63959,7 @@ msgid ""
 "%01 takes %17 percent of all gold you find."
 msgstr ""
 "Riparazione illimitata di armi, armature e oggetti magici.\n"
-"%01 trattiene il %17 percento di tutto l'oro che trovi."
+"%01 trattiene il %17 per cento di tutto l'oro che trovi."
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6232
 msgid ""
@@ -65009,7 +65009,9 @@ msgid ""
 "< %01 rubs %03 hands together> More important business and discussion, I suppose.\n"
 "The price, as always, is %04."
 msgstr ""
-"Ahh, sì < %01 accarezza la %03 borsa> Eccoci di nuovo agli affari. Il prezzo, è sempre %04."
+"Ah, sì.\n"
+"<%01 strofina la %03 mano destra contro la sinistra> Immagino vogliate discutere di altri affari importanti.\n"
+"Il prezzo, come sempre, è %04."
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6525
 msgid ""
@@ -65629,7 +65631,7 @@ msgstr ""
 msgid ""
 "%13, eh? <loosening %03 sword> Better take to your heels…I don't much care for you law-abiding types."
 msgstr ""
-"%13, eh? <allentando la %03 spada nel fodero> Gira a largo... non mi piacciono quelli troppo rispettosi delle regole."
+"%13, eh? <smuove la %03 spada nel fodero> Ti conviene darti alla fuga... Non ho molta simpatia per chi rispetta la legge."
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6732
 msgid ""
@@ -65718,7 +65720,7 @@ msgstr "Sì, ora cosa vuoi sapere, %13?"
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6765
 msgid "<drawing %03 sword> I don't take kindly to threats…"
-msgstr "<sguainando la %03 spada> Non mi piacciono le minacce..."
+msgstr "<sguaina la %03 spada> Non mi piacciono le minacce..."
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6767
 msgid ""
@@ -66068,13 +66070,13 @@ msgstr ""
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6877
 msgid "<drawing %03 sword> %02! Prepare to die!"
-msgstr "<sguainando la %03 spada> %02! Preparati a morire!"
+msgstr "<sguaina la %03 spada> %02! Preparati a morire!"
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6878
 msgid ""
 "%10 %02.<pulling a flask from inside %03 jerkin> A toast to those who do what they want when they want!"
 msgstr ""
-"%10 %02.<estraendo una fiasca dalla %03 giubba> Alla salute di quelli che fanno quello che vogliono quando gli pare!"
+"%10 %02. <estrae una fiasca dalla %03 giubba> Brindiamo a chi fa quel che vuole quando gli pare!"
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6879
 msgid ""
@@ -66089,7 +66091,7 @@ msgid ""
 "<drawing %03 sword> %02!\n"
 "In the name of Zenofex, prepare to die!"
 msgstr ""
-"<sguainando la %03 spada> %02!\n"
+"<sguaina la %03 spada> %02!\n"
 "Nel nome di Zenofex, preparati a morire!"
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6883
@@ -66198,7 +66200,7 @@ msgid ""
 "<drawing %03 sword> Threaten me, will you?"
 msgstr ""
 "Ah!\n"
-"<sguainando la %03 spada> Mi stai minacciando?"
+"<sguaina la %03 spada> Mi stai minacciando?"
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6914
 msgid ""
@@ -66440,8 +66442,7 @@ msgid ""
 "I think I'm going to have to slay you to cure it."
 msgstr ""
 "%02.\n"
-"La tua bontà mi fa venire l'emicrania.\n"
-"<massaggiando la %03 fronte> Penso che dovrò ucciderti per farmelo passare."
+"La tua fulgida bontà mi fa venire il mal di testa. <si massaggia la %03 fronte> Credo che per farmelo passare dovrò ucciderti."
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6985
 msgid ""
@@ -67965,7 +67966,7 @@ msgstr "dell'Acido"
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/special_item_enchants.txt:20
 msgid "Heals 20% of the damage dealt."
-msgstr "Cura il 20% dei danni inflitti."
+msgstr "Recuperi in punti ferita il 20% dei danni inflitti."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/special_item_enchants.txt:21
@@ -68033,7 +68034,7 @@ msgstr "della Medusa"
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/special_item_enchants.txt:28
 msgid "Increased Knockback."
-msgstr "Respinta aumentata."
+msgstr "Respinta potenziata."
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:28
 msgid "of Force"
@@ -68132,7 +68133,7 @@ msgstr "della Magia dell'Acqua"
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/special_item_enchants.txt:39
 msgid "+2 Stealing and Disarm skills."
-msgstr "+2 alle abilità Furto e Disinnesco trappole"
+msgstr "+2 alle abilità Furto e Disinnesco trappole."
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:39
 msgid "of Thievery"
@@ -68186,7 +68187,8 @@ msgstr "Sterminio dei draghi"
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/special_item_enchants.txt:45
 msgid "Heals 20% of the damage dealt. Recovery time -20."
-msgstr "Cura il 20% dei danni inflitti. Tempo di recupero -20."
+msgstr ""
+"Recuperi in punti ferita il 20% dei danni inflitti. Tempo di recupero -20."
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:45
 msgid "of Darkness"
@@ -68196,7 +68198,7 @@ msgstr "dell'Oscurità"
 #: assets_dev/engine/data_tables/special_item_enchants.txt:46
 msgid "+1 to Seven Stats, HP, SP, Armor, Resistances."
 msgstr ""
-"+1 a sette statistiche, punti ferita, punti magia, armatura e resistenze."
+"+1 a tutte e sette le statistiche, ai punti ferita, ai punti magia, all’armatura e alle resistenze."
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:46
 msgid "of Doom"
@@ -68371,7 +68373,7 @@ msgstr "Velocità dell’arma aumentata: tempo di recupero -20."
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:64
 msgid "+3 Unarmed and Dodging skills."
-msgstr "+3 alle abilità Schivata e Combattimento senz’armi"
+msgstr "+3 alle abilità Combattimento senz’armi e Schivata."
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:64
 msgid "Monks'"
@@ -68379,7 +68381,7 @@ msgstr "dei Monaci"
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:65
 msgid "+3 Stealing and Disarm skills."
-msgstr "+3 alle abilità Furto e Disinnesco trappole"
+msgstr "+3 alle abilità Furto e Disinnesco trappole."
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:65
 msgid "Thieves'"
@@ -68387,7 +68389,7 @@ msgstr "dei Ladri"
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:66
 msgid "+3 ID Item and ID Monster skills."
-msgstr "+3 alle abilità Identifica mostri e Identifica oggetti"
+msgstr "+3 alle abilità Identifica oggetti e Identifica mostri."
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:66
 msgid "of Identifying"
@@ -68425,7 +68427,7 @@ msgstr "di Davide"
 msgid ""
 "Explosive Impact! Arrows deal their damage to every monster in the blast."
 msgstr ""
-"Impatto esplosivo! Le frecce infliggono i loro danni a ogni mostro nell’esplosione."
+"Impatto esplosivo! Le frecce infliggono danni a tutti i mostri nell’area dell’esplosione."
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:7
 msgid "of Carnage"
@@ -68470,7 +68472,7 @@ msgstr "della Tempesta"
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:74
 msgid "+10 Water Resistance and +2 Alchemy skill."
-msgstr "+10 alla resistenza all’Acqua e +2 all’Alchimia"
+msgstr "+10 alla Resistenza all’Acqua e +2 ad Alchimia."
 
 #: assets_dev/engine/data_tables/special_item_enchants.txt:74
 msgid "of the Ocean"
@@ -89550,21 +89552,21 @@ msgstr "Costo in mana ridotto del 50%"
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:10
 msgid "Death and Eradication Immunity"
-msgstr "Immunità a morte e annientamento"
+msgstr "Immunità alla morte e all’annientamento"
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:12
 msgid ""
 "Regenerates at least 0.2% of full Hit points per second, more out of combat."
 msgstr ""
-"Rigenera almeno lo 0.2% dei punti ferita massimi al secondo, di più fuori dal combattimento."
+"Rigenera almeno lo 0.2% dei punti ferita massimi al secondo. La rigenerazione aumenta fuori dal combattimento."
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:14
 msgid ""
 "Leech 10% of melee damage, 5% of ranged damage. Attack speed +15%, or +30% with a two-handed or ranged weapon."
 msgstr ""
-"Assorbe il 10% dei danni in mischia inflitti, il 5% di quelli a distanza. Velocità d’attacco +15%, o +30% con un’arma a due mani o a distanza."
+"Assorbe il 10% dei danni inflitti in mischia e il 5% di quelli inflitti a distanza. Velocità d’attacco +15%, o +30% con un’arma a due mani o a distanza."
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:15
@@ -89580,37 +89582,37 @@ msgstr "Velocità d’attacco +15%, o +30% con un’arma a due mani o a distanza
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:3
 msgid "Leech 10% of melee and magical damage, 5% of ranged damage"
 msgstr ""
-"Assorbe il 10% dei danni in mischia e magici inflitti, il 5% di quelli a distanza"
+"Assorbe il 10% dei danni magici e di quelli inflitti in mischia e il 5% dei danni a distanza"
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:4
 msgid "Disease and Curse Immunity"
-msgstr "Immunità a malattia e maledizione"
+msgstr "Immunità alle malattie e alle maledizioni"
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:5
 msgid "Insanity and SP drain Immunity"
-msgstr "Immunità a pazzia e assorbimento di punti magia"
+msgstr "Immunità alla pazzia e al risucchio di punti magia"
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:6
 msgid "Paralysis and fear Immunity"
-msgstr "Immunità a paralisi e paura"
+msgstr "Immunità alla paralisi e alla paura"
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:7
 msgid "Poison and weakness Immunity"
-msgstr "Immunità a veleno e debolezza"
+msgstr "Immunità al veleno e alla debolezza"
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:8
 msgid "Sleep and Unconscious Immunity"
-msgstr "Immunità a sonno e incoscienza"
+msgstr "Immunità al sonno e alla perdita di sensi"
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/content/special_item_enchants_patch.txt:9
 msgid "Stone and premature ageing Immunity"
-msgstr "Immunità a pietrificazione e invecchiamento precoce"
+msgstr "Immunità alla pietrificazione e all’invecchiamento precoce"
 
 # Engine 93 – aggiornamento 3.21.
 #: assets_dev/engine/rulesets/maw/content/spells_patch.txt:111
@@ -90498,9 +90500,9 @@ msgid ""
 "Rings: <value>{ring}</>, skills <value>{ring_skill}</>\n"
 "Other items: <value>{max_power}</>, skills <value>{skill_max}</>"
 msgstr ""
-"Aumenta di 3 un incantamento base di un oggetto, o di 1 se riguarda un'abilità, fino a un limite che dipende dal grado della gemma. Usala al banco da lavoro. Se l'oggetto ne ha due, aumenta quello che ha raggiunto la parte minore del proprio limite.\n"
+"Aumenta di 3 un incantamento base di un oggetto, o di 1 se riguarda un'abilità, fino a un limite che dipende dal grado della gemma. Usala al banco da lavoro. Se l'oggetto ne ha due, aumenta quello che ha raggiunto la percentuale più bassa del proprio limite.\n"
 "\n"
-"Al banco da lavoro, {combine} gemme dello stesso grado si combinano in 1 del grado successivo. Si trovano gemme fino al grado {drop_max_tier} sotto il livello 500 e fino al grado {upper_drop_max_tier} dal livello 500. Combina le gemme per raggiungere il grado {tiers}.\n"
+"Al banco da lavoro, {combine} gemme dello stesso grado si possono fondere per ottenerne una del grado successivo. Si trovano gemme fino al grado {drop_max_tier} sotto il livello 500 e fino al grado {upper_drop_max_tier} dal livello 500. Combina le gemme per raggiungere il grado {tiers}.\n"
 "\n"
 "Grado: <value>{tier}</>\n"
 "\n"
@@ -90602,7 +90604,7 @@ msgstr ""
 msgid ""
 "Adds one enchantment to an item that has none; the potion's power decides how strong it is."
 msgstr ""
-"Aggiunge un incantamento a un oggetto che ne è privo. La forza dipende dalla potenza della pozione."
+"Aggiunge un incantamento a un oggetto che ne è privo. La potenza della pozione determina quella dell’incantamento."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:137
 msgid "Duration 22.5 minutes + 1.5 minutes per point of skill"
@@ -90745,8 +90747,8 @@ msgid ""
 "Permanently adds a random tier 3 elemental damage enchant to a weapon.\n"
 "Requires 55 power to work."
 msgstr ""
-"Aggiunge in modo permanente un incantamento casuale di danno elementale di grado 3 a un’arma.\n"
-"Richiede potenza 55 per funzionare."
+"Aggiunge in modo permanente a un’arma un incantamento casuale di grado 3 che infligge danni elementali.\n"
+"Richiede una potenza di 55."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1395
 msgid ""
@@ -91522,7 +91524,7 @@ msgstr ""
 msgid ""
 "Lifedrain damages the target and heals the vampire for part of the damage done. It does {add} + 1-{dice} points of damage per point of skill."
 msgstr ""
-"Danneggia il bersaglio e cura il vampiro di una parte dei danni inflitti: {add} + 1-{dice} per punto abilità."
+"Assorbi Vita infligge al bersaglio {add} + 1-{dice} punti di danno per punto abilità. Il vampiro recupera parte dei danni inflitti sotto forma di punti ferita."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:549 assets_dev/engine/rulesets/maw/data/texts.yml:550
 #, python-brace-format
@@ -91817,7 +91819,7 @@ msgstr ""
 msgid ""
 "Each point raises the damage of the staff by 4 % (never less than 1 per point). At Grandmaster, Unarmed adds its damage to a staff's, and half its skill adds damage as Armsmaster does. From Expert, a staff in hand also adds Armor Class, and as much to the whole party's resistances: the percent below of the staff's guard (it grows with the staff's power) for each point of skill, counted as if you had 10 more points. {stun_line}{guard_line}"
 msgstr ""
-"Ogni punto aumenta del 4% i danni del bastone (mai meno di 1 danno per punto). A Gran Maestro, Combattimento senz’armi aggiunge i propri danni a quelli del bastone e metà del suo livello di abilità aggiunge danni come fa Maestro d'armi. Da Esperto, impugnare un bastone aumenta anche la Classe Armatura e altrettanto le resistenze di tutto il gruppo: la percentuale indicata sotto della protezione del bastone (che cresce con la sua potenza) per punto di abilità, come se avessi 10 punti in più. {stun_line}{guard_line}"
+"Ogni punto abilità aumenta del 4% i danni del bastone (almeno 1 danno in più per punto). Da Gran Maestro, ai danni del bastone si sommano quelli di Combattimento senz’armi. Metà del livello di quest’ultima abilità conferisce un ulteriore bonus ai danni, come Maestro d’armi. Da Esperto, impugnare un bastone aumenta la Classe Armatura e, in pari misura, le resistenze di tutto il gruppo. Per ogni punto abilità si applica la percentuale indicata sotto della protezione del bastone, che cresce con la sua potenza. Il calcolo include 10 punti abilità extra. {stun_line}{guard_line}"
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:760 assets_dev/engine/rulesets/maw/data/texts.yml:771 assets_dev/engine/rulesets/maw/data/texts.yml:779
 #: assets_dev/engine/rulesets/maw/data/texts.yml:788 assets_dev/engine/rulesets/maw/data/texts.yml:813 assets_dev/engine/rulesets/maw/data/texts.yml:820
@@ -94591,7 +94593,7 @@ msgstr "Missioni da scoprire"
 msgid ""
 "How the journal's quest log lists quests nobody has asked you yet. A hint names the place to ask."
 msgstr ""
-"Come il registro del diario elenca le missioni che nessuno ti ha ancora affidato. L’indizio indica il luogo in cui chiedere."
+"Scegli come mostrare nel diario le missioni che non ti sono ancora state affidate. L’indizio suggerisce dove chiedere."
 
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:1446 assets_dev/engine/ui/menu/settings_catalog.yml:295
 msgid "Map style"
@@ -95226,7 +95228,7 @@ msgstr "Sprite originali dei mostri"
 msgid ""
 "Might and Magic VI-VIII monsters as their original 2D sprites instead of 3D models; 2x has finer detail."
 msgstr ""
-"Mostra i mostri di Might and Magic VI-VIII con gli sprite 2D originali invece dei modelli 3D. 2x ha dettagli più fini."
+"Mostra i mostri di Might and Magic VI-VIII con gli sprite 2D originali al posto dei modelli 3D. A 2x gli sprite sono più dettagliati."
 
 #: assets_dev/engine/ui/gameplay/settings_video.yml:455 assets_dev/engine/ui/menu/settings_catalog.yml:427 assets_dev/engine/ui/menu/settings_catalog.yml:437
 #: assets_dev/engine/ui/menu/settings_catalog.yml:443
@@ -97640,7 +97642,7 @@ msgstr "Una copia di questo mondo è stata salvata come {name}"
 msgid ""
 "This character needs the mod {mod} {version}, which is not on in this game. Join with another character."
 msgstr ""
-"Questo personaggio richiede la mod {mod} {version}, che non è attiva in questa partita. Unisciti con un altro personaggio."
+"Questo personaggio richiede la mod {mod} {version}, inattiva in questa partita. Scegli un altro personaggio per unirti alla partita."
 
 #: game/coop/CoopSession.cpp:1229
 msgid "Ending the game: the other players are sent this world to keep ..."
@@ -97751,7 +97753,7 @@ msgstr[1] ""
 # machine translation (Claude), review
 #: game/coop/CoopSession.cpp:2996
 msgid "Took {item} from the shared pouch."
-msgstr "Preso dalla borsa comune: {item}."
+msgstr "Hai preso dalla borsa comune: {item}."
 
 # machine translation (Claude), review
 #: game/coop/CoopSession.cpp:2997
@@ -98703,7 +98705,8 @@ msgstr "Con la muta non si può indossare altro"
 # machine translation (Claude), review
 #: game/gameplay/GameMechanics.cpp:4484
 msgid "Needs {skill} at {mastery} to hold something in the other hand"
-msgstr "Per tenere qualcosa nell’altra mano serve {skill} al grado {mastery}"
+msgstr ""
+"Per impugnare un oggetto nell’altra mano devi raggiungere il grado {mastery} in {skill}"
 
 # machine translation (Claude), review
 #: game/gameplay/GameMechanics.cpp:4491
@@ -99714,7 +99717,7 @@ msgstr "Esiste già un salvataggio con questo nome."
 # machine translation (Claude), review
 #: game/gameplay/GameplayOverlayInputController.cpp:4459
 msgid "Take it from the shared pouch into your bags first"
-msgstr "Prima spostatelo dalla borsa comune nelle vostre borse"
+msgstr "Prima sposta l’oggetto dalla borsa comune al tuo inventario"
 
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:1110
 #, python-brace-format
@@ -101160,7 +101163,7 @@ msgstr "La borsa del nuovo bottino è vuota"
 # machine translation (Claude), review
 #: game/gameplay/SharedPouch.cpp:165
 msgid "Nothing of the new loot could go into the shared pouch"
-msgstr "Nulla del nuovo bottino è potuto entrare nella borsa comune"
+msgstr "Non è stato possibile trasferire il nuovo bottino nella borsa comune"
 
 # machine translation (Claude), review
 #: game/gameplay/SharedPouch.cpp:166
@@ -101177,18 +101180,18 @@ msgstr "Un altro giocatore è stato più veloce: non c’è più"
 # machine translation (Claude), review
 #: game/gameplay/SharedPouch.cpp:196
 msgid "You took {item} from the shared pouch"
-msgstr "Avete preso dalla borsa comune: {item}"
+msgstr "Hai preso dalla borsa comune: {item}"
 
 # machine translation (Claude), review
 #: game/gameplay/SharedPouch.cpp:231
 msgid "Your party lacks the skill for this item: another player may have it"
 msgstr ""
-"Al vostro gruppo manca l’abilità per questo oggetto: forse un altro giocatore ce l’ha"
+"Nessuno nel tuo gruppo ha l’abilità necessaria per usare questo oggetto. Forse un altro giocatore ce l’ha"
 
 # machine translation (Claude), review
 #: game/gameplay/SharedPouch.cpp:288
 msgid "Nothing of it could be sold here"
-msgstr "Nulla di tutto ciò si è potuto vendere qui"
+msgstr "Qui non è stato possibile vendere nulla"
 
 # machine translation (Claude), review
 #: game/gameplay/SharedPouch.cpp:307
@@ -101200,17 +101203,17 @@ msgstr[1] "Venduti {count} oggetti condivisi per {gold} monete d’oro."
 # machine translation (Claude), review
 #: game/gameplay/SharedPouch.cpp:143 game/gameplay/SharedPouch.cpp:89
 msgid "The shared pouch is closed: things can only be taken out"
-msgstr "La borsa comune è chiusa: si possono solo prendere oggetti"
+msgstr "La borsa comune è chiusa. Puoi solo prelevare oggetti"
 
 # machine translation (Claude), review
 #: game/gameplay/SharedPouch.cpp:94
 msgid "Quest items are every player's already"
-msgstr "Gli oggetti di missione sono già di tutti i giocatori"
+msgstr "Gli oggetti di missione appartengono già a tutti i giocatori"
 
 # machine translation (Claude), review
 #: game/gameplay/SharedPouch.cpp:99
 msgid "This cannot be given to another player"
-msgstr "Questo non si può dare a un altro giocatore"
+msgstr "Non puoi cedere questo oggetto a un altro giocatore"
 
 # machine translation (Claude), review
 #: game/gameplay/StoryTextFormatter.cpp:40
@@ -101447,7 +101450,8 @@ msgstr "L'oggetto non c'è più"
 # machine translation (Claude), review
 #: game/items/InventoryBags.cpp:423
 msgid "The shared pouch cannot be sorted: it is every player's"
-msgstr "La borsa comune non si può riordinare: è di tutti i giocatori"
+msgstr ""
+"Non puoi riordinare la borsa comune perché è condivisa da tutti i giocatori"
 
 #: game/items/InventoryBags.cpp:431
 msgid "The quest items are the host's world's: they stay where they lie"
@@ -101745,7 +101749,7 @@ msgstr "+{value} resistenza al Corpo!"
 # machine translation (Claude), review
 #: game/items/InventoryItemUseRuntime.cpp:930
 msgid "In a solo game its effect lasts {hours} hours."
-msgstr "Nella partita in solitaria, l’effetto dura {hours} ore."
+msgstr "In una partita in solitaria l’effetto dura {hours} ore."
 
 #: game/items/ItemEnchantRuntime.cpp:1732
 #, python-brace-format
@@ -102571,7 +102575,7 @@ msgstr ""
 msgid ""
 "While a hostile creature that has noticed the party is near, it gives only half its speed."
 msgstr ""
-"Finché nelle vicinanze c'è una creatura ostile che ha notato il gruppo, fornisce solo metà della sua velocità."
+"Se una creatura ostile nelle vicinanze ha notato il gruppo, il bonus alla velocità si dimezza."
 
 #: game/party/WorldSpells.cpp:109
 msgid "30 minutes per point of skill"
@@ -102801,7 +102805,7 @@ msgstr "La classe {class} combatte soltanto con un arco o un blaster"
 # machine translation (Claude), review
 #: game/rules/ClassWeapons.cpp:595
 msgid "A blaster counts as a bow for the {class}."
-msgstr "{class}: il blaster vale come un arco."
+msgstr "Per la classe {class} il blaster equivale a un arco."
 
 # Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
 #: game/rules/ClassWeapons.cpp:667
@@ -105080,7 +105084,7 @@ msgstr "Devi prima ripulire {place} COMPLETAMENTE."
 msgid ""
 "You have cleared this dungeon. Resetting it brings its common monsters back no stronger than now, with no second completion reward."
 msgstr ""
-"Hai ripulito questo sotterraneo. Ripristinandolo, i suoi mostri comuni torneranno non più forti di adesso, senza una seconda ricompensa."
+"Hai ripulito questo sotterraneo. Se lo ripristini, i mostri comuni torneranno senza diventare più forti di adesso. Non riceverai una seconda ricompensa per averlo ripulito."
 
 # machine translation (Claude), review
 #: game/rules/maw/MawMonsterRules.cpp:1542
@@ -105089,16 +105093,16 @@ msgid ""
 msgid_plural ""
 "You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at first, with no second completion reward."
 msgstr[0] ""
-"Hai ripulito questo sotterraneo. Ripristinandolo, tutti i mostri torneranno di {levels} livello più forti, senza una seconda ricompensa."
+"Hai ripulito questo sotterraneo. Se lo ripristini, tutti i mostri torneranno con {levels} livello in più rispetto alla prima volta. Non riceverai una seconda ricompensa per averlo ripulito."
 msgstr[1] ""
-"Hai ripulito questo sotterraneo. Ripristinandolo, tutti i mostri torneranno di {levels} livelli più forti, senza una seconda ricompensa."
+"Hai ripulito questo sotterraneo. Se lo ripristini, tutti i mostri torneranno con {levels} livelli in più rispetto alla prima volta. Non riceverai una seconda ricompensa per averlo ripulito."
 
 # machine translation (Claude), review
 #: game/rules/maw/MawMonsterRules.cpp:1553
 msgid ""
 "You have cleared this dungeon. Resetting it brings its common monsters back hardly stronger than at first, with no second completion reward."
 msgstr ""
-"Hai ripulito questo sotterraneo. Ripristinandolo, i suoi mostri comuni torneranno appena più forti della prima volta, senza una seconda ricompensa."
+"Hai ripulito questo sotterraneo. Se lo ripristini, i mostri comuni torneranno appena più forti della prima volta. Non riceverai una seconda ricompensa per averlo ripulito."
 
 # machine translation (Claude), review
 #: game/rules/maw/MawMonsterRules.cpp:1557
@@ -105107,9 +105111,9 @@ msgid ""
 msgid_plural ""
 "You have cleared this dungeon. Resetting it brings its common monsters back on average {levels} levels stronger than at first, with no second completion reward."
 msgstr[0] ""
-"Hai ripulito questo sotterraneo. Ripristinandolo, i suoi mostri comuni torneranno in media di {levels} livello più forti della prima volta, senza una seconda ricompensa."
+"Hai ripulito questo sotterraneo. Se lo ripristini, i mostri comuni torneranno con in media {levels} livello in più rispetto alla prima volta. Non riceverai una seconda ricompensa per averlo ripulito."
 msgstr[1] ""
-"Hai ripulito questo sotterraneo. Ripristinandolo, i suoi mostri comuni torneranno in media di {levels} livelli più forti della prima volta, senza una seconda ricompensa."
+"Hai ripulito questo sotterraneo. Se lo ripristini, i mostri comuni torneranno con in media {levels} livelli in più rispetto alla prima volta. Non riceverai una seconda ricompensa per averlo ripulito."
 
 #: game/rules/maw/MawMonsterRules.cpp:1574
 msgid ""
@@ -107940,7 +107944,7 @@ msgstr ""
 msgid ""
 "Co-op: when nobody of their own party does, the character also covers other players nearby, and takes the whole blow."
 msgstr ""
-"Co-op: quando nessuno del loro gruppo lo fa, il personaggio copre anche gli altri giocatori vicini e subisce l’intero colpo."
+"In cooperativa il personaggio protegge anche i giocatori vicini se nessuno del loro gruppo li sta proteggendo. In tal caso subisce il colpo per intero."
 
 #: game/ui/GameplayHudOverlaySupport.cpp:1203
 #, python-brace-format
@@ -107951,8 +107955,8 @@ msgstr "Normale: {effect}"
 #: game/ui/GameplayHudOverlaySupport.cpp:121
 msgid "Heals {amount} hit point"
 msgid_plural "Heals {amount} hit points"
-msgstr[0] "Cura {amount} punto ferita"
-msgstr[1] "Cura {amount} punti ferita"
+msgstr[0] "Ripristina {amount} punto ferita"
+msgstr[1] "Ripristina {amount} punti ferita"
 
 #: game/ui/GameplayHudOverlaySupport.cpp:1211
 #, python-brace-format
@@ -107973,8 +107977,8 @@ msgstr "Gran Maestro: {effect}"
 #: game/ui/GameplayHudOverlaySupport.cpp:124
 msgid "Heals each party member for {amount} hit point"
 msgid_plural "Heals each party member for {amount} hit points"
-msgstr[0] "Cura {amount} punto ferita a ogni membro del gruppo"
-msgstr[1] "Cura {amount} punti ferita a ogni membro del gruppo"
+msgstr[0] "Ripristina {amount} punto ferita a ogni membro del gruppo"
+msgstr[1] "Ripristina {amount} punti ferita a ogni membro del gruppo"
 
 # machine translation (Claude), review
 #: game/ui/GameplayHudOverlaySupport.cpp:128
@@ -107993,7 +107997,7 @@ msgstr "{buff} - {duration}"
 msgid ""
 "MAW's challenge for one adventurer: double base HP and SP, a fifth of the experience, no companions."
 msgstr ""
-"La sfida di MAW per un solo avventuriero: PF e punti magia di base raddoppiati, un quinto dell’esperienza, nessun compagno."
+"Sfida MAW per un solo avventuriero. Punti ferita e punti magia di base raddoppiati, un quinto dell’esperienza e nessun compagno."
 
 # machine translation (Claude), review
 #: game/ui/GameplayHudOverlaySupport.cpp:1382
@@ -108132,13 +108136,13 @@ msgstr "Tempo di recupero: N/D"
 # machine translation (Claude), review
 #: game/ui/GameplayHudOverlaySupport.cpp:3035
 msgid "Shared with all players; it stays in the host's world"
-msgstr "Condivisa con tutti i giocatori; resta nel mondo dell’ospitante"
+msgstr ""
+"Condivisa fra tutti i giocatori. Rimane nel mondo di chi ospita la partita"
 
 # machine translation (Claude), review
 #: game/ui/GameplayHudOverlaySupport.cpp:3036
 msgid "Shared with all players: closed, things can only be taken out"
-msgstr ""
-"Condivisa con tutti i giocatori: chiusa, si possono solo prendere oggetti"
+msgstr "Borsa comune chiusa. Tutti i giocatori possono solo prelevare oggetti"
 
 #: game/ui/GameplayHudOverlaySupport.cpp:3039
 msgid "The party's crafting materials (Shift+B)"
@@ -108912,7 +108916,7 @@ msgstr "All’ingresso puoi ripristinarla: {offer}"
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:1013
 msgid "No quest you know matches \"{search}\"."
-msgstr "Nessuna missione conosciuta corrisponde a \"{search}\"."
+msgstr "Nessuna delle missioni che conosci corrisponde a «{search}»."
 
 # Engine 79 - chiave ufficiale v3.13
 #: game/ui/GameplayJournalQuests.cpp:148 game/ui/GameplayJournalQuests.cpp:840 game/ui/GameplayPartyOverlayRenderer.cpp:934
@@ -108934,7 +108938,7 @@ msgstr "Completata"
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:154
 msgid "Can no longer be done"
-msgstr "Non più completabile"
+msgstr "Preclusa"
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:1562
@@ -109002,12 +109006,12 @@ msgstr "Nessuno ti ha ancora affidato questa missione."
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2064
 msgid "Somebody in {place} is waiting to ask you something."
-msgstr "{place}: qualcuno aspetta di chiederti qualcosa."
+msgstr "{place}: qualcuno ha un incarico per te."
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2065
 msgid "Somebody in {place} has not asked you yet."
-msgstr "{place}: qualcuno non ti ha ancora affidato questa missione."
+msgstr "{place}: questa missione deve ancora esserti affidata."
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2072 game/ui/GameplayJournalQuests.cpp:3287
@@ -109017,7 +109021,7 @@ msgstr "Chiedi presso"
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2076
 msgid "The entry is written when you take the quest."
-msgstr "La voce viene scritta quando accetti la missione."
+msgstr "La missione verrà annotata nel diario quando l’accetterai."
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2099
@@ -109036,13 +109040,13 @@ msgstr[1] "{count} missioni iniziano qui"
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2133
 msgid "Each quest gets its own entry when you take it."
-msgstr "Ogni missione avrà la sua voce quando la accetterai."
+msgstr "Ogni missione viene annotata nel diario quando l’accetti."
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2134
 msgid "Knock on doors here: each quest gets its own entry when you take it."
 msgstr ""
-"Bussa alle porte di questo luogo: ogni missione avrà la sua voce quando la accetterai."
+"Bussa alle porte di questo luogo. Ogni missione viene annotata nel diario quando l’accetti."
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2152
@@ -109118,17 +109122,17 @@ msgstr "Affidate insieme"
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2528
 msgid "You chose this side"
-msgstr "Hai scelto questa parte"
+msgstr "Hai scelto questa via"
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2529
 msgid "You took the other side"
-msgstr "Hai scelto l’altra parte"
+msgstr "Hai scelto l’altra via"
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2530
 msgid "A choice: one closes the other"
-msgstr "Una scelta: l’una preclude l’altra"
+msgstr "Scegliere una missione preclude l’altra"
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:2559
@@ -109144,7 +109148,7 @@ msgstr "Scrivi una nota"
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:3234
 msgid "Choose a mark to read its quest."
-msgstr "Scegli un indicatore per leggerne la missione."
+msgstr "Seleziona un indicatore per leggere la missione corrispondente."
 
 #: assets_dev/engine/ui/gameplay/journal.yml:541 assets_dev/engine/ui/menu/settings_catalog.yml:1072 game/ui/GameplayJournalQuests.cpp:3292
 msgid "Zoom in"
@@ -109211,7 +109215,8 @@ msgstr "{land}: nessuna missione in corso."
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:880
 msgid "Talk to the people you meet: who needs help is written down here."
-msgstr "Parla con chi incontri: qui viene annotato chi ha bisogno d’aiuto."
+msgstr ""
+"Parla con chi incontri. Il diario ti ricorderà chi ha bisogno d’aiuto."
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:948
@@ -109223,12 +109228,12 @@ msgstr[1] "{count} da scoprire"
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:968
 msgid "Nothing is recorded here yet."
-msgstr "Qui non è ancora annotato nulla."
+msgstr "Non ci sono ancora annotazioni."
 
 # machine translation (Claude), review
 #: game/ui/GameplayJournalQuests.cpp:969
 msgid "No quest here is in this state."
-msgstr "Nessuna missione qui è in questo stato."
+msgstr "In questo luogo non ci sono missioni nello stato selezionato."
 
 #: game/ui/GameplayJournalTrainers.cpp:1272
 msgid "Skill, mastery, trainer or town"
@@ -109239,9 +109244,9 @@ msgstr "Abilità, maestria, istruttore o città"
 msgid "{count} trainer on {continent}. A {mark} teaches after a quest."
 msgid_plural "{count} trainers on {continent}. A {mark} teaches after a quest."
 msgstr[0] ""
-"{count} istruttore su {continent}. Chi ha un {mark} insegna dopo una missione."
+"{continent}: {count} istruttore. Il simbolo {mark} indica chi insegna solo dopo una missione."
 msgstr[1] ""
-"{count} istruttori su {continent}. Chi ha un {mark} insegna dopo una missione."
+"{continent}: {count} istruttori. Il simbolo {mark} indica chi insegna solo dopo una missione."
 
 #: game/ui/GameplayJournalTrainers.cpp:1406
 #, python-brace-format
@@ -109537,7 +109542,7 @@ msgstr "Getta"
 # machine translation (Claude), review
 #: game/ui/GameplayPartyOverlayRenderer.cpp:10589
 msgid "Share loot"
-msgstr "Condividi"
+msgstr "Condividi bottino"
 
 #: game/ui/GameplayPartyOverlayRenderer.cpp:1060
 msgid "Right-click the map to add your own note"
@@ -109651,13 +109656,13 @@ msgstr "Punti: {value}"
 #: game/ui/GameplayPartyOverlayRenderer.cpp:12019
 msgid "A Lone hero takes no companions. You can still take their belongings."
 msgstr ""
-"Un Eroe solitario non accetta compagni. Puoi comunque prendere i loro averi."
+"Come Eroe solitario non puoi reclutare compagni. Puoi comunque prendere i loro averi."
 
 # machine translation (Claude), review
 #: game/ui/GameplayPartyOverlayRenderer.cpp:12020
 msgid "A solo run takes no companions. You can still take their belongings."
 msgstr ""
-"Un’avventura in solitaria non accetta compagni. Puoi comunque prendere i loro averi."
+"Nelle avventure in solitaria non puoi reclutare compagni. Puoi comunque prendere i loro averi."
 
 #: game/ui/GameplayPartyOverlayRenderer.cpp:12044
 #, python-brace-format
@@ -110544,7 +110549,7 @@ msgstr "Clic: apprendi un grado."
 # machine translation (Claude), review
 #: game/ui/GameplaySoloTalentsPage.cpp:527
 msgid "Right click: put on the action bar."
-msgstr "Clic destro: metti sulla barra azioni."
+msgstr "Clic destro: aggiungi alla barra delle azioni."
 
 #: game/ui/GameplaySoloTalentsPage.cpp:555
 msgid "Keystone · costs no points · one per open slot"
@@ -112885,7 +112890,7 @@ msgstr "{levels}+ livelli in meno"
 # machine translation (Claude), review
 #: game/ui/screens/MainMenuLootFilter.cpp:122
 msgid "Legendary, Celestial, artifact or raises a skill"
-msgstr "Leggendario, Celestiale, artefatto o bonus abilità"
+msgstr "Leggendario, Celestiale, artefatto o con bonus a un’abilità"
 
 #: game/ui/screens/MainMenuLootFilter.cpp:123
 msgid "Legendary, Celestial or artifact"
@@ -112973,7 +112978,7 @@ msgstr "restano a terra, in grigio"
 # machine translation (Claude), review
 #: game/ui/screens/MainMenuLootFilter.cpp:370
 msgid "Keep gear that raises a skill"
-msgstr "Conserva l’equipaggiamento con bonus abilità"
+msgstr "Conserva gli oggetti che aumentano un’abilità"
 
 #: game/ui/screens/MainMenuLootFilter.cpp:377
 #, python-brace-format
@@ -114844,7 +114849,7 @@ msgstr "Gruppo aperto"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:581
 msgid "Recruit companions on the way."
-msgstr "Recluta compagni lungo la strada."
+msgstr "Recluta compagni durante l’avventura."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:584
@@ -114861,7 +114866,7 @@ msgstr "Prima persona con barra delle azioni. Nessun compagno."
 msgid ""
 "MAW challenge in first person: double base HP and SP, a fifth of the XP. No companions."
 msgstr ""
-"Sfida di MAW in prima persona: PF e punti magia di base raddoppiati, un quinto dell’esperienza. Nessun compagno."
+"Sfida MAW in prima persona. Punti ferita e punti magia di base raddoppiati, un quinto dell’esperienza. Nessun compagno."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:597 game/ui/screens/NewGameScreenPartySheet.cpp:652
@@ -114906,7 +114911,7 @@ msgstr "Visuale classica del gruppo"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:685
 msgid "Base HP and SP"
-msgstr "PF/magia di base"
+msgstr "PF e PM di base"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:685 game/ui/screens/NewGameScreenPartySheet.cpp:686
@@ -114916,17 +114921,17 @@ msgstr "Doppio"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:686
 msgid "Training points"
-msgstr "Addestramento"
+msgstr "Punti di addestramento"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:687
 msgid "Recovery time"
-msgstr "Recupero"
+msgstr "Tempo di recupero"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:688
 msgid "Full, split as the party grows"
-msgstr "Piena, divisa se il gruppo cresce"
+msgstr "Intera, divisa tra i membri del gruppo"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:689
@@ -114942,7 +114947,7 @@ msgstr "Piena"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:692
 msgid "Can become a solo run while alone"
-msgstr "Da soli può diventare un’avventura in solitaria"
+msgstr "Se resti solo puoi passare all’avventura in solitaria"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:693
@@ -114952,7 +114957,7 @@ msgstr "Resta un gruppo aperto"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:694
 msgid "Can become a solo run"
-msgstr "Può diventare un’avventura in solitaria"
+msgstr "Puoi passare all’avventura in solitaria"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:694
