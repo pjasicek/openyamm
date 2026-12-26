@@ -3758,7 +3758,7 @@ msgstr "Entra nella Gola"
 msgid ""
 "The vent spits out a swarm of imps. Smash the vent, or more will follow."
 msgstr ""
-"La bocca sputa uno sciame di diavoletti. Distruggetela, o ne arriveranno altri."
+"Dalla bocca esce uno sciame di diavoletti. Distruggetela o ne arriveranno altri."
 
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1021 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1129 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1131
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1134 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1136 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1139
