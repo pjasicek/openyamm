@@ -1041,15 +1041,17 @@ TEST_CASE("sloped ceilings stop at their polygon edge while floors retain suppor
         CAPTURE(cached);
         IndoorFaceGeometryCache cache(map.faces.size());
         auto *geometry = cached ? &cache : nullptr;
+        // By default a ceiling keeps the slack: flyers rely on it at the seams between rooms.
+        CHECK(sampleIndoorCeiling(map, map.vertices, 87, 7, 0, 0, nullptr, geometry).hasCeiling);
         // Extending the plane two units outside the polygon invents a ceiling above the landing.
-        CHECK_FALSE(sampleIndoorCeiling(map, map.vertices, 0, -2, 256, 0, nullptr, geometry).hasCeiling);
-        CHECK_FALSE(sampleIndoorCeiling(map, map.vertices, 87, 7, 0, 0, nullptr, geometry).hasCeiling);
-        CHECK_FALSE(sampleIndoorCeiling(map, map.vertices, -87, 7, 0, 0, nullptr, geometry).hasCeiling);
-        CHECK_FALSE(sampleIndoorCeiling(map, map.vertices, 0, 16, 0, 0, nullptr, geometry).hasCeiling);
-        const auto inside = sampleIndoorCeiling(map, map.vertices, 0, 7, 0, 0, nullptr, geometry);
+        CHECK_FALSE(sampleIndoorCeiling(map, map.vertices, 0, -2, 256, 0, nullptr, geometry, 0.0f).hasCeiling);
+        CHECK_FALSE(sampleIndoorCeiling(map, map.vertices, 87, 7, 0, 0, nullptr, geometry, 0.0f).hasCeiling);
+        CHECK_FALSE(sampleIndoorCeiling(map, map.vertices, -87, 7, 0, 0, nullptr, geometry, 0.0f).hasCeiling);
+        CHECK_FALSE(sampleIndoorCeiling(map, map.vertices, 0, 16, 0, 0, nullptr, geometry, 0.0f).hasCeiling);
+        const auto inside = sampleIndoorCeiling(map, map.vertices, 0, 7, 0, 0, nullptr, geometry, 0.0f);
         REQUIRE(inside.hasCeiling);
         CHECK(inside.height == doctest::Approx(242));
-        const auto edge = sampleIndoorCeiling(map, map.vertices, 0, 0, 0, 0, nullptr, geometry);
+        const auto edge = sampleIndoorCeiling(map, map.vertices, 0, 0, 0, 0, nullptr, geometry, 0.0f);
         REQUIRE(edge.hasCeiling);
         CHECK(edge.height == doctest::Approx(256));
     }

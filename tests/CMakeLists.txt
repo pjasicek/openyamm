@@ -148,6 +148,7 @@ add_executable(openyamm_unit_tests
     ../tools/TextureBlockEncode.cpp
     NativeSpriteTextureCacheTests.cpp
     IndoorCollisionPrimitivesTests.cpp
+    OutdoorCeilingTests.cpp
     IndoorMoverFaceTexelTests.cpp
     IndoorMoversTests.cpp
     IndoorSourceGeometryCompilerTests.cpp

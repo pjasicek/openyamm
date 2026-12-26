@@ -3,6 +3,7 @@
 #include "game/outdoor/OutdoorDecorationMeshCollision.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 #include <optional>
@@ -24,6 +25,9 @@ constexpr float DefaultBodyRadius = 37.0f;
 constexpr float DefaultBodyHeight = 192.0f;
 constexpr float MaxSmallSlopeHeight = 128.0f;
 constexpr float GroundSnapHeight = 1.0f;
+// How far a terrain lift may take the head into a ceiling. The party stands GroundSnapHeight above the ground, so a
+// roof with exactly a body's height of headroom already overlaps it a little.
+constexpr float CeilingLiftTolerance = 3.0f;
 constexpr float CloseToGroundHeight = 32.0f;
 constexpr float ActorGroundSnapDistance = 8.0f;
 constexpr float BModelEdgeSupportHeightSlack = 32.0f;
@@ -1260,14 +1264,73 @@ float pointPolygonDistance2d(float x, float y, const std::vector<bx::Vec3> &vert
     return std::sqrt(distanceSquared);
 }
 
-bool floorRiseHasClearance(
+// How deep the top of a standing body reaches into the faces above it, as the sweep sees it: the round head (the high
+// sphere), not a flat-topped cylinder, so a body that rests against a sloped ceiling is not inside it. Only faces up to
+// 45 degrees off level are ceilings; a steeper overhang is a wall, along which the sweep slides.
+float ceilingPenetration(
+    const std::vector<OutdoorFaceGeometryData> &faces,
+    const std::vector<size_t> &candidateFaceIndices,
+    const bx::Vec3 &feet,
+    float clearanceBottomZ,
+    float radius,
+    float height)
+{
+    const bx::Vec3 head = {feet.x, feet.y, feet.z + std::max(height - radius, radius)};
+    float deepest = 0.0f;
+
+    for (size_t faceIndex : candidateFaceIndices)
+    {
+        const OutdoorFaceGeometryData &geometry = faces[faceIndex];
+
+        if (!outdoorFaceBlocksMovement(geometry)
+            || geometry.normal.z > -WalkableNormalZ
+            || geometry.maxX < feet.x - radius || geometry.minX > feet.x + radius
+            || geometry.maxY < feet.y - radius || geometry.minY > feet.y + radius
+            || geometry.maxZ <= clearanceBottomZ || geometry.minZ >= head.z + radius)
+        {
+            continue;
+        }
+
+        const float planeDistance = vecDot(geometry.normal, vecSubtract(head, geometry.vertices.front()));
+        const bx::Vec3 nearestOnPlane = vecSubtract(head, vecScale(geometry.normal, planeDistance));
+
+        if (isPointInsideOutdoorPolygonProjected(nearestOnPlane, geometry.vertices, geometry.normal))
+        {
+            if (nearestOnPlane.z > clearanceBottomZ)
+            {
+                deepest = std::max(deepest, radius - planeDistance);
+            }
+
+            continue;
+        }
+
+        for (size_t index = 0; index < geometry.vertices.size(); ++index)
+        {
+            const bx::Vec3 &start = geometry.vertices[index];
+            const bx::Vec3 edge = vecSubtract(geometry.vertices[(index + 1) % geometry.vertices.size()], start);
+            const bx::Vec3 toHead = vecSubtract(head, start);
+            const float lengthSquared = vecDot(edge, edge);
+            const float along =
+                lengthSquared > CollisionEpsilon ? std::clamp(vecDot(toHead, edge) / lengthSquared, 0.0f, 1.0f) : 0.0f;
+            const bx::Vec3 nearest = vecScale(edge, along);
+
+            if (start.z + nearest.z > clearanceBottomZ)
+            {
+                deepest = std::max(deepest, radius - vecLength(vecSubtract(toHead, nearest)));
+            }
+        }
+    }
+
+    return deepest;
+}
+
+bool actorFloorRiseHasClearance(
     const std::vector<OutdoorFaceGeometryData> &faces,
     const std::vector<size_t> &candidateFaceIndices,
     const FloorSample &floor,
     const bx::Vec3 &position,
     float radius,
-    float height,
-    bool ceilingsOnly = false)
+    float height)
 {
     const float targetFootZ = floor.height + GroundSnapHeight;
     const float bodyMinZ = position.z + CollisionEpsilon;
@@ -1279,7 +1342,6 @@ bool floorRiseHasClearance(
     {
         const OutdoorFaceGeometryData &geometry = faces[faceIndex];
         if (!outdoorFaceBlocksMovement(geometry)
-            || (ceilingsOnly && geometry.normal.z > -WalkableNormalZ) // steeper ones are walls, which the sweep handles
             || (floor.fromBModel && geometry.bModelIndex == floor.bModelIndex && geometry.faceIndex == floor.faceIndex)
             || geometry.maxX < position.x - radius || geometry.minX > position.x + radius
             || geometry.maxY < position.y - radius || geometry.minY > position.y + radius
@@ -2878,21 +2940,98 @@ OutdoorMoveState OutdoorMovementController::resolveMoveForBody(
         FloorSupportMode::IncludeBModels,
         retainBModelEdgeSupport);
 
-    if (pDebugInfo != nullptr)
-    {
-        pDebugInfo->finalFloor = outdoorMoveFloorDebugInfo(finalFloor);
-    }
-
     if (retainBModelEdgeSupport
         && steppedBModelFloorSupport
         && (!finalFloor.hasFloor || steppedBModelFloorSupport->height >= finalFloor.height)
         && partyNewPosition.z <= steppedBModelFloorSupport->height + GroundSnapHeight)
     {
         finalFloor = *steppedBModelFloorSupport;
-        if (pDebugInfo != nullptr)
+    }
+
+    // Terrain support is snapped after the sweeps. On a rising slope that lift can push the head through a low roof the
+    // sweep at the old foot height had cleared. BModel steps check their own headroom (bModelStepHasHeadroom).
+    const auto liftTakesHeadIntoCeiling = [&]() -> bool
+    {
+        const float liftedFootZ = finalFloor.height + GroundSnapHeight;
+
+        if (!finalFloor.hasFloor
+            || finalFloor.fromBModel
+            || liftedFootZ <= std::max(partyNewPosition.z, state.footZ + CollisionEpsilon))
         {
-            pDebugInfo->finalFloor = outdoorMoveFloorDebugInfo(finalFloor);
+            return false;
         }
+
+        // What the lifted feet stand above is not overhead, unless the head passed it on the way up.
+        const float clearanceBottomZ = std::min(liftedFootZ, state.footZ + bodyHeight);
+        return ceilingPenetration(m_faces, candidateFaceIndices, {partyNewPosition.x, partyNewPosition.y, liftedFootZ},
+            clearanceBottomZ, bodyRadius, bodyHeight) > CeilingLiftTolerance;
+    };
+
+    if (!bModelGround && !steppedBModelFloorSupport && liftTakesHeadIntoCeiling())
+    {
+        const auto collectFacesAround = [&](float x, float y)
+        {
+            const float reach = std::max(bodyRadius, FloorCheckSlack);
+            collectFaceCandidates(x - reach, y - reach, x + reach, y + reach, candidateFaceIndices);
+        };
+        const float sweptFootZ = partyNewPosition.z;
+        collectFacesAround(state.x, state.y);
+        // A party that is already inside a ceiling (an old save, a teleport) may walk out of it any way it can.
+        const bool startsInsideCeiling = ceilingPenetration(m_faces, candidateFaceIndices,
+            {state.x, state.y, state.footZ}, state.footZ, bodyRadius, bodyHeight) > CeilingLiftTolerance;
+        const bx::Vec3 alongX = {partyInputSpeed.x, 0.0f, 0.0f};
+        const bx::Vec3 alongY = {0.0f, partyInputSpeed.y, 0.0f};
+        const bool mostlyAlongX = std::fabs(alongX.x) >= std::fabs(alongY.y);
+        // Slide along the ceiling with the larger part of the move, else the smaller one, else stay. The ordinary
+        // landing below decides the height there.
+        const std::array<bx::Vec3, 3> fallbackSpeeds = {{
+            mostlyAlongX ? alongX : alongY,
+            mostlyAlongX ? alongY : alongX,
+            {0.0f, 0.0f, 0.0f}
+        }};
+
+        for (size_t index = 0; index < fallbackSpeeds.size() && !startsInsideCeiling; ++index)
+        {
+            partyNewPosition = {state.x, state.y, sweptFootZ};
+
+            if (index + 1 < fallbackSpeeds.size())
+            {
+                // A part of the move is a move of its own: walls stop it like any other.
+                bx::Vec3 slideSpeed = fallbackSpeeds[index];
+                runCollisionPass(partyNewPosition, slideSpeed, partyNotOnModel, 1);
+
+                if (steppedBModelFloorSupport || partyNewPosition.z != sweptFootZ)
+                {
+                    steppedBModelFloorSupport.reset();
+                    continue;
+                }
+            }
+
+            collectFacesAround(partyNewPosition.x, partyNewPosition.y);
+            finalFloor = queryFloorLevel(
+                *m_pOutdoorMapData,
+                bModelGround,
+                m_faces,
+                state,
+                &candidateFaceIndices,
+                bodyRadius,
+                FloorSelectionHeightTolerance,
+                partyNewPosition.x,
+                partyNewPosition.y,
+                partyNewPosition.z,
+                FloorSupportMode::IncludeBModels,
+                retainBModelEdgeSupport);
+
+            if (!liftTakesHeadIntoCeiling())
+            {
+                break;
+            }
+        }
+    }
+
+    if (pDebugInfo != nullptr)
+    {
+        pDebugInfo->finalFloor = outdoorMoveFloorDebugInfo(finalFloor);
     }
 
     const float finalGroundLevel =
@@ -2949,27 +3088,6 @@ OutdoorMoveState OutdoorMovementController::resolveMoveForBody(
         // The void's floor (terrain.void) is no ground: a party that walked over the world's edge is lifted back onto
         // the rim by the map's rescue, whose fall is the only one it takes.
         fallDistance = 0.0f;
-    }
-
-    // Terrain support is snapped after the horizontal/vertical sweeps. On a rising slope that lift can
-    // push the head through a low roof even though the sweep at the old foot height was clear. Validate the
-    // final standing volume, just as for an actor's floor rise, before committing either the XY or Z move.
-    // BModel steps already use bModelStepHasHeadroom; their edge support is deliberately different.
-    if (!bModelGround && !finalFloor.fromBModel && !steppedBModelFloorSupport
-        && partyNewPosition.z > state.footZ + CollisionEpsilon)
-    {
-        FloorSample raisedSupport = finalFloor;
-        raisedSupport.height = partyNewPosition.z - GroundSnapHeight;
-        // A terrain lift may put the feet above a low tread/bridge underside: that is not overhead.
-        // For a very large lift still cover the head's entire ascent, so it cannot tunnel past a roof.
-        const float clearanceBottom = std::min(partyNewPosition.z, state.footZ + bodyHeight);
-        if (!floorRiseHasClearance(m_faces, candidateFaceIndices, raisedSupport,
-                {partyNewPosition.x, partyNewPosition.y, clearanceBottom}, bodyRadius, bodyHeight, true))
-        {
-            OutdoorMoveState blocked = state;
-            blocked.verticalVelocity = std::min(partyInputSpeed.z, 0.0f);
-            return blocked;
-        }
     }
 
     OutdoorMoveState result = {};
@@ -3161,14 +3279,14 @@ OutdoorMoveState OutdoorMovementController::resolveOutdoorActorMove(
         [&](FloorSample &floor) -> bool
     {
         if (floor.hasFloor && floor.height + GroundSnapHeight > actorPosition.z + CollisionEpsilon
-            && !floorRiseHasClearance(m_faces, candidateFaceIndices, floor, actorPosition, bodyRadius, bodyHeight))
+            && !actorFloorRiseHasClearance(m_faces, candidateFaceIndices, floor, actorPosition, bodyRadius, bodyHeight))
         {
             // An upper floor without clearance must not hide usable support below it.
             floor = queryFloorLevel(
                 *m_pOutdoorMapData, bModelGround, m_faces, state, &candidateFaceIndices, bodyRadius, 0.0f,
                 actorPosition.x, actorPosition.y, actorPosition.z, FloorSupportMode::ActorConditionalBModels);
             if (floor.hasFloor && floor.height + GroundSnapHeight > actorPosition.z + CollisionEpsilon
-                && !floorRiseHasClearance(
+                && !actorFloorRiseHasClearance(
                     m_faces, candidateFaceIndices, floor, actorPosition, bodyRadius, bodyHeight))
             {
                 return false;
@@ -3527,7 +3645,7 @@ OutdoorMoveState OutdoorMovementController::resolveOutdoorActorMove(
                     hasFaceAttribute(pGeometry->attributes, FaceAttribute::Fluid), false,
                     hit.bModelIndex, hit.faceIndex
                 };
-                if (!floorRiseHasClearance(
+                if (!actorFloorRiseHasClearance(
                         m_faces, candidateFaceIndices, stepFloor, actorPosition, bodyRadius, bodyHeight))
                 {
                     actorVelocity.x = 0.0f;

@@ -21,7 +21,6 @@ namespace
 constexpr float GeometryEpsilon = 0.0001f;
 constexpr float FloorSlack = 8.0f;
 static_assert(FloorSlack <= IndoorSectorFaceGrid::PointSlack, "the sector face grid must cover the floor slack");
-constexpr float FloorContainmentSlack = 3.0f;
 constexpr float WalkableSlopeNormalZ = 0.68664550781f;
 constexpr float InitialActorPlacementWallMinHeight = 50.0f;
 constexpr float InitialActorPlacementFloorSlack = 1024.0f;
@@ -457,7 +456,7 @@ bool isPointInsideProjectedPolygon(
 }
 
 bool isPointInsideFaceXYPolygon(const bx::Vec3 &point, const std::vector<bx::Vec3> &vertices,
-    float containmentSlack = FloorContainmentSlack)
+    float containmentSlack = IndoorPolygonEdgeSlack)
 {
     if (vertices.size() < 3)
     {
@@ -2310,7 +2309,8 @@ IndoorCeilingSample sampleIndoorCeiling(
     float z,
     std::optional<int16_t> preferredSectorId,
     const std::vector<uint8_t> *pFaceExclusionMask,
-    IndoorFaceGeometryCache *pGeometryCache
+    IndoorFaceGeometryCache *pGeometryCache,
+    float edgeSlack
 )
 {
     IndoorCeilingSample bestSample = {};
@@ -2352,9 +2352,7 @@ IndoorCeilingSample sampleIndoorCeiling(
 
             const bx::Vec3 point = {x, y, pGeometry->vertices.front().z};
 
-            // Floor support may extend across small tread gaps. A ceiling must stop at its polygon edge:
-            // extrapolating a stair landing's underside can invent a ceiling above the landing itself.
-            if (!isPointInsideFaceXYPolygon(point, pGeometry->vertices, 0.0f))
+            if (!isPointInsideFaceXYPolygon(point, pGeometry->vertices, edgeSlack))
             {
                 continue;
             }

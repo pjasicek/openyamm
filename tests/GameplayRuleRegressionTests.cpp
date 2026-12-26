@@ -13103,7 +13103,7 @@ TEST_CASE("outdoor party cannot be lifted through a ceiling by rising terrain")
         {
             state = controller.resolveMove(state, 256, 0, 0, false, false, false, false, false,
                 512, 0, 4000, 1.0f / 128.0f);
-            CHECK_LE(state.footZ + 192, float(roofHeight) + 0.02f);
+            CHECK_LE(state.footZ + 192, float(roofHeight) + 3.02f);
         }
         CHECK_GT(state.x, 100);
         if (roofHeight == 320)
