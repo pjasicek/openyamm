@@ -21,7 +21,6 @@ namespace
 constexpr float GeometryEpsilon = 0.0001f;
 constexpr float FloorSlack = 8.0f;
 static_assert(FloorSlack <= IndoorSectorFaceGrid::PointSlack, "the sector face grid must cover the floor slack");
-constexpr float FloorContainmentSlack = 3.0f;
 constexpr float WalkableSlopeNormalZ = 0.68664550781f;
 constexpr float InitialActorPlacementWallMinHeight = 50.0f;
 constexpr float InitialActorPlacementFloorSlack = 1024.0f;
@@ -456,7 +455,8 @@ bool isPointInsideProjectedPolygon(
     return inside;
 }
 
-bool isPointInsideFaceXYPolygon(const bx::Vec3 &point, const std::vector<bx::Vec3> &vertices)
+bool isPointInsideFaceXYPolygon(const bx::Vec3 &point, const std::vector<bx::Vec3> &vertices,
+    float containmentSlack = IndoorPolygonEdgeSlack)
 {
     if (vertices.size() < 3)
     {
@@ -491,7 +491,7 @@ bool isPointInsideFaceXYPolygon(const bx::Vec3 &point, const std::vector<bx::Vec
         {
             const float deltaX = point.x - start.x;
             const float deltaY = point.y - start.y;
-            return deltaX * deltaX + deltaY * deltaY <= FloorContainmentSlack * FloorContainmentSlack;
+            return deltaX * deltaX + deltaY * deltaY <= containmentSlack * containmentSlack;
         }
 
         const float projected =
@@ -501,7 +501,7 @@ bool isPointInsideFaceXYPolygon(const bx::Vec3 &point, const std::vector<bx::Vec
         const float closestY = start.y + segmentY * clampedProjected;
         const float deltaX = point.x - closestX;
         const float deltaY = point.y - closestY;
-        return deltaX * deltaX + deltaY * deltaY <= FloorContainmentSlack * FloorContainmentSlack;
+        return deltaX * deltaX + deltaY * deltaY <= containmentSlack * containmentSlack;
     };
 
     bool inside = false;
@@ -2309,7 +2309,8 @@ IndoorCeilingSample sampleIndoorCeiling(
     float z,
     std::optional<int16_t> preferredSectorId,
     const std::vector<uint8_t> *pFaceExclusionMask,
-    IndoorFaceGeometryCache *pGeometryCache
+    IndoorFaceGeometryCache *pGeometryCache,
+    float edgeSlack
 )
 {
     IndoorCeilingSample bestSample = {};
@@ -2351,7 +2352,7 @@ IndoorCeilingSample sampleIndoorCeiling(
 
             const bx::Vec3 point = {x, y, pGeometry->vertices.front().z};
 
-            if (!isPointInsideFaceXYPolygon(point, pGeometry->vertices))
+            if (!isPointInsideFaceXYPolygon(point, pGeometry->vertices, edgeSlack))
             {
                 continue;
             }
