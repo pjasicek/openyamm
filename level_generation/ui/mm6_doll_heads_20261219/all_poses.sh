@@ -2,7 +2,10 @@
 # all_poses.sh <character row> <out.png> [scratch dir]
 # Five game runs (no weapon, sword, sword + small round shield, two-hander, two swords) with doll 1 showing the row,
 # the doll cropped from each screenshot, side by side in one image. Windows/MSYS: run from the repo root.
+# Several at a time only with a copy of the game under its own name each (BIN=build/game/openyamm_l1.exe): the script
+# stops the games it started by their file name.
 set -u
+BIN=${BIN:-build/game/openyamm.exe}; EXE=$(basename "$BIN")
 ROW=$1; OUT=$2; S=${3:-${TMPDIR:-/tmp}/all_poses_$ROW}
 mkdir -p "$S"
 PY=$(which python)
@@ -19,12 +22,12 @@ for k in none sword shield two dual; do
     for try in 1 2 3; do
         # On Windows run_game.py's terminate() stops only the stdbuf wrapper: the game keeps running. Stop the
         # openyamm.exe processes this run started (new PIDs with our binary), and nothing else.
-        before=$(powershell -NoProfile -c "(Get-Process openyamm -ErrorAction SilentlyContinue).Id" | tr -d '\r')
+        before=$(powershell -NoProfile -c "(Get-Process ${EXE%.exe} -ErrorAction SilentlyContinue).Id" | tr -d '\r')
         "$PY" tools/run_game.py "allposes_${ROW}_$k" --visible --world mm6 --map oute3.odm \
-            --binary build/game/openyamm.exe --warmup 3 --seconds 14 --set debug.startup_console_file="$C" \
+            --binary "$BIN" --warmup 3 --seconds 14 --set debug.startup_console_file="$C" \
             --set debug.screenshot_path="$PNG" --set debug.screenshot_delay_seconds=7 > "$S/run_$k.log" 2>&1
-        for pid in $(powershell -NoProfile -c "Get-CimInstance Win32_Process -Filter \"Name='openyamm.exe'\" |
-                Where-Object { \$_.CommandLine -like '*build\\game\\openyamm.exe*' } |
+        for pid in $(powershell -NoProfile -c "Get-CimInstance Win32_Process -Filter \"Name='$EXE'\" |
+                Where-Object { \$_.CommandLine -like '*build\\game\\$EXE*' } |
                 ForEach-Object { \$_.ProcessId }" | tr -d '\r'); do
             if ! grep -qx "$pid" <<< "$before"; then
                 powershell -NoProfile -c "Stop-Process -Id $pid -Force"

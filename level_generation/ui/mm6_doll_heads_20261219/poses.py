@@ -1,7 +1,8 @@
 """Whole-doll passes: the body with its arm layers in the three arm poses, and the layers cut back out.
 
     python poses.py compose <character row> <layer dir> <work dir>   # in_pose{A,B,C}.png + poses.json
-    python poses.py cut <character row> <layer dir> <work dir> <out dir> [--head-rows N] [--suffix S]
+    python poses.py cut <character row> <layer dir> <work dir> <out dir> [--head-rows N] [--suffix S] [--beside-arm N]
+        [--skin-seams]   # repair grey seams only where skin surrounds them (the men's leather and mail)
         [--taper x0,x1,row0,row1,row2]   # fade hair ending in a straight line inside that body box
     --body-point x,y (both commands): the body origin of <layer dir>'s body, when character_data.txt already has
     the origin of a later, taller body (extend_top.py); girla's 594-row layers are 60,47
@@ -9,6 +10,7 @@
 compose places the layers of <layer dir> (falling back to the installed ones) as the engine does (body at the
 character row's body point, arms at the doll type's hand points; x2 pixels, points x2), on grey 128, cropped to
 the figure and scaled 3x. Run Qwen on each in_pose<P>.png into qwen_pose<P><suffix>.png with --denoise below 1.
+An RGBA qwen_pose file brings its own silhouette in its alpha; an RGB one is cut where it is grey 128.
 cut takes every layer's colours from the pose it shows in, inside that layer's own alpha (so equipment pictures
 and the joins still fit). The body comes from pose A, where an arm hides it from B, then C; its top --head-rows
 rows stay those of <layer dir> (the head pass), blended over 10 rows.
@@ -123,7 +125,7 @@ def defringe(rgba):
     return out
 
 
-def cut(row, layer_dir, work, out, head_rows, suffix, taper=None):
+def cut(row, layer_dir, work, out, head_rows, suffix, taper=None, beside_arm=0, skin_seams=False):
     set_id = assets(row)
     points = geometry(row)
     with open(os.path.join(work, 'poses.json')) as stream:
@@ -132,12 +134,22 @@ def cut(row, layer_dir, work, out, head_rows, suffix, taper=None):
     coverages = {}
     for pose, box in boxes.items():
         width, height = box[2] - box[0], box[3] - box[1]
-        qwen = Image.open(os.path.join(work, f'qwen_pose{pose}{suffix}.png')).convert('RGB')
-        big = qwen.crop((0, 0, width * SCALE, height * SCALE))
-        grey = np.abs(np.asarray(big).astype(np.float64) - GREY).max(axis=2) < 14
-        # Qwen keeps the old seams between layers as thin greyish lines; inside the figure they are not background.
-        figure = ndimage.binary_closing(~grey, iterations=3) | ~grey
-        coverage = figure.reshape(height, SCALE, width, SCALE).mean(axis=(1, 3))
+        qwen = Image.open(os.path.join(work, f'qwen_pose{pose}{suffix}.png'))
+        if qwen.mode == 'RGBA':
+            # The painting brings its own silhouette (the men's grey chain mail and silver shoes are no backdrop).
+            alpha = np.asarray(qwen.crop((0, 0, width * SCALE, height * SCALE)))[..., 3] / 255
+            # Its transparent pixels still hold Qwen's backdrop; the downscale would mix that grey into the edges
+            # and finger gaps, so they take the nearest painted colour first.
+            colours = np.asarray(qwen.convert('RGB').crop((0, 0, width * SCALE, height * SCALE)))
+            _, (iy, ix) = ndimage.distance_transform_edt(alpha < 0.5, return_indices=True)
+            big = Image.fromarray(colours[iy, ix])
+            coverage = alpha.reshape(height, SCALE, width, SCALE).mean(axis=(1, 3))
+        else:
+            big = qwen.convert('RGB').crop((0, 0, width * SCALE, height * SCALE))
+            grey = np.abs(np.asarray(big).astype(np.float64) - GREY).max(axis=2) < 14
+            # Qwen keeps the old seams between layers as thin greyish lines; inside the figure they are no background.
+            figure = ndimage.binary_closing(~grey, iterations=3) | ~grey
+            coverage = figure.reshape(height, SCALE, width, SCALE).mean(axis=(1, 3))
         small = np.asarray(big.resize((width, height), Image.LANCZOS)).astype(np.float64)
         # Where the original's stepped edge sticks out past Qwen's figure, take the nearest painted colour.
         _, (iy, ix) = ndimage.distance_transform_edt(coverage < 0.99, return_indices=True)
@@ -180,9 +192,28 @@ def cut(row, layer_dir, work, out, head_rows, suffix, taper=None):
                     if other not in boxes:
                         continue
                     only = visible(other, 'bod')[y0:y0 + h, x0:x0 + w] & ~shown_a
-                    weight = np.clip(ndimage.distance_transform_edt(only) / 3, 0, 1)[..., None]
+                    # eased in from the body pose A shows only: a narrow strip along the outline (maleb's vest edge
+                    # beside the raised arm) would otherwise keep pose A's arm colours
+                    weight = (np.clip(ndimage.distance_transform_edt(~shown_a) / 3, 0, 1) * only)[..., None]
                     result[..., :3] = result[..., :3] * (1 - weight) + paintings[other][y0:y0 + h, x0:x0 + w] * weight
                     shown_a = shown_a | only
+                if beside_arm and 'C' in boxes:
+                    # Qwen paints the arms a little off MMerge's: pose A's hanging arm wider than the rhd layer
+                    # (the excess lies on the body), pose C's upper arm along the side where MMerge has the vest
+                    # edge; once B and C raise the arm both stay as a thin skin strip. Within beside_arm px of the
+                    # hanging arm the body keeps MMerge's own colours there (maleb's dark vest edge): they fit A,
+                    # where the arm keeps MMerge's width, and C.
+                    arm = np.asarray(placed(layer(set_id, 'rhd', layer_dir), points['rhd'], (350, 756)))[..., 3] > 0
+                    arm = arm[y0:y0 + h, x0:x0 + w]
+                    seen_a = visible('A', 'bod')[y0:y0 + h, x0:x0 + w]
+                    seen_c = visible('C', 'bod')[y0:y0 + h, x0:x0 + w]
+                    near = np.clip(1 - ndimage.distance_transform_edt(~arm) / beside_arm, 0, 1) * seen_a * seen_c
+                    under = arm & seen_c & ~seen_a
+                    near_under = np.clip((beside_arm - ndimage.distance_transform_edt(~seen_a)) / 2, 0, 1) * under
+                    weight = np.maximum(near * ~arm, near_under)
+                    weight = weight[..., None]
+                    original = np.asarray(source).astype(np.float64)[..., :3]
+                    result[..., :3] = result[..., :3] * (1 - weight) + original * weight
             else:
                 result[..., :3][mask] = paintings[pose][y0:y0 + h, x0:x0 + w][mask]
             # Where Qwen drew the figure narrower, the layer follows its soft edge; it never grows past the
@@ -199,6 +230,12 @@ def cut(row, layer_dir, work, out, head_rows, suffix, taper=None):
             result[..., 3][closing] = 255
             spread = result[..., :3].max(axis=2) - result[..., :3].min(axis=2)
             seam = joint & mask & (spread < 30)
+            if skin_seams:
+                # Only a grey line in skin is a seam: dark leather and grey mail are colourless too, and took the
+                # nearest coloured pixel in flat patches (maleb's bracers and vest edge).
+                r, g, b = (result[..., k] for k in range(3))
+                skin = (r > 110) & (r - b > 35) & (r > g) & (g > b) & (result[..., 3] > 0)
+                seam &= ndimage.uniform_filter(skin * 1.0, 7) > 0.5
             if seam.any():
                 _, (iy, ix) = ndimage.distance_transform_edt(seam | (result[..., 3] < 200), return_indices=True)
                 result[..., :3][seam] = result[..., :3][iy[seam], ix[seam]]
@@ -227,10 +264,16 @@ def main():
         i = args.index('--head-rows'); head_rows = int(args[i + 1]); del args[i:i + 2]
     if '--suffix' in args:
         i = args.index('--suffix'); suffix = args[i + 1]; del args[i:i + 2]
+    beside_arm = 0
+    if '--beside-arm' in args:
+        i = args.index('--beside-arm'); beside_arm = int(args[i + 1]); del args[i:i + 2]
+    skin_seams = '--skin-seams' in args
+    if skin_seams:
+        args.remove('--skin-seams')
     if args[0] == 'compose':
         compose(int(args[1]), args[2], args[3])
     elif args[0] == 'cut':
-        cut(int(args[1]), args[2], args[3], args[4], head_rows, suffix, taper)
+        cut(int(args[1]), args[2], args[3], args[4], head_rows, suffix, taper, beside_arm, skin_seams)
 
 
 if __name__ == '__main__':
