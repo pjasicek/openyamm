@@ -928,6 +928,17 @@ struct GameplayPetHudState
 
 struct GameplayOverlayInteractionState
 {
+    struct WeaponInspection
+    {
+        const Party *pParty;
+        size_t memberIndex;
+        InventoryItem item;
+        bool equipped;
+
+        bool operator==(const WeaponInspection &) const = default;
+    };
+    HudReading<std::string, WeaponInspection> weaponDamage;
+
     int dialogueBodyScrollLines = 0;
     std::string dialogueBodyText;
     std::string dialogueStatusHint;

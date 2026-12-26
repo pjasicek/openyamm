@@ -1403,6 +1403,30 @@ TEST_CASE("party spell backend sparks uses mastery projectiles and recovery")
     }
 }
 
+TEST_CASE("Weapon preview matches the inventory owner's sheet without equipping the sword")
+{
+    using namespace OpenYAMM::Game;
+    const auto &data = requireRegressionGameData();
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    party.setActiveMemberIndex(1);
+    Character &wearer = *party.member(0);
+    wearer.skills["Sword"] = {"Sword", 4, SkillMastery::Expert};
+    wearer.might = 50;
+    InventoryItem sword;
+    sword.objectDescriptionId = 1;
+    sword.specialEnchantId = data.specialItemEnchantTable.findId(SpecialItemEnchantKind::Fire);
+    const std::string preview = GameMechanics::weaponDamagePreview(party, 0, sword, false);
+    REQUIRE_FALSE(preview.empty());
+    CHECK(wearer.equipment.mainHand == 0);
+    REQUIRE(party.forceEquippedItem(0, EquipmentSlot::MainHand, sword));
+    const auto sheet = GameMechanics::buildCharacterSheetSummary(
+        wearer, &data.itemTable, &data.standardItemEnchantTable, &data.specialItemEnchantTable);
+    CHECK(preview == sheet.combat.meleeDamageText);
+    CHECK(GameMechanics::weaponDamagePreview(party, 0, sword, true) == preview);
+    sword.identified = false;
+    CHECK(GameMechanics::weaponDamagePreview(party, 0, sword, false).empty());
+}
+
 TEST_CASE("party spell backend lets wands bypass learned mastery requirements")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();

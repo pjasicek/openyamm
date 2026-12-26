@@ -2641,6 +2641,47 @@ int GameMechanics::resolveCharacterDisplayedActualPrimaryStat(
     return resolveCharacterSheetActualPrimaryStatValue(character, rawStatId, equippedItemBonuses);
 }
 
+std::string GameMechanics::weaponDamagePreview(const Party &party, size_t memberIndex,
+    const InventoryItem &item, bool alreadyEquipped, CharacterAttackTuning tuning)
+{
+    const Character *pMember = party.member(memberIndex);
+    const ItemTable *pItems = party.itemTable();
+    const ItemDefinition *pWeapon = pItems ? pItems->get(item.objectDescriptionId) : nullptr;
+    if (!pMember || !pWeapon || item.broken || (!item.identified && ItemRuntime::requiresIdentification(*pWeapon)))
+    {
+        return {};
+    }
+
+    const ItemEnchantCategory category = ItemEnchantRuntime::categoryForItem(*pWeapon);
+    const bool bow = category == ItemEnchantCategory::Missile;
+    if (!bow && category != ItemEnchantCategory::OneHandedWeapon && category != ItemEnchantCategory::TwoHandedWeapon)
+    {
+        return {};
+    }
+
+    const auto damage = [&](const Character &wearer)
+    {
+        const CharacterCombatSummary combat = buildCharacterSheetSummary(wearer, pItems,
+            party.standardItemEnchantTable(), party.specialItemEnchantTable(), tuning, party.rules().experience).combat;
+        return bow ? combat.rangedDamageText : combat.meleeDamageText;
+    };
+    if (alreadyEquipped)
+    {
+        return damage(*pMember);
+    }
+    if (const std::optional<CharacterEquipPlan> plan =
+        resolveCharacterEquipPlan(*pMember, *pWeapon, pItems, nullptr, std::nullopt, false))
+    {
+        Party trial = party;
+        std::optional<InventoryItem> displaced;
+        if (trial.tryEquipItemOnMember(memberIndex, plan->targetSlot, item, plan->displacedSlot, false, displaced))
+        {
+            return damage(*trial.member(memberIndex));
+        }
+    }
+    return {};
+}
+
 CharacterSheetSummary GameMechanics::buildCharacterSheetSummary(
     const Character &character,
     const ItemTable *pItemTable,

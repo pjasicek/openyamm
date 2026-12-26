@@ -361,6 +361,9 @@ public:
         const ItemTable *pItemTable,
         const StandardItemEnchantTable *pStandardItemEnchantTable = nullptr,
         const SpecialItemEnchantTable *pSpecialItemEnchantTable = nullptr);
+    // The owner's character sheet damage with this weapon equipped, empty if they cannot equip it.
+    static std::string weaponDamagePreview(const Party &party, size_t memberIndex,
+        const InventoryItem &item, bool alreadyEquipped, CharacterAttackTuning tuning = {});
     // The training fields use `experienceRules`: the party's rules where the sheet is shown.
     static CharacterSheetSummary buildCharacterSheetSummary(
         const Character &character,

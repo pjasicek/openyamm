@@ -6670,6 +6670,28 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
             pViewer,
             GameplayHudOverlaySupport::showsCraftPreview(context));
 
+        const bool equipped = overlay.sourceType == GameplayUiController::ItemInspectSourceType::Equipment;
+        const ItemEnchantCategory category = ItemEnchantRuntime::categoryForItem(*pItemDefinition);
+        if (pViewer && (equipped || overlay.sourceType == GameplayUiController::ItemInspectSourceType::Inventory)
+            && (category == ItemEnchantCategory::OneHandedWeapon || category == ItemEnchantCategory::TwoHandedWeapon
+                || category == ItemEnchantCategory::Missile))
+        {
+            const std::string &damage = context.interactionState().weaponDamage.get(
+                {pViewerParty, overlay.sourceMemberIndex, resolvedItemState, equipped}, SDL_GetTicks(), 100,
+                [&]()
+                {
+                    return GameMechanics::weaponDamagePreview(
+                        *pViewerParty, overlay.sourceMemberIndex, resolvedItemState, equipped,
+                        characterAttackTuningFromSettings(context.settingsSnapshot()));
+                });
+            if (!damage.empty())
+            {
+                rulesetLines.insert(rulesetLines.begin(), ItemInspectLine{
+                    Engine::tr("{name} deals {damage} damage", {{"name", pViewer->name}, {"damage", damage}}),
+                    0xe4c793});
+            }
+        }
+
         // Hesper's implants (DECISIONS H-91): the effect at its stage and the viewer's Implants, how it grows, stage
         // II's (dimmed until reached), the kills to it and the viewer's own Implants.
         if (const ImplantDefinition *pImplant = context.itemTable()->implant(pItemDefinition->itemId))
