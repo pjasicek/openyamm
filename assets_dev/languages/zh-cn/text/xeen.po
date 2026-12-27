@@ -377,7 +377,7 @@ msgstr "纽卡斯尔：主堡建好了（5 枚巨额币）。铁匠铺和训练�
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:9
 msgid ""
 "Madame Oorla: the Dragon Pharaoh's orb must go to Ellinger first. His tower's word is his own name."
-msgstr "乌拉夫人：龙法老的宝珠必须先交给埃林格。他塔门的口令就是他自己的名字。"
+msgstr "乌拉夫人：龙法老的宝珠必须先交给埃林格。他塔门的口令就是他自己的名字：Ellinger（埃林格）。"
 
 #: assets_dev/worlds/xeen/data_tables/english/award_texts.txt:3
 msgid "Won %u Page battles in the Warzone."
@@ -11533,37 +11533,37 @@ msgstr "失魂岛"
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:1054
 msgid ""
 "The book is blank but for one page with the letters: \"Lt slpng dgs l\" So say the Voweless Knights. A blank line underneath awaits your answer."
-msgstr "书页一片空白，只有一页写着：“Lt slpng dgs l”，无元音骑士如是说。底下留了一行，等着你们写下答案。"
+msgstr "书页一片空白，只有一页写着：“Lt slpng dgs l”，无元音骑士如是说。底下留了一行，等着你们写下答案。（补上元音，写出完整的英文原句）"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:1057
 msgid ""
 "The book is blank but for one page with the letters: \"H wh lghs lst, lghs bst\" So say the Voweless Knights. A blank line underneath awaits your answer."
-msgstr "书页一片空白，只有一页写着：“H wh lghs lst, lghs bst”，无元音骑士如是说。底下留了一行，等着你们写下答案。"
+msgstr "书页一片空白，只有一页写着：“H wh lghs lst, lghs bst”，无元音骑士如是说。底下留了一行，等着你们写下答案。（补上元音，写出完整的英文原句）"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:1060
 msgid ""
 "The book is blank but for one page with the letters: \"Th nds f th mny twgh th nds f th fw\" So say the Voweless Knights. A blank line underneath awaits your answer."
-msgstr "书页一片空白，只有一页写着：“Th nds f th mny twgh th nds f th fw”，无元音骑士如是说。底下留了一行，等着你们写下答案。"
+msgstr "书页一片空白，只有一页写着：“Th nds f th mny twgh th nds f th fw”，无元音骑士如是说。底下留了一行，等着你们写下答案。（补上元音，写出完整的英文原句）"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:1063
 msgid ""
 "The book is blank but for one page with the letters: \"Lv f mny s th rt f ll vl\" So say the Voweless Knights. A blank line underneath awaits your answer."
-msgstr "书页一片空白，只有一页写着：“Lv f mny s th rt f ll vl”，无元音骑士如是说。底下留了一行，等着你们写下答案。"
+msgstr "书页一片空白，只有一页写着：“Lv f mny s th rt f ll vl”，无元音骑士如是说。底下留了一行，等着你们写下答案。（补上元音，写出完整的英文原句）"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:1066
 msgid ""
 "The book is blank but for one page with the letters: \"Dn't lk gft hrs n th mth\" So say the Voweless Knights. A blank line underneath awaits your answer."
-msgstr "书页一片空白，只有一页写着：“Dn't lk gft hrs n th mth”，无元音骑士如是说。底下留了一行，等着你们写下答案。"
+msgstr "书页一片空白，只有一页写着：“Dn't lk gft hrs n th mth”，无元音骑士如是说。底下留了一行，等着你们写下答案。（补上元音，写出完整的英文原句）"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:1069
 msgid ""
 "The book is blank but for one page with the letters: \"Fl nd hs mny r sn prtd\" So say the Voweless Knights. A blank line underneath awaits your answer."
-msgstr "书页一片空白，只有一页写着：“Fl nd hs mny r sn prtd”，无元音骑士如是说。底下留了一行，等着你们写下答案。"
+msgstr "书页一片空白，只有一页写着：“Fl nd hs mny r sn prtd”，无元音骑士如是说。底下留了一行，等着你们写下答案。（补上元音，写出完整的英文原句）"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:1072
 msgid ""
 "The book is blank but for one page with the letters: \"F wshs wr hrss, bggrs wld rd\" So say the Voweless Knights. A blank line underneath awaits your answer."
-msgstr "书页一片空白，只有一页写着：“F wshs wr hrss, bggrs wld rd”，无元音骑士如是说。底下留了一行，等着你们写下答案。"
+msgstr "书页一片空白，只有一页写着：“F wshs wr hrss, bggrs wld rd”，无元音骑士如是说。底下留了一行，等着你们写下答案。（补上元音，写出完整的英文原句）"
 
 # imported from xeen_zz-v3.2.po
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:373
@@ -11791,22 +11791,22 @@ msgstr "拿去"
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:957
 msgid ""
 "Merchant of the Elements: \"Between Fire and Air I constantly travel, a simple clue to unravel. What's my cargo?\""
-msgstr "元素商人：“火与风间来回走，谜题不难莫发愁。我运的，是什么货？”"
+msgstr "元素商人：“火与风间来回走，谜题不难莫发愁。我运的，是什么货？（填英文：Dust 尘土、Mud 泥巴、Smoke 烟、Steam 蒸汽，四选一）”"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:958
 msgid ""
 "Merchant of the Elements: \"Between Air and Earth I constantly travel, a simple clue to unravel. What's my cargo?\""
-msgstr "元素商人：“风与土间来回走，谜题不难莫发愁。我运的，是什么货？”"
+msgstr "元素商人：“风与土间来回走，谜题不难莫发愁。我运的，是什么货？（填英文：Dust 尘土、Mud 泥巴、Smoke 烟、Steam 蒸汽，四选一）”"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:959
 msgid ""
 "Merchant of the Elements: \"Between Fire and Water I constantly travel, a simple clue to unravel. What's my cargo?\""
-msgstr "元素商人：“火与水间来回走，谜题不难莫发愁。我运的，是什么货？”"
+msgstr "元素商人：“火与水间来回走，谜题不难莫发愁。我运的，是什么货？（填英文：Dust 尘土、Mud 泥巴、Smoke 烟、Steam 蒸汽，四选一）”"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:960
 msgid ""
 "Merchant of the Elements: \"Between Water and Earth I constantly travel, a simple clue to unravel. What's my cargo?\""
-msgstr "元素商人：“水与土间来回走，谜题不难莫发愁。我运的，是什么货？”"
+msgstr "元素商人：“水与土间来回走，谜题不难莫发愁。我运的，是什么货？（填英文：Dust 尘土、Mud 泥巴、Smoke 烟、Steam 蒸汽，四选一）”"
 
 #: assets_dev/worlds/xeen/events/common/xeen_common.lua:992
 msgid "A disembodied voice booms, \"What's the password?\""
@@ -12213,7 +12213,7 @@ msgstr "找到了一片碎纸条，上面写着：IB"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:114 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1065
 msgid ""
 "Let me see... This orb belongs to the Dragon Pharaoh, in his pyramid in the desert. But first it must see Ellinger, the Queen's wizard. He locked himself in his tower with traps, so you will need his key, and at the top his tower will ask whom you seek: say his name, 'Ellinger'."
-msgstr "让我瞧瞧……这颗宝珠是龙法老的，他住在沙漠里的金字塔。不过，宝珠得先给女王的巫师埃林格看看。他把自己锁在塔里，到处是陷阱，所以你们得有他的钥匙。到了塔顶，塔会问你们要找谁，就报他的名字：“埃林格”。"
+msgstr "让我瞧瞧……这颗宝珠是龙法老的，他住在沙漠里的金字塔。不过，宝珠得先给女王的巫师埃林格看看。他把自己锁在塔里，到处是陷阱，所以你们得有他的钥匙。到了塔顶，塔会问你们要找谁，就报他的名字：“埃林格”（Ellinger）。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1210 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1211 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10651
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:10654
@@ -18226,7 +18226,7 @@ msgstr "时机未到，拒绝进入！"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:312 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6782
 msgid ""
 "The time is right. The gate asks Alamar's true name. \"Sheltem,\" you say, and the gate says: Access approved!"
-msgstr "时辰已到。大门问，阿拉玛的真名是什么。你说：“谢尔特姆。”大门说：准许通行！"
+msgstr "时辰已到。大门问，阿拉玛的真名是什么。你说：“谢尔特姆（Sheltem）。”大门说：准许通行！"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:315 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6788
 msgid "Wrong! Access denied!"
@@ -20977,15 +20977,15 @@ msgstr "码头的尽头，是空荡荡的天空。牌子上写着：“天船渡
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d1.lua:409
 msgid "What's the word?"
-msgstr "是哪个词？"
+msgstr "那个词是什么？（中文、英文都可以）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d1.lua:409
 msgid "palindrome"
-msgstr "palindrome"
+msgstr "回文"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d1.lua:409
 msgid "palindromes"
-msgstr "palindromes"
+msgstr "回文词"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d1.lua:419
 msgid "The north gatehouse"
@@ -22547,19 +22547,19 @@ msgstr "百叶窗关得死死的。屋里那位，就喜欢这样。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:12 assets_dev/worlds/xeen/events/maps/xeen_d5.lua:117
 msgid "What am I?"
-msgstr "What am I?"
+msgstr "我是什么？（中文、英文都可以）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:12
 msgid "a witch"
-msgstr "a witch"
+msgstr "一个女巫"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:12
 msgid "witch"
-msgstr "witch"
+msgstr "女巫"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:12
 msgid "witches"
-msgstr "witches"
+msgstr "巫婆"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:124
 msgid "Two small faces at the window. Not quite children's faces. They duck."
@@ -22963,15 +22963,15 @@ msgstr "没人答应。窗上，画着一口大锅。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d5.lua:117
 msgid "a paladin"
-msgstr "a paladin"
+msgstr "一个圣武士"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d5.lua:117
 msgid "paladin"
-msgstr "paladin"
+msgstr "圣武士"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d5.lua:117
 msgid "the paladin"
-msgstr "the paladin"
+msgstr "圣骑士"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d5.lua:126 assets_dev/worlds/xeen/events/maps/xeen_d5.lua:128 assets_dev/worlds/xeen/events/maps/xeen_d5.lua:232
 msgid "The Last Water"
@@ -23382,24 +23382,24 @@ msgstr "你们在寻找什么？"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:193
 msgid "AIR"
-msgstr "AIR"
+msgstr "风"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:193 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:207 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:221
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:235 assets_dev/worlds/xeen/events/maps/xeen_dd02.lua:153
 msgid "Answer?"
-msgstr "回答？"
+msgstr "回答？（中文、英文都可以）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:207
 msgid "EARTH"
-msgstr "EARTH"
+msgstr "土"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:221
 msgid "FIRE"
-msgstr "FIRE"
+msgstr "火"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:235
 msgid "WATER"
-msgstr "WATER"
+msgstr "水"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:252 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:262
 msgid "Ellinger's Tower's hatch"
@@ -24623,11 +24623,11 @@ msgstr "铜锣余音未绝。旁边的楼梯门开了。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:136 assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:157 assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:178
 msgid "Ring gong how many times?"
-msgstr "敲几下锣？"
+msgstr "敲几下锣？（填数字）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:136 assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:157 assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:178
 msgid "three"
-msgstr "three"
+msgstr "三"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:190
 msgid ""
@@ -24662,7 +24662,7 @@ msgstr "《神偷大全》"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:22
 msgid "Ali Baba Chest. What's the password?"
-msgstr "阿里巴巴宝箱。口令是什么？"
+msgstr "阿里巴巴宝箱。口令是什么？（中文、英文都可以）"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:23
@@ -24671,7 +24671,7 @@ msgstr "密码是什么？"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:23
 msgid "open sesame"
-msgstr "open sesame"
+msgstr "芝麻开门"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:23
 msgid "opensesame"
@@ -26311,7 +26311,7 @@ msgstr "NCC-1701"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd15.lua:382
 msgid "Registry?"
-msgstr "注册号？"
+msgstr "注册号？（填数字）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd15.lua:410
 msgid "The gilded cage sinks to the grand stair."
@@ -26421,19 +26421,19 @@ msgstr "一道奇异的能量场里，悬浮着一个人影。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:124
 msgid "To boldly go..."
-msgstr "To boldly go..."
+msgstr "To boldly go...（《星际迷航》的名句，请接下半句：where no man...，中文答“前人未至之地”）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:124
 msgid "where no man has gone before"
-msgstr "where no man has gone before"
+msgstr "前人未至之地"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:124
 msgid "where no man has gone before!"
-msgstr "where no man has gone before!"
+msgstr "前人未曾到达的地方"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:124
 msgid "where no man has gone before."
-msgstr "where no man has gone before."
+msgstr "前人未至之境"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:128 assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:130
 msgid "Exit Escape Pod 1"
@@ -26587,7 +26587,7 @@ msgstr "真名之门"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd17.lua:325
 msgid "The time is right. What is Alamar's true name?"
-msgstr "时机到了。阿拉玛的真名是什么？"
+msgstr "时机到了。阿拉玛的真名是什么？（中文、英文都可以）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd17.lua:338 assets_dev/worlds/xeen/events/maps/xeen_dd17.lua:343
 msgid "The roof hatch"
@@ -27539,15 +27539,15 @@ msgstr "名字之门敞开着。"
 #: assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:21
 msgid ""
 "The book seems to be an account of one of Picard's favorite adventurers. You open it to a random page: ...Encoplius loosened his short sword in its scabbard. It looked like yet another fight with the hated mad fools. Bargus, the party's sorcerer, began to tremble with fright..."
-msgstr "书里写的，像是皮卡德最喜欢的一位冒险者。随手翻开一页：……恩科普里乌斯松了松鞘里的短剑。看样子，又得跟那群可恨的疯子打一场了。队里的术士巴古斯吓得直哆嗦……"
+msgstr "书里写的，像是皮卡德（Picard）最喜欢的一位冒险者。随手翻开一页：……恩科普里乌斯松了松鞘里的短剑。看样子，又得跟那群可恨的疯子打一场了。队里的术士巴古斯吓得直哆嗦……"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:212 assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:235 assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:113
 msgid "What is my name?"
-msgstr "我的名字是什么？"
+msgstr "我叫什么名字？（中文、英文都可以）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:212 assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:235
 msgid "picard"
-msgstr "picard"
+msgstr "皮卡德"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:232
 msgid "Home of the Aged"
@@ -27562,12 +27562,12 @@ msgstr "铭文"
 #: assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:26
 msgid ""
 "The book seems to be an account of one of Picard's favorite adventurers. You open it to a random page: ...Bruno cut through yet another insane beggar with his massive broadsword. \"As I was saying, this town is great! Just look at this place! An excellent trainer, a bank, a... excuse me...\""
-msgstr "书里写的，像是皮卡德最喜欢的一位冒险者。随手翻开一页：……布鲁诺抡起大阔剑，又砍倒一个疯乞丐。“我刚才说到哪儿了？对，这镇子真不错！瞧瞧这地方！一流的训练师，有钱庄，还有……抱歉，稍等……”"
+msgstr "书里写的，像是皮卡德（Picard）最喜欢的一位冒险者。随手翻开一页：……布鲁诺抡起大阔剑，又砍倒一个疯乞丐。“我刚才说到哪儿了？对，这镇子真不错！瞧瞧这地方！一流的训练师，有钱庄，还有……抱歉，稍等……”"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:31
 msgid ""
 "The book seems to be an account of one of Picard's favorite adventurers. You open it to a random page: And then princess Shiela... EDITOR'S NOTE: THE FOLLOWING TEXT HAS BEEN EXCISED FOR THE MORAL HEALTH OF OUR LOYAL PLAYERS."
-msgstr "书里写的，像是皮卡德最喜欢的一位冒险者。随手翻开一页：然后，希拉公主……编者按：为维护广大忠实玩家的身心健康，以下内容已予删除。"
+msgstr "书里写的，像是皮卡德（Picard）最喜欢的一位冒险者。随手翻开一页：然后，希拉公主……编者按：为维护广大忠实玩家的身心健康，以下内容已予删除。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:36
 msgid "This book has been hollowed out and used to store old cigars."
@@ -27715,7 +27715,7 @@ msgstr "横 13：从飞船里救出来的人。Corak（柯拉克）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:130
 msgid "13 Across: Freed from spaceship. Answer?"
-msgstr "横 13：从飞船里救出来的人。答案？"
+msgstr "横 13：从飞船里救出来的人。答案？（英文 5 个字母，C 开头；也可以填中文）"
 
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:326 assets_dev/worlds/xeen/data_tables/npc.txt:414 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:130
 msgid "Corak"
@@ -27743,15 +27743,15 @@ msgstr "横 1：国王的手杖。Scepter（权杖）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "1 Across: King's Staff. Answer?"
-msgstr "横 1：国王的手杖。答案？"
+msgstr "横 1：国王的手杖。答案？（英文 7 个字母，S 开头；也可以填中文）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Scepter"
-msgstr "Scepter"
+msgstr "权杖"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Scepter of Temporal Distortion"
-msgstr "Scepter of Temporal Distortion"
+msgstr "时间扭曲权杖"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Scepter of Temporal Distortion."
@@ -27763,7 +27763,7 @@ msgstr "Scepter."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Sceptre"
-msgstr "Sceptre"
+msgstr "手杖"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Sceptre of Temporal Distortion"
@@ -27859,7 +27859,7 @@ msgstr "The Xeen’s Sceptre."
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:77 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeen's Scepter"
-msgstr "辛恩权杖"
+msgstr "辛恩的权杖"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeen's Scepter."
@@ -27915,7 +27915,7 @@ msgstr "横 21：禁区那头的城堡。Alamar（阿拉玛）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "21 Across: Castle beyond the Forbidden Zone. Answer?"
-msgstr "横 21：禁区那头的城堡。答案？"
+msgstr "横 21：禁区那头的城堡。答案？（英文 6 个字母，A 开头；也可以填中文）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "Alamar."
@@ -27927,7 +27927,7 @@ msgstr "Castle Alamar."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "The Alamar"
-msgstr "The Alamar"
+msgstr "阿拉玛"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "The Alamar."
@@ -27935,7 +27935,7 @@ msgstr "The Alamar."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "The Castle Alamar"
-msgstr "The Castle Alamar"
+msgstr "阿拉玛城堡"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "The Castle Alamar."
@@ -27951,7 +27951,7 @@ msgstr "横 24：亡灵之城。Necropolis（亡灵之城）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:229
 msgid "24 Across: City of the undead. Answer?"
-msgstr "横 24：亡灵之城。答案？"
+msgstr "横 24：亡灵之城。答案？（英文 10 个字母，N 开头；也可以填中文）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:229
 msgid "Necropolis."
@@ -27975,7 +27975,7 @@ msgstr "横 40：术士之城。Sandcaster（沙堡镇）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:264
 msgid "40 Across: City of sorcerers. Answer?"
-msgstr "横 40：术士之城。答案？"
+msgstr "横 40：术士之城。答案？（英文 10 个字母，S 开头；也可以填中文）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:264
 msgid "Sandcaster."
@@ -27999,7 +27999,7 @@ msgstr "竖 44：埃林格之塔就在这里。Castleview（堡景镇）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:301
 msgid "44 Down: Ellinger's Tower is located here. Answer?"
-msgstr "竖 44：埃林格之塔就在这里。答案？"
+msgstr "竖 44：埃林格之塔就在这里。答案？（英文 10 个字母，C 开头；也可以填中文）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:301
 msgid "Castle View"
@@ -28040,12 +28040,12 @@ msgstr "竖 45：幽灵之城。Winterkill（冬杀镇）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:340
 msgid "45 Down: City of Ghosts. Answer?"
-msgstr "竖 45：幽灵之城。答案？"
+msgstr "竖 45：幽灵之城。答案？（英文 10 个字母，W 开头；也可以填中文）"
 
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:340
 msgid "The Winterkill"
-msgstr "The 冬杀"
+msgstr "冬杀镇"
 
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:340
@@ -28075,7 +28075,7 @@ msgstr "竖 47：要有护身符才能进去。Sphinx（斯芬克斯）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375
 msgid "47 Down: You need an amulet to gain entry. Answer?"
-msgstr "竖 47：要有护身符才能进去。答案？"
+msgstr "竖 47：要有护身符才能进去。答案？（英文 6 个字母，S 开头；也可以填中文）"
 
 # imported from xeen_zz-v3.2.po
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:84 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375
@@ -28088,11 +28088,11 @@ msgstr "Southern Sphinx."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375
 msgid "Sphinx"
-msgstr "Sphinx"
+msgstr "斯芬克斯"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375
 msgid "Sphinx."
-msgstr "Sphinx."
+msgstr "狮身人面像"
 
 # imported from xeen_zz-v3.2.po
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:67 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375 assets_dev/worlds/xeen/events/maps/xeen_x6.lua:274
@@ -28119,7 +28119,7 @@ msgstr "横 5：布莱克方伯爵。Vampire（吸血鬼）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "5 Across: Count Blackfang. Answer?"
-msgstr "横 5：布莱克方伯爵。答案？"
+msgstr "横 5：布莱克方伯爵。答案？（英文 7 个字母，V 开头；也可以填中文）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "A vampire"
@@ -28131,7 +28131,7 @@ msgstr "A vampire."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "The Vampire"
-msgstr "The Vampire"
+msgstr "吸血鬼"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "The Vampire."
@@ -28169,7 +28169,7 @@ msgstr "横 6：被囚禁的女王。Kalindra（卡琳德拉）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "6 Across: Imprisoned Queen. Answer?"
-msgstr "横 6：被囚禁的女王。答案？"
+msgstr "横 6：被囚禁的女王。答案？（英文 8 个字母，K 开头；也可以填中文）"
 
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
@@ -28179,7 +28179,7 @@ msgstr "卡琳德拉"
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Kalindra's"
-msgstr "卡琳德拉's"
+msgstr "卡琳德拉的"
 
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
@@ -28222,7 +28222,7 @@ msgstr "卡琳德拉女王。"
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Kalindra"
-msgstr "The 卡琳德拉"
+msgstr "卡琳德拉"
 
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
@@ -28277,7 +28277,7 @@ msgstr "竖 76：辛恩大陆上的出行方式。Mirror（镜子）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:472
 msgid "76 Down: Way of transportation in the Land of Xeen. Answer?"
-msgstr "竖 76：辛恩大陆上的出行方式。答案？"
+msgstr "竖 76：辛恩大陆上的出行方式。答案？（英文 6 个字母，M 开头；也可以填中文）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:472
 msgid "Mirror."
@@ -28313,7 +28313,7 @@ msgstr "竖 77：他养了条龙当宠物。Xeen（辛恩）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "77 Down: He had a pet dragon. Answer?"
-msgstr "竖 77：他养了条龙当宠物。答案？"
+msgstr "竖 77：他养了条龙当宠物。答案？（英文 4 个字母，X 开头；也可以填中文）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "Lord Xeen."
@@ -28321,7 +28321,7 @@ msgstr "Lord Xeen."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "The Lord Xeen"
-msgstr "The Lord Xeen"
+msgstr "辛恩领主"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "The Lord Xeen."
@@ -28329,7 +28329,7 @@ msgstr "The Lord Xeen."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "The Xeen"
-msgstr "The Xeen"
+msgstr "辛恩"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "The Xeen."
@@ -28341,7 +28341,7 @@ msgstr "Xeen."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:540 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:542 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:973
 msgid "Computer"
-msgstr "Computer"
+msgstr "电脑"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:541
 msgid "Its lights blink in an order you cannot follow."
@@ -28525,7 +28525,7 @@ msgstr ""
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:973
 msgid "\"Computer\""
-msgstr "\"Computer\""
+msgstr "计算机"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:973
 msgid "Code?"
@@ -31736,15 +31736,15 @@ msgstr "“直视巨龙之眼，绝望吧！”\n“答对，或者死！”"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:388
 msgid "\"What is the secret of the Dragon?\""
-msgstr "“龙的秘密是什么？”"
+msgstr "“龙的秘密是什么？”（中文、英文都可以）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:388
 msgid "Infinite"
-msgstr "Infinite"
+msgstr "无穷"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:388
 msgid "Infinity"
-msgstr "Infinity"
+msgstr "无限"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:392 assets_dev/worlds/xeen/events/maps/xeen_x9.lua:394 assets_dev/worlds/xeen/events/maps/xeen_x9.lua:397
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:399 assets_dev/worlds/xeen/events/maps/xeen_x9.lua:402 assets_dev/worlds/xeen/events/maps/xeen_x9.lua:404
@@ -34468,11 +34468,11 @@ msgstr "答错了！门嗡嗡得更响了些，此外什么也没发生。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:312
 msgid "What is the password?"
-msgstr "口令是什么？"
+msgstr "口令是什么？（中文、英文都可以）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:312
 msgid "laboratory"
-msgstr "laboratory"
+msgstr "实验室"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:326 assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:333 assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:336
 #: assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:338
@@ -34646,7 +34646,7 @@ msgstr "疯狂卷轴"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:292
 msgid "STOP!  What is the password?"
-msgstr "站住！口令是什么？"
+msgstr "站住！口令是什么？（中文、英文都可以）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:293
 msgid "Password:"
@@ -34654,11 +34654,11 @@ msgstr "口令："
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:293
 msgid "There wolf"
-msgstr "There wolf"
+msgstr "那边有狼"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:293
 msgid "There-wolf"
-msgstr "There-wolf"
+msgstr "狼在那边"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:293
 msgid "therewolf"
@@ -34718,7 +34718,7 @@ msgstr "拉杆吱呀落下。牢房那边，铁栏缓缓升进了天花板。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:113
 msgid "golux"
-msgstr "golux"
+msgstr "戈卢克斯"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:117 assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:120 assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:123
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:125 assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:128 assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:130
