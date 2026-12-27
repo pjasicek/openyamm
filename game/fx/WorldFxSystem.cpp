@@ -723,7 +723,8 @@ bool WorldFxSystem::configureActorModels(const Engine::AssetFileSystem &assets,
             m_loadingPump();
         }
         if (m_pActorModelManifest != nullptr && m_pActorModelManifest->binds(descriptor)
-            && !m_actorModelBindings.contains(descriptor) && !buildActorModelBinding(descriptor, error))
+            && !m_pActorModelManifest->drawsOriginalSprite(descriptor) && !m_actorModelBindings.contains(descriptor)
+            && !buildActorModelBinding(descriptor, error))
         {
             return false;
         }
@@ -1893,7 +1894,8 @@ void WorldFxSystem::syncActorModelRange(const IGameplayWorldRuntime &world, floa
         // always takes the full path in finishActorPoses, before the first visible frame.
         if (instance != m_actorModels.end() && instance->second.deferredSeconds > 0.0f
             && instance->second.outsideView && worldDeltaSeconds > 0.0f && index != liveActorIndex
-            && !m_pAnimationTrace && !goneCorpse(index))
+            && !m_pAnimationTrace && !goneCorpse(index)
+            && !m_pActorModelManifest->drawsOriginalSprite(instance->second.monsterId))
         {
             ActorModelInstance &model = instance->second;
             GameplayIdleActorPose pose;
@@ -1932,9 +1934,9 @@ void WorldFxSystem::syncActorModelRange(const IGameplayWorldRuntime &world, floa
             continue;
         }
         const MonsterEntry *pMonster = pMonsters->findById(state.monsterId);
-        if (pMonster == nullptr)
+        if (pMonster == nullptr || m_pActorModelManifest->drawsOriginalSprite(state.monsterId))
         {
-            continue;
+            continue;   // a model of it goes in the sweep below
         }
         // The binding follows from the monster; an existing model of the same monster keeps its lookup.
         const ActorModelBinding *pBinding = instance != m_actorModels.end()
@@ -3417,7 +3419,11 @@ const WorldFxSystem::InspectPortrait *WorldFxSystem::syncInspectPortrait(const I
     const MonsterTable *pMonsters = world.monsterTable();
     const MonsterEntry *pMonster = pMonsters != nullptr && world.actorRuntimeState(actorIndex, state)
         ? pMonsters->findById(state.monsterId) : nullptr;
-    const ActorModelBinding *pBinding = pMonster != nullptr ? actorModelBinding(pMonster->internalName) : nullptr;
+    // The popup shows a monster as the world does: the caller draws its sprite when there is no model portrait.
+    const bool sprite = !talk && pMonster != nullptr && m_pActorModelManifest != nullptr
+        && m_pActorModelManifest->drawsOriginalSprite(pMonster->internalName);
+    const ActorModelBinding *pBinding =
+        pMonster != nullptr && !sprite ? actorModelBinding(pMonster->internalName) : nullptr;
     if (pBinding == nullptr)
     {
         releaseInspectPortrait(kind);

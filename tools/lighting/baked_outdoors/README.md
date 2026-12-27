@@ -16,6 +16,7 @@ and the 315° sun with lighter shadows. The previously tested Android package pr
 Run from the repository root. Requires Blender with Cycles and NumPy, and `/usr/bin/python3` with
 PyYAML for reading authoritative scene metadata. Tested with Blender 5.2.2 LTS, CPU, 16 worker threads.
 No Blender MCP connection, downloaded environment image or purchased assets are required.
+Where that Python is elsewhere (MSYS2 on Windows), name it in the environment variable `OPENYAMM_PYTHON3`.
 
 ```sh
 blender --background --factory-startup --python-exit-code 1 \

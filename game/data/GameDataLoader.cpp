@@ -3824,6 +3824,15 @@ void GameDataLoader::setActorModels(bool enabled, const std::string &overrideMan
     }
 }
 
+void GameDataLoader::setOriginalMonsterSprites(bool shown)
+{
+    m_originalMonsterSprites = shown;
+    if (m_pActorModelManifest != nullptr)
+    {
+        m_pActorModelManifest->showOriginalSprites(shown);
+    }
+}
+
 const std::shared_ptr<const ActorModelManifest> &GameDataLoader::actorModelManifest() const
 {
     return m_pActorModelManifest;
@@ -3884,6 +3893,7 @@ bool GameDataLoader::ensureActorModelManifest(const Engine::AssetFileSystem &ass
         return false;
     }
     m_pActorModelManifest = std::move(pManifest);
+    m_pActorModelManifest->showOriginalSprites(m_originalMonsterSprites);
     // The models' attack clips time the monsters' attacks (resolveActorAttackTiming).
     m_monsterTable.setActorModels(m_pActorModelManifest);
     m_actorModelManifestWorldId = m_activeWorldId;

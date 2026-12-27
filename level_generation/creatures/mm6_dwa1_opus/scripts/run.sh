@@ -1,0 +1,2 @@
+# run.sh <script in scripts/> [args]: bench server first, this PC through heavy3.sh when the server is busy (exit 75). Chains that need scipy (clips, weights, export) run on this PC: the server's Python cannot load it
+D=$(dirname $(readlink -f $0)); W=$D/../../opus_wave; r=75; case $1 in c_clips.sh|c_try.sh|c_stop.sh) ;; *) $W/on_server.sh bash $D/"$@"; r=$? ;; esac; [ $r = 75 ] && { $W/heavy3.sh 6 bash $D/"$@"; r=$?; }; echo "exit $r"; exit $r

@@ -1827,32 +1827,32 @@ actors:
 # MM8 Dark Elf warriors: 167 native body pixels at scale 1.299988; palettes 433/434/435.
 - descriptor: Dark Elf Warrior A
   model: worlds/mm8/models/mm8_m432.glb
-  scale: 120.3479285988
+  scale: 143.97
   yaw_offset: -1.570796327
   skin: m432_a
   animation:
-    run: Jog
-    cast: Attack
-    stride_length: 1.9152
-    run_stride_length: 2.6637
-    sprint: Running
-    sprint_stride_length: 3.509
+    run: Running
+    cast: Cast
+    stride_length: 1.62
+    run_stride_length: 2.50
+    sprint: Sprint
+    sprint_stride_length: 2.72
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     sockets:
-      palm_left: Socket_Spell
+      palm_left: Spell
     events:
       attack_melee:
-        impact: 0.973
+        impact: 0.57
       attack_ranged:
-        impact: 0.973
-      cast: {impact: 0.973, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
+        impact: 0.57
+      cast: {impact: 0.57, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 0.7}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1860,36 +1860,36 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m432_sword.glb
-    node: Socket_Sword
+  - model: worlds/mm8/models/mm8_m432_sword_opus.glb
+    node: Sword
 - descriptor: Dark Elf Warrior B
   model: worlds/mm8/models/mm8_m432.glb
-  scale: 120.3479285988
+  scale: 143.97
   yaw_offset: -1.570796327
   skin: m432_b
   animation:
-    run: Jog
-    cast: Attack
-    stride_length: 1.9152
-    run_stride_length: 2.6637
-    sprint: Running
-    sprint_stride_length: 3.509
+    run: Running
+    cast: Cast
+    stride_length: 1.62
+    run_stride_length: 2.50
+    sprint: Sprint
+    sprint_stride_length: 2.72
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     sockets:
-      palm_left: Socket_Spell
+      palm_left: Spell
     events:
       attack_melee:
-        impact: 0.973
+        impact: 0.57
       attack_ranged:
-        impact: 0.973
-      cast: {impact: 0.973, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
+        impact: 0.57
+      cast: {impact: 0.57, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 0.7}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1897,36 +1897,36 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m432_sword.glb
-    node: Socket_Sword
+  - model: worlds/mm8/models/mm8_m432_sword_opus.glb
+    node: Sword
 - descriptor: Dark Elf Warrior C
   model: worlds/mm8/models/mm8_m432.glb
-  scale: 120.3479285988
+  scale: 143.97
   yaw_offset: -1.570796327
   skin: m432_c
   animation:
-    run: Jog
-    cast: Attack
-    stride_length: 1.9152
-    run_stride_length: 2.6637
-    sprint: Running
-    sprint_stride_length: 3.509
+    run: Running
+    cast: Cast
+    stride_length: 1.62
+    run_stride_length: 2.50
+    sprint: Sprint
+    sprint_stride_length: 2.72
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     sockets:
-      palm_left: Socket_Spell
+      palm_left: Spell
     events:
       attack_melee:
-        impact: 0.973
+        impact: 0.57
       attack_ranged:
-        impact: 0.973
-      cast: {impact: 0.973, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
+        impact: 0.57
+      cast: {impact: 0.57, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 0.7}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -1934,29 +1934,29 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m432_sword.glb
-    node: Socket_Sword
+  - model: worlds/mm8/models/mm8_m432_sword_opus.glb
+    node: Sword
 
 # Dragon Hunter / Crusader / Dragonslayer: m456, native palettes 457–459.
 - descriptor: Dragon Hunter A
   model: worlds/mm8/models/mm8_m456.glb
-  scale: 116.61049380213039
+  scale: 111.76
   yaw_offset: -1.570796327
   skin: dragon_hunter_a
   animation:
-    run: Jog
-    stride_length: 1.7252301227500526
-    run_stride_length: 3.2029
+    run: Running
+    stride_length: 1.60
+    run_stride_length: 3.205
     sprint: Sprint
-    sprint_stride_length: 4.2567
+    sprint_stride_length: 4.03
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 45
-      max_pitch_degrees: 25
+      max_yaw_degrees: 25
+      max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 0.436}
-      attack_ranged: {impact: 0.436}
+      attack_melee: {impact: 0.60}
+      attack_ranged: {impact: 0.60}
   clips:
     standing: Standing
     walking: Walking
@@ -1971,23 +1971,23 @@ actors:
     node: Sword
 - descriptor: Dragon Hunter B
   model: worlds/mm8/models/mm8_m456.glb
-  scale: 116.61049380213039
+  scale: 111.76
   yaw_offset: -1.570796327
   skin: dragon_hunter_b
   animation:
-    run: Jog
-    stride_length: 1.7252301227500526
-    run_stride_length: 3.2029
+    run: Running
+    stride_length: 1.60
+    run_stride_length: 3.205
     sprint: Sprint
-    sprint_stride_length: 4.2567
+    sprint_stride_length: 4.03
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 45
-      max_pitch_degrees: 25
+      max_yaw_degrees: 25
+      max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 0.436}
-      attack_ranged: {impact: 0.436}
+      attack_melee: {impact: 0.60}
+      attack_ranged: {impact: 0.60}
   clips:
     standing: Standing
     walking: Walking
@@ -2002,23 +2002,23 @@ actors:
     node: Sword
 - descriptor: Dragon Hunter C
   model: worlds/mm8/models/mm8_m456.glb
-  scale: 116.61049380213039
+  scale: 111.76
   yaw_offset: -1.570796327
   skin: dragon_hunter_c
   animation:
-    run: Jog
-    stride_length: 1.7252301227500526
-    run_stride_length: 3.2029
+    run: Running
+    stride_length: 1.60
+    run_stride_length: 3.205
     sprint: Sprint
-    sprint_stride_length: 4.2567
+    sprint_stride_length: 4.03
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 45
-      max_pitch_degrees: 25
+      max_yaw_degrees: 25
+      max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 0.436}
-      attack_ranged: {impact: 0.436}
+      attack_melee: {impact: 0.60}
+      attack_ranged: {impact: 0.60}
   clips:
     standing: Standing
     walking: Walking
@@ -5643,13 +5643,13 @@ actors:
 - descriptor: Cleric (human male) A
   model: worlds/mm8/models/mm8_m460.glb
   skin: m460_a
-  scale: 110.6059210330404
+  scale: 104.9
   yaw_offset: -1.570796327
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.523
-    run_stride_length: 1.805
+    stride_length: 1.247
+    run_stride_length: 1.80
     upper_body_root: B_Spine
     look:
       nodes:
@@ -5663,31 +5663,31 @@ actors:
       staff_head: Socket_Staff_Head
     events:
       attack_melee:
-        impact: 1.278
-      attack_ranged: {impact: 1.278, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
-      cast: {impact: 1.35, glow: [palm_right, palm_left, staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
+        impact: 0.57
+      attack_ranged: {impact: 0.58, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+      cast: {impact: 1.43, glow: [palm_right, palm_left, staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Attack
+    attack_melee: Strike
     attack_ranged: Attack
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m460_staff.glb
+  - model: worlds/mm8/models/mm8_m460_staff_opus.glb
     node: Staff
 - descriptor: Cleric (human male) B
   model: worlds/mm8/models/mm8_m460.glb
   skin: m460_b
-  scale: 110.6059210330404
+  scale: 104.9
   yaw_offset: -1.570796327
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.523
-    run_stride_length: 1.805
+    stride_length: 1.247
+    run_stride_length: 1.80
     upper_body_root: B_Spine
     look:
       nodes:
@@ -5701,31 +5701,31 @@ actors:
       staff_head: Socket_Staff_Head
     events:
       attack_melee:
-        impact: 1.278
-      attack_ranged: {impact: 1.278, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
-      cast: {impact: 1.35, glow: [palm_right, palm_left, staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
+        impact: 0.57
+      attack_ranged: {impact: 0.58, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+      cast: {impact: 1.43, glow: [palm_right, palm_left, staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Attack
+    attack_melee: Strike
     attack_ranged: Attack
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m460_staff.glb
+  - model: worlds/mm8/models/mm8_m460_staff_opus.glb
     node: Staff
 - descriptor: Cleric (human male) C
   model: worlds/mm8/models/mm8_m460.glb
   skin: m460_c
-  scale: 110.6059210330404
+  scale: 104.9
   yaw_offset: -1.570796327
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.523
-    run_stride_length: 1.805
+    stride_length: 1.247
+    run_stride_length: 1.80
     upper_body_root: B_Spine
     look:
       nodes:
@@ -5739,20 +5739,20 @@ actors:
       staff_head: Socket_Staff_Head
     events:
       attack_melee:
-        impact: 1.278
-      attack_ranged: {impact: 1.278, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
-      cast: {impact: 1.35, glow: [palm_right, palm_left, staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
+        impact: 0.57
+      attack_ranged: {impact: 0.58, glow: [palm_right, palm_left], glow_effect: openyamm:fx/casting_sparkles, release: palm_left}
+      cast: {impact: 1.43, glow: [palm_right, palm_left, staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Attack
+    attack_melee: Strike
     attack_ranged: Attack
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m460_staff.glb
+  - model: worlds/mm8/models/mm8_m460_staff_opus.glb
     node: Staff
 
 # MM8 Ogre peasant: Wimp AI flees; relaxed civilian motion and native silhouette scale.

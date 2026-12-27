@@ -1,0 +1,5 @@
+"""The dragon hunter for film.py, cmp.py, geomgate.py, shcmp.py (copies from mm7_m218_opus/scripts/reduce). Views: name: moment, degrees turned from the camera, tier, corpse."""
+R = '/home/pjasicek/github/OpenYAMM/level_generation/creatures/'
+V = dict(sf=('F_Stand', 0, 0, 0), ss=('F_Stand', 90, 0, 0), sb=('F_Stand', 180, 0, 0), wk=('F_Walk', 90, 0, 0), rn=('F_Run', 90, 0, 0), aw=('F_Wind', 40, 0, 0), at=('F_Hit', 0, 0, 0), ab=('F_Hit', 90, 0, 0), af=('F_Out', 0, 0, 0), ar=('F_Out', 150, 0, 0), dh=('F_Death', 90, 0, 0), dd=('F_Dead', 90, 0, 1), bf=('F_Stand', 0, 1, 0), bb=('F_Stand', 180, 1, 0), cf=('F_Stand', 0, 2, 0), cb=('F_Stand', 180, 2, 0))
+CH = {'mm8_m456': dict(world='mm8', actor=142, ids=(43, 44, 45), scale=116.61, dir=R + 'mm8_m456_opus', weapons=('mm8_m456_sword',), views=V, moments=dict(F_Stand=('Standing', .5), F_Walk=('Walking', .2), F_Run=('Running', .3), F_Wind=('Attack', .40), F_Hit=('Attack', .60), F_Out=('Attack', .80), F_Death=('Death', .5), F_Dead=('Dead', .5)))}
+SPOT = {'mm8': ('out08.odm', -18200., 13400., 2400.)}      # flat, x east along the line, camera south of it looking north

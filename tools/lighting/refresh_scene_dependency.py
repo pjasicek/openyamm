@@ -63,7 +63,7 @@ def main():
                    if fnv(dependency_file(args.assets_root, name).read_bytes()) != value]
         if not changed:
             continue
-        scene_name = str(path.with_suffix('.scene.yml').relative_to(args.assets_root))
+        scene_name = path.with_suffix('.scene.yml').relative_to(args.assets_root).as_posix()
         if [name for name, _, _ in changed] != [scene_name]:
             refused.append(dict(path=str(path), reason='other dependencies changed',
                                 changed=[name for name, _, _ in changed]))

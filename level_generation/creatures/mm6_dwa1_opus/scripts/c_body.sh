@@ -1,0 +1,1 @@
+source $(dirname $0)/env.sh; B body.py | cut -c1-400; S $P/work/body.blend $P/review/c_body.png views=front,left,back,tq zoom=body res=700; S $P/work/body.blend $P/review/c_hand.png zoom=hand views=front,left,right,low res=700

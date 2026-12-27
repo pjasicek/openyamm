@@ -317,13 +317,15 @@ std::optional<RulesetLootFilterPreset> parseRulesetLootFilterPreset(std::string_
     return parseOption<RulesetLootFilterPreset>(LootFilterPresetNames, id);
 }
 
-RulesetLootFilter rulesetLootFilterWithPreset(RulesetLootFilterPreset preset, bool leaveOnGround)
+RulesetLootFilter rulesetLootFilterWithPreset(
+    RulesetLootFilterPreset preset, bool leaveOnGround, bool keepSkillBonuses)
 {
     // Strict turns scrolls into gold as well, Very strict wands and scrolls.
     const auto bit = [](RulesetLootKind kind) { return uint8_t(1u << unsigned(kind)); };
     RulesetLootFilter filter;
     filter.preset = preset;
     filter.leaveOnGround = leaveOnGround;
+    filter.keepSkillBonuses = keepSkillBonuses;
 
     if (preset == RulesetLootFilterPreset::Strict || preset == RulesetLootFilterPreset::VeryStrict)
     {
@@ -341,7 +343,7 @@ RulesetLootFilter rulesetLootFilterWithPreset(RulesetLootFilterPreset preset, bo
 std::string rulesetLootFilterValue(const RulesetLootFilter &filter)
 {
     std::string value = std::string(rulesetLootFilterPresetId(filter.preset)) + ":" + std::to_string(filter.goldKinds)
-        + ":" + (filter.leaveOnGround ? "ground" : "gold");
+        + ":" + (filter.leaveOnGround ? "ground" : "gold") + (filter.keepSkillBonuses ? ":skills" : "");
 
     if (filter.preset == RulesetLootFilterPreset::Custom)
     {

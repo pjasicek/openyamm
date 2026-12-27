@@ -1,0 +1,111 @@
+# Proposed rows of the three women in mail (monsters 253 to 255) for worlds/mm7/models/actors.yml (written by scripts/install_list.py; NOT installed).
+- descriptor: Fighter Chain A
+  model: worlds/mm7/models/mm7_m222.glb
+  scale: 96.0
+  yaw_offset: -1.570796327
+  skin: m222_a
+  animation:
+    run: Running
+    stride_length: 1.619
+    run_stride_length: 2.999
+    sprint: Sprint
+    sprint_stride_length: 3.700
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+      min_pitch_degrees: -10
+    events:
+      attack_melee:
+        impact: 0.77
+      attack_ranged:
+        impact: 0.77
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/mm7/models/mm7_m222_sword_opus.glb
+    node: Sword
+- descriptor: Fighter Chain B
+  model: worlds/mm7/models/mm7_m222.glb
+  scale: 96.0
+  scale_reference: Fighter Chain A
+  yaw_offset: -1.570796327
+  skin: m222_b
+  animation:
+    run: Running
+    stride_length: 1.619
+    run_stride_length: 2.999
+    sprint: Sprint
+    sprint_stride_length: 3.700
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+      min_pitch_degrees: -10
+    events:
+      attack_melee:
+        impact: 0.77
+      attack_ranged:
+        impact: 0.77
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/mm7/models/mm7_m222_sword_opus.glb
+    node: Sword
+- descriptor: Fighter Chain C
+  model: worlds/mm7/models/mm7_m222.glb
+  scale: 96.0
+  scale_reference: Fighter Chain A
+  yaw_offset: -1.570796327
+  skin: m222_c
+  animation:
+    run: Running
+    stride_length: 1.619
+    run_stride_length: 2.999
+    sprint: Sprint
+    sprint_stride_length: 3.700
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+      min_pitch_degrees: -10
+    events:
+      attack_melee:
+        impact: 0.77
+      attack_ranged:
+        impact: 0.77
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/mm7/models/mm7_m222_sword_opus.glb
+    node: Sword

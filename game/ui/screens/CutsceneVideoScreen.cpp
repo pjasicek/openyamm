@@ -29,6 +29,13 @@ bool CutsceneVideoScreen::shouldClose() const
     return m_shouldClose;
 }
 
+void CutsceneVideoScreen::stopPlayback()
+{
+    m_videoPlayer.stop();
+    m_playAttempted = true;
+    m_shouldClose = true;
+}
+
 void CutsceneVideoScreen::onEnter()
 {
     if (m_pGameAudioSystem != nullptr)

@@ -1,0 +1,9 @@
+{
+ "macro": {"gender": 0.0, "age": 0.5, "muscle": 0.88, "weight": 0.34, "proportions": 0.80, "height": 0.50, "race": {"asian": 0.0, "caucasian": 1.0, "african": 0.0}},
+ "upper": {"muscle": 0.62, "weight": 0.40},
+ "face": {"muscle": 0.45, "weight": 0.52},
+ "pose": {"upper": 40, "lower": 33, "leg": 6.5},
+ "head": 1.05,
+ "crown": 1.632,
+ "targets": {"torso-vshape-incr": 0.30, "measure-hips-circ-decr": 0.25, "measure-neck-circ-decr": 0.7, "lr-upperarm-muscle-incr": 0.0, "lr-lowerarm-muscle-incr": 0.35, "lr-upperarm-shoulder-muscle-incr": 0.0, "measure-shoulder-dist-decr": 1.0, "lr-upperleg-muscle-incr": 0.2, "lr-lowerleg-muscle-incr": 0.3, "stomach-tone-incr": 0.5, "breast-point-decr": 1.0, "nipple-point-decr": 1.0, "breast-volume-vert-down": 0.0, "bulge-decr": 1.0, "upperlegs-height-incr": 0.35, "lowerlegs-height-incr": 0.12}
+}

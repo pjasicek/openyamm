@@ -1282,3 +1282,42 @@ effects:
     - {time: 0.8, rgb: [140, 140, 148], transparency: 40}
     - {time: 1, rgb: [140, 140, 148], transparency: 255}
     motion_keys: []
+- id: openyamm:fx/sun_crown
+  display_name: Sun crown flare
+  # The rays of the MM7 cleric of the Sun light up at his blow (sprite frames ad and ae): a soft yellow-white halo behind the rays and short beams
+  # between them. Played on Socket_Rays by actors.yml.
+  duration_seconds: 0.45
+  compatibility_profile: predictable
+  components:
+  - id: 1
+    type: sprite
+    start_seconds: 0
+    end_seconds: 0.45
+    sprite_resource: openyamm:effect-sprite/glow
+    blend: additive
+    offset: [0, 0, -4]
+    scale_keys:
+    - {time: 0, value: 0.55}
+    - {time: 0.4, value: 1.15}
+    - {time: 1, value: 0.95}
+    color_keys:
+    - {time: 0, rgb: [255, 214, 96], transparency: 255}
+    - {time: 0.35, rgb: [255, 232, 140], transparency: 70}
+    - {time: 0.6, rgb: [255, 232, 140], transparency: 80}
+    - {time: 1, rgb: [255, 200, 80], transparency: 255}
+    motion_keys: []
+  - id: 2
+    type: sprite
+    start_seconds: 0.05
+    end_seconds: 0.45
+    sprite_resource: openyamm:effect-sprite/rays
+    blend: additive
+    offset: [0, 0, -4]
+    scale_keys:
+    - {time: 0, value: 0.5}
+    - {time: 1, value: 0.95}
+    color_keys:
+    - {time: 0, rgb: [255, 236, 160], transparency: 255}
+    - {time: 0.3, rgb: [255, 236, 160], transparency: 60}
+    - {time: 1, rgb: [255, 214, 110], transparency: 255}
+    motion_keys: []

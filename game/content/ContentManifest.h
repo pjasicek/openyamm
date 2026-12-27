@@ -327,6 +327,10 @@ struct WorldManifest
     // and draw their glow channel on the ordinary shading (MapCompanionLoadOptions::surfaceGlowWorlds). Xeen; default
     // false, so MM6-MM9 draw no glow with the setting off.
     bool surfaceGlowContent = false;
+    // world.yml originalMonsterSprites: true lets the player's "Original monster sprites" setting draw this world's
+    // maps with the 2D sprites (docs/ORIGINAL_SPRITES.md). MM6-MM8 only: MM9, Xeen and Hesper have no sprites of their
+    // own monsters, so the MM6-MM8 people they borrow stay 3D as well.
+    bool originalMonsterSprites = false;
     // world.yml backFaceCulling: `original` draws the world's BModel and BLV faces from their front side only, as the
     // original MM6-MM8 engines did; `twins` culls only the hidden side of back-to-back faces; `off` (default) draws
     // both sides (game/maps/BackFaceCulling.h, docs/BACK_FACE_CULLING.md).

@@ -1,0 +1,3 @@
+# c_try.sh "<clips>" [rig]: rig if asked, the named clips in full, their strips from the side and front (work in progress, not a gate)
+source $(dirname $0)/env.sh; [ "$2" = rig ] && { B rig_mesh.py | grep -E "RIG|rror"; $P/../claude_shared/gltf_venv/bin/python $P/scripts/tunic_weights.py; }; bash $P/scripts/c_clips.sh full "$1"
+for k in $1; do case $k in Death) v="Death:left:.0,.1,.17,.23,.3,.37,.43,.5,.57,.63 Death:left:.7,.77,.83,.9,.97,1.03,1.1,1.2,1.35,1.5 Death:tq:.0,.1,.17,.23,.3,.37,.43,.5,.57,.63 Death:tq:.7,.77,.83,.9,.97,1.03,1.1,1.2,1.35,1.5";; Attack) v="Attack:tq:14 Attack:left:14";; Hit) v="Hit:tq:10 Hit:front:10 Hit:left:10";; *) v="$k:left:9 $k:tq:9 $k:front:9";; esac; B strip.py $P/review/t_$k.png $v | grep -i error; done; exit 0

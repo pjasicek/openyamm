@@ -1,0 +1,14 @@
+"""lod0.py <in.glb> <out.glb> <triangles>: one try at a lighter LOD0. Left out: triangles never seen in seen0.npz (skin of head and neck, brows and eyes stay: the game turns the head). Collapsed by qem.py with LOD0's own UVs: robe above the hem, back of the top away from the armholes, linings, belt, shins.
+All else is locked: face, hair, hands, cuffs, collar, armholes, front cloth, hem. Only the mesh Cleric changes. Prints the triangles taken per part."""
+import os, subprocess, sys, collections; from pathlib import Path; import numpy as np
+P = Path(__file__).resolve().parents[2]; D = P / 'work/reduce'; sys.path[:0] = [str(P / 'scripts'), str(P.parent / 'lod_repair_claude/scripts'), str(P.parents[2] / 'tools')]
+from glblib import Glb; from splice_lods import compact; from build_actor_lods import write_glb
+IN, OUT, n = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]); PN = np.array([str(x).split('.')[0] for x in np.load(P / 'work/frozen/rig.npz')['parts']]); lab, cen = [], []
+for w in ('Body', 'Head'): q = np.load(P / f'work/geo_{w}.npz'); lab.append(PN[q['part']]); cen.append(q['v'][q['f']].mean(1))
+lab, (x, y, z) = np.concatenate(lab), np.concatenate(cen).T; is_ = lambda *k: np.isin(lab, k); s = np.load(D / 'seen0.npz'); drop = (s['most'] == 0) & ~is_('Eye', 'Brow') & ~(is_('Skin') & (z > 1.42))
+soft = is_('Skirt') & (z > .10) | is_('SkirtIn') & (z > .10) | is_('Top') & (y > .03) & (np.abs(x) < .12) & (z < 1.44) | is_('TopIn') & (y > .03) & (np.abs(x) < .12) & (z < 1.44) | is_('Belt') & (y > 0) | is_('Foot') & (z > .07) | is_('Skin') & (z < 1.30) & (y > 0) & (np.abs(x) < .16)
+np.savez(D / 'lod0_w.npz', w=np.ones(len(lab)), lock=~soft & ~drop, drop=drop, free=np.zeros(len(lab), bool)); subprocess.run([sys.executable, '-W', 'ignore', '-B', str(P / 'scripts/qem.py'), IN, 'Cleric', str(D / 'lod0_t.npz'), str(n), '--weights', str(D / 'lod0_w.npz')], check=True, env={**os.environ, 'OPENBLAS_NUM_THREADS': '2'})
+T = np.load(D / 'lod0_t.npz')[f'tris_{n}']; nB = len(np.load(P / 'work/geo_Body.npz')['f']); new = collections.Counter(lab[T[:, 4] + nB * (T[:, 0] == 1)]); old = collections.Counter(lab); print('dropped unseen', int(drop.sum()), dict(collections.Counter(lab[drop]))); print('LOD0', len(lab), '->', len(T), {k: f'{old[k]}->{new[k]}' for k in sorted(old) if old[k] != new[k]})
+g = Glb(IN); m = next(m for m in g.d['meshes'] if m['name'] == 'Cleric')
+for i, p in enumerate(m['primitives']): F = T[T[:, 0] == i][:, 1:4]; u, ix = np.unique(F, return_inverse=True); p['attributes'] = {k: g.add(g.acc(j)[u], g.d['accessors'][j]['type'], g.d['accessors'][j]['componentType'], k == 'POSITION') for k, j in p['attributes'].items()}; p['indices'] = g.add(ix.reshape(-1, 1), 'SCALAR', 5123)
+B = compact(g.d, bytearray(g.B)); write_glb(OUT, g.d, bytes(B)); print('WROTE', OUT)

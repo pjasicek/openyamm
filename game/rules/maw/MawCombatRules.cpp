@@ -2352,6 +2352,26 @@ void MawCombatRules::resolveCharacterAttack(
     }
 }
 
+MawSheetCrits mawSheetCrits(
+    const MawRules &rules,
+    const Character &character,
+    const CharacterSheetSummary &sheet,
+    const ItemTable &itemTable,
+    int referenceLevel)
+{
+    MawCritInputs inputs = meleeCritInputs(rules, character, sheet, itemTable, referenceLevel);
+    inputs.overcrit = mawWearsLegendaryAffix(character, LegendaryOvercrit);
+    MawSheetCrits crits;
+    crits.melee = mawCrit(inputs);
+    inputs.masterDaggerSkills = {};
+    inputs.grandmasterAxeSkill = 0;
+    crits.weapon = mawCrit(inputs);
+    inputs.kind = MawCritKind::Spell;
+    inputs.intellect = sheet.intellect.actual;
+    crits.spell = mawCrit(inputs);
+    return crits;
+}
+
 double mawDamageTakenPercent(
     const MawRules &rules,
     const Character &character,

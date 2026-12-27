@@ -1563,6 +1563,12 @@ std::string buildRepairPhrase(
                       "{listed} gold, but for you I will charge a mere {price}.",
                       {{"item", itemName}, {"listed", listedPrice}, {"price", actualPrice}});
 }
+
+bool followerRepairsItem(const EventRuntimeState *pEventRuntimeState, const ItemDefinition &itemDefinition)
+{
+    return pEventRuntimeState != nullptr
+        && hiredNpcCanRepairItemKind(pEventRuntimeState->hiredNpcFollowers, itemDefinition.equipStat);
+}
 }
 
 std::vector<uint32_t> HouseServiceRuntime::spellbookShelfSchools(const HouseEntry &houseEntry)
@@ -1864,13 +1870,24 @@ std::string HouseServiceRuntime::buildRepairHoverText(
     const SpecialItemEnchantTable &specialItemEnchantTable,
     const HouseEntry &houseEntry,
     const InventoryItem &item,
-    int effectiveReputation)
+    int effectiveReputation,
+    const EventRuntimeState *pEventRuntimeState)
 {
     const ItemDefinition *pItemDefinition = itemTable.get(item.objectDescriptionId);
 
     if (pItemDefinition == nullptr)
     {
         return Engine::tr("Unavailable");
+    }
+
+    // A hireling who can repair it does, in any shop and for nothing (tryRepairInventoryItem).
+    if (followerRepairsItem(pEventRuntimeState, *pItemDefinition))
+    {
+        return item.broken
+            ? Engine::tr("Your hireling will repair this {item} for free.",
+                  {{"item", itemDisplayName(
+                                item, *pItemDefinition, &standardItemEnchantTable, &specialItemEnchantTable)}})
+            : std::string();
     }
 
     if (!supportsRepair(houseEntry))
@@ -2669,8 +2686,7 @@ bool HouseServiceRuntime::tryRepairInventoryItem(
     }
 
     const bool houseCanRepair = supportsRepair(houseEntry) && isShopItemFamilyAllowed(houseEntry, *pItemDefinition);
-    const bool followerCanRepair = pEventRuntimeState != nullptr
-        && hiredNpcCanRepairItemKind(pEventRuntimeState->hiredNpcFollowers, pItemDefinition->equipStat);
+    const bool followerCanRepair = followerRepairsItem(pEventRuntimeState, *pItemDefinition);
 
     if (!houseCanRepair && !followerCanRepair)
     {

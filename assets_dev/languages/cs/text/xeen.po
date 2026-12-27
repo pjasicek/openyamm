@@ -19291,11 +19291,6 @@ msgid ""
 msgstr ""
 "Cyrano zlato dvakrát přepočítá a podá vám malé chlupaté stvoření. Přede. „Skvělá volba. Prakticky se o sebe starají sami.“"
 
-# machine translation (Codex), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic.txt:223 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3909
-msgid "Companions"
-msgstr "Společníci"
-
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1206 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3910
 msgid ""

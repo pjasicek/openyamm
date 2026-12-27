@@ -769,6 +769,24 @@ Triangles of LOD0 / 1 / 2 / 3; no Meshy credits.
 | `mm7_m294` | 11,911 / 5,647 / 2,548 / 1,621 | 11,911 / 5,027 / 2,237 / 1,457 | 11,899 / 5,557 / 2,370 / 1,451 | 1,782 / 1,373 / 930 / 553 | installed 2026-12-24 with the final outfit; 25 cape points of LOD0 moved by up to 11 mm | `mm7_m294_opus/work/before_reduce/` |
 | `mm8_m444` (sword kept) | 11,860 / 5,000 / 2,099 / 1,200 | 11,860 / 5,000 / 1,900 / 1,200 | 1,599 / 1,599 / 849 / 499 | 1,599 / 1,249 / 849 / 499 | installed 2026-12-24; LOD1 and LOD3 kept (shoulder strap, boot toe) | `mm8_m444_opus/work/before_reduce/` |
 
+## Opus wave, leads C and D (2026-12-25)
+
+User: "ok reduce tris, mainly lod1-lod3". Reduced before the first install; "Before" is the finished rebuild, not the older model it replaced. Rules and lessons: `opus_wave/REDUCTION_BATCH4.md`.
+Triangles of LOD0 / 1 / 2 / 3; no Meshy credits.
+
+| Model | Before | After | Shadow before | Shadow after | Status | Rollback |
+|---|---|---|---|---|---|---|
+| `mm7_m174` | 11,732 / 4,795 / 2,249 / 1,299 | 11,732 / 3,484 / 1,594 / 883 | 1,599 / 1,249 / 849 / 499 | 1,199 / 1,000 / 599 / 349 | installed 2026-12-25; the ray tips of the crown are back on LOD2, LOD3 and the shadows; LOD3 has more open rays than before, none visible at 88 px | `mm7_m174_opus/work/before_reduce/`; the model before the rebuild: `mm7_m174_opus/work/before_install/` |
+| `mm6_mfp` (knife 263 -> 263 / 137 / 72 / 35) | 11,967 / 5,199 / 2,299 / 1,200 | 11,967 / 3,699 / 1,599 / 800 | 1,700 / 1,250 / 800 / 449 | 1,200 / 1,000 / 600 / 350 | installed 2026-12-25 | `mm6_mfp_opus/work/before_reduce/`; the model before the rebuild: `mm6_mfp_opus/work/before_install/` |
+| `mm6_dwa1` (axe 940 / 460 / 256 / 132 -> 940 / 276 / 128 / 64) | 11,927 / 4,887 / 2,199 / 1,300 | 10,834 / 3,485 / 1,500 / 904 | 1,600 / 1,250 / 850 / 500 | 1,200 / 1,000 / 599 / 350 | installed 2026-12-25; the only one with a lighter LOD0 | `mm6_dwa1_opus/work/before_reduce/`; the model before the rebuild: `mm6_dwa1_opus/work/before_install/` |
+| `mm6_bar1` (sword 650 -> 650 / 324 / 134 / 86) | 11,888 / 4,999 / 2,200 / 1,250 | 11,888 / 3,846 / 1,529 / 830 | 1,599 / 1,249 / 799 / 450 | 1,200 / 999 / 599 / 350 | installed 2026-12-25; LOD1 kept its fur cuffs (a lighter one collapsed them); tiny pinholes at LOD1 | `mm6_bar1_opus/work/before_reduce/`; the model before the rebuild: `mm6_bar1_opus/work/before_install/` |
+| `mm6_natm` (spear 336 -> 336 / 162 / 80 / 56, buckler 352 -> 352 / 184 / 112 / 64) | 11,990 / 4,895 / 2,242 / 1,189 | 11,990 / 3,841 / 1,609 / 898 | 1,600 / 1,250 / 849 / 499 | 1,199 / 999 / 600 / 350 | installed 2026-12-25; the feather cape is one closed sheet from LOD2 on; more pinholes between the feathers at LOD1 than before | `mm6_natm_opus/work/before_reduce/`; the model before the rebuild: `mm6_natm_opus/work/before_install/` |
+| `mm7_m222` (sword LOD1 to LOD3 148 / 94 kept) | 11,887 / 4,900 / 2,050 / 1,260 | 11,887 / 3,399 / 1,349 / 789 | see README | 1,199 / 999 / 600 / 350 | installed 2026-12-25 | `mm7_m222_opus/work/` |
+| `mm7_m410` (dagger LOD1 150 -> 95) | 11,267 / 5,000 / 2,200 / 1,300 | 11,267 / 3,900 / 1,500 / 840 | 1,599 / 1,250 / 849 / 500 | 1,200 / 1,000 / 600 / 350 | installed 2026-12-25; below 3,900 slits at the boot rim | `mm7_m410_opus/work/` |
+| `mm8_m432` (sword 200 / 150 / 119 -> 114 / 75 / 46) | 11,810 / 4,840 / 2,116 / 1,260 | 11,810 / 3,449 / 1,399 / 799 | 1,752 / 1,339 / 869 / 501 | 1,200 / 1,000 / 600 / 350 | installed 2026-12-25 | `mm8_m432_opus/work/` |
+| `mm8_m456` | 10,073 / 5,399 / 2,400 / 1,300 | 10,073 / 3,699 / 1,380 / 799 | see README | 1,200 / 1,000 / 600 / 349 | installed 2026-12-25 | `mm8_m456_opus/work/` |
+| `mm8_m460` | 11,986 / 4,900 / 2,193 / 1,292 | 10,800 / 3,399 / 1,443 / 873 | see README | 1,193 / 992 / 593 / 343 | installed 2026-12-25; a few light dots on one robe fold in the LOD2 cast | `mm8_m460_opus/work/` |
+
 ## Walks and runs calmed, no triangle changed (2026-12-23)
 
 `mm6_gua`, `mm6_nobl`, `mm6_sor1`, `mm6_dru1`, `mm6_cle`, `mm6_pmn2`, `mm6_figc`, `mm7_m332`, `mm7_m342`, `mm7_m352`, `mm7_m362`, `mm7_m372`, `mm7_m406` and `mm7_m426` were installed with new

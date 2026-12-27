@@ -132,24 +132,22 @@ void OutdoorLightingData::indexProbes()
     constexpr float EnclosedAmbientShare = 0.02f;
     constexpr float EnclosedSunVisibility = 0.01f;
     probesByCell.clear();
+    enclosedProbesByCell.clear();
     for (uint32_t index = 0; index < probes.size(); ++index)
     {
         const Probe &probe = probes[index];
-
-        if (probe.sunVisibility < EnclosedSunVisibility && ambient(probe) < brightestAmbient * EnclosedAmbientShare)
-        {
-            continue;
-        }
-
         const int32_t x = int32_t(std::floor(probe.position[0] / 512.0f));
         const int32_t y = int32_t(std::floor(probe.position[1] / 512.0f));
-        probesByCell[probeCellKey(x, y)].push_back(index);
+        const bool enclosed =
+            probe.sunVisibility < EnclosedSunVisibility && ambient(probe) < brightestAmbient * EnclosedAmbientShare;
+        (enclosed ? enclosedProbesByCell : probesByCell)[probeCellKey(x, y)].push_back(index);
     }
 }
 
 std::optional<OutdoorLightingData::Probe> OutdoorLightingData::sampleProbe(
     const std::array<float, 3> &position,
-    const std::function<bool(const std::array<float, 3> &)> &visible) const
+    const std::function<bool(const std::array<float, 3> &)> &visible,
+    bool withEnclosed) const
 {
     if (!std::all_of(position.begin(), position.end(),
             [](float value) { return std::isfinite(value) && std::abs(value) < 10000000.0f; }))
@@ -159,27 +157,35 @@ std::optional<OutdoorLightingData::Probe> OutdoorLightingData::sampleProbe(
     const int32_t cellX = int32_t(std::floor(position[0] / 512.0f));
     const int32_t cellY = int32_t(std::floor(position[1] / 512.0f));
     std::vector<std::pair<float, uint32_t>> candidates;
+    const auto addCandidates = [&](const std::unordered_map<uint64_t, std::vector<uint32_t>> &index, uint64_t cell)
+    {
+        const auto found = index.find(cell);
+        if (found == index.end())
+        {
+            return;
+        }
+        for (uint32_t probeIndex : found->second)
+        {
+            float distance = 0.0f;
+            for (size_t axis = 0; axis < 3; ++axis)
+            {
+                const float delta = probes[probeIndex].position[axis] - position[axis];
+                distance += delta * delta;
+            }
+            if (distance <= 2048.0f * 2048.0f)
+            {
+                candidates.emplace_back(distance, probeIndex);
+            }
+        }
+    };
     for (int32_t y = cellY - 1; y <= cellY + 1; ++y)
     {
         for (int32_t x = cellX - 1; x <= cellX + 1; ++x)
         {
-            const auto found = probesByCell.find(probeCellKey(x, y));
-            if (found == probesByCell.end())
+            addCandidates(probesByCell, probeCellKey(x, y));
+            if (withEnclosed)
             {
-                continue;
-            }
-            for (uint32_t index : found->second)
-            {
-                float distance = 0.0f;
-                for (size_t axis = 0; axis < 3; ++axis)
-                {
-                    const float delta = probes[index].position[axis] - position[axis];
-                    distance += delta * delta;
-                }
-                if (distance <= 2048.0f * 2048.0f)
-                {
-                    candidates.emplace_back(distance, index);
-                }
+                addCandidates(enclosedProbesByCell, probeCellKey(x, y));
             }
         }
     }

@@ -136,6 +136,8 @@ struct RulesetLootFilter
     uint8_t goldKinds = 0;
     // A filtered drop stays an item, greyed (no rarity glow), instead of turning into gold.
     bool leaveOnGround = false;
+    // Gear that raises a skill (LootFilterFacts::skillBonus) is always kept, under a preset and Custom alike.
+    bool keepSkillBonuses = false;
     // Custom only: the rules checked from the top, the first that fits deciding, and what becomes of a drop none fits.
     // Each rule carries its own action; goldKinds and leaveOnGround are the presets'.
     std::vector<RulesetLootFilterRule> rules;
@@ -262,7 +264,8 @@ std::string_view rulesetLootFilterPresetId(RulesetLootFilterPreset preset);
 std::string_view rulesetLootFilterPresetName(RulesetLootFilterPreset preset);
 std::optional<RulesetLootFilterPreset> parseRulesetLootFilterPreset(std::string_view id);
 // A preset with the kinds without rarity it turns into gold, keeping what becomes of a filtered drop.
-RulesetLootFilter rulesetLootFilterWithPreset(RulesetLootFilterPreset preset, bool leaveOnGround = false);
+RulesetLootFilter rulesetLootFilterWithPreset(
+    RulesetLootFilterPreset preset, bool leaveOnGround = false, bool keepSkillBonuses = false);
 // The settings row's value for the whole filter, so any change to it counts: "regular:2:gold", and a Custom filter's
 // rules after a '|'.
 std::string rulesetLootFilterValue(const RulesetLootFilter &filter);

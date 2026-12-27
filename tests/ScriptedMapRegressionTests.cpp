@@ -9095,7 +9095,8 @@ TEST_CASE("mm7 walls of mist air elementals resolve their merged sprite frames")
     REQUIRE(pAirElementalCFrame != nullptr);
     const OpenYAMM::Game::ResolvedSpriteTexture airElementalTexture =
         OpenYAMM::Game::SpriteFrameTable::resolveTexture(*pAirElementalCFrame, 0);
-    CHECK_EQ(airElementalTexture.textureName, "m508sa0");
+    // The bitmap itself, or its copy in the optional original sprites' atlas.
+    CHECK((airElementalTexture.textureName == "m508sa0" || airElementalTexture.textureName == "atlas:m508/m508sa0"));
     CHECK_EQ(pAirElementalCFrame->paletteId, 508);
     // The frame is metadata only: the elementals draw models and the image left the runtime on 2026-10-21.
 }

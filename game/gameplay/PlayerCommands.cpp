@@ -474,7 +474,6 @@ void PlayerCommands::updateMissileVolleys(float deltaSeconds)
         return;
     }
 
-    // Turn-based combat that begins during a volley sends the rest at once, as its one action would have.
     const bool turnBased = pWorldRuntime->turnBasedActorMode() != ActorTurnBasedMode::RealTime;
 
     for (size_t index = 0; index < m_missileVolleys.size();)
@@ -524,7 +523,7 @@ bool PlayerCommands::advanceMissileVolley(
         }
     }
 
-    while (pending.nextShotIndex < volley.shots.size() && (turnBased || pending.secondsToNextShot <= 0.0f))
+    while (pending.nextShotIndex < volley.shots.size() && pending.secondsToNextShot <= 0.0f)
     {
         if (volley.channel && pCaster->spellPoints < volley.manaPerMissile)
         {

@@ -1,0 +1,5 @@
+"""Right hand at the blow from work/body_clips.npz, before the cloth is solved: place of the palm, where fingers and palm point, elbow angle. palm.py [clip] [frames]"""
+import sys; from pathlib import Path; import numpy as np
+P = Path(__file__).resolve().parents[1]; g = np.load(P / 'work/base.npz'); c = np.load(P / 'work/body_clips.npz'); ix = {str(n): i for i, n in enumerate(g['names'])}; clip = sys.argv[1] if len(sys.argv) > 1 else 'Attack'; p = c[clip + '|p']; u = lambda v: v / np.linalg.norm(v)
+for f in [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '16,17,18,19,20,22').split(',')]:
+    a, b, h = (p[f, ix[f'B_R_{x}']] for x in ('UpperArm', 'Forearm', 'Hand')); k = [p[f, ix[f'B_R_Finger{i}1']] for i in (1, 4)]; m = (k[0] + k[1]) / 2; fi = u(m - h); n = u(np.cross(k[0] - k[1], fi)); print(f'f{f} palm', (h * .4 + m * .6).round(2), 'elbow', round(float(180 - np.degrees(np.arccos(u(b - a) @ u(h - b))))), 'fingers', fi.round(2), 'palm normal +-', n.round(2), 'forearm', u(h - b).round(2))

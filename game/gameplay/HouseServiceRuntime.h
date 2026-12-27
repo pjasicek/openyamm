@@ -120,7 +120,8 @@ public:
         const SpecialItemEnchantTable &specialItemEnchantTable,
         const HouseEntry &houseEntry,
         const InventoryItem &item,
-        int effectiveReputation = 0);
+        int effectiveReputation = 0,
+        const EventRuntimeState *pEventRuntimeState = nullptr);
     static bool tryBuyStockItem(
         Party &party,
         const ItemTable &itemTable,

@@ -153,6 +153,9 @@ struct OutdoorLightingData
     // The states laid over the base now, and a count of their changes (the renderer re-creates the pages on a change).
     std::vector<uint32_t> landShadeSelection;
     uint32_t landShadeRevision = 0;
+    // Probes that see neither sky nor sun (indexProbes leaves them out of probesByCell): inside a building, or in a
+    // walkable enclosed space such as a cave.
+    std::unordered_map<uint64_t, std::vector<uint32_t>> enclosedProbesByCell;
 
     bool hasBakedSources() const
     {
@@ -171,9 +174,12 @@ struct OutdoorLightingData
     // The two layers of a pair's local light page, each empty without one.
     bool decodeLocalLightPage(uint32_t sunPageIndex, std::vector<uint32_t> &light,
         std::vector<uint32_t> &direction) const;
+    // The four nearest probes with a clear line to the point, weighted. withEnclosed: also the probes that see neither
+    // sky nor sun, which tell a closed space (a cave); lighting leaves them out.
     std::optional<Probe> sampleProbe(
         const std::array<float, 3> &position,
-        const std::function<bool(const std::array<float, 3> &)> &visible) const;
+        const std::function<bool(const std::array<float, 3> &)> &visible,
+        bool withEnclosed = false) const;
 };
 
 uint64_t outdoorLightingContentHash(const std::vector<uint8_t> &bytes);

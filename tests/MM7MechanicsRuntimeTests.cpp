@@ -721,6 +721,22 @@ TEST_CASE("MMerge follower bonuses expose skill, gold, food, and item-service ef
     CHECK_EQ(foundGoldStatusText(noFollowers), "You found 20 gold!");
     CHECK(hiredNpcHasProfession(state.hiredNpcFollowers, 4));
     CHECK_FALSE(hiredNpcCanRepairItemKind(state.hiredNpcFollowers, "Armor"));
+
+    // The Smith, the Armorer and the Alchemist each repair every kind; nobody repairs a gem.
+    for (const uint32_t profession : {1u, 2u, 3u})
+    {
+        EventRuntimeState repairState = {};
+        repairState.hiredNpcFollowers.push_back({1006, profession, 200});
+
+        for (const char *pKind : {"Weapon", "Weapon2", "Missile", "Armor", "Shield", "Boots", "Ring", "WeaponW"})
+        {
+            CAPTURE(profession);
+            CAPTURE(pKind);
+            CHECK(hiredNpcCanRepairItemKind(repairState.hiredNpcFollowers, pKind));
+        }
+
+        CHECK_FALSE(hiredNpcCanRepairItemKind(repairState.hiredNpcFollowers, "Gem"));
+    }
 }
 
 TEST_CASE("MMerge follower luck and resistance bonuses are visible in character summaries")
@@ -952,6 +968,18 @@ TEST_CASE("MMerge follower identify and repair helpers are shop service consumer
     const int initialGold = party.gold();
     std::string statusText;
     HouseServiceRuntime::ShopItemServiceResult serviceResult = HouseServiceRuntime::ShopItemServiceResult::None;
+
+    // The shop's hover says what the click does: the Armorer repairs it free, where the weapon smith knows no armour.
+    const auto repairHover = [&](const InventoryItem &item, const EventRuntimeState *pState)
+    {
+        return HouseServiceRuntime::buildRepairHoverText(party, gameData.itemTable, gameData.standardItemEnchantTable,
+            gameData.specialItemEnchantTable, houseEntry, item, 0, pState);
+    };
+    CHECK(repairHover(armor, nullptr).starts_with("Sorry, I have no idea"));
+    CHECK(repairHover(armor, &runtimeState).starts_with("Your hireling will repair this "));
+    InventoryItem whole = armor;
+    whole.broken = false;
+    CHECK(repairHover(whole, &runtimeState).empty());
 
     CHECK(HouseServiceRuntime::tryIdentifyInventoryItem(
         party,

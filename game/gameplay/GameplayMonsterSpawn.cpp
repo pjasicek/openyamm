@@ -17,10 +17,12 @@ DoomfallPack doomfallPack(const DoomfallOptions &options, const MonsterTable::Mo
 {
     constexpr uint32_t ProtectedBits = uint32_t(EvtActorAttribute::QuestTarget) | uint32_t(EvtActorAttribute::Invisible)
         | uint32_t(EvtActorAttribute::HasItem);
+    // A monster that never walks and was placed by hand is a turret or a guard of one spot; a spawn point's (the
+    // Tularean Forest's Treants) is an encounter like any other.
     if (!doomfallTieredMonster(stats) || population >= PackPopulationLimit
         || stats.aiType == MonsterTable::MonsterAiType::Wimp
-        || stats.movementType == MonsterTable::MonsterMovementType::Stationary
-        || (pPlacement && (pPlacement->npcId || pPlacement->uniqueNameIndex || pPlacement->carriedItemId
+        || (pPlacement && (stats.movementType == MonsterTable::MonsterMovementType::Stationary
+            || pPlacement->npcId || pPlacement->uniqueNameIndex || pPlacement->carriedItemId
             || pPlacement->ally || pPlacement->mm9Ai || pPlacement->mm9SourceObjectIndex || pPlacement->mm9RudeId
             || pPlacement->mm9Guard || pPlacement->mm9Civilian || !pPlacement->mm9CanReceiveDamage
             || pPlacement->posed || pPlacement->immobile || pPlacement->dormant || !pPlacement->respawnsOnRefill

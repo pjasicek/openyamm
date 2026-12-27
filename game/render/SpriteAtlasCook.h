@@ -45,6 +45,9 @@ uint64_t spriteAtlasContentHash(std::span<const uint8_t> bytes);
 std::string cookedSpriteAtlasPageName(int pageIndex);
 SpriteAtlasSourcePage prepareSpriteAtlasPage(const Engine::SpriteAtlas &atlas, int pageIndex,
     const Engine::ImagePixelsBgra &base, const Engine::ImagePixelsBgra &mask, int maxTextureSize);
+// The single level of an indexed atlas from its page's palette indices, row by row.
+PreparedSpriteAtlasPage prepareIndexedSpriteAtlasPage(const Engine::SpriteAtlas &atlas, int pageIndex,
+    std::vector<uint8_t> indices);
 std::vector<uint8_t> encodeCookedSpriteAtlasPage(const Engine::SpriteAtlas &atlas, int pageIndex,
     uint64_t manifestHash, const PreparedSpriteAtlasPage &page);
 // Throws on stale, truncated, corrupt or incompatible data. Never silently rebuilds stale runtime assets.

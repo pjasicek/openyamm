@@ -1,0 +1,8 @@
+"""near.py: the one attempt at LOD0: drops what no camera ever sees (seen.npz) and collapses flat, unbending surface inside narrow limits; locked: head, face, hair, braid, hands, skirt, sash, armholes, hems. -> work/reduce/L0.npz"""
+import subprocess, sys; from pathlib import Path; import numpy as np
+P = Path(__file__).resolve().parents[2]; g = np.load(P / 'work/frozen/rig.npz'); PN = np.array([str(x) for x in g['parts']]); G = [np.load(P / f'work/frozen/geo_{q}.npz') for q in ('Body', 'Head')]; lab = np.concatenate([PN[q['part']] for q in G]).astype(str); fam = np.array([n.split('.')[0] for n in lab]); cen = np.concatenate([q['v'][q['f']].mean(1) for q in G])
+jn = [str(n) for n in g['names']]; fi = [i for i, n in enumerate(jn) if '_Hand' in n or 'Finger' in n]; hand = np.concatenate([g['w'][q['ri']][:, :, fi].sum(2).mean(1) for q in G]) > .02; seen = np.load(P / 'work/reduce/seen.npz')['n']; drop = seen == 0
+edge = np.array([n.endswith('lining') or n == 'Skirt.edge' for n in lab]); lock = ~np.isin(fam, ['Arm', 'Leg', 'Blouse', 'Belly', 'Waistband', 'Sandal', 'Necklace', 'Chain', 'Parting', 'Drops']) & ~np.char.startswith(fam, 'Anklet') & ~np.char.startswith(fam, 'Bangle') | hand | edge
+w = P / 'work/reduce/L0_w.npz'; np.savez(w, w=np.ones(len(lab)), lock=lock, drop=drop, free=np.zeros(len(lab), bool)); out = P / 'work/reduce/L0.npz'
+print('open to change', int((~lock).sum()), 'dropped', int(drop.sum())); subprocess.run([sys.executable, '-W', 'ignore', '-B', str(P / 'scripts/qem.py'), str(P / 'work/lod0.glb'), 'PeasantF3', str(out), '10770', '--weights', str(w), '--guard', '0.5,8,1.0'], check=True)
+z = np.load(out); T = z[z.files[0]]; print('LOD0', len(T), 'of', len(lab), 'gain %.1f %%' % (100 - 100 * len(T) / len(lab)))

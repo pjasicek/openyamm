@@ -185,7 +185,8 @@ MawCrit mawCrit(const MawCritInputs &inputs)
 
     crit.chance -= inputs.chancePenalty;
     crit.multiplier = (crit.multiplier - 1) * (1 - inputs.multiplierReduction) + 1;
-    crit.chance = inputs.overcrit ? crit.chance + 0.1 : std::min(crit.chance, 1.0);
+    // A map's penalty can take more than the chance there is: such a hero never crits.
+    crit.chance = std::max(inputs.overcrit ? crit.chance + 0.1 : std::min(crit.chance, 1.0), 0.0);
     return crit;
 }
 

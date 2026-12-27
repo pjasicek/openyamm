@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# build.sh <tag> <level ...>: lighter levels into work/reduce/<tag>/, the other levels as in work/reduce/base (triangle lists). Budgets: LOD_SET, LOD_KEEP, LOD_GRID (lods.py). LOD0, clips and textures come from work/reduce/lod0_src.glb = LOD0 of ready/ with its clips.
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m174_opus; W=$P/work/reduce; t=$1; shift; export TMPDIR=$W/tmp PYTHONDONTWRITEBYTECODE=1 LOD_SRC=$W/lod0_src.glb LOD_DIR=$W/$t LOD_OUT=$W/$t/mm7_m174.glb; mkdir -p $W/$t; [[ -d ${BASE_LODS:-$P/work/lod} ]] && for k in LOD1 LOD2 LOD3 S0 S1 S2 S3; do [[ " $* " == *" $k "* ]] || cp ${BASE_LODS:-$P/work/lod}/$k.npz $W/$t/; done
+$P/../opus_wave/heavy3.sh ${CAP_GB:-8} $P/../claude_shared/gltf_venv/bin/python -W ignore -B $P/scripts/lods.py "$@" > $W/$t/build.log 2>&1; echo "exit $?"; grep -v "normals turned" $W/$t/build.log | tail -${LINES_:-12}

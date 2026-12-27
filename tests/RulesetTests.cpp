@@ -516,13 +516,38 @@ TEST_CASE("Standard friendly fire defaults on and older saves keep each ruleset'
         {
             bytes.erase(bytes.begin() + std::ptrdiff_t(*it));
         }
-        SaveIndoorResetCarryCuts::eraseSummaryContentMods(bytes);
+        SaveIndoorResetCarryCuts::eraseRulesetTail(save, bytes, 0);
         const uint32_t version = 229;
         std::memcpy(bytes.data() + 8, &version, sizeof(version));
         const auto legacy = SaveSections::decodeGame(bytes, error);
         REQUIRE_MESSAGE(legacy.has_value(), error);
         CHECK(legacy->ruleset.options.preferences.friendlyFire == save.ruleset.isStandard());
     }
+}
+
+TEST_CASE("A version 242 save keeps its loot filter and spares no gear that raises a skill")
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData save = minimalSave();
+    save.saveName = "Before the skill switch";
+    save.ruleset.id = MawRulesetId;
+    save.ruleset.options.preferences.lootFilter =
+        rulesetLootFilterWithPreset(RulesetLootFilterPreset::Strict, true, true);
+    std::string error;
+    const auto current = roundTrip(save, error);
+    REQUIRE_MESSAGE(current.has_value(), error);
+    CHECK(current->ruleset == save.ruleset);
+
+    std::vector<uint8_t> bytes = SaveIndoorResetCarryCuts::serialize(save);
+    SaveIndoorResetCarryCuts::eraseLootFilterSkillBonus(save, bytes);
+    const uint32_t version = 242;
+    std::memcpy(bytes.data() + 8, &version, sizeof(version));
+    const auto restored = SaveSections::decodeGame(bytes, error);
+    REQUIRE_MESSAGE(restored.has_value(), error);
+    CHECK_FALSE(restored->ruleset.options.preferences.lootFilter.keepSkillBonuses);
+    save.ruleset.options.preferences.lootFilter.keepSkillBonuses = false;
+    CHECK(restored->ruleset == save.ruleset);
+    CHECK_EQ(restored->saveName, save.saveName);
 }
 
 TEST_CASE("A version 227 save keeps Doomfall and starts in the Original scenario")
@@ -693,6 +718,7 @@ TEST_CASE("saves keep the ruleset and its options")
     custom.rules.push_back({1u << unsigned(OpenYAMM::Game::LootItemType::Belt), 5, 30,
         OpenYAMM::Game::LootFilterAction::Gold});
     custom.otherwise = OpenYAMM::Game::LootFilterAction::Ground;
+    custom.keepSkillBonuses = true;
     const std::optional<OpenYAMM::Game::GameSaveData> customRestored = roundTrip(save, error);
     REQUIRE_MESSAGE(customRestored.has_value(), error);
     CHECK(customRestored->ruleset == save.ruleset);
@@ -2178,6 +2204,9 @@ TEST_CASE("the generated MAW patches apply cleanly to the engine tables")
     CHECK_EQ(specials.get(80)->kind, OpenYAMM::Game::SpecialItemEnchantKind::RulesetSpecial);
     CHECK_EQ(specials.get(73)->kind, OpenYAMM::Game::SpecialItemEnchantKind::None);
     CHECK_EQ(specials.get(18)->name, "Disease and Curse Immunity");
+    // "of Power" protects from death under MAW; the item popup never shows Standard's "+5 char level".
+    CHECK_EQ(specials.get(25)->suffix, "of Power");
+    CHECK_EQ(specials.get(25)->description, "Death and Eradication Immunity");
     // OpenYAMM's school specials after MAW's class specials (Standard's 74 and 75), rolled on rings and amulets as
     // of Fire Magic (30) is, and nothing after them.
     REQUIRE(specials.get(81) != nullptr);
@@ -2598,7 +2627,7 @@ TEST_CASE("saves of version 233 load their five members' buffs, and a party of s
     {
         bytes.erase(bytes.begin() + std::ptrdiff_t(*it));
     }
-    SaveIndoorResetCarryCuts::eraseSummaryContentMods(bytes);
+    SaveIndoorResetCarryCuts::eraseRulesetTail(save, bytes, 0);
     const uint32_t version = 233;
     std::memcpy(bytes.data() + 8, &version, sizeof(version));
     writeBytes(path, bytes);

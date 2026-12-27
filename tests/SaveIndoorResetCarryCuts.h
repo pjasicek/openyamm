@@ -593,11 +593,34 @@ inline void eraseSummaryContentMods(std::vector<uint8_t> &bytes)
     std::memcpy(bytes.data() + SizeOffset, &size, sizeof(size));
 }
 
+// Version 243 ends the summary's ruleset with the loot filter's "keep gear that raises a skill". Nothing older tests cut
+// comes before it in the save but the ruleset's own fields, so its place is that in `save` as it serializes.
+inline void eraseLootFilterSkillBonus(const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes)
+{
+    OpenYAMM::Game::GameSaveData marked = save;
+    bool &flag = marked.ruleset.options.preferences.lootFilter.keepSkillBonuses;
+    flag = !flag;
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> changed = serialize(marked);
+    REQUIRE_EQ(plain.size(), changed.size());
+    const auto difference = std::mismatch(plain.begin(), plain.end(), changed.begin()).first;
+    REQUIRE(difference != plain.end());
+    const std::ptrdiff_t offset = difference - plain.begin();
+    REQUIRE_EQ(bytes.at(size_t(offset)), *difference);
+    bytes.erase(bytes.begin() + offset);
+    constexpr size_t SizeOffset = 12;
+    uint32_t size = 0;
+    std::memcpy(&size, bytes.data() + SizeOffset, sizeof(size));
+    size -= uint32_t(sizeof(bool));
+    std::memcpy(bytes.data() + SizeOffset, &size, sizeof(size));
+}
+
 // Remove the last fields of the summary's ruleset, before the name, preview and playthrough; and the content mods'
-// count after them, since such a save is older than version 237.
+// count after them, since such a save is older than version 237, and version 243's byte, which is not in `count`.
 inline void eraseRulesetTail(
     const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes, uint32_t count)
 {
+    eraseLootFilterSkillBonus(save, bytes);
     eraseSummaryContentMods(bytes);
     constexpr size_t SizeOffset = 12;
     uint32_t size = 0;

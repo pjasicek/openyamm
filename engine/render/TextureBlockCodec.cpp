@@ -8,7 +8,7 @@ namespace OpenYAMM::Engine
 {
 namespace
 {
-constexpr std::array<std::pair<TextureBlockCodec, std::string_view>, 9> CodecNames = {{
+constexpr std::array<std::pair<TextureBlockCodec, std::string_view>, 10> CodecNames = {{
     {TextureBlockCodec::Bc7, "bc7"},
     {TextureBlockCodec::Bc4, "bc4"},
     {TextureBlockCodec::Bc5, "bc5"},
@@ -18,6 +18,7 @@ constexpr std::array<std::pair<TextureBlockCodec, std::string_view>, 9> CodecNam
     {TextureBlockCodec::Bc1, "bc1"},
     {TextureBlockCodec::Etc2Rgb, "etc2_rgb"},
     {TextureBlockCodec::Astc4x4, "astc_4x4"},
+    {TextureBlockCodec::R8, "r8"},
 }};
 }
 
@@ -34,6 +35,7 @@ bgfx::TextureFormat::Enum textureBlockFormat(TextureBlockCodec codec)
     case TextureBlockCodec::Bc1: return bgfx::TextureFormat::BC1;
     case TextureBlockCodec::Etc2Rgb: return bgfx::TextureFormat::ETC2;
     case TextureBlockCodec::Astc4x4: return bgfx::TextureFormat::ASTC4x4;
+    case TextureBlockCodec::R8: return bgfx::TextureFormat::R8;
     }
     throw std::runtime_error("Unknown texture block codec");
 }
@@ -41,6 +43,10 @@ bgfx::TextureFormat::Enum textureBlockFormat(TextureBlockCodec codec)
 size_t textureBlockBytes(TextureBlockCodec codec, int width, int height)
 {
     textureBlockFormat(codec);
+    if (codec == TextureBlockCodec::R8)
+    {
+        return size_t(width) * size_t(height);
+    }
     const bool halfBlocks = codec == TextureBlockCodec::Bc4 || codec == TextureBlockCodec::EacR
         || codec == TextureBlockCodec::Bc1 || codec == TextureBlockCodec::Etc2Rgb;
     return size_t((width + 3) / 4) * size_t((height + 3) / 4) * (halfBlocks ? 8 : 16);

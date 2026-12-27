@@ -99,6 +99,7 @@ function(openyamm_compile_bgfx_shader_for_target sourcePath shaderType outputNam
             "${CMAKE_SOURCE_DIR}/game/shaders/varying.def.sc"
             "${CMAKE_SOURCE_DIR}/game/shaders/common.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/billboard_lit.sh"
+            "${CMAKE_SOURCE_DIR}/game/shaders/sprite_indexed.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/outdoor_textured_fog.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/outdoor_terrain_materials.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/outdoor_terrain_vertex.sh"
@@ -585,6 +586,14 @@ function(openyamm_configure_runtime_shaders)
         "fragment"
         "fs_sprite_atlas.bin")
     openyamm_compile_bgfx_shader(
+        "${CMAKE_SOURCE_DIR}/game/shaders/fs_sprite_atlas.sc"
+        "fragment"
+        "fs_sprite_indexed.bin" "SPRITE_INDEXED=1")
+    openyamm_compile_bgfx_shader(
+        "${CMAKE_SOURCE_DIR}/game/shaders/fs_sprite_outline.sc"
+        "fragment"
+        "fs_sprite_indexed_outline.bin" "SPRITE_INDEXED=1")
+    openyamm_compile_bgfx_shader(
         "${CMAKE_SOURCE_DIR}/game/shaders/fs_indoor_water.sc"
         "fragment"
         "fs_indoor_water.bin")
@@ -845,6 +854,8 @@ function(openyamm_configure_runtime_shaders)
         fs_outdoor_billboard_lit.bin
         fs_sprite_atlas.bin
         fs_sprite_outline.bin
+        fs_sprite_indexed.bin
+        fs_sprite_indexed_outline.bin
         vs_indoor_textured_lit.bin
         fs_indoor_textured_lit.bin
         vs_particle.bin

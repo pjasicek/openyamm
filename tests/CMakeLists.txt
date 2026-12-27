@@ -142,6 +142,7 @@ add_executable(openyamm_unit_tests
     MenuSettingsTests.cpp
     ../game/ui/MenuSettingsModel.cpp
     ImageAssetLoaderTests.cpp
+    OriginalSpritesTests.cpp
     SpriteAtlasTests.cpp
     CookedTextureTests.cpp
     ParallelForTests.cpp
@@ -149,6 +150,7 @@ add_executable(openyamm_unit_tests
     ../tools/TextureBlockEncode.cpp
     NativeSpriteTextureCacheTests.cpp
     IndoorCollisionPrimitivesTests.cpp
+    OutdoorCeilingTests.cpp
     IndoorMoverFaceTexelTests.cpp
     IndoorMoversTests.cpp
     IndoorSourceGeometryCompilerTests.cpp
@@ -429,6 +431,7 @@ add_executable(openyamm_unit_tests
     ../game/maps/MapAssetLoader.cpp
     ../game/maps/DecorationModelPlacement.cpp
     ../game/maps/ActorModelManifest.cpp
+    ../game/render/OriginalSprites.cpp
     ../game/maps/DecorationModelManifest.cpp
     ../game/maps/MapDecorationTextures.cpp
     ../game/maps/MapLayoutIdentity.cpp

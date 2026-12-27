@@ -2455,37 +2455,36 @@ actors:
   yaw_offset: -1.570796327
   animation:
     sockets:
-      l_finger2: {node: B_L_Finger2, offset: [0.0045, -0.0025, -0.0071]}
-      r_hand: {node: B_R_Hand, offset: [-0.0002, 0.0612, 0.0051]}
-    cast: Attack
+      l_hand: {node: Socket_Palm_L, offset: [0, 0, 0]}
+    cast: Cast
     run: Jog
-    stride_length: 1.65
-    run_stride_length: 3.2856
+    stride_length: 1.5038
+    run_stride_length: 2.7286
     sprint: Sprint
-    sprint_stride_length: 4.2974
+    sprint_stride_length: 3.5028
     upper_body_root: B_Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
-    # The blow (the slice: fastest sword-tip motion with the blade pointing at the target, 0.75 s into the 1.53 s
-    # Attack: a 0.15 s ready pause, then the source slash at its own speed) lands when the game strikes.
+    # Attack: the sword crosses the victim at 0.5 s of 1.267 s. Cast: the free left hand pushes the missile off at 0.5 s of 1.2 s.
     events:
-      attack_melee: {impact: 0.87}
-      attack_ranged: {glow: [l_finger2, r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      attack_melee: {impact: 0.5}
+      attack_ranged: {impact: 0.5, glow: [l_hand], glow_effect: openyamm:fx/casting_sparkles, release: l_hand}
+      cast: {impact: 0.5, glow: [l_hand], glow_effect: openyamm:fx/casting_sparkles, release: l_hand}
   clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: Cast
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   skin: bar1_a
   attachments:
-    - model: worlds/mm6/models/mm6_bar1_sword.glb
+    - model: worlds/mm6/models/mm6_bar1_sword_opus.glb
       node: Sword
 - descriptor: Barbarian B
   model: worlds/mm6/models/mm6_bar1.glb
@@ -2493,37 +2492,36 @@ actors:
   yaw_offset: -1.570796327
   animation:
     sockets:
-      l_finger2: {node: B_L_Finger2, offset: [0.0045, -0.0025, -0.0071]}
-      r_hand: {node: B_R_Hand, offset: [-0.0002, 0.0612, 0.0051]}
-    cast: Attack
+      l_hand: {node: Socket_Palm_L, offset: [0, 0, 0]}
+    cast: Cast
     run: Jog
-    stride_length: 1.65
-    run_stride_length: 3.2856
+    stride_length: 1.5038
+    run_stride_length: 2.7286
     sprint: Sprint
-    sprint_stride_length: 4.2974
+    sprint_stride_length: 3.5028
     upper_body_root: B_Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
-    # The blow (the slice: fastest sword-tip motion with the blade pointing at the target, 0.75 s into the 1.53 s
-    # Attack: a 0.15 s ready pause, then the source slash at its own speed) lands when the game strikes.
+    # Attack: the sword crosses the victim at 0.5 s of 1.267 s. Cast: the free left hand pushes the missile off at 0.5 s of 1.2 s.
     events:
-      attack_melee: {impact: 0.87}
-      attack_ranged: {glow: [l_finger2, r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      attack_melee: {impact: 0.5}
+      attack_ranged: {impact: 0.5, glow: [l_hand], glow_effect: openyamm:fx/casting_sparkles, release: l_hand}
+      cast: {impact: 0.5, glow: [l_hand], glow_effect: openyamm:fx/casting_sparkles, release: l_hand}
   clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: Cast
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   skin: bar1_b
   attachments:
-    - model: worlds/mm6/models/mm6_bar1_sword.glb
+    - model: worlds/mm6/models/mm6_bar1_sword_opus.glb
       node: Sword
 - descriptor: Barbarian C
   model: worlds/mm6/models/mm6_bar1.glb
@@ -2531,37 +2529,36 @@ actors:
   yaw_offset: -1.570796327
   animation:
     sockets:
-      l_finger2: {node: B_L_Finger2, offset: [0.0045, -0.0025, -0.0071]}
-      r_hand: {node: B_R_Hand, offset: [-0.0002, 0.0612, 0.0051]}
-    cast: Attack
+      l_hand: {node: Socket_Palm_L, offset: [0, 0, 0]}
+    cast: Cast
     run: Jog
-    stride_length: 1.65
-    run_stride_length: 3.2856
+    stride_length: 1.5038
+    run_stride_length: 2.7286
     sprint: Sprint
-    sprint_stride_length: 4.2974
+    sprint_stride_length: 3.5028
     upper_body_root: B_Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
-    # The blow (the slice: fastest sword-tip motion with the blade pointing at the target, 0.75 s into the 1.53 s
-    # Attack: a 0.15 s ready pause, then the source slash at its own speed) lands when the game strikes.
+    # Attack: the sword crosses the victim at 0.5 s of 1.267 s. Cast: the free left hand pushes the missile off at 0.5 s of 1.2 s.
     events:
-      attack_melee: {impact: 0.87}
-      attack_ranged: {impact: 0.87, glow: [l_finger2, r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      attack_melee: {impact: 0.5}
+      attack_ranged: {impact: 0.5, glow: [l_hand], glow_effect: openyamm:fx/casting_sparkles, release: l_hand}
+      cast: {impact: 0.5, glow: [l_hand], glow_effect: openyamm:fx/casting_sparkles, release: l_hand}
   clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: Cast
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   skin: bar1_c
   attachments:
-    - model: worlds/mm6/models/mm6_bar1_sword.glb
+    - model: worlds/mm6/models/mm6_bar1_sword_opus.glb
       node: Sword
 
 # MM6 Swordsman / Expert / Master (nobl, monster IDs 586–588).
@@ -3722,27 +3719,28 @@ actors:
 # body, axe attachment from an image-generated design. Native stand 222 px x 0.65 = 144.3 units; B/C via scale_reference.
 - descriptor: BDwarf A
   model: worlds/mm6/models/mm6_dwa1.glb
-  scale: 101.657985
+  scale: 102.8
   yaw_offset: -1.570796327
   animation:
     cast: Attack
     run: Run2
-    stride_length: 1.0824
-    run_stride_length: 2.1061
+    stride_length: 0.9592
+    run_stride_length: 1.522
     sprint: Sprint
-    sprint_stride_length: 3.0936
+    sprint_stride_length: 2.0055
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
       max_yaw_degrees: 25
-      max_pitch_degrees: 12
+      max_pitch_degrees: 6
+      min_pitch_degrees: -2
     events:
       attack_melee:
-        impact: 0.836
+        impact: 0.633
       attack_ranged:
-        impact: 0.836
+        impact: 0.633
   clips:
     standing: Standing
     walking: Walk2
@@ -3754,32 +3752,33 @@ actors:
     fidget: Fidget
   skin: dwa1_a
   attachments:
-  - model: worlds/mm6/models/mm6_dwa1_axe.glb
+  - model: worlds/mm6/models/mm6_dwa1_axe_opus.glb
     node: Axe
 - descriptor: BDwarf B
   model: worlds/mm6/models/mm6_dwa1.glb
-  scale: 101.657985
+  scale: 102.8
   scale_reference: BDwarf A
   yaw_offset: -1.570796327
   animation:
     cast: Attack
     run: Run2
-    stride_length: 1.0824
-    run_stride_length: 2.1061
+    stride_length: 0.9592
+    run_stride_length: 1.522
     sprint: Sprint
-    sprint_stride_length: 3.0936
+    sprint_stride_length: 2.0055
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
       max_yaw_degrees: 25
-      max_pitch_degrees: 12
+      max_pitch_degrees: 6
+      min_pitch_degrees: -2
     events:
       attack_melee:
-        impact: 0.836
+        impact: 0.633
       attack_ranged:
-        impact: 0.836
+        impact: 0.633
   clips:
     standing: Standing
     walking: Walk2
@@ -3791,32 +3790,33 @@ actors:
     fidget: Fidget
   skin: dwa1_b
   attachments:
-  - model: worlds/mm6/models/mm6_dwa1_axe.glb
+  - model: worlds/mm6/models/mm6_dwa1_axe_opus.glb
     node: Axe
 - descriptor: BDwarf C
   model: worlds/mm6/models/mm6_dwa1.glb
-  scale: 101.657985
+  scale: 102.8
   scale_reference: BDwarf A
   yaw_offset: -1.570796327
   animation:
     cast: Attack
     run: Run2
-    stride_length: 1.0824
-    run_stride_length: 2.1061
+    stride_length: 0.9592
+    run_stride_length: 1.522
     sprint: Sprint
-    sprint_stride_length: 3.0936
+    sprint_stride_length: 2.0055
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
       max_yaw_degrees: 25
-      max_pitch_degrees: 12
+      max_pitch_degrees: 6
+      min_pitch_degrees: -2
     events:
       attack_melee:
-        impact: 0.836
+        impact: 0.633
       attack_ranged:
-        impact: 0.836
+        impact: 0.633
   clips:
     standing: Standing
     walking: Walk2
@@ -3828,7 +3828,7 @@ actors:
     fidget: Fidget
   skin: dwa1_c
   attachments:
-  - model: worlds/mm6/models/mm6_dwa1_axe.glb
+  - model: worlds/mm6/models/mm6_dwa1_axe_opus.glb
     node: Axe
 
 # MM6 Gargoyle: 398 native pixels x 0.70 / 2.9547 m = 94.29 units/m; native B/C scales 0.75/0.80.
@@ -4729,19 +4729,19 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.6
-    run_stride_length: 2.05
+    stride_length: 1.1465
+    run_stride_length: 1.9247
     sprint: Sprint
-    sprint_stride_length: 2.6
+    sprint_stride_length: 2.3292
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
     events:
-      attack_melee: {impact: 0.35}
-      attack_ranged: {impact: 0.35}
-      cast: {impact: 0.35}
+      attack_melee: {impact: 0.467}
+      attack_ranged: {impact: 0.467}
+      cast: {impact: 0.467}
   clips:
     standing: Standing
     walking: Walk2
@@ -4752,7 +4752,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm6/models/mm6_mfp_knife.glb
+  - model: worlds/mm6/models/mm6_mfp_knife_opus.glb
     node: Knife
 
 - descriptor: PeasantF3 B
@@ -4763,19 +4763,19 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.6
-    run_stride_length: 2.05
+    stride_length: 1.1465
+    run_stride_length: 1.9247
     sprint: Sprint
-    sprint_stride_length: 2.6
+    sprint_stride_length: 2.3292
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
     events:
-      attack_melee: {impact: 0.35}
-      attack_ranged: {impact: 0.35}
-      cast: {impact: 0.35}
+      attack_melee: {impact: 0.467}
+      attack_ranged: {impact: 0.467}
+      cast: {impact: 0.467}
   clips:
     standing: Standing
     walking: Walk2
@@ -4786,7 +4786,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm6/models/mm6_mfp_knife.glb
+  - model: worlds/mm6/models/mm6_mfp_knife_opus.glb
     node: Knife
 
 - descriptor: PeasantF3 C
@@ -4797,19 +4797,19 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.6
-    run_stride_length: 2.05
+    stride_length: 1.1465
+    run_stride_length: 1.9247
     sprint: Sprint
-    sprint_stride_length: 2.6
+    sprint_stride_length: 2.3292
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
     events:
-      attack_melee: {impact: 0.35}
-      attack_ranged: {impact: 0.35}
-      cast: {impact: 0.35}
+      attack_melee: {impact: 0.467}
+      attack_ranged: {impact: 0.467}
+      cast: {impact: 0.467}
   clips:
     standing: Standing
     walking: Walk2
@@ -4820,7 +4820,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm6/models/mm6_mfp_knife.glb
+  - model: worlds/mm6/models/mm6_mfp_knife_opus.glb
     node: Knife
 # MM6 PeasantF2 A/B/C (fmp, IDs 598-600): Wimp AI; no attack clip or weapon.
 - descriptor: PeasantF2 A
@@ -5136,19 +5136,19 @@ actors:
       palm_left: Socket_LeftPalm
     cast: Cast
     run: Jog
-    stride_length: 1.8
-    run_stride_length: 2.9
+    stride_length: 1.842
+    run_stride_length: 3.3
     sprint: Sprint
-    sprint_stride_length: 4.11
+    sprint_stride_length: 4.466
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.437}
-      attack_ranged: {impact: 0.437}
-      cast: {impact: 0.731, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.433}
+      attack_ranged: {impact: 0.433}
+      cast: {impact: 0.5, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -5159,9 +5159,9 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm6/models/mm6_natm_spear.glb
+  - model: worlds/mm6/models/mm6_natm_spear_opus.glb
     node: Spear
-  - model: worlds/mm6/models/mm6_natm_buckler.glb
+  - model: worlds/mm6/models/mm6_natm_buckler_opus.glb
     node: Buckler
 
 - descriptor: PeasantM4 B
@@ -5175,19 +5175,19 @@ actors:
       palm_left: Socket_LeftPalm
     cast: Cast
     run: Jog
-    stride_length: 1.8
-    run_stride_length: 2.9
+    stride_length: 1.842
+    run_stride_length: 3.3
     sprint: Sprint
-    sprint_stride_length: 4.11
+    sprint_stride_length: 4.466
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.437}
-      attack_ranged: {impact: 0.437}
-      cast: {impact: 0.731, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.433}
+      attack_ranged: {impact: 0.433}
+      cast: {impact: 0.5, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -5198,9 +5198,9 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm6/models/mm6_natm_spear.glb
+  - model: worlds/mm6/models/mm6_natm_spear_opus.glb
     node: Spear
-  - model: worlds/mm6/models/mm6_natm_buckler.glb
+  - model: worlds/mm6/models/mm6_natm_buckler_opus.glb
     node: Buckler
 
 - descriptor: PeasantM4 C
@@ -5214,19 +5214,19 @@ actors:
       palm_left: Socket_LeftPalm
     cast: Cast
     run: Jog
-    stride_length: 1.8
-    run_stride_length: 2.9
+    stride_length: 1.842
+    run_stride_length: 3.3
     sprint: Sprint
-    sprint_stride_length: 4.11
+    sprint_stride_length: 4.466
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.437}
-      attack_ranged: {impact: 0.437}
-      cast: {impact: 0.731, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.433}
+      attack_ranged: {impact: 0.433}
+      cast: {impact: 0.5, glow: [palm_left], glow_effect: openyamm:fx/casting_sparkles}
   clips:
     standing: Standing
     walking: Walk2
@@ -5237,9 +5237,9 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm6/models/mm6_natm_spear.glb
+  - model: worlds/mm6/models/mm6_natm_spear_opus.glb
     node: Spear
-  - model: worlds/mm6/models/mm6_natm_buckler.glb
+  - model: worlds/mm6/models/mm6_natm_buckler_opus.glb
     node: Buckler
 # MM6 Flying Drake: front-flight silhouette area fit; separate head/body/wing maps and shared tier ramps.
 - descriptor: BDragonFly A

@@ -1,0 +1,1 @@
+source $(dirname $0)/env.sh; V=$P/work/high.blend; S $V $P/review/zh_beard.png views=60/-5,100/0,-100/0,0/-30 at=0,-.13,1.03 size=.32 res=900 objs=Beard,Skin,Collar,Moustache.L; S $P/work/low.blend $P/review/zw_beard.png views=60/-5,100/0,-100/0,180/0 at=0,-.13,1.03 size=.32 res=900 objs=Beard wire=1; exit 0

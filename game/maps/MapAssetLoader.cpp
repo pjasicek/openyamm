@@ -26,6 +26,7 @@
 #include "game/outdoor/OutdoorNavigationData.h"
 #include "game/outdoor/OutdoorOldGround.h"
 #include "game/outdoor/OutdoorRenderData.h"
+#include "game/render/OriginalSprites.h"
 #include "game/render/TextureFiltering.h"
 #include "game/SpriteObjectDefs.h"
 #include "game/StringUtils.h"
@@ -1183,6 +1184,11 @@ bool appendMonsterSpriteFrameFamilies(
     for (const std::string &spriteName : unresolvedWorldPrefixedSprites)
     {
         std::cerr << "Failed to resolve world-prefixed monster sprite frame: " << spriteName << '\n';
+    }
+
+    if (!monsterFamilies.empty() || !worldPrefixedMonsterSpriteNames.empty())
+    {
+        useOriginalSpriteAtlases(assetFileSystem, spriteFrameTable);
     }
 
     return true;
@@ -4802,12 +4808,14 @@ void clearMapRenderSourcePixels(MapAssetInfo &mapAssetInfo)
 
 bool ActorPreviewBillboardSet::drawsModel(const MonsterEntry *pMonster) const
 {
-    return actorModels != nullptr && pMonster != nullptr && actorModels->binds(pMonster->internalName);
+    return actorModels != nullptr && pMonster != nullptr && actorModels->binds(pMonster->internalName)
+        && !actorModels->drawsOriginalSprite(pMonster->internalName);
 }
 
 bool ActorPreviewBillboardSet::drawsModel(int16_t monsterId) const
 {
-    return actorModels != nullptr && actorModels->bindsMonster(monsterId);
+    return actorModels != nullptr && actorModels->bindsMonster(monsterId)
+        && !actorModels->drawsOriginalSprite(monsterId);
 }
 
 std::optional<MapAssetInfo> MapAssetLoader::load(

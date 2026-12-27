@@ -587,7 +587,13 @@ TEST_CASE("MAW skill popups fill every number for every class line and keep the 
     MawTextData textData;
     std::string error;
     REQUIRE_MESSAGE(textData.loadFromYaml(yaml.str(), error), error);
-    MawRules rules(RulesetOptions{}, MawMapLevels{}, {}, {}, {}, textData);
+    std::ifstream dimensionInput(
+        std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/rulesets/maw/data/dimension_maps.yml");
+    std::ostringstream dimensionYaml;
+    dimensionYaml << dimensionInput.rdbuf();
+    MawDimensionData dimensions;
+    REQUIRE_MESSAGE(dimensions.loadFromYaml(dimensionYaml.str(), error), error);
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, {}, {}, {}, textData, dimensions);
     const SkillRules &skills = rules.gameRules().skills;
     static const std::vector<std::string> SkillNames = {
         "Staff", "Sword", "Dagger", "Axe", "Spear", "Bow", "Mace", "Blaster", "Shield", "LeatherArmor",
@@ -683,6 +689,87 @@ TEST_CASE("MAW skill popups fill every number for every class line and keep the 
         CHECK(critChance() == doctest::Approx(plain + 10).epsilon(0.001));
         wearer.equipment.amulet = amulet;
         wearer.equipmentRuntime.amulet.rulesetFields.legendaryAffixId = affix;
+
+        // A Master's dagger adds its own line, 5 % and more for each hand that holds one; an Expert's adds none.
+        const auto daggerChance = [&]() -> std::optional<double>
+        {
+            const std::string text = withoutColor(skills.statTooltip(party, party.members()[0], "Luck", "Table."));
+            const std::string label = "With the dagger in hand: ";
+            const size_t at = text.find(label);
+            return at == std::string::npos
+                ? std::nullopt
+                : std::optional<double>(std::stod(text.substr(at + label.size())));
+        };
+        uint32_t daggerId = 0;
+
+        for (const ItemDefinition &entry : party.itemTable()->entries())
+        {
+            daggerId = daggerId == 0 && entry.itemId != 0 && entry.skillGroup == "Dagger" ? entry.itemId : daggerId;
+        }
+
+        REQUIRE_NE(daggerId, 0u);
+        const auto skillsBefore = wearer.skills;
+        const auto equipmentBefore = wearer.equipment;
+        wearer.equipment.mainHand = daggerId;
+        wearer.equipment.offHand = 0;
+        wearer.skills["Dagger"] = {"Dagger", 10, SkillMastery::Expert};
+        CHECK_FALSE(daggerChance());
+        wearer.skills["Dagger"].mastery = SkillMastery::Master;
+        const double bare = critChance();
+        REQUIRE(daggerChance());
+        const double oneHand = *daggerChance() - bare;
+        CHECK_GT(oneHand, 5);
+        CHECK_LE(oneHand, 15.1);
+        wearer.equipment.offHand = daggerId;
+        CHECK(*daggerChance() - critChance() == doctest::Approx(2 * oneHand).epsilon(0.02));
+        wearer.equipment.mainHand = 0;
+        CHECK(*daggerChance() - critChance() == doctest::Approx(oneHand).epsilon(0.02));
+
+        // A Grandmaster's axe raises the Accuracy popup's critical damage, 1 % a point.
+        const auto critDamage = [&]()
+        {
+            const std::string text =
+                withoutColor(skills.statTooltip(party, party.members()[0], "Accuracy", "Table."));
+            const std::string label = "bow damage +";
+            const size_t at = text.find(label);
+            REQUIRE_NE(at, std::string::npos);
+            return std::stod(text.substr(at + label.size()));
+        };
+        const double unarmedDamage = critDamage();
+        uint32_t axeId = 0;
+
+        for (const ItemDefinition &entry : party.itemTable()->entries())
+        {
+            axeId = axeId == 0 && entry.itemId != 0 && entry.skillGroup == "Axe" ? entry.itemId : axeId;
+        }
+
+        REQUIRE_NE(axeId, 0u);
+        wearer.equipment.mainHand = axeId;
+        wearer.equipment.offHand = 0;
+        wearer.skills["Axe"] = {"Axe", 40, SkillMastery::Grandmaster};
+        CHECK(critDamage() == doctest::Approx(unarmedDamage + 40).epsilon(0.001));
+
+        // A dimension map's penalty comes off the shown chance, which stops at 0 %.
+        const double unhindered = critChance();
+        REQUIRE(rules.state().dimensionRuns.empty());
+        MawDimensionRun run;
+        run.affixes = {int(MawMapAffix::PlayerCriticalChance), 0, 0, 0};
+        rules.state().dimensionRuns["6d02.blv"] = run;
+        rules.setMapInstanceId(MawRiftInstanceId);
+        rules.setCurrentMap("6d02.blv");
+        const std::optional<double> penalty = rules.mapAffix(MawMapAffix::PlayerCriticalChance);
+        REQUIRE(penalty);
+        REQUIRE_GT(*penalty, 0);
+        CHECK(critChance() == doctest::Approx(std::max(0.0, unhindered - *penalty)).epsilon(0.01));
+        rules.state().dimensionRuns["6d02.blv"].power = 1000;
+        REQUIRE_GT(*rules.mapAffix(MawMapAffix::PlayerCriticalChance), unhindered);
+        CHECK_EQ(critChance(), 0.0);
+        rules.state().dimensionRuns.clear();
+        rules.setMapInstanceId({});
+        rules.setCurrentMap({});
+        CHECK(critChance() == doctest::Approx(unhindered));
+        wearer.skills = skillsBefore;
+        wearer.equipment = equipmentBefore;
     }
 
     CHECK(skills.statTooltip(party, party.members()[0], "Might", "Table.").starts_with("Table.\n\nMelee and bow"));

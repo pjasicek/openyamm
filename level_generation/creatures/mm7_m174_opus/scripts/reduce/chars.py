@@ -1,0 +1,10 @@
+"""The cleric for film.py, cmp.py, geomgate.py (copies from mm8_m656_opus and mm7_m218_opus). Filmed on an empty flat place of MM8 in the private game copy; views (slot: moment, degrees turned from the camera, tier, corpse)."""
+R = '/home/pjasicek/github/OpenYAMM/level_generation/creatures/'
+V = dict(sf=('F_Stand', 0, 0, 0), ss=('F_Stand', 90, 0, 0), sb=('F_Stand', 180, 0, 0), wk=('F_Walk', 90, 0, 0), rn=('F_Run', 60, 0, 0), rb=('F_Run', 150, 0, 0), at=('F_Attack', 0, 0, 0), ab=('F_Attack', 270, 0, 0), dh=('F_Death', 90, 0, 0), dd=('F_Dead', 90, 0, 1), bf=('F_Stand', 0, 1, 0), bb=('F_Stand', 180, 1, 0), cf=('F_Stand', 0, 2, 0), cb=('F_Stand', 180, 2, 0), ct=('F_Cast', 30, 0, 0))
+CH = {'mm7_m174': dict(world='mm7', actor=142, ids=(217, 218, 219), scale=118.7, dir=R + 'mm7_m174_opus', weapons=(), views=V, slot={}, moments=dict(F_Stand=('Standing', .5), F_Walk=('Walking', .2), F_Run=('Running', .3), F_Attack=('Attack', .6), F_Cast=('Cast', .8), F_Death=('Death', .9), F_Dead=('Dead', 0)))}
+if __import__('os').environ.get('SLOT_TEST'): CH['mm7_m174']['views'] = {f'q{i:02d}': ('F_Stand', 0, 0, 0) for i in range(26)}
+if __import__('os').environ.get('MOTION'):      # the moving cloth: many frames of the gaits, the blow, the spell and the fall
+    J = [(c, f, t) for c, fs, t in (('Walking', (0, 4, 8, 12, 16, 20, 24), 60), ('Running', (0, 3, 5, 8, 11, 14, 16), 60), ('Attack', (6, 10, 14, 17, 20, 24, 30), 315), ('Death', (8, 14, 20, 26, 32), 60)) for f in fs]
+    if __import__('os').environ['MOTION'] == 'sky': J = [(c, f, t) for c, fs in (('Walking', (4, 12, 20)), ('Running', (3, 8, 14))) for f in fs for t in (0, 90, 180, 270)]      # sky_sheet.py: gaits from four sides against a bright empty scene
+    CH['mm7_m174']['views'] = {f'{c[0].lower()}{f:02d}{("abcd"[t // 90] if t % 90 == 0 else "")}': (f'F_{c}{f}', t, 0, 0) for c, f, t in J}; CH['mm7_m174']['moments'] = {f'F_{c}{f}': (c, f / 30) for c, f, t in J}
+SPOT = {'mm7': ('out08.odm', -18200., 13400., 2400.)}      # flat, x east along the line, camera south of it looking north

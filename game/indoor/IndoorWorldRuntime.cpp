@@ -4240,6 +4240,7 @@ void IndoorWorldRuntime::initialize(
             });
     // Until the first world update the map is still filling: on-load event spawns of a first visit join its roster.
     m_firstFillOpen = firstPlacement;
+    m_friendlyAtFill.clear();
     // Placed actors carry no authored hostility (MapDeltaData): as outdoors, those hostile to the party take their
     // monster's Hst on the first visit.
     if (firstPlacement)
@@ -4393,6 +4394,7 @@ void IndoorWorldRuntime::initialize(
             });
     // Until the first world update the map is still filling: on-load event spawns of a first visit join its roster.
     m_firstFillOpen = firstPlacement;
+    m_friendlyAtFill.clear();
     // Placed actors carry no authored hostility (MapDeltaData): as outdoors, those hostile to the party take their
     // monster's Hst on the first visit.
     if (firstPlacement)
@@ -29494,62 +29496,96 @@ void IndoorWorldRuntime::growDoomfallPacks(size_t placedCount)
         return;
     }
 
-    std::vector<MapDeltaActor> &actors = mapDeltaData()->actors;
-    const size_t originalCount = actors.size();
+    const size_t originalCount = mapDeltaData()->actors.size();
+
     for (size_t index = 0; index < originalCount; ++index)
     {
-        const MapDeltaActor &source = actors[index];
-        const MonsterTable::MonsterStatsEntry *pStats = findIndoorActorStats(m_pMonsterTable, source);
-        const MapActorAiState &state = m_mapActorAiStates[index];
-        if (!pStats || !state.hostileToParty || source.hp <= 0 || m_actorBehaviors.scripted(index, int16_t(pStats->id))
-            || (source.attributes & uint32_t(EvtActorAttribute::Invisible)) != 0)
+        if (m_mapActorAiStates[index].hostileToParty)
+        {
+            growDoomfallPack(index, index < placedCount);
+        }
+        else
+        {
+            m_friendlyAtFill.emplace_back(index, index < placedCount);
+        }
+    }
+}
+
+void IndoorWorldRuntime::keepPacksOfHostileAsFilled()
+{
+    std::erase_if(m_friendlyAtFill,
+        [this](const std::pair<size_t, bool> &entry)
+        { return entry.first >= m_mapActorAiStates.size() || m_mapActorAiStates[entry.first].hostileToParty; });
+}
+
+void IndoorWorldRuntime::growPacksMadeHostile()
+{
+    for (const auto &[index, placed] : std::exchange(m_friendlyAtFill, {}))
+    {
+        if (mapDeltaData() && index < mapDeltaData()->actors.size() && index < m_mapActorAiStates.size()
+            && m_mapActorAiStates[index].hostileToParty)
+        {
+            growDoomfallPack(index, placed);
+        }
+    }
+}
+
+void IndoorWorldRuntime::growDoomfallPack(size_t index, bool placed)
+{
+    std::vector<MapDeltaActor> &actors = mapDeltaData()->actors;
+    const MapDeltaActor &source = actors[index];
+    const MonsterTable::MonsterStatsEntry *pStats = findIndoorActorStats(m_pMonsterTable, source);
+    const MapActorAiState &state = m_mapActorAiStates[index];
+
+    if (!pStats || source.hp <= 0 || m_actorBehaviors.scripted(index, int16_t(pStats->id))
+        || (source.attributes & uint32_t(EvtActorAttribute::Invisible)) != 0)
+    {
+        return;
+    }
+
+    DoomfallPack pack = doomfallPack(m_pParty->doomfall(), *pStats, placed ? &source : nullptr,
+        index, actors.size(), state.preciseX, state.preciseY, float(state.collisionRadius));
+
+    for (const auto &[x, y] : pack.candidates)
+    {
+        if (!pack.wanted)
+        {
+            break;
+        }
+        const std::optional<IndoorActorSpot> spot =
+            checkMapActorSpot(index, x, y, 24.0f, std::nullopt, nullptr, std::nullopt, nullptr);
+        if (!spot || spot->sectorId != m_mapActorAiStates[index].sectorId)
         {
             continue;
         }
 
-        DoomfallPack pack = doomfallPack(m_pParty->doomfall(), *pStats, index < placedCount ? &source : nullptr,
-            index, actors.size(), state.preciseX, state.preciseY, float(state.collisionRadius));
-        for (const auto &[x, y] : pack.candidates)
+        RuntimeGeometryCache &geometry = runtimeGeometryCache();
+        const IndoorFloorSample floor = sampleIndoorFloor(*m_pIndoorMapData, geometry.vertices, x, y,
+            spot->footZ + 1.0f, 4.0f, 4096.0f, spot->sectorId, nullptr, &geometry.geometryCache);
+        if (!floor.hasFloor || (m_pIndoorMapData->faces[floor.faceIndex].attributes & PackFloorHazards) != 0)
         {
-            if (!pack.wanted)
-            {
-                break;
-            }
-            const std::optional<IndoorActorSpot> spot =
-                checkMapActorSpot(index, x, y, 24.0f, std::nullopt, nullptr, std::nullopt, nullptr);
-            if (!spot || spot->sectorId != m_mapActorAiStates[index].sectorId)
-            {
-                continue;
-            }
-
-            RuntimeGeometryCache &geometry = runtimeGeometryCache();
-            const IndoorFloorSample floor = sampleIndoorFloor(*m_pIndoorMapData, geometry.vertices, x, y,
-                spot->footZ + 1.0f, 4.0f, 4096.0f, spot->sectorId, nullptr, &geometry.geometryCache);
-            if (!floor.hasFloor || (m_pIndoorMapData->faces[floor.faceIndex].attributes & PackFloorHazards) != 0)
-            {
-                continue;
-            }
-
-            MapDeltaActor member = {};
-            member.diagnosticSourceActorIndex = actors.size();
-            member.name = pStats->name;
-            member.attributes = defaultActorAttributes(true);
-            member.hp = pStats->hitPoints;
-            member.hostilityType = actors[index].hostilityType;
-            member.monsterInfoId = member.monsterId = int16_t(pStats->id);
-            member.radius = actors[index].radius;
-            member.height = actors[index].height;
-            member.moveSpeed = uint16_t(pStats->speed);
-            member.x = int(x);
-            member.y = int(y);
-            member.z = int(std::ceil(spot->footZ));
-            member.sectorId = spot->sectorId;
-            member.group = actors[index].group;
-            member.leashRadius = actors[index].leashRadius;
-            actors.push_back(std::move(member));
-            syncMapActorAiStates();
-            --pack.wanted;
+            continue;
         }
+
+        MapDeltaActor member = {};
+        member.diagnosticSourceActorIndex = actors.size();
+        member.name = pStats->name;
+        member.attributes = defaultActorAttributes(true);
+        member.hp = pStats->hitPoints;
+        member.hostilityType = actors[index].hostilityType;
+        member.monsterInfoId = member.monsterId = int16_t(pStats->id);
+        member.radius = actors[index].radius;
+        member.height = actors[index].height;
+        member.moveSpeed = uint16_t(pStats->speed);
+        member.x = int(x);
+        member.y = int(y);
+        member.z = int(std::ceil(spot->footZ));
+        member.sectorId = spot->sectorId;
+        member.group = actors[index].group;
+        member.leashRadius = actors[index].leashRadius;
+        actors.push_back(std::move(member));
+        syncMapActorAiStates();
+        --pack.wanted;
     }
 }
 

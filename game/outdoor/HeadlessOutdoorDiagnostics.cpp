@@ -11384,8 +11384,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             return false;
         }
         const std::array<std::pair<const char *, float>, 8> clips = {{{"Standing", 3.0f},
-            {"Walking", 1.0f}, {"Running", 22.0f / 30.0f}, {"Attack", 0.8f},
-            {"Hit", 0.5f}, {"Death", 109.0f / 30.0f}, {"Dead", 1.0f}, {"Fidget", 85.0f / 30.0f}}};
+            {"Walking", 29.0f / 30.0f}, {"Running", 20.0f / 30.0f}, {"Attack", 1.6f},
+            {"Hit", 0.9f}, {"Death", 2.1f}, {"Dead", 1.0f}, {"Fidget", 3.0f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pAsset->findClip(name);
@@ -11473,9 +11473,9 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             pAsset = pCandidate;
             ++variants[variant - 1];
             const std::vector<Engine::ModelAttachment> &carried = fx.models().attachments(handle);
-            const std::optional<uint32_t> socket = pCandidate->findNode("Socket_Sword");
+            const std::optional<uint32_t> socket = pCandidate->findNode("Sword");
             if (carried.size() != 1 || !socket || carried[0].nodeIndex != *socket
-                || carried[0].asset->sourcePath.find("mm8_m432_sword.glb") == std::string::npos)
+                || carried[0].asset->sourcePath.find("mm8_m432_sword_opus.glb") == std::string::npos)
             {
                 failure = "Dark Elf sword is missing or attached to the wrong node";
                 return false;
@@ -11487,16 +11487,16 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             failure = "missing Dark Elf body tier or sword attachment";
             return false;
         }
-        const std::optional<uint32_t> body = pAsset->findNode("M432");
+        const std::optional<uint32_t> body = pAsset->findNode("Warrior");
         if (!body || pAsset->meshes[pAsset->nodes[*body].meshIndex].lodMeshes.size() != 3
-            || !pAsset->findNode("Socket_Sword") || !pAsset->findNode("Socket_Spell"))
+            || !pAsset->findNode("Sword") || !pAsset->findNode("Spell"))
         {
             failure = "Dark Elf lacks reduced LODs, sword or casting socket";
             return false;
         }
-        const std::array<std::pair<const char *, float>, 9> clips = {{{"Standing", 2.0f},
-            {"Walking", 41.0f / 30.0f}, {"Running", 0.6f}, {"Attack", 55.0f / 30.0f},
-            {"Cast", 50.0f / 30.0f}, {"Hit", 0.6f}, {"Death", 2.4f}, {"Dead", 1.0f}, {"Fidget", 2.0f}}};
+        const std::array<std::pair<const char *, float>, 9> clips = {{{"Standing", 3.0f},
+            {"Walking", 29.0f / 30.0f}, {"Running", 20.0f / 30.0f}, {"Attack", 1.6f},
+            {"Cast", 1.6f}, {"Hit", 20.0f / 30.0f}, {"Death", 2.0f}, {"Dead", 1.0f}, {"Fidget", 2.6f}}};
         for (const auto &[name, seconds] : clips)
         {
             const std::optional<uint32_t> clip = pAsset->findClip(name);
@@ -13249,7 +13249,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             const std::vector<Engine::ModelAttachment> &carried = fx.models().attachments(handle);
             if (carried.size() != 1 || !pAsset->findNode("Staff")
                 || carried[0].nodeIndex != *pAsset->findNode("Staff")
-                || carried[0].asset->sourcePath.find("mm8_m460_staff.glb") == std::string::npos)
+                || carried[0].asset->sourcePath.find("mm8_m460_staff_opus.glb") == std::string::npos)
             {
                 failure = "Cleric has no staff on the Staff node";
                 return false;
@@ -13276,9 +13276,9 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             failure = "Cleric LOD chain or staff socket are missing";
             return false;
         }
-        const std::array<std::pair<const char *, float>, 8> clips = {{{"Standing", 2.0f}, {"Walking", 0.8f},
-            {"Attack", 2.7f}, {"Cast", 2.7f}, {"Hit", 0.6f},
-            {"Death", 2.0f}, {"Dead", 1.0f}, {"Fidget", 2.4f}}};
+        const std::array<std::pair<const char *, float>, 9> clips = {{{"Standing", 3.0f}, {"Walking", 0.86f},
+            {"Strike", 1.36f}, {"Attack", 1.5f}, {"Cast", 2.7f}, {"Hit", 0.7f},
+            {"Death", 2.4f}, {"Dead", 1.0f}, {"Fidget", 2.7f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pBody->findClip(name);

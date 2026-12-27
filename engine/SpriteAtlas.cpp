@@ -39,10 +39,10 @@ std::array<T, Count> readArray(const YAML::Node &node)
     return result;
 }
 
-bool isPagePath(const std::string &path)
+bool isPagePath(const std::string &path, const std::string &extension)
 {
-    return path.starts_with("atlas/") && path.ends_with(".png")
-        && isIdentifier(path.substr(6, path.size() - 10));
+    return path.starts_with("atlas/") && path.ends_with(extension) && path.size() > 6 + extension.size()
+        && isIdentifier(path.substr(6, path.size() - 6 - extension.size()));
 }
 }
 
@@ -62,6 +62,11 @@ std::optional<SpriteAtlasReference> parseSpriteAtlasReference(const std::string 
         ? std::optional<SpriteAtlasReference>(reference) : std::nullopt;
 }
 
+size_t SpriteAtlas::lookupBytes(const SpriteAtlasVariant &variant) const
+{
+    return size_t(variant.lookupSize[0]) * variant.lookupSize[1] * (indexed() ? 4 : 4 * sizeof(float));
+}
+
 std::optional<SpriteAtlas> SpriteAtlas::parse(const std::string &text, std::string &error)
 {
     error.clear();
@@ -74,7 +79,8 @@ std::optional<SpriteAtlas> SpriteAtlas::parse(const std::string &text, std::stri
         const bool useSingleLut = recolorModel == "masked_luminance_lut_v1";
         const bool useMultiLut = recolorModel == "multi_mask_luminance_lut_v1";
         const bool useRgbLut = recolorModel == "masked_native_rgb_displacement_lut_v1";
-        const bool useLookup = useSingleLut || useMultiLut || useRgbLut;
+        const bool useIndices = recolorModel == "indexed_palette_v1";
+        const bool useLookup = useSingleLut || useMultiLut || useRgbLut || useIndices;
         const bool useFourRegions = recolorModel == "multi_mask_luminance_rgb_v1" || useMultiLut;
         const bool useRegions = recolorModel == "masked_regions_luminance_rgb_v1" || useFourRegions;
         require(recolorModel == "green_chroma_srgb_v1" || recolorModel == "masked_luminance_rgb_v1"
@@ -86,10 +92,12 @@ std::optional<SpriteAtlas> SpriteAtlas::parse(const std::string &text, std::stri
         if (schemaVersion == 2)
         {
             atlas.textureProfile = root["texture_profile"].as<std::string>();
-            require(atlas.textureProfile == "desktop" || atlas.textureProfile == "android",
+            // Indices are the same bytes on every platform.
+            require(useIndices ? atlas.textureProfile == "indexed"
+                : atlas.textureProfile == "desktop" || atlas.textureProfile == "android",
                 "Invalid sprite texture profile");
         }
-        atlas.maskChannels = useFourRegions ? 4 : (useRegions ? 2 : 1);
+        atlas.maskChannels = useIndices ? 0 : useFourRegions ? 4 : (useRegions ? 2 : 1);
         atlas.pixelsPerLogicalPixel = root["pixels_per_logical_pixel"].as<float>();
         require(std::isfinite(atlas.pixelsPerLogicalPixel) && atlas.pixelsPerLogicalPixel > 0
             && atlas.pixelsPerLogicalPixel <= 16, "Invalid sprite pixel scale");
@@ -111,8 +119,13 @@ std::optional<SpriteAtlas> SpriteAtlas::parse(const std::string &text, std::stri
             if (schemaVersion == 1)
             {
                 page.base = node["base"].as<std::string>();
-                page.mask = node["mask"].as<std::string>();
-                require(isPagePath(page.base) && isPagePath(page.mask), "Invalid atlas page path");
+                // Indices are plain bytes, row by row; colours are images.
+                require(isPagePath(page.base, useIndices ? ".r8" : ".png"), "Invalid atlas page path");
+                if (!useIndices)
+                {
+                    page.mask = node["mask"].as<std::string>();
+                    require(isPagePath(page.mask, ".png"), "Invalid atlas page path");
+                }
             }
             else
             {
@@ -168,6 +181,7 @@ std::optional<SpriteAtlas> SpriteAtlas::parse(const std::string &text, std::stri
         {
             const int id = entry.first.as<int>();
             require(id >= 0 && id <= 32767, "Invalid sprite variant id");
+            require(!useIndices || !entry.second["exact_base_bypass"].as<bool>(false), "Indices need a palette");
             SpriteAtlasVariant variant;
             const std::string appearanceModel = entry.second["recolor_model"].as<std::string>(recolorModel);
             const bool linearOverride = appearanceModel != recolorModel
@@ -176,7 +190,7 @@ std::optional<SpriteAtlas> SpriteAtlas::parse(const std::string &text, std::stri
             if (!entry.second["exact_base_bypass"].as<bool>(false) && useLookup && !linearOverride)
             {
                 variant.lookup = entry.second["lookup"].as<std::string>();
-                const std::string suffix = ".rgba32f";
+                const std::string suffix = useIndices ? ".rgba8" : ".rgba32f";
                 require(variant.lookup.starts_with("atlas/") && variant.lookup.ends_with(suffix)
                     && isIdentifier(variant.lookup.substr(6, variant.lookup.size() - 6 - suffix.size())),
                     "Invalid sprite lookup path");

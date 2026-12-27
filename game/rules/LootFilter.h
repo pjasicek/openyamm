@@ -38,7 +38,7 @@ struct LootFilterFacts
     // Legendary, Celestial, artifacts and the like: never filtered.
     bool alwaysKept = false;
     // The item raises a skill (Alchemy, a magic school, Armsmaster, ...). Sell trash leaves it to the player; the
-    // filter does not look at it.
+    // filter does when RulesetLootFilter::keepSkillBonuses is on.
     bool skillBonus = false;
 };
 

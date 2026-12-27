@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# try.sh <tag> <json file> [levels to collapse]: candidate in work/reduce/<tag>/ -> work/reduce/<tag>.glb with the clips of the calm cloth; triangle lists already in the folder stay. ONLY=1: collapse only. BUILT=1: whole file, but LOD2 and LOD3 still on LOD0's pictures (no 15 minutes of bake), for the gap gate and first films. work/reduce/raw.glb is the same with the clips of STOP B, written over each time.
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm6_natm_opus; mkdir -p $P/work/reduce/tmp; export TMPDIR=$P/work/reduce/tmp LOD_DIR=$P/work/reduce/$1 LOD_OUT=$P/work/reduce/raw.glb LOD_JSON="$2" LOD_ONLY=${ONLY:-} LOD_BUILT=${BUILT:-}; IN=$LOD_OUT; [[ -n ${BUILT:-} ]] && IN=$LOD_DIR/built.glb; t=$1; shift 2; V="$P/../claude_shared/gltf_venv/bin/python -W ignore -B"
+bash $P/../opus_wave/heavy3.sh 12 $V $P/scripts/lods.py "$@" > $P/work/logs/try_$t.log 2>&1; r=$?; echo "$t exit $r"; grep "^LOD[123] \|^S[0-3] \|Error\|WROTE" $P/work/logs/try_$t.log | cut -c1-600; [[ $r == 0 && -z ${ONLY:-} ]] || exit $r
+$V $P/scripts/swap_clips.py $P/work/calm/clips.npz $IN $P/work/reduce/$t.glb | cut -c1-120

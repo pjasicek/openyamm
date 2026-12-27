@@ -1,0 +1,51 @@
+{
+ "head": {
+  "scale": 0.9457,
+  "shift": -0.00254,
+  "centre": [
+   0.0,
+   -0.0668,
+   1.4576
+  ]
+ },
+ "targets": {
+  "chin-bones-decr": 0.606,
+  "chin-height-incr": 0.616,
+  "chin-prognathism-decr": 0.094,
+  "chin-prominent-incr": 0.451,
+  "eyebrows-trans-backward": 0.642,
+  "head-oval": 0.957,
+  "head-round": 0.408,
+  "head-scale-horiz-incr": 0.304,
+  "head-scale-vert-decr": 0.289,
+  "lr-cheek-bones-incr": 0.144,
+  "lr-cheek-volume-incr": 0.425,
+  "lr-eye-corner1-down": 0.085,
+  "lr-eye-corner2-down": 0.185,
+  "lr-eye-scale-incr": 0.058,
+  "lr-eye-trans-down": 0.335,
+  "lr-eye-trans-out": 0.279,
+  "mouth-cupidsbow-incr": 0.182,
+  "mouth-lowerlip-volume-decr": 0.197,
+  "mouth-lowerlip-width-incr": 0.142,
+  "mouth-scale-horiz-incr": 0.553,
+  "mouth-scale-vert-incr": 0.094,
+  "mouth-trans-backward": 0.84,
+  "mouth-trans-down": 0.424,
+  "mouth-upperlip-height-incr": 0.196,
+  "mouth-upperlip-volume-decr": 0.097,
+  "mouth-upperlip-volume-incr": 0.138,
+  "mouth-upperlip-width-incr": 0.307,
+  "nose-curve-concave": 0.32,
+  "nose-flaring-decr": 0.061,
+  "nose-flaring-incr": 0.292,
+  "nose-greek-decr": 0.318,
+  "nose-nostrils-angle-down": 0.444,
+  "nose-nostrils-width-incr": 0.262,
+  "nose-point-up": 0.476,
+  "nose-scale-depth-decr": 0.272,
+  "nose-scale-horiz-incr": 0.219,
+  "nose-trans-backward": 1.0,
+  "nose-width3-incr": 0.297
+ }
+}

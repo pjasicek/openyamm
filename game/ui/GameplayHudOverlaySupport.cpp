@@ -108,6 +108,31 @@ constexpr const char *SpellInspectNumberColorCode = "\f65535";
 constexpr const char *SpellInspectGoldColorCode = "\f58930";
 constexpr const char *SpellInspectResetColorCode = "\f00000";
 
+// "Heals 84 hit points" in the damage line's gold with a white number.
+std::string spellInspectHealLine(const PartySpellSystem::HealPreview &heal)
+{
+    const std::string amount = SpellInspectNumberColorCode + std::to_string(heal.amount) + SpellInspectGoldColorCode;
+    const uint64_t count = uint64_t(std::max(0, heal.amount));
+    std::string line = SpellInspectGoldColorCode;
+
+    switch (heal.reach)
+    {
+        case PartySpellSystem::HealReach::OneMember:
+            line += Engine::trn("Heals {amount} hit point", "Heals {amount} hit points", count, {{"amount", amount}});
+            break;
+        case PartySpellSystem::HealReach::EveryMember:
+            line += Engine::trn("Heals each party member for {amount} hit point",
+                "Heals each party member for {amount} hit points", count, {{"amount", amount}});
+            break;
+        case PartySpellSystem::HealReach::SharedPool:
+            line += Engine::trn("Adds {amount} hit point to those the party shares",
+                "Adds {amount} hit points to those the party shares", count, {{"amount", amount}});
+            break;
+    }
+
+    return line + SpellInspectResetColorCode;
+}
+
 // "Damage: 12-36, average 24" in gold with white numbers ("9 x 12-36" for a fan of missiles), and under it in ivory a
 // ruleset's crit (MAW's): what one hit deals before the target's resistances. On a map that takes a share of every
 // spell's damage (mapPercent, IGameplayWorldRuntime::spellDamagePercent) the numbers are the dealt ones and a last
@@ -1990,6 +2015,12 @@ void GameplayHudOverlaySupport::updateSpellInspectOverlay(
             : std::nullopt)
     {
         overlay.damage = spellInspectDamageLine(*damage, mapPercent);
+    }
+    else if (const std::optional<PartySpellSystem::HealPreview> heal = pActiveMember != nullptr
+                 ? PartySpellSystem::healPreview(*pParty, *pActiveMember, *context.spellTable(), spellId)
+                 : std::nullopt)
+    {
+        overlay.damage = spellInspectHealLine(*heal);
     }
     // A Summoning spell's numbers for the caster (its creature, ward, heal, ...) in the damage line's place.
     else if (pActiveMember != nullptr && context.monsterTable() != nullptr)

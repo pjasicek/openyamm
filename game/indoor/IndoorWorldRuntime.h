@@ -952,6 +952,11 @@ public:
     Snapshot snapshot() const;
     void restoreSnapshot(const Snapshot &snapshot);
     void applyMapReentryReset() override;
+    // After the load events of a map filled anew: the packs of the monsters they made hostile, which growDoomfallPacks
+    // passed over as friendly.
+    void growPacksMadeHostile();
+    // Before the load events: monsters hostile by now (guards by the party's reputation) are not the events' doing.
+    void keepPacksOfHostileAsFilled();
     void refreshRulesetMonsters(uint32_t onlyGroup = 0) override;
     size_t monsterHealthPlayerCount() const override;
     void resizeMonstersForPlayers(size_t playerCount) override;
@@ -1152,7 +1157,10 @@ private:
     bool autoLootMapActorCorpse(size_t actorIndex);
     bool materializeTreasureSpawn(size_t spawnIndex, const IndoorSpawn &spawn);
     void materializeInitialMonsterSpawns();
+    // Doomfall's density on a map filled anew: every hostile monster's pack, noting the friendly ones for
+    // growPacksMadeHostile.
     void growDoomfallPacks(size_t placedCount);
+    void growDoomfallPack(size_t index, bool placed);
     void syncMapActorAiStates();
     // Records each first-fill actor's place for MAW's Nightmare revival (MapDeltaActor::fillPosition).
     void recordFillPositions();
@@ -1511,6 +1519,8 @@ private:
     std::vector<DecorationClearRule> m_decorationClearRules;
     // The map is still taking its first fill (MAW Nightmare revival raises only that roster).
     bool m_firstFillOpen = false;
+    // Actors friendly when Doomfall's packs grew, with whether the scene placed them (growPacksMadeHostile).
+    std::vector<std::pair<size_t, bool>> m_friendlyAtFill;
     bool m_bolsterMonstersEnabled = false;
     ActorNpcNameTables m_actorNpcNames;
     size_t m_monsterHealthPlayerCount = 1;

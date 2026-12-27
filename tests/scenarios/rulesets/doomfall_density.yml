@@ -10,6 +10,9 @@ steps:
   - assert: {actor_count: {min: 307, max: 1500}}
   - load_map: {map: 7out01.odm}
   - assert: {actor_count: {min: 88, max: 1500}}
+  # The Tularean Forest's 46 spawn points roll one Treant each (monsters that never walk).
+  - load_map: {map: 7out04.odm}
+  - assert: {actor_count: {min: 170, max: 1500}}
   - load_map: {map: d11.blv}
   - assert: {actor_count: {min: 214, max: 1500}}
   # Vharakesh has only six spawn points. The guards in its placed packs must grow too.

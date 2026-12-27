@@ -2,8 +2,9 @@
 
 usage: python compare_sheet.py <row> <out.png> [--new <layer dir>] [--old-commit 57ca766bf1]
 
-MM6 is the GOG `icons.lod` body (`work/mm6_orig/<name>bod.png`, magenta backdrop; both arms are part of it),
-enlarged without smoothing. MMMerge is the doll as the old commit installed it, OpenYAMM the layers in --new
+MM6 is the body of the user's own MM6 `icons.lod` (`work/mm6_orig/<name>bod.png`, backdrop in the colour of its corner
+pixel: magenta, malec's cyan), enlarged without smoothing. The arm on the viewer's right is a layer of its own in MM6
+(`<name>arm1`/`arm2`) and is left out. MMMerge is the doll as the old commit installed it, OpenYAMM the layers in --new
 (default: the installed ones in assets_dev). Both stand on the MMerge placement (the outline stays the MMerge
 doll's), cropped to their figure and scaled to the same height. The user wants this sheet for every new doll.
 """
@@ -31,8 +32,8 @@ LABEL = (230, 200, 60)
 
 def mm6_picture(name):
     rgb = np.asarray(Image.open(HERE / 'work' / 'mm6_orig' / f'{name}.png').convert('RGB'))
-    magenta = (rgb[..., 0] > 200) & (rgb[..., 1] < 60) & (rgb[..., 2] > 200)
-    rgba = np.dstack([rgb, np.where(magenta, 0, 255).astype(np.uint8)])
+    backdrop = np.abs(rgb.astype(int) - rgb[0, 0]).max(2) < 40
+    rgba = np.dstack([rgb, np.where(backdrop, 0, 255).astype(np.uint8)])
     return Image.fromarray(rgba, 'RGBA'), Image.NEAREST
 
 

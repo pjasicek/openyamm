@@ -35,13 +35,16 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 242;
+constexpr uint32_t SaveVersion = 243;
 // The quest bits once set and clear now, with the topic event that cleared each (CampaignState::clearedQuestBits), and
 // the party's bookmarks and notes on its quests (Party::questMarks). Older saves have neither: their finished quests
 // are told by their traces (CampaignState::questHistoryUntracked).
 constexpr uint32_t SaveVersionQuestHistory = 240;
 // The players' shared pouch of a co-op world (CampaignState::sharedPouch), at the end of the party's record.
 constexpr uint32_t SaveVersionSharedPouch = 241;
+// The loot filter's "keep gear that raises a skill" (RulesetLootFilter::keepSkillBonuses), at the end of the ruleset's
+// record; off in older saves.
+constexpr uint32_t SaveVersionLootFilterSkillBonus = 243;
 constexpr uint32_t SaveVersionProjectileAttribution = 239;
 constexpr uint32_t SaveVersionModState = 238;
 constexpr uint32_t SaveVersionAttackSpell = 19;
@@ -6127,6 +6130,7 @@ void writeValue(BinaryWriter &writer, const RulesetSelection &value)
     writeValue(writer, value.options.preferences.lootFilter.otherwise);
     writeValue(writer, value.options.doomfall);
     writeValue(writer, value.options.scenario);
+    writeValue(writer, value.options.preferences.lootFilter.keepSkillBonuses);
 }
 
 // The retired per-game loot choice of saves 172 to 177 (SaveVersionOtherWorldsLootRetired).
@@ -6196,6 +6200,8 @@ bool readValue(BinaryReader &reader, RulesetSelection &value)
         && skipRetiredLayers(reader)
         && (reader.version() < SaveVersionDoomfall || readValue(reader, value.options.doomfall))
         && (reader.version() < SaveVersionAdventureScenario || readValue(reader, value.options.scenario))
+        && (reader.version() < SaveVersionLootFilterSkillBonus
+            || readValue(reader, value.options.preferences.lootFilter.keepSkillBonuses))
         && !value.id.empty()
         && rulesetOptionsValid(value.options);
 

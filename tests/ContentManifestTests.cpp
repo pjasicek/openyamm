@@ -200,6 +200,9 @@ TEST_CASE("only MM9 turns MMerge's street NPCs off: its dogs and townsfolk witho
         CHECK_EQ(world.streetNpcs, std::string(pWorldId) != "mm9");
         // Xeen keeps its generated villagers but not MMerge's group news: its groups are its maps' own.
         CHECK_EQ(world.streetNpcGroupNews, std::string(pWorldId) != "xeen");
+        // Only the worlds of the original games may show the original 2D monster sprites.
+        CHECK_EQ(world.originalMonsterSprites,
+            std::string(pWorldId) == "mm6" || std::string(pWorldId) == "mm7" || std::string(pWorldId) == "mm8");
     }
 }
 

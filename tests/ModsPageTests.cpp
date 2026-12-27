@@ -282,6 +282,7 @@ TEST_CASE("content mod saves: the summary of version 237 names the mods, and a s
     REQUIRE_MESSAGE(saveGameDataToPath(plainPath, plain, error), error);
     std::vector<uint8_t> bytes = readBytes(path);
     SaveIndoorResetCarryCuts::eraseSharedPouch(save, bytes);
+    SaveIndoorResetCarryCuts::eraseLootFilterSkillBonus(save, bytes);
     SaveIndoorResetCarryCuts::eraseSummaryLoneHero(bytes);
     const std::vector<size_t> historyCuts = SaveIndoorResetCarryCuts::questHistoryOffsets(save);
 
@@ -307,7 +308,7 @@ TEST_CASE("content mod saves: the summary of version 237 names the mods, and a s
     CHECK(loaded->contentMods == save.contentMods);
     CHECK(contentModSaveMismatch(loaded->contentMods, target, {*release}).empty());
     const uint32_t summarySize = summarySizeOf(bytes);
-    const uint32_t blockSize = summarySize - (summarySizeOf(readBytes(plainPath)) - uint32_t(sizeof(bool)))
+    const uint32_t blockSize = summarySize - (summarySizeOf(readBytes(plainPath)) - uint32_t(2 * sizeof(bool)))
         + uint32_t(sizeof(uint32_t));
     const size_t blockOffset = SaveHeaderSize + sizeof(uint32_t) + summarySize - blockSize;
     const std::vector<uint8_t> block(bytes.begin() + std::ptrdiff_t(blockOffset),

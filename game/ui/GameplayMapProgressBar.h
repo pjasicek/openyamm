@@ -15,7 +15,9 @@ struct GameplayResolvedHudLayoutElement;
 // channel in the party frame's top stone band filled by MonsterRules::mapProgress, the numbers on a tab rising from the
 // frame's right corner (a dimension run's power on a second tab at the left), and the 65 % revival mark where the dead
 // can rise. Drawn only while the rules give a progress and on plain gameplay; in Standard, while the Interface setting
-// Map progress bar is on (GameplayScreenRuntime::mapProgressBarShown).
+// Map progress bar is on (GameplayScreenRuntime::mapProgressBarShown). On a touch screen so narrow that the thumb
+// buttons stand above the party frame, only a tab to tap shows, at the left end and without a popup: a cleared map's
+// loot-all, or "Gather Loot" where the rules gather at any time (MAW).
 namespace GameplayMapProgressBar
 {
 // The channel and its tabs, over the party frame.

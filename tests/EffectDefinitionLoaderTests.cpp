@@ -321,8 +321,9 @@ TEST_CASE("EffectDefinitionLoader composes authored showcase with MM9 for all le
         // appearances and fades, six auras on the pets, four area looks), the ten advanced class effects
         // (level_generation/ui/advanced_classes_effects_20261211: four casts, Thunderclap's cone, Thunder Rune's jump
         // and its strike, Thunder Bolt's trail and its strike, the knockback's dust), the Barbarian's solo page two
-        // (Terrify's ring, a Whirlwind spin), the casting sparkles and the MM9 library.
-        REQUIRE_EQ(definitions->size(), 317);
+        // (Terrify's ring, a Whirlwind spin), the casting sparkles, the crown of MM7's Cleric of the Sun and the MM9
+        // library.
+        REQUIRE_EQ(definitions->size(), 318);
         Game::EffectLibrary library;
         REQUIRE(library.replace(*definitions, error));
         REQUIRE(library.find("openyamm:fx/projectile/plasma_orb") != nullptr);

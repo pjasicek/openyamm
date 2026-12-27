@@ -5,6 +5,7 @@
 #include "game/content/ContentModManifest.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayActorAiTypes.h"
+#include "game/render/OriginalSprites.h"
 #include "game/tables/MonsterTable.h"
 #include "game/tables/SpriteTables.h"
 
@@ -294,10 +295,15 @@ bool ActorModelManifest::load(const Engine::AssetFileSystem &assets, const std::
     const std::vector<MonsterEntry> &monsterEntries = monsters.getEntries();
     m_boundMonsterIds.resize(monsterEntries.size());
     m_entryByMonsterId.resize(monsterEntries.size());
+    const std::vector<std::string> originalSprites = loadOriginalSpriteMonsters(assets);
+    m_originalSpriteMonsters = {originalSprites.begin(), originalSprites.end()};
+    m_originalSpriteMonsterIds.assign(monsterEntries.size(), false);
     for (size_t monsterId = 0; monsterId < monsterEntries.size(); ++monsterId)
     {
         m_entryByMonsterId[monsterId] = find(monsterEntries[monsterId].internalName);
         m_boundMonsterIds[monsterId] = m_entryByMonsterId[monsterId] != nullptr;
+        m_originalSpriteMonsterIds[monsterId] =
+            m_originalSpriteMonsters.contains(monsterEntries[monsterId].internalName);
     }
     m_boundClipsRead = std::make_unique<std::once_flag[]>(monsterEntries.size());
     m_boundClips.assign(monsterEntries.size(), BoundClips{});

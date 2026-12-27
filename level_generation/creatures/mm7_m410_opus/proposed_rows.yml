@@ -1,0 +1,112 @@
+# Proposed rows of the three thieves for worlds/mm7/models/actors.yml (written by scripts/install_list.py from the live file).
+- descriptor: Thief A
+  model: worlds/mm7/models/mm7_m410.glb
+  scale: 112.3
+  yaw_offset: -1.570796327
+  skin: m410_a
+  animation:
+    run: Jog
+    stride_length: 1.66
+    run_stride_length: 3.10
+    sprint: Sprint
+    sprint_stride_length: 3.35
+    upper_body_root: B_Spine
+    look:
+      max_pitch_degrees: 25
+      max_yaw_degrees: 45
+      nodes:
+      - B_Neck
+      - B_Head
+    events:
+      attack_melee:
+        impact: 0.767
+      attack_ranged:
+        impact: 0.767
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
+    node: Dagger
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
+    node: Dagger_Sheathed
+- descriptor: Thief B
+  model: worlds/mm7/models/mm7_m410.glb
+  scale: 112.3
+  yaw_offset: -1.570796327
+  skin: m410_b
+  animation:
+    run: Jog
+    stride_length: 1.66
+    run_stride_length: 3.10
+    sprint: Sprint
+    sprint_stride_length: 3.35
+    upper_body_root: B_Spine
+    look:
+      max_pitch_degrees: 25
+      max_yaw_degrees: 45
+      nodes:
+      - B_Neck
+      - B_Head
+    events:
+      attack_melee:
+        impact: 0.767
+      attack_ranged:
+        impact: 0.767
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
+    node: Dagger
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
+    node: Dagger_Sheathed
+- descriptor: Thief C
+  model: worlds/mm7/models/mm7_m410.glb
+  scale: 112.3
+  yaw_offset: -1.570796327
+  skin: m410_c
+  animation:
+    run: Jog
+    stride_length: 1.66
+    run_stride_length: 3.10
+    sprint: Sprint
+    sprint_stride_length: 3.35
+    upper_body_root: B_Spine
+    look:
+      max_pitch_degrees: 25
+      max_yaw_degrees: 45
+      nodes:
+      - B_Neck
+      - B_Head
+    events:
+      attack_melee:
+        impact: 0.767
+      attack_ranged:
+        impact: 0.767
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
+    node: Dagger
+  - model: worlds/mm7/models/mm7_m410_dagger_opus.glb
+    node: Dagger_Sheathed

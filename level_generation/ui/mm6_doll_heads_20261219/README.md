@@ -248,6 +248,14 @@ otherwise local), so a later change of resolution or model can start again from 
 | girlb | 41 | `work/girlb_mm6/A_s3.png` | `work/girlb_mm6/C_s4.png` |
 | girlc | 43 | `work/girlc_mm6/A_L.png` | `work/girlc_mm6/C2_s1.png` |
 | girld | 45 | `work/girld_mm6/G_s1.png` (legs `A_s4.png`) | `work/girld_mm6/BC_s2.png` |
+| malea | 38 | `work/men_mm6/malea/test_q/qA_s1.png` | `work/men_mm6/malea/test_q/qC_s1.png` |
+| maleb | 40 | `work/men_mm6/maleb/test_q/q_s1.png` | `work/men_mm6/maleb/test_q/qC_s1.png` |
+| malec | 42 | `work/men_mm6/malec/test_q/qA_s1.png` | `work/men_mm6/malec/test_q/qC_s1.png` |
+| maled | 46 | `work/men_mm6/maled/test_q/qA_s1.png` | `work/men_mm6/maled/test_q/qC_s1.png` |
+| malee | 47 | `work/men_mm6/malee/test_q/qA_s1.png` | `work/men_mm6/malee/test_q/qC_s1.png` |
+| malef | 48 | `work/men_mm6/malef/test_q/qA_s1.png` | `work/men_mm6/malef/test_q/qC_s1.png` |
+| maleg | 49 | `work/men_mm6/maleg/test_q/qA_s2.png` | `work/men_mm6/maleg/test_q/qC_s2.png` |
+| maleh | 44 | `work/men_mm6/maleh/test_q/qA_s1.png` | `work/men_mm6/maleh/test_q/qC_s1.png` |
 
 ## Checking a doll before review (2026-12-20)
 
@@ -502,3 +510,77 @@ The maintainer's review of PR #228 wanted the heads closer to the portraits, and
   character_data rows 39 (5, 6), 41 (5, 7) and 43 (4, 6). A new helm needs a row for each of the three. girld's head is
   where the old one was and needs none.
 - `conform.py` takes the original pieces from commit `57ca766bf1`: `main` holds the new dolls since the merge.
+
+## The men in MM6's own style: variant sheets (2026-12-23)
+
+Not used in the end: the user chose the route of the next section on 2026-12-24.
+
+The eight men (rows 38 malea, 40 maleb, 42 malec, 44 maleh, 46 maled, 47 malee, 48 malef, 49 maleg) get MM6's
+original clothing on the MMerge outline, as the women did, and a head painted by Qwen after the portrait (the user's
+choice for the men; not the portrait's face pixel for pixel). On the user's word this pass makes only variant sheets
+to pick from: nothing is fitted to the layers or installed yet. Scripts in `men_mm6/`, work in `work/men_mm6/male<m>/`.
+The MM6 originals are `mlabod`..`mlhbod` and `ml?arm1`/`ml?arm2` of the local MM6 `data/icons.lod` (malec's key colour
+is cyan, the others magenta), copied to `work/mm6_orig/`. The old unreviewed men's pass of 2026-12-19 (the modified
+`male*` and `ml?bod` layers in icons_x2) is kept in `work/men_old_pass_20261219/`.
+
+1. `men_mm6/setup.sh`: the MMerge layers (as installed at `57ca766bf1`) into `mmerge/`, `poses.py compose`, `girla_mm6/masks.py`, inputs
+   and masks padded with `girld_mm6/pad_frame.py`; `men_mm6/make_refs.py` the references (MM6 doll, its upper body,
+   arm2, head, and portrait frame 01 enlarged 4x on grey); `men_mm6/face_box.py` and `men_mm6/parts.py` the rigid
+   ellipses of face, hands and feet (`face_rigid.json`, `parts_rigid.json`).
+2. Outfit: img2img at 0.85-0.9 straightened the men's bent-knee stance in every seed (0.8 changed nothing), so the
+   outfit is an edit at denoise 1.0: `prompts/male<m>_mm6_edit.txt` ("Change only the clothing of the man in image 1.
+   Keep his ... exact pose and stance ..."), image 2 the MM6 doll (seeds 1-2) or its upper body (seeds 3-4), image 3
+   the MM6 arm, on `inP_A_soft2.png` (6x box down and up, blur 1.5: on the plain input Qwen copied the pixel stairs).
+   `men_mm6/run_outfits.sh`. The prompts were checked against each MM6 doll and now ask for no floor shadow.
+3. Fit: `fit_warp.py --grey --no-shadow` with `--rigid` for the face, both hands and both feet (`men_mm6/fit_all.sh`);
+   bending them onto MMerge's jagged hands and feet smeared them. `--no-shadow` drops Qwen's floor shadow (it had
+   been fitted into the standing shin): in the lowest 30 % everything more than 14 px outside the target, and nearer
+   only the blue-grey shadow colour. Colour alone took black and teal shoes and light blue stockings for shadow.
+   `--free-out` keeps the painting's own silhouette, so the sheets show hands and feet in their painted shape (feet
+   cut to 8 px around the outline, where the floor's last specks lie).
+4. Head: asked to paint the portrait's man, Qwen invented a younger, prettier one with blue eyes. So the portrait
+   itself (face and hair, frame 01) is laid on the doll first, scaled by the eye distance x0.95 onto the doll's eye
+   middle (`men_mm6/head_in.py`, eyes read off grids in `eyes.json`), and Qwen only blends it in
+   (`prompts/men_head_blend.txt`, image 2 the portrait, denoise 1.0, seeds 1-4). With the MM6 doll's head as image 3
+   (`men_head_blend_mm6.txt`) Qwen took its blue eyes even when told not to. `men_mm6/head_lay.py` puts the painted head
+   back (fading out over the neck, the body painting's pixels where Qwen's light backdrop reaches in). Head 0 is the
+   portrait laid on without Qwen. `men_mm6/run_heads.sh` (heads on outfit variant 1).
+5. Sheets: `men_mm6/outfit_sheet.py` (MM6 | MMerge now | variants 1-4 on the outline) and `men_mm6/head_sheet.py`
+   (portrait | MM6 doll | MMerge now | heads 0-4, cut to the outline), copies in `work/men_mm6/tafeln/`.
+
+## The men, final route: MMerge's own doll painted finer (2026-12-25)
+
+The user dropped the variant sheets above for a simpler idea: MMerge's own doll and clothing stay, Qwen only improves
+the quality, and the face is the original portrait's. maleb went first (accepted 2026-12-25), the other seven follow by
+a slightly better way. Work in `work/men_mm6/male<m>/`, layers in its `layers_own/`, settings in
+`men_mm6/own_outline.json`.
+
+1. `men_mm6/setup.sh` (step 1 above) and `men_mm6/head_place.py` (where the portrait sits), then
+   `men_mm6/run_quality.sh [letters]` (needs ComfyUI): the portrait laid on the smoothed poses A and C, then
+   `prompts/men_quality_only.txt`, edit at denoise 1.0. `men_mm6/no_strip.py` first takes a grey-violet rest of maleb's
+   vest out of the inputs of malea, malec, maled and maleh (it is in MMerge's own arm layers, and Qwen painted it as a
+   strap).
+2. `bash men_mm6/build_aligned.sh <letter> [seed A] [seed C]`, seed 1 for all but maleg (`g 2 2`: seed 1 gave his
+   leather cuirass a white shine). It runs
+   - `men_mm6/align.py`: Qwen's painting laid back onto its input by patch matching, about 0.5-1 px off afterwards.
+     Head, arms and clothing then lie on the layers, so nothing has to be moved by hand.
+   - `men_mm6/quality_pose.py <m> <pose> ... --chroma 14 --depth 12`: the leg outline (with the defaults malef's light
+     boots and malec's shoes were cut away as floor).
+   - `men_mm6/own_outline.py`: the figure along Qwen's own outline; inside the hair and jaw line the portrait's face.
+     Qwen's hair, ears, neck and collar stay: the whole portrait laid over them showed as a double jaw and double ears.
+   - `men_mm6/build.sh`: cut into layers, body edge under the arm (`vest_edge.py`), raised arm (`sword_arm.py`), joins,
+     `elbow_stub.py`, `check_doll.py`.
+3. maleb is older than `align.py`; his head is the portrait alone and his arms are moved by hand. His pose C:
+   `python men_mm6/parts_c.py`, `men_mm6/flat_backdrop.py` on `test_q/qC_s1.png` into `final/C2_s1.png`,
+   `python men_mm6/pose_c.py b 1`. Then `python men_mm6/own_outline.py b work/men_mm6/maleb/test_q/q_s1.png` and
+   `T=work/men_mm6/maleb/template bash men_mm6/build.sh b work/men_mm6/maleb/layers_own`.
+
+What went wrong on the way and is worth knowing for a next doll:
+- Qwen repeats weak marks of the input as hard ones: a fold in the hanging upper arm became a second piece of skin
+  (`arm_fold`), a faint shadow at the knee a slit (`scratches`), the sleeve got lacing too small to survive (`cuff`).
+- The two paintings are lit differently. The strip that the hanging arm hides comes from pose C, so it is only as wide
+  as the arm covers and takes pose A's brightness; at 11 px it cut malec's white stripe off.
+- Look at the result on a light backdrop as well as a dark one, and at poses B and C at the elbow.
+- `check_doll.py` stays red for the men on real material: finger outlines (stairs), belt, sleeve and hip corners
+  (corner), metal, grey leather and the headband (grey), bracer rims (seam). maleb was accepted with the same marks.
+- Captures of several men at once: `BIN=build/game/<copy>.exe bash all_poses.sh ...`, each run with its own copy.

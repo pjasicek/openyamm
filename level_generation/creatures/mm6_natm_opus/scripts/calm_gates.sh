@@ -1,0 +1,3 @@
+N=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm6_natm_opus; export CL=${1:-work/calm/clips.npz} T=2
+for c in Walk2 Jog Sprint Attack Cast Hit Fidget Death; do $N/py gates.py $c > $N/work/logs/gc_$c.out 2>&1 & done; $N/py stretch.py > $N/work/logs/s_new.out 2>&1 & wait
+for c in Walk2 Jog Sprint Attack Cast Hit Fidget Death; do echo "$c $(grep -o "{.*} |" $N/work/logs/gc_$c.out | head -1 | sed 's/np.float64//g') loin floor $(grep -o "loin [-0-9.]* @ [0-9]* spear" $N/work/logs/gc_$c.out) $(grep -o "'B_[CLT][aoe][a-z]*[A-Z0-9]*', [0-9]*\]" $N/work/logs/gc_$c.out) $(grep -o "largest.*wrist" $N/work/logs/gc_$c.out| cut -c1-120)"; done; grep "^Loin\|^Cape\|^HipC\|Tassel" $N/work/logs/s_new.out | cut -c1-120

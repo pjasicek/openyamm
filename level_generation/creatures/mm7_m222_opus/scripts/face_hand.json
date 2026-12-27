@@ -1,0 +1,14 @@
+{
+ "lr-cheek-volume-incr": 0.3,
+ "lr-cheek-inner-incr": 0.15,
+ "nose-point-width-decr": 0.4,
+ "nose-width3-decr": 0.25,
+ "nose-flaring-decr": 0.2,
+ "lr-eye-scale-incr": 0.25,
+ "lr-eye-corner2-up": 0.2,
+ "mouth-cupidsbow-incr": 0.2,
+ "mouth-angles-up": 0.18,
+ "mouth-lowerlip-volume-incr": 0.1,
+ "chin-width-decr": 0.15,
+ "head-oval": 0.2
+}

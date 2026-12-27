@@ -25,6 +25,8 @@ public:
         return true;
     }
     bool shouldClose() const;
+    // Ends the movie at once and lets go of its file; the screen then closes as if it had been skipped.
+    void stopPlayback();
 
     void onEnter() override;
     void onExit() override;

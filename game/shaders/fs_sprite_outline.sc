@@ -7,6 +7,10 @@ $input v_texcoord0, v_color0, v_depth, v_worldPosition, v_texcoord1
 SAMPLER2D(s_texColor, 0);
 uniform vec4 u_spriteAtlasRect;
 uniform vec4 u_spriteAtlasTexel;
+#if SPRITE_INDEXED
+SAMPLER2D(s_spriteLookup, 1);
+#include "sprite_indexed.sh"
+#endif
 uniform vec4 u_billboardOutlineParams;
 uniform vec4 u_billboardOverrideColor;
 uniform vec4 u_fogColor;
@@ -38,6 +42,9 @@ float fogRatio(float distance)
 
 float spriteAlpha(vec2 uv, float lod)
 {
+#if SPRITE_INDEXED
+    return spriteIndexAlpha(uv);
+#else
     if (any(lessThan(uv, vec2_splat(0.0))) || any(greaterThan(uv, vec2_splat(1.0))))
     {
         return 0.0;
@@ -47,6 +54,7 @@ float spriteAlpha(vec2 uv, float lod)
     vec2 atlasUv = clamp(u_spriteAtlasRect.xy + uv * u_spriteAtlasRect.zw,
         u_spriteAtlasRect.xy + halfTexel, u_spriteAtlasRect.xy + u_spriteAtlasRect.zw - halfTexel);
     return texture2DLod(s_texColor, atlasUv, lod).a;
+#endif
 }
 
 float surroundingAlpha(vec2 uv, vec2 dx, vec2 dy, float lod)

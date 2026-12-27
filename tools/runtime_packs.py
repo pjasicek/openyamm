@@ -123,6 +123,8 @@ def group_key(domain_path, rule, full_name, texture_groups):
         return stem
     if rule == "first_dir":
         return domain_path.split("/", 1)[0] if "/" in domain_path else stem
+    if rule == "second_dir":
+        return "/".join(domain_path.split("/")[:2]) if domain_path.count("/") > 1 else stem
     if rule == "model":
         if full_name.endswith(".glb"):
             return domain_path[:-len(".glb")]

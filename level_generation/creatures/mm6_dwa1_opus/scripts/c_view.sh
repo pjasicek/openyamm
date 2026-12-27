@@ -1,0 +1,2 @@
+source $(dirname $0)/env.sh      # c_view.sh: strips of the solved clips
+B strip.py $P/review/s_attack.png Attack:tq:14 Attack:left:14 Attack:front:14 Attack:back:14 | grep -i error; B strip.py $P/review/s_death.png Death:tq:14 Death:left:14 Death:front:14 | grep -i error; B strip.py $P/review/s_rest.png Hit:tq:12 Hit:front:12 Fidget:tq:14 Fidget:front:14 | grep -i error; B strip.py $P/review/s_gait.png Walk2:tq:12 Walk2:left:12 Run2:tq:9 Run2:left:9 Sprint:tq:7 | grep -i error; exit 0

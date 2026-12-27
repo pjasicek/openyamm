@@ -42,6 +42,8 @@ struct SpriteAtlas
     std::string textureProfile;
     float pixelsPerLogicalPixel = 1.0f;
     float brightnessMultiplier = 1.0f;
+    // 0: an indexed atlas (recolor_model indexed_palette_v1). Its pages hold 8-bit palette indices, 0 being
+    // transparent, and each variant's lookup is its palette: 256 RGBA8 colours.
     int maskChannels = 1;
     std::array<int, 2> logicalCanvas = {};
     std::array<float, 2> logicalPivot = {};
@@ -49,6 +51,9 @@ struct SpriteAtlas
     std::unordered_map<std::string, SpriteAtlasFrame> frames;
     std::unordered_map<int, SpriteAtlasVariant> variants;
 
+    bool indexed() const { return maskChannels == 0; }
+    // The bytes of a variant's lookup file.
+    size_t lookupBytes(const SpriteAtlasVariant &variant) const;
     static std::optional<SpriteAtlas> parse(const std::string &text, std::string &error);
 };
 

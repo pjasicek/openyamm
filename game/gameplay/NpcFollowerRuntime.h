@@ -68,5 +68,7 @@ std::string foundGoldStatusText(const FoundGold &foundGold);
 // Gives a party the gold it found. In a co-op session found gold is everyone's: every other player's party gets the
 // same amount (EventRuntimeState::coopParties, empty in a game of one party).
 void creditFoundGold(Party &finder, int partyAmount, GoldReason reason, const EventRuntimeState *pEventRuntimeState);
+// The Smith, the Armorer and the Alchemist each repair weapons, armour and magic items alike. The original gave each of
+// them one kind, which left the party visiting shops for the other two (the Chinese community's wish, 2026-12-22).
 bool hiredNpcCanRepairItemKind(std::span<const HiredNpcFollower> followers, const std::string &equipStat);
 }

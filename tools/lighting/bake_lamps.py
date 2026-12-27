@@ -360,7 +360,7 @@ def main():
     except (OSError, ValueError):
         cache = {}
     names = [name for name in report['dependencies'] if name.endswith(('.odm', '.yml', '.txt'))]
-    names.append(str(installed.relative_to(assets)))
+    names.append(installed.relative_to(assets).as_posix())
     dependencies = {name: source_hash(dependency_file(assets, name), cache) for name in names}
     CACHE.parent.mkdir(exist_ok=True)
     CACHE.write_text(json.dumps(cache))

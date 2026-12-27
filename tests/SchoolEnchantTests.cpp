@@ -161,6 +161,24 @@ void checkPetRisesWithRing(
 }
 }
 
+TEST_CASE("Arcane Missiles show the volley's cost and hits to a party, one missile's cost to a solo hero")
+{
+    constexpr uint32_t ArcaneMissiles = 138;
+    Party party = arcaneParty(nullptr);
+    Character &caster = *party.member(Sorcerer);
+    caster.skills["ArcaneMagic"].mastery = SkillMastery::Expert;
+    caster.knownSpellIds.insert(ArcaneMissiles);
+    // The table's 5 points a missile, three missiles at Expert.
+    CHECK_EQ(PartySpellSystem::manaCost(party, caster, gameData().spellTable, ArcaneMissiles), 15u);
+    const std::optional<PartySpellSystem::DamagePreview> preview =
+        PartySpellSystem::damagePreview(party, caster, gameData().spellTable, ArcaneMissiles, 100);
+    REQUIRE(preview.has_value());
+    CHECK_EQ(preview->hits, 3);
+
+    party.setSoloRun(true);
+    CHECK_EQ(PartySpellSystem::manaCost(party, caster, gameData().spellTable, ArcaneMissiles), 5u);
+}
+
 TEST_CASE("of Arcane Magic and of Summoning are Standard's specials 74 and 75, rows as of Fire Magic")
 {
     const SpecialItemEnchantTable &table = gameData().specialItemEnchantTable;

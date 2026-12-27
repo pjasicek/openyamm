@@ -230,6 +230,22 @@ int mawCappedMonsterResistance(int resistance, int affixBonus = 0);
 // AfterLoadMap handler resets bosses, uniques and risen monsters to their base resistances (zzMaw-Monsters.lua:107-126).
 int mawMonsterResistanceBonus(const MawRules &rules, const ActorRulesetFacts &facts);
 
+// The crits the stat popups show, as blows and spells roll them against a monster of `referenceLevel` (legendary 14 and
+// a dimension map's affixes counted): `melee` for blows and, as in MAW, arrows, with the Master Dagger and Grandmaster
+// Axe the character holds; `weapon` the same without them, the Luck popup's plain chance.
+struct MawSheetCrits
+{
+    MawCrit weapon;
+    MawCrit melee;
+    MawCrit spell;
+};
+MawSheetCrits mawSheetCrits(
+    const MawRules &rules,
+    const Character &character,
+    const CharacterSheetSummary &sheet,
+    const ItemTable &itemTable,
+    int referenceLevel);
+
 // The percent of a hit of this type a monster of `attackerLevel` lands on the character after armour, resistances
 // and class cuts (calcMawDamage on 10000, the flat class cut left out).
 double mawDamageTakenPercent(

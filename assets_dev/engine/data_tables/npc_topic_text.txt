@@ -6089,11 +6089,11 @@ And then the being spoke to me, in a voice so calm, my own shivers ceased. “I wi
 2267	Well, I have no skills to offer, but I'm good company!
 Just feed me and throw me a few gold pieces and I'll be happy to accompany you!	Profession texts	
 2268	I'll happily join you for 200 gold and %17 percent of all the gold we find.
-I'll fix any weapon you ask me to while I work for you.		
-2269	I'm looking for work fixing armor.
+I'll fix any weapon, armor or magic item you ask me to while I work for you.		
+2269	I'm looking for work fixing weapons, armor and magic items.
 All I charge is 200 gold to start and %17 percent of all the gold we find.
 You won't regret hiring me!		
-2270	I can mend any broken magic item you have, unless it's a piece of armor or a weapon.
+2270	I can mend anything broken you have, be it a weapon, a piece of armor or a magic item.
 My rate is 400 gold to start plus %17 percent of all the gold we find.		
 2271	I studied under Lord Newton in Mist for eight years to learn to tell one magic item from another.
 I'll work for you for 500 gold to start, plus a %17 percent share of all the gold we find.		
@@ -6223,11 +6223,11 @@ If you need help, I'll come with you for free!
 I need the practice.		
 2319	I don't have any skills to offer you, but if this will get me out of school and away from my chores, I'd love to follow you around!		
 2320			
-2321	Unlimited weapon repair.
+2321	Unlimited repair of weapons, armor and magic items.
 %01 takes %17 percent of all gold you find.	Profession descriptions	
-2322	Unlimited armor repair.
+2322	Unlimited repair of weapons, armor and magic items.
 %01 takes %17 percent of all gold you find.		
-2323	Unlimited magic item repair.
+2323	Unlimited repair of weapons, armor and magic items.
 %01 takes %17 percent of all gold you find.		
 2324	Unlimited item Identification and a 5 percent bonus on all experience gained.
 %01 takes %17 percent of all gold you find.		

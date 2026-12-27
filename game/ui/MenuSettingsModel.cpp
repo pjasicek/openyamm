@@ -347,6 +347,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.keepCorpses ? "true" : "false";
     }
+    if (id == "original_monster_sprites")
+    {
+        return std::string(originalSpriteSetId(settings.originalMonsterSprites));
+    }
     if (id == "melee_hit_blood_effects")
     {
         return settings.meleeHitBloodEffects ? "true" : "false";
@@ -1062,6 +1066,12 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
         }
         settings.keepCorpses = value == "true";
         return true;
+    }
+    if (id == "original_monster_sprites")
+    {
+        const std::optional<OriginalSpriteSet> set = parseOriginalSpriteSet(value);
+        settings.originalMonsterSprites = set.value_or(settings.originalMonsterSprites);
+        return set.has_value();
     }
     if (id == "melee_hit_blood_effects")
     {
