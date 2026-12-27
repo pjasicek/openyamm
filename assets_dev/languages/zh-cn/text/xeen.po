@@ -32076,7 +32076,7 @@ msgstr "禁止入内"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:72
 msgid "KEEP OUT (THIS MEANS YOU, GUNTHER). The door is locked."
-msgstr "禁止入内（说的就是你，贡瑟）。门锁着。"
+msgstr "禁止入内（说的就是你，冈瑟）。门锁着。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:77
 msgid "Joe's key turns in the lock."
@@ -32084,7 +32084,7 @@ msgstr "乔的钥匙在锁里转动。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:82
 msgid "KEEP OUT (THIS MEANS YOU, GUNTHER)"
-msgstr "禁止入内（说的就是你，贡瑟）"
+msgstr "禁止入内（说的就是你，冈瑟）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:86 assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:88
 msgid "Warehouse Lane"
