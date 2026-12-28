@@ -1,5 +1,6 @@
 #pragma once
 
+#include "engine/models/ModelAnimation.h"
 #include "engine/models/ModelInstance.h"
 
 #include <cmath>
@@ -8,6 +9,17 @@
 
 namespace OpenYAMM::Game
 {
+// The height of the head pivot a look turns, above the feet in model units (glTF +Y up), as the actor stands: the first
+// frame of its standing clip. The rest pose is no measure of it: a rig may rest crouched or folded, far from its stand
+// (MM9's Lizard-Orc rests with its head at half its standing height, and looked up at the party from its hip).
+inline float actorModelLookHeight(const Engine::ModelAsset &asset, uint32_t standingClip, uint32_t headNode)
+{
+    Engine::ModelPose stand;
+    Engine::evaluateModelClip(asset, standingClip, 0.0f, stand);
+    Engine::evaluateModelHierarchy(asset, Engine::identityModelMatrix(), stand);
+    return stand.globalMatrices[headNode][13];
+}
+
 // World-space rotations, applied root to tip after sampling the clip. A mounted gun turns on its traverse joint
 // before the barrel pitches about its new horizontal side axis. A normal head look shares its rotation as before.
 inline std::vector<Engine::ModelNodeRotation> actorModelAimRotations(std::optional<uint32_t> traverseNode,

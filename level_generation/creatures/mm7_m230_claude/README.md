@@ -8,6 +8,11 @@ mesh, rig, weights, textures and longsword. **Installed 2026-10-20 (reduced expo
 
 **Accepted, reduced and installed (2026-10-20):** installed 2026-10-20 from [`../mm7_batches/BATCH_A_stage/`](../mm7_batches/BATCH_A_stage/README.md). **Reduced (user: "reduce tris"):** the exports to install are now the ones in [`../mm7_m230_reduce_claude/`](../mm7_m230_reduce_claude/README.md) (body LOD0 8,898 -> 7,492, sword unchanged; same UVs, textures, tiers and clips; install commands there). This project's `export/` is their source and rollback.
 
+**Head levelled (2026-12-28, GitHub issue 253):** the clips held `B_Head` about 17° up and the engine's look added its
+turn on top. `scripts/level_head.py` corrected only that bone's keys in the then installed source (the gait export of
+[`gait_rollout_20261031/h07`](../gait_rollout_20261031/h07/README.md)). The installed file is
+`export/mm7_m230_level_head.glb`; run the script again on any export made from the older clips.
+
 ## Deliverables
 
 | File | What |

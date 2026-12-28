@@ -1093,11 +1093,8 @@ bool WorldFxSystem::buildActorModelBinding(const std::string &descriptor, std::s
                     throw std::runtime_error("actor look needs nodes: " + descriptor);
                 }
                 constexpr float Degrees = std::numbers::pi_v<float> / 180.0f;
-                // Head pivot height above the feet in model units, from the rest pose (glTF +Y up).
-                Engine::ModelPose rest;
-                Engine::resetModelPose(*binding.asset, rest);
-                Engine::evaluateModelHierarchy(*binding.asset, Engine::identityModelMatrix(), rest);
-                binding.lookHeadHeight = rest.globalMatrices[binding.lookNodes.back()][13];
+                binding.lookHeadHeight = actorModelLookHeight(*binding.asset,
+                    binding.clips[size_t(ActorAiAnimationState::Standing)], binding.lookNodes.back());
                 binding.lookMaxYaw = look["max_yaw_degrees"].as<float>() * Degrees;
                 binding.lookMaxPitch = look["max_pitch_degrees"].as<float>() * Degrees;
                 binding.lookMinPitch = look["min_pitch_degrees"]

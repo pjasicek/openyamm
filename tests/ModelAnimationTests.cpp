@@ -899,6 +899,28 @@ TEST_CASE("ModelAnimation a turret traverses behind its planted base and its pit
     CHECK(actorModelAimRotations(std::nullopt, 1, barrel, 0, 0, 0).empty());
 }
 
+TEST_CASE("ModelAnimation a look measures the head where the actor stands, not in the rest pose")
+{
+    using namespace OpenYAMM::Engine;
+    ModelAsset asset;
+    for (uint32_t i = 0; i < 2; ++i)
+    {
+        ModelNode &node = asset.nodes.emplace_back();
+        node.parentIndex = int(i) - 1;
+        node.transform.translation = {0.0f, i == 0 ? 0.2f : 0.5f, 0.0f};
+        node.matrix = composeModelTransform(node.transform);
+        asset.hierarchyOrder.push_back(i);
+    }
+    asset.nodes[0].childIndices = {1};
+    ModelAnimationChannel hips;
+    hips.nodeIndex = 0;
+    hips.target = ModelAnimationTarget::Translation;
+    hips.times = {0, 1};
+    hips.values = {{0, 1.0f, 0, 0}, {0, 0.9f, 0, 0}};
+    asset.clips.push_back({"Standing", 1, {hips}});
+    CHECK(OpenYAMM::Game::actorModelLookHeight(asset, 0, 1) == doctest::Approx(1.5f));
+}
+
 TEST_CASE("ModelAnimation stand-in minimum size changes the stand-in revision and resets with the slot")
 {
     using namespace OpenYAMM::Engine;
