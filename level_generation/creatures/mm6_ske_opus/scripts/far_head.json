@@ -1,0 +1,5 @@
+{"front only": true, "middle": [0, -0.11, 1.485],
+ "1": {"own": true, "Skull": 330, "Jaw": 128, "wide eye": 1.05, "teeth": [6, true, 0, 0.85], "upper": {"tall": 1.0, "root": [0.0015, 0.006]}, "eye": 16, "dark": 24, "sheet": [0, 2]},
+ "2": {"Skull": 168, "Jaw": [-108, -90, -70, -36, 0, 36, 70, 90, 108], "wide eye": 1.15, "teeth": [4, false, 0.002, 0.8], "eye": 8, "dark": 14, "sheet": [0, 2]},
+ "3": {"Skull": 64, "Jaw": [-104, -78, -24, 24, 78, 104], "wide eye": 1.25, "teeth": [2, false, 0.003, 1.0], "eye": 4, "dark": 14, "sheet": [0, 2]},
+ "s0": {"Skull": 82, "Jaw": 32, "grow": -0.0025}, "s1": {"Skull": 60, "Jaw": 24, "grow": -0.0025}, "s2": {"Skull": 60, "Jaw": 20, "grow": -0.0025}, "s3": {"Skull": 34, "Jaw": 12, "grow": -0.0025}}

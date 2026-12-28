@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# dark_game.sh: the game round after the dark paint (cand, private copy and far_pose.py bodies needed), one run at a time -> review/ingame/dk_*: day and tomb at 1, 3, 5, 10 m (100 / 300 / 500 / 1000 units from the head), all tiers, installed beside it; the Lord against the sky; attack, corpse; every level at its switch, by day and in the tomb; shadows; fight; chase with the game's own levels
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm6_ske_opus; T="--world mm6 --ids 628,629,630"; g() { n=dk_$1; shift; python3 $P/scripts/ingame.py $P $n "$@" > $P/work/tmp/g_$n.log 2>&1; echo "$n: $(tail -n 1 $P/work/tmp/g_$n.log)"; }
+near() { for d in 1 3 5 10; do g day_$d $T --cand --turn 0,40,-30 --face ${d}00; g tomb_$d $T --cand --turn 0,40,-30 --face ${d}00 --spot dark; done; g sky $T --cand --turn 0,30,-30 --face 110 --up 0,.3,.5; g inst_1 $T --turn -40,0,0 --face 100; g inst_3 $T --turn -40,0,0 --face 300; g inst_tomb $T --turn -40,0,0 --face 300 --spot dark; }
+far() { for l in 0 1 2 3; do g far_$l $T --cand --lod $l --turn 0,60,180 --dist 345,855,2130 --shadows; g tfar_$l $T --cand --lod $l --turn 20,340,0 --dist 345,855,2130 --spot dark; g att_$l $T --cand --lod $l --turn 30,330,150 --dist 345,855,2130 --cand-dir cand_attack; g corpse_$l $T --cand --lod $l --turn 0,60,180 --dist 230,570,1420 --cand-dir cand_corpse --shadows; done; }
+move() { g fight $T --cand --fight --shadows; g chase $T --cand --gait chase; }
+for w in ${@:-near far move}; do $w; done; echo "all done"

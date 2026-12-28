@@ -3337,10 +3337,10 @@ actors:
   animation:
     run: Jog
     cast: Cast
-    stride_length: 1.7799
-    run_stride_length: 3.0055
+    stride_length: 1.738
+    run_stride_length: 3.228
     sprint: Sprint
-    sprint_stride_length: 4.1083
+    sprint_stride_length: 3.064
     upper_body_root: B_Spine
     sockets:
       palm_left: Socket_Palm_Left
@@ -3348,9 +3348,9 @@ actors:
       eye_left: Socket_Eye_Left
       eye_right: Socket_Eye_Right
     events:
-      attack_melee: {impact: 1.482}
-      attack_ranged: {impact: 1.482}
-      cast: {impact: 1.1666666666666667, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.5}
+      attack_ranged: {impact: 0.5}
+      cast: {impact: 0.6, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 20
@@ -3372,10 +3372,10 @@ actors:
   animation:
     run: Jog
     cast: Cast
-    stride_length: 1.7799
-    run_stride_length: 3.0055
+    stride_length: 1.738
+    run_stride_length: 3.228
     sprint: Sprint
-    sprint_stride_length: 4.1083
+    sprint_stride_length: 3.064
     upper_body_root: B_Spine
     sockets:
       palm_left: Socket_Palm_Left
@@ -3383,9 +3383,9 @@ actors:
       eye_left: Socket_Eye_Left
       eye_right: Socket_Eye_Right
     events:
-      attack_melee: {impact: 1.482}
-      attack_ranged: {impact: 1.482}
-      cast: {impact: 1.1666666666666667, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.5}
+      attack_ranged: {impact: 0.5}
+      cast: {impact: 0.6, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 20
@@ -3407,10 +3407,10 @@ actors:
   animation:
     run: Jog
     cast: Cast
-    stride_length: 1.7799
-    run_stride_length: 3.0055
+    stride_length: 1.738
+    run_stride_length: 3.228
     sprint: Sprint
-    sprint_stride_length: 4.1083
+    sprint_stride_length: 3.064
     upper_body_root: B_Spine
     sockets:
       palm_left: Socket_Palm_Left
@@ -3418,9 +3418,9 @@ actors:
       eye_left: Socket_Eye_Left
       eye_right: Socket_Eye_Right
     events:
-      attack_melee: {impact: 1.482}
-      attack_ranged: {impact: 1.482}
-      cast: {impact: 1.1666666666666667, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.5}
+      attack_ranged: {impact: 0.5}
+      cast: {impact: 0.6, glow: [palm_left, palm_right], glow_effect: openyamm:fx/casting_sparkles}
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 20
@@ -4063,9 +4063,9 @@ actors:
   yaw_offset: -1.570796327
   skin: m628_a
   animation:
-    run: WalkFast
-    run_stride_length: 1.8966
-    stride_length: 1.2501
+    run: Run
+    run_stride_length: 2.34
+    stride_length: 1.36
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4074,14 +4074,14 @@ actors:
       max_yaw_degrees: 35
       max_pitch_degrees: 20
     sockets:
-      bow: {node: Bow, offset: [-0.0001, -0.0154, 0.005]}
+      bow: {node: Bow, offset: [-0.035, -0.030, 0.0835]}
     events:
       attack_melee:
-        impact: 0.903
-      attack_ranged: {impact: 0.903, release: bow}
+        impact: 0.900
+      attack_ranged: {impact: 0.900, release: bow}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walk
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -4094,9 +4094,9 @@ actors:
   yaw_offset: -1.570796327
   skin: m628_b
   animation:
-    run: WalkFast
-    run_stride_length: 1.8966
-    stride_length: 1.2501
+    run: Run
+    run_stride_length: 2.34
+    stride_length: 1.36
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4105,14 +4105,14 @@ actors:
       max_yaw_degrees: 35
       max_pitch_degrees: 20
     sockets:
-      bow: {node: Bow, offset: [-0.0001, -0.0154, 0.005]}
+      bow: {node: Bow, offset: [-0.035, -0.030, 0.0835]}
     events:
       attack_melee:
-        impact: 0.903
-      attack_ranged: {impact: 0.903, release: bow}
+        impact: 0.900
+      attack_ranged: {impact: 0.900, release: bow}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walk
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -4125,9 +4125,9 @@ actors:
   yaw_offset: -1.570796327
   skin: m628_c
   animation:
-    run: WalkFast
-    run_stride_length: 1.8966
-    stride_length: 1.2501
+    run: Run
+    run_stride_length: 2.34
+    stride_length: 1.36
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4136,14 +4136,14 @@ actors:
       max_yaw_degrees: 35
       max_pitch_degrees: 20
     sockets:
-      bow: {node: Bow, offset: [-0.0001, -0.0154, 0.005]}
+      bow: {node: Bow, offset: [-0.035, -0.030, 0.0835]}
     events:
       attack_melee:
-        impact: 0.903
-      attack_ranged: {impact: 0.903, release: bow}
+        impact: 0.900
+      attack_ranged: {impact: 0.900, release: bow}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walk
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit

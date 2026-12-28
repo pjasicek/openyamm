@@ -26,6 +26,45 @@ sections C and E included, and 66 others without a brief (ledger, "Other creatur
 
 **Astra-built characters get a Claude round before the user sees them again (user, 26 Dec): [CLAUDE_TOUCHUP.md](CLAUDE_TOUCHUP.md).**
 
+**Leads G, H, I, J, planned 2026-12-26 (Claude workers; rules: [waves/RULES.md](waves/RULES.md), review: [REVIEW_PANEL.md](REVIEW_PANEL.md); start: [waves/README.md](waves/README.md)).** G and H start at 14:00, I and J when both have finished. CLAIMED:
+G `mm7_m398`, `mm6_ske`, `mm8_m628`, `mm7_m270`, `mm8_m468`; H `mm8_ratman`, `mm8_m604`, `mm7_m254`, `mm8_m612`, `mm8_m520`; I `mm8_m540`, `mm6_ogr`, `mm8_m436`, `mm8_m480` (with `mm7_m461`), `mm8_m476`; J `mm6_min1`, `mm7_m286`, `mm8_m484`, `mm8_m488`, `mm8_m576`.
+Each lead adds its own state table here.
+
+**LEAD J IS PAUSED (user, 28 Dec, 14:22). Go on with [lead_messages/leadj_resume_20261228.md](lead_messages/leadj_resume_20261228.md), only on the user's word.**
+**Lead J, started 2026-12-28 14:14 (Claude workers; rules: [waves/RULES.md](waves/RULES.md), [REVIEW_PANEL.md](REVIEW_PANEL.md), [LEADJ_NOTES.md](LEADJ_NOTES.md); tasks and reviews: `lead_messages/<model>.md`).** CLAIMED: `mm8_m488`, `mm6_min1`, `mm7_m286`, `mm8_m484`, `mm8_m576`, projects `<model>_opus/`.
+Heavy jobs: `wave_heavy.sh j`. Nothing is installed or committed until the user says so. Own scripts: `leadj_*.{py,sh}`. m488 goes first of the minotaurs. Worker ids: `waves/state/leadj_agents.txt`.
+
+| Project | State (lead J) |
+|---|---|
+| `mm8_m488_opus` | paused while reading; nothing built. Next: measure, then STOP A (first of the minotaurs) |
+| `mm6_min1_opus` | paused before STOP 0: sprite height, skeleton and axe frame measured; no axe, no audition |
+| `mm7_m286_opus` | paused before STOP 0: first landmarks measured; no axe, no audition |
+| `mm8_m484_opus` | paused before STOP 0: landmarks by eye; no axe, no attack study; size question open |
+| `mm8_m576_opus` | paused at the start of the work to STOP A: widths measured, scripts copied, nothing modelled |
+
+**Lead I, started 2026-12-28 14:20 (Claude workers; rules: [waves/RULES.md](waves/RULES.md), [REVIEW_PANEL.md](REVIEW_PANEL.md); tasks and reviews: `lead_messages/<model>.md`).** CLAIMED: `mm6_ogr`, `mm8_m540`, `mm8_m436`, `mm8_m480`, `mm8_m476`, projects `<model>_opus/`.
+One Claude subagent per character, resumed for every round. Heavy jobs: `wave_heavy.sh i`. Nothing is installed or committed until the user says so. Own scripts: `leadi_*.{py,sh}`.
+
+| Project | State (lead I) |
+|---|---|
+| `mm6_ogr_opus` | PAUSED by the user 28 Dec 14:24, task written, nothing built yet; go on from lead_messages/leadi_resume_20261228.md |
+| `mm8_m540_opus` | PAUSED by the user 28 Dec 14:24, task written, nothing built yet; go on from lead_messages/leadi_resume_20261228.md |
+| `mm8_m436_opus` | PAUSED by the user 28 Dec 14:24, task written, nothing built yet; go on from lead_messages/leadi_resume_20261228.md |
+| `mm8_m480_opus` | PAUSED by the user 28 Dec 14:24, task written, nothing built yet; go on from lead_messages/leadi_resume_20261228.md |
+| `mm8_m476_opus` | PAUSED by the user 28 Dec 14:24, task written, nothing built yet; go on from lead_messages/leadi_resume_20261228.md |
+
+**Lead G, started 2026-12-26 14:00 (Claude workers; rules: [waves/RULES.md](waves/RULES.md), [REVIEW_PANEL.md](REVIEW_PANEL.md); tasks and reviews: `lead_messages/<model>.md`).** CLAIMED: `mm7_m398`, `mm6_ske`, `mm8_m628`, `mm7_m270`, `mm8_m468`, projects `<model>_opus/`.
+Heavy jobs through `wave_heavy.sh g <cap GB> ...`. Nothing is installed or committed until the user says so. Order of the skeletons: m398 to STOP A first. Workers since 27 December: ids in `waves/state/leadg_agents.txt`.
+**Reviewers for these five (user, 27 December): three times Astra 6.3 xhigh, no Opus:** `leadg_review.sh <model> <round>`.
+
+| Project | State (lead G) |
+|---|---|
+| `mm7_m398_opus` | **INSTALLED 28 Dec** on the user's word, LOD0-3 11,995 / 3,579 / 1,350 / 889; cooked_check 3,422 ok, gait gate passes, seen in the game by the lead. Back: `mm7_m398_opus/work/before_install/` |
+| `mm6_ske_opus` | **INSTALLED 28 Dec** on the user's word, LOD0-3 12,000 / 3,712 / 1,406 / 767; cooked_check 3,422 ok, gait gate passes, seen in the game by the lead. Back: `mm6_ske_opus/work/before_install/` |
+| `mm8_m628_opus` | **INSTALLED 28 Dec** on the user's word, LOD0-3 11,964 / 3,885 / 1,563 / 774; cooked_check 3,422 ok, gait gate passes, seen in the game by the lead. Back: `mm8_m628_opus/work/before_install/` |
+| `mm7_m270_opus` | **INSTALLED 28 Dec** on the user's word, LOD0-3 11,932 / 3,397 / 1,348 / 699; cooked_check 3,422 ok, gait gate passes, seen in the game by the lead. Back: `mm7_m270_opus/work/before_install/` |
+| `mm8_m468_opus` | **INSTALLED 28 Dec** on the user's word, LOD0-3 11,986 / 3,512 / 1,357 / 698; cooked_check 3,422 ok, gait gate passes, seen in the game by the lead. Back: `mm8_m468_opus/work/before_install/` |
+
 **Lead E, since 27 Dec 2026 the shorter way, asked for by the user: one review pass, High and Medium only, far levels in the same round: [leade_shorter_20261227.md](lead_messages/leade_shorter_20261227.md).**
 
 **Lead E, started 2026-12-26 (Astra workers, asked for by the user; rules: [BATCH5_NOTES.md](BATCH5_NOTES.md); tasks and reviews: `lead_messages/<model>.md`).** CLAIMED: `mm6_natf`, `mm8_m632`, `mm7_m214`, `mm7_7m452`, `mm7_m302`, projects `<model>_astra/`.

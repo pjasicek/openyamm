@@ -1,0 +1,8 @@
+"""Order of the peaks in a clip without the cloth: peaks.py <clip> <hit s>: turning speed of hips, chest, both upper arms and the staff, speed of the crystal, reach."""
+import sys; from clips import *
+cl, hit_ = sys.argv[1], float(sys.argv[2]); b = CLIPS[cl](); p = b.pos(); R = b.R
+def w(j): R_ = R[:, ix[j]]; return np.degrees(Ro.from_matrix(np.einsum('nij,nkj->nik', R_[1:], R_[:-1])).magnitude()) * FPS
+tip = p[:, ix['Staff']] + R[:, ix['Staff'], :, 1] * .547; v = np.linalg.norm(np.diff(tip, axis=0), axis=1) * FPS; lo, hi = round(.40 * FPS), round((hit_ + .15) * FPS); np.set_printoptions(precision=2, suppress=True, linewidth=220)
+for n in ('B_Pelvis', 'B_Spine1', 'B_L_UpperArm', 'B_R_UpperArm', 'Staff'): x = w(n); k = lo + x[lo:hi].argmax(); print(n.ljust(13), 'peak', round(x[k]), 'deg/s at', round((k + .5) / FPS, 3))
+k = lo + v[lo:hi].argmax(); print('crystal      peak', v[k].round(1), 'm/s at', round((k + .5) / FPS, 3), '| gather peak', v[:lo].max().round(1), 'at', round((v[:lo].argmax() + .5) / FPS, 2)); print('speed', v.round(1).tolist()); f = round(hit_ * FPS); print('crystal at the hit', tip[f], 'before', tip[lo + 1], 'flight', (np.diff(tip, axis=0)[f - 1] * FPS), 'face front y', p[f, ix['B_Head']], 'left arm short mm', round(1000 * getattr(b, 'over', 0)), 'roll L', b.roll['L'].round().astype(int).tolist(), 'tilt L', round(np.abs(b.tilt['L']).max()), 'R', np.abs(b.tilt['R'][b.held]).max().round() if hasattr(b, 'held') else '')
+h = ix['B_L_Hand']; A = p[:, ix['B_L_UpperArm']]; print('left reach', np.linalg.norm(p[:, h] - A, axis=1).max().round(3), 'of', round(np.linalg.norm(loc[ix['B_L_Forearm']]) + np.linalg.norm(loc[h]), 3))

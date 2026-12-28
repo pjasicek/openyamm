@@ -11,8 +11,9 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 // ?set=leadd shows lead D's five of 25 December 2026 before the install (build_leadd.py).
 // ?set=leade shows lead E's five of 28 December 2026 (build_leade.py).
 // ?set=leadf shows lead F's five of 27 December 2026 (build_leadf.py).
+// ?set=leadg shows lead G's five of 28 December 2026 (build_leadg.py).
 const set = new URLSearchParams(location.search).get('set');
-const gaits = set === 'gaits', other = ['batch2', 'leadb', 'leadc', 'leadd', 'leade', 'leadf', 'attackfix'].includes(set) ? set : undefined;
+const gaits = set === 'gaits', other = ['batch2', 'leadb', 'leadc', 'leadd', 'leade', 'leadf', 'leadg', 'attackfix'].includes(set) ? set : undefined;
 const {DATA: ALL, ROLES} = await import(gaits ? './data_gaits.js' : other ? `./data_${other}.js` : './data.js');
 
 // ?only=mm7_m246,mm6_lch shows part of the list (used to split the automatic check).
@@ -222,7 +223,8 @@ function setPlaying(on) { playing = on; previous = undefined; $('play').textCont
 // ---- camera
 const VIEWS = {quarter: ['Three-quarter', [-0.6, 0.12, 1]], front: ['Front', [0, 0.06, 1]], side: ['Side', [-1, 0.06, 0]], quarter2: ['Other three-quarter', [0.6, 0.12, 1]], side2: ['Other side', [1, 0.06, 0]], back: ['Back', [0, 0.06, -1]]};
 const FOCUS = {body: 'Body', head: 'Head', right: 'Right hand', left: 'Left hand', feet: 'Feet'};
-const BONES = {head: ['B_Head', 'Head', 'Bip01_Head'], right: ['B_R_Hand', 'RightHand', 'Bip01_R_Hand'], left: ['B_L_Hand', 'LeftHand', 'Bip01_L_Hand']};
+const BONES = {head: ['B_Head', 'Head', 'Bip01_Head', 'mixamorigHead'], right: ['B_R_Hand', 'RightHand', 'Bip01_R_Hand', 'mixamorigRightHand'],
+    left: ['B_L_Hand', 'LeftHand', 'Bip01_L_Hand', 'mixamorigLeftHand']};  // three.js drops the colon of 'mixamorig:Head'
 // Close views follow the bone on each side, so both characters stay centred whatever their height or pose.
 function follow() {
   dirty = true;

@@ -1,0 +1,3 @@
+#!/bin/bash
+# stills.sh <out dir>: the standard set of painted stills of the candidate (whole figure four ways, head, chest, shoulder, hands)
+/home/pjasicek/github/OpenYAMM/level_generation/creatures/opus_wave/leadg_stills.sh /home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m270_opus/export/mm7_m270.glb "$1" Standing:0 "front=0:0,quarter=35:5,left=90:0,back=180:0,head=0:0:B_Head:.40,head34=35:5:B_Head:.40,chest=20:0:B_Spine1:.62,shoulder=70:5:B_L_UpperArm:.40,cuffs=30:0:B_L_Forearm:.40,rhand=-40:0:B_R_Hand:.30" /home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m270_opus/export/mm7_m270_staff_opus.glb=Staff

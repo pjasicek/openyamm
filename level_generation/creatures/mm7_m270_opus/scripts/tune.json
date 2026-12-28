@@ -1,0 +1,452 @@
+{
+ "about": "compose.py: target = median sRGB of the clean material after the grade; contrast round the median; even = how far broad unevenness goes; ao, cav, wear = darker hollows and creases, brighter raised edges; metal, rough, spec go into the ORM map (R specular, G roughness, B metal); relief = painted detail into the normals",
+ "mats": {
+  "default": {
+   "target": null,
+   "contrast": 1.0,
+   "sat": 1.0,
+   "even": 0.0,
+   "ao": 0.6,
+   "cav": 0.35,
+   "wear": 0.1,
+   "metal": 0.0,
+   "rough": 0.8,
+   "spec": 0.15,
+   "relief": 0.8,
+   "gain": [
+    0.5,
+    1.9
+   ],
+   "hue": 0.35
+  },
+  "Steel": {
+   "target": [
+    176,
+    172,
+    166
+   ],
+   "contrast": 1.25,
+   "sat": 0.9,
+   "even": 0.5,
+   "ao": 0.5,
+   "cav": 0.0,
+   "wear": 0.0,
+   "metal": 0.15,
+   "rough": 0.46,
+   "spec": 0.6,
+   "relief": 0.5,
+   "gain": [
+    0.6,
+    2.0
+   ],
+   "hue": 0.8,
+   "top": 0.84,
+   "one": 0.8
+  },
+  "Gold": {
+   "target": [
+    236,
+    142,
+    24
+   ],
+   "contrast": 1.0,
+   "sat": 1.0,
+   "even": 0.85,
+   "ao": 0.35,
+   "cav": 0.75,
+   "wear": 0.85,
+   "metal": 0.12,
+   "rough": 0.42,
+   "spec": 0.6,
+   "relief": 0.5,
+   "gain": [
+    0.7,
+    1.6
+   ],
+   "strict": 0.8,
+   "ramp": [
+    [
+     16,
+     6,
+     1
+    ],
+    [
+     98,
+     44,
+     3
+    ],
+    [
+     180,
+     90,
+     6
+    ],
+    [
+     238,
+     134,
+     10
+    ],
+    [
+     255,
+     172,
+     24
+    ],
+    [
+     255,
+     204,
+     64
+    ],
+    [
+     255,
+     238,
+     160
+    ]
+   ]
+  },
+  "Mail": {
+   "target": [
+    84,
+    83,
+    92
+   ],
+   "contrast": 1.0,
+   "sat": 1.0,
+   "even": 0.0,
+   "ao": 0.55,
+   "cav": 0.0,
+   "wear": 0.0,
+   "metal": 0.1,
+   "rough": 0.74,
+   "spec": 0.34,
+   "relief": 0.0
+  },
+  "Skull": {
+   "target": [
+    214,
+    200,
+    164
+   ],
+   "contrast": 0.7,
+   "sat": 0.9,
+   "ao": 0.35,
+   "cav": 0.3,
+   "wear": 0.12,
+   "rough": 0.72,
+   "spec": 0.18,
+   "relief": 1.2,
+   "hue": 0.6
+  },
+  "Teeth": {
+   "target": [
+    140,
+    114,
+    70
+   ],
+   "contrast": 1.0,
+   "ao": 0.6,
+   "cav": 0.5,
+   "wear": 0.1,
+   "rough": 0.5,
+   "spec": 0.3
+  },
+  "Skin": {
+   "target": [
+    202,
+    190,
+    158
+   ],
+   "contrast": 0.1,
+   "ao": 0.25,
+   "cav": 0.1,
+   "wear": 0.1,
+   "rough": 0.8,
+   "spec": 0.1,
+   "relief": 0
+  },
+  "Bone": {
+   "target": [
+    204,
+    170,
+    118
+   ],
+   "contrast": 1.05,
+   "sat": 0.9,
+   "ao": 0.6,
+   "cav": 0.25,
+   "wear": 0.15,
+   "rough": 0.72,
+   "spec": 0.18,
+   "relief": 1.0,
+   "hue": 0.7
+  },
+  "Sinew": {
+   "target": [
+    74,
+    46,
+    34
+   ],
+   "ao": 0.6,
+   "rough": 0.7
+  },
+  "Shoe": {
+   "target": [
+    92,
+    92,
+    98
+   ],
+   "contrast": 1.05,
+   "ao": 0.5,
+   "cav": 0.1,
+   "wear": 0.05,
+   "metal": 0.5,
+   "rough": 0.42,
+   "spec": 0.7,
+   "relief": 0.5,
+   "even": 0.3
+  },
+  "Pearl": {
+   "target": [
+    196,
+    200,
+    226
+   ],
+   "ao": 0.5,
+   "cav": 0.2,
+   "rough": 0.25,
+   "spec": 0.8,
+   "relief": 0.0
+  },
+  "Wood": {
+   "target": [
+    132,
+    97,
+    64
+   ],
+   "contrast": 1.05,
+   "ao": 0.5,
+   "cav": 0.4,
+   "wear": 0.1,
+   "rough": 0.62,
+   "spec": 0.25,
+   "relief": 1.2
+  },
+  "Crystal": {
+   "target": null,
+   "contrast": 1.05,
+   "ao": 0.0,
+   "cav": 0.0,
+   "wear": 0.0,
+   "rough": 0.12,
+   "spec": 1.0,
+   "relief": 0.0
+  },
+  "Dark": {
+   "target": null,
+   "ao": 0.0,
+   "cav": 0.0,
+   "wear": 0.0,
+   "rough": 0.95,
+   "spec": 0.03,
+   "relief": 0.0
+  }
+ },
+ "ring": {
+  "tone": 6.0,
+  "groove": 0.84,
+  "crest": 0.51,
+  "grain": 0.1
+ },
+ "lining": {
+  "shade": [
+   0.4,
+   0.36,
+   0.42
+  ]
+ },
+ "socket": {
+  "depth": [
+   0.15,
+   0.05
+  ],
+  "colour": [
+   13,
+   10,
+   9
+  ],
+  "eye": [
+   0.0385,
+   1.4885,
+   0.0205,
+   0.0205,
+   1.0
+  ],
+  "bone": [
+   128,
+   110,
+   82
+  ],
+  "fill": 0.45,
+  "throat": [
+   24,
+   18,
+   28
+  ],
+  "nose": [
+   0.3,
+   0.12
+  ]
+ },
+ "violet": {
+  "lo": 0.12,
+  "hi": 0.4
+ },
+ "crystal_glow": {
+  "colour": [
+   1.0,
+   0.012,
+   0.015
+  ],
+  "low": 0.05,
+  "high": 0.62
+ },
+ "tiers": {
+  "m270_a": {
+   "grey": [
+    71,
+    70,
+    78
+   ],
+   "violet": [
+    50,
+    41,
+    86
+   ],
+   "g": 1.05
+  },
+  "m270_b": {
+   "grey": [
+    139,
+    139,
+    141
+   ],
+   "violet": [
+    99,
+    90,
+    109
+   ],
+   "g": 0.95
+  },
+  "m270_c": {
+   "grey": [
+    161,
+    102,
+    44
+   ],
+   "violet": [
+    116,
+    42,
+    63
+   ],
+   "g": 1.0
+  }
+ },
+ "scales": {
+  "size": {
+   "skirt": [
+    0.022,
+    0.025
+   ],
+   "fine": [
+    0.0165,
+    0.0185
+   ]
+  },
+  "relief": 0.1,
+  "steepest": 0.9,
+  "tone": 14,
+  "fold": 0.9,
+  "fold_range": [
+   0.35,
+   1.6
+  ],
+  "body": 0.58,
+  "rim": 0.72,
+  "dish": 0.05,
+  "odd": 0.5,
+  "gap": 0.78,
+  "violet": [
+   0.95,
+   0.9
+  ],
+  "inside": [
+   1.4,
+   0.2
+  ],
+  "polish": 0.16,
+  "edge": 0.42,
+  "hem": 0.24
+ },
+ "plates": {
+  "planes": 0.62,
+  "line": 0.5,
+  "cool": 0.25,
+  "rust": [
+   [
+    "Plate.front",
+    0.066,
+    1.254,
+    0.0165
+   ],
+   [
+    "Plate.front",
+    -0.04,
+    1.318,
+    0.011
+   ],
+   [
+    "Plate.front",
+    -0.088,
+    1.222,
+    0.014
+   ],
+   [
+    "Tier.two",
+    0.028,
+    1.128,
+    0.0125
+   ],
+   [
+    "Tier.three",
+    -0.05,
+    0.99,
+    0.012
+   ],
+   [
+    "Plate.back",
+    0.046,
+    1.292,
+    0.014
+   ],
+   [
+    "Plate.back",
+    -0.06,
+    1.18,
+    0.013
+   ]
+  ],
+  "rust_colour": [
+   142,
+   92,
+   66
+  ],
+  "rust_strength": 0.88
+ },
+ "cheek": {
+  "colour": [
+   222,
+   207,
+   170
+  ],
+  "grain": 0.9,
+  "back": 0.22
+ }
+}

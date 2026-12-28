@@ -1,0 +1,3 @@
+{"sword": {"size": [256, 128, 64], "1": {"Blade": 40, "Guard": 20, "Grip": 16, "pommel": 48}, "2": {"Blade": 20, "Guard": 12, "Grip": 8, "pommel": 24}, "3": {"Blade": 10, "Guard": 8, "Grip": 6, "pommel": 18}},
+ "arrows": {"size": [128, 64, 32], "1": {"Shaft": 12, "Feather": 12}, "2": {"Shaft": 8, "Feather": 6}, "3": {"Shaft": 6, "Feather": 4}},
+ "arrows_flank": {"size": [128, 64, 32], "1": {"Shaft": 12, "Feather": 12}, "2": {"Shaft": 8, "Feather": 6}, "3": {"Shaft": 6, "Feather": 4}}}

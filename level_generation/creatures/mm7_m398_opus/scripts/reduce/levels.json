@@ -1,0 +1,628 @@
+{
+ "1": {
+  "target": 3600,
+  "drop": {},
+  "weld": [
+   "Breeches|Lining.breeches",
+   "Boot|Lining.boot",
+   "Cuirass|Lining.cuirass",
+   "Cuff|Lining.cuff",
+   "Helm.bowl|Lining.helm"
+  ],
+  "weight": {
+   "Lining.breeches": 3.5,
+   "Cuirass.lip": 5,
+   "Lining.cuirass": 1,
+   "Bone.ribs|Bone.breast": 1.3,
+   "Breeches": 3.5,
+   "Lining.mouth": 1.5,
+   "Sinew.jaw": 1.5,
+   "Lining": 0.25,
+   "Bone.spine|Bone.blade": 0.45,
+   "Skull|Jaw|Teeth": 2.2,
+   "Finger|Hand": 1.8,
+   "Helm.spike": 2.5,
+   "Bone.(humerus|femur|tibia|ulna|radius|fibula|patella|neck)": 1.7,
+   "Rim": 1.3,
+   "Cuirass": 1.6
+  },
+  "least": {
+   "Cuirass.lip": 50,
+   "Finger": 9,
+   "Helm.spike": 16,
+   "Rim.(neck|arm|waist|helm)": 76,
+   "Rim": 48,
+   "Bone.(humerus|femur|tibia)": 50,
+   "Bone.(ulna|radius)": 24,
+   "Teeth": 40,
+   "Bone.blade": 24,
+   "Bone.ribs": 110,
+   "Skull": 290,
+   "Helm.bowl": 60,
+   "Lining.mouth": 24,
+   "Sinew.jaw": 10,
+   "Bone.breast": 16,
+   "Bone.neck": 60
+  },
+  "nofit": {
+   "Teeth|Lining|Cuirass|Bone.(ribs|breast|blade)": true
+  },
+  "comp": 6,
+  "stiff": 0.04,
+  "cap": 0.012,
+  "angle": 65,
+  "twin_px": 25,
+  "twins": {
+   "Breeches|Boot|Cuirass|Cuff|Helm.bowl|Lining|Bone.ribs|Sinew.jaw": true
+  },
+  "loose": {
+   "Bone.(blade|ribs|breast)": true
+  },
+  "twin_max": 130,
+  "uv": {
+   "Body": 1024,
+   "Head": 512
+  },
+  "prune": 0.002,
+  "swell": "Boot"
+ },
+ "2": {
+  "target": 1350,
+  "drop": {
+   "Sinew.jaw|Lining.mouth": true,
+   "Lining.(boot|breeches|cuff|cuirass|helm)|Cuirass.lip|Teeth|Bone.(ribs|breast|blade|spine)": true
+  },
+  "weld": [],
+  "weight": {
+   "Bone.breast": 1.5,
+   "Bone.blade": 0.25,
+   "Lining.mouth|Sinew.jaw": 1.0,
+   "Bone.ribs|Bone.spine|Bone.collar": 0.7,
+   "Skull|Jaw": 3.2,
+   "Finger|Hand": 2.0,
+   "Helm.spike": 5,
+   "Helm": 2,
+   "Breeches": 1.4,
+   "Bone.(humerus|femur|tibia|ulna|radius|fibula|patella|neck)": 2.0,
+   "Rim": 1.3,
+   "Cuirass": 1.3
+  },
+  "least": {
+   "Sinew.jaw": 6,
+   "Sinew": 6,
+   "Lining.mouth": 12,
+   "Finger": 6,
+   "Helm.spike": 7,
+   "Rim.(neck|arm|waist|helm)": 42,
+   "Rim": 24,
+   "Bone.(humerus|femur|tibia)": 18,
+   "Bone.(ulna|radius|fibula)": 10,
+   "Helm.bowl": 20,
+   "Jaw": 28,
+   "Boot": 28,
+   "Cuff": 14,
+   "Hand.plate": 10,
+   "Breeches": 70,
+   "Cuirass.plate": 64,
+   "Skull": 108,
+   "Bone.blade": 10,
+   "Bone.ribs": 20,
+   "Bone.neck": 20,
+   "Bone.breast": 8
+  },
+  "nofit": {
+   "Cuirass|Bone.(ribs|breast|blade)": true
+  },
+  "teeth": [
+   [
+    [
+     "Teeth.up"
+    ],
+    4,
+    0.02,
+    1
+   ],
+   [
+    [
+     "Teeth.low"
+    ],
+    4,
+    0.02,
+    -1
+   ]
+  ],
+  "twins": {
+   "Breeches|Boot|Cuirass|Cuff": true,
+   "Lining.mouth": false
+  },
+  "twin_px": 40,
+  "comp": 6,
+  "stiff": 0.04,
+  "cap": 0.02,
+  "angle": 75,
+  "loose": {
+   "Bone.(blade|ribs|breast|neck|spine)": true
+  },
+  "twin_max": 100,
+  "uv": {
+   "Body": 512,
+   "Head": 256
+  },
+  "ring": {
+   "Rim.neck": [
+    8,
+    true
+   ],
+   "Rim.(waist|helm)": [
+    8,
+    false
+   ],
+   "Rim.arm": [
+    8,
+    true
+   ],
+   "Rim.boot": [
+    6,
+    true
+   ],
+   "Rim.cuff": [
+    5,
+    true
+   ]
+  },
+  "tube": {
+   "Helm.spike": [
+    [
+     0,
+     0.6,
+     1
+    ],
+    3,
+    1.15,
+    [
+     0,
+     0
+    ]
+   ],
+   "Bone.humerus": [
+    [
+     0,
+     0.18,
+     0.86,
+     1
+    ],
+    3,
+    0.95,
+    [
+     1,
+     1
+    ]
+   ],
+   "Bone.femur": [
+    [
+     0,
+     0.7,
+     1
+    ],
+    3,
+    0.92,
+    [
+     0,
+     1
+    ]
+   ],
+   "Bone.tibia": [
+    [
+     0,
+     0.2,
+     1
+    ],
+    3,
+    0.95,
+    [
+     1,
+     0
+    ]
+   ],
+   "Bone.(radius|fibula)": [
+    [
+     0,
+     1
+    ],
+    3,
+    1,
+    [
+     0,
+     0
+    ]
+   ],
+   "Bone.ulna": [
+    [
+     0,
+     0.35,
+     1
+    ],
+    3,
+    1,
+    [
+     1,
+     0
+    ]
+   ],
+   "Bone.neck": [
+    [
+     0,
+     0.5,
+     1
+    ],
+    3,
+    1,
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "core": [
+   110,
+   120,
+   137,
+   147
+  ],
+  "cheeks": true,
+  "prune": 0.004,
+  "lid": 8,
+  "swell": "Boot|Breeches",
+  "rim_backs": 4
+ },
+ "3": {
+  "target": 816,
+  "drop": {
+   "Sinew.jaw|Lining.mouth": true,
+   "Lining.(boot|breeches|cuff|cuirass|helm)|Cuirass.lip|Sinew.knee|Teeth|Bone.(breast|collar|blade|ribs|spine|radius)|Finger.(Index|Middle|Ring|Pinky|Thumb2)": true
+  },
+  "weld": [],
+  "weight": {
+   "Bone.ribs|Bone.spine": 0.3,
+   "Skull|Jaw": 2.8,
+   "Finger|Hand": 2.2,
+   "Helm.spike": 7,
+   "Helm": 2,
+   "Breeches": 1.4,
+   "Bone.(humerus|femur|tibia|ulna|radius|fibula|patella|neck)": 2.4,
+   "Rim": 1.2
+  },
+  "least": {
+   "Finger": 6,
+   "Helm.spike": 5,
+   "Rim.(neck|arm|waist|helm)": 24,
+   "Rim": 14,
+   "Bone.(humerus|femur|tibia)": 12,
+   "Bone.(ulna|radius|fibula)": 6,
+   "Helm.bowl": 14,
+   "Jaw": 14,
+   "Boot": 18,
+   "Cuff": 10,
+   "Hand.plate": 8,
+   "Breeches": 46,
+   "Cuirass.plate": 42,
+   "Skull": 76,
+   "Bone.blade": 10,
+   "Bone.ribs": 16,
+   "Bone.neck": 10,
+   "Lining.mouth": 8,
+   "Sinew.jaw": 2
+  },
+  "nofit": {
+   "Cuirass|Bone.(ribs|breast|blade)": true
+  },
+  "teeth": [
+   [
+    [
+     "Teeth.up"
+    ],
+    2,
+    0.015,
+    1
+   ],
+   [
+    [
+     "Teeth.low"
+    ],
+    2,
+    0.015,
+    -1
+   ]
+  ],
+  "twins": {
+   "Breeches|Boot|Cuirass|Cuff": true,
+   "Lining.mouth": false
+  },
+  "twin_px": 80,
+  "comp": 4,
+  "stiff": 0.04,
+  "cap": 0.025,
+  "angle": 80,
+  "slab": true,
+  "loose": {
+   "Bone.(blade|ribs|breast|neck|spine)": true
+  },
+  "twin_max": 64,
+  "uv": {
+   "Body": 256,
+   "Head": 128
+  },
+  "ring": {
+   "Rim.neck": [
+    7,
+    true
+   ],
+   "Rim.(waist|helm)": [
+    7,
+    false
+   ],
+   "Rim.arm": [
+    6,
+    true
+   ],
+   "Rim.boot": [
+    5,
+    true
+   ],
+   "Rim.cuff": [
+    4,
+    false
+   ]
+  },
+  "tube": {
+   "Bone.humerus": [
+    [
+     0,
+     0.2,
+     0.75,
+     1
+    ],
+    3,
+    0.92,
+    [
+     1,
+     1
+    ]
+   ],
+   "Bone.femur": [
+    [
+     0,
+     0.68,
+     1
+    ],
+    3,
+    0.9,
+    [
+     0,
+     1
+    ]
+   ],
+   "Bone.tibia": [
+    [
+     0,
+     0.3,
+     1
+    ],
+    3,
+    1,
+    [
+     1,
+     0
+    ]
+   ],
+   "Bone.fibula": [
+    [
+     0,
+     1
+    ],
+    3,
+    1,
+    [
+     0,
+     0
+    ]
+   ],
+   "Bone.ulna": [
+    [
+     0,
+     0.35,
+     1
+    ],
+    3,
+    1,
+    [
+     1,
+     0
+    ]
+   ],
+   "Helm.spike": [
+    [
+     0,
+     0.7,
+     1
+    ],
+    3,
+    1.5,
+    [
+     0,
+     0
+    ]
+   ],
+   "Bone.neck": [
+    [
+     0,
+     0.5,
+     1
+    ],
+    3,
+    1,
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "core": [
+   110,
+   122,
+   146
+  ],
+  "cheeks": true,
+  "prune": 0.008,
+  "tuck": true,
+  "lid": 7,
+  "swell": "Boot|Breeches",
+  "rim_backs": 4
+ },
+ "shadow": {
+  "all": {
+   "weld": [],
+   "nofit": {
+    "Cuirass": true
+   },
+   "loose": {
+    "Bone.(neck|spine)": true
+   },
+   "comp": 4,
+   "stiff": 0.04,
+   "cap": 0.02,
+   "angle": 180,
+   "weight": {
+    "Skull|Jaw": 1.3,
+    "Finger|Hand": 1.6,
+    "Helm.spike": 5,
+    "Bone.(humerus|femur|tibia|ulna|radius|fibula|patella|neck)": 1.8,
+    "Rim": 1.0
+   },
+   "drop": {
+    "Lining|Cuirass.lip|Sinew|Teeth|Bone.(breast|collar|blade|ribs)": true
+   }
+  },
+  "0": {
+   "target": 1200,
+   "in": 0.002,
+   "least": {
+    "Finger": 6,
+    "Helm.spike": 8,
+    "Rim": 20,
+    "Bone": 10
+   }
+  },
+  "1": {
+   "target": 1000,
+   "in": 0.003,
+   "least": {
+    "Finger": 6,
+    "Helm.spike": 6,
+    "Rim": 16,
+    "Bone": 8
+   }
+  },
+  "2": {
+   "target": 600,
+   "in": 0.004,
+   "slab": true,
+   "drop": {
+    "Finger.(Index|Middle|Ring|Pinky)|Bone.(patella|radius)|Rim.cuff": true
+   },
+   "least": {
+    "Finger": 6,
+    "Helm.spike": 4,
+    "Rim": 12,
+    "Bone": 6
+   },
+   "ring": {
+    "Rim.(neck|waist|helm)": [
+     8,
+     false
+    ],
+    "Rim.arm": [
+     6,
+     false
+    ],
+    "Rim.boot": [
+     5,
+     false
+    ]
+   },
+   "tube": {
+    "Bone.(humerus|femur|tibia)": [
+     [
+      0,
+      0.25,
+      0.75,
+      1
+     ],
+     3,
+     1,
+     [
+      1,
+      1
+     ]
+    ],
+    "Bone.(ulna|fibula)": [
+     [
+      0,
+      1
+     ],
+     3,
+     1,
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "3": {
+   "target": 350,
+   "in": 0.006,
+   "slab": true,
+   "drop": {
+    "Finger|Bone.(patella|radius|fibula)|Rim.(cuff|helm|boot|arm)": true
+   },
+   "least": {
+    "Helm.spike": 4,
+    "Rim": 8,
+    "Bone": 6
+   },
+   "ring": {
+    "Rim.(neck|waist)": [
+     6,
+     false
+    ]
+   },
+   "tube": {
+    "Bone.(humerus|femur|tibia)": [
+     [
+      0,
+      1
+     ],
+     3,
+     1,
+     [
+      1,
+      1
+     ]
+    ],
+    "Bone.ulna": [
+     [
+      0,
+      1
+     ],
+     3,
+     1,
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+"""Trial of the cast's legs and mail without touching work/clips.npz: try_cast.py <name> "dict(CAST=dict(..), STEP=.., TRAIL=(S,k,d0,d1,r0,t0,t1,t2,t3), EXTRA=[(t0,t1,t2,t3, joint,pt,shift,r, joint,pt,shift,r)..])" -> work/tmp/try_<name>/clips.npz (+ rig), widths against the sprite"""
+import sys; a = sys.argv[1:]; sys.argv = sys.argv[:1]; sys.dont_write_bytecode = True; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import clips as C, numpy as np, mailskirt as MS, shutil, io, contextlib; from pose import *; import eyes_joint
+kw = eval(a[1]) if len(a) > 1 else {}; C.CAST.update(kw.get('CAST', {})); C.STEP = kw.get('STEP', C.STEP); old = dict(np.load(P / 'work/clips.npz')); L = io.StringIO()
+with contextlib.redirect_stdout(L): b = C.attack(); C.close(b, (old['Standing|R'][0], old['Standing|p'][0]), 2)
+R, p = b.R, b.pos(); n = len(R); t = np.arange(n) / FPS; w = lambda q: ss(q[0], q[1], t) * (1 - ss(q[2], q[3], t)); T = kw.get('TRAIL', ('R', -1, .09, 0., 0., .16, .34, .85, 1.3)); MS.TRAIL = (w(T[5:]), *T[:5]); MS.EXTRA = [(w(e[:4]), *[np.asarray(x, float) if isinstance(x, tuple) else x for x in e[4:]]) for e in kw.get('EXTRA', C.ROLLS if hasattr(C, 'ROLLS') else [])]; MS.HIP, MS.THI = .016, .018; MS.PAR.update(kw.get('PAR', {}))
+reach = np.linalg.norm(p[:, ix['B_R_Foot']] - p[:, ix['B_R_Thigh']], axis=1) / (np.linalg.norm(Bp[ix['B_R_Calf']] - Bp[ix['B_R_Thigh']]) + np.linalg.norm(Bp[ix['B_R_Foot']] - Bp[ix['B_R_Calf']])); print(a[0], 'rear leg stretched %', (reach[[9, 13, 16, 19, 22, 26]] * 100).round(1).tolist(), 'crystal f19', (p[19, ix['Staff']] + R[19, ix['Staff'], :, 1] * .546).round(3).tolist(), 'clip arm', round(getattr(b, 'over', 0) * 1000))
+st = np.load(P / 'work/settled.npy'); MS.PAR['fric'] = .22; X = MS.solve(R, p, 'once', st, st); MS.DEPTH = kw.get('DEPTH', getattr(C, 'CASTDEPTH', None)); X = MS.depth(R, p, X); Y = MS.rows(X).reshape(len(X), 60, 10, 3); fast = kw.get('fast', 0)
+if not fast: R, p = MS.fit(R, p, X, False)
+R, p = eyes_joint.put(R, p, getattr(b, 'glow', 0.)); o = P / f'work/tmp/try_{a[0]}'; o.mkdir(exist_ok=True); old['Attack|R'], old['Attack|p'] = R, p; np.savez(o / 'clips.npz', **old); shutil.copy(P / 'work/rig.npz', o / 'rig.npz')
+g = np.load(P / 'work/rig.npz'); s = np.nonzero(g['part'] == [str(x) for x in g['parts']].index('Skirt'))[0]; U = .00253; H = (.768, .683, .605, .462, .261, .222, .154); W_ = {13: (258, 0, 311, 0, 600, 0, 0), 19: (228, 239, 273, 325, 584, 658, 778)}
+for f in (11, 13, 16, 19, 22, 26, 30):
+    A = R[f] @ g['R'].transpose(0, 2, 1); T_ = p[f] - np.einsum('jab,jb->ja', A, g['pos']); X = (np.einsum('vj,jab,vb->va', g['w'][s], A, g['v'][s]) + g['w'][s] @ T_).reshape(60, 10, 3); X = Y[f] if fast else X; r = []
+    for i, z in enumerate(H): y = [q[j, 1] + (z - q[j, 2]) / (q[j + 1, 2] - q[j, 2]) * (q[j + 1, 1] - q[j, 1]) for q in X for j in np.nonzero((q[:-1, 2] - z) * (q[1:, 2] - z) < 0)[0]]; r.append(f'{(max(y) - min(y)) * 1000:.0f}' + (f'/{W_[f][i]}' if f in W_ and W_[f][i] else '') + f' ({min(y) * 1000:.0f}..{max(y) * 1000:.0f})')
+    print(f'f{f}', '  '.join(r))

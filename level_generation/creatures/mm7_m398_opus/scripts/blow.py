@@ -1,0 +1,14 @@
+"""blow.py <clip> [hit frame]: numbers of a blow from work/clips.npz, frame by frame (x his left, y towards the victim, z up; metres). off = blade against straight ahead (side, up); edge = angle between the edge and the tip's path;
+wP wC wU wF wB = degrees per frame of pelvis, chest, upper arm, forearm, blade; clr = sword hand and forearm to the head and helmet cm; inC = how deep arm or sword goes into the cuirass (mm, vertices of the plate); ank = ankle bend off straight."""
+import sys
+from motion import *
+from scipy.spatial import cKDTree
+c = np.load(P / 'work/clips.npz'); k = sys.argv[1]; hit = float(sys.argv[2]) if len(sys.argv) > 2 else -1; R, p = c[k + '|R'], c[k + '|p']; n = len(R); D = np.array([1, -1, 1.]); SW = ix['Sword']; TIP = p[:, SW] + R[:, SW][:, :, 1] * .638; d = R[:, SW][:, :, 1] * D; e = R[:, SW][:, :, 0] * D; tp = TIP * D; v = np.r_[np.zeros((1, 3)), np.diff(tp, axis=0)] * 30
+w = {j: np.r_[0, np.degrees(np.linalg.norm(Ro.from_matrix(np.einsum('nji,njk->nik', R[:-1, ix[j]], R[1:, ix[j]])).as_rotvec(), axis=1))] for j in ('B_Pelvis', 'B_Spine1', 'B_R_UpperArm', 'B_R_Forearm', 'Sword', 'B_R_Hand')}
+A = skin(R, p); fh = isp('Cuff.plate.R', 'Hand.plate.R', 'Rim.cuff.R', 'Finger') & (V[:, 0] < 0); hd = isp('Skull', 'Helm', 'Rim.helm', 'Jaw'); bl = np.array([0, 0, 1.])
+print(' f    t |  off side   up | tip x     y     z  speed  fwd edge | hand x     y     z | elbow x    y     z | free hand x  y    z | yawP yawC lean |  wP  wC  wU  wF  wB | clr | wrist | front foot y z  back foot z')
+yw = lambda j: np.degrees(np.arctan2(*(lambda f: (f[:, 0], -f[:, 1]))(np.einsum('nij,j->ni', fr(R, ix[j]), [0, -1., 0])))); u = np.einsum('nij,j->ni', fr(R, ix['B_Spine1']), Z); ln = np.degrees(np.arccos(np.clip(u[:, 2], -1, 1))); yP, yC = yw('B_Pelvis'), yw('B_Spine1'); q = lambda x: ' '.join(f'{a:5.2f}' for a in x * D); be = bend(R, 'R')
+A0, A1 = (int(x) for x in (sys.argv[3].split(':') if len(sys.argv) > 3 else (0, n)))
+for i in range(A0, min(A1, n)):
+    clr = cKDTree(A[i][hd]).query(A[i][fh])[0].min() * 100; s = np.linalg.norm(v[i]); eg = np.degrees(np.arccos(min(1, abs(e[i] @ (v[i] - d[i] * (v[i] @ d[i])) / max(np.linalg.norm(v[i] - d[i] * (v[i] @ d[i])), 1e-9)))))
+    print(f"{i:2d} {i / 30:5.2f}{'*' if abs(i - hit) < .6 else ' '}| {np.degrees(np.arccos(d[i][1])):4.0f} {np.degrees(np.arctan2(d[i][0], d[i][1])):4.0f} {np.degrees(np.arcsin(d[i][2])):4.0f} | {' '.join(f'{x:5.2f}' for x in tp[i])} {s:5.1f} {v[i][1]:5.1f} {eg:4.0f} | {q(p[i, ix['B_R_Hand']])} | {q(p[i, ix['B_R_Forearm']])} | {q(p[i, ix['B_L_Hand']])} | {yP[i]:4.0f} {yC[i]:4.0f} {ln[i]:4.0f} | " + ' '.join(f'{w[j][i]:3.0f}' for j in ('B_Pelvis', 'B_Spine1', 'B_R_UpperArm', 'B_R_Forearm', 'Sword')) + f" | {clr:3.0f} | {be[i]:3.0f} | {-p[i, ix['B_L_Toe0'], 1]:5.2f} {p[i, ix['B_L_Foot'], 2]:5.2f}  {p[i, ix['B_R_Foot'], 2]:5.2f}")

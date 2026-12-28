@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# far.sh <levels 1 2 3 w1 w2 w3>: far levels from scripts/far.json: shape, own charts, textures (each level on its own core), numbers and sheet against the level above (work/reduce/cmp_<level>*)
+C=/home/pjasicek/github/OpenYAMM/level_generation/creatures; P=$C/mm8_m628_opus; S=$P/scripts; T=$P/work/tmp; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+$C/claude_shared/partuv_venv/bin/python $S/far_geo.py "$@" || exit 1; for l in "$@"; do [[ $l == s* ]] || LOCAL=1 bash $C/opus_wave/wave_heavy.sh g 6 /snap/bin/blender -b --factory-startup -t 2 --python-exit-code 1 --python $S/far_uv.py -- $l > $T/uv_$l.txt 2>&1 & done; wait; grep -h "FARUV\|Error\|FALLBACK" $T/uv_*.txt
+for l in "$@"; do (python3 $S/far_bake.py $l > $T/bk_$l.txt 2>&1 && python3 -B $C/claude_shared/tier_textures.py $P/work/reduce/maps/${l}_basecolor.png $P/work/reduce/maps/${l}_mask.png $P/work/maps/ramps.json $P/work/reduce/maps/tier_$l 0 >> $T/bk_$l.txt 2>&1) & done; wait; for l in "$@"; do grep -v "^$" $T/bk_$l.txt | tail -n 2; done
+for l in "$@"; do [[ $l == s* ]] || python3 $S/far_cmp.py $l > $T/cmp_$l.txt 2>&1 & done; wait; for l in "$@"; do [[ $l == s* ]] || { echo "level $l"; cat $T/cmp_$l.txt; }; done

@@ -1,0 +1,318 @@
+{
+ "1": {
+  "target": 3457,
+  "drop": {
+   "Tufts|Tongue": true
+  },
+  "caps": false,
+  "strip": 0.025,
+  "weight": {
+   "Head": 5.0,
+   "Ear": 6,
+   "Eye": 8,
+   "Teeth|Mouth": 3,
+   "Hand": 2.6,
+   "Foot": 1.6,
+   "Arm": 1.6,
+   "Leg": 1.5,
+   "Torso": 1.05,
+   "Web": 6,
+   "Spine": 2.6,
+   "VestIn": 1.1,
+   "Vest": 1.6,
+   "TrousersIn": 0.9,
+   "Trousers": 0.9,
+   "Belt": 1.5,
+   "Clasp": 1.5,
+   "Cap": 0.8,
+   "Gum": 3,
+   "Mouth": 6
+  },
+  "least": {
+   "Eye": 26,
+   "TeethUp": 26,
+   "TeethLow": 26,
+   "Mouth": 30,
+   "Clasp": 12,
+   "Spine": 18,
+   "Belt": 60,
+   "Web": 60,
+   "Hand": 150,
+   "Ear": 24,
+   "VestIn": 215,
+   "TrousersIn": 120,
+   "Cap": 10,
+   "Gum": 12
+  },
+  "comp": 2,
+  "fit": {
+   "Head|Ear|Torso|Arm|Hand|Leg|Foot|Mouth": 0.006,
+   "Trousers$": 0.006,
+   "Vest$": 0.005,
+   "Belt": 0.004,
+   "Web.L": 0.006,
+   "Web.R": 0.006
+  },
+  "fit_n": 30000,
+  "tufts": 60,
+  "uv": {
+   "Body": 1024,
+   "Head": 512
+  },
+  "loose": {},
+  "sheet": {
+   "VestIn": "Vest",
+   "TrousersIn": "Trousers"
+  },
+  "twins": "Vest$|VestIn|Trousers|TrousersIn",
+  "twin_max": 16,
+  "twin_px": 300,
+  "rounds": 10,
+  "cut": 100,
+  "eye_out": 0.003,
+  "mouth_col": {"up": [224, 216, 198], "low": [206, 187, 155], "mouth": [36, 18, 13], "tongue": [56, 28, 21]}
+ },
+ "2": {
+  "mouth_col": {"up": [216, 208, 189], "low": [172, 153, 125]},
+  "target": 1360,
+  "drop": {
+   "Tufts|Gum|Tongue|Teeth|Eye|Mouth": true
+  },
+  "caps": true,
+  "strip": 0.03,
+  "weight": {
+   "Head": 3.4,
+   "Ear": 5,
+   "Hand": 2.4,
+   "Foot": 1.3,
+   "Arm": 1.8,
+   "Leg": 1.3,
+   "Torso": 1.1,
+   "Web": 4.6,
+   "Spine": 3,
+   "VestIn": 0.2,
+   "Vest": 1.6,
+   "TrousersIn": 0.4,
+   "Trousers": 1.25,
+   "Belt": 1.8,
+   "Clasp": 1,
+   "Cap": 0.7
+  },
+  "least": {
+   "Clasp": 6,
+   "Spine": 7,
+   "Belt": 26,
+   "Web": 28,
+   "Hand": 60,
+   "Head": 180,
+   "Ear": 9,
+   "VestIn": 56,
+   "TrousersIn": 30,
+   "Cap": 5
+  },
+  "comp": 2,
+  "fit": {
+   "Head|Ear|Torso|Arm|Hand|Leg|Foot": 0.012,
+   "Trousers$": 0.012,
+   "Vest$": 0.009,
+   "Belt": 0.006,
+   "Web.L": 0.012,
+   "Web.R": 0.012
+  },
+  "fit_n": 20000,
+  "tufts": 12,
+  "push_max": 0.02,
+  "uv": {
+   "Body": 512,
+   "Head": 256
+  },
+  "loose": {},
+  "close": {
+   "Vest$": 5
+  },
+  "sheet": {
+   "VestIn": "Vest",
+   "TrousersIn": "Trousers"
+  },
+  "twins": "Vest$|VestIn|Trousers|TrousersIn",
+  "twin_max": 30,
+  "twin_px": 300,
+  "rounds": 9,
+  "cut": 60,
+  "tuck": 0.006,
+  "teeth": 0.25,
+  "mouth": 2.0,
+  "lift": 0.6
+ },
+ "3": {
+  "target": 715,
+  "drop": {
+   "Tufts|Gum|Tongue|Teeth|Eye|Mouth|Clasp": true
+  },
+  "caps": true,
+  "strip": 0.03,
+  "weight": {
+   "Head": 2.6,
+   "Ear": 6,
+   "Hand": 2.2,
+   "Foot": 1.1,
+   "Arm": 1.9,
+   "Leg": 1.9,
+   "Torso": 1.0,
+   "Web": 3.8,
+   "Spine": 6,
+   "VestIn": 0.1,
+   "Vest": 1.1,
+   "TrousersIn": 0.15,
+   "Trousers": 1.8,
+   "Belt": 4.5,
+   "Cap": 0.6
+  },
+  "least": {
+   "TrousersIn": 8,
+   "VestIn": 30,
+   "Spine1": 8,
+   "Spine2": 14,
+   "Spine3": 8,
+   "Spine": 4,
+   "Belt": 44,
+   "Hand": 32,
+   "Head": 80,
+   "Web": 14,
+   "Ear": 5,
+   "Cap": 2
+  },
+  "comp": 2,
+  "fit": {
+   "Head|Ear|Torso|Arm|Hand|Leg|Foot": 0.02,
+   "Trousers$": 0.02,
+   "Vest$": 0.015,
+   "Belt": 0.01,
+   "Web.L": 0.02,
+   "Web.R": 0.02
+  },
+  "fit_n": 14000,
+  "reach": 0.08,
+  "uv": {
+   "Body": 256,
+   "Head": 128
+  },
+  "loose": {},
+  "close": {
+   "Vest$": 14,
+   "VestIn": 40
+  },
+  "sheet": {
+   "VestIn": "Vest",
+   "TrousersIn": "Trousers"
+  },
+  "twins": "Vest$|VestIn|Trousers|TrousersIn",
+  "twin_max": 24,
+  "twin_px": 300,
+  "rounds": 8,
+  "cut": 150,
+  "tuck": 0.01,
+  "teeth": 0.6,
+  "skin_cut": 0.5,
+  "thin": 0.022,
+  "mouth": 0.4,
+  "lift": 0.6
+ },
+ "shadow": {
+  "all": {
+   "drop": {
+    "VestIn|TrousersIn|Tufts|Cap|Gum|Tongue|Teeth|Eye|Mouth|Clasp|Belt": true
+   },
+   "caps": true,
+   "strip": 0.03,
+   "weight": {
+    "Head": 2.2,
+    "Ear": 4,
+    "Hand": 2.2,
+    "Foot": 1.3,
+    "Arm": 1.8,
+    "Leg": 1.6,
+    "Torso": 0.8,
+    "Web": 3,
+    "Spine": 3,
+    "Vest": 1.3,
+    "Trousers": 1.3
+   },
+   "comp": 2,
+   "rounds": 0,
+   "close": {
+    "Vest": 14
+   },
+   "prune_px": -1,
+   "uv": {}
+  },
+  "0": {
+   "target": 1200,
+   "in": 0.004,
+   "least": {
+    "Ear": 9,
+    "Spine": 10,
+    "Head": 90
+   },
+   "fit_n": 14000,
+   "fit": {
+    "Head|Ear|Torso|Arm|Hand|Leg|Foot": 0.008,
+    "Trousers$": 0.008,
+    "Vest$": 0.006,
+    "Web.L": 0.006,
+    "Web.R": 0.006
+   }
+  },
+  "1": {
+   "target": 1000,
+   "in": 0.005,
+   "least": {
+    "Ear": 8,
+    "Spine": 8,
+    "Head": 80
+   },
+   "fit_n": 14000,
+   "fit": {
+    "Head|Ear|Torso|Arm|Hand|Leg|Foot": 0.01,
+    "Trousers$": 0.01,
+    "Vest$": 0.008,
+    "Web.L": 0.008,
+    "Web.R": 0.008
+   }
+  },
+  "2": {
+   "target": 600,
+   "in": 0.007,
+   "least": {
+    "Ear": 5,
+    "Spine": 5,
+    "Head": 50
+   },
+   "fit_n": 14000,
+   "fit": {
+    "Head|Ear|Torso|Arm|Hand|Leg|Foot": 0.015,
+    "Trousers$": 0.015,
+    "Vest$": 0.012,
+    "Web.L": 0.012,
+    "Web.R": 0.012
+   }
+  },
+  "3": {
+   "target": 350,
+   "in": 0.009,
+   "least": {
+    "Ear": 3,
+    "Spine": 3,
+    "Head": 34
+   },
+   "fit_n": 14000,
+   "fit": {
+    "Head|Ear|Torso|Arm|Hand|Leg|Foot": 0.02,
+    "Trousers$": 0.02,
+    "Vest$": 0.015,
+    "Web.L": 0.015,
+    "Web.R": 0.015
+   }
+  }
+ }
+}

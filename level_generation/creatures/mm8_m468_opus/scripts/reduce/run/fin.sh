@@ -1,0 +1,2 @@
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m468_opus; V="$P/../claude_shared/gltf_venv/bin/python -W ignore"
+$P/scripts/reduce/run/bk.sh $P/work/reduce/bake ${@:-1 2 3} && $V $P/scripts/reduce/assemble.py $P/work/before_reduce/mm8_m468.glb $P/work/reduce/mm8_m468.glb $P/work/reduce/bake 1,2,3 $P/work/reduce/bake && $V $P/scripts/reduce/same0.py $P/work/before_reduce/mm8_m468.glb $P/work/reduce/mm8_m468.glb && bash $P/scripts/reduce/run/film.sh c $P/work/reduce/mm8_m468.glb; echo fin done

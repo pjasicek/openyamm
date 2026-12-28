@@ -601,19 +601,20 @@ actors:
   skin: m398_a
   animation:
     cast: Attack
-    run: Jog
-    stride_length: 1.4508
-    run_stride_length: 1.2224
+    run: Running
+    stride_length: 1.50
+    run_stride_length: 2.30
     sprint: Sprint
-    sprint_stride_length: 1.6588
-    upper_body_root: Bip01 Spine1
+    sprint_stride_length: 3.00
+    upper_body_root: B_Spine1
     look:
-      nodes: [Bip01 Head]
-      max_yaw_degrees: 45
-      max_pitch_degrees: 25
+      nodes: [B_Head]
+      max_yaw_degrees: 24
+      max_pitch_degrees: 15
+      min_pitch_degrees: -2
     events:
-      attack_melee: {impact: 0.75}
-      attack_ranged: {impact: 0.75}
+      attack_melee: {impact: 0.767}
+      attack_ranged: {impact: 0.767}
   clips:
     standing: Standing
     walking: Walking
@@ -622,13 +623,13 @@ actors:
     hit: Hit
     dying: Death
     dead: Dead
-    fidget: FidgetLong
+    fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m398_sword.glb
+  - model: worlds/mm7/models/mm7_m398_sword_opus.glb
     node: Sword
-  - model: worlds/mm7/models/mm7_m398_arrows.glb
+  - model: worlds/mm7/models/mm7_m398_arrows_opus.glb
     node: Arrows
-  - model: worlds/mm7/models/mm7_m398_arrows_flank.glb
+  - model: worlds/mm7/models/mm7_m398_arrows_flank_opus.glb
     node: ArrowsFlank
 
 # Skeleton Warrior (398), palette 63 blue
@@ -640,19 +641,20 @@ actors:
   skin: m398_b
   animation:
     cast: Attack
-    run: Jog
-    stride_length: 1.4508
-    run_stride_length: 1.2224
+    run: Running
+    stride_length: 1.50
+    run_stride_length: 2.30
     sprint: Sprint
-    sprint_stride_length: 1.6588
-    upper_body_root: Bip01 Spine1
+    sprint_stride_length: 3.00
+    upper_body_root: B_Spine1
     look:
-      nodes: [Bip01 Head]
-      max_yaw_degrees: 45
-      max_pitch_degrees: 25
+      nodes: [B_Head]
+      max_yaw_degrees: 24
+      max_pitch_degrees: 15
+      min_pitch_degrees: -2
     events:
-      attack_melee: {impact: 0.75}
-      attack_ranged: {impact: 0.75}
+      attack_melee: {impact: 0.767}
+      attack_ranged: {impact: 0.767}
   clips:
     standing: Standing
     walking: Walking
@@ -663,11 +665,11 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m398_sword.glb
+  - model: worlds/mm7/models/mm7_m398_sword_opus.glb
     node: Sword
-  - model: worlds/mm7/models/mm7_m398_arrows.glb
+  - model: worlds/mm7/models/mm7_m398_arrows_opus.glb
     node: Arrows
-  - model: worlds/mm7/models/mm7_m398_arrows_flank.glb
+  - model: worlds/mm7/models/mm7_m398_arrows_flank_opus.glb
     node: ArrowsFlank
 
 # Skeleton Lord (399), palette 64 brown-red
@@ -679,19 +681,20 @@ actors:
   skin: m398_c
   animation:
     cast: Attack
-    run: Jog
-    stride_length: 1.4508
-    run_stride_length: 1.2224
+    run: Running
+    stride_length: 1.50
+    run_stride_length: 2.30
     sprint: Sprint
-    sprint_stride_length: 1.6588
-    upper_body_root: Bip01 Spine1
+    sprint_stride_length: 3.00
+    upper_body_root: B_Spine1
     look:
-      nodes: [Bip01 Head]
-      max_yaw_degrees: 45
-      max_pitch_degrees: 25
+      nodes: [B_Head]
+      max_yaw_degrees: 24
+      max_pitch_degrees: 15
+      min_pitch_degrees: -2
     events:
-      attack_melee: {impact: 0.75}
-      attack_ranged: {impact: 0.75}
+      attack_melee: {impact: 0.767}
+      attack_ranged: {impact: 0.767}
   clips:
     standing: Standing
     walking: Walking
@@ -702,11 +705,11 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m398_sword.glb
+  - model: worlds/mm7/models/mm7_m398_sword_opus.glb
     node: Sword
-  - model: worlds/mm7/models/mm7_m398_arrows.glb
+  - model: worlds/mm7/models/mm7_m398_arrows_opus.glb
     node: Arrows
-  - model: worlds/mm7/models/mm7_m398_arrows_flank.glb
+  - model: worlds/mm7/models/mm7_m398_arrows_flank_opus.glb
     node: ArrowsFlank
 
 # MM7 Wight (m430, descriptors 421-423), Claude rig-first project level_generation/creatures/mm7_m430_claude:
@@ -827,22 +830,22 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.7572
-    run_stride_length: 2.2601
+    stride_length: 1.23
+    run_stride_length: 1.55
     upper_body_root: B_Spine
     sockets:
-      staff_head: {node: Staff, offset: [0, 0.575, 0]}
+      staff_head: {node: Staff, offset: [0, 0.546, 0]}
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.906}
-      attack_ranged: {impact: 0.906, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
-      cast: {impact: 0.906, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.633}
+      attack_ranged: {impact: 0.633, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
+      cast: {impact: 0.633, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -850,7 +853,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m270_staff.glb
+  - model: worlds/mm7/models/mm7_m270_staff_opus.glb
     node: Staff
 
 # Power Lich (290), palette 272 silver chain
@@ -862,22 +865,22 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.7572
-    run_stride_length: 2.2601
+    stride_length: 1.23
+    run_stride_length: 1.55
     upper_body_root: B_Spine
     sockets:
-      staff_head: {node: Staff, offset: [0, 0.575, 0]}
+      staff_head: {node: Staff, offset: [0, 0.546, 0]}
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.906}
-      attack_ranged: {impact: 0.906, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
-      cast: {impact: 0.906, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.633}
+      attack_ranged: {impact: 0.633, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
+      cast: {impact: 0.633, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -885,7 +888,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m270_staff.glb
+  - model: worlds/mm7/models/mm7_m270_staff_opus.glb
     node: Staff
 
 # Lich King (291), palette 273 rose-gold chain
@@ -897,22 +900,22 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.7572
-    run_stride_length: 2.2601
+    stride_length: 1.23
+    run_stride_length: 1.55
     upper_body_root: B_Spine
     sockets:
-      staff_head: {node: Staff, offset: [0, 0.575, 0]}
+      staff_head: {node: Staff, offset: [0, 0.546, 0]}
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.906}
-      attack_ranged: {impact: 0.906, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
-      cast: {impact: 0.906, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles}
+      attack_melee: {impact: 0.633}
+      attack_ranged: {impact: 0.633, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
+      cast: {impact: 0.633, glow: [staff_head], glow_effect: openyamm:fx/casting_sparkles, release: staff_head}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -920,7 +923,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m270_staff.glb
+  - model: worlds/mm7/models/mm7_m270_staff_opus.glb
     node: Staff
 
 # MM7 Ghoul, descriptors 454-456, mm7_m470_astra. Hair uses palettes 511, 517 and 525.

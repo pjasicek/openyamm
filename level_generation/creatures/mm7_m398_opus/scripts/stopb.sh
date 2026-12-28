@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# stopb.sh [out dir] [sheet number ...]: the review sheets of ready/ from lead G's viewer -> review/stopB/
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m398_opus; B=${1:-$P/review/stopB}; shift || true; W=" ${*:-1 2 3 4 5 6} "; mkdir -p $B; N="viewer.click('modes','new');viewer.setTime(0.3)"
+s() { out=$1; [[ $W == *" ${out%%_*} "* ]] || return 0; shift; COLS=$1 bash $P/scripts/vshots.sh "${@:2}" | tail -1; cp $P/work/film/v/sheet.png $B/$out.png; }
+s 1_turn_tiers 3 "a=$N;viewer.click('views','front')" "b=viewer.click('tiers','m398_b')" "c=viewer.click('tiers','m398_c')" "a2=viewer.click('tiers','m398_a');viewer.click('views','quarter2')" "b2=viewer.click('tiers','m398_b');viewer.click('views','back')" "c2=viewer.click('tiers','m398_c');viewer.click('views','side')"
+s 2_heads 3 "a=$N;viewer.click('focus','head');viewer.click('views','front')" "b=viewer.click('tiers','m398_b');viewer.click('views','quarter')" "c=viewer.click('tiers','m398_c');viewer.click('views','quarter2')" "d=viewer.click('views','side')" "e=viewer.click('views','back')" "f=viewer.click('tiers','m398_a');viewer.click('views','side2')"
+s 3_hands_feet 3 "a=$N;viewer.click('focus','right')" "b=viewer.click('views','side')" "c=viewer.click('focus','left');viewer.click('views','front')" "d=viewer.click('views','quarter2')" "e=viewer.click('focus','feet');viewer.click('views','front')" "f=viewer.click('views','back')"
+s 4_attack 4 "a=viewer.click('modes','new');viewer.selectRole('attack_melee');viewer.setTime(0.2)" "b=viewer.setTime(0.5)" "c=viewer.setTime(0.63)" "d=viewer.setTime(0.7)" "e=viewer.setTime(0.733)" "f=viewer.setTime(0.767)" "g=viewer.setTime(0.9)" "h=viewer.setTime(1.2)"
+s 5_death_hit 4 "a=viewer.click('modes','new');viewer.selectRole('dying');viewer.setTime(0.07)" "b=viewer.setTime(0.3)" "c=viewer.setTime(0.6)" "d=viewer.setTime(0.8)" "e=viewer.setTime(1.0)" "f=viewer.setTime(1.5)" "g=viewer.selectRole('hit');viewer.setTime(0.07)" "h=viewer.setTime(0.2)"
+s 6_old_new 2 "a=viewer.click('modes','old');viewer.setTime(0.3)" "b=viewer.click('modes','new');viewer.setTime(0.3)"

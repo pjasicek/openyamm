@@ -12283,12 +12283,12 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         }
         if (!pShared || tiers != std::array<size_t, 3>{1, 1, 1}
             || !pShared->findNode("BowUpper") || !pShared->findNode("BowLower")
-            || !pShared->findNode("Arrow") || !pShared->findNode("Socket_Arrow") || !pShared->findNode("Jaw"))
+            || !pShared->findNode("Arrow") || !pShared->findNode("Bow") || !pShared->findNode("Jaw"))
         {
             failure = "Skeleton Archer tier, articulated skull or animated bow component is missing";
             return false;
         }
-        const std::optional<uint32_t> body = pShared->findNode("SkeletonArcher");
+        const std::optional<uint32_t> body = pShared->findNode("M628");
         if (!body || pShared->meshes[pShared->nodes[*body].meshIndex].lodMeshes.size() != 3)
         {
             failure = "Skeleton Archer model lacks three reduced colour LODs";
@@ -17873,7 +17873,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         {
             return false;
         }
-        // The skeleton's Fidget clip lasts 1.21 s; its native fidget (and so the AI's Bored state) lasts 0.75 s.
+        // The skeleton's Fidget clip lasts 2.4 s; its native fidget (and so the AI's Bored state) lasts 0.75 s.
         const OutdoorWorldRuntime::Snapshot initial = scenario.world.snapshot();
         const auto pose = [&](OutdoorWorldRuntime::ActorAnimation animation, float elapsedSeconds, float deltaSeconds)
         {
@@ -17917,16 +17917,16 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         {
             return false;
         }
-        for (int step = 1; step <= 3; ++step)
+        for (int step = 1; step <= 15; ++step)
         {
             pose(standing, 0.1f * float(step), 0.1f);
         }
-        if (!expect("near the fidget clip's end", "Fidget", 1.15f))
+        if (!expect("near the fidget clip's end", "Fidget", 2.35f))
         {
             return false;
         }
-        pose(standing, 0.4f, 0.1f);
-        if (!expect("fidget clip finished", "Standing", 0.4f))
+        pose(standing, 1.6f, 0.1f);
+        if (!expect("fidget clip finished", "Standing", 1.6f))
         {
             return false;
         }
@@ -17934,8 +17934,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         pose(bored, 0.0f, 0.1f);
         pose(bored, 0.75f, 0.75f);
         pose(OutdoorWorldRuntime::ActorAnimation::Walking, 0.0f, 0.1f);
-        // The bound walk (actors.yml), since the 2026-10-31 gait rollout Walk2.
-        return expect("walking after the native fidget", "Walk2", -1.0f);
+        // The bound walk (actors.yml).
+        return expect("walking after the native fidget", "Walking", -1.0f);
     });
 
     runCase("mm6_cleric_actor_ranged_attack_launches_from_staff_head", [&](std::string &failure)

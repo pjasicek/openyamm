@@ -9406,8 +9406,8 @@ TEST_CASE("mm8 Vampire actor bindings resolve all tiers and dual palm spell rele
         CHECK_NE(animation["cast"].as<std::string>(), entry["clips"]["attack_melee"].as<std::string>());
         CHECK_EQ(animation["sockets"]["palm_left"].as<std::string>(), "Socket_Palm_Left");
         CHECK_EQ(animation["sockets"]["palm_right"].as<std::string>(), "Socket_Palm_Right");
-        CHECK(animation["events"]["attack_melee"]["impact"].as<float>() == doctest::Approx(1.482f));
-        CHECK(animation["events"]["cast"]["impact"].as<float>() == doctest::Approx(35.0f / 30.0f));
+        CHECK(animation["events"]["attack_melee"]["impact"].as<float>() == doctest::Approx(0.5f));
+        CHECK(animation["events"]["cast"]["impact"].as<float>() == doctest::Approx(0.6f));
         CHECK_EQ(animation["events"]["cast"]["glow"].as<std::vector<std::string>>(),
             std::vector<std::string>{"palm_left", "palm_right"});
     }

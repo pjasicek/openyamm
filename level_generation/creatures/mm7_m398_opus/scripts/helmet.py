@@ -1,0 +1,17 @@
+"""Step 1b: the helmet: a round steel bowl down to the brows, dented, one plain rolled gold rim, a thin tall spike. Skull space of skull.py times K."""
+from geo import *; from sdf import *; import skel
+O = skel.SKULL; OUT = Parts('helmet'); H = .0016; TILT = math.radians(8.5); C0 = np.array([0, -.002, .054]); AX, AY, TOP = .0935, .1130, .1040       # ring centre, half width, half depth, height of the bowl above the ring
+Rt = euler(-8.5, 0, 0)                                       # front edge higher than the back
+put = lambda v: np.asarray(v, float) @ Rt.T + C0 + O
+def bowl(x, y, z): zz = z / TOP; r = np.sqrt((x / AX) ** 2 + (y / AY) ** 2); return (np.where(z > 0, (r ** 2.15 + np.abs(zz) ** 2.15) ** (1 / 2.15), r) - 1) * AX
+F = Field((-.115, -.135, -.025), (.115, .135, .125), H).add(func((-.11, -.13, -.02), (.11, .13, .12), bowl))
+for c, r, d in (((.062, -.066, .058), .030, .0042), ((-.070, .020, .066), .036, .0050), ((.030, .078, .060), .034, .0042), ((-.034, -.088, .034), .024, .0030), ((.082, .034, .022), .026, .0036)): F.groove(ball(c, r * .35), d, r * .75)
+F.noise(.0016, .036, 5).noise(.0005, .012, 6); LOW = F.d.copy(); F.groove(tube([(-.050, -.080, .050), (-.030, -.070, .074), (-.016, -.050, .090)], .0010, 20), .0022, .0026).groove(tube([(.020, .096, .030), (.034, .080, .054)], .0009, 12), .0020, .0024); v, f = F.mesh(); f = tri(f); v, f = clip(v, f, v[:, 2] - .001); F.d = LOW
+a = np.linspace(0, 2 * math.pi, 73)[:-1]; ring = np.c_[AX * 1.012 * np.sin(a), -AY * 1.010 * np.cos(a), 0 * a + .0015 + .0012 * np.sin(3 * a + 1)]; R = .0098
+TH = 24; lo = [[(AX * math.cos(e) ** .93 * math.sin(t) * k, -AY * math.cos(e) ** .93 * math.cos(t) * k, TOP * math.sin(e) ** .93 * k) for t in 2 * math.pi * (np.arange(TH) + .5) / TH] for e, k in ((0, 1.006), (.34, 1.007), (.68, 1.007), (1.0, 1.007), (1.29, 1.006))]
+lv, lf = rings(lo); n = len(lv); lv = np.vstack([lv, [[0, 0, TOP]]]); lf = np.concatenate([lf, [(4 * TH + j, 4 * TH + (j + 1) % TH, n) for j in range(TH)]]); lv, lf = outward((lv, lf))
+il, ig = rings([[(AX * .955 * math.cos(e) * math.sin(t), -AY * .955 * math.cos(e) * math.cos(t), TOP * .95 * math.sin(e)) for t in 2 * math.pi * (np.arange(TH // 2) + .5) / (TH // 2)] for e in (0, .8)]); k = len(il); il = np.vstack([il, [[0, 0, TOP * .95]]]); ig = np.concatenate([ig, [(TH // 2 + j, TH // 2 + (j + 1) % (TH // 2), k) for j in range(TH // 2)]]); il, ig = flip(outward((il, ig)))
+OUT.add('Helm.bowl', (put(v), f), (put(lv), lf)); OUT.add('Lining.helm', (put(il), ig), (put(il), ig))
+G = Field((-.12, -.14, -.02), (.12, .14, .03), .0016).add(tube(np.vstack([ring, ring[:1]]), R)); G.noise(.0008, .016, 8).noise(.0004, .006, 9); G.groove(tube([(-.075, -.085, .012), (-.066, -.092, -.004)], .0012), .0022, .002); v, f = G.mesh(); b = band(ring, R, 5, 28, turn=.5); OUT.add('Rim.helm', (put(v), f), (put(b[0]), b[1]))
+s = [(0, .001, TOP - .017), (0, .001, TOP + .0015), (0, .0015, TOP + .0085), (.0004, .002, TOP + .030), (.0012, .003, TOP + .060), (.002, .0045, TOP + .092)]; r = [.0230, .0165, .0085, .0066, .0042, .0006]
+G = Field((-.03, -.03, TOP - .02), (.03, .03, TOP + .10), .0011).add(tube(s, r)); G.noise(.0005, .009, 11); v, f = G.mesh(); V, T = rings([[(c[0] + q * math.sin(t), c[1] - q * math.cos(t), c[2]) for t in 2 * math.pi * np.arange(6) / 6] for c, q in zip(s[:-1], np.array(r[:-1]) * 1.09)]); k = len(V); V = np.vstack([V, [s[-1]]]); T = np.concatenate([T, [(24 + j, 24 + (j + 1) % 6, k) for j in range(6)]]); OUT.add('Helm.spike', (put(v), f), tuple(map(np.asarray, (put(V), outward((V, T))[1])))); OUT.save()

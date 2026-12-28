@@ -129,8 +129,8 @@ TEST_CASE("ModelAnimation mm8 Vampire keeps claw, jaw, palm sockets and a held c
     ModelInstanceSystem instances;
     const ModelInstanceHandle handle = instances.create(loaded.asset);
     const uint32_t attack = *asset.findClip("Attack");
-    constexpr float Impact = 77.0f / 60.0f;
-    CHECK(asset.clips[attack].durationSeconds - Impact == doctest::Approx(43.0f / 60.0f));
+    constexpr float Impact = 0.5f;
+    CHECK(asset.clips[attack].durationSeconds - Impact == doctest::Approx(2.0f / 3.0f).epsilon(0.001));
     REQUIRE(instances.sample(handle, attack, 0, {}));
     const ModelMatrix initial = *instances.nodeMatrix(handle, "Socket_Palm_Right");
     REQUIRE(instances.sample(handle, attack, Impact, {}));

@@ -1,0 +1,11 @@
+"""blade_gate.py: the sword in Attack, frame by frame. roll = turn about its own length into the frame (degrees), turn = whole turn; seen = length of the blade from the victim's eyes (1.60 m high, 1.29 m ahead) against its length at right
+angles to the view at that distance, with what the helmet and skull cover taken off; spin = the upper arm about itself. FAIL: roll over 15 outside the blow (frames 20 to 25), a change of its direction faster than 12 degrees
+from one frame to the next outside the blow, or less than 45 % of the blade seen in frames 8 to 18."""
+import os
+import motion; from motion import *
+c = np.load(P / os.environ.get('CLIPS', 'work/clips.npz')); R, p = c['Attack|R'], c['Attack|p']; SW = ix['Sword']; n = len(R); S = R[:, SW]; q = Ro.from_matrix(np.einsum('nji,njk->nik', S[:-1], S[1:])).as_rotvec(degrees=True); roll = np.r_[0, q[:, 1]]; turn_ = np.r_[0, np.linalg.norm(q, axis=1)]; u = ix['B_R_UpperArm']; spin = np.r_[0, Ro.from_matrix(np.einsum('nji,njk->nik', R[:-1, u], R[1:, u])).as_rotvec(degrees=True)[:, 0]]; eye = np.array([0, -1.29, 1.60])
+A = skin(R, p, np.isin(np.array(PARTS)[part], ['Helm.bowl', 'Skull', 'Rim.helm'])); t = np.linspace(.07, .638, 60); seen = np.zeros(n)
+for i in range(n):
+    X_ = p[i, SW] + np.outer(t, S[i][:, 1]); d = X_ - eye; r = np.linalg.norm(d, axis=1); a = d / r[:, None]; h = A[i] - eye; hr = np.linalg.norm(h, axis=1); ha = h / hr[:, None]; m = unit(ha.mean(0)); cone = np.percentile(np.degrees(np.arccos(np.clip(ha @ m, -1, 1))), 88); hid = (np.degrees(np.arccos(np.clip(a @ m, -1, 1))) < cone) & (r > hr.mean()); st = np.degrees(np.arccos(np.clip((a[1:] * a[:-1]).sum(1), -1, 1))); full = np.degrees((t[1] - t[0]) / r[1:]); seen[i] = (st * ~hid[1:]).sum() / full.sum()
+print('frame', *[f'{i:4d}' for i in range(n)]); [print(k, *[f'{x:4.0f}' for x in v]) for k, v in (('roll ', roll), ('turn ', turn_), ('spin ', spin), ('seen%', seen * 100))]
+out = np.r_[np.arange(1, 20), np.arange(26, n)]; b1 = [int(i) for i in out if abs(roll[i]) > 15]; b2 = [int(i) for i in out if i > 1 and abs(roll[i] - roll[i - 1]) > 12 and i < 20]; b3 = [int(i) for i in range(8, 19) if seen[i] < .45]; print('BLADE', 'FAIL' if b1 or b2 or b3 else 'PASS', 'roll over 15:', b1, 'jerks of roll:', b2, 'blade hidden:', b3, '| most spin of the upper arm in a frame', round(np.abs(spin).max()))

@@ -1,0 +1,12 @@
+#!/bin/bash
+# gates_all.sh: every gate on work/export/mm7_m398.glb -> work/tmp/gates.txt (about 4 minutes); run with LOCAL=1
+C=/home/pjasicek/github/OpenYAMM/level_generation/creatures; P=$C/mm7_m398_opus; G=$P/scripts/gates; L=$P/work/export/mm7_m398.glb; PY="$C/claude_shared/gltf_venv/bin/python -W ignore"; O=$P/work/tmp
+bash $P/scripts/gates.sh &
+{ echo "## check"; $PY $G/check_glb.py $L; echo "## head and body sway"; $PY $C/claude_shared/gait_gate.py $L; echo "## game gait"; $PY $C/claude_shared/postprocess/gait_gate.py --world mm7 --model mm7_m398.glb --candidate $L --set walk=Walking --set run=Running --set stride_length=1.50 --set run_stride_length=2.30 --set sprint=Sprint --set sprint_stride_length=3.00 2>&1 | tail -22 | cut -c1-200
+  echo "## scan"; $PY $G/scan.py $L 2>&1 | cut -c1-260; echo "## toe drag"; $PY $G/toe_drag.py $L Walking:1.50 Running:2.30 Sprint:3.00; echo "## loops"; $PY $C/opus_wave/leadg_loops.py $L; echo "## flips"; $PY $C/opus_wave/leadg_flips.py $L 60; echo "## energy"; $PY $G/energy.py mm7_m398_opus mm7_m398.glb mm7_m398_sword_opus.glb R .767 2>&1 | tail -30 | cut -c1-240; } > $O/g1.txt 2>&1 &
+for k in Attack Walking Running Fidget Hit; do bash $P/scripts/g.sh own_hits.py $k > $O/oh_$k.txt 2>&1 & done
+for k in rim_gate blade_gate shoulder swing pile_gate; do bash $P/scripts/g.sh $k.py > $O/$k.txt 2>&1 & done      # panel 1: cloth inside the plate, roll and sight of the blade, arm in its armhole, boots through the air, the heap of bones
+for k in Walking Running Sprint Attack Death "Standing Hit Fidget"; do bash $P/scripts/g.sh hem_gate.py $k > "$O/hem_${k%% *}.txt" 2>&1 & done; for k in Walking Running Sprint Attack Death "Standing Hit Fidget Dead"; do bash $P/scripts/g.sh thigh_gate.py $k > "$O/thigh_${k%% *}.txt" 2>&1 & done; for k in death_gate join_gate; do bash $P/scripts/g.sh $k.py > $O/$k.txt 2>&1 & done      # panel 2: flap and kneecap, falling pieces, joins
+bash $P/scripts/g.sh fist.py measure > $O/fist.txt 2>&1 &
+bash $P/scripts/g.sh limbs_table.py > $O/limbs.txt 2>&1; bash $P/scripts/g.sh chin.py > $O/chin.txt 2>&1; wait
+{ cat $O/g1.txt; echo "## see through"; cat $O/see1.txt $O/see2.txt; echo "## clearances mm"; cat $O/oh_*.txt; echo "## limbs"; cat $O/limbs.txt; echo "## chin"; cat $O/chin.txt; echo "## panel 1"; cat $O/rim_gate.txt $O/blade_gate.txt $O/shoulder.txt $O/swing.txt $O/pile_gate.txt $O/fist.txt; echo "## panel 2"; cat $O/hem_*.txt $O/thigh_*.txt $O/death_gate.txt $O/join_gate.txt; } > $O/gates.txt; echo DONE

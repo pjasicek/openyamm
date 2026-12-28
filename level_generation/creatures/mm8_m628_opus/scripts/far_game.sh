@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# far_game.sh: the far levels in the game (work/cand, cand_attack, cand_run, cand_corpse from far_pose.py; field of MM6, the MM8 place has a hill at 2130 units; private copy needed): every forced level at the largest size it is shown at (LOD1 550, LOD2 220, LOD3 88 px; corpse 825 / 330 / 132 px), by day and in the tomb, two runs at a time -> review/ingame/far*_<level>
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m628_opus; D=${DIST:-345,855,2130}; DC=${DISTC:-230,570,1420}
+g() { n=$1; l=$2; shift 2; timeout 560 python3 -B $P/scripts/ingame_far.py $P ${n}_$l --cand --size 1.3 --ids 172,173,174 --lod $l "$@" > $P/work/logs/game_${n}_$l.log 2>&1; echo "$n $l: exit $?"; }
+all() { for l in $1; do g far $l --world mm6 --turn 0,60,180 --dist $D; g farattack $l --world mm6 --turn 30,330,150 --dist $D --cand-dir cand_attack; g farrun $l --world mm6 --turn 90,45,200 --dist $D --cand-dir cand_run; g farcorpse $l --world mm6 --turn 0,60,180 --dist $DC --pitch -0.22 --cand-dir cand_corpse; g fartomb $l --world mm6 --spot dark --turn 20,340,0 --dist $D; done; }
+if [[ -n ${LEVELS:-} ]]; then all "$LEVELS"; else all "0 2" & all "1 3" & wait; fi; echo "all done"

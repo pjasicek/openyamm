@@ -2214,24 +2214,24 @@ actors:
   yaw_offset: -1.570796327
   animation:
     cast: Attack
-    run: Jog
-    stride_length: 1.5398
-    run_stride_length: 2.5469
+    run: Running
+    stride_length: 1.52
+    run_stride_length: 2.75
     sprint: Sprint
-    sprint_stride_length: 3.6026
+    sprint_stride_length: 3.45
     upper_body_root: mixamorig:Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [mixamorig:Neck, mixamorig:Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
-    # A 0.2 s ready pause, then the source slash at its own speed: the blow (peak sword-tip speed) lands 0.771 s into
-    # the 1.5 s Attack when the game strikes; the rest follows during the recovery.
+    # The cutlass is drawn behind the head and comes down once: the blow (edge leading, longest reach) lands 0.60 s into
+    # the 1.43 s Attack when the game strikes; the rest follows during the recovery.
     events:
-      attack_melee: {impact: 0.912}
+      attack_melee: {impact: 0.60}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -2240,32 +2240,33 @@ actors:
     fidget: Fidget
   skin: ske_a
   attachments:
-    - model: worlds/mm6/models/mm6_ske_sword.glb
+    - model: worlds/mm6/models/mm6_ske_sword_opus.glb
       node: Sword
+      skin: ske_a
 - descriptor: Skeleton B
   model: worlds/mm6/models/mm6_ske.glb
   scale: 141.2556293812688
   yaw_offset: -1.570796327
   animation:
     cast: Attack
-    run: Jog
-    stride_length: 1.5398
-    run_stride_length: 2.5469
+    run: Running
+    stride_length: 1.52
+    run_stride_length: 2.75
     sprint: Sprint
-    sprint_stride_length: 3.6026
+    sprint_stride_length: 3.45
     upper_body_root: mixamorig:Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [mixamorig:Neck, mixamorig:Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
-    # A 0.2 s ready pause, then the source slash at its own speed: the blow (peak sword-tip speed) lands 0.771 s into
-    # the 1.5 s Attack when the game strikes; the rest follows during the recovery.
+    # The cutlass is drawn behind the head and comes down once: the blow (edge leading, longest reach) lands 0.60 s into
+    # the 1.43 s Attack when the game strikes; the rest follows during the recovery.
     events:
-      attack_melee: {impact: 0.912}
+      attack_melee: {impact: 0.60}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -2274,32 +2275,33 @@ actors:
     fidget: Fidget
   skin: ske_b
   attachments:
-    - model: worlds/mm6/models/mm6_ske_sword.glb
+    - model: worlds/mm6/models/mm6_ske_sword_opus.glb
       node: Sword
+      skin: ske_b
 - descriptor: Skeleton C
   model: worlds/mm6/models/mm6_ske.glb
   scale: 158.9139073453172
   yaw_offset: -1.570796327
   animation:
     cast: Attack
-    run: Jog
-    stride_length: 1.5398
-    run_stride_length: 2.5469
+    run: Running
+    stride_length: 1.52
+    run_stride_length: 2.75
     sprint: Sprint
-    sprint_stride_length: 3.6026
+    sprint_stride_length: 3.45
     upper_body_root: mixamorig:Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [mixamorig:Neck, mixamorig:Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
-    # A 0.2 s ready pause, then the source slash at its own speed: the blow (peak sword-tip speed) lands 0.771 s into
-    # the 1.5 s Attack when the game strikes; the rest follows during the recovery.
+    # The cutlass is drawn behind the head and comes down once: the blow (edge leading, longest reach) lands 0.60 s into
+    # the 1.43 s Attack when the game strikes; the rest follows during the recovery.
     events:
-      attack_melee: {impact: 0.912}
+      attack_melee: {impact: 0.60}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -2308,8 +2310,9 @@ actors:
     fidget: Fidget
   skin: ske_c
   attachments:
-    - model: worlds/mm6/models/mm6_ske_sword.glb
+    - model: worlds/mm6/models/mm6_ske_sword_opus.glb
       node: Sword
+      skin: ske_c
 # MM6 Acolyte / Cleric / Priest of Baa (cle), modelled and rigged in Blender by Astra (mm6_cle_astra), the ankh staff
 # (from the native sprite) in the left fist as an attachment. Skins cle_a/b/c share one texture set; tunic, cloak, trim
 # and legs follow palettes 674/675/676 (four region ramps). Scale: native stand 248 px x 0.7 / 1.578 m.

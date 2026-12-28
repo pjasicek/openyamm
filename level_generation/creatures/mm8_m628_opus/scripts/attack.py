@@ -1,0 +1,74 @@
+"""The attack -> work/clip_Attack.npz (R, p, s) and work/attack.npz (film). Eight poses from the sprite's front and side views (m628a[a-h], px), the donors' momentum between them, bow, string and arrow solved.
+Weight goes back over the right leg while the arrow comes up, the boot swings behind, he falls back into the lunge and the turning chest draws the string; 4 frames of settling at full draw, release at .90 s (REL)."""
+import os, sys, sys
+from solve import *
+YW = float(os.environ.get('YW', -20)); REL, END = 27, 40; LAST = REL - 1; N = END + 1; t = np.arange(N) / 30; fr = np.arange(N); TAKE, NOCK, FULL = 6, int(os.environ.get('NOCK', 15)), 23; SW = float(os.environ.get('SW', .7))                      # fingers on the arrow, arrow on the string, full draw
+T = [0, .18, .33, .46, .60, .75, .90, .97, 1.13, 1.333]; tk = lambda rows, T=T, **k: track(T, rows, N, **k)          # a b c d e f F g h a
+HIP = tk([(.5, 7, 100), (3, 0, 102), (0, -9, 107), (-4, -18, 105), (2, -36, 100), (4, -57, 94), (4, -61, 91.5), (4, -58, 90), (2, -27, 95), (.5, 7, 100)])
+PEL = tk([-12, -2, -8, -26, -46, -62, -66, -64, -32, -12], deg=True); CH = tk([-10, 20, 8, -20, -44, -82, -92, -94, -32, -10], deg=True, sig=1); LEAN = tk([9, 0, 4, 21, 14, 5, 3, 7, 3, 9], deg=True, sig=1); ROLL = tk([0, 2, -2, 0, 5, 9, 9, 8, 2, 0], deg=True, sig=1)
+HY = tk([2, -6, -4, 0, -2, -6, -6, -4, 2, 2], deg=True); HP = tk([0, -14, -5, 7, 3, -1, -1, 2, -2, 0], deg=True); HRO = tk([0, 3, 0, 2, 5, 9, 9, 6, 0, 0], deg=True)
+TB = [0, .08, .16, .24, .33, .46, .60, .75, .90, .97, 1.05, 1.13, 1.22, 1.333]                                       # the bow goes round the outside of the left leg, both ways
+GR = track(TB, [(48.5, 21.5, 117), (46, 28, 133), (32, 35, 152), (23, 33, 169), (17, 32, 182), (-2, 18, 201), (-6, 26, 184), (-10, 25, 153), (-10, 25, 152), (-8, 24.3, 154), (14, 32, 151), (36, 35, 136), (46, 28, 122), (48.5, 21.5, 117)], N)
+AX = track(TB, [(30, 58, 149), (2, 12, 162), (-6, -62, 150), (20, -92, 134), (30, -99, 128), (6, -108, 122), (0, -73, 147), (0, 0, 165), (0, 1, 165), (0, -18, 164), (-22, -28, 160), (-20, 2, 163), (18, 34, 158), (30, 58, 149)], N)
+TF = [0, .46, .60, .715, 1.0, 1.13, 1.26, 1.333]; LA = np.repeat(np.array([[24, -5, 12.45]]) * PX, N, 0); RA = track(TF, [(-16, -29, 12.6), (-16, -29, 13.0), (-32, -66, 34), (-47, -104, 12.6), (-47, -104, 12.6), (-31, -60, 27), (-16, -29, 12.6), (-16, -29, 12.6)], N, sig=.4)
+FY = track(TF, [-12, -14, -45, -70, -70, -42, -12, -12], N, sig=.5, deg=True); FP = track(TF, [0, 5, 16, 0, 0, -30, 0, 0], N, sig=.5, deg=True)
+LK = tk([(22, 29, 57), (21, 20, 61), (21, 12, 62), (22, 7, 63), (20, 2, 62), (12, -3, 61), (12, -3, 61), (12, -3, 61), (17, 12, 59), (22, 29, 57)]); RK = tk([(-14, 8, 56), (-14, 0, 60), (-14, -5, 62), (-14, -8, 62), (-33, -18, 65), (-48, -68, 57), (-49, -68, 56), (-50, -66, 57), (-40, -8, 62), (-14, 8, 56)])
+DX = float(os.environ.get('DX', 13)); GR = GR + np.array([1, 0, 0]) * (DX * PX * np.interp(t, [.33, .60, .75, .92, 1.02], [0, .6, 1, 1, 0]))[:, None]; KG, KA = (float(x) for x in os.environ.get('KN', '-2 14').split()); kn = np.exp(-((fr - 4.2) / 2.2) ** 2) * ss(0, 2, fr); GR = GR + (kn * KG * PX)[:, None] * [1, 0, 0]; AX = AX - (kn * KA * PX)[:, None] * [1, 0, 0]          # past the outside of the bent left knee
+HY = HY + float(os.environ.get('HYA', -8)) * np.interp(t, [.46, .72, .97, 1.13], [0, 1, 1, 0]); HRO = HRO + float(os.environ.get('HRA', -8)) * np.interp(t, [.46, .72, .97, 1.13], [0, 1, 1, 0])
+FREE = tk([(-34.2, 13.6, 97), (-34, 30, 113), (-8, 43, 137), (-12, 36, 186), (-14, 2, 194), (-12, -24, 177), (-10, -46, 162), (-10, -46, 162), *eval(os.environ.get('FK', '(-43, -88, 185), (-55, -26, 143)')), (-34.2, 13.6, 97)], T=[0, .07, .2, .33, .46, .60, .75, .90, *eval(os.environ.get('FT', '.985, 1.20')), 1.333])
+E1, E2 = eval(os.environ.get('EK', '(-15, -103, 163), (-54, -64, 192)')); EL = tk([(-39.4, -14, 132), (-34, 18, 160), (-38, 6, 176), (-40, -18, 172), (-39, -58, 174), (-16, -98, 170), (-14, -101, 168), E1, E2, (-39.4, -14, 132)]); ELL = tk([(26, -1, 128), (40, 0, 146), (36, 4, 160), (22, -8, 176), (20, -10, 166), (10, -12, 148), (10, -12, 148), (24, -14, 156), (34, -6, 134), (26, -1, 128)])
+mo = momentum('att_j', T, [0, .06, .10, .15, .20, .33, .47, .53, .67, .80], N); me = momentum('att_h', T, [0, .07, .13, .17, .23, .30, .40, .47, .63, .80], N); mo = {k: .6 * mo[k] + .6 * me[k] for k in mo}
+def tremble(a, seed):                                      # muscles at full draw: small, quick, growing with the draw, gone with the release
+    r = np.random.default_rng(seed); n = gaussian_filter1d(r.normal(size=(N, 3)), .7, axis=0); n /= np.abs(n).max(); return n * a * (ss(FULL - 5, FULL, fr) * (fr < REL))[:, None]
+DY = np.zeros(N); XA, XB = int(os.environ.get('XA', 4)), int(os.environ.get('XB', 33)); YA, YB = float(os.environ.get('YA', -6)), float(os.environ.get('YB', -10)); SIDE = np.where((fr >= XA) & (fr <= XB), 1, -1)                 # the string changes sides of the bow arm twice, each time between two frames
+def aside(R, p):                                        # sideways place of the forearm at the string's depth, bow's frame, metres
+    e, h, b = ix['B_L_Forearm'], ix['B_L_Hand'], NB; q = lambda j: np.einsum('nba,nb->na', R[:, b], p[:, j] - p[:, b]); E, H, y = q(e), q(h), q(ix['Nock'])[:, 1]; t = np.clip((y - H[:, 1]) / (E[:, 1] - H[:, 1]), 0, 1); return np.where(E[:, 1] > y, H[:, 0] + (E[:, 0] - H[:, 0]) * t, .2)
+def solve(final=True):
+    HIP_ = HIP + mo['hip'] * [1, 1, 1]; R, root = trunk(N, HIP_, PEL, CH, LEAN, ROLL, extra=mo); head(R, HY, HP, HRO); err = legs(R, root, LA, RA, LK, RK, rz(np.full(N, 14)), rz(FY) @ rx(FP))
+    d = np.interp(fr, [NOCK, NOCK + 2, 18, 20, 22, FULL, LAST], [0, .06, .30, .62, .93, .975, 1.]); d = np.r_[np.zeros(3), gaussian_filter1d(d[:REL + 1], .8, mode='nearest')[3:], np.zeros(N - REL - 1)]; d[LAST] = 1.; d[REL] = float(os.environ.get('GO', .5)); d[:NOCK] = 0
+    gr = GR + tremble(.0025, 3); yaw = np.radians(22) * (1 - ss(0, 6, fr) + ss(END - 7, END, fr)) + np.radians(float(os.environ.get('YW', 2.0))) * ss(NOCK, FULL - 2, fr) * (1 - ss(REL + 2, REL + 7, fr)) + (np.radians(YA) * np.exp(-((fr - XA + 1.5) / 2.2) ** 2) * ss(0, 2, fr) + np.radians(YB) * np.exp(-((fr - XB - 1.5) / 2.2) ** 2)) + DY; back = np.stack([-np.sin(yaw), np.cos(yaw), 0 * yaw], 1); ax = unit(AX); kick = np.zeros(N); kick[REL:REL + 6] = [2.5, 6, 7, 5, 2.5, 1]; ax = np.einsum('nab,nb->na', rx(kick * -1), ax); Rb = bowframe(ax, back)
+    rest = BW.JP[BW.JX['Nock']]; full = np.array([0, BW.DRAW, BW.NOCKZ]); nock = rests(N); tr_ = tremble(.002, 5)
+    for f in range(NOCK, REL + 1): nock[f] = rest + (full - rest) * d[f] + tr_[f] * [0, 1, 1]
+    for k, x in enumerate((-.030, .016, -.009, .004)): nock[REL + 1 + k] = rest + [0, x, 0]
+    inb = lambda f, q: Rb[f] @ q + gr[f]; a0, a1 = BW.SLOT[BW.TAKE]; pull = unit(a0 - a1)
+    grab = np.array([inb(f, a0 - pull * .015) for f in range(N)]); on = np.array([inb(f, nock[f] if NOCK <= f <= REL else rest) for f in range(N)]); fi = FREE.copy()
+    w = ss(0, TAKE - .5, fr) * (1 - ss(TAKE + 2.5, TAKE + 8, fr)); fi = fi * (1 - w[:, None]) + (grab + np.einsum('nab,b->na', Rb, pull) * np.interp(fr - TAKE, [0, 1, 2, 3, 4, 6], eval(os.environ.get('PULL', '[0, .10, .22, .33, .38, .40]')))[:, None]) * w[:, None]
+    w = ss(NOCK - 5, NOCK, fr); w[REL:] = 0; fi = fi * (1 - w[:, None]) + on * w[:, None]; k0 = REL + 5; 
+    for k, x in ((0, .10), (1, .38), (2, .72), (3, .93)): fi[REL + k] = fi[LAST] * (1 - x) + FREE[REL + 2] * x + np.array([-.02, .02, .02]) * math.sin(math.pi * x)
+    zw = ss(NOCK - 5, NOCK, fr) * (1 - ss(LAST, REL + float(os.environ.get('ZF', 8)), fr)); op = np.interp(fr, [0, 2, TAKE, LAST, REL, REL + 1, REL + 5, REL + 10, END], [.45, .6, 0, 0, .6, 1, .8, .5, .45]); ls = np.interp(t, [.60, .75, 1.0, 1.12], [0, 1, 1, 0]); p, e2 = arms(R, root, gr, Rb, fi, EL, ELL, clav=(.18 - .12 * ls, .20 + float(os.environ.get('CR', .5)) * np.exp(-((fr - 6) / 3.5) ** 2) * ss(0, 2, fr) + .16 * ss(17, FULL, fr) * (1 - ss(REL + 1, REL + 9, fr))), zr=ax, zw=zw * .92, open_=op, hook=ss(0, 3, fr) * (1 - ss(REL + 5, REL + 12, fr)), sig=float(os.environ.get('SIG', 6))); err |= e2
+    s_ = np.full(N, -1.); ar = np.zeros((N, 3, 3)); ap = np.zeros((N, 3)); rp = np.array([-(.0255 + .0095), -.030, .0835]); clip = lambda f: Rb[f] @ unit(a1 - a0)
+    ang = lambda d: (math.atan2(d[2], -d[1]), math.asin(np.clip(d[0], -1, 1))); un = lambda a: np.array([math.sin(a[1]), -math.cos(a[1]) * math.cos(a[0]), math.cos(a[1]) * math.sin(a[0])])     # pitch and sideways angle: the point swings down - forward - up in one plane
+    for f in range(TAKE, REL + 1):
+        grip = fi[f]; ds = unit(inb(f, rp) - grip); c = np.array(ang(clip(TAKE))); e = np.array(ang(unit(inb(NOCK, rp) - fi[NOCK]))); way = inb(f, a1) - grip; out = s_[f - 1] >= 1 and f > TAKE
+        if not out: F1 = f; C1 = np.array(ang(unit(way)))            # out of the rack: the point stays in the dish until the whole arrow shows, then it swings at its full length
+        c = C1; u = float(np.clip((f - F1) / (NOCK - F1), 0, 1)); u = SW * u + (1 - SW) * u * u * (3 - 2 * u); q = c * (1 - u) + e * u; dr = ds if f >= NOCK else un(q); ap[f] = grip - dr * (.015 * (1 - ss(TAKE, NOCK, f))); s_[f] = 1. if out else min(1., (np.linalg.norm(way) + .015) / BW.LEN); ar[f] = mk(dr)
+    s_[:TAKE] = -1; s_[REL + 1:] = CLIP * ss(31, 35, fr[REL + 1:])
+    ap[REL] = on[REL]; ar[REL] = ar[LAST]                    # until it vanishes at the release the tail stays on the string, the direction as aimed (panel 2, 22)
+    for f in range(REL + 1, N): ar[f] = mk(clip(f)); ap[f] = inb(f, a1 + (a0 - a1) * s_[f] / CLIP)                     # the next one rises out of the dish among the spares
+    s = string(R, p, Rb, gr, nock, (ar, ap, s_)); globals()['OPEN'] = op; return R, p, s, nock, fi, err, rp
+if __name__ == '__main__':
+    FADE = float(os.environ.get('FADE', 6)); SOFT = float(os.environ.get('SOFT', 0)); NEED = float(os.environ.get('NEED', .046))
+    for _ in range(7):
+        R, p, s, nock, fi, err, rp = solve(); x = aside(R, p); lack = np.maximum(NEED * (1 - SOFT * np.maximum(np.exp(-((fr - XA + .5) / 1.6) ** 2), np.exp(-((fr - XB - .5) / 1.6) ** 2))) - x * SIDE, 0); lack[[0, END]] = 0; print('string off the arm, lacking mm', (lack * 1000).round().astype(int).tolist())
+        if lack.max() < .001: break
+        DY += np.clip(lack * SIDE / .20, -.5, .5) * np.minimum(1, np.minimum(fr, END - fr) / 2)
+        for lo, hi in ((0, XA), (XA, XB + 1), (XB + 1, N)):         # each side of a crossing: the turn fades over several frames instead of snapping back
+            q = DY[lo:hi].copy(); k_ = np.abs(np.arange(hi - lo)[:, None] - np.arange(hi - lo)[None]); w_ = 1 - ss(0, FADE, k_); e_ = q[None] * w_; DY[lo:hi] = np.where(np.abs(e_.max(1)) >= np.abs(e_.min(1)), e_.max(1), e_.min(1))
+        DY[[0, END]] = 0
+    if os.environ.get('SPIN'):
+        from scipy.spatial.transform import Rotation as Q_
+        u_, f_ = ix['B_R_UpperArm'], ix['B_R_Forearm']; w_ = Q_.from_matrix(np.einsum('nab,ncb->nac', R[1:, u_], R[:-1, u_])).as_rotvec(degrees=True); x_ = unit(p[:-1, f_] - p[:-1, u_]); sp = (w_ * x_).sum(1); sw = np.linalg.norm(w_ - x_ * sp[:, None], axis=1); k_ = np.abs(np.convolve(sp, np.ones(3), 'valid')); g_ = np.convolve(sw, np.ones(3), 'valid'); hd = np.linalg.norm(np.diff(p[:, ix['B_R_Hand']], axis=0), axis=1) * 1000; print('SPIN', k_.max().round(1), g_[int(k_.argmax())].round(1), int(k_.argmax()) + 1, 'hand', hd[REL:].max().round(), 'reach', (err['R'].max() * 1000).round(1)); sys.exit()
+    report('Attack', R, p, err); st = lambda x: (np.linalg.norm(np.diff(x, axis=0), axis=1) * 1000).round().astype(int).tolist(); s2, R2, p2 = s.copy(), R.copy(), p.copy(); sock = p[LAST, NB] + R[LAST, NB] @ rp; d = R[LAST, AR] @ [0, 0, 1.]; off = p[LAST, AR] - sock; print(f'at the release the arrow lies {np.linalg.norm(off - d * (off @ d)) * 1000:.1f} mm beside the socket {np.round(rp, 4).tolist()} on Bow, direction {np.degrees(np.arccos(-d[1])):.2f} deg off straight ahead (left {np.degrees(d[0]):.2f}, up {np.degrees(d[2]):.2f})')
+    z_ = R[:, AR, :, 2]; print('arrow turns per frame, deg, from', TAKE, np.degrees(np.arccos(np.clip((z_[TAKE:REL] * z_[TAKE + 1:REL + 1]).sum(1), -1, 1))).round().astype(int).tolist(), 'up/down angle', np.degrees(np.arcsin(z_[TAKE:NOCK + 3, 2])).round().astype(int).tolist(), 'hand mm', st(fi)[TAKE:NOCK + 2])
+    q = np.einsum('nba,nbc->nac', R[:-1, NB], R[1:, NB]); rl = np.degrees(np.arctan2(q[:, 1, 0] - q[:, 0, 1], q[:, 0, 0] + q[:, 1, 1])); print('bow roll', rl.round().astype(int).tolist(), 'back and forth', round(float(np.abs(rl).sum() - abs(rl[:REL].sum()) - abs(rl[REL:].sum()))))
+    u = R[:, ix['B_R_UpperArm']]; q = np.einsum('nba,nbc->nac', u[:-1], u[1:]); a_ = unit(Bp[ix['B_R_Forearm']] - Bp[ix['B_R_UpperArm']]) @ BR[ix['B_R_UpperArm']]; print('spin R', np.degrees(np.arcsin(np.clip(np.stack([q[:, 2, 1] - q[:, 1, 2], q[:, 0, 2] - q[:, 2, 0], q[:, 1, 0] - q[:, 0, 1]], 1) / 2 @ a_, -1, 1))).round().astype(int).tolist())
+    if 'SCAN' in os.environ:
+        from clear import touch, show; show('Attack', touch(R, p, s)); sys.exit()
+    s[REL] = 0; np.savez(P / 'work/clip_Attack.npz', R=R, p=p, s=s, rel=REL, rp=rp, op=OPEN)          # his arrow is gone from .900 s on, the engine's starts at the socket
+    for k in (1, 2): R2[REL + k, AR] = R[LAST, AR]; p2[REL + k, AR] = p[LAST, AR] + [0, -.95 * k, 0]; s2[REL + k] = 1       # film only: the engine's arrow, 28.4 m/s
+    np.savez(P / 'work/attack.npz', f=FC, m=g['m'], mats=g['mats'], **{'attack|v': skin(R2, p2, None, s2).astype('f4')})
+    print('bow grip', st(p[:, NB])); print('draw hand', st(fi)); print('hips', st(p[:, 0])); print('arrow length, share of the whole', s[TAKE:NOCK].round(2).tolist()); d = R[NOCK:REL, AR] @ [0, 0, 1.]; print('arrow off the victim, deg', np.degrees(np.arccos(np.clip(-d[:, 1], -1, 1))).round(1).tolist())
+    c = [ix['B_R_UpperArm'], ix['B_R_Forearm'], HR]; q = np.einsum('nba,nkb->nka', R[:, ix['B_Spine2']], p[:, c] - p[:, [ix['B_Spine2']]]); g_ = p[:, NB]; dr = lambda f: np.linalg.norm(p[f, c[0]] - g_[f]); print(f'draw {np.linalg.norm(nock[REL] - nock[NOCK]) * 1000:.0f} mm, of it the right shoulder moves away from the grip by {(dr(REL) - dr(NOCK)) * 1000:.0f} mm; bow arm straight to {np.degrees(np.arccos(np.clip((R[REL, ix["B_L_UpperArm"], :, 0] * R[REL, ix["B_L_Forearm"], :, 0]).sum(), -1, 1))):.0f} deg')
+    hj = ix['B_Head']; face = p[REL, hj] + R[REL, hj] @ np.array([0, -.11, .075]); print('face centre against the bow, m to his left:', round(face[0] - g_[REL, 0], 3), ' mouth height minus nock height', round(p[REL, hj, 2] - .0 + .02 - fi[REL, 2], 3), 'face to nock forward', round(face[1] - fi[REL, 1], 3))
+    from clear import touch, show; show('Attack', touch(R, p, s))
+    print('bow arm short by, mm', (err['L'] * 1000).round().astype(int).tolist())
