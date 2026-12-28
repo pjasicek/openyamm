@@ -1,12 +1,15 @@
 """The elf girl's portrait in words for portrait_paint.py and portrait_frames.py (master: work/master.png, seed 8)."""
 SKIN = {8: 0.42}  # poisoned: share of her own skin colour in the painting's tint (the user: less)
 PLACED = (4, 37, 38, 39)  # painted from a laid frame: cut where they were painted
-TILT = (30, 31, 33, 35)  # posed frames whose angle of view changes
+BACK = 60  # not a frame: her head thrown back, which 32, 38, 55 and 56 are painted from
+TILT = (30, 31, 33, BACK)  # posed frames whose angle of view changes
+# another woman with the expression wanted, Qwen's image 2: girlb's photographic frame and an MM7 portrait
+MODEL = {2: 'source/girlb02.png', 49: '../../../assets_dev/engine/icons_x2/9pc60-49.png'}
 EYES = (13, 17)  # blinking and looking up: frame 01 with only the eyes of the painting, so that nothing else moves
 PEEK = 10  # frame 36 is this frame sinking out of the picture
 # frames painted from the master: size, and how far down they are laid (frame pixels); no ear leaves the oval
 HOME = {25: (1, 0), 26: (1, 0), 27: (1, 0), 28: (1, 0), 29: (1, 0), 31: (1, 0), 33: (0.95, 0),
-        30: (1.08, 8), 32: (1.08, 14), 35: (1.08, 14), 55: (1.08, 14), 56: (1.08, 14)}
+        30: (1.08, 8), 32: (1.08, 14), 35: (1, 0), 55: (1.08, 14), 56: (1.08, 14)}
 SHUT = 'Both eyes are completely closed, the lids fully down, no iris visible.'
 LOOK = ('Only her eyeballs move, she glances out of the corner of her eyes to the {0} edge of the picture: both '
         'light blue irises sit in the {0} corners of the eyes, the white shows on the {1} side of them. Her head '
@@ -21,15 +24,19 @@ ABOVE = ('Her head is bowed forward. The camera stands above her, higher than he
          'much of the crown with the middle parting shows above the headband, the forehead is long, the chin small '
          'and low, the nose hides part of the upper lip; her long blonde hair falls down on both sides of the neck. '
          'The head stays in the middle of the picture, small enough that both whole ears are inside it. ')
+AS_MODEL = ('with exactly the facial expression of the woman in image 2; only her expression, not her face, hair, '
+            'headband or skin')
 STILL = {
-    2: 'She laughs heartily with a broad smile, both rows of teeth visible, cheeks raised, eyes slightly narrowed.',
+    2: ('She is cursed and full of disgust and pain, ' + AS_MODEL + ': the nose is wrinkled hard, the upper lip '
+        'pulled up in a grimace of revulsion so that the clenched teeth show, the eyebrows drawn down and together, '
+        'both eyes narrowed, the cheeks pushed up. Not a smile, not happy.'),
     3: ('She is weary and a little bored: smooth forehead without any frown, eyebrows raised a little, heavy half '
         'lowered lids over light blue irises that look at the viewer, lips slightly parted.'),
     5: 'She is startled: eyebrows raised, eyes open, the mouth open in a round O.',
     6: ('She is tipsy after a few cups of wine and in a merry mood: heavy, half lowered, dreamy lids over light blue '
         'irises that look at the viewer, the eyebrows lazily raised, a silly, happy, lopsided smile with closed lips, '
-        'one corner of the mouth higher than the other. The cheeks and the tip of the nose are softly flushed. No teeth '
-        'visible. Natural, charming, not mad, not angry.'),
+        'one corner of the mouth higher than the other. The cheeks and the tip of the nose are softly flushed. No '
+        'teeth visible. Natural, charming, not mad, not angry.'),
     7: 'She is wildly delighted: eyes very wide open, eyebrows high, a very wide open laughing mouth with teeth.',
     8: ('She is poisoned and sick: her skin has a pale olive green tint with natural light and shade, slightly '
         'darker green around the tired half open eyes, no black make-up, light blue irises, lips pale and parted, '
@@ -75,7 +82,10 @@ STILL = {
          'right side of the picture pulled up, eyes open and bright, looking straight at the viewer; the eyebrow on '
          'the right side of the picture is pulled up very high in a strong arch, the eyebrow on the left side is '
          'low.'),
-    49: 'She cheers: eyebrows raised, mouth very wide open with visible teeth.',
+    49: ('She calls for help in despair, ' + AS_MODEL + ': the inner ends of the eyebrows drawn up and together, '
+         'both eyes wide open with fear and pleading, looking at the viewer, the mouth open in a desperate call, '
+         'higher than wide, the corners of the mouth not pulled up. Not a smile, not a laugh, no cheer, no anger. Her '
+         'cheeks are dry, no tears. Her skin is as clean and smooth as in image 1.'),
     50: 'She laughs in delight: eyes wide open, mouth very wide open with visible upper teeth.',
     51: 'She is sceptical: eyes narrowed, eyebrows drawn together, mouth closed.',
     52: ('She doubts what she hears and looks straight at the viewer, both irises in the middle of the eyes: the '
@@ -95,9 +105,9 @@ TURNED = {
     29: QUARTER.format('left'),
 }
 MIRRORED = {18: 19, 26: 27, 28: 29}  # Qwen glances and turns well to the left only
-# eyes and mouth (x, y) in the 708x948 pictures of the paintings 01, 13 and 35, and in the originals of tilted frames
+# eyes and mouth (x, y) in the 708x948 pictures of the paintings 01, 13 and BACK, and where they lie in tilted frames
 MARKS = {1: ((230, 435), (460, 435), (349, 671)), 13: ((240, 443), (479, 443), (345, 665)),
-         35: ((242, 259), (462, 259), (354, 374)),
+         BACK: ((242, 259), (462, 259), (354, 374)), 35: ((264, 450), (466, 516), (286, 700)),
          4: ((204, 540), (390, 465), (366, 708)), 37: ((180, 480), (384, 414), (360, 666)),
          38: ((204, 402), (372, 342), (330, 504))}
 # painted from another finished frame, which is first laid on the original's MARKS: frame, words
@@ -112,23 +122,27 @@ POSED = {
             'closed, no smile.'),
     33: (1, ABOVE + 'She looks down at the ground: the upper lids are lowered far, only the lashes show, '
             'mouth closed.'),
-    35: (1, 'She throws her head far back. The camera stands far below her face, at the height of her chest, and '
-            'points up at her: the underside of the chin and jaw, both nostrils and the long throat are visible, '
-            'the forehead is short. The head stays in the middle of the picture, both ears are fully visible. She '
-            'wears one single headband that lies close on her hair. Her eyes are narrow, her mouth is open with '
-            'visible upper teeth, natural pale cheeks without blush.'),
-    32: (35, 'Her mouth is closed, calm and serious; her light blue eyes look up. No teeth visible.'),
+    35: (1, 'She flinches in sudden alarm and jerks her head aside to dodge a blow: both eyebrows shoot up high in '
+            'fright, both eyes are torn wide open, white shows above the irises, she looks at the viewer, the mouth '
+            'open in a sharp gasp, dark inside. Her eyebrows stay soft and as slim as in image 1. Frightened, not '
+            'questioning.'),
+    BACK: (1, 'She throws her head far back. The camera stands far below her face, at the height of her chest, and '
+               'points up at her: the underside of the chin and jaw, both nostrils and the long throat are visible, '
+               'the forehead is short. The head stays in the middle of the picture, both ears are fully visible. She '
+               'wears one single headband that lies close on her hair. Her eyes are narrow, her mouth is open with '
+               'visible upper teeth, natural pale cheeks without blush.'),
+    32: (BACK, 'Her mouth is closed, calm and serious; her light blue eyes look up. No teeth visible.'),
     37: (1, 'She has been hit and suffers: tired light blue eyes, eyebrows drawn together in pain, lips parted.'),
-    38: (35, 'She has been hit hard: both eyes half open with visible light blue irises, tired, the mouth only a '
-             'little open in pain, a small drop of blood below the corner of the mouth.'),
+    38: (BACK, 'She has been hit hard: both eyes half open with visible light blue irises, tired, the mouth only a '
+               'little open in pain, a small drop of blood below the corner of the mouth.'),
     39: (38, 'She has been beaten half dead, in pain and exhausted, not pleasure: eyebrows drawn together, a '
              'large dark red and violet bruise all around the swollen eye on the right side of the picture, blood '
              'runs from a cut below that eye in thin lines down the cheek to the jaw, a second red bruise with '
              'scratches on the cheek on the left side of the picture, a little blood at the corner of the mouth, '
              'the jaw slack, the lips a little apart, the upper teeth visible. The rest of her skin keeps its '
              'natural colour. ' + SHUT),
-    55: (35, 'She laughs loudly with wide open mouth and visible upper teeth, cheeks raised. ' + SHUT),
-    56: (35, 'She screams: eyes wide open, eyebrows drawn together, mouth very wide open.'),
+    55: (BACK, 'She laughs loudly with wide open mouth and visible upper teeth, cheeks raised. ' + SHUT),
+    56: (BACK, 'She screams: eyes wide open, eyebrows drawn together, mouth very wide open.'),
 }
 POSE = ('A real photograph. Change only the expression of the woman in image 1: {0} Everything else stays exactly '
         'as in image 1: the same woman, the same tilt of the head and the same angle of view, the same position and '

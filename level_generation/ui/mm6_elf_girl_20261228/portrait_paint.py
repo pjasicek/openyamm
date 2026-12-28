@@ -28,7 +28,12 @@ def laid(picture, marks, onto):
     turn = np.vdot(there - there.mean(), here - here.mean()) / np.vdot(there - there.mean(), there - there.mean())
     move = here.mean() - turn * there.mean()
     grey = picture.getpixel((12, 12))
-    return picture.transform(picture.size, Image.AFFINE, (turn.real, -turn.imag, move.real, turn.imag, turn.real,
+    # a smaller head needs more neck: the lower edge is continued as in a mirror
+    size, more = picture.size, picture.crop((0, picture.height - 300, picture.width, picture.height))
+    longer = Image.new('RGB', (size[0], size[1] + 300))
+    longer.paste(picture, (0, 0))
+    longer.paste(ImageOps.flip(more), (0, size[1]))
+    return longer.transform(size, Image.AFFINE, (turn.real, -turn.imag, move.real, turn.imag, turn.real,
                                                           move.imag), Image.BICUBIC, fillcolor=grey)
 
 
@@ -62,7 +67,14 @@ def main():
             continue
         text = W.EDIT.format(W.STILL[i]) if i in W.STILL else W.TURN.format(W.TURNED[i])
         (out / f'p{i:02}.txt').write_text(text, encoding='utf-8')
-        subprocess.run([sys.executable, 'qwen_edit.py', out / f'q{i:02}.png', out / f'p{i:02}.txt', master,
+        images = [master]
+        if i in W.MODEL:
+            images.append(out / f'm{i:02}.png')
+            face = Image.open(W.MODEL[i]).convert('RGBA')
+            grey = Image.new('RGBA', face.size, (128, 128, 128, 255))
+            grey.alpha_composite(face)
+            grey.convert('RGB').resize((708, 948), Image.LANCZOS).save(images[1])
+        subprocess.run([sys.executable, 'qwen_edit.py', out / f'q{i:02}.png', out / f'p{i:02}.txt', *images,
                         '--seed', seed, '--denoise', '1.0'], check=True)
 
 
