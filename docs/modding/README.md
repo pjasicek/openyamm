@@ -336,7 +336,8 @@ Play an old save before publishing. See [save compatibility](../plans/MOD_SAVE_C
   [AUDIO.md](AUDIO.md) (music, clips, placed sounds),
   [MAP_FINISHING.md](MAP_FINISHING.md) (audits, checklists, the player pass),
   [TEXTURES_AND_PROPS.md](TEXTURES_AND_PROPS.md), [MONSTERS.md](MONSTERS.md),
-  [PCS_AND_PAPERDOLLS.md](PCS_AND_PAPERDOLLS.md), [TABLES.md](TABLES.md) (every table and what may change),
+  [PCS_AND_PAPERDOLLS.md](PCS_AND_PAPERDOLLS.md), [PORTRAIT_FRAMES.md](PORTRAIT_FRAMES.md) (which of a portrait's 56
+  pictures the game shows when), [TABLES.md](TABLES.md) (every table and what may change),
   [COMBAT.md](COMBAT.md) (sets, formulas, damage hooks), [OPTIONS_AND_ENDINGS.md](OPTIONS_AND_ENDINGS.md) (settings,
   loot presets, endings), [SECURITY.md](SECURITY.md) (what the game checks in a mod's files),
   [RULESETS_MAW.md](RULESETS_MAW.md) (the mod under the MAW ruleset: derived defaults, its MAW files).

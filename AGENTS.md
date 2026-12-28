@@ -163,6 +163,7 @@ Engine and gameplay
   [HUD rendering](docs/HUD_RENDERING.md)
 - Approved UI designs (HUD, basebar arcs, overlays, menus, journal, rest, Android layout, party creation):
   [UI design baseline](docs/agents/UI_DESIGN_BASELINE.md); read before changing any screen's look
+- Which of a portrait's 56 pictures the game shows at which event: [Portrait frames](docs/modding/PORTRAIT_FRAMES.md)
 - Game modes (ruleset, party or solo, layers; where a new feature belongs): [Game modes](docs/GAME_MODES.md)
 - Saved map states and rebuilt maps: [Saved map states](docs/SAVED_MAP_STATE_IDENTITY.md)
 - Named mods (`mods/<id>/mod.yml`, `mods/enabled.yml`, id ranges, `mods` command): [Named mods](docs/NAMED_MODS.md)
