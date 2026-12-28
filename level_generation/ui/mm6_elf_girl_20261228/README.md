@@ -22,16 +22,22 @@ earrings. Chosen on 2026-12-28 from ten seeds with different faces (seed 8). `gi
   build on another one (4 on 13; 32, 38, 55, 56 on 35; 39 on 38) need that one first.
 - `portrait_frames.py`: paintings → 118 × 158 frames in the originals' oval; the drift of each painting is taken back
   from the hair, headband and ears, so the head stands still between frames.
+- `doll_front_in.py`, `prompts/doll_front.md`, `doll_front.py`: the doll's head looking straight ahead. The portrait
+  master is set on the first doll painting's shoulders, Qwen (seed 3) joins hair and neck, and the painting is laid on
+  girla's body layer. The light on the temple gets the cheek's tone: at doll size it was a grey line.
 - `helms.py`: the doll under every helm. `contact.py`: contact sheets.
 - `install.py`: copies layers and frames, makes the guild picture and inserts the character row.
-- `dolls/girlf/` (in git, added with `git add -f`): the chosen Qwen paintings as they came, `qwen_doll_head.png` (960 ×
-  1320) and `qwen_portrait_master.png` (708 × 948), for a later resolution, and `comparison.png` (MM7's elf `pc31`,
+- `dolls/girlf/` (in git, added with `git add -f`): the chosen Qwen paintings as they came, for a later resolution:
+  `qwen_doll_head_front.png` (960 × 1320, the doll's head), `qwen_doll_head.png` (the first one, turned a little, now
+  only the shoulders under it) and `qwen_portrait_master.png` (708 × 948); and `comparison.png` (MM7's elf `pc31`,
   MMMerge's `girla`, the elf).
 
 ## Steps
 
 ```
 python master_in.py                                             # then prompts/crown.md with qwen_edit.py
+python doll_front_in.py source/doll_front_in.png                # then prompts/doll_front.md with qwen_edit.py, seed 3
+python doll_front.py dolls/girlf/qwen_doll_head_front.png dolls/grlfbod.png
 python portrait_paint.py work/p                                 # about 25 s a frame
 python portrait_frames.py work/master.png work/p frames
 python install.py doll portraits
@@ -53,3 +59,5 @@ level_generation/ui/mm6_doll_heads_20261219/all_poses.sh 90 out.png       # five
   earrings; painted by Qwen the hair stayed hair and the skin got holes.
 - Frames 06, 21, 22, 42 and 46 are painted with `--seed 2`, 54 with `--seed 3`, all others with seed 1.
 - Frames 11 (girla's bruises on frame 4) and 36 (frame 10 sinking out of the picture) are computed.
+- Frames 13 (blink) and 17 (look up) are frame 01 with only the eyes of their painting (`EYES`): Qwen had moved the
+  mouth and chin of the blink down by 1.25 and 1.75 pixels, so the face grew longer with every blink.

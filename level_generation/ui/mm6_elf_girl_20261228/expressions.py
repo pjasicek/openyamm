@@ -2,6 +2,7 @@
 SKIN = {8: 0.42}  # poisoned: share of her own skin colour in the painting's tint (the user: less)
 PLACED = (4, 37, 38, 39)  # painted from a laid frame: cut where they were painted
 TILT = (30, 31, 33, 35)  # posed frames whose angle of view changes
+EYES = (13, 17)  # blinking and looking up: frame 01 with only the eyes of the painting, so that nothing else moves
 PEEK = 10  # frame 36 is this frame sinking out of the picture
 # frames painted from the master: size, and how far down they are laid (frame pixels); no ear leaves the oval
 HOME = {25: (1, 0), 26: (1, 0), 27: (1, 0), 28: (1, 0), 29: (1, 0), 31: (1, 0), 33: (0.95, 0),

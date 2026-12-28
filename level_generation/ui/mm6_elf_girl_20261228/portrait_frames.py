@@ -97,6 +97,24 @@ def painting(path):
     return Image.open(path).convert('RGB').resize(SIZE, Image.LANCZOS)
 
 
+def eyes_only(picture, master):
+    """The master with the eyes of the painting, laid on it by the eyebrows and the bridge of the nose."""
+    window = np.zeros((316, 236), bool)
+    window[112:180, 44:190] = True
+    p, quality = fit(edges(picture), edges(master), window, 1.0, 0.04, [(0, 0), (4, 0), (-4, 0)])
+    own, new = (np.asarray(image).astype(float) for image in (master, picture))
+    new = np.dstack([warp(new[..., c], p) for c in range(3)])
+    rows, columns = np.mgrid[:SIZE[1], :SIZE[0]]
+    share = np.zeros(SIZE[::-1])
+    for x, y in W.MARKS[1][:2]:
+        share = np.maximum(share, np.clip((1 - np.hypot((columns - x) / 98, (rows - y - 6) / 58)) * 4, 0, 1))
+    share = ndimage.gaussian_filter(share, 5)
+    rim = (share > 0.02) & (share < 0.5)  # the skin around the eyes keeps the master's tone
+    new = new * (own[rim].mean(0) / new[rim].mean(0))
+    mixed = own + (new - own) * share[..., None]
+    return quality, Image.fromarray(mixed.round().clip(0, 255).astype(np.uint8))
+
+
 def frame(job):
     i, master_path, folder = job
     master, home, quality = painting(master_path), np.array([1, 1, 0, 0]), 1.0
@@ -134,6 +152,9 @@ def frame(job):
         sleeping[..., :3] = (sleeping[..., :3] * (1 + (change - 1) * inside * BRUISE)).clip(0, 255)
         return i, quality, sleeping
     picture = painting(Path(folder) / f'q{i:02}.png')
+    if i in W.EYES:
+        quality, eyes = eyes_only(picture, master)
+        return i, quality, lay(eyes, home, behind=lay(master, home))
     if i in W.STILL:
         # hair, headband and ears did not move: the drift is read from them, not from the face
         window = np.ones((316, 236), bool)

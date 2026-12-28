@@ -4,6 +4,7 @@ usage: python armour_sheet.py <out.png> <item,item,...|all> <row[:layer dir]>...
 A layer dir (e.g. work/x/final or a folder with the original layers) replaces the installed layers of that doll.
 """
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -36,7 +37,10 @@ def worn(item, row, layers=None, weapon=True, shift=None):
     roots = rp.declared_icon_roots()
     if layers:
         roots.insert(0, (Path(layers).resolve(), 2))
-    doll = dolls[row]
+    # without a shield the game hangs the closed left hand (CharacterDollLayout::restingLeftHand); the preview would
+    # draw the open hand at the hip, which no longer shows on these dolls and lies under every skirt
+    doll = replace(dolls[row], left_hand_open_asset=dolls[row].left_hand_closed_asset)
+    types = {i: replace(t, left_hand_fingers=t.left_hand_closed) for i, t in types.items()}
     base = points[doll.doll_type] if points and doll.doll_type < len(points) else None
     own = shifts.get((row, item.id), (0, 0))
     more = placement(item.id, doll.doll_type) if shift is None else shift
