@@ -7795,7 +7795,8 @@ int luaPlayVoiceLine(lua_State *pLuaState)
     }
 
     EventRuntimeState::PendingVoiceLine line;
-    line.text = sanitizeEventString(luaL_optstring(pLuaState, 1, ""));
+    // Translated text, UTF-8: sanitizeEventString keeps ASCII only and would drop its accented letters (OY-940).
+    line.text = luaL_optstring(pLuaState, 1, "");
     line.soundName = sanitizeEventString(luaL_optstring(pLuaState, 2, ""));
     line.seconds = static_cast<float>(luaL_optnumber(pLuaState, 3, 0.0));
     line.delaySeconds = static_cast<float>(luaL_optnumber(pLuaState, 4, 0.0));

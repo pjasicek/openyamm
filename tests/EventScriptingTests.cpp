@@ -863,6 +863,26 @@ TEST_CASE("evt.SpawnActorEffect and evt.StopActorEffect queue effects carried on
     CHECK(runtimeState.actorEffectRequests.empty());
 }
 
+TEST_CASE("evt.PlayVoiceLine keeps the accented letters of a translated line")
+{
+    const std::string source = eventSupportText() + "\n"
+        "RegisterGlobalEvent(9027, \"Voice\", function()\n"
+        "    evt.PlayVoiceLine(\"\u00bfSegu\u00eds en pie? \u201cMa\u00f1ana\u201d\", \"hh_lantern_gate\", 2.5)\n"
+        "end)\n";
+    std::string error;
+    const std::optional<ScriptedEventProgram> program =
+        ScriptedEventProgram::loadFromLuaText(source, "@voice_line_test.lua", ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    EventRuntime eventRuntime = {};
+    EventRuntimeState runtimeState = {};
+
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9027, runtimeState, nullptr, nullptr));
+    REQUIRE_EQ(runtimeState.pendingVoiceLines.size(), 1u);
+    CHECK_EQ(runtimeState.pendingVoiceLines[0].text, "\u00bfSegu\u00eds en pie? \u201cMa\u00f1ana\u201d");
+    CHECK_EQ(runtimeState.pendingVoiceLines[0].soundName, "hh_lantern_gate");
+    CHECK_EQ(runtimeState.pendingVoiceLines[0].seconds, doctest::Approx(2.5f));
+}
+
 TEST_CASE("evt.MoveActorTo walks a map actor until it arrives; evt.SummonMonstersById names the spawned actors")
 {
     const std::string source = eventSupportText() + "\n"
