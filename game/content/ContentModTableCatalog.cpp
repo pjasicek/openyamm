@@ -1699,7 +1699,7 @@ ContentModTableDescriptor characterDataModTable()
     // attacks, the NPC picture, the race, notes and the world.
     NumberedTable spec{"character_data", "engine/data_tables/character_data.txt", "character", 0,
         ContentModCharacterColumnCount, "characters", 65535,
-        "The portrait's number: fixed, inside the mod's idRanges characters, clear of the game's rows (1-89, 5001-5024, "
+        "The portrait's number: fixed, inside the mod's idRanges characters, clear of the game's rows (1-90, 5001-5024, "
         "9001-9059); a roster row's picture is this number minus one."};
     const auto layer = [](const std::string &name, size_t column, const std::string &description)
     {

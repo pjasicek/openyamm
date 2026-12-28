@@ -301,8 +301,8 @@ TEST_CASE("MM7's elf portraits and its humans added by MMerge belong to Antagari
     }
 }
 
-// The portraits OpenYAMM added to MMMerge's (the lizardfolk, the minotaur women, MM6's Heather Mitchell) belong to no
-// world: the picker lists them under Custom. They must survive the drop of unmounted worlds' portraits.
+// The portraits OpenYAMM added to MMMerge's (the lizardfolk, the minotaur women, MM6's Heather Mitchell and elf)
+// belong to no world: the picker lists them under Custom. They must survive the drop of unmounted worlds' portraits.
 TEST_CASE("OpenYAMM's own portraits belong to no world and MMMerge's to theirs")
 {
     using namespace OpenYAMM::Game;
@@ -314,7 +314,7 @@ TEST_CASE("OpenYAMM's own portraits belong to no world and MMMerge's to theirs")
     GameDataRepository data;
     data.bind(loader);
 
-    for (uint32_t characterId = 79; characterId <= 89; ++characterId)
+    for (uint32_t characterId = 79; characterId <= 90; ++characterId)
     {
         const CharacterDollEntry *pEntry = data.characterDollTable().getCharacter(characterId);
         REQUIRE(pEntry != nullptr);
@@ -324,7 +324,7 @@ TEST_CASE("OpenYAMM's own portraits belong to no world and MMMerge's to theirs")
 
     for (const auto &[characterId, entry] : data.characterDollTable().characters())
     {
-        CHECK_MESSAGE(entry.worldId.empty() == (characterId >= 79 && characterId <= 89), "portrait ", characterId);
+        CHECK_MESSAGE(entry.worldId.empty() == (characterId >= 79 && characterId <= 90), "portrait ", characterId);
     }
 }
 
