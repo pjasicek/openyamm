@@ -3169,6 +3169,8 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
             }
         }
 
+        // Exact edges: the sloped underside of a stair landing, extended past its edge, would be a ceiling over the
+        // landing itself and hold the body there.
         IndoorCeilingSample ceiling = sampleIndoorCeiling(
             *m_pIndoorMapData,
             vertices,
@@ -3177,7 +3179,8 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
             resolvedFootZ,
             floor.hasFloor && floor.sectorId >= 0 ? std::optional<int16_t>(floor.sectorId) : preferredSectorId,
             &nonBlockingMechanismFaceMask,
-            &geometryCache);
+            &geometryCache,
+            0.0f);
 
         if (ceiling.hasCeiling && !flying && resolvedFootZ + body.height > ceiling.height)
         {

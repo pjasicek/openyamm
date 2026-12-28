@@ -297,6 +297,8 @@ std::optional<bx::Vec3> chooseIndoorBountyHuntSpawnPoint(
     uint32_t seed,
     std::span<const bx::Vec3> anchors = {}
 );
+// How far past its edge a floor or ceiling polygon still counts, which closes hairline gaps between polygons.
+constexpr float IndoorPolygonEdgeSlack = 3.0f;
 IndoorCeilingSample sampleIndoorCeiling(
     const IndoorMapData &indoorMapData,
     const std::vector<IndoorVertex> &vertices,
@@ -305,7 +307,8 @@ IndoorCeilingSample sampleIndoorCeiling(
     float z,
     std::optional<int16_t> preferredSectorId = std::nullopt,
     const std::vector<uint8_t> *pFaceExclusionMask = nullptr,
-    IndoorFaceGeometryCache *pGeometryCache = nullptr
+    IndoorFaceGeometryCache *pGeometryCache = nullptr,
+    float edgeSlack = IndoorPolygonEdgeSlack
 );
 std::optional<int16_t> findIndoorSectorForPoint(
     const IndoorMapData &indoorMapData,
