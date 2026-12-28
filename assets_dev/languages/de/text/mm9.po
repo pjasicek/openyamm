@@ -3820,6 +3820,11 @@ msgstr ""
 "Es gibt einen Mythos über einen großen heiligen Krieger namens Broderick, den die Götter beauftragten, den Dämon Nodens für sie zu vernichten. Mit seinem mächtigen Schwert vernichtete er den Dämon und überreichte den Göttern als Trophäe dessen häßlichen Kopf. Die Götter waren so erfreut, daß sie seine Waffe und Rüstung mit ein wenig ihrer Macht erfüllten, um ihn zu schützen. Man hält es für eben jenes Amulett, das er trug. Nur für Kreuzritter und Paladine. (Effekte: +2 Klinge, +2 Waffenmeister (der Waffenmeisterschaft mit vollständigem Satz))"
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:187
+msgid "amulet"
+msgstr "Amulett"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:188
 msgid "Death Hammer"
 msgstr "Todeshammer"
@@ -3880,6 +3885,11 @@ msgstr ""
 "Anhänger des Skraelos, die den höchsten Grad der Gemeinschaft mit ihm erreichten, erhielten Gegenstände als Zeichen ihres Ranges. Seit vielen Jahren hat kein Gelehrter mehr diesen Rang erreicht, doch die Gegenstände existieren noch (höchstwahrscheinlich aus den skraelenischen Gewölben gestohlen). Dies gehörte wohl einem jener großen Gelehrten. Nur für Gelehrte und Liche. (Effekte: +2 Dunkel, +2 Elementar (+10 auf alle Attribute mit vollständigem Satz))"
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:191
+msgid "ring"
+msgstr "Ring"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:192
 msgid "Death Boots"
 msgstr "Todesstiefel"
@@ -3904,6 +3914,11 @@ msgid ""
 "Hundreds of years ago, the Priests of Ratatosk had their own smiths. These smiths forged weapons and armor to protect the priests when they accompanied the Crusaders on their Holy Wars. There would probably have been a lot fewer priests around if this had not been done. Usable by Healer and Priest only.(Effects: +2 Light; +2 Might (of Body with complete set))"
 msgstr ""
 "Vor Hunderten von Jahren hatten die Priester des Ratatosk ihre eigenen Schmiede. Diese Schmiede fertigten Waffen und Rüstungen, um die Priester zu schützen, wenn sie die Kreuzritter auf ihren Heiligen Kriegen begleiteten. Ohne sie gäbe es heute wohl deutlich weniger Priester. Nur für Heiler und Priester. (Effekte: +2 Licht; +2 Stärke (des Körpers mit vollständigem Satz))"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:193
+msgid "Weapon"
+msgstr "Waffe"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:194
@@ -4756,6 +4771,11 @@ msgstr ""
 msgid "This is your real Writ of Fate."
 msgstr "Dies ist Eure echte Schicksalsurkunde."
 
+# imported from GR (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:261
+msgid "Dragon"
+msgstr "Drache"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:2 assets_dev/worlds/mm9/data_tables/items.txt:261
 msgid "Prize"
@@ -5473,6 +5493,11 @@ msgid ""
 msgstr ""
 "Dies ist die Grundlage für das Elixier der Defedation. Sie muß noch auf dem Brenner erhitzt werden, bevor das Elixier fertig ist."
 
+# imported from GR (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:354
+msgid "Boat Schedule"
+msgstr "Schiffahrtsplan"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:354 assets_dev/worlds/mm9/data_tables/readable_items.txt:323
 msgid "Fjordor's Boat Schedule"
@@ -5676,12 +5701,22 @@ msgid ""
 msgstr ""
 "Diese Schriftrolle enthält Anleitungen zur Navigation in der Oberfläche. Doppelklickt darauf, um sie zu benutzen."
 
+# imported from GR (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:373 assets_dev/worlds/mm9/data_tables/readable_items.txt:379
+msgid "Spells"
+msgstr "Zauber"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:373
 msgid ""
 "This scroll contains instructions on spells.  Double Click on it to use it."
 msgstr ""
 "Diese Schriftrolle enthält Anleitungen zu Zaubern. Doppelklickt darauf, um sie zu benutzen."
+
+# imported from GR (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:374 assets_dev/worlds/mm9/data_tables/readable_items.txt:391
+msgid "Skills"
+msgstr "Fertigkeiten"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:374
@@ -5749,6 +5784,11 @@ msgid ""
 "Old Ursanian for \"Large Cutter\".  Because of it's even balance and sharp blade, this type of weapon has been popular for centuries"
 msgstr ""
 "Altursanisch für \"Großschneider\". Wegen ihrer ausgewogenen Balance und scharfen Klinge ist diese Art Waffe seit Jahrhunderten beliebt"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:380 assets_dev/worlds/mm9/data_tables/readable_items.txt:448
+msgid "Combat"
+msgstr "Kampf"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:380
@@ -5886,6 +5926,11 @@ msgid ""
 "This club has the addition of spikes to one end to increase the damage."
 msgstr ""
 "An einem Ende dieser Keule wurden Stacheln angebracht, um den Schaden zu erhöhen."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:413
+msgid "Fleet Foot"
+msgstr "Flinkfuß"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:42
@@ -6218,6 +6263,14 @@ msgstr ""
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
 msgid "Butted Chain"
 msgstr "Gestoßenes Kettenhemd"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:160 assets_dev/worlds/mm9/data_tables/items.txt:184 assets_dev/worlds/mm9/data_tables/items.txt:69
+#: assets_dev/worlds/mm9/data_tables/items.txt:70 assets_dev/worlds/mm9/data_tables/items.txt:71 assets_dev/worlds/mm9/data_tables/items.txt:72
+#: assets_dev/worlds/mm9/data_tables/items.txt:73 assets_dev/worlds/mm9/data_tables/items.txt:74 assets_dev/worlds/mm9/data_tables/items.txt:75
+#: assets_dev/worlds/mm9/data_tables/items.txt:76 assets_dev/worlds/mm9/data_tables/items.txt:77 assets_dev/worlds/mm9/data_tables/items.txt:78
+msgid "Chain Armor"
+msgstr "Kettenrüstung"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:69

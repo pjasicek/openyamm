@@ -3739,6 +3739,11 @@ msgid ""
 msgstr ""
 "传说有一位名叫布罗德里克的伟大圣战士，受众神之命为他们消灭恶魔诺登斯。他用手中的巨剑杀死了恶魔，并将恶魔丑陋的头颅作为战利品献给众神。众神大悦，将自己的一小部分力量注入他的武器与铠甲，以保护他。据信这正是他佩戴过的护身符。仅限十字军和圣武士使用。（效果：剑术 +2。武器大师 +2（集齐全套时获得武器大师））"
 
+# imported from zh-cn-todo.po
+#: assets_dev/worlds/mm9/data_tables/items.txt:187
+msgid "amulet"
+msgstr "护身符"
+
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:188
 msgid "Death Hammer"
@@ -3798,6 +3803,11 @@ msgid ""
 msgstr ""
 "斯克雷洛斯的追随者在与他的交感达到最高境界时，会被授予象征其地位的物品。多年来再无学者达到这一境界，但这些物品依然存在（很可能是从斯克雷洛斯的宝库中被盗走的）。这件物品很可能属于某位伟大的学者。仅限学者和巫妖使用。（效果：暗黑魔法 +2，元素 +2（集齐全套时所有属性 +10））"
 
+# imported from zh-cn-todo.po
+#: assets_dev/worlds/mm9/data_tables/items.txt:191
+msgid "ring"
+msgstr "戒指"
+
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:192
 msgid "Death Boots"
@@ -3822,6 +3832,11 @@ msgid ""
 "Hundreds of years ago, the Priests of Ratatosk had their own smiths. These smiths forged weapons and armor to protect the priests when they accompanied the Crusaders on their Holy Wars. There would probably have been a lot fewer priests around if this had not been done. Usable by Healer and Priest only.(Effects: +2 Light; +2 Might (of Body with complete set))"
 msgstr ""
 "数百年前，拉塔托斯克的神甫们拥有自己的铁匠。这些铁匠锻造武器与铠甲，以在神甫们随十字军参加圣战时保护他们。若不是这样做，如今的神甫恐怕会少得多。仅限医师和神甫使用。（效果：光明魔法 +2；力量 +2（集齐全套时获得肢体魔法））"
+
+# imported from packs (base v1.21)
+#: assets_dev/worlds/mm9/data_tables/items.txt:193
+msgid "Weapon"
+msgstr "武器"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:194
@@ -4615,6 +4630,11 @@ msgstr "以紫杉木与铁木制成，背衬钢片，这把弓是有史以来最
 msgid "This is your real Writ of Fate."
 msgstr "这是你真正的命运敕令。"
 
+# imported from packs (base v1.21)
+#: assets_dev/worlds/mm9/data_tables/items.txt:261
+msgid "Dragon"
+msgstr "龙"
+
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:2 assets_dev/worlds/mm9/data_tables/items.txt:261
 msgid "Prize"
@@ -5309,6 +5329,11 @@ msgid ""
 "This is the base for the Elixir of Defediation.  It needs to be heated on the burner before it is finished."
 msgstr "这是净体灵药的基底液。需要放在炉上加热才算制成。"
 
+# imported from packs (base v1.21)
+#: assets_dev/worlds/mm9/data_tables/items.txt:354
+msgid "Boat Schedule"
+msgstr "船期"
+
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:354 assets_dev/worlds/mm9/data_tables/readable_items.txt:323
 msgid "Fjordor's Boat Schedule"
@@ -5505,11 +5530,21 @@ msgid ""
 "This scroll contains instructions on interface navigation.  Double Click on it to use it."
 msgstr "这张卷轴介绍了界面导航。双击即可使用。"
 
+# imported from packs (base v1.21)
+#: assets_dev/worlds/mm9/data_tables/items.txt:373 assets_dev/worlds/mm9/data_tables/readable_items.txt:379
+msgid "Spells"
+msgstr "法术"
+
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:373
 msgid ""
 "This scroll contains instructions on spells.  Double Click on it to use it."
 msgstr "这张卷轴介绍了法术。双击即可使用。"
+
+# imported from packs (base v1.21)
+#: assets_dev/worlds/mm9/data_tables/items.txt:374 assets_dev/worlds/mm9/data_tables/readable_items.txt:391
+msgid "Skills"
+msgstr "技能"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:374
@@ -5571,6 +5606,11 @@ msgstr "拉加·库塔"
 msgid ""
 "Old Ursanian for \"Large Cutter\".  Because of it's even balance and sharp blade, this type of weapon has been popular for centuries"
 msgstr "古乌尔萨尼亚语意为“大刃”。由于平衡良好、刃口锋利，这类武器已流行数百年。"
+
+# imported from terms.engine.po
+#: assets_dev/worlds/mm9/data_tables/items.txt:380 assets_dev/worlds/mm9/data_tables/readable_items.txt:448
+msgid "Combat"
+msgstr "战斗"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:380
@@ -5701,6 +5741,11 @@ msgstr "这根钉锤不过是一根金属棍。"
 msgid ""
 "This club has the addition of spikes to one end to increase the damage."
 msgstr "这根棒子一端加装了尖刺，以增加伤害。"
+
+# reviewed by the zh-cn translators (2.0 review)
+#: assets_dev/worlds/mm9/data_tables/items.txt:413
+msgid "Fleet Foot"
+msgstr "疾行术"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:42
@@ -6010,6 +6055,14 @@ msgstr "这种皮甲由切迪安的商人进口而来。没人知道它为何叫
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
 msgid "Butted Chain"
 msgstr "对接锁甲"
+
+# imported from packs (base v1.21)
+#: assets_dev/worlds/mm9/data_tables/items.txt:160 assets_dev/worlds/mm9/data_tables/items.txt:184 assets_dev/worlds/mm9/data_tables/items.txt:69
+#: assets_dev/worlds/mm9/data_tables/items.txt:70 assets_dev/worlds/mm9/data_tables/items.txt:71 assets_dev/worlds/mm9/data_tables/items.txt:72
+#: assets_dev/worlds/mm9/data_tables/items.txt:73 assets_dev/worlds/mm9/data_tables/items.txt:74 assets_dev/worlds/mm9/data_tables/items.txt:75
+#: assets_dev/worlds/mm9/data_tables/items.txt:76 assets_dev/worlds/mm9/data_tables/items.txt:77 assets_dev/worlds/mm9/data_tables/items.txt:78
+msgid "Chain Armor"
+msgstr "锁甲"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:69

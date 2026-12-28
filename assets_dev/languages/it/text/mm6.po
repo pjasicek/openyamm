@@ -42,6 +42,11 @@ msgstr "Urrà!"
 msgid "Excellent specimen!"
 msgstr "Un esemplare eccellente!"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:674
+msgid "+1 Mind, Body and Spirit resistance permanent"
+msgstr "+1 Resistenza permanente a Mente, Corpo e Spirito"
+
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:15 assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:444 assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
 msgid ""
@@ -91,7 +96,7 @@ msgstr "Resistenza al Veleno"
 msgid "Mind, Body and Spirit resistance"
 msgstr "Resistenza alla Mente, al Corpo e allo Spirito"
 
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:471
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:493
 #, python-brace-format
 msgid "+{amount} {stat} permanent"
 msgstr "+{amount} {stat} permanente"
@@ -274,6 +279,7 @@ msgid "The bones feel weird (+5 Might permanent)"
 msgstr "Strane ossa… (+5 Forza permanente)"
 
 #: assets_dev/worlds/mm6/events/maps/6d05.lua:276 assets_dev/worlds/mm6/events/maps/6d05.lua:426 assets_dev/worlds/mm6/events/maps/6d05.lua:436
+#: assets_dev/worlds/mm6/events/maps/6d05_magic_resistance.lua:10
 msgid "No effect"
 msgstr "Nessun effetto"
 
@@ -353,6 +359,11 @@ msgstr "Vena d'oro"
 #: assets_dev/worlds/mm6/events/maps/6d05.lua:393 assets_dev/worlds/mm6/events/maps/6d05.lua:89 assets_dev/worlds/mm6/events/maps/6d05.lua:96
 msgid "Cave-in!"
 msgstr "Crollo!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/maps/6d05_magic_resistance.lua:7
+msgid "The bones feel weird (+5 Mind, Body and Spirit resistance permanent)"
+msgstr "Strane ossa… (+5 resistenza permanente a Mente, Corpo e Spirito)"
 
 #: assets_dev/worlds/mm6/events/maps/6d06.lua:202 assets_dev/worlds/mm6/events/maps/6d06.lua:205 assets_dev/worlds/mm6/events/maps/6d09.lua:105
 #: assets_dev/worlds/mm6/events/maps/6d09.lua:108 assets_dev/worlds/mm6/events/maps/6d09.lua:176 assets_dev/worlds/mm6/events/maps/6d09.lua:179
@@ -472,6 +483,11 @@ msgstr ""
 #: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:85
 msgid "Answer?  "
 msgstr "La risposta?  "
+
+# Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:422
+msgid "dark"
+msgstr "oscurità"
 
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:435
 msgid ""
@@ -1051,7 +1067,7 @@ msgid "+10 Fire resistance permanent."
 msgstr "+10 di resistenza al Fuoco permanente."
 
 #: assets_dev/worlds/mm6/events/maps/6t6.lua:262 assets_dev/worlds/mm6/events/maps/6t6.lua:277 assets_dev/worlds/mm6/events/maps/6t6.lua:292
-#: assets_dev/worlds/mm6/events/maps/6t6.lua:307
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:307 assets_dev/worlds/mm6/events/maps/6t6_magic_resistance.lua:13
 msgid "You're not worthy!"
 msgstr "Non sei degno!"
 
@@ -1071,7 +1087,7 @@ msgstr "Santuario dell'Acqua"
 msgid "+10 Cold resistance permanent."
 msgstr "+10 di resistenza al Freddo permanente."
 
-#: assets_dev/worlds/mm6/events/maps/6t6.lua:295 assets_dev/worlds/mm6/events/maps/6t6.lua:308
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:295 assets_dev/worlds/mm6/events/maps/6t6.lua:308 assets_dev/worlds/mm6/events/maps/6t6_magic_resistance.lua:14
 msgid "Shrine of Earth"
 msgstr "Santuario della Terra"
 
@@ -1389,24 +1405,25 @@ msgstr "+50 temporanei alle sette caratteristiche"
 #: assets_dev/worlds/mm6/events/maps/outa2_mmmerge.lua:16 assets_dev/worlds/mm6/events/maps/outa2_mmmerge.lua:4 assets_dev/worlds/mm6/events/maps/outa3.lua:40
 #: assets_dev/worlds/mm6/events/maps/outa3.lua:44 assets_dev/worlds/mm6/events/maps/outb1.lua:263 assets_dev/worlds/mm6/events/maps/outb1.lua:273
 #: assets_dev/worlds/mm6/events/maps/outb1.lua:275 assets_dev/worlds/mm6/events/maps/outb1.lua:283 assets_dev/worlds/mm6/events/maps/outb1.lua:285
-#: assets_dev/worlds/mm6/events/maps/outb1.lua:298 assets_dev/worlds/mm6/events/maps/outb2.lua:770 assets_dev/worlds/mm6/events/maps/outb2.lua:781
-#: assets_dev/worlds/mm6/events/maps/outb2.lua:783 assets_dev/worlds/mm6/events/maps/outb2.lua:792 assets_dev/worlds/mm6/events/maps/outb2.lua:794
-#: assets_dev/worlds/mm6/events/maps/outb2.lua:804 assets_dev/worlds/mm6/events/maps/outb3.lua:134 assets_dev/worlds/mm6/events/maps/outb3.lua:147
-#: assets_dev/worlds/mm6/events/maps/outb3.lua:149 assets_dev/worlds/mm6/events/maps/outb3.lua:165 assets_dev/worlds/mm6/events/maps/outb3.lua:167
-#: assets_dev/worlds/mm6/events/maps/outb3.lua:177 assets_dev/worlds/mm6/events/maps/outc1.lua:398 assets_dev/worlds/mm6/events/maps/outc1.lua:407
-#: assets_dev/worlds/mm6/events/maps/outc1.lua:409 assets_dev/worlds/mm6/events/maps/outc1.lua:417 assets_dev/worlds/mm6/events/maps/outc1.lua:419
-#: assets_dev/worlds/mm6/events/maps/outc1.lua:427 assets_dev/worlds/mm6/events/maps/outc1.lua:429 assets_dev/worlds/mm6/events/maps/outc1.lua:437
-#: assets_dev/worlds/mm6/events/maps/outc1.lua:439 assets_dev/worlds/mm6/events/maps/outc1.lua:449 assets_dev/worlds/mm6/events/maps/outc1.lua:451
-#: assets_dev/worlds/mm6/events/maps/outc1.lua:461 assets_dev/worlds/mm6/events/maps/outc2.lua:728 assets_dev/worlds/mm6/events/maps/outc2.lua:738
-#: assets_dev/worlds/mm6/events/maps/outc3.lua:685 assets_dev/worlds/mm6/events/maps/outc3.lua:698 assets_dev/worlds/mm6/events/maps/outd1.lua:454
-#: assets_dev/worlds/mm6/events/maps/outd1.lua:464 assets_dev/worlds/mm6/events/maps/outd1.lua:466 assets_dev/worlds/mm6/events/maps/outd1.lua:469
-#: assets_dev/worlds/mm6/events/maps/outd1.lua:471 assets_dev/worlds/mm6/events/maps/outd1.lua:484 assets_dev/worlds/mm6/events/maps/outd1.lua:486
-#: assets_dev/worlds/mm6/events/maps/outd1.lua:499 assets_dev/worlds/mm6/events/maps/outd2.lua:672 assets_dev/worlds/mm6/events/maps/outd2.lua:685
-#: assets_dev/worlds/mm6/events/maps/outd2.lua:687 assets_dev/worlds/mm6/events/maps/outd2.lua:700 assets_dev/worlds/mm6/events/maps/outd3.lua:378
-#: assets_dev/worlds/mm6/events/maps/outd3.lua:386 assets_dev/worlds/mm6/events/maps/outd3.lua:388 assets_dev/worlds/mm6/events/maps/outd3.lua:393
-#: assets_dev/worlds/mm6/events/maps/outd3.lua:395 assets_dev/worlds/mm6/events/maps/outd3.lua:405 assets_dev/worlds/mm6/events/maps/oute3.lua:533
-#: assets_dev/worlds/mm6/events/maps/oute3.lua:543 assets_dev/worlds/mm6/events/maps/oute3.lua:545 assets_dev/worlds/mm6/events/maps/oute3.lua:555
-#: assets_dev/worlds/mm6/events/maps/oute3.lua:557 assets_dev/worlds/mm6/events/maps/oute3.lua:566
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:298 assets_dev/worlds/mm6/events/maps/outb1_magic_resistance.lua:16 assets_dev/worlds/mm6/events/maps/outb2.lua:770
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:781 assets_dev/worlds/mm6/events/maps/outb2.lua:783 assets_dev/worlds/mm6/events/maps/outb2.lua:792
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:794 assets_dev/worlds/mm6/events/maps/outb2.lua:804 assets_dev/worlds/mm6/events/maps/outb2_magic_resistance.lua:28
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:134 assets_dev/worlds/mm6/events/maps/outb3.lua:147 assets_dev/worlds/mm6/events/maps/outb3.lua:149
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:165 assets_dev/worlds/mm6/events/maps/outb3.lua:167 assets_dev/worlds/mm6/events/maps/outb3.lua:177
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:398 assets_dev/worlds/mm6/events/maps/outc1.lua:407 assets_dev/worlds/mm6/events/maps/outc1.lua:409
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:417 assets_dev/worlds/mm6/events/maps/outc1.lua:419 assets_dev/worlds/mm6/events/maps/outc1.lua:427
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:429 assets_dev/worlds/mm6/events/maps/outc1.lua:437 assets_dev/worlds/mm6/events/maps/outc1.lua:439
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:449 assets_dev/worlds/mm6/events/maps/outc1.lua:451 assets_dev/worlds/mm6/events/maps/outc1.lua:461
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:728 assets_dev/worlds/mm6/events/maps/outc2.lua:738 assets_dev/worlds/mm6/events/maps/outc3.lua:685
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:698 assets_dev/worlds/mm6/events/maps/outd1.lua:454 assets_dev/worlds/mm6/events/maps/outd1.lua:464
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:466 assets_dev/worlds/mm6/events/maps/outd1.lua:469 assets_dev/worlds/mm6/events/maps/outd1.lua:471
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:484 assets_dev/worlds/mm6/events/maps/outd1.lua:486 assets_dev/worlds/mm6/events/maps/outd1.lua:499
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:672 assets_dev/worlds/mm6/events/maps/outd2.lua:685 assets_dev/worlds/mm6/events/maps/outd2.lua:687
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:700 assets_dev/worlds/mm6/events/maps/outd3.lua:378 assets_dev/worlds/mm6/events/maps/outd3.lua:386
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:388 assets_dev/worlds/mm6/events/maps/outd3.lua:393 assets_dev/worlds/mm6/events/maps/outd3.lua:395
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:405 assets_dev/worlds/mm6/events/maps/oute3.lua:533 assets_dev/worlds/mm6/events/maps/oute3.lua:543
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:545 assets_dev/worlds/mm6/events/maps/oute3.lua:555 assets_dev/worlds/mm6/events/maps/oute3.lua:557
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:566
 msgid "Drink from Fountain"
 msgstr "Bevi dalla fontana."
 
@@ -1562,6 +1579,16 @@ msgstr "+3 Resistenza alla Magia permanente"
 #: assets_dev/worlds/mm6/events/maps/outb2_1.lua:3
 msgid "Blackshire guard hostility fixup"
 msgstr "Blackshire guard hostility fixup"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/maps/outb2_magic_resistance.lua:11 assets_dev/worlds/mm6/events/maps/outb2_magic_resistance.lua:3
+msgid "+5 Mind, Body and Spirit resistance permanent"
+msgstr "+5 Resistenza permanente a Mente, Corpo e Spirito"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/maps/outb2_magic_resistance.lua:22 assets_dev/worlds/mm6/events/maps/outb2_magic_resistance.lua:4
+msgid "+30 Mind, Body and Spirit resistance temporary"
+msgstr "+30 Resistenza temporanea a Mente, Corpo e Spirito"
 
 #: assets_dev/worlds/mm6/events/maps/outb3.lua:142
 msgid "+10 Elemental resistance permanent."
@@ -1860,9 +1887,9 @@ msgid "Castle Ironfist guard hostility fixup"
 msgstr "Castle Ironfist guard hostility fixup"
 
 #: assets_dev/worlds/mm6/events/maps/oute1.lua:120 assets_dev/worlds/mm6/events/maps/oute1.lua:131 assets_dev/worlds/mm6/events/maps/oute1.lua:133
-#: assets_dev/worlds/mm6/events/maps/oute1.lua:141 assets_dev/worlds/mm6/events/maps/oute2.lua:356 assets_dev/worlds/mm6/events/maps/oute2.lua:365
-#: assets_dev/worlds/mm6/events/maps/oute2.lua:367 assets_dev/worlds/mm6/events/maps/oute2.lua:376 assets_dev/worlds/mm6/events/maps/oute2.lua:378
-#: assets_dev/worlds/mm6/events/maps/oute2.lua:389
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:141 assets_dev/worlds/mm6/events/maps/oute1_magic_resistance.lua:13 assets_dev/worlds/mm6/events/maps/oute2.lua:356
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:365 assets_dev/worlds/mm6/events/maps/oute2.lua:367 assets_dev/worlds/mm6/events/maps/oute2.lua:376
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:378 assets_dev/worlds/mm6/events/maps/oute2.lua:389
 msgid "Drink from Fountain."
 msgstr "Bevi dalla fontana."
 
@@ -1870,7 +1897,7 @@ msgstr "Bevi dalla fontana."
 msgid "+20 Elemental resistance temporary."
 msgstr "+20 di resistenza elementale temporanea."
 
-#: assets_dev/worlds/mm6/events/maps/oute1.lua:130 assets_dev/worlds/mm6/events/maps/oute1.lua:140
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:130 assets_dev/worlds/mm6/events/maps/oute1.lua:140 assets_dev/worlds/mm6/events/maps/oute1_magic_resistance.lua:12
 msgid "Refreshing"
 msgstr "Fresca!"
 
@@ -1891,6 +1918,11 @@ msgstr "+20 di resistenza elementale temporanea"
 #: assets_dev/worlds/mm6/events/maps/oute1.lua:37
 msgid "+20 Magic resistance temporary"
 msgstr "+20 di resistenza alla Magia temporanea"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/maps/oute1_magic_resistance.lua:3 assets_dev/worlds/mm6/events/maps/oute1_magic_resistance.lua:7
+msgid "+20 Mind, Body and Spirit resistance temporary"
+msgstr "+20 Resistenza temporanea a Mente, Corpo e Spirito"
 
 #: assets_dev/worlds/mm6/events/maps/oute2.lua:178
 msgid "Welcome to Misty Islands"

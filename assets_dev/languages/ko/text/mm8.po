@@ -170,7 +170,7 @@ msgstr "사이클롭스 식량창고에서 나갑니다."
 msgid "Leave the Chain of Fire"
 msgstr "불의 사슬에서 나갑니다."
 
-#: assets_dev/worlds/mm8/events/maps/d16.lua:168 assets_dev/worlds/mm8/events/maps/out05.lua:415 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:21
+#: assets_dev/worlds/mm8/events/maps/d16.lua:168 assets_dev/worlds/mm8/events/maps/out05.lua:415 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:23
 msgid "You have killed all of the Dragon Hunters"
 msgstr "드래곤 사냥꾼을 모두 처치했습니다."
 
@@ -178,7 +178,7 @@ msgstr "드래곤 사냥꾼을 모두 처치했습니다."
 msgid "Leave the Dragon Hunter's Camp"
 msgstr "드래곤 사냥꾼 야영지에서 나갑니다."
 
-#: assets_dev/worlds/mm8/events/maps/d17.lua:139 assets_dev/worlds/mm8/events/maps/out05.lua:381 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:12
+#: assets_dev/worlds/mm8/events/maps/d17.lua:139 assets_dev/worlds/mm8/events/maps/out05.lua:381 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:14
 msgid "You have killed all of the Dragons"
 msgstr "드래곤을 모두 처치했습니다."
 

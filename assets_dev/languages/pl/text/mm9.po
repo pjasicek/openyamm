@@ -3816,6 +3816,11 @@ msgstr ""
 "Istnieje mit o wielkim Świętym Wojowniku imieniem Broderick, któremu bogowie zlecili zniszczenie demona Nodensa. Swym potężnym mieczem zniszczył demona i ofiarował bogom trofeum w postaci jego szpetnej głowy. Bogowie byli tak zadowoleni, że tchnęli w jego broń i zbroję odrobinę swej mocy, by go chroniła. Uważa się, że to właśnie ten amulet, który nosił. Tylko dla Krzyżowca i Paladyna. (Efekty: +2 do Broni siecznej. +2 do Walki bronią (mistrzostwa w walce bronią z kompletem))"
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:187
+msgid "amulet"
+msgstr "amulet"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:188
 msgid "Death Hammer"
 msgstr "Młot Śmierci"
@@ -3876,6 +3881,11 @@ msgstr ""
 "Wyznawcy Skraelosa, którzy osiągnęli najwyższy stan obcowania z nim, otrzymywali przedmioty świadczące o ich pozycji. Od wielu lat żaden uczony nie osiągnął tego stanu, ale przedmioty wciąż istnieją (najpewniej skradzione ze skraeleńskich skarbców). Ten należał zapewne do jednego z owych wielkich Uczonych. Tylko dla Uczonego i Lisza. (Efekty: +2 do Magii ciemności, +2 do Magii żywiołów (+10 do wszystkich cech z kompletem))"
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:191
+msgid "ring"
+msgstr "pierścień"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:192
 msgid "Death Boots"
 msgstr "Buty Śmierci"
@@ -3900,6 +3910,11 @@ msgid ""
 "Hundreds of years ago, the Priests of Ratatosk had their own smiths. These smiths forged weapons and armor to protect the priests when they accompanied the Crusaders on their Holy Wars. There would probably have been a lot fewer priests around if this had not been done. Usable by Healer and Priest only.(Effects: +2 Light; +2 Might (of Body with complete set))"
 msgstr ""
 "Setki lat temu kapłani Ratatoska mieli własnych kowali. Kowale ci wykuwali broń i zbroje, by chronić kapłanów, gdy ci towarzyszyli Krzyżowcom w ich świętych wojnach. Gdyby nie to, kapłanów byłoby zapewne znacznie mniej. Tylko dla Uzdrowiciela i Kapłana. (Efekty: +2 do Magii światła; +2 do Mocy (ciała z kompletem))"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:193
+msgid "Weapon"
+msgstr "Broń"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:194
@@ -4743,6 +4758,11 @@ msgstr ""
 msgid "This is your real Writ of Fate."
 msgstr "To wasze prawdziwe Pismo Losu."
 
+# imported from PL (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:261
+msgid "Dragon"
+msgstr "Smok"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:2 assets_dev/worlds/mm9/data_tables/items.txt:261
 msgid "Prize"
@@ -5452,6 +5472,11 @@ msgid ""
 msgstr ""
 "To baza Eliksiru Defedacji. Zanim będzie gotowy, trzeba ją podgrzać na palniku."
 
+# imported from PL (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:354
+msgid "Boat Schedule"
+msgstr "Rozkład rejsów"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:354 assets_dev/worlds/mm9/data_tables/readable_items.txt:323
 msgid "Fjordor's Boat Schedule"
@@ -5653,12 +5678,22 @@ msgid ""
 msgstr ""
 "Ten zwój zawiera wskazówki dotyczące poruszania się po interfejsie. Kliknij go dwukrotnie, aby go użyć."
 
+# imported from PL (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:373 assets_dev/worlds/mm9/data_tables/readable_items.txt:379
+msgid "Spells"
+msgstr "Zaklęcia"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:373
 msgid ""
 "This scroll contains instructions on spells.  Double Click on it to use it."
 msgstr ""
 "Ten zwój zawiera wskazówki dotyczące zaklęć. Kliknij go dwukrotnie, aby go użyć."
+
+# imported from PL (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:374 assets_dev/worlds/mm9/data_tables/readable_items.txt:391
+msgid "Skills"
+msgstr "Biegłości"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:374
@@ -5726,6 +5761,11 @@ msgid ""
 "Old Ursanian for \"Large Cutter\".  Because of it's even balance and sharp blade, this type of weapon has been popular for centuries"
 msgstr ""
 "W języku staroursańskim \"Duży tnący\". Dzięki równemu wyważeniu i ostremu ostrzu broń tego rodzaju cieszy się popularnością od wieków"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:380 assets_dev/worlds/mm9/data_tables/readable_items.txt:448
+msgid "Combat"
+msgstr "Walka"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:380
@@ -5860,6 +5900,11 @@ msgid ""
 "This club has the addition of spikes to one end to increase the damage."
 msgstr ""
 "Na jednym końcu tej pałki osadzono kolce, by zwiększyć zadawane obrażenia."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:413
+msgid "Fleet Foot"
+msgstr "Chyże stopy"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:42
@@ -6190,6 +6235,14 @@ msgstr ""
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
 msgid "Butted Chain"
 msgstr "Kolczuga stykowa"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:160 assets_dev/worlds/mm9/data_tables/items.txt:184 assets_dev/worlds/mm9/data_tables/items.txt:69
+#: assets_dev/worlds/mm9/data_tables/items.txt:70 assets_dev/worlds/mm9/data_tables/items.txt:71 assets_dev/worlds/mm9/data_tables/items.txt:72
+#: assets_dev/worlds/mm9/data_tables/items.txt:73 assets_dev/worlds/mm9/data_tables/items.txt:74 assets_dev/worlds/mm9/data_tables/items.txt:75
+#: assets_dev/worlds/mm9/data_tables/items.txt:76 assets_dev/worlds/mm9/data_tables/items.txt:77 assets_dev/worlds/mm9/data_tables/items.txt:78
+msgid "Chain Armor"
+msgstr "Kolczuga"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:69

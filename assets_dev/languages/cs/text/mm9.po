@@ -3813,6 +3813,11 @@ msgid ""
 msgstr ""
 "Existuje mýtus o mocném svatém válečníkovi jménem Broderick, jehož samotní bohové požádali, aby zničil démona zvaného Nodens. Svým mohutným mečem jej skutečně porazil a odpornou hlavu nestvůry pak jako trofej ukázal bohům. Ti byli natolik potěšeni, že bojovníkovu zbraň i zbroj obdařili částí své moci, aby ho ochraňovala. Tohle by měl být přesně ten amulet, jenž se mu tenkrát houpal na krku. Smí jej používat pouze křižák a paladin. (Účinky: +2 čepel, +2 k ovládání zbraní, při kompletní sadě má vlastnost \"mistrovství zbraní\".)"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:187
+msgid "amulet"
+msgstr "amulet"
+
 # imported from the Czech MM9 (CD Projekt, 2002)
 #: assets_dev/worlds/mm9/data_tables/items.txt:188
 msgid "Death Hammer"
@@ -3873,6 +3878,11 @@ msgid ""
 msgstr ""
 "Když Skraelovi následovníci dosáhli nejvyššího spojení se svým bohem, byli odměněni předměty hodnými jejich stavu. Nikdo z učenců již po celá léta této úrovně nedosáhl, avšak jejich artefakty stále existují (pravděpodobně byly ukradeny ze skraelitských pokladnic). Tato věc, která jistě náležela některému z těchto mocných mudrců, je toho živým důkazem. Smí používat pouze učenec nebo lich. (Účinky: +2 k magii temnoty, +2 k živlům, při kompletní sadě ještě +10 ke všem vlastnostem.)"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:191
+msgid "ring"
+msgstr "prsten"
+
 # imported from the Czech MM9 (CD Projekt, 2002)
 #: assets_dev/worlds/mm9/data_tables/items.txt:192
 msgid "Death Boots"
@@ -3898,6 +3908,11 @@ msgid ""
 "Hundreds of years ago, the Priests of Ratatosk had their own smiths. These smiths forged weapons and armor to protect the priests when they accompanied the Crusaders on their Holy Wars. There would probably have been a lot fewer priests around if this had not been done. Usable by Healer and Priest only.(Effects: +2 Light; +2 Might (of Body with complete set))"
 msgstr ""
 "Před mnoha staletími mívali kněží z Ratatosku své vlastní kováře, kteří zhotovovali zbroje a zbraně, jež měly chránit kněze, provázející při svatých válkách křižáky. Nebýt takových artefaktů, asi by nyní bylo těchto svatých mužů mnohem méně. Smí používat pouze léčitel a kněz. (Účinky: +2 ke světlu, +2 k síle, při kompletní sadě má ještě vlastnost \"těla\".)"
+
+# imported from the Czech MM9 (CD Projekt, 2002)
+#: assets_dev/worlds/mm9/data_tables/items.txt:193
+msgid "Weapon"
+msgstr "Zbraň"
 
 # imported from the Czech MM9 (CD Projekt, 2002)
 #: assets_dev/worlds/mm9/data_tables/items.txt:194
@@ -4745,6 +4760,11 @@ msgstr ""
 msgid "This is your real Writ of Fate."
 msgstr "Toto je vaše skutečné písmo osudu."
 
+# imported from CZfix (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:261
+msgid "Dragon"
+msgstr "Drak"
+
 # imported from the Czech MM9 (CD Projekt, 2002)
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:2 assets_dev/worlds/mm9/data_tables/items.txt:261
 msgid "Prize"
@@ -5458,6 +5478,11 @@ msgid ""
 msgstr ""
 "Tato tekutina tvoří základ pro očistný elixír. Před použitím musí být ještě žíhána nad hořákem."
 
+# imported from CZfix (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:354
+msgid "Boat Schedule"
+msgstr "Plavební řád"
+
 # imported from the Czech MM9 (CD Projekt, 2002)
 #: assets_dev/worlds/mm9/data_tables/items.txt:354 assets_dev/worlds/mm9/data_tables/readable_items.txt:323
 msgid "Fjordor's Boat Schedule"
@@ -5662,6 +5687,11 @@ msgid ""
 msgstr ""
 "Tento svitek objasňuje způsob orientace v rozhraní. Chcete-li si jej přečíst, dvakrát na něj klikněte."
 
+# imported from CZfix (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:373 assets_dev/worlds/mm9/data_tables/readable_items.txt:379
+msgid "Spells"
+msgstr "Kouzla"
+
 # imported from the Czech MM9 (CD Projekt, 2002)
 # party made plural (Claude)
 #: assets_dev/worlds/mm9/data_tables/items.txt:373
@@ -5669,6 +5699,11 @@ msgid ""
 "This scroll contains instructions on spells.  Double Click on it to use it."
 msgstr ""
 "Tento svitek vám poněkud přiblíží kouzlení. Chcete-li jej prozkoumat, dvakrát na něj klikněte."
+
+# imported from CZfix (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:374 assets_dev/worlds/mm9/data_tables/readable_items.txt:391
+msgid "Skills"
+msgstr "Dovednosti"
 
 # imported from the Czech MM9 (CD Projekt, 2002)
 #: assets_dev/worlds/mm9/data_tables/items.txt:374
@@ -5738,6 +5773,11 @@ msgid ""
 "Old Ursanian for \"Large Cutter\".  Because of it's even balance and sharp blade, this type of weapon has been popular for centuries"
 msgstr ""
 "Ve staré ursanštině \"dlouhý sekáč\". Díky skvělému vyvážení a ostrému břitu je tento typ zbraně již po staletí oblíbený."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:380 assets_dev/worlds/mm9/data_tables/readable_items.txt:448
+msgid "Combat"
+msgstr "Boj"
 
 # imported from the Czech MM9 (CD Projekt, 2002)
 # party made plural (Claude)
@@ -5873,6 +5913,11 @@ msgstr "Tento palcát je vlastně pouhý kovový klacek."
 msgid ""
 "This club has the addition of spikes to one end to increase the damage."
 msgstr "Tento kyj je na jednom konci opatřen hřeby, aby působil větší újmu."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:413
+msgid "Fleet Foot"
+msgstr "Hbité nohy"
 
 # imported from the Czech MM9 (CD Projekt, 2002)
 #: assets_dev/worlds/mm9/data_tables/items.txt:42
@@ -6203,6 +6248,14 @@ msgstr ""
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
 msgid "Butted Chain"
 msgstr "Sbitá kroužková zbroj"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:160 assets_dev/worlds/mm9/data_tables/items.txt:184 assets_dev/worlds/mm9/data_tables/items.txt:69
+#: assets_dev/worlds/mm9/data_tables/items.txt:70 assets_dev/worlds/mm9/data_tables/items.txt:71 assets_dev/worlds/mm9/data_tables/items.txt:72
+#: assets_dev/worlds/mm9/data_tables/items.txt:73 assets_dev/worlds/mm9/data_tables/items.txt:74 assets_dev/worlds/mm9/data_tables/items.txt:75
+#: assets_dev/worlds/mm9/data_tables/items.txt:76 assets_dev/worlds/mm9/data_tables/items.txt:77 assets_dev/worlds/mm9/data_tables/items.txt:78
+msgid "Chain Armor"
+msgstr "Kroužková zbroj"
 
 # imported from the Czech MM9 (CD Projekt, 2002)
 #: assets_dev/worlds/mm9/data_tables/items.txt:69

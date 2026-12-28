@@ -3816,6 +3816,11 @@ msgstr ""
 "Existe un mito sobre un gran guerrero sagrado llamado Broderick, a quien los dioses encomendaron destruir al demonio Nodens. Con su poderosa espada destruyó al demonio y ofreció a los dioses como trofeo su horrenda cabeza. Los dioses quedaron tan complacidos que imbuyeron su arma y su armadura con un poco de su poder para protegerlo. Se cree que este es el mismo amuleto que llevaba. Uso exclusivo del Cruzado y del Paladín. (Efectos: +2 Hoja. +2 Maestro Armero (de Maestría en Armas con el conjunto completo))"
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:187
+msgid "amulet"
+msgstr "amuleto"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:188
 msgid "Death Hammer"
 msgstr "Martillo de la Muerte"
@@ -3876,6 +3881,11 @@ msgstr ""
 "Cuando los seguidores de Skraelos alcanzaban el más alto grado de comunión con él, recibían objetos que mostraban su rango. Hace muchos años que ningún erudito alcanza ese rango, pero los objetos aún existen (robados muy probablemente de las cámaras de los skraelenos). Esto probablemente perteneció a uno de aquellos grandes eruditos. Uso exclusivo del Erudito y del Liche. (Efectos: +2 Oscuridad, +2 Elemental (+10 a todas las estadísticas con el conjunto completo))"
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:191
+msgid "ring"
+msgstr "anillo"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:192
 msgid "Death Boots"
 msgstr "Botas de la Muerte"
@@ -3900,6 +3910,11 @@ msgid ""
 "Hundreds of years ago, the Priests of Ratatosk had their own smiths. These smiths forged weapons and armor to protect the priests when they accompanied the Crusaders on their Holy Wars. There would probably have been a lot fewer priests around if this had not been done. Usable by Healer and Priest only.(Effects: +2 Light; +2 Might (of Body with complete set))"
 msgstr ""
 "Hace cientos de años, los Sacerdotes de Ratatosk tenían sus propios herreros. Estos herreros forjaban armas y armaduras para proteger a los sacerdotes cuando acompañaban a los Cruzados en sus Guerras Santas. Probablemente habría muchos menos sacerdotes si no se hubiera hecho así. Uso exclusivo del Curandero y del Sacerdote. (Efectos: +2 Luz; +2 Fuerza (del Cuerpo con el conjunto completo))"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:193
+msgid "Weapon"
+msgstr "Arma"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:194
@@ -4737,6 +4752,11 @@ msgstr ""
 msgid "This is your real Writ of Fate."
 msgstr "Es vuestro verdadero Escrito del Destino."
 
+# imported from SP (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:261
+msgid "Dragon"
+msgstr "Dragón"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:2 assets_dev/worlds/mm9/data_tables/items.txt:261
 msgid "Prize"
@@ -5451,6 +5471,11 @@ msgid ""
 msgstr ""
 "Es la base del Elixir de Defidación. Hay que calentarla en el quemador para terminarla."
 
+# imported from SP (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:354
+msgid "Boat Schedule"
+msgstr "Horario del Barco"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:354 assets_dev/worlds/mm9/data_tables/readable_items.txt:323
 msgid "Fjordor's Boat Schedule"
@@ -5652,12 +5677,22 @@ msgid ""
 msgstr ""
 "Este pergamino contiene instrucciones sobre la navegación por la interfaz. Haced doble clic en él para usarlo."
 
+# imported from SP (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:373 assets_dev/worlds/mm9/data_tables/readable_items.txt:379
+msgid "Spells"
+msgstr "Hechizos"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:373
 msgid ""
 "This scroll contains instructions on spells.  Double Click on it to use it."
 msgstr ""
 "Este pergamino contiene instrucciones sobre los hechizos. Haced doble clic en él para usarlo."
+
+# imported from SP (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:374 assets_dev/worlds/mm9/data_tables/readable_items.txt:391
+msgid "Skills"
+msgstr "Habilidades"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:374
@@ -5725,6 +5760,11 @@ msgid ""
 "Old Ursanian for \"Large Cutter\".  Because of it's even balance and sharp blade, this type of weapon has been popular for centuries"
 msgstr ""
 "\"Cortador Grande\" en ursanio antiguo. Por su buen equilibrio y su afilada hoja, este tipo de arma lleva siglos siendo popular"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:380 assets_dev/worlds/mm9/data_tables/readable_items.txt:448
+msgid "Combat"
+msgstr "Combate"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:380
@@ -5860,6 +5900,11 @@ msgid ""
 "This club has the addition of spikes to one end to increase the damage."
 msgstr ""
 "A esta porra se le han añadido pinchos en un extremo para aumentar el daño."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:413
+msgid "Fleet Foot"
+msgstr "Pies Ligeros"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:42
@@ -6191,6 +6236,14 @@ msgstr ""
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
 msgid "Butted Chain"
 msgstr "Cota Simple"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:160 assets_dev/worlds/mm9/data_tables/items.txt:184 assets_dev/worlds/mm9/data_tables/items.txt:69
+#: assets_dev/worlds/mm9/data_tables/items.txt:70 assets_dev/worlds/mm9/data_tables/items.txt:71 assets_dev/worlds/mm9/data_tables/items.txt:72
+#: assets_dev/worlds/mm9/data_tables/items.txt:73 assets_dev/worlds/mm9/data_tables/items.txt:74 assets_dev/worlds/mm9/data_tables/items.txt:75
+#: assets_dev/worlds/mm9/data_tables/items.txt:76 assets_dev/worlds/mm9/data_tables/items.txt:77 assets_dev/worlds/mm9/data_tables/items.txt:78
+msgid "Chain Armor"
+msgstr "Cota de Malla"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:69

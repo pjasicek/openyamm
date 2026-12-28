@@ -194,7 +194,7 @@ msgid "Leave the Chain of Fire"
 msgstr "Quitter la Chaîne de Feu"
 
 # imported from FR (MMMerge localization)
-#: assets_dev/worlds/mm8/events/maps/d16.lua:168 assets_dev/worlds/mm8/events/maps/out05.lua:415 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:21
+#: assets_dev/worlds/mm8/events/maps/d16.lua:168 assets_dev/worlds/mm8/events/maps/out05.lua:415 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:23
 msgid "You have killed all of the Dragon Hunters"
 msgstr "Vous avez tué tous les chasseurs de dragons"
 
@@ -204,7 +204,7 @@ msgid "Leave the Dragon Hunter's Camp"
 msgstr "Quitter le Campement des chasseurs de dragons"
 
 # imported from FR (MMMerge localization)
-#: assets_dev/worlds/mm8/events/maps/d17.lua:139 assets_dev/worlds/mm8/events/maps/out05.lua:381 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:12
+#: assets_dev/worlds/mm8/events/maps/d17.lua:139 assets_dev/worlds/mm8/events/maps/out05.lua:381 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:14
 msgid "You have killed all of the Dragons"
 msgstr "Vous avez tué tous les dragons"
 

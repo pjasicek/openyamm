@@ -3219,6 +3219,10 @@ msgid ""
 msgstr ""
 "Si narra di un grande e sacro guerriero di nome Broderick, incaricato dagli dei di distruggere il demone Nodens. Con la sua possente spada egli sconfisse il demone, per poi presentare come trofeo agli dei il suo orrendo capo mozzato. Gli dei furono così compiaciuti che infusero nelle sue armi e nella sua corazza una parte del loro potere, per proteggerlo. Questo è l'amuleto indossato dall'eroe. Può essere usato solo da crociati e paladini (effetti: +2 spada, +2 maestro d'armi, del maestro d'armi con un set completo)."
 
+#: assets_dev/worlds/mm9/data_tables/items.txt:187
+msgid "amulet"
+msgstr "amuleto"
+
 #: assets_dev/worlds/mm9/data_tables/items.txt:188
 msgid "Death Hammer"
 msgstr "Martello della morte"
@@ -3269,6 +3273,10 @@ msgid ""
 msgstr ""
 "I devoti di Skraelos, quando riuscirono a raggiungere una comunione perfetta con il loro signore, vennero premiati con degli oggetti che testimoniavano la loro condizione. Nessuno studioso riesce più in questa impresa da anni, ma gli oggetti esistono ancora (probabilmente sono stati rubati). Questo forse appartenne a uno di quei grandi studiosi. Utilizzabile solo da studiosi e lich (effetti: +2 oscurità, +2 elementale, +10 tutte le statistiche con un set completo)."
 
+#: assets_dev/worlds/mm9/data_tables/items.txt:191
+msgid "ring"
+msgstr "anello"
+
 #: assets_dev/worlds/mm9/data_tables/items.txt:192
 msgid "Death Boots"
 msgstr "Stivali della morte"
@@ -3288,6 +3296,10 @@ msgid ""
 "Hundreds of years ago, the Priests of Ratatosk had their own smiths. These smiths forged weapons and armor to protect the priests when they accompanied the Crusaders on their Holy Wars. There would probably have been a lot fewer priests around if this had not been done. Usable by Healer and Priest only.(Effects: +2 Light; +2 Might (of Body with complete set))"
 msgstr ""
 "Centinaia di anni fa i sacerdoti di Ratatosk potevano contare su esperti fabbri, che crearono armi e corazze per proteggerli nella loro missione a fianco dei crociati, nelle guerre sante. Se ciò non fosse avvenuto, quasi tutti i sacerdoti sarebbero stati massacrati. Utilizzabile solo da guaritori e sacerdoti (effetti: +2 luce, +2 potenza, del corpo con un set completo)."
+
+#: assets_dev/worlds/mm9/data_tables/items.txt:193
+msgid "Weapon"
+msgstr "Arma"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:194
 msgid "Fre's Ring"
@@ -3969,6 +3981,10 @@ msgstr ""
 msgid "This is your real Writ of Fate."
 msgstr "Questo è il tuo vero mandato del destino."
 
+#: assets_dev/worlds/mm9/data_tables/items.txt:261
+msgid "Dragon"
+msgstr "Drago"
+
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:2 assets_dev/worlds/mm9/data_tables/items.txt:261
 msgid "Prize"
 msgstr "Trofeo"
@@ -4549,6 +4565,10 @@ msgid ""
 msgstr ""
 "La base dell'elisir della scarnificazione. Deve essere riscaldato su un fornelletto per essere pronto."
 
+#: assets_dev/worlds/mm9/data_tables/items.txt:354
+msgid "Boat Schedule"
+msgstr "Partenze delle navi"
+
 #: assets_dev/worlds/mm9/data_tables/items.txt:354 assets_dev/worlds/mm9/data_tables/readable_items.txt:323
 msgid "Fjordor's Boat Schedule"
 msgstr "Orari della barca di Fjordor"
@@ -4713,11 +4733,19 @@ msgid ""
 msgstr ""
 "Questa pergamena contiene istruzioni sulla navigazione nell'interfaccia. Fai un doppio clic su di essa per usarla."
 
+#: assets_dev/worlds/mm9/data_tables/items.txt:373 assets_dev/worlds/mm9/data_tables/readable_items.txt:379
+msgid "Spells"
+msgstr "Incantesimi"
+
 #: assets_dev/worlds/mm9/data_tables/items.txt:373
 msgid ""
 "This scroll contains instructions on spells.  Double Click on it to use it."
 msgstr ""
 "Questa pergamena contiene istruzioni sulle magie. Fai un doppio clic su di essa per usarla."
+
+#: assets_dev/worlds/mm9/data_tables/items.txt:374 assets_dev/worlds/mm9/data_tables/readable_items.txt:391
+msgid "Skills"
+msgstr "Abilità"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:374
 msgid ""
@@ -4774,6 +4802,10 @@ msgid ""
 "Old Ursanian for \"Large Cutter\".  Because of it's even balance and sharp blade, this type of weapon has been popular for centuries"
 msgstr ""
 "Queste antiche parole Ursanian significano \"larga lama\". Grazie al suo bilanciamento perfetto e alla sua lama affilata, quest'arma è rimasta popolare nel corso dei secoli."
+
+#: assets_dev/worlds/mm9/data_tables/items.txt:380 assets_dev/worlds/mm9/data_tables/readable_items.txt:448
+msgid "Combat"
+msgstr "Combattimento"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:380
 msgid ""
@@ -4884,6 +4916,10 @@ msgid ""
 "This club has the addition of spikes to one end to increase the damage."
 msgstr ""
 "Questa mazza è dotata di spuntoni a un'estremità, per infliggere danni maggiori."
+
+#: assets_dev/worlds/mm9/data_tables/items.txt:413
+msgid "Fleet Foot"
+msgstr "Passo lesto"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:42
 msgid "Dragon Club"
@@ -5159,6 +5195,13 @@ msgstr ""
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
 msgid "Butted Chain"
 msgstr "Corazza di maglia ribattuta"
+
+#: assets_dev/worlds/mm9/data_tables/items.txt:160 assets_dev/worlds/mm9/data_tables/items.txt:184 assets_dev/worlds/mm9/data_tables/items.txt:69
+#: assets_dev/worlds/mm9/data_tables/items.txt:70 assets_dev/worlds/mm9/data_tables/items.txt:71 assets_dev/worlds/mm9/data_tables/items.txt:72
+#: assets_dev/worlds/mm9/data_tables/items.txt:73 assets_dev/worlds/mm9/data_tables/items.txt:74 assets_dev/worlds/mm9/data_tables/items.txt:75
+#: assets_dev/worlds/mm9/data_tables/items.txt:76 assets_dev/worlds/mm9/data_tables/items.txt:77 assets_dev/worlds/mm9/data_tables/items.txt:78
+msgid "Chain Armor"
+msgstr "Armatura di maglia"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
 msgid ""

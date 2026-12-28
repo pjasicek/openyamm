@@ -2825,6 +2825,11 @@ msgid ""
 msgstr ""
 "Capa de las Hadas de Danulf. Obsequio de Danulf, esta capa extraordinaria fue tejida por las hadas de Xeen con hilos de colores que parecen imposibles. Sus delicados dibujos cambian con la luz y dejan ver formas que recuerdan alas de mariposa y flores del bosque. Quienes la usan suelen tener una suerte notable y quedan protegidos de los encantamientos que, de otro modo, los dejarían indefensos. Si esta buena fortuna es una bendición o solo una elaborada broma de las hadas sigue siendo motivo de mucho debate. (Efectos: +30 Suerte, +30 Resistencia a la Mente, +5 Percepción, inmunidad a la parálisis)"
 
+# imported from SP (MMMerge localization)
+#: assets_dev/worlds/xeen/data_tables/items.txt:227
+msgid "Glamour"
+msgstr "Atractivo"
+
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:228
 msgid "Hexweave"
@@ -2920,6 +2925,11 @@ msgid ""
 "Darzog fashioned this sinister blade as an instrument for his experiments in forbidden magic. Strange crystals embedded within its metal amplify the destructive energies of darkness, while feeding upon the vitality of its bearer. Prolonged possession of the weapon is said to diminish both physical resilience and one's capacity for pleasant conversation. Considering its former master, neither effect should come as much of a surprise. (Effects: +12 Body damage, +35 spell points, Dark Magic x1.5, -30 Personality, -30 Body resistance)"
 msgstr ""
 "Darzog forjó esta siniestra hoja como instrumento para sus experimentos de magia prohibida. Los extraños cristales incrustados en su metal amplifican las energías destructivas de la oscuridad mientras se alimentan de la vitalidad de quien la porta. Se dice que tenerla durante mucho tiempo merma tanto la resistencia física como la capacidad de mantener una conversación agradable. Teniendo en cuenta a su antiguo dueño, ninguno de los dos efectos debería sorprender demasiado. (Efectos: +12 de daño de Cuerpo, +35 Puntos de Hechizo, Magia de Oscuridad x1.5, -30 Personalidad, -30 Resistencia al Cuerpo)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/xeen/data_tables/items.txt:235
+msgid "Malice"
+msgstr "Malice"
 
 # imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:236
@@ -3071,6 +3081,11 @@ msgstr ""
 msgid "Tranquility"
 msgstr "Tranquilidad"
 
+# imported from SP (MMMerge localization)
+#: assets_dev/worlds/xeen/data_tables/items.txt:248
+msgid "Cataclysm"
+msgstr "Cataclismo"
+
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:248
 msgid ""
@@ -3156,6 +3171,11 @@ msgstr "Shogun"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:254
+msgid "Dominion"
+msgstr "Dominio"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/xeen/data_tables/items.txt:254
 msgid ""
 "Lord Xeen's Immortal Plate. Once worn by Lord Xeen himself, this magnificent suit of armor was recovered from the remnants of his reign above the Clouds. Its ancient enchantments grant the wearer extraordinary resilience against physical harm and the supernatural forces of death. However, the unnatural energies that sustain its protection react violently to the forces of light and gradually diminish the humanity of its bearer. Its former owner was quite convinced of his own invincibility, right up until someone proved otherwise. (Effects: +35 Might, +40 Endurance, 25% less physical damage taken, Dark Magic x1.5, immunity to death and eradication spells, -50 Energy resistance, -40 Personality)"
 msgstr ""
@@ -3215,6 +3235,11 @@ msgid ""
 "Boots of the Air Sleeper. Woven from pale silk and edged with white gold, these elegant boots are said to have been fashioned within the Elemental Plane of Air, where the Air Sleeper dreams among endless winds. The sapphires set into their cuffs hold a single breath of the first breeze that ever crossed Xeen, and the silver swirls along their sides never stay quite where the cobbler stitched them. Their wearer moves as swiftly as the west wind and drifts down from any height as gently as a falling leaf. Sailors pay handsomely for a favourable wind; the boots' last owner simply walked faster than the ship. (Effects: +30 Speed, +5 Dodging, +25 Air resistance, feather falling)"
 msgstr ""
 "Botas del Durmiente del Aire. Tejidas con seda pálida y ribeteadas de oro blanco, se dice que estas elegantes botas fueron hechas en el Plano Elemental del Aire, donde el Durmiente del Aire sueña entre vientos interminables. Los zafiros engastados en sus cañas guardan un único aliento de la primera brisa que cruzó Xeen, y los remolinos plateados de sus costados nunca se quedan del todo donde el zapatero los cosió. Quien las lleva se mueve tan rápido como el viento del oeste y baja desde cualquier altura con la suavidad de una hoja que cae. Los marineros pagan muy bien por un viento favorable; el último dueño de las botas simplemente caminaba más rápido que el barco. (Efectos: +30 Velocidad, +5 Esquivar, +25 Resistencia al Aire, frenar caída)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/xeen/data_tables/items.txt:259
+msgid "Zephyr"
+msgstr "Céfiro"
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:26 assets_dev/worlds/xeen/data_tables/readable_items.txt:16
@@ -19583,6 +19608,11 @@ msgid "My father's killers. Sit, if you like. Nobody here will try it twice."
 msgstr ""
 "Los asesinos de mi padre. Siéntense, si quieren. Aquí nadie lo intentará dos veces."
 
+# kept in English: a proper name, as the language's MMMerge translation keeps it
+#: assets_dev/worlds/xeen/data_tables/items.txt:234 assets_dev/worlds/xeen/data_tables/npc_topic.txt:232 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4032
+msgid "Whisper"
+msgstr "Whisper"
+
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1320 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4033
 msgid ""
@@ -29958,9 +29988,19 @@ msgid "Answer?"
 msgstr "¿Respuesta?"
 
 # imported from xeen-es-pr49.po
+#: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:193
+msgid "air"
+msgstr "aire"
+
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:207
 msgid "EARTH"
 msgstr "TIERRA"
+
+# imported from xeen-es-pr49.po
+#: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:207
+msgid "earth"
+msgstr "tierra"
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:221
@@ -29971,6 +30011,11 @@ msgstr "FUEGO"
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:235
 msgid "WATER"
 msgstr "AGUA"
+
+# imported from xeen-es-pr49.po
+#: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:235
+msgid "water"
+msgstr "agua"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:252 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:262

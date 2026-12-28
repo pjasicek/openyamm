@@ -195,7 +195,7 @@ msgid "Leave the Chain of Fire"
 msgstr "Opuść łańcuch ognia"
 
 # imported from PL (MMMerge localization)
-#: assets_dev/worlds/mm8/events/maps/d16.lua:168 assets_dev/worlds/mm8/events/maps/out05.lua:415 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:21
+#: assets_dev/worlds/mm8/events/maps/d16.lua:168 assets_dev/worlds/mm8/events/maps/out05.lua:415 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:23
 msgid "You have killed all of the Dragon Hunters"
 msgstr "Wszyscy łowcy smoków zostali zabici"
 
@@ -205,7 +205,7 @@ msgid "Leave the Dragon Hunter's Camp"
 msgstr "Opuść obóz łowców smoków"
 
 # imported from PL (MMMerge localization)
-#: assets_dev/worlds/mm8/events/maps/d17.lua:139 assets_dev/worlds/mm8/events/maps/out05.lua:381 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:12
+#: assets_dev/worlds/mm8/events/maps/d17.lua:139 assets_dev/worlds/mm8/events/maps/out05.lua:381 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:14
 msgid "You have killed all of the Dragons"
 msgstr "Wszystkie smoki zostały zabite"
 

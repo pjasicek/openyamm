@@ -2796,6 +2796,11 @@ msgid ""
 msgstr ""
 "Płaszcz wróżek Danulfa. Ten dar Danulfa utkały wróżki z Xeenu z nici o niewyobrażalnych barwach. W świetle subtelne wzory zmieniają się, ukazując skrzydła motyli i leśne kwiaty. Właścicielowi wyjątkowo sprzyja los, a płaszcz chroni przed czarami, które uczyniłyby go bezbronnym. Wciąż trwają spory, czy to szczęście jest błogosławieństwem, czy tylko misternym figlem wróżek. (Efekty: +30 Szczęście, +30 odporność na magię umysłu, +5 Percepcja, niewrażliwość na paraliż)"
 
+# imported from PL (MMMerge localization)
+#: assets_dev/worlds/xeen/data_tables/items.txt:227
+msgid "Glamour"
+msgstr "Oczarowanie"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:228
 msgid "Hexweave"
@@ -2891,6 +2896,11 @@ msgid ""
 "Darzog fashioned this sinister blade as an instrument for his experiments in forbidden magic. Strange crystals embedded within its metal amplify the destructive energies of darkness, while feeding upon the vitality of its bearer. Prolonged possession of the weapon is said to diminish both physical resilience and one's capacity for pleasant conversation. Considering its former master, neither effect should come as much of a surprise. (Effects: +12 Body damage, +35 spell points, Dark Magic x1.5, -30 Personality, -30 Body resistance)"
 msgstr ""
 "Darzog stworzył to złowrogie ostrze do eksperymentów z zakazaną magią. Osadzone w metalu niezwykłe kryształy potęgują niszczycielską moc ciemności i żywią się siłami właściciela. Z czasem słabnie ponoć zarówno jego wytrzymałość, jak i umiejętność prowadzenia miłej rozmowy. Zważywszy na poprzedniego właściciela, trudno się dziwić któremukolwiek z tych skutków. (Efekty: +12 obrażenia od magii ciała, +35 punkty magii, Magia ciemności x1.5, -30 Osobowość, -30 odporność na magię ciała)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/xeen/data_tables/items.txt:235
+msgid "Malice"
+msgstr "Złośliwość"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:236
@@ -3041,6 +3051,11 @@ msgstr ""
 msgid "Tranquility"
 msgstr "Spokój"
 
+# imported from PL (MMMerge localization)
+#: assets_dev/worlds/xeen/data_tables/items.txt:248
+msgid "Cataclysm"
+msgstr "Kataklizm"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:248
 msgid ""
@@ -3126,6 +3141,11 @@ msgstr "Szogun"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:254
+msgid "Dominion"
+msgstr "Dominacja"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/xeen/data_tables/items.txt:254
 msgid ""
 "Lord Xeen's Immortal Plate. Once worn by Lord Xeen himself, this magnificent suit of armor was recovered from the remnants of his reign above the Clouds. Its ancient enchantments grant the wearer extraordinary resilience against physical harm and the supernatural forces of death. However, the unnatural energies that sustain its protection react violently to the forces of light and gradually diminish the humanity of its bearer. Its former owner was quite convinced of his own invincibility, right up until someone proved otherwise. (Effects: +35 Might, +40 Endurance, 25% less physical damage taken, Dark Magic x1.5, immunity to death and eradication spells, -50 Energy resistance, -40 Personality)"
 msgstr ""
@@ -3185,6 +3205,11 @@ msgid ""
 "Boots of the Air Sleeper. Woven from pale silk and edged with white gold, these elegant boots are said to have been fashioned within the Elemental Plane of Air, where the Air Sleeper dreams among endless winds. The sapphires set into their cuffs hold a single breath of the first breeze that ever crossed Xeen, and the silver swirls along their sides never stay quite where the cobbler stitched them. Their wearer moves as swiftly as the west wind and drifts down from any height as gently as a falling leaf. Sailors pay handsomely for a favourable wind; the boots' last owner simply walked faster than the ship. (Effects: +30 Speed, +5 Dodging, +25 Air resistance, feather falling)"
 msgstr ""
 "Buty Śpiącego Powietrza. Te eleganckie buty, utkane z bladego jedwabiu i obszyte białym złotem, powstały podobno w Sferze Żywiołu Powietrza, gdzie Śpiący Powietrza śni wśród niekończących się wiatrów. Szafiry osadzone w cholewach kryją jeden oddech pierwszej bryzy, jaka kiedykolwiek przemknęła nad Xeenem, a srebrne zawijasy na bokach nigdy nie zostają tam, gdzie przyszył je szewc. Właściciel porusza się szybko jak zachodni wiatr i z każdej wysokości opada łagodnie jak spadający liść. Żeglarze słono płacą za pomyślny wiatr; ostatni właściciel butów po prostu chodził szybciej niż statek. (Efekty: +30 Szybkość, +5 Uniki, +25 odporność na powietrze, powolne spadanie)"
+
+# imported from PL (MMMerge localization)
+#: assets_dev/worlds/xeen/data_tables/items.txt:259
+msgid "Zephyr"
+msgstr "Zefir"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:26 assets_dev/worlds/xeen/data_tables/readable_items.txt:16
@@ -19489,6 +19514,11 @@ msgid "My father's killers. Sit, if you like. Nobody here will try it twice."
 msgstr ""
 "Zabójcy mojego ojca. Siadajcie, jeśli chcecie. Nikt tu nie spróbuje dwa razy."
 
+# fan text corrected (Claude)
+#: assets_dev/worlds/xeen/data_tables/items.txt:234 assets_dev/worlds/xeen/data_tables/npc_topic.txt:232 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4032
+msgid "Whisper"
+msgstr "Whisper"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1320 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4033
 msgid ""
@@ -29816,10 +29846,20 @@ msgstr "POWIETRZE"
 msgid "Answer?"
 msgstr "Odpowiedź?"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:193
+msgid "air"
+msgstr "powietrze"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:207
 msgid "EARTH"
 msgstr "ZIEMIA"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:207
+msgid "earth"
+msgstr "ziemia"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:221
@@ -29830,6 +29870,11 @@ msgstr "OGIEŃ"
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:235
 msgid "WATER"
 msgstr "WODA"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:235
+msgid "water"
+msgstr "woda"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:252 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:262

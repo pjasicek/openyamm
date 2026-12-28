@@ -3196,6 +3196,10 @@ msgid ""
 msgstr ""
 "브로더릭이라는 위대한 성전사가 신들의 명을 받아 악마 노덴스를 처단했다는 전설이 있습니다. 그는 강력한 검으로 노덴스를 쓰러뜨리고, 그 흉측한 머리를 전리품으로 신들에게 바쳤습니다. 크게 기뻐한 신들은 브로더릭을 지켜 주려고 그의 무기와 방어구에 신력을 조금씩 불어넣었습니다. 이것이 당시 브로더릭이 직접 찼던 부적이라고 전해집니다. 성전사와 성기사만 사용할 수 있습니다. (효과: 도검 +2, 무기술 +2 (세트 완성 시 무기 숙련 효과))"
 
+#: assets_dev/worlds/mm9/data_tables/items.txt:187
+msgid "amulet"
+msgstr "목걸이"
+
 #: assets_dev/worlds/mm9/data_tables/items.txt:188
 msgid "Death Hammer"
 msgstr "죽음의 망치"
@@ -3245,6 +3249,10 @@ msgid ""
 msgstr ""
 "스크라엘로스를 따르는 이가 그와 가장 깊은 교감에 이르면 지위를 증명하는 물건을 받았습니다. 오랫동안 그 경지에 이른 학자는 없었지만, 그 물건들은 남아 있습니다. 아마 스크라엘로스 신도들의 금고에서 도난당했을 겁니다. 어느 위대한 학자의 소유였던 것으로 보입니다. 학자와 리치만 사용할 수 있습니다. (효과: 어둠 마법 +2, 원소 마법 +2 (세트 완성 시 모든 능력치 +10))"
 
+#: assets_dev/worlds/mm9/data_tables/items.txt:191
+msgid "ring"
+msgstr "반지"
+
 #: assets_dev/worlds/mm9/data_tables/items.txt:192
 msgid "Death Boots"
 msgstr "죽음의 장화"
@@ -3264,6 +3272,10 @@ msgid ""
 "Hundreds of years ago, the Priests of Ratatosk had their own smiths. These smiths forged weapons and armor to protect the priests when they accompanied the Crusaders on their Holy Wars. There would probably have been a lot fewer priests around if this had not been done. Usable by Healer and Priest only.(Effects: +2 Light; +2 Might (of Body with complete set))"
 msgstr ""
 "수백 년 전, 라타토스크의 사제들은 전속 대장장이를 두었습니다. 대장장이들은 사제들이 성전사들과 성전에 나설 때 몸을 지킬 무기와 방어구를 벼렸습니다. 그 장비가 없었다면 살아남은 사제는 훨씬 적었을 겁니다. 치유사와 사제만 사용할 수 있습니다. (효과: 빛 마법 +2, 힘 +2 (세트 완성 시 육체 효과))"
+
+#: assets_dev/worlds/mm9/data_tables/items.txt:193
+msgid "Weapon"
+msgstr "무기"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:194
 msgid "Fre's Ring"
@@ -3910,6 +3922,10 @@ msgstr "주목과 철목으로 만들고 강철을 덧댔습니다. 이제껏 �
 msgid "This is your real Writ of Fate."
 msgstr "여러분의 진짜 운명의 증서입니다."
 
+#: assets_dev/worlds/mm9/data_tables/items.txt:261
+msgid "Dragon"
+msgstr "드래곤"
+
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:2 assets_dev/worlds/mm9/data_tables/items.txt:261
 msgid "Prize"
 msgstr "우승자"
@@ -4477,6 +4493,10 @@ msgid ""
 "This is the base for the Elixir of Defediation.  It needs to be heated on the burner before it is finished."
 msgstr "타락의 영약을 만드는 데 쓰는 원액입니다. 완성하려면 가열기에 올려 데워야 합니다."
 
+#: assets_dev/worlds/mm9/data_tables/items.txt:354
+msgid "Boat Schedule"
+msgstr "선박 운항표"
+
 #: assets_dev/worlds/mm9/data_tables/items.txt:354 assets_dev/worlds/mm9/data_tables/readable_items.txt:323
 msgid "Fjordor's Boat Schedule"
 msgstr "피오르도르의 선박 시간표"
@@ -4635,10 +4655,18 @@ msgid ""
 "This scroll contains instructions on interface navigation.  Double Click on it to use it."
 msgstr "인터페이스를 조작하는 방법에 관한 안내가 담긴 두루마리입니다. 두 번 클릭해 사용하십시오."
 
+#: assets_dev/worlds/mm9/data_tables/items.txt:373 assets_dev/worlds/mm9/data_tables/readable_items.txt:379
+msgid "Spells"
+msgstr "주문"
+
 #: assets_dev/worlds/mm9/data_tables/items.txt:373
 msgid ""
 "This scroll contains instructions on spells.  Double Click on it to use it."
 msgstr "주문에 관한 안내가 담긴 두루마리입니다. 두 번 클릭해 사용하십시오."
+
+#: assets_dev/worlds/mm9/data_tables/items.txt:374 assets_dev/worlds/mm9/data_tables/readable_items.txt:391
+msgid "Skills"
+msgstr "스킬"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:374
 msgid ""
@@ -4689,6 +4717,10 @@ msgstr "라가 쿠타"
 msgid ""
 "Old Ursanian for \"Large Cutter\".  Because of it's even balance and sharp blade, this type of weapon has been popular for centuries"
 msgstr "고대 우르사나어로 ‘큰 자르는 것’이라는 뜻입니다. 무게 균형이 고르고 칼날이 날카로워 수백 년 동안 널리 쓰였습니다."
+
+#: assets_dev/worlds/mm9/data_tables/items.txt:380 assets_dev/worlds/mm9/data_tables/readable_items.txt:448
+msgid "Combat"
+msgstr "전투"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:380
 msgid ""
@@ -4794,6 +4826,10 @@ msgstr "쇠막대에 불과한 철퇴입니다."
 msgid ""
 "This club has the addition of spikes to one end to increase the damage."
 msgstr "한쪽 끝에 가시를 달아 더 큰 피해를 입히는 곤봉입니다."
+
+#: assets_dev/worlds/mm9/data_tables/items.txt:413
+msgid "Fleet Foot"
+msgstr "신속한 발걸음"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:42
 msgid "Dragon Club"
@@ -5051,6 +5087,13 @@ msgstr ""
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
 msgid "Butted Chain"
 msgstr "맞댄 사슬 갑옷"
+
+#: assets_dev/worlds/mm9/data_tables/items.txt:160 assets_dev/worlds/mm9/data_tables/items.txt:184 assets_dev/worlds/mm9/data_tables/items.txt:69
+#: assets_dev/worlds/mm9/data_tables/items.txt:70 assets_dev/worlds/mm9/data_tables/items.txt:71 assets_dev/worlds/mm9/data_tables/items.txt:72
+#: assets_dev/worlds/mm9/data_tables/items.txt:73 assets_dev/worlds/mm9/data_tables/items.txt:74 assets_dev/worlds/mm9/data_tables/items.txt:75
+#: assets_dev/worlds/mm9/data_tables/items.txt:76 assets_dev/worlds/mm9/data_tables/items.txt:77 assets_dev/worlds/mm9/data_tables/items.txt:78
+msgid "Chain Armor"
+msgstr "사슬 갑옷"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
 msgid ""

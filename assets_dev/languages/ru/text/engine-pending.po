@@ -7392,10 +7392,6 @@ msgid "Saturday %sPM"
 msgstr "Суббота %s PM"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Save"
-msgstr "Сохранить"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Save %d"
 msgstr "Сохранение %d"
 

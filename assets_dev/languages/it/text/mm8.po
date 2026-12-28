@@ -172,7 +172,7 @@ msgstr "Esci dalla Dispensa dei Ciclopi"
 msgid "Leave the Chain of Fire"
 msgstr "Esci dalla Catena di fuoco"
 
-#: assets_dev/worlds/mm8/events/maps/d16.lua:168 assets_dev/worlds/mm8/events/maps/out05.lua:415 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:21
+#: assets_dev/worlds/mm8/events/maps/d16.lua:168 assets_dev/worlds/mm8/events/maps/out05.lua:415 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:23
 msgid "You have killed all of the Dragon Hunters"
 msgstr "Hai ucciso tutti i Cacciatori di Draghi"
 
@@ -180,7 +180,7 @@ msgstr "Hai ucciso tutti i Cacciatori di Draghi"
 msgid "Leave the Dragon Hunter's Camp"
 msgstr "Esci dall'Accampamento dei Cacciatori di Draghi"
 
-#: assets_dev/worlds/mm8/events/maps/d17.lua:139 assets_dev/worlds/mm8/events/maps/out05.lua:381 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:12
+#: assets_dev/worlds/mm8/events/maps/d17.lua:139 assets_dev/worlds/mm8/events/maps/out05.lua:381 assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:14
 msgid "You have killed all of the Dragons"
 msgstr "Hai ucciso tutti i draghi"
 

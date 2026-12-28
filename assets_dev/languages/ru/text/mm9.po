@@ -3812,6 +3812,11 @@ msgstr ""
 "Существует миф о великом святом воине по имени Бродерик, которому боги поручили уничтожить демона Ноденса. Своим могучим мечом он сразил демона и преподнес богам трофей — уродливую голову чудовища. Боги были так довольны, что вложили в его оружие и доспехи частицу своей силы, чтобы защитить его. Считается, что это тот самый амулет, который он носил. Только для Крестоносца и Паладина. (Действия: +2 к Клинкам. +2 к Владению оружием (свойство «Владения оружием» при полном комплекте))"
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:187
+msgid "amulet"
+msgstr "амулет"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:188
 msgid "Death Hammer"
 msgstr "Молот Смерти"
@@ -3872,6 +3877,11 @@ msgstr ""
 "Последователи Скрэлоса, достигшие высшей ступени единения с ним, получали предметы в знак своего положения. Уже много лет ни один ученый не достигал этой ступени, но сами предметы сохранились (скорее всего, их украли из скрэленских хранилищ). Вероятно, эта вещь принадлежала одному из тех великих ученых. Только для Ученика и Лича. (Действия: +2 к Тьме, +2 к Магии стихий (+10 ко всем характеристикам при полном комплекте))"
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:191
+msgid "ring"
+msgstr "кольцо"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:192
 msgid "Death Boots"
 msgstr "Сапоги Смерти"
@@ -3896,6 +3906,11 @@ msgid ""
 "Hundreds of years ago, the Priests of Ratatosk had their own smiths. These smiths forged weapons and armor to protect the priests when they accompanied the Crusaders on their Holy Wars. There would probably have been a lot fewer priests around if this had not been done. Usable by Healer and Priest only.(Effects: +2 Light; +2 Might (of Body with complete set))"
 msgstr ""
 "Сотни лет назад у Священников Рататоска были свои кузнецы. Они ковали оружие и доспехи, чтобы защищать священников, когда те сопровождали Крестоносцев в Святых войнах. Не будь этого, священников, наверное, осталось бы куда меньше. Только для Знахаря и Священника. (Действия: +2 к Свету; +2 к Мощи (свойство «Тела» при полном комплекте))"
+
+# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
+#: assets_dev/worlds/mm9/data_tables/items.txt:193
+msgid "Weapon"
+msgstr "Оружие"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:194
@@ -4724,6 +4739,11 @@ msgstr ""
 msgid "This is your real Writ of Fate."
 msgstr "Это ваша настоящая Грамота Рока."
 
+# imported from LocRU_Maslyonok_anims (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:261
+msgid "Dragon"
+msgstr "Дракон"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:2 assets_dev/worlds/mm9/data_tables/items.txt:261
 msgid "Prize"
@@ -5432,6 +5452,11 @@ msgid ""
 msgstr ""
 "Это основа для Эликсира Дефидации. Чтобы его доделать, ее нужно нагреть на горелке."
 
+# imported from LocRU_Maslyonok_anims (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:354
+msgid "Boat Schedule"
+msgstr "Расписание движения кораблей"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:354 assets_dev/worlds/mm9/data_tables/readable_items.txt:323
 msgid "Fjordor's Boat Schedule"
@@ -5633,12 +5658,22 @@ msgid ""
 msgstr ""
 "В этом свитке рассказывается о навигации по интерфейсу. Щелкните по нему дважды, чтобы использовать."
 
+# imported from LocRU_Maslyonok_anims (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:373 assets_dev/worlds/mm9/data_tables/readable_items.txt:379
+msgid "Spells"
+msgstr "Магия"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:373
 msgid ""
 "This scroll contains instructions on spells.  Double Click on it to use it."
 msgstr ""
 "В этом свитке рассказывается о заклинаниях. Щелкните по нему дважды, чтобы использовать."
+
+# imported from LocRU_Maslyonok_anims (MMMerge localization)
+#: assets_dev/worlds/mm9/data_tables/items.txt:374 assets_dev/worlds/mm9/data_tables/readable_items.txt:391
+msgid "Skills"
+msgstr "Умен."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:374
@@ -5706,6 +5741,11 @@ msgid ""
 "Old Ursanian for \"Large Cutter\".  Because of it's even balance and sharp blade, this type of weapon has been popular for centuries"
 msgstr ""
 "На староурсанском — «Большой резак». Благодаря ровному балансу и острому клинку такое оружие популярно уже много веков"
+
+# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
+#: assets_dev/worlds/mm9/data_tables/items.txt:380 assets_dev/worlds/mm9/data_tables/readable_items.txt:448
+msgid "Combat"
+msgstr "Бой"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:380
@@ -5840,6 +5880,11 @@ msgid ""
 "This club has the addition of spikes to one end to increase the damage."
 msgstr ""
 "На одном конце этой дубины есть шипы, чтобы она наносила больше урона."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/items.txt:413
+msgid "Fleet Foot"
+msgstr "Быстрый шаг"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:42
@@ -6170,6 +6215,14 @@ msgstr ""
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
 msgid "Butted Chain"
 msgstr "Несклепанная кольчуга"
+
+# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
+#: assets_dev/worlds/mm9/data_tables/items.txt:160 assets_dev/worlds/mm9/data_tables/items.txt:184 assets_dev/worlds/mm9/data_tables/items.txt:69
+#: assets_dev/worlds/mm9/data_tables/items.txt:70 assets_dev/worlds/mm9/data_tables/items.txt:71 assets_dev/worlds/mm9/data_tables/items.txt:72
+#: assets_dev/worlds/mm9/data_tables/items.txt:73 assets_dev/worlds/mm9/data_tables/items.txt:74 assets_dev/worlds/mm9/data_tables/items.txt:75
+#: assets_dev/worlds/mm9/data_tables/items.txt:76 assets_dev/worlds/mm9/data_tables/items.txt:77 assets_dev/worlds/mm9/data_tables/items.txt:78
+msgid "Chain Armor"
+msgstr "Кольчуга"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:69
