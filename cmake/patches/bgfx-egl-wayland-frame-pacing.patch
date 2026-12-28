@@ -1,0 +1,322 @@
+--- a/src/glcontext_egl.cpp
++++ b/src/glcontext_egl.cpp
+@@ -27,6 +27,17 @@
+ #	define EGL_CHECK(_call) _call
+ #endif // BGFX_CONFIG_DEBUG
+ 
++#if BX_PLATFORM_LINUX
++#	include <errno.h>
++#	include <poll.h>
++
++struct wl_display;
++struct wl_event_queue;
++struct wl_interface;
++struct wl_proxy;
++struct wl_surface;
++#endif // BX_PLATFORM_LINUX
++
+ namespace bgfx { namespace gl
+ {
+ #ifndef EGL_CONTEXT_FLAG_NO_ERROR_BIT_KHR
+@@ -141,6 +152,211 @@
+ 		WL_EGL_IMPORT
+ #	undef WL_EGL_FUNC
+ 	}
++
++	// OpenYAMM: vertical sync on Wayland. With a swap interval of 1 Mesa waits inside eglSwapBuffers for a frame
++	// callback, and compositors send none while no part of the window is on a screen: the render thread, and the main
++	// thread behind it, stopped until the window was shown again. The swap interval stays 0 and this waits for the
++	// frame callback on its own event queue, for a limited time.
++	struct WaylandFramePacer
++	{
++		// A hidden window keeps running at this pace (20 Hz).
++		static constexpr int32_t kMaxWaitMs = 50;
++
++		// wl_surface::frame in the core protocol.
++		static constexpr uint32_t kSurfaceFrameOpcode = 3;
++
++		typedef void (*ListenerFn)(void);
++
++		static WaylandFramePacer* create(wl_display* _display, wl_surface* _surface)
++		{
++			WaylandFramePacer* pacer = BX_NEW(g_allocator, WaylandFramePacer);
++
++			if (!pacer->init(_display, _surface) )
++			{
++				BX_TRACE("Wayland frame callbacks are not available, using the EGL swap interval.");
++				bx::deleteObject(g_allocator, pacer);
++				return NULL;
++			}
++
++			return pacer;
++		}
++
++		~WaylandFramePacer()
++		{
++			// The queue goes last: it must have no proxies left.
++			if (NULL != m_callback)
++			{
++				wl_proxy_destroy(m_callback);
++			}
++
++			if (NULL != m_surface)
++			{
++				wl_proxy_wrapper_destroy(m_surface);
++			}
++
++			if (NULL != m_queue)
++			{
++				wl_event_queue_destroy(m_queue);
++			}
++
++			if (NULL != m_dll)
++			{
++				bx::dlclose(m_dll);
++			}
++		}
++
++		// Call right before eglSwapBuffers, whose surface commit carries the new frame request.
++		void waitAndRequestFrame()
++		{
++			wait();
++
++			// After a timeout the old request is still pending. It fires once the window is shown again.
++			if (NULL == m_callback)
++			{
++				m_callback = wl_proxy_marshal_constructor(m_surface, kSurfaceFrameOpcode, m_callbackInterface, NULL);
++
++				if (NULL != m_callback)
++				{
++					wl_proxy_add_listener(m_callback, s_listener, this);
++				}
++			}
++		}
++
++	private:
++		bool init(wl_display* _display, wl_surface* _surface)
++		{
++			m_dll = bx::dlopen("libwayland-client.so.0");
++
++			if (NULL == m_dll
++			||  NULL == _display
++			||  NULL == _surface)
++			{
++				return false;
++			}
++
++			bool ok = true;
++#	define WL_CLIENT_IMPORT(_func) ok &= NULL != (_func = (decltype(_func) )bx::dlsym(m_dll, #_func) )
++			WL_CLIENT_IMPORT(wl_display_create_queue);
++			WL_CLIENT_IMPORT(wl_event_queue_destroy);
++			WL_CLIENT_IMPORT(wl_display_prepare_read_queue);
++			WL_CLIENT_IMPORT(wl_display_dispatch_queue_pending);
++			WL_CLIENT_IMPORT(wl_display_read_events);
++			WL_CLIENT_IMPORT(wl_display_cancel_read);
++			WL_CLIENT_IMPORT(wl_display_flush);
++			WL_CLIENT_IMPORT(wl_display_get_fd);
++			WL_CLIENT_IMPORT(wl_proxy_create_wrapper);
++			WL_CLIENT_IMPORT(wl_proxy_wrapper_destroy);
++			WL_CLIENT_IMPORT(wl_proxy_set_queue);
++			WL_CLIENT_IMPORT(wl_proxy_marshal_constructor);
++			WL_CLIENT_IMPORT(wl_proxy_add_listener);
++			WL_CLIENT_IMPORT(wl_proxy_destroy);
++#	undef WL_CLIENT_IMPORT
++			m_callbackInterface = (const wl_interface*)bx::dlsym(m_dll, "wl_callback_interface");
++
++			if (!ok
++			||  NULL == m_callbackInterface)
++			{
++				return false;
++			}
++
++			m_wlDisplay = _display;
++			m_queue     = wl_display_create_queue(_display);
++			m_surface   = NULL != m_queue ? (wl_proxy*)wl_proxy_create_wrapper(_surface) : NULL;
++
++			if (NULL == m_surface)
++			{
++				return false;
++			}
++
++			// Callbacks made through the wrapper arrive on this queue, away from the main thread's event handling.
++			wl_proxy_set_queue(m_surface, m_queue);
++			return true;
++		}
++
++		void wait()
++		{
++			const int64_t frequency = bx::getHPFrequency();
++			const int64_t deadline  = bx::getHPCounter() + frequency * kMaxWaitMs / 1000;
++
++			while (NULL != m_callback)
++			{
++				if (0 != wl_display_prepare_read_queue(m_wlDisplay, m_queue) )
++				{
++					if (0 > wl_display_dispatch_queue_pending(m_wlDisplay, m_queue) )
++					{
++						return;
++					}
++
++					continue;
++				}
++
++				// From here every path has to read or cancel, or other readers of the connection stall.
++				wl_display_flush(m_wlDisplay);
++
++				const int64_t remaining = deadline - bx::getHPCounter();
++				pollfd fd = { wl_display_get_fd(m_wlDisplay), POLLIN, 0 };
++				const int result = 0 < remaining
++					? ::poll(&fd, 1, int( (remaining * 1000 + frequency - 1) / frequency) )
++					: 0
++					;
++
++				if (0 >= result)
++				{
++					const bool interrupted = 0 > result && EINTR == errno;
++					wl_display_cancel_read(m_wlDisplay);
++
++					if (interrupted)
++					{
++						continue;
++					}
++
++					return;
++				}
++
++				if (0 > wl_display_read_events(m_wlDisplay)
++				||  0 > wl_display_dispatch_queue_pending(m_wlDisplay, m_queue) )
++				{
++					return;
++				}
++			}
++		}
++
++		static void onFrameDone(void* _userData, wl_proxy* _callback, uint32_t /*_time*/)
++		{
++			WaylandFramePacer* pacer = (WaylandFramePacer*)_userData;
++			pacer->wl_proxy_destroy(_callback);
++			pacer->m_callback = NULL;
++		}
++
++		static ListenerFn s_listener[1];
++
++		void*               m_dll               = NULL;
++		wl_display*         m_wlDisplay         = NULL;
++		wl_event_queue*     m_queue             = NULL;
++		wl_proxy*           m_surface           = NULL;
++		wl_proxy*           m_callback          = NULL;
++		const wl_interface* m_callbackInterface = NULL;
++
++		wl_event_queue* (*wl_display_create_queue)(wl_display*)                            = NULL;
++		void            (*wl_event_queue_destroy)(wl_event_queue*)                         = NULL;
++		int             (*wl_display_prepare_read_queue)(wl_display*, wl_event_queue*)     = NULL;
++		int             (*wl_display_dispatch_queue_pending)(wl_display*, wl_event_queue*) = NULL;
++		int             (*wl_display_read_events)(wl_display*)                             = NULL;
++		void            (*wl_display_cancel_read)(wl_display*)                             = NULL;
++		int             (*wl_display_flush)(wl_display*)                                   = NULL;
++		int             (*wl_display_get_fd)(wl_display*)                                  = NULL;
++		void*           (*wl_proxy_create_wrapper)(void*)                                  = NULL;
++		void            (*wl_proxy_wrapper_destroy)(void*)                                 = NULL;
++		void            (*wl_proxy_set_queue)(wl_proxy*, wl_event_queue*)                  = NULL;
++		wl_proxy*       (*wl_proxy_marshal_constructor)(wl_proxy*, uint32_t, const wl_interface*, ...) = NULL;
++		int             (*wl_proxy_add_listener)(wl_proxy*, ListenerFn*, void*)            = NULL;
++		void            (*wl_proxy_destroy)(wl_proxy*)                                     = NULL;
++	};
++
++	WaylandFramePacer::ListenerFn WaylandFramePacer::s_listener[1] =
++	{
++		(WaylandFramePacer::ListenerFn)WaylandFramePacer::onFrameDone,
++	};
+ #endif // BX_PLATFORM_LINUX
+ 
+ #	define GL_IMPORT(_optional, _proto, _func, _import) _proto _func = NULL
+@@ -642,6 +858,16 @@
+ 			m_current = NULL;
+ 
+ 			eglSwapInterval(m_display, 0);
++
++#	if BX_PLATFORM_LINUX
++			if (NULL != m_eglWindow)
++			{
++				m_waylandFramePacer = WaylandFramePacer::create(
++					  (wl_display*)g_platformData.ndt
++					, (wl_surface*)g_platformData.nwh
++					);
++			}
++#	endif // BX_PLATFORM_LINUX
+ 		}
+ 
+ 		import();
+@@ -654,6 +880,14 @@
+ 		BX_TRACE("GLContext::destroy()");
+ 		if (NULL != m_display)
+ 		{
++#	if BX_PLATFORM_LINUX
++			if (NULL != m_waylandFramePacer)
++			{
++				bx::deleteObject(g_allocator, m_waylandFramePacer);
++				m_waylandFramePacer = NULL;
++			}
++#	endif // BX_PLATFORM_LINUX
++
+ 			EGL_CHECK(eglMakeCurrent(m_display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT) );
+ 			EGL_CHECK(eglDestroyContext(m_display, m_context) );
+ 			EGL_CHECK(eglDestroySurface(m_display, m_surface) );
+@@ -726,7 +960,14 @@
+ 
+ 		if (NULL != m_display)
+ 		{
+-			const bool vsync = !!(_resolution.reset & BGFX_RESET_VSYNC);
++			bool vsync = !!(_resolution.reset & BGFX_RESET_VSYNC);
++#	if BX_PLATFORM_LINUX
++			if (NULL != m_waylandFramePacer)
++			{
++				m_waylandVsync = vsync;
++				vsync = false;
++			}
++#	endif // BX_PLATFORM_LINUX
+ 			EGL_CHECK(eglSwapInterval(m_display, vsync ? 1 : 0) );
+ 		}
+ 	}
+@@ -761,6 +1002,13 @@
+ 		{
+ 			if (NULL != m_display)
+ 			{
++#	if BX_PLATFORM_LINUX
++				if (m_waylandVsync)
++				{
++					m_waylandFramePacer->waitAndRequestFrame();
++				}
++#	endif // BX_PLATFORM_LINUX
++
+ 				EGL_CHECK(eglSwapBuffers(m_display, m_surface) );
+ 			}
+ 		}
+--- a/src/glcontext_egl.h
++++ b/src/glcontext_egl.h
+@@ -33,6 +33,7 @@
+ namespace bgfx { namespace gl
+ {
+ 	struct SwapChainGL;
++	struct WaylandFramePacer;
+ 
+ 	struct GlContext
+ 	{
+@@ -45,6 +46,8 @@
+ #if BX_PLATFORM_LINUX
+ 			, m_waylandEglDll(NULL)
+ 			, m_eglWindow(NULL)
++			, m_waylandFramePacer(NULL)
++			, m_waylandVsync(false)
+ #endif
+ 			, m_msaaContext(false)
+ 		{
+@@ -77,6 +80,8 @@
+ #if BX_PLATFORM_LINUX
+ 		void*  m_waylandEglDll;
+ 		struct wl_egl_window *m_eglWindow;
++		WaylandFramePacer* m_waylandFramePacer;
++		bool m_waylandVsync;
+ #endif
+ 
+ 		// true when MSAA is handled by the context instead of using MSAA FBO

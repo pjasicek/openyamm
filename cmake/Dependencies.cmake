@@ -414,6 +414,7 @@ function(openyamm_fetch_bgfx_stack)
     openyamm_patch_bgfx("${bgfxSourceDir}" bgfx-gl-msaa-depth-resolve)
     openyamm_patch_bgfx("${bgfxSourceDir}" bgfx-gles-occlusion-query-result)
     openyamm_patch_bgfx("${bgfxSourceDir}" bgfx-egl-opaque-window)
+    openyamm_patch_bgfx("${bgfxSourceDir}" bgfx-egl-wayland-frame-pacing)
     openyamm_patch_bgfx("${bgfxSourceDir}" bgfx-metal-ios-depth-format)
     openyamm_patch_bgfx("${bgfxSourceDir}" bgfx-metal-msaa-store)
 

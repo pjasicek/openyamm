@@ -117,6 +117,21 @@ The fix was first applied by hand in a local `build/_deps/bgfx-src`, so the 1.9 
 2026-10-22) shipped without it while development builds looked correct. To check a build, take an engine screenshot
 outdoors with fog: its PNG alpha must be 255 everywhere.
 
+## Vertical sync on Wayland
+
+`bgfx-egl-wayland-frame-pacing.patch` keeps the EGL swap interval at 0 on Wayland and does the vertical sync wait in
+bgfx: before each swap `WaylandFramePacer` waits for the surface's frame callback on its own event queue, for at most
+50 ms. With a swap interval of 1 the driver waits inside `eglSwapBuffers` with no limit, and compositors send no frame
+callbacks to a window nobody can see (minimized, on another workspace, moved off the screen). The render thread then
+stopped, the main thread waited for it in `bgfx::frame()`, and the game stood still, ignored close requests and
+stopped loading until the window was shown again (GitHub issue 257). A hidden window now runs at about 20 FPS. SDL's
+own Wayland OpenGL code does the same, but bgfx makes its EGL context itself and does not use it.
+
+The pacer loads `libwayland-client.so.0` at run time and falls back to the EGL swap interval if that fails. X11 and
+VSync off are unchanged. To check a build, hide the window with VSync on: the game log's FPS lines continue and
+SIGTERM closes the game at once. A headless GNOME Shell (`gnome-shell --headless --unsafe-mode`, with Mesa's software
+renderer or NVIDIA) reproduces the stall without the patch.
+
 ## Metal depth-stencil format on iOS
 
 `bgfx-metal-ios-depth-format.patch` asks `isDepth24Stencil8PixelFormatSupported` only on macOS. The pinned Metal
