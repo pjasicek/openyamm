@@ -41,7 +41,7 @@ TEST_CASE("HouseVideoPlayer streams a complete OGV without predecoding the clip"
 
     OpenYAMM::Game::HouseVideoPlayer videoPlayer;
     REQUIRE(videoPlayer.initialize());
-    REQUIRE(videoPlayer.play(assetFileSystem, "thfpoor", "Videos/Houses", false));
+    REQUIRE(videoPlayer.play(assetFileSystem, "clporhs", "Videos/Houses", false));
 
     const std::chrono::steady_clock::time_point deadline =
         std::chrono::steady_clock::now() + std::chrono::seconds(5);
@@ -56,7 +56,7 @@ TEST_CASE("HouseVideoPlayer streams a complete OGV without predecoding the clip"
     videoPlayer.stop();
     CHECK_FALSE(videoPlayer.hasActiveFrame());
 
-    REQUIRE(videoPlayer.play(assetFileSystem, "elemair", "Videos/Houses", false));
+    REQUIRE(videoPlayer.play(assetFileSystem, "lmagshp", "Videos/Houses", false));
     const std::chrono::steady_clock::time_point audioDeadline =
         std::chrono::steady_clock::now() + std::chrono::seconds(5);
 
@@ -105,7 +105,7 @@ TEST_CASE("HouseVideoPlayer streams a complete OGV without predecoding the clip"
             0.2);
     }
 
-    REQUIRE(videoPlayer.play(assetFileSystem, "elemair", "Videos/Houses", true));
+    REQUIRE(videoPlayer.play(assetFileSystem, "lmagshp", "Videos/Houses", true));
     const std::chrono::steady_clock::time_point loopDeadline =
         std::chrono::steady_clock::now() + std::chrono::milliseconds(2500);
     presentedFrameSerial = 0;
@@ -131,7 +131,7 @@ TEST_CASE("HouseVideoPlayer streams a complete OGV without predecoding the clip"
     }
 
     CHECK_FALSE(videoPlayer.hasFinishedPlayback());
-    CHECK(videoPlayer.play(assetFileSystem, "elemair", "Videos/Houses", true));
+    CHECK(videoPlayer.play(assetFileSystem, "lmagshp", "Videos/Houses", true));
     REQUIRE_GE(presentedFrameTimestamps.size(), 20);
 
     for (size_t index = 1; index < presentedFrameTimestamps.size(); ++index)
