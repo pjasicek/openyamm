@@ -557,7 +557,7 @@ one is on.
   (`GameDataLoader::bindContentModItemArt`).
 - **Player characters** (step 8, [PCs and paperdolls](modding/PCS_AND_PAPERDOLLS.md#a-pc-in-a-content-mod)):
   `character_data` (`character_data.txt`, append and patch, `engine:character/<n>`) adds a portrait inside the mod's
-  `idRanges characters` (the game's are 1-90, 5001-5024, 9001-9059) on an existing `doll_type` (0-5): every doll layer
+  `idRanges characters` (the game's are 1-91, 5001-5024, 9001-9059) on an existing `doll_type` (0-5): every doll layer
   is a layer of a game row or an icon of the mod's own, and `face_prefix` is the mod's `<mod>_<name>` whose frames
   `<prefix>01.png` ... `56.png` (118 x 158) are among its icons (frame 01 required; a missing frame shows frame 01,
   `oymap mod check` warns) or a game row's prefix. `roster` (`roster.txt`, append and patch, `engine:roster/<n>`) adds

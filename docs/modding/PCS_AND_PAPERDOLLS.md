@@ -130,7 +130,7 @@ a face of her own on the game's MM7 woman `7pc07`, an adventurer of the roster, 
 that brings her into the party once the cult's pact is broken.
 
 1. **Numbers.** Declare `idRanges` `characters` (the portrait, a `character_data` number) and `roster` (the
-   adventurer). The game's portraits are 1–90, 5001–5024 and 9001–9059; its adventurers 1–52 and Xeen's 401–499.
+   adventurer). The game's portraits are 1–91, 5001–5024 and 9001–9059; its adventurers 1–52 and Xeen's 401–499.
    `oymap mod new` proposes free ranges.
 2. **The face.** 56 frames of 118 × 158 (transparent) in the mod's `assets/icons_x2/`, named
    `<mod>_<name>01.png` … `<mod>_<name>56.png` (`bloodmoon_isle_hunter01.png`): the icon lookup finds them by name,

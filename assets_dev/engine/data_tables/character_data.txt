@@ -88,6 +88,7 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 88	1	16	100	1	x	58	-52	backdoll	lzf4bod	none	lzf4lhd	lzf4lhu	lzf4lho	lzf4rhb	none	lzf4lhu	lzf4rhd	lzf4rhu	lzf4-	0	0	8052	11	Lizardfolk female 4	
 89	1	4	38	1	x	60	-47	6backdol	grlebod	none	grlelhd	grlelhu	grlelho	grlerhb	none	grlelhu	grlerhd	grlerhu	girle	0	0	1587	0	MM6 girl 5 (NPC 157 Heather Mitchell)	
 90	1	0	54	1	x	60	-47	6backdol	grlfbod	none	grlflhd	grlflhu	grlflho	grlfrhb	none	grlflhu	grlfrhd	grlfrhu	girlf	0	0	1588	7	MM6 girl 6, elf (doll of girla, face of pc31)	
+91	1	34	58	1	x	60	-47	6backdol	grlgbod	none	grlglhd	grlglhu	grlglho	grlgrhb	none	grlglhu	grlgrhd	grlgrhu	girlg	0	0	1589	8	MM6 girl 7, half-orc (girlb's leather doll and face, hair of 7pc20)	
 9001	0	4	90	0	x	30	-33	backdolm	9pc01bod	none	9pc01lho	9pc01lhu	9pc01lhd	9pc01rhb	pc07lwp1	9pc01lhu	9pc01rhd	9pc01rhu	9pc01-	0	0	9101	0	MM9 PC01 human male	mm9
 9002	1	16	81	1	x	60	-47	backdoll	9pc02bod	none	9pc02lhd	9pc02lhu	9pc02lho	9pc02rhb	pc18la2b	9pc02lhu	9pc02rhd	9pc02rhu	9pc02-	0	0	9102	0	MM9 PC02 human female	mm9
 9003	0	4	89	0	x	30	-33	backdolm	9pc03bod	none	9pc03lho	9pc03lhu	9pc03lhd	9pc03rhb	pc07lwp1	9pc03lhu	9pc03rhd	9pc03rhu	9pc03-	0	0	9103	0	MM9 PC03 human male	mm9
