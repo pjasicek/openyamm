@@ -19,7 +19,7 @@ earrings. Chosen on 2026-12-28 from ten seeds with different faces (seed 8). `gi
   crown completed by Qwen → `work/master.png`.
 - `expressions.py`: every frame in words, and the marks (eyes and mouth) that lay a head on a tilted frame.
 - `portrait_paint.py`: Qwen paints the frames from the master (`qwen_edit.py`, ComfyUI on port 8188). POSED frames that
-  build on another one (4 on 13; 32, 38, 55, 56 on `BACK`, her head thrown back; 39 on 38) need that one first.
+  build on another one (4 on 13; 32, 38, 55 on `BACK`, her head thrown back; 39 on 38) need that one first.
 - `portrait_frames.py`: paintings → 118 × 158 frames in the originals' oval; the drift of each painting is taken back
   from the hair, headband and ears, so the head stands still between frames.
 - `doll_front_in.py`, `prompts/doll_front.md`, `doll_front.py`: the doll's head looking straight ahead. The portrait

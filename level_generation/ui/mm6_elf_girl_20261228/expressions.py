@@ -1,7 +1,7 @@
 """The elf girl's portrait in words for portrait_paint.py and portrait_frames.py (master: work/master.png, seed 8)."""
 SKIN = {8: 0.42}  # poisoned: share of her own skin colour in the painting's tint (the user: less)
 PLACED = (4, 37, 38, 39)  # painted from a laid frame: cut where they were painted
-BACK = 60  # not a frame: her head thrown back, which 32, 38, 55 and 56 are painted from
+BACK = 60  # not a frame: her head thrown back, which 32, 38 and 55 are painted from
 TILT = (30, 31, 33, BACK)  # posed frames whose angle of view changes
 # another woman with the expression wanted, Qwen's image 2: girlb's photographic frame and an MM7 portrait
 MODEL = {2: 'source/girlb02.png', 49: '../../../assets_dev/engine/icons_x2/9pc60-49.png'}
@@ -9,7 +9,7 @@ EYES = (13, 17)  # blinking and looking up: frame 01 with only the eyes of the p
 PEEK = 10  # frame 36 is this frame sinking out of the picture
 # frames painted from the master: size, and how far down they are laid (frame pixels); no ear leaves the oval
 HOME = {25: (1, 0), 26: (1, 0), 27: (1, 0), 28: (1, 0), 29: (1, 0), 31: (1, 0), 33: (0.95, 0),
-        30: (1.08, 8), 32: (1.08, 14), 35: (1, 0), 55: (1.08, 14), 56: (1.08, 14)}
+        30: (1.08, 8), 32: (1.08, 14), 35: (1, 0), 55: (1.08, 14)}
 SHUT = 'Both eyes are completely closed, the lids fully down, no iris visible.'
 LOOK = ('Only her eyeballs move, she glances out of the corner of her eyes to the {0} edge of the picture: both '
         'light blue irises sit in the {0} corners of the eyes, the white shows on the {1} side of them. Her head '
@@ -96,6 +96,9 @@ STILL = {
          'together with a short crease between them, the eyes squeezed to narrow slits, the teeth clenched and visible '
          'between tense lips pulled wide, the jaw tight, the nose slightly wrinkled. Natural skin colour, dry skin. No '
          'tears, no sweat, not sad, no smile.'),
+    56: ('She calls out loudly and heartily to a friend across the street: lively open eyes that look at the viewer, '
+         'both eyebrows raised a little, the mouth wide open in a loud, friendly call, higher than wide, the upper '
+         'teeth visible. Not frightened, not angry, no laugh, no wrinkles on the forehead.'),
 }
 TURNED = {
     25: QUARTER.format('left'),
@@ -142,7 +145,6 @@ POSED = {
              'the jaw slack, the lips a little apart, the upper teeth visible. The rest of her skin keeps its '
              'natural colour. ' + SHUT),
     55: (BACK, 'She laughs loudly with wide open mouth and visible upper teeth, cheeks raised. ' + SHUT),
-    56: (BACK, 'She screams: eyes wide open, eyebrows drawn together, mouth very wide open.'),
 }
 POSE = ('A real photograph. Change only the expression of the woman in image 1: {0} Everything else stays exactly '
         'as in image 1: the same woman, the same tilt of the head and the same angle of view, the same position and '
