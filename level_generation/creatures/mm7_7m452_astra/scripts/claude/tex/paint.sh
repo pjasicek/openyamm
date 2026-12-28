@@ -1,0 +1,13 @@
+#!/bin/bash
+# paint.sh <set> [view ...]: one Codex worker paints the views of one set (references_repaint/CODEX_BRIEF.md) in a shared slot
+R=/home/pjasicek/github/OpenYAMM; P=$R/level_generation/creatures/mm7_7m452_astra; s=$1; shift; export TMPDIR=$P/work/tmp; V="$*"
+[ -n "$V" ] || V=$($P/../claude_shared/gltf_venv/bin/python -c "import sys; sys.path.insert(0,'$P/scripts/claude/tex'); import tx; print(*tx.SETS['$s']['views'])")
+I=(); N=""; X=""
+for v in $V; do I+=(-i $P/work/tex/views/${s}_$v.png); N="$N ${s}_$v.png"; done
+case $s in tunic) [ "$V" = back ] && { I=(-i $P/references_repaint/tunic_front.png "${I[@]}"); X=" The very first image is the finished FRONT of the same tunic: keep exactly its line spacing, its dense rows of narrow parallel grooves (five to eight side by side in every swirl), its colour and contrast; do not repaint it and do not copy its chest and belly forms."; };; skirt) I=(-i $P/work/tex/swatch_hide.png "${I[@]}"); X=" The very first image is a swatch of the finished tunic hide (material, line width and colour reference only, do not repaint it).";; fleece) [ -e $P/references_repaint/hem_front.png ] && { I=(-i $P/references_repaint/hem_front.png "${I[@]}"); X=" The very first image is the finished hem picture (material reference only)."; };;
+ arms|hands|chest) [ -e $P/references_repaint/face_front.png ] && { I=(-i $P/references_repaint/face_front.png "${I[@]}"); X=" The very first image is the finished head (reference for the skin's colour and grain only, do not repaint it)."; };; esac
+case $s in face|knot|chest) D=design_head;; tunic|skirt|hem|fleece|belt|cuffs|arms|hands) D=design_trunk;; hose|boots) D=design_legs;; *) D=design_bill;; esac; I+=(-i $P/work/tex/$D.png)
+mkdir -p $P/work/tex/codex
+$R/level_generation/creatures/claude_shared/codex_slot.sh timeout 2400 codex exec "Follow the brief in level_generation/creatures/mm7_7m452_astra/references_repaint/CODEX_BRIEF.md exactly, set '$s' only.$X The renders to paint over are, in this order:$N. The last image is the enlarged original sprite. Produce one picture per render with your built-in image generation tool, one generation per picture, never several views in one picture, and save them in level_generation/creatures/mm7_7m452_astra/references_repaint/ under exactly these names. Touch nothing else in the repository." \
+ -c model_reasoning_effort=medium -C $R -s workspace-write --add-dir ~/.codex/generated_images -o $P/work/tex/codex/$s.md "${I[@]}" < /dev/null > $P/work/tex/codex/$s.log 2>&1
+echo "== $s $?"; for v in $V; do ls -la $P/references_repaint/${s}_$v.png | cut -c24-; done

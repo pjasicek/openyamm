@@ -8730,8 +8730,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             return false;
         }
         const std::array<std::pair<const char *, float>, 8> clips = {{{"Standing", 2.0f},
-            {"Walking", 0.8f}, {"Running", 44.0f / 60.0f}, {"Attack", 1.55f},
-            {"Hit", 0.6f}, {"Death", 1.5f}, {"Dead", 1.0f}, {"Fidget", 1.25f}}};
+            {"Walking", 0.8f}, {"Running", 44.0f / 60.0f}, {"Attack", 1.9f},
+            {"Hit", 0.6f}, {"Death", 1.5f}, {"Dead", 1.0f}, {"Fidget", 2.5f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pShared->findClip(name);

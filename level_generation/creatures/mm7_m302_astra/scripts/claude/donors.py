@@ -1,0 +1,7 @@
+"""donors.py <glb> <out.jpg> <view eye|right> <donor key> ...: library blows on the new body, side by side, aligned on the fastest moment of the club head (taken as the hit); the last row is the finished Attack of <glb>.
+Keys resolve in work/claude/donors.json (not tracked). First and last frames are drawn into his stand."""
+from audition import *
+glb, out, view, ks = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]; fig = Fig(glb); off = (-12, -8, -5, -3, -1, 0, 3, 8); rows = []; cm = victim(H=2.3, target=(0, .78, .15)) if view == 'eye' else cam(-90, 4, (0, .82, .15), 2.2); it = np.linalg.norm(fig.cv, axis=1).argmax(); names = dict(old='Codex round', king='dwarf king chop', orc='orc chop', bandit='bandit chop', mace2='mace blow 2 (raw)')
+for k in ks:
+    d = Donor(*J[k]); n = round(d.dur * 30) + 1; c = body(d, np.minimum(np.arange(n) / 30, d.dur)); finish(c, 0.); ride(c, fig); tip = np.array([c.p['Sword'][i] + c.R['Sword'][i] @ (fig.cv[it] * 1000) for i in range(n)]); sp = np.r_[0, np.linalg.norm(np.diff(tip, axis=0), axis=1)]; w = (np.arange(n) > n * .15) & (np.arange(n) < n * .8); h = int(np.argmax(sp * w)); rows.append([label(shot(*fig.pose(matrices(c, int(np.clip(h + o, 0, n - 1)))), fig.F, fig.col, cm, (340, 360)), f'{names[k]}  {o:+d}', o == 0) for o in off]); print(k, 'hit key', h, 'of', n - 1, 'tip m/s', round(float(sp[h] * .03), 1))
+rows.append([label(shot(*fig.pose(fig.at('Attack', (20 + o) / 30)), fig.F, fig.col, cm, (340, 360)), f'finished  {o:+d}', o == 0) for o in off]); sheet(rows, out)

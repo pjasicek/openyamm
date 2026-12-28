@@ -1,0 +1,11 @@
+"""merged.py <glb> <out.jpg> [club glb]: the poses of the merged final review, one tile per fault"""
+import sys; from pathlib import Path
+sys.path[:0] = [str(Path(__file__).resolve().parent / 'tex')]
+from texren import *
+g = Tex(Path(sys.argv[1]), 'm302_b1', [(Path(sys.argv[3]) if len(sys.argv) > 3 else P / 'export/mm7_m302_club_p.glb', 'Sword')]); s = (560, 520)
+def at(clip, t, j, o, a, e, h, n): c = g.at(clip, t)[j]; p = c[:3, 3] + np.array(o); return label(g.shot(clip, t, cam(a, e, p, h, 1.), s), f'{n}  {clip} {t:.2f} s')
+sheet([[at('Attack', .42, 'B_Head', (0, -.18, .05), -60, 12, .62, 'beard'), at('Attack', .533, 'B_Head', (0, -.18, .05), 0, 5, .62, 'beard'), at('Attack', .667, 'B_Head', (0, -.18, .05), 30, 5, .62, 'beard'), at('Attack', .733, 'B_Head', (0, -.18, .05), 0, 5, .62, 'beard'), at('Attack', .80, 'B_Head', (0, -.18, .05), 45, 5, .62, 'beard')],
+       [at('Hit', .20, 'B_L_Hand', (0, 0, 0), 20, 5, .30, 'left hand'), at('Dead', 0, 'B_L_Hand', (0, 0, 0), 20, 40, .30, 'left hand'), at('Death', .30, 'B_L_Hand', (0, 0, 0), 0, 5, .30, 'left hand'), at('Standing', 0, 'B_L_Hand', (0, 0, 0), 60, 0, .26, 'left hand'), at('Hit', .20, 'B_R_Foot', (0, .1, 0), -90, 5, .6, 'right ankle')],
+       [at('Attack', .667, 'B_Pelvis', (0, -.08, 0), -150, 5, .55, 'seat'), at('Standing', 0, 'B_Pelvis', (0, -.08, 0), 180, 5, .55, 'seat'), at('Attack', .667, 'B_Pelvis', (0, -.04, 0), 10, 5, .55, 'buckle'), at('Attack', 1.10, 'B_Pelvis', (0, -.04, 0), 10, 5, .55, 'buckle'), at('Hit', .165, 'B_Pelvis', (0, -.04, 0), 10, 5, .55, 'buckle')],
+       [at('Jog', .40, 'B_Pelvis', (0, -.04, 0), 10, 5, .55, 'buckle'), at('Death', .73, 'B_Pelvis', (0, .08, 0), 10, 5, .55, 'buckle'), at('Standing', 0, 'B_R_Foot', (.09, .08, .1), 0, 3, .55, 'ankles'), at('Standing', 0, 'B_R_Foot', (.09, .08, .1), -90, 3, .55, 'ankles'), at('Walking', .40, 'B_L_Foot', (0, .1, 0), 90, 3, .7, 'left ankle')],
+       [at('Death', .64, 'B_R_Foot', (0, -.02, 0), -90, 5, .8, 'heel'), at('Death', .76, 'B_L_Foot', (0, -.02, 0), 45, 5, .8, 'heel'), at('Death', .88, 'B_L_Foot', (0, -.02, 0), 90, 5, .8, 'heel'), at('Death', .27, 'B_Pelvis', (0, .15, 0), 0, 5, 1.7, 'thrown'), at('Dead', 0, 'B_Pelvis', (0, .15, -.2), -50, 20, 1.7, 'corpse')]], Path(sys.argv[2]))

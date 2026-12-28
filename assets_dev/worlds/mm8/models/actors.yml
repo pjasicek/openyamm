@@ -4741,10 +4741,10 @@ actors:
   skin: m632_a
   animation:
     run: Running
-    stride_length: 1.4009
-    run_stride_length: 2.896
+    stride_length: 1.375
+    run_stride_length: 2.565
     sprint: Sprint
-    sprint_stride_length: 3.1509
+    sprint_stride_length: 2.740
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4763,7 +4763,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m632_crossbow.glb
+  - model: worlds/mm8/models/mm8_m632_crossbow_astra.glb
     node: Crossbow
 
 - descriptor: Dark Dwarf B
@@ -4773,10 +4773,10 @@ actors:
   skin: m632_b
   animation:
     run: Running
-    stride_length: 1.4009
-    run_stride_length: 2.896
+    stride_length: 1.375
+    run_stride_length: 2.565
     sprint: Sprint
-    sprint_stride_length: 3.1509
+    sprint_stride_length: 2.740
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4795,7 +4795,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m632_crossbow.glb
+  - model: worlds/mm8/models/mm8_m632_crossbow_astra.glb
     node: Crossbow
 
 - descriptor: Dark Dwarf C
@@ -4805,10 +4805,10 @@ actors:
   skin: m632_c
   animation:
     run: Running
-    stride_length: 1.4009
-    run_stride_length: 2.896
+    stride_length: 1.375
+    run_stride_length: 2.565
     sprint: Sprint
-    sprint_stride_length: 3.1509
+    sprint_stride_length: 2.740
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4827,7 +4827,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m632_crossbow.glb
+  - model: worlds/mm8/models/mm8_m632_crossbow_astra.glb
     node: Crossbow
 
 

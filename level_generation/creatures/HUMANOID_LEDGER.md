@@ -1,6 +1,6 @@
 # MM6–MM8 humanoids: what is rebuilt and what is missing
 
-Written by `astra_prompts/build_ledger.py` on 2026-12-25 from the [job list](astra_prompts/README.md) and the installed models. Do not edit it here: change the
+Written by `astra_prompts/build_ledger.py` on 2026-12-28 from the [job list](astra_prompts/README.md) and the installed models. Do not edit it here: change the
 State column of the job list and run the script again.
 
 ## At a glance
@@ -8,12 +8,12 @@ State column of the job list and run the script again.
 | Section | MM6 | MM7 | MM8 | Done | Missing |
 |---|---:|---:|---:|---:|---:|
 | A. Do first | 6 of 6 | 7 of 7 | 4 of 4 | 17 | 0 |
-| B. Good candidates | 8 of 10 | 14 of 17 | 8 of 9 | 30 | 6 |
+| B. Good candidates | 10 of 10 | 17 of 17 | 9 of 9 | 36 | 0 |
 | C. Little to gain | 0 of 3 | 0 of 3 | 0 of 1 | 0 | 7 |
-| D. Human-shaped monsters | 1 of 9 | 1 of 9 | 1 of 17 | 3 | 32 |
+| D. Human-shaped monsters | 1 of 9 | 4 of 9 | 2 of 17 | 7 | 28 |
 | E. Poor fit | 0 of 7 | 0 of 8 | 0 of 5 | 0 | 20 |
 | Without an own job | 3 of 3 | 0 of 1 | - | 3 | 1 |
-| **All** | **18 of 38** | **22 of 45** | **13 of 36** | **53** | **66** |
+| **All** | **20 of 38** | **28 of 45** | **15 of 36** | **63** | **56** |
 
 Brief = the job description of one character. Project = its README; handoff = the state notes of the maker. Triangles are near / middle / far / farthest.
 Walk check = `claude_shared/gait_gate.py` on the walks and runs the game plays (sway and head bobbing; the limits are for people, so they say little about section E). Maps = random spawn lists, placed = set by hand.
@@ -37,7 +37,9 @@ Walk check = `claude_shared/gait_gate.py` on the walks and runs the game plays (
 | Follower of Baa with turban and staff | `mm6_mep` | [brief B05](astra_prompts/mm6/B05_mm6_mep.md), [project](mm6_mep_astra/README.md) | Astra | 10,300 / 4,768 / 1,960 / 1,000 | ok | not given yet |
 | Magyar swordswoman | `mm6_bar1` | [brief B06](astra_prompts/mm6/B06_mm6_bar1.md), [project](mm6_bar1_opus/README.md), [handoff](mm6_bar1_opus/HANDOFF.md) | Claude | 11,888 / 3,846 / 1,529 / 830 | ok | not given yet |
 | Cannibal man with spear and shield | `mm6_natm` | [brief B07](astra_prompts/mm6/B07_mm6_natm.md), [project](mm6_natm_opus/README.md), [handoff](mm6_natm_opus/HANDOFF.md) | Claude | 11,990 / 3,841 / 1,609 / 898 | ok | not given yet |
+| Cannibal woman with curved blade and long shield | `mm6_natf` | [brief B08](astra_prompts/mm6/B08_mm6_natf.md), [project](mm6_natf_astra/README.md), [handoff](mm6_natf_astra/HANDOFF.md) | Astra | 12,000 / 3,989 / 1,600 / 900 | ok | accepted |
 | Dwarf | `mm6_dwa1` | [brief B09](astra_prompts/mm6/B09_mm6_dwa1.md), [project](mm6_dwa1_opus/README.md), [handoff](mm6_dwa1_opus/HANDOFF.md) | Claude | 10,834 / 3,485 / 1,500 / 904 | ok | not given yet |
+| Merchant | `mm6_mer1` | [brief B10](astra_prompts/mm6/B10_mm6_mer1.md), [project](mm6_mer1_astra/README.md), [handoff](mm6_mer1_astra/HANDOFF.md) | Astra | 11,944 / 4,004 / 1,678 / 997 | ok | accepted |
 | Lich | `mm6_lch` | [brief D01](astra_prompts/mm6/D01_mm6_lch.md), [project](mm6_lch_opus/README.md), [handoff](mm6_lch_opus/HANDOFF.md) | Claude | 11,851 / 6,299 / 2,259 / 1,211 | ok | reviewed, committed |
 | Peasant woman | `mm6_pfem` | [project](mm6_pfem_astra/README.md) | Astra | 11,476 / 5,200 / 2,400 / 1,250 | ok | used as the example |
 | New Sorpigal guard | `mm6_gua` | [project](mm6_gua_astra/README.md) | Astra | 11,948 / 5,040 / 2,200 / 1,200 | ok | used as the example |
@@ -57,18 +59,24 @@ Walk check = `claude_shared/gait_gate.py` on the walks and runs the game plays (
 | Warlock woman | `mm7_m426` | [brief B01](astra_prompts/mm7/B01_mm7_m426.md), [project](mm7_m426_astra/README.md) | Astra | 11,962 / 5,792 / 2,500 / 1,014 | ok | not given yet |
 | Sorcerer with staff | `mm7_m274` | [brief B02](astra_prompts/mm7/B02_mm7_m274.md), [project](mm7_m274_opus/README.md), [handoff](mm7_m274_opus/HANDOFF.md) | Claude | 11,929 / 5,489 / 2,444 / 1,197 | ok | reviewed, committed |
 | Dwarf woman | `mm7_m312` | [brief B03](astra_prompts/mm7/B03_mm7_m312.md), [project](mm7_m312_opus/README.md), [handoff](mm7_m312_opus/HANDOFF.md) | Claude | 11,843 / 4,999 / 2,533 / 1,505 | ok | reviewed, committed |
+| Dwarf man with cap and beard | `mm7_m302` | [brief B04](astra_prompts/mm7/B04_mm7_m302.md), [project](mm7_m302_astra/README.md), [handoff](mm7_m302_astra/HANDOFF.md) | Astra | 11,952 / 3,353 / 1,381 / 760 | ok | accepted |
 | Goblin woman | `mm7_m442` | [brief B05](astra_prompts/mm7/B05_mm7_m442.md), [project](mm7_m442_opus/README.md), [handoff](mm7_m442_opus/HANDOFF.md) | Claude | 11,585 / 4,784 / 2,473 / 1,640 | ok | reviewed, committed |
+| Goblin man | `mm7_7m452` | [brief B06](astra_prompts/mm7/B06_mm7_7m452.md), [project](mm7_7m452_astra/README.md), [handoff](mm7_7m452_astra/HANDOFF.md) | Astra | 11,368 / 3,494 / 1,446 / 823 | ok | accepted |
 | Dwarven soldier | `mm7_m190` | [brief B07](astra_prompts/mm7/B07_mm7_m190.md), [project](mm7_m190_opus/README.md), [handoff](mm7_m190_opus/HANDOFF.md) | Claude | 11,986 / 5,299 / 1,919 / 1,300 | ok | reviewed, committed |
 | Cleric of the Moon | `mm7_m170` | [brief B08](astra_prompts/mm7/B08_mm7_m170.md), [project](mm7_m170_opus/README.md), [handoff](mm7_m170_opus/HANDOFF.md) | Claude | 11,937 / 5,234 / 1,761 / 859 | ok | reviewed, committed |
 | Archer with horned helmet | `mm7_m154` | [brief B09](astra_prompts/mm7/B09_mm7_m154.md), [project](mm7_m154_opus/README.md) | Claude | 11,661 / 4,998 / 2,295 / 1,298 | ok | accepted |
 | Bandit | `mm7_m226` | [brief B10](astra_prompts/mm7/B10_mm7_m226.md), [project](mm7_m226_opus/README.md), [handoff](mm7_m226_opus/HANDOFF.md) | Claude | 11,956 / 4,799 / 2,366 / 1,577 | ok | accepted |
 | Soldier woman | `mm7_m222` | [brief B11](astra_prompts/mm7/B11_mm7_m222.md), [project](mm7_m222_opus/README.md), [handoff](mm7_m222_opus/HANDOFF.md) | Claude | 11,887 / 3,399 / 1,349 / 789 | ok | not given yet |
+| Elven archer woman | `mm7_m214` | [brief B12](astra_prompts/mm7/B12_mm7_m214.md), [project](mm7_m214_astra/README.md), [handoff](mm7_m214_astra/HANDOFF.md) | Astra | 11,971 / 3,885 / 1,599 / 899 | ok | accepted |
 | Elven warrior with painted vines | `mm7_m218` | [brief B13](astra_prompts/mm7/B13_mm7_m218.md), [project](mm7_m218_opus/README.md) | Claude | 11,730 / 4,965 / 1,871 / 987 | ok | accepted |
 | Thief with mask | `mm7_m410` | [brief B14](astra_prompts/mm7/B14_mm7_m410.md), [project](mm7_m410_opus/README.md), [handoff](mm7_m410_opus/HANDOFF.md) | Claude | 11,267 / 3,900 / 1,500 / 840 | ok | not given yet |
 | Cleric of the Sun | `mm7_m174` | [brief B15](astra_prompts/mm7/B15_mm7_m174.md), [project](mm7_m174_opus/README.md), [handoff](mm7_m174_opus/HANDOFF.md) | Claude | 11,732 / 3,484 / 1,594 / 883 | ok | not given yet |
 | Necromancer woman | `mm7_m294` | [brief B16](astra_prompts/mm7/B16_mm7_m294.md), [project](mm7_m294_opus/README.md), [handoff](mm7_m294_opus/HANDOFF.md) | Claude | 11,911 / 5,027 / 2,237 / 1,457 | ok | accepted |
 | Vampire | `mm7_m422` | [brief B17](astra_prompts/mm7/B17_mm7_m422.md), [project](mm7_m422_opus/README.md) | Claude | 11,898 / 5,046 / 2,258 / 1,176 | ok | accepted |
 | Goblin soldier | `mm7_m246` | [brief D01](astra_prompts/mm7/D01_mm7_m246.md), [project](mm7_m246_opus/README.md), [handoff](mm7_m246_opus/HANDOFF.md) | Claude | 11,960 / 4,773 / 2,988 / 1,509 | ok | reviewed, committed |
+| Ghoul | `mm7_m470` | [brief D02](astra_prompts/mm7/D02_mm7_m470.md), [project](mm7_m470_astra/README.md), [handoff](mm7_m470_astra/HANDOFF.md) | Astra | 11,948 / 3,531 / 1,416 / 724 | ok | accepted |
+| Zombie holding his own arm | `mm7_m438` | [brief D03](astra_prompts/mm7/D03_mm7_m438.md), [project](mm7_m438_astra/README.md), [handoff](mm7_m438_astra/HANDOFF.md) | Astra | 11,746 / 3,599 / 1,497 / 897 | over the limit | accepted |
+| Wight | `mm7_m430` | [brief D04](astra_prompts/mm7/D04_mm7_m430.md), [project](mm7_m430_astra/README.md), [handoff](mm7_m430_astra/HANDOFF.md) | Astra | 11,993 / 3,924 / 1,571 / 888 | ok | accepted |
 
 ### MM8
 
@@ -86,7 +94,9 @@ Walk check = `claude_shared/gait_gate.py` on the walks and runs the game plays (
 | Wererat in human form | `mm8_m444` | [brief B06](astra_prompts/mm8/B06_mm8_m444.md), [project](mm8_m444_opus/README.md), [handoff](mm8_m444_opus/HANDOFF.md) | Claude | 11,860 / 5,000 / 1,900 / 1,200 | ok | accepted |
 | Mercenary | `mm8_m656` | [brief B07](astra_prompts/mm8/B07_mm8_m656.md), [project](mm8_m656_opus/README.md) | Claude | 11,778 / 4,800 / 2,300 / 1,289 | ok | accepted |
 | Dragon hunter | `mm8_m456` | [brief B08](astra_prompts/mm8/B08_mm8_m456.md), [project](mm8_m456_opus/README.md), [handoff](mm8_m456_opus/HANDOFF.md) | Claude | 10,073 / 3,699 / 1,380 / 799 | ok | not given yet |
+| Dark dwarf with crossbow | `mm8_m632` | [brief B09](astra_prompts/mm8/B09_mm8_m632.md), [project](mm8_m632_astra/README.md), [handoff](mm8_m632_astra/HANDOFF.md) | Astra | 12,000 / 3,993 / 1,598 / 900 | ok | accepted |
 | Lizardman villager | `mm8_lizardman_peasant` | [brief D01](astra_prompts/mm8/D01_mm8_lizardman_peasant.md), [project](mm8_lizardman_peasant_opus/README.md), [handoff](mm8_lizardman_peasant_opus/HANDOFF.md) | Claude | 11,711 / 6,131 / 3,255 / 1,870 | ok | reviewed, committed |
+| Ogre warrior | `mm8_m440` | [brief D06](astra_prompts/mm8/D06_mm8_m440.md), [project](mm8_m440_astra/README.md), [handoff](mm8_m440_astra/HANDOFF.md) | Astra | 11,986 / 3,399 / 1,421 / 808 | over the limit | accepted |
 
 ## Missing
 
@@ -96,16 +106,9 @@ In the order of the job list: the section first, then how often you meet the cha
 
 Nothing missing.
 
-### B. Good candidates (6)
+### B. Good candidates (0)
 
-| Character | Game | Model | Brief | Today | Placed | Maps | Walk check |
-|---|---|---|---|---|---:|---:|---|
-| Cannibal woman with curved blade and long shield | MM6 | `mm6_natf` | [B08](astra_prompts/mm6/B08_mm6_natf.md) | Reads well from afar; face and hands are simple. | 0 | 2 | over the limit |
-| Dark dwarf with crossbow | MM8 | `mm8_m632` | [B09](astra_prompts/mm8/B09_mm8_m632.md) | Good; dark and noisy. | 0 | 2 | over the limit |
-| Elven archer woman | MM7 | `mm7_m214` | [B12](astra_prompts/mm7/B12_mm7_m214.md) | Open vest on a flat torso, bare feet. | 8 | 1 | over the limit |
-| Goblin man | MM7 | `mm7_7m452` | [B06](astra_prompts/mm7/B06_mm7_7m452.md) | Good outline, simple face and hands. | 11 | 0 | over the limit |
-| Dwarf man with cap and beard | MM7 | `mm7_m302` | [B04](astra_prompts/mm7/B04_mm7_m302.md) | Good body, beard like a solid block. | 9 | 0 | over the limit |
-| Merchant | MM6 | `mm6_mer1` | [B10](astra_prompts/mm6/B10_mm6_mer1.md) | Rebuilt on the MM9 rig and fine from afar, but you hardly ever meet him. | 1 | 0 | over the limit |
+Nothing missing.
 
 ### C. Little to gain (7)
 
@@ -119,15 +122,11 @@ Nothing missing.
 | Hooded monk | MM7 | `mm7_m290` | [C02](astra_prompts/mm7/C02_mm7_m290.md) | Already good: robe, folded arms, face in a hood. | 0 | 2 | over the limit |
 | Tolberti and Robert the Wise | MM7 | `mm7_m475` | [C03](astra_prompts/mm7/C03_mm7_m475.md) | Already good, and there are only two of them in one map. | 2 | 1 | ok |
 
-### D. Human-shaped monsters (32)
+### D. Human-shaped monsters (28)
 
 | Character | Game | Model | Brief | Today | Placed | Maps | Walk check |
 |---|---|---|---|---|---:|---:|---|
-| Ghoul | MM7 | `mm7_m470` | [D02](astra_prompts/mm7/D02_mm7_m470.md) | Good; laced leather suit, claws. | 0 | 6 | over the limit |
-| Wight | MM7 | `mm7_m430` | [D04](astra_prompts/mm7/D04_mm7_m430.md) | Good: skull, rags, long robe. | 0 | 6 | over the limit |
-| Ogre warrior | MM8 | `mm8_m440` | [D06](astra_prompts/mm8/D06_mm8_m440.md) | Good. | 2 | 5 | over the limit |
 | Ratman with sword | MM8 | `mm8_ratman` | [D11](astra_prompts/mm8/D11_mm8_ratman.md) | Good pose; body lost in brown. | 2 | 5 | over the limit |
-| Zombie holding his own arm | MM7 | `mm7_m438` | [D03](astra_prompts/mm7/D03_mm7_m438.md) | Plain grey body, painted wounds. | 0 | 5 | over the limit |
 | Skeleton warrior | MM7 | `mm7_m398` | [D06](astra_prompts/mm7/D06_mm7_m398.md) | Good: rotten armour, arrows in the back. | 0 | 5 | over the limit |
 | Ether Knight | MM8 | `mm8_m604` | [D14](astra_prompts/mm8/D14_mm8_m604.md) | Good. Wrapped like a mummy, fur collar. | 0 | 5 | over the limit |
 | Golem | MM7 | `mm7_m254` | [D07](astra_prompts/mm7/D07_mm7_m254.md) | Good. Large smooth body. | 7 | 4 | over the limit |

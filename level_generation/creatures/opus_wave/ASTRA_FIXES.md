@@ -81,3 +81,43 @@ State 27 December: all five installed on the user's word, committed 28 December.
 - The sign of a distance at the edge of open cloth means nothing (W51). A gate must take its numbers from the clip script, not from a copy (M73).
 - Prove each new test: push the club 50 mm into him and see that it reports (M32).
 - A script with several processes without a thread limit loaded the whole PC to 140 (Z82).
+
+## Lead E: mm8_m632, mm7_m302, mm7_m214, mm7_7m452, mm6_natf (December 2026)
+
+K = dark dwarf mm8_m632, C = dwarf with club mm7_m302, E = elf archer mm7_m214, B = goblin with billhook mm7_7m452, N = cannibal woman mm6_natf. `C9` is entry F9 in the dwarf's log; natf's letters are kept (`N-Q9` is entry Q9).
+Only what is not already in lead F's section. Many of its ten faults came back here too: masks for faces (E1, B13, N-F5), sausages for hair and fleece (K10, C10, C13, B29), limbs off by 10 % and more (K16, C17, E3, B11, B46), sleepy blows (K1, C2, B1).
+
+### What three outside reviewers still found on "finished" models
+
+Every one of these had passed all gates. Look for them before a review.
+
+1. **An elbow or wrist that flips in one or two frames** (K48, B22). Contacts and gait gates do not see it: `opus_wave/forearm_turn.py`, over about 20 degrees per 1/60 s needs a look.
+2. **A second blow on the way back.** The weapon rises through the victim's place during the recovery (B52). Plot the tip over the whole clip, not only to the hit.
+3. **A closed fist that turns or slides on the shaft** (B53, K57). Measure the finger base in the weapon's own frame.
+4. **A bow that does not bend while the string grows** (E49), a string through the fingers (E49), an arrow that flips in the hand (E50).
+5. **The sole stays level and the ankle folds** (C55, B55); a standing foot slides in the fall (E51); the calf sinks into the thigh in the run (N-Q9). Legs carried over from an accepted model cured the gaits of C and N in one step.
+6. **The hem folds up to the belt on the raised thigh** (B51, C60, K61). The upper rows follow the pelvis, the thigh moves only the lower ones.
+7. **Skin through bracers and straps in a twist** (B47, E48). Same weights as the skin below, covered skin inset.
+8. **The second half of a native clip is missing** (N-Q11, C58): compare every native frame of Hit and Death, not the first ones.
+9. **A dark stain between the legs by day**, from normals, colour and occlusion together (E45). Take the maps away one at a time to find the source.
+10. **Muscles modelled through cloth** (B44, B50). Softer paint alone is not enough at 5 m: shape and normal map too.
+
+### Far levels: holes
+
+`see_through.py` on LOD1 to LOD3 belongs to the gates; `check_glb.py` and the level board show nothing. Open levels had 1,100 to 17,300 rays, closed ones 0 to 440 (K62, C62, E54).
+
+- Do not drop hidden faces before the reduction: closed pieces open and small ones starve (K62). Weld cloth and lining into one piece first; the free edge of the lining ends about 5 mm under the skin and moves with it (E54).
+- Every piece gets its own share of triangles; open tubes get dark lids; what is still seen from behind gets a front-facing copy on the same corners and bones (K62, C62).
+- The test cannot find air between two closed parts whose faces all point outward, such as the bands of a drawn bow (E55).
+- Clothing never covers less on a far level: count skin where LOD0 has cloth (E54, B59).
+
+### Paint
+
+- Weave and normal map run in one direction across UV edges; a Z of broken weave on the seat was visible at 1 m (E52).
+- One round of about 30 to 60 single-view pictures replaced a whole texture that the user had rejected (B39 to B45). Skin, hide, knit and boots each had their own pictures.
+- Fur locks need strands painted along each lock and shaded roots, else they read as folded paper (N-Q2, N-Q16).
+
+### Process
+
+- One review pass, then High and Medium findings together with the far levels in one round; further passes found mostly Low points and cost hours.
+- Give the reviewers a frozen `ready/`, let the worker go on in another folder, and start the merged list from the newest file, not from the reviewed one.

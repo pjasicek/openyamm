@@ -1,0 +1,5 @@
+"""lengths.py [rig.npz clips.npz]: Walking frame 17 (hanging arm), centimetres below the crown, against the native walk phase wc2"""
+import sys; from pathlib import Path; W = str(Path(__file__).resolve().parents[2] / 'work/claude') + '/'; a = sys.argv[1:] or [W + 'rig.npz', W + 'clips.npz']; from kit import *
+b = Rig(a[0]); r, p = clips(a[1])['Walking']; i = 17; v = b.skin(r[i], p[i]); IX = b.i; tag = np.asarray(b.tag); sk = np.unique(b.f[tag == 'Skin']); J = p[i]
+hd = sk[np.linalg.norm(v[sk][:, :2] - J[IX['B_Head']][:2], axis=1) < .12]; cr = v[hd][:, 2].max(); hand = sk[np.linalg.norm(v[sk] - J[IX['B_R_Hand']], axis=1) < .25]; cu = np.unique(b.f[tag == 'CuffR']); fd = lambda z: (cr - z) * 100
+for n, s, m in (('elbow', 60., fd(J[IX['B_R_Forearm']][2])), ('upper edge of the bracer', 67., fd(v[cu][:, 2].max())), ('lower edge of the bracer', 81., fd(v[cu][:, 2].min())), ('fingertips', 97.7, fd(v[hand][:, 2].min()))): print(f'{n:26s} sprite {s:5.1f}  model {m:5.1f}  {m - s:+.1f} cm {"" if abs(m - s) <= 2.6 else "OVER"}')

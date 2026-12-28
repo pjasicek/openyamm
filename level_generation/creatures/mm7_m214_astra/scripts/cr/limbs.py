@@ -1,0 +1,7 @@
+"""The limb table: the finished mesh (skin and cloth, without lids) cut across the bone, smallest and largest width in mm, next to the sprite."""
+from view import *
+M = Model(face=False); X = M.v
+def cut(p, q, t, parts, mats=('Skin',)):
+    a, b = M.pos[RIG.ix[p]], M.pos[RIG.ix[q]]; d = unit(b - a); c = a + (b - a) * t; f = M.f[np.isin(M.m, mats) & np.isin(M.p[M.f], parts).any(1) & (X[M.f][:, :, 0].min(1) > (.17 if 'Arm.L' in parts else -1))]; e = np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); h = (X - c) @ d; e = e[h[e[:, 0]] * h[e[:, 1]] < 0]; u = X[e[:, 0]] + (X[e[:, 1]] - X[e[:, 0]]) * (h[e[:, 0]] / (h[e[:, 0]] - h[e[:, 1]]))[:, None] - c; x = unit(np.cross(d, [0, 1., 0] if abs(d[1]) < .9 else [1., 0, 0])); y = np.cross(d, x); w = [1000 * np.ptp(u @ (x * np.cos(o) + y * np.sin(o))) for o in np.linspace(0, np.pi, 24, endpoint=False)]; return f'{min(w):4.0f} {max(w):4.0f}'
+A = ['Arm.L', 'Mail.L', 'Hand.L']; L = ['Leg.L', 'Boot.L']
+for n, *k in (('neck .5', 'B_Neck', 'B_Head', .5, ['Neck', 'Head', 'Chest']), ('upper arm .5', 'B_L_UpperArm', 'B_L_Forearm', .5, A), ('upper arm .75', 'B_L_UpperArm', 'B_L_Forearm', .75, A), ('elbow', 'B_L_Forearm', 'B_L_Hand', .05, A), ('bracer .4', 'B_L_Forearm', 'B_L_Hand', .4, ['Mail.L'], ('Guard',)), ('wrist .97', 'B_L_Forearm', 'B_L_Hand', .97, A), ('thigh .4', 'B_L_Thigh', 'B_L_Calf', .4, L, ('Trousers',)), ('knee', 'B_L_Calf', 'B_L_Foot', 0., L, ('Trousers',)), ('calf .35', 'B_L_Calf', 'B_L_Foot', .35, L, ('Trousers',)), ('ankle .9', 'B_L_Calf', 'B_L_Foot', .9, L)): print(f'{n:14s}', cut(*k))

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# paint7.sh: second nape: same hair as the fourth beard (the first one had flat flaps with wood grain); softened renders from work/tmp/soft_nape.py
+R=/home/pjasicek/github/OpenYAMM; P=$R/level_generation/creatures/mm7_m302_astra; X=$P/work/tex; export TMPDIR=$X/tmp; I=(); for v in front left back right; do I+=(-i $X/repaint/soft/nape_$v.png); done
+I+=(-i $P/references_repaint/claude/beard_front.png -i $P/references_repaint/claude/design.jpg)
+$R/level_generation/creatures/claude_shared/codex_slot.sh timeout 1700 codex exec "Follow the general rules of level_generation/creatures/mm7_m302_astra/references_repaint/claude/CODEX_BRIEF.md, set 'nape' only. Attached: four softened renders of the strip of hair at the back of the head (front, left, back, right: the images to edit), then the finished BEARD of the same man: the hair must be the same hair, then the sprite sheet.
+An earlier painting failed: broad flat flaps with grain like wood. Paint straight, loose, combed hair hanging down from the cap: hundreds of thin single strands (2 to 4 pixels wide), LIGHT strands over a DARK ground, some crossing at a small angle, darker at the top under the cap, a little lighter at the tips. No flaps, no planks, no ropes, no dark outline round any lock. Colours as in the beard picture: ground #3A2013, middle #6B3D1E, lit strands #A8703F. The outline stays exactly where the render has it; the inner side seen in the front view: plain dark combed hair.
+Produce the four images with your built-in image generation tool and save them as nape_front.png, nape_left.png, nape_back.png, nape_right.png next to the brief (overwrite). Touch nothing else in the repository." \
+  -c model_reasoning_effort=medium -C $R -s workspace-write --add-dir ~/.codex/generated_images -o $X/logs/codex_nape2.md "${I[@]}" < /dev/null > $X/logs/codex_nape2.log 2>&1
+echo "codex nape2 -> $?"

@@ -1,0 +1,15 @@
+"""One twill for the trousers instead of the twills of ten pictures (they met in a Z across the seat): lines of one slope and one spacing, laid by the true length round hips and legs, without a break at a
+chart border. The painted shade under the thread stays. lay(col, m, pos, mean) -> colour of the texels m; mean = the painted colour without its thread"""
+import numpy as np
+from scipy import ndimage
+BETA, PITCH = np.radians(36), .0058
+ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+def round_length(q, zz, centre, nb=96):
+    """q: points of the left half (x > 0). Table over height and angle: length along the cloth from the outermost point, to the back positive, to the front negative"""
+    T = np.zeros((len(zz), nb)); k = np.clip(np.round((q[:, 2] - zz[0]) / (zz[1] - zz[0])).astype(int), 0, len(zz) - 1); an = np.arctan2(q[:, 1] - centre[1][k], q[:, 0] - centre[0][k]); b = np.clip(((an + np.pi) / (2 * np.pi) * nb).astype(int), 0, nb - 1); rr = np.hypot(q[:, 0] - centre[0][k], q[:, 1] - centre[1][k]); R = np.bincount(k * nb + b, rr, len(zz) * nb); C = np.bincount(k * nb + b, minlength=len(zz) * nb); R, C = R.reshape(-1, nb), C.reshape(-1, nb); g = lambda x: ndimage.gaussian_filter(x, (2.0, 1.2), mode=('nearest', 'wrap')); R = g(R) / np.maximum(g(C.astype(float)), 1e-6); d = R * 2 * np.pi / nb; dr = np.diff(np.c_[R, R[:, :1]], axis=1); s = np.cumsum(np.hypot(d, np.minimum(np.abs(dr), .5 * d)), 1); s -= s[:, [nb // 2]]; s = ndimage.gaussian_filter(s, (12, 0), mode='nearest'); s = np.c_[s[:, :1] * 2 - s[:, 1:2], s, s[:, -1:] * 2 - s[:, -2:-1]]
+    return lambda p: (lambda kz, a: ndimage.map_coordinates(s, [kz, (a + np.pi) / (2 * np.pi) * nb + .5], order=3, mode='nearest'))((p[:, 2] - zz[0]) / (zz[1] - zz[0]), np.arctan2(p[:, 1] - np.interp(p[:, 2], zz, centre[1]), p[:, 0] - np.interp(p[:, 2], zz, centre[0])))
+def phase(p):
+    L = p * [1, 1, 1]; lf = p[:, 0] >= 0; q = np.c_[np.abs(p[:, 0]), p[:, 1:]]; zz = np.arange(q[:, 2].min(), q[:, 2].max() + .006, .006); mid = lambda f: np.interp(zz, zz[ok], np.array([f(q[np.abs(q[:, 2] - z) < .006]) for z in zz[ok]])); ok = np.array([(np.abs(q[:, 2] - z) < .006).sum() > 40 for z in zz]); my = ndimage.gaussian_filter1d(mid(lambda s: .5 * (s[:, 1].min() + s[:, 1].max())), 4); mx = ndimage.gaussian_filter1d(mid(lambda s: .5 * (s[:, 0].min() + s[:, 0].max())), 4)
+    leg = round_length(q, zz, (mx, my))(q); hip = round_length(q, zz, (0 * mx, my))(q); w = ss(.80, .93, q[:, 2]); s = leg * (1 - w) + hip * w; bk = (q[:, 0] < .006) & (q[:, 1] > .03) & (np.abs(q[:, 2] - .91) < .02); Lb = np.median(s[bk]); s = np.where(lf, s, 2 * Lb - s); print('twill: centre of the back at', round(float(Lb), 3), 'm from the side'); return (p[:, 2] * np.cos(BETA) + s * np.sin(BETA)) / PITCH
+def lay(m, pos, mean, noise3, amp):
+    p = pos[m]; f = phase(p) + .30 * noise3(p, 40, 21) + .10 * noise3(p, 9, 22); t = .5 + .5 * np.cos(2 * np.pi * f); t = (t - t.mean()) / t.std(); return mean * (1 + amp * t * np.clip(1 + .45 * noise3(p, 6, 23), .3, 1.7) + .045 * noise3(p, 2.2, 24))[:, None]

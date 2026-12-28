@@ -7677,22 +7677,22 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.22
-    run_stride_length: 1.7295
+    stride_length: 1.0354
+    run_stride_length: 1.6052
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.667
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
@@ -7710,22 +7710,22 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.22
-    run_stride_length: 1.7295
+    stride_length: 1.0354
+    run_stride_length: 1.6052
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.667
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
@@ -7743,22 +7743,22 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.22
-    run_stride_length: 1.7295
+    stride_length: 1.0354
+    run_stride_length: 1.6052
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.667
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
@@ -7776,22 +7776,22 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.22
-    run_stride_length: 1.7295
+    stride_length: 1.0354
+    run_stride_length: 1.6052
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.667
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
@@ -7809,22 +7809,22 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.22
-    run_stride_length: 1.7295
+    stride_length: 1.0354
+    run_stride_length: 1.6052
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.667
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
@@ -7842,22 +7842,22 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.22
-    run_stride_length: 1.7295
+    stride_length: 1.0354
+    run_stride_length: 1.6052
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.667
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
@@ -7875,22 +7875,22 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.22
-    run_stride_length: 1.7295
+    stride_length: 1.0354
+    run_stride_length: 1.6052
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.667
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
@@ -7908,22 +7908,22 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.22
-    run_stride_length: 1.7295
+    stride_length: 1.0354
+    run_stride_length: 1.6052
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.667
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
@@ -7941,22 +7941,22 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.22
-    run_stride_length: 1.7295
+    stride_length: 1.0354
+    run_stride_length: 1.6052
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.667
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
@@ -9918,29 +9918,29 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.957
-    run_stride_length: 1.7791
+    stride_length: 1.49
+    run_stride_length: 2.1
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.8
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_7m452_billhook.glb
+  - model: worlds/mm7/models/mm7_7m452_billhook_astra.glb
     node: Sword
   infected: true
 - descriptor: BaaInfected28 B
@@ -9951,29 +9951,29 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.957
-    run_stride_length: 1.7791
+    stride_length: 1.49
+    run_stride_length: 2.1
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.8
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_7m452_billhook.glb
+  - model: worlds/mm7/models/mm7_7m452_billhook_astra.glb
     node: Sword
   infected: true
 - descriptor: BaaInfected28 C
@@ -9984,29 +9984,29 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.957
-    run_stride_length: 1.7791
+    stride_length: 1.49
+    run_stride_length: 2.1
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.8
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_7m452_billhook.glb
+  - model: worlds/mm7/models/mm7_7m452_billhook_astra.glb
     node: Sword
   infected: true
 - descriptor: BaaInfected29 A
@@ -10017,29 +10017,29 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.957
-    run_stride_length: 1.7791
+    stride_length: 1.49
+    run_stride_length: 2.1
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.8
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_7m452_billhook.glb
+  - model: worlds/mm7/models/mm7_7m452_billhook_astra.glb
     node: Sword
   infected: true
 - descriptor: BaaInfected29 B
@@ -10050,29 +10050,29 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.957
-    run_stride_length: 1.7791
+    stride_length: 1.49
+    run_stride_length: 2.1
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.8
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_7m452_billhook.glb
+  - model: worlds/mm7/models/mm7_7m452_billhook_astra.glb
     node: Sword
   infected: true
 - descriptor: BaaInfected29 C
@@ -10083,29 +10083,29 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.957
-    run_stride_length: 1.7791
+    stride_length: 1.49
+    run_stride_length: 2.1
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.8
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_7m452_billhook.glb
+  - model: worlds/mm7/models/mm7_7m452_billhook_astra.glb
     node: Sword
   infected: true
 - descriptor: BaaInfected30 A
@@ -10116,29 +10116,29 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.957
-    run_stride_length: 1.7791
+    stride_length: 1.49
+    run_stride_length: 2.1
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.8
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_7m452_billhook.glb
+  - model: worlds/mm7/models/mm7_7m452_billhook_astra.glb
     node: Sword
   infected: true
 - descriptor: BaaInfected30 B
@@ -10149,29 +10149,29 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.957
-    run_stride_length: 1.7791
+    stride_length: 1.49
+    run_stride_length: 2.1
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.8
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_7m452_billhook.glb
+  - model: worlds/mm7/models/mm7_7m452_billhook_astra.glb
     node: Sword
   infected: true
 - descriptor: BaaInfected30 C
@@ -10182,29 +10182,29 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.957
-    run_stride_length: 1.7791
+    stride_length: 1.49
+    run_stride_length: 2.1
     upper_body_root: B_Spine
     look:
-      max_pitch_degrees: 25
-      max_yaw_degrees: 45
+      max_pitch_degrees: 15
+      max_yaw_degrees: 30
       nodes:
       - B_Neck
       - B_Head
     events:
       attack_melee:
-        impact: 0.29
+        impact: 0.8
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Jog
+    attack_melee: Attack
     attack_ranged: Standing
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_7m452_billhook.glb
+  - model: worlds/mm7/models/mm7_7m452_billhook_astra.glb
     node: Sword
   infected: true
 - descriptor: BaaWolf A

@@ -4474,10 +4474,10 @@ actors:
       hand_right: B_R_Hand
     cast: Cast
     run: Jog
-    stride_length: 1.8
-    run_stride_length: 2.85
+    stride_length: 1.48
+    run_stride_length: 2.65
     sprint: Sprint
-    sprint_stride_length: 4.11
+    sprint_stride_length: 3.41
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4501,9 +4501,9 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm6/models/mm6_natf_blade.glb
+  - model: worlds/mm6/models/mm6_natf_blade_astra.glb
     node: ForearmBlade
-  - model: worlds/mm6/models/mm6_natf_shield.glb
+  - model: worlds/mm6/models/mm6_natf_shield_astra.glb
     node: LeafShield
 - descriptor: PeasantF4 B
   model: worlds/mm6/models/mm6_natf.glb
@@ -4515,10 +4515,10 @@ actors:
       hand_right: B_R_Hand
     cast: Cast
     run: Jog
-    stride_length: 1.8
-    run_stride_length: 2.85
+    stride_length: 1.48
+    run_stride_length: 2.65
     sprint: Sprint
-    sprint_stride_length: 4.11
+    sprint_stride_length: 3.41
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4542,9 +4542,9 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm6/models/mm6_natf_blade.glb
+  - model: worlds/mm6/models/mm6_natf_blade_astra.glb
     node: ForearmBlade
-  - model: worlds/mm6/models/mm6_natf_shield.glb
+  - model: worlds/mm6/models/mm6_natf_shield_astra.glb
     node: LeafShield
   scale_reference: PeasantF4 A
 - descriptor: PeasantF4 C
@@ -4557,10 +4557,10 @@ actors:
       hand_right: B_R_Hand
     cast: Cast
     run: Jog
-    stride_length: 1.8
-    run_stride_length: 2.85
+    stride_length: 1.48
+    run_stride_length: 2.65
     sprint: Sprint
-    sprint_stride_length: 4.11
+    sprint_stride_length: 3.41
     upper_body_root: B_Spine
     look:
       nodes:
@@ -4584,9 +4584,9 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm6/models/mm6_natf_blade.glb
+  - model: worlds/mm6/models/mm6_natf_blade_astra.glb
     node: ForearmBlade
-  - model: worlds/mm6/models/mm6_natf_shield.glb
+  - model: worlds/mm6/models/mm6_natf_shield_astra.glb
     node: LeafShield
   scale_reference: PeasantF4 A
 # MM6 Follower / Mystic / Fanatic of Baa (613-615), mm6_mep_astra. Native stand 175 units.

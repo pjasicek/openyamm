@@ -24,6 +24,21 @@ sections C and E included, and 66 others without a brief (ledger, "Other creatur
 6. After an install: change the State in `../astra_prompts/README.md`, run `../astra_prompts/build_ledger.py` and `cooked_check.py`.
 7. Commit and push only when the user asks; only our own files, `assets_source` first. Other sessions have uncommitted work in the same tree.
 
+**Astra-built characters get a Claude round before the user sees them again (user, 26 Dec): [CLAUDE_TOUCHUP.md](CLAUDE_TOUCHUP.md).**
+
+**Lead E, since 27 Dec 2026 the shorter way, asked for by the user: one review pass, High and Medium only, far levels in the same round: [leade_shorter_20261227.md](lead_messages/leade_shorter_20261227.md).**
+
+**Lead E, started 2026-12-26 (Astra workers, asked for by the user; rules: [BATCH5_NOTES.md](BATCH5_NOTES.md); tasks and reviews: `lead_messages/<model>.md`).** CLAIMED: `mm6_natf`, `mm8_m632`, `mm7_m214`, `mm7_7m452`, `mm7_m302`, projects `<model>_astra/`.
+One Codex session per character; its id is in the project README and is resumed for every round. Nothing is installed or committed until the user says so. Lead F has `mm6_mer1`, `mm7_m470`, `mm7_m430`, `mm7_m438`, `mm8_m440`. **Since 26 Dec midday: no new Codex round after the running one; then one Claude worker per character ([BATCH8_NOTES.md](BATCH8_NOTES.md)).** **A model is done only after [FINAL_REVIEW.md](FINAL_REVIEW.md): three fresh reviewers, fixes, the same three again; LOD1 to LOD3 are reduced after that (user, 26 Dec).** **Lead E's three reviewers are Astra 6.3 xhigh (user, 27 Dec): `leade_review.sh`.**
+
+| Project | State (lead E) |
+|---|---|
+| `mm6_natf_astra` | INSTALLED 28 Dec 2026 on the user's word: body 3cbfe09f with far levels, shadows and rows; old weapon files removed where new ones replace them; back-up in work/before_install |
+| `mm8_m632_astra` | INSTALLED 28 Dec 2026 on the user's word: body 49774924 with far levels, shadows and rows; old weapon files removed where new ones replace them; back-up in work/before_install |
+| `mm7_m214_astra` | INSTALLED 28 Dec 2026 on the user's word: body e36afca9 with far levels, shadows and rows; old weapon files removed where new ones replace them; back-up in work/before_install |
+| `mm7_7m452_astra` | INSTALLED 28 Dec 2026 on the user's word: body 5c0ea84f with far levels, shadows and rows; old weapon files removed where new ones replace them; back-up in work/before_install |
+| `mm7_m302_astra` | INSTALLED 28 Dec 2026 on the user's word: body 393f3854 with far levels, shadows and rows; the club keeps its file name; back-up in work/before_install |
+
 **Lead F, started 2026-12-26 (Astra workers, asked for by the user; rules: [BATCH6_NOTES.md](BATCH6_NOTES.md); tasks and reviews: `lead_messages/<model>.md`).** CLAIMED: `mm6_mer1`, `mm7_m470`, `mm7_m430`, `mm7_m438`, `mm8_m440`, projects `<model>_astra/`.
 One Codex session per character, started and resumed with `leadf_run.sh`; id in the project README. Heavy jobs through `leadf_heavy.sh`. Nothing is installed or committed until the user says so.
 

@@ -63,7 +63,7 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | [B05](mm6/B05_mm6_mep.md) `mm6_mep` | Follower of Baa with turban and staff | Good identity, thin arms, staff floats beside the hand. | 2 | 0 | installed 2026-12-20 ([mm6_mep_astra](../mm6_mep_astra/README.md)), awaiting user review |
 | [B06](mm6/B06_mm6_bar1.md) `mm6_bar1` | Magyar swordswoman | Bare skin shows the old body: hard shoulders, flat stomach, stiff hair. | 2 | 0 | installed 2026-12-25 (`mm6_bar1_opus`), made by Claude instead of Astra; reduced and installed on the user's word |
 | [B07](mm6/B07_mm6_natm.md) `mm6_natm` | Cannibal man with spear and shield | Strong idea, weak anatomy in shoulders and knees. | 2 | 0 | installed 2026-12-25 (`mm6_natm_opus`), made by Claude instead of Astra; reduced and installed on the user's word |
-| [B08](mm6/B08_mm6_natf.md) `mm6_natf` | Cannibal woman with curved blade and long shield | Reads well from afar; face and hands are simple. | 2 | 0 | open |
+| [B08](mm6/B08_mm6_natf.md) `mm6_natf` | Cannibal woman with curved blade and long shield | Reads well from afar; face and hands are simple. | 2 | 0 | installed 2026-12-28 (`mm6_natf_astra`), made by Claude instead of Astra; accepted by the user and installed |
 | [B09](mm6/B09_mm6_dwa1.md) `mm6_dwa1` | Dwarf | Good already; hands and beard are simple. | 2 | 1 | installed 2026-12-25 (`mm6_dwa1_opus`), made by Claude instead of Astra; reduced and installed on the user's word |
 | [B10](mm6/B10_mm6_mer1.md) `mm6_mer1` | Merchant | Rebuilt on the MM9 rig and fine from afar, but you hardly ever meet him. | 0 | 1 | installed 2026-12-27 (`mm6_mer1_astra`), Claude and Astra, lead F; accepted by the user, committed 2026-12-28 |
 
@@ -122,15 +122,15 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | [B01](mm7/B01_mm7_m426.md) `mm7_m426` | Warlock woman | Torn-looking dark patches on the red skirt, hard folds, plain face. | 4 | 9 | installed 2026-12-19 (`mm7_m426_astra`), waiting for the user's verdict |
 | [B02](mm7/B02_mm7_m274.md) `mm7_m274` | Sorcerer with staff | Rich outfit; beard, hair and face are weak. | 4 | 15 | installed 2026-12-23 (`mm7_m274_opus`), made by Claude instead of Astra, new staff `mm7_m274_staff_opus`; reviewed by the user and committed 2026-12-23 |
 | [B03](mm7/B03_mm7_m312.md) `mm7_m312` | Dwarf woman | Ragged white edges on the apron, simple face. | 0 | 21 | installed 2026-12-23 (`mm7_m312_opus`), made by Claude instead of Astra; new scissors attack, also on the nine Rise of Baa rows; reviewed by the user and committed 2026-12-23 |
-| [B04](mm7/B04_mm7_m302.md) `mm7_m302` | Dwarf man with cap and beard | Good body, beard like a solid block. | 0 | 9 | open |
+| [B04](mm7/B04_mm7_m302.md) `mm7_m302` | Dwarf man with cap and beard | Good body, beard like a solid block. | 0 | 9 | installed 2026-12-28 (`mm7_m302_astra`), made by Claude instead of Astra; accepted by the user and installed |
 | [B05](mm7/B05_mm7_m442.md) `mm7_m442` | Goblin woman | Stiff pose, ragged white shirt, blocky face. | 0 | 26 | installed 2026-12-23 (`mm7_m442_opus`), made by Claude instead of Astra; new sickle attack, also on the nine Rise of Baa rows; reviewed by the user and committed 2026-12-23 |
-| [B06](mm7/B06_mm7_7m452.md) `mm7_7m452` | Goblin man | Good outline, simple face and hands. | 0 | 11 | open |
+| [B06](mm7/B06_mm7_7m452.md) `mm7_7m452` | Goblin man | Good outline, simple face and hands. | 0 | 11 | installed 2026-12-28 (`mm7_7m452_astra`), made by Claude instead of Astra; accepted by the user and installed |
 | [B07](mm7/B07_mm7_m190.md) `mm7_m190` | Dwarven soldier | Good; beard, mail and hands are simple. | 2 | 22 | installed 2026-12-23 (`mm7_m190_opus`), made by Claude instead of Astra; axe unchanged; reviewed by the user and committed 2026-12-23 |
 | [B08](mm7/B08_mm7_m170.md) `mm7_m170` | Cleric of the Moon | Striking outfit; the hanging banner cloth and the sleeves are stiff. | 3 | 36 | installed 2026-12-23 (`mm7_m170_opus`), made by Claude instead of Astra; also the co-op party cleric; reviewed by the user and committed 2026-12-23 |
 | [B09](mm7/B09_mm7_m154.md) `mm7_m154` | Archer with horned helmet | Small flat face, simple tabard. | 4 | 14 | installed 2026-12-24 (`mm7_m154_opus`), made by Claude instead of Astra; accepted by the user and committed 2026-12-24 |
 | [B10](mm7/B10_mm7_m226.md) `mm7_m226` | Bandit | Wide shoulder cape and a blurred lower face. | 3 | 9 | installed 2026-12-24 (`mm7_m226_opus`), made by Claude instead of Astra; accepted by the user and committed 2026-12-24 |
 | [B11](mm7/B11_mm7_m222.md) `mm7_m222` | Soldier woman | Good design; face and hands are simple. | 3 | 0 | installed 2026-12-25 (`mm7_m222_opus`), made by Claude instead of Astra; reduced and installed on the user's word |
-| [B12](mm7/B12_mm7_m214.md) `mm7_m214` | Elven archer woman | Open vest on a flat torso, bare feet. | 1 | 8 | open |
+| [B12](mm7/B12_mm7_m214.md) `mm7_m214` | Elven archer woman | Open vest on a flat torso, bare feet. | 1 | 8 | installed 2026-12-28 (`mm7_m214_astra`), made by Claude instead of Astra; accepted by the user and installed |
 | [B13](mm7/B13_mm7_m218.md) `mm7_m218` | Elven warrior with painted vines | Nearly bare body, so every anatomy fault shows. | 4 | 10 | installed 2026-12-24 (`mm7_m218_opus`), made by Claude instead of Astra; accepted by the user and committed 2026-12-24 |
 | [B14](mm7/B14_mm7_m410.md) `mm7_m410` | Thief with mask | Fine; plain arms and hands. | 3 | 0 | installed 2026-12-25 (`mm7_m410_opus`), made by Claude instead of Astra; reduced and installed on the user's word |
 | [B15](mm7/B15_mm7_m174.md) `mm7_m174` | Cleric of the Sun | Strong look; stiff fan of a robe. | 2 | 1 | installed 2026-12-25 (`mm7_m174_opus`), made by Claude instead of Astra; reduced and installed on the user's word |
@@ -196,7 +196,7 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | [B06](mm8/B06_mm8_m444.md) `mm8_m444` | Wererat in human form | Plain and toy-like: bald head, bright trousers. | 4 | 6 | installed 2026-12-24 (`mm8_m444_opus`), made by Claude instead of Astra; accepted by the user and committed 2026-12-24 |
 | [B07](mm8/B07_mm8_m656.md) `mm8_m656` | Mercenary | Good; small dark details get lost. | 5 | 0 | installed 2026-12-24 (`mm8_m656_opus`), made by Claude instead of Astra; accepted by the user and committed 2026-12-24 |
 | [B08](mm8/B08_mm8_m456.md) `mm8_m456` | Dragon hunter | Good; smooth dark plate, small face. | 2 | 7 | installed 2026-12-25 (`mm8_m456_opus`), made by Claude instead of Astra; reduced and installed on the user's word |
-| [B09](mm8/B09_mm8_m632.md) `mm8_m632` | Dark dwarf with crossbow | Good; dark and noisy. | 2 | 0 | open |
+| [B09](mm8/B09_mm8_m632.md) `mm8_m632` | Dark dwarf with crossbow | Good; dark and noisy. | 2 | 0 | installed 2026-12-28 (`mm8_m632_astra`), made by Claude instead of Astra; accepted by the user and installed |
 
 ### MM8 C. Little to gain
 

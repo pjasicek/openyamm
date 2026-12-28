@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# codex_one.sh <set> <view> <what was wrong> [material reference picture]: repaint one single picture of a set
+R=/home/pjasicek/github/OpenYAMM; C=$R/level_generation/creatures; P=$C/mm6_natf_astra; export TMPDIR=$P/work/tmp; I=(-i "$P/work/repaint/$1_$2.png"); x=""; if [ -n "${4:-}" ]; then I+=(-i "$4"); x=" The second attached image is a finished picture of the same material: match its colours and grain, not its shapes."; fi
+"$C/claude_shared/codex_slot.sh" timeout 1800 codex exec "Follow the brief in level_generation/creatures/mm6_natf_astra/references_repaint/CODEX_BRIEF.md, set '$1', but paint ONE picture only: view '$2'. The first attached image is its plain render.$x $3 Generate it with your built-in image generation tool and save it as level_generation/creatures/mm6_natf_astra/references_repaint/$1_$2.png, overwriting the file that is there. Touch nothing else in the repository." \
+  -c model_reasoning_effort=medium -C "$R" -s workspace-write --add-dir ~/.codex/generated_images -o "$P/work/logs/codex_$1_$2.md" "${I[@]}" < /dev/null > "$P/work/logs/codex_$1_$2.log" 2>&1; echo "== $1 $2 -> $?"
