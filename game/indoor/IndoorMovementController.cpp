@@ -4624,11 +4624,12 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
             }
         }
 
-        // A monster falling onto a slope it can walk rests on its body's round bottom, with its feet radius / normal.z
-        // - radius over the ground under them: more than the landing's snap on any steep slope, so it never landed and
-        // slid along in the air (OY-878). It lands where the slope carries it.
+        // A body falling onto a slope it can walk rests on its round bottom, with its feet radius / normal.z - radius
+        // over the ground under them: more than the landing's snap on any steep slope, so it never landed and slid
+        // along in the air (OY-878; the party also set off no pressure plate there). It lands where the slope carries
+        // it. The party only when it was in the air: walking, it climbs the slope, and a landing would end its step.
         if (nearestHit->type == SweptCollisionHitType::Floor
-            && !steepSlopesClimbable
+            && (!steepSlopesClimbable || wasAirborne)
             && !flying
             && !lockVerticalPosition
             && !sweptRequest.jumpRequested

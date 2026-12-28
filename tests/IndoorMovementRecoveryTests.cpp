@@ -442,6 +442,68 @@ TEST_CASE("the party running at the base of plane of earth cave slopes stays ins
     }
 }
 
+namespace
+{
+// A slope that rises east from (-400, 0) at the given steepness (rise per 100), under open air.
+IndoorMapData openSlope(int risePerHundred)
+{
+    IndoorMapData map;
+    map.vertices = {
+        {-400, -400, 0}, {400, -400, 8 * risePerHundred}, {400, 400, 8 * risePerHundred}, {-400, 400, 0}
+    };
+    IndoorFace slope;
+    slope.vertexIndices = {0, 1, 2, 3};
+    slope.facetType = 4;
+    slope.roomNumber = 1;
+    map.faces = {slope};
+    map.sectors.resize(2);
+    IndoorSector &sector = map.sectors[1];
+    sector.minX = sector.minY = -400;
+    sector.maxX = sector.maxY = 400;
+    sector.minZ = 0;
+    sector.maxZ = 2048;
+    sector.floorFaceIds = sector.faceIds = sector.nonBspFaceIds = {0};
+    sector.floorCount = sector.faceCount = sector.nonBspFaceCount = 1;
+    return map;
+}
+}
+
+TEST_CASE("the party falling onto a slope lands on it")
+{
+    // It rested on its body's round bottom, radius / normal.z - radius over the ground under its feet, and slid along
+    // "in the air" for good: no landing, and no pressure plate of the slope went off.
+    for (int risePerHundred : {35, 60, 78, 95, 100})
+    {
+        CAPTURE(risePerHundred);
+        const IndoorMapData map = openSlope(risePerHundred);
+        std::optional<MapDeltaData> delta = MapDeltaData{};
+        std::optional<EventRuntimeState> events = EventRuntimeState{};
+        IndoorMovementController controller(map, &delta, &events);
+        controller.setSlopeRule(IndoorSlopeRule::Party);
+        const IndoorBodyDimensions body = {};
+        IndoorMoveState state = {};
+        state.x = 100.0f;
+        state.footZ = 1400.0f;
+        state.eyeHeight = body.height;
+        state.sectorId = state.eyeSectorId = 1;
+        state.fallStartZ = state.footZ;
+        int landings = 0;
+
+        for (int step = 0; step < 360; ++step)
+        {
+            state = controller.resolveMove(state, body, 0.0f, 0.0f, false, 1.0f / 60.0f, nullptr, std::nullopt, true);
+            landings += state.landedThisFrame ? 1 : 0;
+        }
+
+        CAPTURE(state.x);
+        CAPTURE(state.footZ);
+        CHECK(state.grounded);
+        CHECK_EQ(state.supportFaceIndex, size_t(0));
+        CHECK_EQ(landings, 1);
+        CHECK_EQ(state.footZ, doctest::Approx((state.x + 400.0f) * risePerHundred / 100.0f).epsilon(0.02));
+    }
+}
+
 TEST_CASE("the party walks off the low edge of a sloped lip")
 {
     using namespace OpenYAMM::Tests;
