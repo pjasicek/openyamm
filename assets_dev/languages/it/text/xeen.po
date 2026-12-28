@@ -965,7 +965,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:22
 msgid "Into Castleview"
-msgstr "Entrare a Castleview"
+msgstr "Entra a Castleview"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:23 assets_dev/worlds/xeen/data_tables/english/quests.txt:24
@@ -1670,7 +1670,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:92
 msgid "Rescue Celia"
-msgstr "Salvare Celia"
+msgstr "Salva Celia"
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:93
 msgid ""
