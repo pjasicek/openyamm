@@ -57,7 +57,7 @@ level_generation/ui/mm6_doll_heads_20261219/all_poses.sh 90 out.png       # five
 - Frame 8 (poisoned): Qwen leaves the ears rosy; `portrait_frames.py` gives them the green of the face and weakens it.
 - Frame 12 (stone) is frame 01 in grey with a grain of its own. Taking the grain from girla's stone frame showed her
   earrings; painted by Qwen the hair stayed hair and the skin got holes.
-- Frames 06, 21, 22, 42 and 46 are painted with `--seed 2`, 54 with `--seed 3`, all others with seed 1.
+- Frames 21, 22, 42 and 46 are painted with `--seed 2`, 54 with `--seed 3`, all others with seed 1.
 - Frames 11 (girla's bruises on frame 4) and 36 (frame 10 sinking out of the picture) are computed.
 - Frames 13 (blink) and 17 (look up) are frame 01 with only the eyes of their painting (`EYES`): Qwen had moved the
   mouth and chin of the blink down by 1.25 and 1.75 pixels, so the face grew longer with every blink.

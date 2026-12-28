@@ -26,10 +26,10 @@ STILL = {
     3: ('She is weary and a little bored: smooth forehead without any frown, eyebrows raised a little, heavy half '
         'lowered lids over light blue irises that look at the viewer, lips slightly parted.'),
     5: 'She is startled: eyebrows raised, eyes open, the mouth open in a round O.',
-    6: ('She has gone mad: a crazy piercing stare at the viewer, but the eyes keep their normal size and are opened no '
-        'wider than in image 1, the upper lids touch the light blue irises, black pupils; one eyebrow much higher than '
-        'the other, a crooked insane grin pulled to one side with bared teeth, a thread of drool running from the '
-        'corner of the mouth over the chin.'),
+    6: ('She is tipsy after a few cups of wine and in a merry mood: heavy, half lowered, dreamy lids over light blue '
+        'irises that look at the viewer, the eyebrows lazily raised, a silly, happy, lopsided smile with closed lips, '
+        'one corner of the mouth higher than the other. The cheeks and the tip of the nose are softly flushed. No teeth '
+        'visible. Natural, charming, not mad, not angry.'),
     7: 'She is wildly delighted: eyes very wide open, eyebrows high, a very wide open laughing mouth with teeth.',
     8: ('She is poisoned and sick: her skin has a pale olive green tint with natural light and shade, slightly '
         'darker green around the tired half open eyes, no black make-up, light blue irises, lips pale and parted, '
