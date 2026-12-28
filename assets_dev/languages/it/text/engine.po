@@ -114921,12 +114921,12 @@ msgstr "Doppio"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:686
 msgid "Training points"
-msgstr "Punti di addestramento"
+msgstr "Addestramento"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:687
 msgid "Recovery time"
-msgstr "Tempo di recupero"
+msgstr "Recupero"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:688
