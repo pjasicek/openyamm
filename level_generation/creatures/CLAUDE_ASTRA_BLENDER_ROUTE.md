@@ -2,6 +2,8 @@
 
 > **Who models:** a Claude subagent by default; Astra only when the user asks for it (user, 2026-12-23). Gates and lessons below hold for both. Start: [lead guide](astra_prompts/ORCHESTRATOR.md), step 3.
 
+> **How to texture (since the December wave):** [paint-over texturing](PAINT_OVER_TEXTURING.md), not one Meshy paint of the whole figure. It replaces the Meshy part of stage 3 below.
+
 The second humanoid route, beside the [humanoid NPC playbook](CLAUDE_HUMANOID_NPC_PLAYBOOK.md)'s default (Meshy
 Smart Topology body plus a source-frame rig). Here an agent **models the body in Blender from scripts**: geometry,
 rig, weights and clip fitting. Meshy only paints it, on frozen UVs. Claude is the lead: it writes the briefs, looks at

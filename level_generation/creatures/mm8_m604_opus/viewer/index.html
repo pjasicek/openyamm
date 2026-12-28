@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebuilt characters, old and new</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#181b20;color:#edf0f4;--line:#3b424d;--muted:#aab4c0;--card:#21262d;--accent:#80b5ed;--ok:#7fcf98;--warn:#e8c26a;--bad:#ef8a80}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#181b20}
+button,select,textarea,input{font:inherit;font-size:14px;color:inherit}
+button,select{background:#292e36;border:1px solid #566170;border-radius:6px;padding:5px 11px;cursor:pointer}
+button:hover{background:#3d4755}button.on{background:#315f8c;border-color:#a6d3ff}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #91c8ff;outline-offset:1px}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+nav{border-right:1px solid var(--line);padding:12px 10px;position:sticky;top:0;align-self:start;height:100vh;overflow:auto}
+nav h1{font-size:16px;margin:2px 6px 4px}nav p{margin:0 6px 10px;font-size:12.5px;color:var(--muted);line-height:1.4}
+nav button.c{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;text-align:left;background:none;border-color:transparent;padding:6px 8px;margin:1px 0}
+nav button.c:hover{background:#262c35}nav button.c.on{background:#2b3f57;border-color:#4e7aa6}
+nav small{color:var(--muted);font-size:11.5px;margin-left:6px}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#4a525e}.dot.keep{background:var(--ok)}.dot.fix{background:var(--warn)}.dot.old{background:var(--bad)}
+#modelRevision{display:none}
+main{padding:12px 16px;min-width:0}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 8px}.head h2{font-size:19px;margin:0}.head p{margin:0;color:#cfd6df;font-size:14px;line-height:1.4}
+#stage{position:relative;height:calc(100vh - 262px);min-height:420px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#595c60}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.tag{position:absolute;top:10px;background:#111827c9;border-radius:6px;padding:5px 10px;font-size:13px;line-height:1.4;pointer-events:none;max-width:46%}
+.tag b{font-size:14px}#tagOld{left:10px}#tagNew{left:calc(50% + 10px)}
+#stage.one #tagNew,#stage.one #tagOld{left:10px}
+#split{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#181b20;pointer-events:none}
+#error{position:absolute;inset:auto 0 0 0;margin:0;padding:10px 14px;background:#111827e6;white-space:pre-wrap;font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.bar .set{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.bar .set>span{font-size:12.5px;color:var(--muted);margin-right:2px}
+.bar .sep{width:1px;height:24px;background:var(--line)}
+#timeline{flex:1;min-width:160px;accent-color:var(--accent)}#readout{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:120px}
+label{font-size:14px;display:flex;gap:5px;align-items:center;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0}
+.card h3{font-size:15px;margin:0 0 8px}
+textarea{width:100%;background:#1c2026;border:1px solid #566170;border-radius:6px;padding:7px;resize:vertical;margin:8px 0 0}
+.verdict button.keep.on{background:#25492f;border-color:var(--ok)}.verdict button.fix.on{background:#54452030;background:#544520;border-color:var(--warn)}.verdict button.old.on{background:#55302c;border-color:var(--bad)}
+.pics{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.pics a{color:var(--muted);font-size:13px;text-decoration:none;background:#2a2f37;border-radius:6px;overflow:hidden;display:block}
+.pics img{width:100%;height:300px;object-fit:cover;object-position:top;display:block}.pics span{display:block;padding:6px 9px}
+#answers{min-height:110px;font:12.5px ui-monospace,monospace}
+.muted{color:var(--muted);font-size:13px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}nav{display:none}#modelRevision{display:block}#stage{height:62vh}main{padding:10px}}
+</style>
+<div class="layout">
+<nav id="nav"><h1>Rebuilt characters</h1><p>Old on the left, new on the right. Dot: your verdict.</p></nav>
+<main>
+<div class="head"><select id="modelRevision" aria-label="Character"></select><h2 id="name"></h2><p id="look"></p></div>
+<div id="stage"><canvas id="model"></canvas><div id="split"></div><div class="tag" id="tagOld"></div><div class="tag" id="tagNew"></div><p id="error"></p></div>
+<div class="bar">
+  <button id="play">Pause</button><select id="clip" aria-label="Animation"></select>
+  <input type="range" id="timeline" min="0" max="1" step="0.001" value="0" aria-label="Time in the animation"><button id="blow" title="Jump to the moment the new character hits">Hit moment</button>
+  <span id="readout"></span>
+  <select id="speed" aria-label="Speed"><option value="1">Normal speed</option><option value="0.5">Half speed</option><option value="0.2">Slow, 1/5</option></select>
+</div>
+<div class="bar">
+  <div class="set" id="tiers"><span>Colours</span></div><div class="sep"></div>
+  <div class="set" id="views"><span>View</span></div><div class="sep"></div>
+  <div class="set" id="focus"><span>Look at</span></div><div class="sep"></div>
+  <div class="set" id="lods"><span>Detail</span></div><div class="sep"></div>
+  <div class="set" id="modes"><span>Show</span></div>
+  <label><input type="checkbox" id="wire">Wireframe</label><label><input type="checkbox" id="held" checked>Weapon</label>
+</div>
+<p class="muted">Drag to turn both, wheel to zoom, right button to move. Space: play or pause. Up and down arrows: next character. The light here is plain; the game pictures below show the real look.</p>
+<section class="card verdict"><h3>Your verdict on <span id="vname"></span></h3>
+  <div class="bar" id="verdict"><button class="keep" data-v="keep">Keep the new one</button><button class="fix" data-v="fix">Keep, but fix something</button><button class="old" data-v="old">Put the old one back</button></div>
+  <textarea id="note" rows="2" placeholder="What should change? The animation and moment shown are added when you press the button."></textarea>
+  <div class="bar"><button id="stamp">Add this moment to the note</button></div></section>
+<section class="card"><h3>Pictures</h3><div class="pics" id="pics"></div></section>
+<section class="card"><h3>All verdicts</h3><p class="muted" id="count"></p><textarea id="answers" readonly></textarea><div class="bar"><button id="copy">Copy to paste into the chat</button><span id="notice" class="muted"></span></div></section>
+</main>
+</div>
+<script type="importmap">{"imports":{"three":"../../mm6_goblin/review_20261006/vendor/build/three.module.js","three/addons/":"../../mm6_goblin/review_20261006/vendor/addons/"}}</script>
+<script type="module" src="viewer.js"></script>
+</html>

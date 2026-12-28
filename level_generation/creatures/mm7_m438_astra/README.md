@@ -20,6 +20,12 @@ Lead F with one Astra worker (Codex `gpt-6.3-astra`, xhigh), started 2026-12-26.
 
 Session id: `01a2b070-8d9f-7263-af27-4be6c7b306bd` (also in `work/session_id`). Rounds: `../opus_wave/leadf_run.sh mm7_m438 <round> <brief>`; log `astra_run_s<round>.log`, PID `astra_s<round>.pid`, last answer `astra_last_message_s<round>.md`.
 
+
+## Blood spit while idling (28 December 2026, user: "zombie spit blood - sure")
+
+The sprite coughs up blood in its idle clip (frames fc to fe). Now an effect does it: `openyamm:fx/blood_spit` in `engine/effects/authored/library.yml`, played by the clip event `fidget` of the three
+Zombie rows on the socket `mouth` (a point on `B_Head`), at the two coughs (0.63 to 0.90 s and 1.10 to 1.24 s). No engine code. An effect has no facing, so the blood falls straight down; at both coughs the
+mouth is 6 cm in front of the chest. Scripts: `scripts/spit/` (`build.py mount` for a private test folder, `shoot.py` for pictures). A longer or shorter Fidget needs new times. Pictures: `review/spit/`.
 ## Claude round, STOP E (27 December): the finished package
 
 `ready/` (sums in `ready/sha256.txt`): body `444fd3aa`, severed forearm `dd840a85`, actor patch unchanged (`e81bb4cd`); how to install: `ready/INSTALL.md`. Accepted by the lead on 27 December; after that only normals of length 0 and doubled faces were repaired (F85), the version before is `work/before_check/`. The version of the second review is `work/before_final2/` (read only).

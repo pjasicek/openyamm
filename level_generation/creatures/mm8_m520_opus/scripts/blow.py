@@ -1,0 +1,11 @@
+"""The throw in numbers, from work/clips.npz (game metres): turning speed of hips, chest, upper arm, hand speed, rock speed each frame; order of the peaks; weight between the feet; hands against the head; knees; where the rock is at the release seen from him. blow.py"""
+from anim import *
+from geo import Mesh, tri
+d = np.load(P / 'work/clips.npz'); R, p, vis = d['Attack|R'], d['Attack|p'], d['Attack|vis']; n = len(R); K = 2.388724 / float(r.skin(d['Standing|R'][:1], d['Standing|p'][:1])[0][:, 2].max()); V = r.skin(R, p); J = lambda x: p[:, ix[x]]
+def w(x): q = R[1:, ix[x]] @ R[:-1, ix[x]].transpose(0, 2, 1); return np.r_[0, np.degrees(np.arccos(np.clip((np.trace(q, axis1=1, axis2=2) - 1) / 2, -1, 1))) * 30]
+sp = lambda X: np.r_[0, np.linalg.norm(np.diff(X, axis=0), axis=1) * 30 * K]; pitch = lambda x: np.degrees(np.arctan2(*((R[:, ix[x]] @ BR[ix[x]].T)[:, 1:, 2] * [-1, 1]).T))
+f_ = {'hips': w('B_Pelvis'), 'chest': w('B_Spine1'), 'arm': w('B_L_UpperArm'), 'hand m/s': sp(J('B_L_Finger31')), 'rock m/s': sp(p[:, JBO])}; com = np.stack([(V[:, SOLID] * 1.).mean(1)[:, 1]], 1)[:, 0]; yl, yr = J('B_L_Foot')[:, 1], J('B_R_Foot')[:, 1]; head = np.nonzero(SKIN & (r.W[:, ix['B_Head']] > .6))[0]
+from scipy.spatial import cKDTree
+clr = [min(cKDTree(V[f][head]).query(V[f][HV[s]])[0].min() for s in 'LR') * K * 100 for f in range(n)]; print(' f    t  vis | pitch hips chest | deg/s hips chest arm | hand rock m/s | weight on the front foot % | hands to head cm | rock x y z m')
+for f in range(n): print(f'{f:2d} {f / 30:.3f} {int(vis[f])} | {pitch("B_Pelvis")[f]:5.0f} {pitch("B_Spine1")[f]:5.0f} | {f_["hips"][f]:4.0f} {f_["chest"][f]:4.0f} {f_["arm"][f]:4.0f} | {f_["hand m/s"][f]:4.1f} {f_["rock m/s"][f]:4.1f} | {100 * (com[f] - yr[f]) / (yl[f] - yr[f]):4.0f} | {clr[f]:4.0f} | ' + ' '.join(f'{x * K:5.2f}' for x in p[f, JBO]))
+q = slice(20, 40); print('peaks in the throw (frame, value):', {k: (20 + int(v[q].argmax()), round(float(v[q].max()), 1)) for k, v in f_.items()}); v = p[28, JBO] - p[26, JBO]; print('direction of the rock at the release: off straight ahead deg', round(float(np.degrees(np.arctan2(v[0], -v[1]))), 1), 'down', round(float(np.degrees(np.arctan2(-v[2], -v[1]))), 1), '; slowest hand between the lift and the release m/s', round(float(f_['hand m/s'][10:29].min()), 1), 'at', 10 + int(f_['hand m/s'][10:29].argmin()))

@@ -1,0 +1,12 @@
+# Lead G: finished 2026-12-28
+
+All five accepted by the lead, final packages in `<model>_opus/ready/` with INSTALL.md. **All five installed on 28 December 2026 on the user's word, tests updated.** Viewer: `opus_wave/viewer/index.html?set=leadg`. Panel: three Astra 6.3 xhigh per round, three rounds each; the last round had 0 MUST for every character, its remaining small points were repaired and checked by the lead.
+
+- `mm7_m398` skeleton warrior: accepted. LOD0-3 11,995 / 3,579 / 1,350 / 889. Panel round 3: 0 MUST, 2 / 1 / 1 SHOULD. Open: holes 14 % brighter at LOD1 to LOD2, jaw brushes the inside of the collar in the attack. Picture: `mm7_m398_opus/review/dark/viewer.png`
+- `mm6_ske` skeleton with cutlass: accepted, new skull (user, 28 December). LOD0-3 12,000 / 3,712 / 1,406 / 767. Panel round 3: 0 MUST, 2 / 4 / 2 SHOULD (before the new skull; that one was judged by the lead). Open: four left fingertips turn 68 to 75 degrees in one frame of Hit, outer shin bone breaks into dots at LOD2, holes of A and B 19 and 23 % lighter at LOD0 to LOD1. Picture: `mm6_ske_opus/review/dark/before_after.png`
+- `mm8_m628` skeleton archer: accepted. LOD0-3 11,964 / 3,885 / 1,563 / 774 (LOD1 to LOD3 above the target, one step lower shows). Panel round 3: 0 MUST, 5 / 5 / 2 SHOULD. Open: one or two pixels of sky in the armhole at LOD3, chest wall and coat lining change brightness by up to 22 % at the far switches. Picture: `mm8_m628_opus/review/dark/before_after.png`
+- `mm7_m270` lich: accepted. LOD0-3 11,932 / 3,397 / 1,348 / 699. Panel round 3: 0 MUST, 2 / 2 / 5 SHOULD. Open: lighter mail inside the raised skirt in Death f20-24 at LOD1 and LOD2, skirt of C 22 % brighter at LOD0 to LOD1, two fingers turn fast in the attack. Picture: `mm7_m270_opus/review/dark/before_after.png`
+- `mm8_m468` vampire: accepted. LOD0-3 11,986 / 3,512 / 1,357 / 698. Panel round 3: 0 MUST, 7 / 4 / 3 SHOULD. Open: a few pixels of skin through the cloth, insides of the green trousers very dark. Picture: `mm8_m468_opus/review/reduce/face_old_before_new.png`
+
+For the install: `mm8_m628` needs two node names changed in `game/outdoor/HeadlessOutdoorDiagnostics.cpp`, `mm8_m468` new impact times in `tests/ModelAnimationTests.cpp` and `tests/ScriptedMapRegressionTests.cpp` (values in their INSTALL.md); then a build and the unit tests. The old sword, arrows and cutlass files stay (Rise of Baa and Xeen use them). Android textures are cooked after the install.
+Installed and committed on 28 December 2026, not pushed.

@@ -1,0 +1,5 @@
+"""Repair 1, last step: the flat locks shade like the skull they lie on (normal = the skull's, smoothed; below it, away from the neck's axis), so no lock looks like a tube and no link shows. work/frozen/geo_Head.npz"""
+from geo import *
+import sets
+q = dict(np.load(P / 'work/frozen/geo_Head.npz')); lab = sets.labels(q); k = np.flatnonzero(lab == 'Hair'); hf = q['f'][lab == 'Head']; e = edges(hf); vv = smooth(q['v'].astype(float), e, 12, .5); T = Tree(vv, hf)
+c = q['v'][q['f'][k]].reshape(-1, 3).astype(float); d, i, near, w, n = T.near(c, .2); rad = un((c - [0, -.045, 0]) * [1, 1, 0] + [0, 0, .012]); a = ss(1.80, 1.87, c[:, 2])[:, None]; m = un(n * a + rad * (1 - a) + .25 * rad); N_ = q['n'].reshape(len(q['f']), 3, 3).copy(); print('faces', len(k), 'shape', q['n'].shape, 'turned by deg p50', np.percentile(np.degrees(np.arccos(np.clip((N_[k].reshape(-1, 3) * m).sum(1), -1, 1))), [50, 95]).round()); N_[k] = m.reshape(-1, 3, 3); q['n'] = N_.reshape(q['n'].shape).astype(q['n'].dtype); np.savez(P / 'work/frozen/geo_Head.npz', **q)

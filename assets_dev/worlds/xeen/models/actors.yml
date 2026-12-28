@@ -1089,22 +1089,22 @@ actors:
   skin: m520_a
   animation:
     run: Jog
-    stride_length: 2.644
-    run_stride_length: 3.7053
+    stride_length: 2.24
+    run_stride_length: 4.1
     sprint: Sprint
     sprint_stride_length: 4.8166
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.0
+        impact: 0.9667
       attack_ranged:
-        impact: 1.0
+        impact: 0.9667
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 18
+      max_pitch_degrees: 6
   clips:
     standing: Standing
     walking: Walking
@@ -1115,7 +1115,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m520_boulder.glb
+  - model: worlds/mm8/models/mm8_m520_boulder_opus.glb
     node: Boulder
 - descriptor: Xeen Giant B
   model: worlds/xeen/models/xeen_giant.glb

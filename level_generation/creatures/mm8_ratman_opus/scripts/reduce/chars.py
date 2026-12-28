@@ -1,0 +1,5 @@
+"""The ratman for film.py and geomgate.py (runs from work/private_game). views: (moment, degrees turned from the camera, tier, corpse)."""
+R = '/home/pjasicek/github/OpenYAMM/level_generation/creatures/'
+V = dict(sf=('F_Stand', 0, 0, 0), ss=('F_Stand', 90, 0, 0), sb=('F_Stand', 180, 0, 0), sq=('F_Stand', 330, 0, 0), wk=('F_Walk', 330, 0, 0), rn=('F_Run', 90, 0, 0), sp=('F_Sprint', 60, 0, 0), aw=('F_Wind', 0, 0, 0), at=('F_Attack', 0, 0, 0), ab=('F_Attack', 90, 0, 0), ar=('F_Attack', 200, 0, 0), dh=('F_Death', 0, 0, 0), dl=('F_Death2', 330, 0, 0), dd=('F_Dead', 0, 0, 1), bf=('F_Stand', 330, 1, 0), bb=('F_Stand', 160, 1, 0), cf=('F_Stand', 330, 2, 0), cb=('F_Stand', 160, 2, 0))
+CH = {'mm8_ratman': dict(world='mm8', actor=142, ids=(37, 38, 39), scale=103.0679, dir=R + 'mm8_ratman_opus', views=V, moments=dict(F_Stand=('Standing', .667), F_Walk=('Walking', .2), F_Run=('Running', .2), F_Sprint=('Sprint', .1), F_Wind=('Attack', .3667), F_Attack=('Attack', .5667), F_Death=('Death', .5), F_Death2=('Death', .9), F_Dead=('Dead', .3)))}
+SPOT = {'mm8': ('out08.odm', -18200., 13400., 2400.)}

@@ -1321,3 +1321,106 @@ effects:
     - {time: 0.3, rgb: [255, 236, 160], transparency: 60}
     - {time: 1, rgb: [255, 214, 110], transparency: 255}
     motion_keys: []
+- id: openyamm:fx/blood_spit
+  display_name: Blood spat from the mouth
+  # The MM7 zombie coughs up blood while he idles (sprite frames m438 fc to fe): a dark gush that falls from the open
+  # mouth in front of the bent chest, with loose drops beside it. Played on the mouth socket by actors.yml.
+  duration_seconds: 0.95
+  compatibility_profile: predictable
+  components:
+  - id: 1
+    type: sprite_system
+    start_seconds: 0
+    end_seconds: 0.4
+    sprite_resource: openyamm:effect-sprite/melee_streak_drop
+    particle_space: world
+    blend: alpha
+    sprites_per_emission: 5
+    emission_interval_seconds: 0.02
+    particle_lifetime_seconds: 0.48
+    emission_shape: cone
+    radius: 24
+    plane_direction: [0, 0, -1]
+    velocity: 80
+    gravity: 780
+    alignment: velocity
+    stretch_u: 2.4
+    scale_keys:
+    - {time: 0, value: 0.13}
+    - {time: 1, value: 0.1}
+    color_keys:
+    - {time: 0, rgb: [92, 3, 5], transparency: 0}
+    - {time: 0.8, rgb: [78, 2, 4], transparency: 30}
+    - {time: 1, rgb: [69, 2, 4], transparency: 220}
+    motion_keys: []
+  - id: 2
+    type: sprite_system
+    start_seconds: 0.02
+    end_seconds: 0.4
+    sprite_resource: openyamm:effect-sprite/melee_streak_drop
+    particle_space: world
+    blend: alpha
+    sprites_per_emission: 2
+    emission_interval_seconds: 0.03
+    particle_lifetime_seconds: 0.5
+    emission_shape: cone
+    radius: 60
+    plane_direction: [0, 0, -1]
+    velocity: 66
+    gravity: 740
+    alignment: velocity
+    stretch_u: 1.6
+    scale_keys:
+    - {time: 0, value: 0.09}
+    - {time: 1, value: 0.07}
+    color_keys:
+    - {time: 0, rgb: [104, 4, 6], transparency: 0}
+    - {time: 0.8, rgb: [88, 3, 4], transparency: 30}
+    - {time: 1, rgb: [78, 3, 4], transparency: 220}
+    motion_keys: []
+  - id: 3
+    type: sprite_system
+    start_seconds: 0.02
+    end_seconds: 0.4
+    sprite_resource: openyamm:effect-sprite/melee_drop
+    particle_space: world
+    blend: alpha
+    sprites_per_emission: 2
+    emission_interval_seconds: 0.03
+    particle_lifetime_seconds: 0.5
+    emission_shape: cone
+    radius: 75
+    plane_direction: [0, 0, -1]
+    velocity: 58
+    gravity: 720
+    scale_keys:
+    - {time: 0, value: 0.1}
+    - {time: 1, value: 0.07}
+    color_keys:
+    - {time: 0, rgb: [84, 3, 5], transparency: 0}
+    - {time: 0.8, rgb: [71, 2, 4], transparency: 30}
+    - {time: 1, rgb: [63, 2, 4], transparency: 220}
+    motion_keys: []
+  - id: 4
+    type: sprite_system
+    start_seconds: 0
+    end_seconds: 0.4
+    sprite_resource: openyamm:effect-sprite/melee_drop
+    particle_space: world
+    blend: alpha
+    sprites_per_emission: 2
+    emission_interval_seconds: 0.025
+    particle_lifetime_seconds: 0.12
+    emission_shape: cone
+    radius: 30
+    plane_direction: [0, 0, -1]
+    velocity: 30
+    gravity: 500
+    scale_keys:
+    - {time: 0, value: 0.2}
+    - {time: 1, value: 0.12}
+    color_keys:
+    - {time: 0, rgb: [80, 3, 5], transparency: 0}
+    - {time: 0.8, rgb: [68, 2, 4], transparency: 30}
+    - {time: 1, rgb: [60, 2, 4], transparency: 220}
+    motion_keys: []

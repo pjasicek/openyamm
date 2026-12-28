@@ -10,10 +10,10 @@ State column of the job list and run the script again.
 | A. Do first | 6 of 6 | 7 of 7 | 4 of 4 | 17 | 0 |
 | B. Good candidates | 10 of 10 | 17 of 17 | 9 of 9 | 36 | 0 |
 | C. Little to gain | 0 of 3 | 0 of 3 | 0 of 1 | 0 | 7 |
-| D. Human-shaped monsters | 2 of 9 | 6 of 9 | 4 of 17 | 12 | 23 |
+| D. Human-shaped monsters | 2 of 9 | 7 of 9 | 8 of 17 | 17 | 18 |
 | E. Poor fit | 0 of 7 | 0 of 8 | 0 of 5 | 0 | 20 |
 | Without an own job | 3 of 3 | 0 of 1 | - | 3 | 1 |
-| **All** | **21 of 38** | **30 of 45** | **17 of 36** | **68** | **51** |
+| **All** | **21 of 38** | **31 of 45** | **21 of 36** | **73** | **46** |
 
 Brief = the job description of one character. Project = its README; handoff = the state notes of the maker. Triangles are near / middle / far / farthest.
 Walk check = `claude_shared/gait_gate.py` on the walks and runs the game plays (sway and head bobbing; the limits are for people, so they say little about section E). Maps = random spawn lists, placed = set by hand.
@@ -80,6 +80,7 @@ Walk check = `claude_shared/gait_gate.py` on the walks and runs the game plays (
 | Wight | `mm7_m430` | [brief D04](astra_prompts/mm7/D04_mm7_m430.md), [project](mm7_m430_astra/README.md), [handoff](mm7_m430_astra/HANDOFF.md) | Astra | 11,993 / 3,924 / 1,571 / 888 | ok | accepted |
 | Lich with staff | `mm7_m270` | [brief D05](astra_prompts/mm7/D05_mm7_m270.md), [project](mm7_m270_opus/README.md), [handoff](mm7_m270_opus/HANDOFF.md) | Claude | 11,932 / 3,397 / 1,348 / 699 | ok | not given yet |
 | Skeleton warrior | `mm7_m398` | [brief D06](astra_prompts/mm7/D06_mm7_m398.md), [project](mm7_m398_opus/README.md), [handoff](mm7_m398_opus/HANDOFF.md) | Claude | 11,995 / 3,579 / 1,350 / 889 | ok | not given yet |
+| Golem | `mm7_m254` | [brief D07](astra_prompts/mm7/D07_mm7_m254.md), [project](mm7_m254_opus/README.md), [handoff](mm7_m254_opus/HANDOFF.md) | Claude | 8,043 / 4,021 / 2,011 / 1,005 | over the limit | not given yet |
 
 ### MM8
 
@@ -101,7 +102,11 @@ Walk check = `claude_shared/gait_gate.py` on the walks and runs the game plays (
 | Lizardman villager | `mm8_lizardman_peasant` | [brief D01](astra_prompts/mm8/D01_mm8_lizardman_peasant.md), [project](mm8_lizardman_peasant_opus/README.md), [handoff](mm8_lizardman_peasant_opus/HANDOFF.md) | Claude | 11,711 / 6,131 / 3,255 / 1,870 | ok | reviewed, committed |
 | Ogre warrior | `mm8_m440` | [brief D06](astra_prompts/mm8/D06_mm8_m440.md), [project](mm8_m440_astra/README.md), [handoff](mm8_m440_astra/HANDOFF.md) | Astra | 11,986 / 3,399 / 1,421 / 808 | over the limit | accepted |
 | Vampire monster | `mm8_m468` | [brief D10](astra_prompts/mm8/D10_mm8_m468.md), [project](mm8_m468_opus/README.md), [handoff](mm8_m468_opus/HANDOFF.md) | Claude | 11,986 / 3,512 / 1,357 / 698 | ok | not given yet |
+| Ratman with sword | `mm8_ratman` | [brief D11](astra_prompts/mm8/D11_mm8_ratman.md), [project](mm8_ratman_opus/README.md), [handoff](mm8_ratman_opus/HANDOFF.md) | Claude | 7,831 / 3,871 / 1,884 / 940 | over the limit | not given yet |
 | Skeleton archer | `mm8_m628` | [brief D13](astra_prompts/mm8/D13_mm8_m628.md), [project](mm8_m628_opus/README.md), [handoff](mm8_m628_opus/HANDOFF.md) | Claude | 11,964 / 3,885 / 1,563 / 774 | ok | not given yet |
+| Ether Knight | `mm8_m604` | [brief D14](astra_prompts/mm8/D14_mm8_m604.md), [project](mm8_m604_opus/README.md), [handoff](mm8_m604_opus/HANDOFF.md) | Claude | 8,332 / 4,151 / 2,075 / 1,039 | over the limit | not given yet |
+| Cyclops | `mm8_m520` | [brief D15](astra_prompts/mm8/D15_mm8_m520.md), [project](mm8_m520_opus/README.md), [handoff](mm8_m520_opus/HANDOFF.md) | Claude | 11,645 / 5,821 / 2,910 / 1,456 | over the limit | not given yet |
+| Gog | `mm8_m612` | [brief D16](astra_prompts/mm8/D16_mm8_m612.md), [project](mm8_m612_opus/README.md), [handoff](mm8_m612_opus/HANDOFF.md) | Claude | 7,147 / 3,573 / 1,771 / 1,126 | over the limit | not given yet |
 
 ## Missing
 
@@ -117,68 +122,63 @@ Nothing missing.
 
 ### C. Little to gain (7)
 
-| Character | Game | Model | Brief | Today | Placed | Maps | Walk check |
-|---|---|---|---|---|---:|---:|---|
-| Pirate mage with wooden leg | MM8 | `mm8_m420` | [C01](astra_prompts/mm8/C01_mm8_m420.md) | Already one of the best of MM8. | 7 | 5 | over the limit |
-| Knight of the Sword | MM7 | `mm7_m230` | [C01](astra_prompts/mm7/C01_mm7_m230.md) | Already good: full plate and closed helmet. | 11 | 4 | over the limit |
-| Hooded monk | MM6 | `mm6_mnk1` | [C01](astra_prompts/mm6/C01_mm6_mnk1.md) | Already good: robe and a black hood with no face. | 1 | 3 | over the limit |
-| Thug with spiked mace | MM6 | `mm6_fgt` | [C03](astra_prompts/mm6/C03_mm6_fgt.md) | Reworked and installed on 2026-12-02 (`mm6_fgt_rework_codex`). | 0 | 3 | over the limit |
-| Death Knight | MM6 | `mm6_kni` | [C02](astra_prompts/mm6/C02_mm6_kni.md) | Already good: full black armour with blue glow. | 0 | 2 | over the limit |
-| Hooded monk | MM7 | `mm7_m290` | [C02](astra_prompts/mm7/C02_mm7_m290.md) | Already good: robe, folded arms, face in a hood. | 0 | 2 | over the limit |
-| Tolberti and Robert the Wise | MM7 | `mm7_m475` | [C03](astra_prompts/mm7/C03_mm7_m475.md) | Already good, and there are only two of them in one map. | 2 | 1 | ok |
+| Character | Game | Model | Brief | State | Today | Placed | Maps | Walk check |
+|---|---|---|---|---|---|---:|---:|---|
+| Pirate mage with wooden leg | MM8 | `mm8_m420` | [C01](astra_prompts/mm8/C01_mm8_m420.md) | open | Already one of the best of MM8. | 7 | 5 | over the limit |
+| Knight of the Sword | MM7 | `mm7_m230` | [C01](astra_prompts/mm7/C01_mm7_m230.md) | open | Already good: full plate and closed helmet. | 11 | 4 | over the limit |
+| Hooded monk | MM6 | `mm6_mnk1` | [C01](astra_prompts/mm6/C01_mm6_mnk1.md) | open | Already good: robe and a black hood with no face. | 1 | 3 | over the limit |
+| Thug with spiked mace | MM6 | `mm6_fgt` | [C03](astra_prompts/mm6/C03_mm6_fgt.md) | open | Reworked and installed on 2026-12-02 (`mm6_fgt_rework_codex`). | 0 | 3 | over the limit |
+| Death Knight | MM6 | `mm6_kni` | [C02](astra_prompts/mm6/C02_mm6_kni.md) | open | Already good: full black armour with blue glow. | 0 | 2 | over the limit |
+| Hooded monk | MM7 | `mm7_m290` | [C02](astra_prompts/mm7/C02_mm7_m290.md) | open | Already good: robe, folded arms, face in a hood. | 0 | 2 | over the limit |
+| Tolberti and Robert the Wise | MM7 | `mm7_m475` | [C03](astra_prompts/mm7/C03_mm7_m475.md) | open | Already good, and there are only two of them in one map. | 2 | 1 | ok |
 
-### D. Human-shaped monsters (23)
+### D. Human-shaped monsters (18)
 
-| Character | Game | Model | Brief | Today | Placed | Maps | Walk check |
-|---|---|---|---|---|---:|---:|---|
-| Ratman with sword | MM8 | `mm8_ratman` | [D11](astra_prompts/mm8/D11_mm8_ratman.md) | Good pose; body lost in brown. | 2 | 5 | over the limit |
-| Ether Knight | MM8 | `mm8_m604` | [D14](astra_prompts/mm8/D14_mm8_m604.md) | Good. Wrapped like a mummy, fur collar. | 0 | 5 | over the limit |
-| Golem | MM7 | `mm7_m254` | [D07](astra_prompts/mm7/D07_mm7_m254.md) | Good. Large smooth body. | 7 | 4 | over the limit |
-| Gog | MM8 | `mm8_m612` | [D16](astra_prompts/mm8/D16_mm8_m612.md) | Good. MM7 uses the same model. | 0 | 4 | over the limit |
-| Goblin | MM6 | `mm6_gob2` | [D03](astra_prompts/mm6/D03_mm6_gob2.md) | Good, rebuilt on 2026-10-10; big ears, hands and feet. | 2 | 3 | over the limit |
-| Minotaur with axe | MM6 | `mm6_min1` | [D05](astra_prompts/mm6/D05_mm6_min1.md) | Already good. | 1 | 3 | over the limit |
-| Ogre mage | MM8 | `mm8_m540` | [D07](astra_prompts/mm8/D07_mm8_m540.md) | Good. | 1 | 3 | over the limit |
-| Ogre | MM6 | `mm6_ogr` | [D02](astra_prompts/mm6/D02_mm6_ogr.md) | Good outline, rubbery skin and simple hands. | 0 | 3 | over the limit |
-| Triton with trident | MM8 | `mm8_m576` | [D12](astra_prompts/mm8/D12_mm8_m576.md) | Good. | 0 | 3 | over the limit |
-| Plane Guardian | MM8 | `mm8_m592` | [D17](astra_prompts/mm8/D17_mm8_m592.md) | Good. A beast more than a man. | 0 | 3 | over the limit |
-| Troll peasant | MM8 | `mm8_m480` | [D03](astra_prompts/mm8/D03_mm8_m480.md) | Good. 28 placed by hand. | 28 | 0 | ok |
-| Werewolf | MM6 | `mm6_wwf` | [D07](astra_prompts/mm6/D07_mm6_wwf.md) | Fine, and **you chose to keep it**. | 1 | 2 | over the limit |
-| Minotaur with axe | MM7 | `mm7_m286` | [D08](astra_prompts/mm7/D08_mm7_m286.md) | Good and reworked after your review. | 1 | 2 | over the limit |
-| Lizard man archer | MM6 | `mm6_lzd` | [D06](astra_prompts/mm6/D06_mm6_lzd.md) | Good; face and scales are simple. | 0 | 2 | over the limit |
-| Titan | MM6 | `mm6_ttn` | [D08](astra_prompts/mm6/D08_mm6_ttn.md) | Good; very large, so textures are seen close to the feet. | 0 | 2 | over the limit |
-| Titan | MM7 | `mm7_m414` | [D10](astra_prompts/mm7/D10_mm7_m414.md) | Good. Giant. | 0 | 2 | ok |
-| Cyclops | MM8 | `mm8_m520` | [D15](astra_prompts/mm8/D15_mm8_m520.md) | Good. One eye. | 0 | 2 | over the limit |
-| Lizardman warrior | MM8 | `mm8_m404` | [D02](astra_prompts/mm8/D02_mm8_m404.md) | Reworked recently (`mm8_m404_rework_codex`). | 8 | 1 | over the limit |
-| Minotaur guard | MM8 | `mm8_m484` | [D09](astra_prompts/mm8/D09_mm8_m484.md) | Good. | 6 | 1 | over the limit |
-| Troll warrior | MM8 | `mm8_m476` | [D08](astra_prompts/mm8/D08_mm8_m476.md) | Good body; plain brown clothes. | 5 | 1 | over the limit |
-| Guardian of VARN | MM6 | `mm6_jak1` | [D09](astra_prompts/mm6/D09_mm6_jak1.md) | One of the best of MM6. | 2 | 1 | over the limit |
-| Minotaur villager | MM8 | `mm8_m488` | [D04](astra_prompts/mm8/D04_mm8_m488.md) | Flat kilt, smooth plastic body. | 10 | 0 | over the limit |
-| Ogre villager | MM8 | `mm8_m436` | [D05](astra_prompts/mm8/D05_mm8_m436.md) | Good body; hair like straw, hard green cloth. | 6 | 0 | over the limit |
+| Character | Game | Model | Brief | State | Today | Placed | Maps | Walk check |
+|---|---|---|---|---|---|---:|---:|---|
+| Goblin | MM6 | `mm6_gob2` | [D03](astra_prompts/mm6/D03_mm6_gob2.md) | open | Good, rebuilt on 2026-10-10; big ears, hands and feet. | 2 | 3 | over the limit |
+| Minotaur with axe | MM6 | `mm6_min1` | [D05](astra_prompts/mm6/D05_mm6_min1.md) | planned, lead J (after G and H) | Already good. | 1 | 3 | over the limit |
+| Ogre mage | MM8 | `mm8_m540` | [D07](astra_prompts/mm8/D07_mm8_m540.md) | planned, lead I (after G and H) | Good. | 1 | 3 | over the limit |
+| Ogre | MM6 | `mm6_ogr` | [D02](astra_prompts/mm6/D02_mm6_ogr.md) | planned, lead I (after G and H) | Good outline, rubbery skin and simple hands. | 0 | 3 | over the limit |
+| Triton with trident | MM8 | `mm8_m576` | [D12](astra_prompts/mm8/D12_mm8_m576.md) | planned, lead J (after G and H) | Good. | 0 | 3 | over the limit |
+| Plane Guardian | MM8 | `mm8_m592` | [D17](astra_prompts/mm8/D17_mm8_m592.md) | open | Good. A beast more than a man. | 0 | 3 | over the limit |
+| Troll peasant | MM8 | `mm8_m480` | [D03](astra_prompts/mm8/D03_mm8_m480.md) | planned, lead I (after G and H) | Good. 28 placed by hand. | 28 | 0 | ok |
+| Werewolf | MM6 | `mm6_wwf` | [D07](astra_prompts/mm6/D07_mm6_wwf.md) | open | Fine, and **you chose to keep it**. | 1 | 2 | over the limit |
+| Minotaur with axe | MM7 | `mm7_m286` | [D08](astra_prompts/mm7/D08_mm7_m286.md) | planned, lead J (after G and H) | Good and reworked after your review. | 1 | 2 | over the limit |
+| Lizard man archer | MM6 | `mm6_lzd` | [D06](astra_prompts/mm6/D06_mm6_lzd.md) | open | Good; face and scales are simple. | 0 | 2 | over the limit |
+| Titan | MM6 | `mm6_ttn` | [D08](astra_prompts/mm6/D08_mm6_ttn.md) | open | Good; very large, so textures are seen close to the feet. | 0 | 2 | over the limit |
+| Titan | MM7 | `mm7_m414` | [D10](astra_prompts/mm7/D10_mm7_m414.md) | open | Good. Giant. | 0 | 2 | ok |
+| Lizardman warrior | MM8 | `mm8_m404` | [D02](astra_prompts/mm8/D02_mm8_m404.md) | open | Reworked recently (`mm8_m404_rework_codex`). | 8 | 1 | over the limit |
+| Minotaur guard | MM8 | `mm8_m484` | [D09](astra_prompts/mm8/D09_mm8_m484.md) | planned, lead J (after G and H) | Good. | 6 | 1 | over the limit |
+| Troll warrior | MM8 | `mm8_m476` | [D08](astra_prompts/mm8/D08_mm8_m476.md) | planned, lead I (after G and H) | Good body; plain brown clothes. | 5 | 1 | over the limit |
+| Guardian of VARN | MM6 | `mm6_jak1` | [D09](astra_prompts/mm6/D09_mm6_jak1.md) | open | One of the best of MM6. | 2 | 1 | over the limit |
+| Minotaur villager | MM8 | `mm8_m488` | [D04](astra_prompts/mm8/D04_mm8_m488.md) | planned, lead J (after G and H) | Flat kilt, smooth plastic body. | 10 | 0 | over the limit |
+| Ogre villager | MM8 | `mm8_m436` | [D05](astra_prompts/mm8/D05_mm8_m436.md) | planned, lead I (after G and H) | Good body; hair like straw, hard green cloth. | 6 | 0 | over the limit |
 
 ### E. Poor fit (20)
 
-| Character | Game | Model | Brief | Today | Placed | Maps | Walk check |
-|---|---|---|---|---|---:|---:|---|
-| Devil (walking) | MM6 | `mm6_demon` | [E03](astra_prompts/mm6/E03_mm6_demon.md) | Good, and other work depends on it. | 1 | 5 | over the limit |
-| Angel | MM7 | `mm7_m150` | [E01](astra_prompts/mm7/E01_mm7_m150.md) | Good. 16 placed by hand in one map. | 16 | 3 | over the limit |
-| Ghost | MM7 | `mm7_m242` | [E06](astra_prompts/mm7/E06_mm7_m242.md) | Good. Torn shroud. | 4 | 4 | over the limit |
-| Naga | MM8 | `mm8_m624` | [E02](astra_prompts/mm8/E02_mm8_m624.md) | Good. Six arms with six swords, snake tail. | 4 | 3 | over the limit |
-| Devil | MM7 | `mm7_m178` | [E07](astra_prompts/mm7/E07_mm7_m178.md) | Good; reworked once (`mm7_m178_rework_codex`). | 1 | 3 | over the limit |
-| Ghost | MM6 | `mm6_gst` | [E07](astra_prompts/mm6/E07_mm6_gst.md) | Good. Torn shroud, skull and bone hands. | 0 | 3 | ok |
-| Gargoyle | MM7 | `mm7_m234` | [E04](astra_prompts/mm7/E04_mm7_m234.md) | Good. Wings, tail, horns. | 0 | 3 | ok |
-| Troglodyte | MM7 | `mm7_m418` | [E08](astra_prompts/mm7/E08_mm7_m418.md) | Good. A hunched lizard, hardly a human shape. | 0 | 3 | over the limit |
-| Genie | MM6 | `mm6_djn` | [E06](astra_prompts/mm6/E06_mm6_djn.md) | Good. Smoke tail instead of legs. | 1 | 2 | over the limit |
-| Medusa with bow | MM7 | `mm7_m282` | [E02](astra_prompts/mm7/E02_mm7_m282.md) | Good. Snake tail. | 1 | 2 | over the limit |
-| Harpy | MM6 | `mm6_hrp` | [E01](astra_prompts/mm6/E01_mm6_hrp.md) | Good. Wings instead of a normal upper back; bird legs. | 0 | 2 | ok |
-| Devil (flying) | MM6 | `mm6_wdm` | [E04](astra_prompts/mm6/E04_mm6_wdm.md) | Good, and other work depends on it. | 0 | 2 | not measured |
-| Medusa | MM6 | `mm6_med` | [E05](astra_prompts/mm6/E05_mm6_med.md) | Good. Snake tail instead of legs, snakes for hair. | 0 | 2 | over the limit |
-| Harpy | MM7 | `mm7_m262` | [E03](astra_prompts/mm7/E03_mm7_m262.md) | Good. Wings and bird legs. | 0 | 2 | ok |
-| Salamander with polearm | MM8 | `mm8_m568` | [E04](astra_prompts/mm8/E04_mm8_m568.md) | Good. Snake lower body. | 0 | 2 | over the limit |
-| Serpentman | MM8 | `mm8_m524` | [E05](astra_prompts/mm8/E05_mm8_m524.md) | Good. Cobra hood, long tail. | 0 | 2 | not measured |
-| Gargoyle | MM6 | `mm6_gar` | [E02](astra_prompts/mm6/E02_mm6_gar.md) | Good. Stone skin, large bat wings. | 0 | 1 | not measured |
-| Djinni | MM7 | `mm7_m238` | [E05](astra_prompts/mm7/E05_mm7_m238.md) | Good. Whirlwind instead of legs. | 0 | 1 | ok |
-| Raven man | MM8 | `mm8_m584` | [E01](astra_prompts/mm8/E01_mm8_m584.md) | Good. Wings, beak, bird legs. | 0 | 1 | ok |
-| Centaur archer | MM8 | `mm8_centaur` | [E03](astra_prompts/mm8/E03_mm8_centaur.md) | Good. Horse body. | 0 | 1 | ok |
+| Character | Game | Model | Brief | State | Today | Placed | Maps | Walk check |
+|---|---|---|---|---|---|---:|---:|---|
+| Devil (walking) | MM6 | `mm6_demon` | [E03](astra_prompts/mm6/E03_mm6_demon.md) | open | Good, and other work depends on it. | 1 | 5 | over the limit |
+| Angel | MM7 | `mm7_m150` | [E01](astra_prompts/mm7/E01_mm7_m150.md) | open | Good. 16 placed by hand in one map. | 16 | 3 | over the limit |
+| Ghost | MM7 | `mm7_m242` | [E06](astra_prompts/mm7/E06_mm7_m242.md) | open | Good. Torn shroud. | 4 | 4 | over the limit |
+| Naga | MM8 | `mm8_m624` | [E02](astra_prompts/mm8/E02_mm8_m624.md) | open | Good. Six arms with six swords, snake tail. | 4 | 3 | over the limit |
+| Devil | MM7 | `mm7_m178` | [E07](astra_prompts/mm7/E07_mm7_m178.md) | open | Good; reworked once (`mm7_m178_rework_codex`). | 1 | 3 | over the limit |
+| Ghost | MM6 | `mm6_gst` | [E07](astra_prompts/mm6/E07_mm6_gst.md) | open | Good. Torn shroud, skull and bone hands. | 0 | 3 | ok |
+| Gargoyle | MM7 | `mm7_m234` | [E04](astra_prompts/mm7/E04_mm7_m234.md) | open | Good. Wings, tail, horns. | 0 | 3 | ok |
+| Troglodyte | MM7 | `mm7_m418` | [E08](astra_prompts/mm7/E08_mm7_m418.md) | open | Good. A hunched lizard, hardly a human shape. | 0 | 3 | over the limit |
+| Genie | MM6 | `mm6_djn` | [E06](astra_prompts/mm6/E06_mm6_djn.md) | open | Good. Smoke tail instead of legs. | 1 | 2 | over the limit |
+| Medusa with bow | MM7 | `mm7_m282` | [E02](astra_prompts/mm7/E02_mm7_m282.md) | open | Good. Snake tail. | 1 | 2 | over the limit |
+| Harpy | MM6 | `mm6_hrp` | [E01](astra_prompts/mm6/E01_mm6_hrp.md) | open | Good. Wings instead of a normal upper back; bird legs. | 0 | 2 | ok |
+| Devil (flying) | MM6 | `mm6_wdm` | [E04](astra_prompts/mm6/E04_mm6_wdm.md) | open | Good, and other work depends on it. | 0 | 2 | not measured |
+| Medusa | MM6 | `mm6_med` | [E05](astra_prompts/mm6/E05_mm6_med.md) | open | Good. Snake tail instead of legs, snakes for hair. | 0 | 2 | over the limit |
+| Harpy | MM7 | `mm7_m262` | [E03](astra_prompts/mm7/E03_mm7_m262.md) | open | Good. Wings and bird legs. | 0 | 2 | ok |
+| Salamander with polearm | MM8 | `mm8_m568` | [E04](astra_prompts/mm8/E04_mm8_m568.md) | open | Good. Snake lower body. | 0 | 2 | over the limit |
+| Serpentman | MM8 | `mm8_m524` | [E05](astra_prompts/mm8/E05_mm8_m524.md) | open | Good. Cobra hood, long tail. | 0 | 2 | not measured |
+| Gargoyle | MM6 | `mm6_gar` | [E02](astra_prompts/mm6/E02_mm6_gar.md) | open | Good. Stone skin, large bat wings. | 0 | 1 | not measured |
+| Djinni | MM7 | `mm7_m238` | [E05](astra_prompts/mm7/E05_mm7_m238.md) | open | Good. Whirlwind instead of legs. | 0 | 1 | ok |
+| Raven man | MM8 | `mm8_m584` | [E01](astra_prompts/mm8/E01_mm8_m584.md) | open | Good. Wings, beak, bird legs. | 0 | 1 | ok |
+| Centaur archer | MM8 | `mm8_centaur` | [E03](astra_prompts/mm8/E03_mm8_centaur.md) | open | Good. Horse body. | 0 | 1 | ok |
 
 ### Without an own job
 

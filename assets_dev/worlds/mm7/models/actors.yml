@@ -5737,19 +5737,19 @@ actors:
   animation:
     sockets: {}
     cast: Attack
-    run: Walking
-    stride_length: 1.1923
-    run_stride_length: 1.678
+    run: Running
+    stride_length: 1.38
+    run_stride_length: 2.0
     sprint: Sprint
-    sprint_stride_length: 3.1567
+    sprint_stride_length: 2.45
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 30
-      max_pitch_degrees: 20
+      max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 0.968}
-      attack_ranged: {impact: 0.968}
+      attack_melee: {impact: 0.8}
+      attack_ranged: {impact: 0.8}
   clips:
     standing: Standing
     walking: Walk2
@@ -5767,19 +5767,19 @@ actors:
   animation:
     sockets: {}
     cast: Attack
-    run: Walking
-    stride_length: 1.1923
-    run_stride_length: 1.678
+    run: Running
+    stride_length: 1.38
+    run_stride_length: 2.0
     sprint: Sprint
-    sprint_stride_length: 3.1567
+    sprint_stride_length: 2.45
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 30
-      max_pitch_degrees: 20
+      max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 0.968}
-      attack_ranged: {impact: 0.968}
+      attack_melee: {impact: 0.8}
+      attack_ranged: {impact: 0.8}
   clips:
     standing: Standing
     walking: Walk2
@@ -5797,19 +5797,19 @@ actors:
   animation:
     sockets: {}
     cast: Attack
-    run: Walking
-    stride_length: 1.1923
-    run_stride_length: 1.678
+    run: Running
+    stride_length: 1.38
+    run_stride_length: 2.0
     sprint: Sprint
-    sprint_stride_length: 3.1567
+    sprint_stride_length: 2.45
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 30
-      max_pitch_degrees: 20
+      max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 0.968}
-      attack_ranged: {impact: 0.968}
+      attack_melee: {impact: 0.8}
+      attack_ranged: {impact: 0.8}
   clips:
     standing: Standing
     walking: Walk2
@@ -7876,16 +7876,16 @@ actors:
     run_stride_length: 1.832
     upper_body_root: B_Spine
     sockets:
-      l_hand: {node: B_L_Hand, offset: [0.0412, 0.1454, 0.0039]}
-      r_hand: {node: B_R_Hand, offset: [0.0272, 0.1923, -0.0053]}
+      l_hand: {node: B_L_Hand, offset: [-0.0729, -0.0059, 0.0284]}
+      r_hand: {node: B_R_Hand, offset: [-0.0729, 0.0059, 0.0284]}
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 20
+      max_pitch_degrees: 8
     events:
-      attack_melee: {impact: 1.035}
-      attack_ranged: {impact: 1.035, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
-      cast: {impact: 1.0, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      attack_melee: {impact: 0.733}
+      attack_ranged: {impact: 0.733, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      cast: {impact: 0.8, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
   clips: {standing: Standing, walking: Walking, attack_melee: Attack, attack_ranged: Attack, hit: Hit, dying: Death, dead: Dead,
     fidget: Fidget}
 - descriptor: AGog B
@@ -7900,16 +7900,16 @@ actors:
     run_stride_length: 1.832
     upper_body_root: B_Spine
     sockets:
-      l_hand: {node: B_L_Hand, offset: [0.0412, 0.1454, 0.0039]}
-      r_hand: {node: B_R_Hand, offset: [0.0272, 0.1923, -0.0053]}
+      l_hand: {node: B_L_Hand, offset: [-0.0729, -0.0059, 0.0284]}
+      r_hand: {node: B_R_Hand, offset: [-0.0729, 0.0059, 0.0284]}
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 20
+      max_pitch_degrees: 8
     events:
-      attack_melee: {impact: 1.035}
-      attack_ranged: {impact: 1.035, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
-      cast: {impact: 1.0, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      attack_melee: {impact: 0.733}
+      attack_ranged: {impact: 0.733, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      cast: {impact: 0.8, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
   clips: {standing: Standing, walking: Walking, attack_melee: Attack, attack_ranged: Attack, hit: Hit, dying: Death, dead: Dead,
     fidget: Fidget}
   scale_reference: AGog A
@@ -7925,16 +7925,16 @@ actors:
     run_stride_length: 1.832
     upper_body_root: B_Spine
     sockets:
-      l_hand: {node: B_L_Hand, offset: [0.0412, 0.1454, 0.0039]}
-      r_hand: {node: B_R_Hand, offset: [0.0272, 0.1923, -0.0053]}
+      l_hand: {node: B_L_Hand, offset: [-0.0729, -0.0059, 0.0284]}
+      r_hand: {node: B_R_Hand, offset: [-0.0729, 0.0059, 0.0284]}
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 20
+      max_pitch_degrees: 8
     events:
-      attack_melee: {impact: 1.035}
-      attack_ranged: {impact: 1.035, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
-      cast: {impact: 1.0, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      attack_melee: {impact: 0.733}
+      attack_ranged: {impact: 0.733, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      cast: {impact: 0.8, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
   clips:
     standing: Standing
     walking: Walk2
@@ -8585,9 +8585,15 @@ actors:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
+    sockets:
+      mouth: {node: B_Head, offset: [0.004, -0.004, 0.128]}
     events:
       attack_melee: {impact: 0.600}
       attack_ranged: {impact: 0.600}
+      fidget:
+        effects:
+        - {id: "openyamm:fx/blood_spit", socket: mouth, start: 0.63, end: 0.9}
+        - {id: "openyamm:fx/blood_spit", socket: mouth, start: 1.1, end: 1.24}
   clips:
     standing: Standing
     walking: Walk2
@@ -8618,9 +8624,15 @@ actors:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
+    sockets:
+      mouth: {node: B_Head, offset: [0.004, -0.004, 0.128]}
     events:
       attack_melee: {impact: 0.600}
       attack_ranged: {impact: 0.600}
+      fidget:
+        effects:
+        - {id: "openyamm:fx/blood_spit", socket: mouth, start: 0.63, end: 0.9}
+        - {id: "openyamm:fx/blood_spit", socket: mouth, start: 1.1, end: 1.24}
   clips:
     standing: Standing
     walking: Walk2
@@ -8651,9 +8663,15 @@ actors:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
+    sockets:
+      mouth: {node: B_Head, offset: [0.004, -0.004, 0.128]}
     events:
       attack_melee: {impact: 0.600}
       attack_ranged: {impact: 0.600}
+      fidget:
+        effects:
+        - {id: "openyamm:fx/blood_spit", socket: mouth, start: 0.63, end: 0.9}
+        - {id: "openyamm:fx/blood_spit", socket: mouth, start: 1.1, end: 1.24}
   clips:
     standing: Standing
     walking: Walk2

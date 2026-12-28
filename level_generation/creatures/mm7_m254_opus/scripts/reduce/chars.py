@@ -1,0 +1,5 @@
+"""The golem for film.py, cmp.py and tri.py (runs from work/private_game). views: (moment, degrees turned from the camera, tier, corpse)."""
+R = '/home/pjasicek/github/OpenYAMM/level_generation/creatures/'
+V = dict(sf=('F_Stand', 0, 0, 0), ss=('F_Stand', 90, 0, 0), sb=('F_Stand', 180, 0, 0), sq=('F_Stand', 330, 0, 0), wk=('F_Walk', 330, 0, 0), rn=('F_Run', 330, 0, 0), sp=('F_Sprint', 90, 0, 0), aw=('F_Wind', 0, 0, 0), at=('F_Attack', 0, 0, 0), ab=('F_Attack', 90, 0, 0), ar=('F_Attack', 200, 0, 0), dh=('F_Death', 0, 0, 0), dl=('F_Death2', 330, 0, 0), dd=('F_Dead', 0, 0, 1), bf=('F_Stand', 330, 1, 0), bb=('F_Stand', 160, 1, 0), cf=('F_Stand', 330, 2, 0), cb=('F_Stand', 160, 2, 0), ad=('F_Down', 0, 0, 0))
+CH = {'mm7_m254': dict(world='mm7', actor=142, ids=(277, 278, 279), scale=152.29, dir=R + 'mm7_m254_opus', views=V, moments=dict(F_Stand=('Standing', .667), F_Walk=('Walk2', .333), F_Run=('Running', .2), F_Sprint=('Sprint', .1), F_Wind=('Attack', .467), F_Down=('Attack', .667), F_Attack=('Attack', .8), F_Death=('Death', .7), F_Death2=('Death', 1.2), F_Dead=('Dead', .3)))}
+SPOT = {'mm7': ('out08.odm', -18200., 13400., 2400.)}

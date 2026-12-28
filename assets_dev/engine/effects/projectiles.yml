@@ -63,7 +63,8 @@ projectiles:
       - monsters: [ADragon A, DragonCave B, Titan A, Titan B, Titan C, BTitan A, BTitan B, BTitan C]
         flight: openyamm:fx/projectile/lightning_bolt
         impact: openyamm:fx/impact/lightning
-  lightning_bolt: {flight: openyamm:fx/projectile/lightning_bolt, impact: openyamm:fx/impact/lightning}
+  # The effect draws the whole bolt; the sprite would show for a missile of a world's own (Hesper's HHLightning).
+  lightning_bolt: {flight: openyamm:fx/projectile/lightning_bolt, impact: openyamm:fx/impact/lightning, sprite: hidden}
   # The effect draws the whole crackling ball.
   sparks: {flight: openyamm:fx/projectile/sparks, impact: openyamm:fx/impact/air_small, sprite: hidden}
   starburst: {flight: openyamm:fx/projectile/starburst, impact: openyamm:fx/impact/starburst}

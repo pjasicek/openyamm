@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# run.sh "<script.py args>" ...: Blender scripts of this folder at the same time, through the shared wrapper; log per job in work/logs
+S=$(dirname "$(realpath "$0")"); P=$S/../..; export TMPDIR=$P/work/tmp BLENDER_USER_EXTENSIONS=/home/pjasicek/.config/blender/5.2/extensions; ps=()
+for j in "$@"; do l=$P/work/logs/tex_$(echo "$j" | tr -c 'A-Za-z0-9\n' _).log; { $P/../opus_wave/wave_heavy.sh h ${CAP:-10} timeout ${LIMIT:-2400} env TMPDIR=$TMPDIR BLENDER_USER_EXTENSIONS=$BLENDER_USER_EXTENSIONS /snap/bin/blender --background --factory-startup --threads 5 --python-exit-code 1 --python "$S/${j%% *}" -- ${j#* } > "$l" 2>&1; c=$?; grep -E 'UV |GEO|patch|Error|error|assert|FALLBACK|done|BAKED|SET|HIGH|WROTE|VIEW' "$l" | cut -c1-420 | tail -${N:-6}; echo "-- $j -> $c"; } & ps+=($!); done; r=0; for p in "${ps[@]}"; do wait $p || r=1; done; exit $r

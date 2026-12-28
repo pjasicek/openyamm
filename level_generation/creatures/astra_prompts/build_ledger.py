@@ -101,8 +101,8 @@ for s, title in SECTIONS.items():
     rs = sorted((r for r in missing if r['job'][0] == s), key=lambda r: -(r['placed'] + 10 * r['maps']))
     out += [f'### {s}. {title} ({len(rs)})', '']
     if not rs: out += ['Nothing missing.', '']; continue
-    out += ['| Character | Game | Model | Brief | Today | Placed | Maps | Walk check |', '|---|---|---|---|---|---:|---:|---|']
-    out += [f"| {r['name']} | {r['game']} | `{r['stem']}` | {link(r['job'], HERE / r['prompt'])} | {r['today']} | {r['placed']} | {r['maps']} | {r['walk']} |" for r in rs] + ['']
+    out += ['| Character | Game | Model | Brief | State | Today | Placed | Maps | Walk check |', '|---|---|---|---|---|---|---:|---:|---|']
+    out += [f"| {r['name']} | {r['game']} | `{r['stem']}` | {link(r['job'], HERE / r['prompt'])} | {r['state']} | {r['today']} | {r['placed']} | {r['maps']} | {r['walk']} |" for r in rs] + ['']
 rs = [r for r in missing if r['job'] == '-']
 if rs: out += ['### Without an own job', ''] + [f"- {r['name']} (`{r['stem']}`, {r['game']}): {r['today'].replace('](mm', '](astra_prompts/mm')}" for r in rs] + ['']
 # Every other creature model the three worlds play, straight from actors.yml: no brief yet.

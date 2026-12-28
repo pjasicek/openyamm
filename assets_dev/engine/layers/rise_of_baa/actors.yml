@@ -5334,9 +5334,9 @@ actors:
       max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.862
+        impact: 0.600
       attack_ranged:
-        impact: 0.862
+        impact: 0.600
   clips:
     standing: Standing
     walking: Walking
@@ -5348,7 +5348,7 @@ actors:
     fidget: Fidget
   skin: rob_wraith_a
   attachments:
-  - model: worlds/mm7/models/mm7_m430_dagger.glb
+  - model: worlds/mm7/models/mm7_m430_dagger_astra.glb
     node: Dagger
 - descriptor: BaaWraith B
   model: engine/models/rob_wraith.glb
@@ -5372,9 +5372,9 @@ actors:
       max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.862
+        impact: 0.600
       attack_ranged:
-        impact: 0.862
+        impact: 0.600
   clips:
     standing: Standing
     walking: Walking
@@ -5386,7 +5386,7 @@ actors:
     fidget: Fidget
   skin: rob_wraith_b
   attachments:
-  - model: worlds/mm7/models/mm7_m430_dagger.glb
+  - model: worlds/mm7/models/mm7_m430_dagger_astra.glb
     node: Dagger
   scale_reference: BaaWraith A
 - descriptor: BaaWraith C
@@ -5411,9 +5411,9 @@ actors:
       max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.862
+        impact: 0.600
       attack_ranged:
-        impact: 0.862
+        impact: 0.600
   clips:
     standing: Standing
     walking: Walking
@@ -5425,7 +5425,7 @@ actors:
     fidget: Fidget
   skin: rob_wraith_c
   attachments:
-  - model: worlds/mm7/models/mm7_m430_dagger.glb
+  - model: worlds/mm7/models/mm7_m430_dagger_astra.glb
     node: Dagger
   scale_reference: BaaWraith A
 - descriptor: BaaZombie A

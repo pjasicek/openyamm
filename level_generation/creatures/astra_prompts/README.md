@@ -80,10 +80,10 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | Prompt | Character | Today | Maps | Placed | State |
 |---|---|---|---:|---:|---|
 | [D01](mm6/D01_mm6_lch.md) `mm6_lch` | Lich | Thin bones in oversized red boots; looks clownish. | 4 | 3 | installed 2026-12-23 (`mm6_lch_opus`), made by Claude instead of Astra, also on the three Xeen liches; reviewed by the user and committed 2026-12-23 |
-| [D02](mm6/D02_mm6_ogr.md) `mm6_ogr` | Ogre | Good outline, rubbery skin and simple hands. | 3 | 0 | open |
+| [D02](mm6/D02_mm6_ogr.md) `mm6_ogr` | Ogre | Good outline, rubbery skin and simple hands. | 3 | 0 | planned, lead I (after G and H) |
 | [D03](mm6/D03_mm6_gob2.md) `mm6_gob2` | Goblin | Good, rebuilt on 2026-10-10; big ears, hands and feet. | 3 | 2 | open |
 | [D04](mm6/D04_mm6_ske.md) `mm6_ske` | Skeleton with sword | Already good. | 4 | 0 | installed 2026-12-28 (lead G) |
-| [D05](mm6/D05_mm6_min1.md) `mm6_min1` | Minotaur with axe | Already good. | 3 | 1 | open |
+| [D05](mm6/D05_mm6_min1.md) `mm6_min1` | Minotaur with axe | Already good. | 3 | 1 | planned, lead J (after G and H) |
 | [D06](mm6/D06_mm6_lzd.md) `mm6_lzd` | Lizard man archer | Good; face and scales are simple. | 2 | 0 | open |
 | [D07](mm6/D07_mm6_wwf.md) `mm6_wwf` | Werewolf | Fine, and **you chose to keep it**. | 2 | 1 | open |
 | [D08](mm6/D08_mm6_ttn.md) `mm6_ttn` | Titan | Good; very large, so textures are seen close to the feet. | 2 | 0 | open |
@@ -155,8 +155,8 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | [D04](mm7/D04_mm7_m430.md) `mm7_m430` | Wight | Good: skull, rags, long robe. | 6 | 0 | installed 2026-12-27 (`mm7_m430_astra`), Claude and Astra, lead F; accepted by the user, committed 2026-12-28 |
 | [D05](mm7/D05_mm7_m270.md) `mm7_m270` | Lich with staff | Good. | 4 | 0 | installed 2026-12-28 (lead G) |
 | [D06](mm7/D06_mm7_m398.md) `mm7_m398` | Skeleton warrior | Good: rotten armour, arrows in the back. | 5 | 0 | installed 2026-12-28 (lead G) |
-| [D07](mm7/D07_mm7_m254.md) `mm7_m254` | Golem | Good. Large smooth body. | 4 | 7 | open |
-| [D08](mm7/D08_mm7_m286.md) `mm7_m286` | Minotaur with axe | Good and reworked after your review. | 2 | 1 | open |
+| [D07](mm7/D07_mm7_m254.md) `mm7_m254` | Golem | Good. Large smooth body. | 4 | 7 | finished by lead H, in mm7_m254_opus/ready, not installed (2026-12-28) |
+| [D08](mm7/D08_mm7_m286.md) `mm7_m286` | Minotaur with axe | Good and reworked after your review. | 2 | 1 | planned, lead J (after G and H) |
 | `mm7_m461` | Troll | Same body as the MM8 troll peasant: done by [mm8 D03](mm8/D03_mm8_m480.md), no job of its own. | 1 | 0 | with mm8 D03 |
 | [D10](mm7/D10_mm7_m414.md) `mm7_m414` | Titan | Good. Giant. | 2 | 0 | open |
 
@@ -210,20 +210,20 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 |---|---|---|---:|---:|---|
 | [D01](mm8/D01_mm8_lizardman_peasant.md) `mm8_lizardman_peasant` | Lizardman villager | 51 placed by hand in the first town: the first people you see in MM8. Simple body, rough cloth edges. | 0 | 51 | installed 2026-12-23 (`mm8_lizardman_peasant_opus`); reviewed by the user and committed 2026-12-23 |
 | [D02](mm8/D02_mm8_m404.md) `mm8_m404` | Lizardman warrior | Reworked recently (`mm8_m404_rework_codex`). | 1 | 8 | open |
-| [D03](mm8/D03_mm8_m480.md) `mm8_m480` | Troll peasant | Good. 28 placed by hand. | 0 | 28 | open |
-| [D04](mm8/D04_mm8_m488.md) `mm8_m488` | Minotaur villager | Flat kilt, smooth plastic body. | 0 | 10 | open |
-| [D05](mm8/D05_mm8_m436.md) `mm8_m436` | Ogre villager | Good body; hair like straw, hard green cloth. | 0 | 6 | open |
+| [D03](mm8/D03_mm8_m480.md) `mm8_m480` | Troll peasant | Good. 28 placed by hand. | 0 | 28 | planned, lead I (after G and H) |
+| [D04](mm8/D04_mm8_m488.md) `mm8_m488` | Minotaur villager | Flat kilt, smooth plastic body. | 0 | 10 | planned, lead J (after G and H) |
+| [D05](mm8/D05_mm8_m436.md) `mm8_m436` | Ogre villager | Good body; hair like straw, hard green cloth. | 0 | 6 | planned, lead I (after G and H) |
 | [D06](mm8/D06_mm8_m440.md) `mm8_m440` | Ogre warrior | Good. | 5 | 2 | installed 2026-12-27 (`mm8_m440_astra`), Claude and Astra, lead F; accepted by the user, committed 2026-12-28 |
-| [D07](mm8/D07_mm8_m540.md) `mm8_m540` | Ogre mage | Good. | 3 | 1 | open |
-| [D08](mm8/D08_mm8_m476.md) `mm8_m476` | Troll warrior | Good body; plain brown clothes. | 1 | 5 | open |
-| [D09](mm8/D09_mm8_m484.md) `mm8_m484` | Minotaur guard | Good. | 1 | 6 | open |
+| [D07](mm8/D07_mm8_m540.md) `mm8_m540` | Ogre mage | Good. | 3 | 1 | planned, lead I (after G and H) |
+| [D08](mm8/D08_mm8_m476.md) `mm8_m476` | Troll warrior | Good body; plain brown clothes. | 1 | 5 | planned, lead I (after G and H) |
+| [D09](mm8/D09_mm8_m484.md) `mm8_m484` | Minotaur guard | Good. | 1 | 6 | planned, lead J (after G and H) |
 | [D10](mm8/D10_mm8_m468.md) `mm8_m468` | Vampire monster | Good. Blue-grey, hunched, ragged cape. | 3 | 0 | installed 2026-12-28 (lead G) |
-| [D11](mm8/D11_mm8_ratman.md) `mm8_ratman` | Ratman with sword | Good pose; body lost in brown. | 5 | 2 | open |
-| [D12](mm8/D12_mm8_m576.md) `mm8_m576` | Triton with trident | Good. | 3 | 0 | open |
+| [D11](mm8/D11_mm8_ratman.md) `mm8_ratman` | Ratman with sword | Good pose; body lost in brown. | 5 | 2 | finished by lead H, in mm8_ratman_opus/ready, not installed (2026-12-28) |
+| [D12](mm8/D12_mm8_m576.md) `mm8_m576` | Triton with trident | Good. | 3 | 0 | planned, lead J (after G and H) |
 | [D13](mm8/D13_mm8_m628.md) `mm8_m628` | Skeleton archer | Good. | 3 | 0 | installed 2026-12-28 (lead G) |
-| [D14](mm8/D14_mm8_m604.md) `mm8_m604` | Ether Knight | Good. Wrapped like a mummy, fur collar. | 5 | 0 | open |
-| [D15](mm8/D15_mm8_m520.md) `mm8_m520` | Cyclops | Good. One eye. | 2 | 0 | open |
-| [D16](mm8/D16_mm8_m612.md) `mm8_m612` | Gog | Good. MM7 uses the same model. | 4 | 0 | open |
+| [D14](mm8/D14_mm8_m604.md) `mm8_m604` | Ether Knight | Good. Wrapped like a mummy, fur collar. | 5 | 0 | finished by lead H, in mm8_m604_opus/ready, not installed (2026-12-28) |
+| [D15](mm8/D15_mm8_m520.md) `mm8_m520` | Cyclops | Good. One eye. | 2 | 0 | finished by lead H, in mm8_m520_opus/ready, not installed (2026-12-28) |
+| [D16](mm8/D16_mm8_m612.md) `mm8_m612` | Gog | Good. MM7 uses the same model. | 4 | 0 | finished by lead H, in mm8_m612_opus/ready, not installed (2026-12-28) |
 | [D17](mm8/D17_mm8_m592.md) `mm8_m592` | Plane Guardian | Good. A beast more than a man. | 3 | 0 | open |
 
 ### MM8 E. Poor fit

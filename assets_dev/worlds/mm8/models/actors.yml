@@ -1277,20 +1277,21 @@ actors:
   skin: ratman_a
   animation:
     run: Running
-    stride_length: 1.867
-    run_stride_length: 3.438
+    stride_length: 1.66
+    run_stride_length: 3.05
     sprint: Sprint
-    sprint_stride_length: 4.3509
+    sprint_stride_length: 3.95
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 45
-      max_pitch_degrees: 30
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
+      min_pitch_degrees: -8
     events:
       attack_melee:
-        impact: 1.231
+        impact: 0.567
   clips:
     standing: Standing
     walking: Walking
@@ -1301,7 +1302,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_ratman_sword.glb
+  - model: worlds/mm8/models/mm8_ratman_sword_opus.glb
     node: Sword
 - descriptor: Wererat Ratman Form Male B
   model: worlds/mm8/models/mm8_ratman.glb
@@ -1310,20 +1311,21 @@ actors:
   skin: ratman_b
   animation:
     run: Running
-    stride_length: 1.867
-    run_stride_length: 3.438
+    stride_length: 1.66
+    run_stride_length: 3.05
     sprint: Sprint
-    sprint_stride_length: 4.3509
+    sprint_stride_length: 3.95
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 45
-      max_pitch_degrees: 30
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
+      min_pitch_degrees: -8
     events:
       attack_melee:
-        impact: 1.231
+        impact: 0.567
   clips:
     standing: Standing
     walking: Walking
@@ -1334,7 +1336,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_ratman_sword.glb
+  - model: worlds/mm8/models/mm8_ratman_sword_opus.glb
     node: Sword
 - descriptor: Wererat Ratman Form Male C
   model: worlds/mm8/models/mm8_ratman.glb
@@ -1343,20 +1345,21 @@ actors:
   skin: ratman_c
   animation:
     run: Running
-    stride_length: 1.867
-    run_stride_length: 3.438
+    stride_length: 1.66
+    run_stride_length: 3.05
     sprint: Sprint
-    sprint_stride_length: 4.3509
+    sprint_stride_length: 3.95
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 45
-      max_pitch_degrees: 30
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
+      min_pitch_degrees: -8
     events:
       attack_melee:
-        impact: 1.231
+        impact: 0.567
   clips:
     standing: Standing
     walking: Walking
@@ -1367,7 +1370,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_ratman_sword.glb
+  - model: worlds/mm8/models/mm8_ratman_sword_opus.glb
     node: Sword
 
 # Human Smuggler (m444, palettes 445/446/447); all native tiers have scale 1 and 179-pixel standing height.
@@ -2263,16 +2266,16 @@ actors:
     run_stride_length: 1.832
     upper_body_root: B_Spine
     sockets:
-      l_hand: {node: B_L_Hand, offset: [0.0412, 0.1454, 0.0039]}
-      r_hand: {node: B_R_Hand, offset: [0.0272, 0.1923, -0.0053]}
+      l_hand: {node: B_L_Hand, offset: [-0.0729, -0.0059, 0.0284]}
+      r_hand: {node: B_R_Hand, offset: [-0.0729, 0.0059, 0.0284]}
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 20
+      max_pitch_degrees: 8
     events:
-      attack_melee: {impact: 1.036}
-      attack_ranged: {impact: 1.036, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
-      cast: {impact: 1.0, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      attack_melee: {impact: 0.733}
+      attack_ranged: {impact: 0.733, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      cast: {impact: 0.8, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
   clips:
     standing: Standing
     walking: Walking
@@ -2294,16 +2297,16 @@ actors:
     run_stride_length: 1.832
     upper_body_root: B_Spine
     sockets:
-      l_hand: {node: B_L_Hand, offset: [0.0412, 0.1454, 0.0039]}
-      r_hand: {node: B_R_Hand, offset: [0.0272, 0.1923, -0.0053]}
+      l_hand: {node: B_L_Hand, offset: [-0.0729, -0.0059, 0.0284]}
+      r_hand: {node: B_R_Hand, offset: [-0.0729, 0.0059, 0.0284]}
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 20
+      max_pitch_degrees: 8
     events:
-      attack_melee: {impact: 1.036}
-      attack_ranged: {impact: 1.036, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
-      cast: {impact: 1.0, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      attack_melee: {impact: 0.733}
+      attack_ranged: {impact: 0.733, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      cast: {impact: 0.8, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
   clips:
     standing: Standing
     walking: Walking
@@ -2325,16 +2328,16 @@ actors:
     run_stride_length: 1.832
     upper_body_root: B_Spine
     sockets:
-      l_hand: {node: B_L_Hand, offset: [0.0412, 0.1454, 0.0039]}
-      r_hand: {node: B_R_Hand, offset: [0.0272, 0.1923, -0.0053]}
+      l_hand: {node: B_L_Hand, offset: [-0.0729, -0.0059, 0.0284]}
+      r_hand: {node: B_R_Hand, offset: [-0.0729, 0.0059, 0.0284]}
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 20
+      max_pitch_degrees: 8
     events:
-      attack_melee: {impact: 1.036}
-      attack_ranged: {impact: 1.036, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
-      cast: {impact: 1.0, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      attack_melee: {impact: 0.733}
+      attack_ranged: {impact: 0.733, glow: [r_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
+      cast: {impact: 0.8, glow: [r_hand, l_hand], glow_effect: openyamm:fx/casting_sparkles, release: r_hand}
   clips:
     standing: Standing
     walking: Walking
@@ -2446,23 +2449,24 @@ actors:
   skin: m604_a
   animation:
     run: Jog
-    stride_length: 1.6253
-    run_stride_length: 2.3136
+    stride_length: 1.8213
+    run_stride_length: 2.876
     sprint: Sprint
-    sprint_stride_length: 3.5859
+    sprint_stride_length: 4.4051
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 45
-      max_pitch_degrees: 30
+      max_yaw_degrees: 25
+      max_pitch_degrees: 10
+      min_pitch_degrees: -4
     sockets:
-      sword: {node: Sword, offset: [0.0051, 0.5459, 0.0025]}
+      sword: {node: Sword, offset: [0.0, 0.6033, 0.0]}
     events:
       attack_melee:
-        impact: 1.06
-      attack_ranged: {impact: 1.06, glow: [sword], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 1.4}
+        impact: 0.70
+      attack_ranged: {impact: 0.70, glow: [sword], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 1.4}
   clips:
     standing: Standing
     walking: Walk2
@@ -2473,7 +2477,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m604_sword.glb
+  - model: worlds/mm8/models/mm8_m604_sword_opus.glb
     node: Sword
 - descriptor: Ether Knight B
   model: worlds/mm8/models/mm8_m604.glb
@@ -2482,23 +2486,24 @@ actors:
   skin: m604_b
   animation:
     run: Jog
-    stride_length: 1.6253
-    run_stride_length: 2.3136
+    stride_length: 1.8213
+    run_stride_length: 2.876
     sprint: Sprint
-    sprint_stride_length: 3.5859
+    sprint_stride_length: 4.4051
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 45
-      max_pitch_degrees: 30
+      max_yaw_degrees: 25
+      max_pitch_degrees: 10
+      min_pitch_degrees: -4
     sockets:
-      sword: {node: Sword, offset: [0.0051, 0.5459, 0.0025]}
+      sword: {node: Sword, offset: [0.0, 0.6033, 0.0]}
     events:
       attack_melee:
-        impact: 1.06
-      attack_ranged: {impact: 1.06, glow: [sword], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 1.4}
+        impact: 0.70
+      attack_ranged: {impact: 0.70, glow: [sword], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 1.4}
   clips:
     standing: Standing
     walking: Walk2
@@ -2509,7 +2514,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m604_sword.glb
+  - model: worlds/mm8/models/mm8_m604_sword_opus.glb
     node: Sword
 - descriptor: Ether Knight C
   model: worlds/mm8/models/mm8_m604.glb
@@ -2518,23 +2523,24 @@ actors:
   skin: m604_c
   animation:
     run: Jog
-    stride_length: 1.6253
-    run_stride_length: 2.3136
+    stride_length: 1.8213
+    run_stride_length: 2.876
     sprint: Sprint
-    sprint_stride_length: 3.5859
+    sprint_stride_length: 4.4051
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 45
-      max_pitch_degrees: 30
+      max_yaw_degrees: 25
+      max_pitch_degrees: 10
+      min_pitch_degrees: -4
     sockets:
-      sword: {node: Sword, offset: [0.0051, 0.5459, 0.0025]}
+      sword: {node: Sword, offset: [0.0, 0.6033, 0.0]}
     events:
       attack_melee:
-        impact: 1.06
-      attack_ranged: {impact: 1.06, glow: [sword], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 1.4}
+        impact: 0.70
+      attack_ranged: {impact: 0.70, glow: [sword], glow_effect: openyamm:fx/casting_sparkles, glow_scale: 1.4}
   clips:
     standing: Standing
     walking: Walk2
@@ -2545,7 +2551,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m604_sword.glb
+  - model: worlds/mm8/models/mm8_m604_sword_opus.glb
     node: Sword
 
 # Thunderbird m552: native palettes 553/554/555, merged descriptors 115–117.
@@ -3769,22 +3775,22 @@ actors:
   skin: m520_a
   animation:
     run: Jog
-    stride_length: 2.644
-    run_stride_length: 3.7053
+    stride_length: 2.24
+    run_stride_length: 4.1
     sprint: Sprint
     sprint_stride_length: 4.8166
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.0
+        impact: 0.9667
       attack_ranged:
-        impact: 1.0
+        impact: 0.9667
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 18
+      max_pitch_degrees: 6
   clips:
     standing: Standing
     walking: Walking
@@ -3795,7 +3801,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m520_boulder.glb
+  - model: worlds/mm8/models/mm8_m520_boulder_opus.glb
     node: Boulder
 - descriptor: Cyclops B
   model: worlds/mm8/models/mm8_m520.glb
@@ -3804,22 +3810,22 @@ actors:
   skin: m520_b
   animation:
     run: Jog
-    stride_length: 2.644
-    run_stride_length: 3.7053
+    stride_length: 2.24
+    run_stride_length: 4.1
     sprint: Sprint
     sprint_stride_length: 4.8166
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.0
+        impact: 0.9667
       attack_ranged:
-        impact: 1.0
+        impact: 0.9667
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 18
+      max_pitch_degrees: 6
   clips:
     standing: Standing
     walking: Walking
@@ -3830,7 +3836,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m520_boulder.glb
+  - model: worlds/mm8/models/mm8_m520_boulder_opus.glb
     node: Boulder
 - descriptor: Cyclops C
   model: worlds/mm8/models/mm8_m520.glb
@@ -3839,22 +3845,22 @@ actors:
   skin: m520_c
   animation:
     run: Jog
-    stride_length: 2.644
-    run_stride_length: 3.7053
+    stride_length: 2.24
+    run_stride_length: 4.1
     sprint: Sprint
     sprint_stride_length: 4.8166
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.0
+        impact: 0.9667
       attack_ranged:
-        impact: 1.0
+        impact: 0.9667
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 18
+      max_pitch_degrees: 6
   clips:
     standing: Standing
     walking: Walking
@@ -3865,7 +3871,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m520_boulder.glb
+  - model: worlds/mm8/models/mm8_m520_boulder_opus.glb
     node: Boulder
 
 # Dragon and young Dragon family: m492, shared native palette 492.

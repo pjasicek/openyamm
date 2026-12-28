@@ -18,6 +18,9 @@ showcase artwork described below.
 `openyamm:fx/casting_sparkles` are the sparkles on a casting creature's hands: white dots that the game tints with the
 colour of the spell or missile (`glow_effect` in `actors.yml`), with the count, speed, life and size of MM9's hand dots.
 
+`openyamm:fx/blood_spit` is the blood that the MM7 zombie coughs up while he idles (clip event `fidget` on his mouth socket in
+`actors.yml`): fine dark streaks and drops that fall straight down.
+
 The ground item sparkles (`openyamm:fx/item_sparkle/valuable`, `precious`, `artifact`, `quest`, `coins`: green,
 purple, gold, red and warm white glints, with rising motes on artifacts and quest items) are original recipes on the CC0 glint sprite, looped over valuable
 items lying on the ground (see [ground item behaviour](../../../../docs/GROUND_ITEMS_3D_BEHAVIOUR.md)).

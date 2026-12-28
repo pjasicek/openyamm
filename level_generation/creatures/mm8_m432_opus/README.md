@@ -91,3 +91,7 @@ Rays into the armholes (`armhole.py`, 5 mm apart, worst frame of any of the five
 - LOD1 keeps the scalp under the hair and the trouser ends inside the boots. Without them the sky showed at the temple and the ground through the bent knee in Running and Sprint. `sky.py` lists the frames with the largest gaps; film those, the usual views did not show the knee.
 - Rays to the sky, before and now: LOD1 53,388 and 27,669; LOD2 2,854 and 1,005; LOD3 100 and 135.
 - The heavy way (body 4,840 / 2,116 / 1,260, sword 200 / 150 / 119) is kept in `work/before_reduce/` with its scripts and lists, not in git.
+
+## White eyes (user, 2026-12-26)
+
+The native sprite has blank white eyes, no iris or pupil. `scripts/white_eyes.py <built glb> <out.glb>` repaints only the eyeball texels (LOD0/1 sheet and both far sheets); installed 2026-12-26 for all three ranks. `final.sh` still paints the old pale irises: after any rebuild run `white_eyes.py` on the export before installing. `export/mm8_m432.glb` is the white-eyed model (the sha256 in `INSTALL.md` is the one before it, kept as `work/white_eyes/mm8_m432.before.glb`). Pictures: `review/ingame/white_eyes/`.

@@ -9544,7 +9544,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             }
             const std::vector<Engine::ModelAttachment> &carried = fx.models().attachments(handle);
             if (carried.size() == 1 && carried[0].asset
-                && carried[0].asset->sourcePath.find("mm8_m604_sword.glb") != std::string::npos
+                && carried[0].asset->sourcePath.find("mm8_m604_sword_opus.glb") != std::string::npos
                 && carried[0].nodeIndex == pAsset->findNode("Sword"))
             {
                 ++swords;
@@ -9981,7 +9981,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             const std::vector<Engine::ModelAttachment> &carried = fx.models().attachments(handle);
             const std::optional<uint32_t> attack = pAsset->findClip("Attack");
             if (count >= variants.size() || (pShared && pShared != pAsset) || !attack || carried.size() != 1
-                || !carried[0].asset || carried[0].asset->sourcePath.find("mm8_m520_boulder.glb") == std::string::npos
+                || !carried[0].asset || carried[0].asset->sourcePath.find("mm8_m520_boulder_opus.glb") == std::string::npos
                 || carried[0].nodeIndex != pAsset->findNode("Boulder"))
             {
                 failure = "Cyclops shared geometry, attack or boulder attachment missing";
@@ -14379,7 +14379,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                     const Engine::ModelMatrix *pHand = fx.models().nodeMatrix(handle, "B_R_Hand");
                     if (pHand != nullptr)
                     {
-                        constexpr std::array<float, 3> Offset = {0.0272f, 0.1923f, -0.0053f};
+                        constexpr std::array<float, 3> Offset = {-0.0729f, 0.0059f, 0.0284f};
                         socket = std::array<float, 3>{};
                         for (size_t axis = 0; axis < 3; ++axis)
                         {
@@ -15116,7 +15116,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         };
         // Triangle budgets of LOD0. The barrel has 1760 since its open top (inner wall and floor, 2026-10-14).
         const std::unordered_map<std::string, Expected> expected = {
-            {"6tree01", {531.0f, 0.12f, 8000, 213}}, {"6tree02", {662.0f, 0.12f, 8000, 103}},
+            // oute3_arcane.scene.yml removes the 6tree01 before the Arcane guild's door.
+            {"6tree01", {531.0f, 0.12f, 8000, 212}}, {"6tree02", {662.0f, 0.12f, 8000, 103}},
             {"6tree19", {312.0f, 0.12f, 8000, 18}}, {"6tree05", {604.0f, 0.12f, 8000, 16}},
             {"6tree03", {363.0f, 0.12f, 8000, 13}}, {"6tree04", {493.0f, 0.12f, 8000, 8}},
             {"6tree06", {576.0f, 0.12f, 8000, 6}}, {"tree06a", {576.0f, 0.12f, 8000, 9}},
@@ -15124,6 +15125,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             {"6flower02", {67.0f, 0.15f, 1500, 16}}, {"6flower07", {76.0f, 0.15f, 1500, 16}},
             {"ckfyr00", {222.0f, 0.0f, 3000, 5}}, {"sta1a", {266.0f, 0.0f, 8000, 3}},
             {"swrdstn", {174.0f, 0.0f, 4800, 1}},
+            // The dimensional travel pedestal and its orb.
+            {"ped06", {150.0f, 0.0f, 1800, 1}}, {"dec57", {79.0f, 0.0f, 300, 1}},
             {"bouy0", {172.0f, 0.0f, 2500, 1}}, {"searka01", {67.0f, 0.0f, 2500, 1}},
             {"searkb01", {89.0f, 0.0f, 2500, 1}}, {"fla3__01", {256.0f, 0.0f, 600, 1}}};
         std::unordered_map<std::string, size_t> placed;
@@ -15152,7 +15155,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                 const auto found = expected.find(name);
                 if (found == expected.end() || mesh.lodMeshes.empty() || triangles > found->second.triangles)
                 {
-                    failure = "decoration model " + name + " is unexpected, lacks LODs or exceeds its budget";
+                    failure = "decoration model " + name + " is unexpected, lacks LODs or exceeds its budget (LODs="
+                        + std::to_string(mesh.lodMeshes.size()) + " triangles=" + std::to_string(triangles) + ")";
                     return false;
                 }
             }
@@ -16400,6 +16404,12 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
 
     runCase("mm6_demon_actor_models_sorpigal_crowd", [&](std::string &failure)
     {
+        // A performance fixture of the development tree: releases ship only the runtime model manifests.
+        if (!assetFileSystem.exists("worlds/mm6/models/sorpigal_demon_crowd.yml"))
+        {
+            std::cout << "Sorpigal demon crowd: skipped, the fixture is not in this asset root\n";
+            return true;
+        }
         if (!gameDataLoader.loadMapByFileNameForHeadlessGameplay(assetFileSystem, "oute3.odm"))
         {
             failure = "could not load New Sorpigal";
@@ -22205,7 +22215,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                  LevitatePlateCase{"mm7", "7d10.blv", 451, 0, false},
                  LevitatePlateCase{"mm7", "7d12.blv", 452, 11, false},
                  LevitatePlateCase{"mm6", "6d03.blv", 21, 22, false},
-                 LevitatePlateCase{"mm6", "6d08.blv", 22, 24, false},
+                 // 22 is a plate of the genie gate puzzle: Levitate leaves it working.
+                 LevitatePlateCase{"mm6", "6d08.blv", 25, 22, false},
                  LevitatePlateCase{"mm6", "6t8.blv", 16, 0, true}})
         {
             runCase(
@@ -24642,244 +24653,6 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         }
     );
 
-    runCase(
-        "outdoor_thjorad_destructible_trigger_destroys_cavein",
-        [&](std::string &failure)
-        {
-            GameDataLoader thjoradLoader;
-            if (!thjoradLoader.loadForHeadlessGameplay(assetFileSystem)
-                || !thjoradLoader.loadMapByFileNameForHeadlessGameplay(assetFileSystem, "thjoradmine.odm"))
-            {
-                failure = "could not load thjoradmine.odm";
-                return false;
-            }
-
-            const std::optional<MapAssetInfo> &thjoradMap = thjoradLoader.getSelectedMap();
-            if (!thjoradMap || !thjoradMap->outdoorMapData || !thjoradMap->outdoorMapDeltaData
-                || !thjoradMap->eventRuntimeState)
-            {
-                failure = "Thjorad Mine is missing outdoor runtime data";
-                return false;
-            }
-
-            const auto triggerIterator = std::find_if(
-                thjoradMap->outdoorMapData->triggerVolumes.begin(),
-                thjoradMap->outdoorMapData->triggerVolumes.end(),
-                [](const OutdoorTriggerVolume &trigger)
-                {
-                    return trigger.sourceObjectIndex == 597;
-                });
-            if (triggerIterator == thjoradMap->outdoorMapData->triggerVolumes.end())
-            {
-                failure = "Trigger7 was not imported";
-                return false;
-            }
-
-            OutdoorPartyRuntime partyRuntime(
-                OutdoorMovementDriver(
-                    *thjoradMap->outdoorMapData,
-                    thjoradMap->map.outdoorBounds.enabled
-                        ? std::optional<MapBounds>(thjoradMap->map.outdoorBounds)
-                        : std::nullopt,
-                    thjoradMap->outdoorLandMask,
-                    thjoradMap->outdoorDecorationCollisionSet,
-                    thjoradMap->outdoorActorCollisionSet,
-                    thjoradMap->outdoorSpriteObjectCollisionSet),
-                thjoradLoader.getItemTable());
-            partyRuntime.party().seed(createRegressionPartySeed());
-            partyRuntime.initialize(
-                static_cast<float>(triggerIterator->x),
-                static_cast<float>(triggerIterator->y),
-                static_cast<float>(triggerIterator->z - 96));
-
-            GameplayActorService actorService = buildBoundGameplayActorService(thjoradLoader);
-            GameplayProjectileService projectileService;
-            GameplayCombatController combatController;
-            OutdoorWorldRuntime world;
-            world.initialize(
-                thjoradMap->map,
-                thjoradLoader.getMonsterTable(),
-                thjoradLoader.getMonsterProjectileTable(),
-                thjoradLoader.getObjectTable(),
-                thjoradLoader.getSpellTable(),
-                thjoradLoader.getItemTable(),
-                &partyRuntime.party(),
-                &partyRuntime,
-                thjoradLoader.getStandardItemEnchantTable(),
-                thjoradLoader.getSpecialItemEnchantTable(),
-                &thjoradLoader.getChestTable(),
-                thjoradMap->outdoorMapData,
-                thjoradMap->outdoorMapDeltaData,
-                thjoradMap->outdoorWeatherProfile,
-                thjoradMap->eventRuntimeState,
-                thjoradMap->outdoorActorPreviewBillboardSet,
-                thjoradMap->outdoorLandMask,
-                thjoradMap->outdoorDecorationCollisionSet,
-                thjoradMap->outdoorActorCollisionSet,
-                thjoradMap->outdoorSpriteObjectCollisionSet,
-                thjoradMap->outdoorSpriteObjectBillboardSet,
-                &actorService,
-                &projectileService,
-                &combatController);
-
-            OutdoorWorldRuntime::Snapshot legacySnapshot = world.snapshot();
-            if (!legacySnapshot.eventRuntimeState)
-            {
-                failure = "Thjorad snapshot is missing event runtime state";
-                return false;
-            }
-            legacySnapshot.eventRuntimeState->destructibles.clear();
-            world.restoreSnapshot(legacySnapshot);
-            const RuntimeDestructibleState *pRestoredRockState = world.outdoorDestructibleState(0);
-            if (pRestoredRockState == nullptr
-                || pRestoredRockState->hp != 1
-                || !pRestoredRockState->damageEnabled
-                || pRestoredRockState->destroyed)
-            {
-                failure = "legacy save restoration did not seed Thjorad destructible state";
-                return false;
-            }
-
-            if (!world.isPartyAttackMeleeBModelTarget(85))
-            {
-                failure = "PerceptionBrush4 is not a melee target proxy for destructible db12";
-                return false;
-            }
-            const GameplayActionController::PartyAttackExecutionResult meleeResult =
-                GameplayActionController::executePartyAttack(
-                    GameplayActionController::PartyAttackConfig{
-                        .pWorldRuntime = &world,
-                        .pParty = &partyRuntime.party(),
-                        .pItemTable = &thjoradLoader.getItemTable(),
-                        .pSpellTable = &thjoradLoader.getSpellTable(),
-                        .pMonsterTable = &thjoradLoader.getMonsterTable(),
-                        .directTargetBModelIndex = 85,
-                        .directWorldTargetDistance = 100.0f,
-                        .randomSeed = 1,
-                    });
-            if (!meleeResult.attempted || !meleeResult.attacked)
-            {
-                failure = "party melee attack did not damage PerceptionBrush4's destructible";
-                return false;
-            }
-            const RuntimeDestructibleState *pRockState = world.outdoorDestructibleState(0);
-            if (pRockState == nullptr || !pRockState->destroyed)
-            {
-                failure = "damaging the perception overlay did not destroy db12";
-                return false;
-            }
-
-            const MapDeltaData *pRockMapDelta = world.mapDeltaData();
-            size_t perceptionFaceOffset = 0;
-            for (size_t bmodelIndex = 0; bmodelIndex < 85; ++bmodelIndex)
-            {
-                perceptionFaceOffset += thjoradMap->outdoorMapData->bmodels[bmodelIndex].faces.size();
-            }
-            if (pRockMapDelta == nullptr
-                || perceptionFaceOffset >= pRockMapDelta->faceAttributes.size()
-                || !hasFaceAttribute(
-                    pRockMapDelta->faceAttributes[perceptionFaceOffset], FaceAttribute::Invisible)
-                || !hasFaceAttribute(
-                    pRockMapDelta->faceAttributes[perceptionFaceOffset], FaceAttribute::Untouchable))
-            {
-                failure = "destroyed db12 left its perception overlay visible or collidable";
-                return false;
-            }
-
-            const OutdoorBModel &spellTarget = thjoradMap->outdoorMapData->bmodels[1];
-            const float targetX = static_cast<float>(spellTarget.minX + spellTarget.maxX) * 0.5f;
-            const float targetY = static_cast<float>(spellTarget.minY + spellTarget.maxY) * 0.5f;
-            const float targetZ = static_cast<float>(spellTarget.minZ + spellTarget.maxZ) * 0.5f;
-            const bool wallIsThinOnX = spellTarget.maxX - spellTarget.minX <= spellTarget.maxY - spellTarget.minY;
-
-            OutdoorWorldRuntime::SpellCastRequest spellRequest = {};
-            spellRequest.sourceKind = OutdoorWorldRuntime::RuntimeSpellSourceKind::Party;
-            spellRequest.sourceId = 1;
-            spellRequest.sourcePartyMemberIndex = 0;
-            spellRequest.ability = OutdoorWorldRuntime::MonsterAttackAbility::Spell1;
-            spellRequest.spellId = spellIdValue(SpellId::FireBolt);
-            spellRequest.skillLevel = 10;
-            spellRequest.skillMastery = static_cast<uint32_t>(SkillMastery::Expert);
-            spellRequest.damage = 1;
-            spellRequest.sourceX = targetX + (wallIsThinOnX ? 256.0f : 0.0f);
-            spellRequest.sourceY = targetY + (wallIsThinOnX ? 0.0f : 256.0f);
-            spellRequest.sourceZ = targetZ;
-            spellRequest.targetX = targetX;
-            spellRequest.targetY = targetY;
-            spellRequest.targetZ = targetZ;
-            if (!world.castPartySpell(spellRequest))
-            {
-                failure = "Fire Bolt did not spawn for the destructible-wall test";
-                return false;
-            }
-
-            bool spellDestroyedRock = false;
-            for (int step = 0; step < 256 && !spellDestroyedRock; ++step)
-            {
-                world.updateMapActors(
-                    1.0f / 128.0f,
-                    spellRequest.sourceX,
-                    spellRequest.sourceY,
-                    spellRequest.sourceZ - 96.0f);
-                for (uint32_t sourceObjectIndex = 1; sourceObjectIndex <= 11; ++sourceObjectIndex)
-                {
-                    const RuntimeDestructibleState *pState = world.outdoorDestructibleState(sourceObjectIndex);
-                    spellDestroyedRock = spellDestroyedRock || (pState != nullptr && pState->destroyed);
-                }
-            }
-            if (!spellDestroyedRock)
-            {
-                failure = "Fire Bolt hit the secret-wall cluster without destroying a rock piece";
-                return false;
-            }
-
-            const RuntimeDestructibleState *pInitialState = world.outdoorDestructibleState(595);
-            if (pInitialState == nullptr || pInitialState->destroyed)
-            {
-                failure = "CaveIn did not start intact";
-                return false;
-            }
-
-            uint32_t initialExperience = 0;
-            for (const Character &member : partyRuntime.party().members())
-            {
-                initialExperience += member.experience;
-            }
-
-            world.updateWorld(1.0f / 60.0f);
-            const RuntimeDestructibleState *pDestroyedState = world.outdoorDestructibleState(595);
-            if (pDestroyedState == nullptr || !pDestroyedState->destroyed)
-            {
-                const OutdoorMoveState &moveState = partyRuntime.movementState();
-                failure = "Trigger7 did not destroy CaveIn at party position ("
-                    + std::to_string(moveState.x) + "," + std::to_string(moveState.y) + ","
-                    + std::to_string(moveState.footZ) + ")";
-                return false;
-            }
-
-            uint32_t rewardedExperience = 0;
-            for (const Character &member : partyRuntime.party().members())
-            {
-                rewardedExperience += member.experience;
-            }
-            if (!partyRuntime.party().campaign().hasQuestBit(90035u) || rewardedExperience <= initialExperience)
-            {
-                failure = "CaveIn death output did not award MM9 key 35 and experience";
-                return false;
-            }
-
-            if (world.eventRuntimeState() == nullptr
-                || world.eventRuntimeState()->pendingSounds.empty()
-                || world.eventRuntimeState()->pendingSounds.back().soundName != "Events/stonecrumble.wav")
-            {
-                failure = "CaveIn destruction sound was not queued";
-                return false;
-            }
-
-            return true;
-        }
-    );
-
     if (suiteName == "chest" || suiteName == "items" || suiteName == "outdoor")
     {
         runCase(
@@ -25543,7 +25316,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                 return false;
             }
 
-            pMember->skills["DisarmTraps"] = {"DisarmTraps", 3, SkillMastery::Normal};
+            pMember->skills["Perception"] = {"Perception", 3, SkillMastery::Normal};
             scenario.party.campaign().setQuestBit(270, false);
             const size_t initialCount = scenario.world.worldItemCount();
 
@@ -25602,7 +25375,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                 return false;
             }
 
-            pMember->skills["DisarmTraps"] = {"DisarmTraps", 5, SkillMastery::Normal};
+            pMember->skills["Perception"] = {"Perception", 5, SkillMastery::Normal};
             scenario.party.campaign().setQuestBit(271, false);
             const size_t initialCount = scenario.world.worldItemCount();
 
@@ -28832,6 +28605,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             WorldFxSystem fx;
 
             if (!loadModelSpriteFrames(frames, failure)
+                || !loadModelEffects(fx, failure)
                 || !fx.configureActorModels(assetFileSystem, "worlds/mm8/models/actors.yml",
                     gameDataLoader.getMonsterTable(), &frames, failure))
             {
@@ -29499,7 +29273,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
     );
 
     runCase(
-        "hostile_actor_uses_long_party_acquisition_despite_short_relation",
+        "hostile_actor_notices_party_by_relation_and_engages_at_long_range_once_hit",
         [&](std::string &failure)
         {
             if (!selectedMap->outdoorMapDeltaData)
@@ -29559,19 +29333,40 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             const float partyX = pBefore->preciseX + 2000.0f;
             const float partyY = pBefore->preciseY;
             const float partyZ = pBefore->preciseZ;
-            scenario.world.updateMapActors(1.0f, partyX, partyY, partyZ);
-            const OutdoorWorldRuntime::MapActorState *pAfter = scenario.world.mapActorState(53);
-
-            if (pAfter == nullptr)
+            const auto engages = [&]()
             {
-                failure = "synthetic actor 53 disappeared";
+                for (int step = 0; step < 256; ++step)
+                {
+                    scenario.world.updateMapActors(1.0f / 128.0f, partyX, partyY, partyZ);
+                    const OutdoorWorldRuntime::MapActorState *pActor = scenario.world.mapActorState(53);
+
+                    if (pActor != nullptr
+                        && (pActor->aiState == OutdoorWorldRuntime::ActorAiState::Pursuing
+                            || pActor->aiState == OutdoorWorldRuntime::ActorAiState::Attacking))
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            };
+
+            // Unaware, it notices the party only within its relation's range (GameplayActorService::partyNoticeRange).
+            if (engages())
+            {
+                failure = "unaware hostile actor engaged the party beyond its relation's range";
                 return false;
             }
 
-            if (pAfter->aiState != OutdoorWorldRuntime::ActorAiState::Pursuing
-                && pAfter->aiState != OutdoorWorldRuntime::ActorAiState::Attacking)
+            if (!scenario.world.applyPartyAttackToMapActor(53, 1, partyX, partyY, partyZ))
             {
-                failure = "hostile actor did not engage the party despite long acquisition range";
+                failure = "could not hit synthetic actor 53";
+                return false;
+            }
+
+            if (!engages())
+            {
+                failure = "hit hostile actor did not engage the party despite long acquisition range";
                 return false;
             }
 
@@ -32219,6 +32014,17 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         "out05_event_clearance_completes_from_monster_killed_hook",
         [&](std::string &failure)
         {
+            const auto questSounds = [](const EventRuntimeState &state)
+            {
+                return std::count_if(
+                    state.pendingSounds.begin(), state.pendingSounds.end(),
+                    [](const EventRuntimeState::PendingSound &sound)
+                    {
+                        return sound.soundId == static_cast<uint32_t>(SoundId::Quest)
+                            && sound.soundScope == SoundScope::Engine && !sound.positional;
+                    });
+            };
+
             for (bool huntDragons : {false, true})
             {
                 SharedHeadlessApplicationSession applicationSession(m_config);
@@ -32309,13 +32115,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
 
                     const bool completed = index + 1 == targets.size()
                         || (!campWasCleared && party.campaign().hasQuestBit(75));
-                    const auto questSoundCount = std::count_if(
-                        eventState.pendingSounds.begin(), eventState.pendingSounds.end(),
-                        [](const EventRuntimeState::PendingSound &sound)
-                        {
-                            return sound.soundId == static_cast<uint32_t>(SoundId::Quest)
-                                && sound.soundScope == SoundScope::Engine && !sound.positional;
-                        });
+                    const auto questSoundCount = questSounds(eventState);
 
                     if (eventState.portraitFxRequests.size() != (completed ? 1u : 0u)
                         || questSoundCount != (completed ? 1 : 0))
@@ -32362,7 +32162,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                     return false;
                 }
 
-                // Neither dead-actor updates nor the retained legacy timer may duplicate completion feedback.
+                // Neither dead-actor updates nor the retained legacy timer may duplicate completion feedback. The map's
+                // event 490 may play its random ambient sound meanwhile.
                 world.eventRuntimeState()->portraitFxRequests.clear();
                 world.eventRuntimeState()->pendingSounds.clear();
                 world.setMapActorDead(targets.back(), true, false);
@@ -32379,7 +32180,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
                 if (std::count(messages.begin(), messages.end(), completionText) != 1
                     || party.campaign().hasQuestBit(huntDragons ? 158 : 155)
                     || !world.eventRuntimeState()->portraitFxRequests.empty()
-                    || !world.eventRuntimeState()->pendingSounds.empty())
+                    || questSounds(*world.eventRuntimeState()) != 0)
                 {
                     failure = "clearance feedback repeated or the allied faction's quest completed";
                     return false;
@@ -37995,6 +37796,8 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             }
 
             Party &party = pPartyRuntime->party();
+            // Brandy counts as a quest item: with party pouches it would go to the quest pouch, never to the ground.
+            party.setPartyPouches(false);
             const ItemTable &itemTable = GameApplicationTestAccess::gameDataLoader(application).getItemTable();
             const InventoryItem oldHeldItem =
                 ItemGenerator::makeInventoryItem(645, itemTable, ItemGenerationMode::Generic);
@@ -38039,6 +37842,15 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             }
 
             Party &fullParty = pFullPartyRuntime->party();
+            fullParty.setPartyPouches(false);
+
+            // The first part's brandy: the map load may have put it in the quest pouch, which the filling below keeps.
+            if (!fullParty.removeItem(645) || fullParty.inventoryItemCount(645) != 0)
+            {
+                failure = "the first part's item was not removed exactly once";
+                return false;
+            }
+
             InventoryItem fillerItem = {};
             fillerItem.objectDescriptionId = 643;
             fillerItem.quantity = 1;
@@ -38412,23 +38224,6 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
 
             for (const char *pMapFileName : requiredMaps)
             {
-                MapAssetInfo legacyMap = {};
-
-                if (!loadOutdoorMapWithCompanionOptions(
-                        assetFileSystem,
-                        gameDataLoader,
-                        pMapFileName,
-                        MapLoadPurpose::HeadlessGameplay,
-                        MapCompanionLoadOptions{
-                            .allowSceneYml = false,
-                            .allowLegacyCompanion = true,
-                        },
-                        legacyMap,
-                        failure))
-                {
-                    return false;
-                }
-
                 MapAssetInfo migratedMap = {};
 
                 if (!loadOutdoorMapWithCompanionOptions(

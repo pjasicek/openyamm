@@ -1,0 +1,9 @@
+"""corrections.py: before (STOP A, work/stopA_keep) above after, one column per numbered point of the lead's review -> review/stopB/0_corrections.png"""
+from kit import *
+from strip import *
+K = 'work/stopA_keep/'; NEW = r; OLD = Rig(K + 'rig.npz'); oN, oO = np.load(P / 'work/clips.npz'), np.load(P / (K + 'clips.npz')); res = 560; rows = [[], []]
+def lab(a, s): im = Image.fromarray((np.clip(a[:, :, :3], 0, 1) * 255).astype('u1')); ImageDraw.Draw(im).text((6, 4), s, fill=(255, 255, 0)); return np.asarray(im) / 255.
+SH = [('1 large forms, front', 'Standing', 0, 'B_Spine2', (0, 0, -.10), .80, 0, 0), ('1 back', 'Standing', 0, 'B_Spine2', (0, 0, -.05), .85, 180, 5), ('2 shoulders', 'Standing', 0, 'B_Spine2', (0, 0, .12), .95, 0, 0), ('3 rear foot, his right side', 'Standing', 0, 'B_R_Foot', (0, -.05, .05), .55, -90, 4), ('3 rear foot, front', 'Standing', 0, 'B_R_Foot', (0, -.05, .05), .55, 0, 5), ('4, 5 mouth and eyes', 'Standing', 0, 'B_Head', (0, -.04, .01), .36, 0, 0), ('4, 5 three-quarter', 'Standing', 0, 'B_Head', (0, -.04, .01), .36, 40, 0), ('6 tail', 'Standing', 0, 'B_Pelvis', (0, .12, -.45), 1.05, 140, 5), ('7 beard, middle of the fall', 'Death', 14, 'B_Head', (0, 0, -.05), .60, -90, 0), ('8 attack, hit', 'Attack', 22, 'B_Spine1', (0, 0, 0), 1.9, -50, 5), ('9 cast, release, from the target', 'Cast', 24, 'B_Spine2', (0, 0, .1), 1.3, 0, 0), ('10 shoulder blade, arms up', 'Cast', 24, 'B_Spine2', (0, 0, .05), .85, 180, 5)]
+for i, (rg, o, w) in enumerate(((OLD, oO, 'BEFORE '), (NEW, oN, 'AFTER '))):
+    for n, c, f, j, off, size, az, el in SH: R, p = o[c + '|R'], o[c + '|p']; at = p[f, rg.ix[j]] + off; rows[i].append(lab(cells(rg, R, p[:, 0], [f], az, el, at=tuple(at), size=size, res=res, wh=1., floor=False)[0], w + n))
+rast.sheet(rows[0][:6] + rows[1][:6] + rows[0][6:] + rows[1][6:], 6, P / 'review/stopB/0_corrections.png')

@@ -65,6 +65,17 @@ Heavy jobs through `wave_heavy.sh g <cap GB> ...`. Nothing is installed or commi
 | `mm7_m270_opus` | **INSTALLED 28 Dec** on the user's word, LOD0-3 11,932 / 3,397 / 1,348 / 699; cooked_check 3,422 ok, gait gate passes, seen in the game by the lead. Back: `mm7_m270_opus/work/before_install/` |
 | `mm8_m468_opus` | **INSTALLED 28 Dec** on the user's word, LOD0-3 11,986 / 3,512 / 1,357 / 698; cooked_check 3,422 ok, gait gate passes, seen in the game by the lead. Back: `mm8_m468_opus/work/before_install/` |
 
+**Lead H, started 2026-12-26 14:00 (Claude workers; rules: [waves/RULES.md](waves/RULES.md), [REVIEW_PANEL.md](REVIEW_PANEL.md); tasks and reviews: `lead_messages/<model>.md`).** CLAIMED: `mm8_ratman`, `mm8_m604`, `mm7_m254`, `mm8_m612`, `mm8_m520`, projects `<model>_opus/`.
+One Claude subagent per character, resumed for every round. Heavy jobs: `wave_heavy.sh h`. Nothing is installed or committed until the user says so. Own scripts: `leadh_*.{py,sh}`. **All three reviewers of lead H's five are Astra (`gpt-6.3-astra`, xhigh), not two Opus and one Astra (user, 27 December 2026).** Started together with `opus_wave/leadh_review.sh <model> <round>` as one background command: `astra1` goes deepest into D, `astra2` into C, `astra3` into E; the same three sessions are resumed for a recheck. Workers and fixes stay Claude.
+
+| Project | State (lead H) |
+|---|---|
+| `mm8_ratman_opus` | FINISHED, new attack accepted by the user (28 Dec); ready/, not installed, waits for the word to install |
+| `mm8_m604_opus` | FINISHED with the new head on all levels (28 Dec); ready/ renewed, not installed, waits for the word to install |
+| `mm7_m254_opus` | FINISHED with gold G3 (picked by the user, 28 Dec); ready/ renewed, not installed, waits for the word to install |
+| `mm8_m612_opus` | FINISHED: calm skin without splotches (28 Dec), ready/ renewed, not installed; the user has not yet seen the final picture |
+| `mm8_m520_opus` | FINISHED, accepted by the user (28 Dec); waits in ready/, not installed |
+
 **Lead E, since 27 Dec 2026 the shorter way, asked for by the user: one review pass, High and Medium only, far levels in the same round: [leade_shorter_20261227.md](lead_messages/leade_shorter_20261227.md).**
 
 **Lead E, started 2026-12-26 (Astra workers, asked for by the user; rules: [BATCH5_NOTES.md](BATCH5_NOTES.md); tasks and reviews: `lead_messages/<model>.md`).** CLAIMED: `mm6_natf`, `mm8_m632`, `mm7_m214`, `mm7_7m452`, `mm7_m302`, projects `<model>_astra/`.

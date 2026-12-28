@@ -111,3 +111,8 @@ The user's verdict. Known weak points: `HANDOFF.md`.
 
 `mm6_mm7_mm8_actor_models_build_every_binding` (existing). New values: node `Lich`, `attack_ranged` plays Cast; blow and release .633 s; strides 1.7039 and 2.6303;
 clip lengths as listed in `HANDOFF.md`, "Binding". The run clip is called Running (was Jog).
+
+## Second clip name `Jog` (26 December 2026)
+
+`Jog` plays the same keys as `Running` (`../claude_shared/add_clip_alias.py`). The content mod The Exiles 1.2.0 binds `Jog` on
+this model; without it the game refuses the whole mod. After a rebuild add the name again before the install.
