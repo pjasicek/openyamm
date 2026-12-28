@@ -442,6 +442,101 @@ TEST_CASE("the party running at the base of plane of earth cave slopes stays ins
     }
 }
 
+TEST_CASE("a party falling straight down lands on a steep slope")
+{
+    // Between about 35 and 45 degrees it rested on its body's round bottom, out of the landing's reach, and slid along
+    // "in the air" without ever landing: no fall damage, no pressure plate.
+    for (int risePerHundred : {35, 60, 78, 95, 100})
+    {
+        CAPTURE(risePerHundred);
+        IndoorMapData map;
+        map.vertices = {
+            {-400, -400, 0}, {400, -400, 8 * risePerHundred}, {400, 400, 8 * risePerHundred}, {-400, 400, 0}
+        };
+        IndoorFace slope;
+        slope.vertexIndices = {0, 1, 2, 3};
+        slope.facetType = 4;
+        slope.roomNumber = 1;
+        map.faces = {slope};
+        map.sectors.resize(2);
+        IndoorSector &sector = map.sectors[1];
+        sector.minX = sector.minY = -400;
+        sector.maxX = sector.maxY = 400;
+        sector.minZ = 0;
+        sector.maxZ = 2048;
+        sector.floorFaceIds = sector.faceIds = sector.nonBspFaceIds = {0};
+        sector.floorCount = sector.faceCount = sector.nonBspFaceCount = 1;
+
+        std::optional<MapDeltaData> delta = MapDeltaData{};
+        std::optional<EventRuntimeState> events = EventRuntimeState{};
+        IndoorMovementController controller(map, &delta, &events);
+        controller.setSlopeRule(IndoorSlopeRule::Party);
+        const IndoorBodyDimensions body = {};
+        IndoorMoveState state = {};
+        state.x = 100.0f;
+        state.footZ = state.fallStartZ = 1400.0f;
+        state.eyeHeight = body.height;
+        state.sectorId = state.eyeSectorId = 1;
+        int landingCount = 0;
+
+        for (int step = 0; step < 384; ++step)
+        {
+            state = controller.resolveMove(state, body, 0.0f, 0.0f, false, 1.0f / 128.0f, nullptr, std::nullopt, true,
+                nullptr, false, false, 480.0f, 0.0f, false, false, false, false, false, 1280.0f);
+            landingCount += state.landedThisFrame ? 1 : 0;
+        }
+
+        CHECK(state.grounded);
+        CHECK_EQ(state.supportFaceIndex, 0u);
+        CHECK_EQ(landingCount, 1);
+        CHECK_LT(std::abs(state.footZ - (state.x + 400.0f) * risePerHundred / 100.0f), 1.0f);
+    }
+}
+
+TEST_CASE("the party running over steep cave slopes is not stopped by landing on them")
+{
+    // Landing the party on every steep slope it touches, also while it runs, set it down in creases it had passed in
+    // short hops: it stopped there for good after about 120 (7d21) and 80 units (d49).
+    using namespace OpenYAMM::Tests;
+    REQUIRE_MESSAGE(regressionMapLoaderLoaded(), regressionMapLoaderFailure());
+    constexpr float RunSpeed = 768.0f;
+
+    struct Run
+    {
+        const char *pMapName;
+        float x;
+        float y;
+        float footZ;
+        float yawDegrees;
+    };
+
+    for (const Run &run : {
+            Run{"7d21.blv", -6209.0f, 6070.0f, 289.0f, 319.58f}, Run{"d49.blv", -3776.0f, 539.0f, 1777.0f, 40.03f}})
+    {
+        CAPTURE(run.pMapName);
+        GameDataLoader data = regressionMapLoader().gameDataLoader;
+        REQUIRE(data.loadMapByFileNameForHeadlessGameplay(regressionMapLoader().assetFileSystem, run.pMapName));
+        const MapAssetInfo &loaded = *data.getSelectedMap();
+        IndoorMovementController controller(
+            *loaded.indoorMapData, &loaded.indoorMapDeltaData, &loaded.eventRuntimeState);
+        controller.setSlopeRule(IndoorSlopeRule::Party);
+        const IndoorBodyDimensions body = {};
+        IndoorMoveState state =
+            controller.initializeStateFromEyePosition(run.x, run.y, run.footZ + body.height, body);
+        REQUIRE(state.grounded);
+        const float yaw = run.yawDegrees * 3.14159265f / 180.0f;
+
+        for (int step = 0; step < 128; ++step)
+        {
+            state = controller.resolveMove(state, body, RunSpeed * std::cos(yaw), RunSpeed * std::sin(yaw), false,
+                1.0f / 128.0f, nullptr, std::nullopt, true, nullptr, false, false, 480.0f, 0.0f, false, false, false,
+                false, false, 1280.0f);
+        }
+
+        CHECK_GT(std::hypot(state.x - run.x, state.y - run.y), 350.0f);
+    }
+}
+
 TEST_CASE("the party walks off the low edge of a sloped lip")
 {
     using namespace OpenYAMM::Tests;
