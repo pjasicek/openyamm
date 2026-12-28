@@ -1,6 +1,7 @@
 #include "doctest/doctest.h"
 
 #include "game/app/GameSettings.h"
+#include "game/render/SoftParticleDepth.h"
 #include "game/render/WaterMath.h"
 #include "game/fx/WaterRippleRuntime.h"
 #include "game/render/WaterAppearance.h"
@@ -700,6 +701,8 @@ TEST_CASE("world post processing orders solid geometry AO transparencies grading
             if (ambientOcclusion)
             {
                 CHECK(position(1) < position(AmbientOcclusionDepthView));
+                CHECK(position(1) < position(SoftParticleDepthView));
+                CHECK(position(SoftParticleDepthView) < position(WorldTransparentView));
                 CHECK(position(AmbientOcclusionDepthView) < position(AmbientOcclusionView));
                 CHECK(position(AmbientOcclusionView) < position(AmbientOcclusionBlurView));
                 CHECK(position(AmbientOcclusionBlurView) < position(AmbientOcclusionCompositeView));
@@ -727,6 +730,13 @@ TEST_CASE("world post processing orders solid geometry AO transparencies grading
             }
         }
     }
+}
+
+TEST_CASE("soft particle sprites get a depth in proportion to their size, up to a limit")
+{
+    CHECK(softParticleThickness(5.0f) == doctest::Approx(3.0f));
+    CHECK(softParticleThickness(0.1f) == doctest::Approx(1.0f));
+    CHECK(softParticleThickness(1000.0f) == doctest::Approx(48.0f));
 }
 
 TEST_CASE("world bloom is ready for compositing behind first-person arms")

@@ -374,6 +374,10 @@ TEST_CASE("ambient occlusion is optional and its intensity validates and persist
     REQUIRE(setMenuSettingValue(settings, "ambient_occlusion", "false"));
     REQUIRE(setMenuSettingValue(settings, "ambient_occlusion", "true"));
     REQUIRE(setMenuSettingValue(settings, "ambient_occlusion_strength", "42"));
+    CHECK(settings.softParticles); // Desktop default, like ambient occlusion.
+    REQUIRE(setMenuSettingValue(settings, "soft_particles", "false"));
+    CHECK(menuSettingValue(settings, "soft_particles") == "false");
+    CHECK_FALSE(setMenuSettingValue(settings, "soft_particles", "yes"));
     CHECK_FALSE(setMenuSettingValue(settings, "ambient_occlusion", "yes"));
     for (const std::string value : {"-1", "101", "35junk", ""})
     {
@@ -388,6 +392,7 @@ TEST_CASE("ambient occlusion is optional and its intensity validates and persist
     REQUIRE_MESSAGE(loaded, error);
     CHECK(loaded->ambientOcclusion);
     CHECK(loaded->ambientOcclusionStrength == 42);
+    CHECK_FALSE(loaded->softParticles);
     {
         std::ofstream file(path);
         file << "[profile]\nname=desktop\nversion=5\n"
@@ -397,6 +402,22 @@ TEST_CASE("ambient occlusion is optional and its intensity validates and persist
     REQUIRE_MESSAGE(bounded, error);
     CHECK_FALSE(bounded->ambientOcclusion);
     CHECK(bounded->ambientOcclusionStrength == 100);
+    // Files from before soft particles: on only where ambient occlusion is, unless the file says otherwise.
+    for (const auto &[lines, expected] : {std::pair<const char *, bool>{"ambient_occlusion=false\n", false},
+             {"ambient_occlusion=true\n", true}, {"ambient_occlusion=false\nsoft_particles=true\n", true}})
+    {
+        CAPTURE(lines);
+        std::ofstream(path) << "[profile]\nname=desktop\nversion=5\n[video]\n" << lines;
+        std::optional<GameSettings> old = loadGameSettings(path, error);
+        REQUIRE_MESSAGE(old, error);
+        migrateGameSettings(*old);
+        CHECK(old->softParticles == expected);
+        // The answer survives a save and a load, which writes only what differs from the defaults.
+        REQUIRE(saveGameSettings(path, *old, error));
+        const std::optional<GameSettings> again = loadGameSettings(path, error);
+        REQUIRE_MESSAGE(again, error);
+        CHECK(again->softParticles == expected);
+    }
     std::filesystem::remove(path);
 }
 
@@ -580,6 +601,7 @@ TEST_CASE("graphics quality presets match the default profile and report custom 
     CHECK(menuSettingValue(settings, "graphics_quality") == "high");
     CHECK(settings.antialiasing == 4);
     CHECK(settings.ambientOcclusion);
+    CHECK(settings.softParticles);
     CHECK(settings.terrainAnisotropy == "8x");
     CHECK(settings.waterReflectionSize == 512);
     CHECK(settings.viewDistance == "default");
@@ -590,6 +612,7 @@ TEST_CASE("graphics quality presets match the default profile and report custom 
     REQUIRE(setMenuSettingValue(settings, "graphics_quality", "medium"));
     CHECK(settings.terrainSubdivision == 4);
     CHECK_FALSE(settings.terrainAntiTiling);
+    CHECK_FALSE(settings.softParticles);
     CHECK(menuSettingValue(settings, "graphics_quality") == "medium");
     settings.terrainAntiTiling = true; // INI-only options count too.
     CHECK(menuSettingValue(settings, "graphics_quality") == "custom");

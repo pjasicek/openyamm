@@ -588,7 +588,7 @@ settings:
 - id: mist
   section: video
   group: Environment
-  name: Mist
+  name: Ground mist
   type: toggle
   desc: Ground mist on the maps that have it.
 - id: mist_strength
@@ -661,6 +661,14 @@ settings:
   unit: '%'
   depends: bloom
   desc: ''
+- id: soft_particles
+  section: video
+  group: Post-processing
+  name: Soft particles
+  type: toggle
+  desc: Spell effects and smoke blend into walls and ground without hard edges.
+  # Android renders without soft particles (game/render/CinematicGrading.cpp).
+  desktop_only: true
 - id: cinematic_grading
   section: video
   group: Post-processing

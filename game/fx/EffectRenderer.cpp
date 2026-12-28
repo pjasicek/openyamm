@@ -48,7 +48,7 @@ struct RibbonVertex
     float u;
     float v;
     float phase;
-    float unused;
+    float softThickness;
     uint32_t abgr;
 };
 
@@ -165,17 +165,20 @@ void writeQuad(
         upDirection,
         particle.logicalHeight * particle.scale * particle.stretchV * 0.5f);
     const uint32_t color = particleColor(particle);
+    // Sprites on a fixed plane, which may lie on a surface, are flat.
+    const float soft = particle.alignment == EffectSpriteAlignment::WorldPlane ? 0.0f
+        : softParticleThickness(std::sqrt(std::min(bx::dot(right, right), bx::dot(up, up))));
     const auto [u0, v0, u1, v1] = particle.uv;
     vertices.push_back({center.x - right.x - up.x, center.y - right.y - up.y,
-        center.z - right.z - up.z, u0, v1, color});
+        center.z - right.z - up.z, u0, v1, color, -1.0f, -1.0f, soft});
     vertices.push_back({center.x - right.x + up.x, center.y - right.y + up.y,
-        center.z - right.z + up.z, u0, v0, color});
+        center.z - right.z + up.z, u0, v0, color, -1.0f, 1.0f, soft});
     vertices.push_back({center.x + right.x + up.x, center.y + right.y + up.y,
-        center.z + right.z + up.z, u1, v0, color});
+        center.z + right.z + up.z, u1, v0, color, 1.0f, 1.0f, soft});
     vertices.push_back(vertices[vertices.size() - 3]);
     vertices.push_back(vertices[vertices.size() - 2]);
     vertices.push_back({center.x + right.x - up.x, center.y + right.y - up.y,
-        center.z + right.z - up.z, u1, v1, color});
+        center.z + right.z - up.z, u1, v1, color, 1.0f, -1.0f, soft});
 }
 
 void submitBatch(
@@ -202,7 +205,7 @@ void submitBatch(
     const float particleParams[4] = {
         blendMode == EffectBlendMode::Additive ? 1.0f : 0.0f,
         additiveTextureAlpha ? 0.0f : 1.0f,
-        0.0f,
+        blendMode == EffectBlendMode::Multiply ? 1.0f : 0.0f,
         0.0f,
     };
     float identity[16] = {};
@@ -221,11 +224,12 @@ void submitBatch(
     // had no bloom, and its blurred glow turned their small crisp cores into wide soft blobs.
     const bool glow = blendMode == EffectBlendMode::Additive && additiveTextureAlpha
         && resources.glowView() != UINT16_MAX;
-    bgfx::submit(viewId, resources.particleProgramHandle(), 0, glow ? BGFX_DISCARD_NONE : BGFX_DISCARD_ALL);
+    const bgfx::ProgramHandle program = resources.bindParticleProgram();
+    bgfx::submit(viewId, program, 0, glow ? BGFX_DISCARD_NONE : BGFX_DISCARD_ALL);
     if (glow)
     {
         bgfx::setState(renderState(blendMode));
-        bgfx::submit(resources.glowView(), resources.particleProgramHandle());
+        bgfx::submit(resources.glowView(), program);
         resources.markGlowDrawn();
     }
 }
@@ -456,6 +460,10 @@ void EffectRenderer::shutdown(bool destroyGpu)
         {
             bgfx::destroy(m_ribbonProgram);
         }
+        if (bgfx::isValid(m_ribbonSoftProgram))
+        {
+            bgfx::destroy(m_ribbonSoftProgram);
+        }
         // A shared cache is destroyed by the last renderer that still holds it.
         if (m_pTextureCache.use_count() == 1)
         {
@@ -471,6 +479,7 @@ void EffectRenderer::shutdown(bool destroyGpu)
     m_pTextureCache = std::make_shared<TextureCache>();
     m_diagnostics = {};
     m_ribbonProgram = BGFX_INVALID_HANDLE;
+    m_ribbonSoftProgram = BGFX_INVALID_HANDLE;
     m_ribbonParamsUniform = BGFX_INVALID_HANDLE;
     m_ribbonScrollUniform = BGFX_INVALID_HANDLE;
     m_ribbonProgramAttempted = false;
@@ -485,6 +494,7 @@ bool EffectRenderer::initializeRibbonProgram()
         .add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Uint8, true)
         .end();
     m_ribbonProgram = loadRuntimeProgram("vs_effect_ribbon", "fs_effect_ribbon");
+    m_ribbonSoftProgram = loadRuntimeProgram("vs_effect_ribbon_soft", "fs_effect_ribbon_soft");
     m_ribbonParamsUniform = bgfx::createUniform("u_ribbonParams", bgfx::UniformType::Vec4);
     m_ribbonScrollUniform = bgfx::createUniform("u_ribbonScroll", bgfx::UniformType::Vec4);
     if (!bgfx::isValid(m_ribbonProgram))
@@ -570,6 +580,7 @@ void EffectRenderer::renderRibbons(
                 (static_cast<uint32_t>(colorChannel(point.color[2])) << 16) |
                 (static_cast<uint32_t>(colorChannel(point.color[3])) << 24);
             const float u = point.distance / textureLength;
+            const float soft = softParticleThickness(point.width * 0.5f);
             const bx::Vec3 left = bx::sub(center, halfWidth);
             const bx::Vec3 right = bx::add(center, halfWidth);
             if (index > 0)
@@ -578,8 +589,8 @@ void EffectRenderer::renderRibbons(
                 const RibbonVertex previousLeft = vertices[vertices.size() - 2];
                 const RibbonVertex previousRight = vertices[vertices.size() - 1];
                 vertices.resize(vertices.size() - 2);
-                const RibbonVertex currentLeft = {left.x, left.y, left.z, u, 0.0f, point.phase, 0.0f, color};
-                const RibbonVertex currentRight = {right.x, right.y, right.z, u, 1.0f, point.phase, 0.0f, color};
+                const RibbonVertex currentLeft = {left.x, left.y, left.z, u, 0.0f, point.phase, soft, color};
+                const RibbonVertex currentRight = {right.x, right.y, right.z, u, 1.0f, point.phase, soft, color};
                 for (const RibbonVertex &vertex :
                      {previousLeft, previousRight, currentRight, previousLeft, currentRight, currentLeft})
                 {
@@ -587,8 +598,8 @@ void EffectRenderer::renderRibbons(
                 }
             }
             // Keep this pair at the end as the next segment's start.
-            vertices.push_back({left.x, left.y, left.z, u, 0.0f, point.phase, 0.0f, color});
-            vertices.push_back({right.x, right.y, right.z, u, 1.0f, point.phase, 0.0f, color});
+            vertices.push_back({left.x, left.y, left.z, u, 0.0f, point.phase, soft, color});
+            vertices.push_back({right.x, right.y, right.z, u, 1.0f, point.phase, soft, color});
         }
         vertices.resize(vertices.size() - 2);
         const uint32_t vertexCount = static_cast<uint32_t>(vertices.size());
@@ -618,11 +629,17 @@ void EffectRenderer::renderRibbons(
         bgfx::setUniform(m_ribbonScrollUniform, scrollOffsets);
         bgfx::setState(renderState(settings.blendMode));
         const bool glow = additive && resources.glowView() != UINT16_MAX;
-        bgfx::submit(viewId, m_ribbonProgram, 0, glow ? BGFX_DISCARD_NONE : BGFX_DISCARD_ALL);
+        const bool soft = resources.softParticles() && bgfx::isValid(m_ribbonSoftProgram);
+        if (soft)
+        {
+            resources.bindSoftParticleDepth();
+        }
+        const bgfx::ProgramHandle program = soft ? m_ribbonSoftProgram : m_ribbonProgram;
+        bgfx::submit(viewId, program, 0, glow ? BGFX_DISCARD_NONE : BGFX_DISCARD_ALL);
         if (glow)
         {
             bgfx::setState(renderState(settings.blendMode));
-            bgfx::submit(resources.glowView(), m_ribbonProgram);
+            bgfx::submit(resources.glowView(), program);
             resources.markGlowDrawn();
         }
         ++m_diagnostics.visibleRibbons;

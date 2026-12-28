@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game/fx/TimeStopScreenEffect.h"
+#include "game/render/SoftParticleDepth.h"
 #include "game/render/WaterMath.h"
 
 #include <bgfx/bgfx.h>
@@ -16,7 +17,8 @@ class CinematicGrading
 {
 public:
     bool begin(int width, int height, bool enabled, int strength, bool ambientOcclusion = false, int aoStrength = 35,
-        int sharpening = 0, int antialiasing = 0, bool bloom = false, int bloomStrength = 50, bool reflections = false);
+        int sharpening = 0, int antialiasing = 0, bool bloom = false, int bloomStrength = 50, bool reflections = false,
+        bool softParticles = false);
     // Screen-space reflections (video.surface_reflections): the previous frame's finished world at half resolution,
     // colour (display space) and positions relative to its camera (rgb; a = 0 for the sky), with the view-projection
     // and camera it was seen from. Null while reflections are off or before the first history exists.
@@ -29,6 +31,12 @@ public:
         float camera[4] = {};
     };
     const ReflectionHistory *reflectionHistory() const;
+    // Soft particles (video.soft_particles): the solid world's distances for the effects drawn into transparentView()
+    // and glowView(). Null while they are off or unsupported. Needs no ambient occlusion.
+    const SoftParticleDepth *softParticleDepth() const
+    {
+        return m_softActive && m_depthPrepared ? &m_softDepth : nullptr;
+    }
     // A 1x1 black texture for samplers whose source is off.
     bgfx::TextureHandle blackTexture() const { return m_noBloom; }
     // Bloom (lighting plan, phase 7): the view emitters draw into again (their glow, display space, additively), or
@@ -57,7 +65,8 @@ public:
 
 private:
     bool initialize();
-    bool resize(uint16_t width, uint16_t height, bool ambientOcclusion, bool reflections, uint8_t samples);
+    bool resize(uint16_t width, uint16_t height, bool ambientOcclusion, bool reflections, bool softParticles,
+        uint8_t samples);
     bool initializeAmbientOcclusion();
     bool initializeReflections();
     void submitReflectionHistory();
@@ -65,7 +74,11 @@ private:
     bool createBloomTargets();
     void destroyBloomTargets();
     void destroyTargets();
+    void setDepthUniforms() const;
     void submitAmbientOcclusion();
+    void submitSoftParticleDepth();
+    // The world depth is read after the solid geometry, and transparencies draw in their own view after that.
+    bool readsWorldDepth() const { return m_aoActive || m_softActive; }
     void submitBloom();
     bool initializeTimeStop();
     void submitTimeStopShatter();
@@ -158,7 +171,13 @@ private:
     // The world depth is multisampled and sampled as such by AO, never resolved (desktop OpenGL with anti-aliasing).
     bool m_aoMsaaDepth = false;
     bool m_aoActive = false;
-    bool m_aoPrepared = false;
+    bool m_depthPrepared = false;
+    bool m_softTargets = false;
+    bool m_softActive = false;
+    bool m_softUnsupportedLogged = false;
+    // Full-resolution linear world depth: at half resolution the edges of things in front of an effect show steps.
+    bgfx::FrameBufferHandle m_softDepthFrameBuffer = BGFX_INVALID_HANDLE;
+    SoftParticleDepth m_softDepth;
     bool m_aoUnsupportedLogged = false;
     bool m_aoMsaaLogged = false;
     bool m_msaaUnsupportedLogged = false;

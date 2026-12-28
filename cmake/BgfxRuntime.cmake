@@ -112,6 +112,10 @@ function(openyamm_compile_bgfx_shader_for_target sourcePath shaderType outputNam
             "${CMAKE_SOURCE_DIR}/game/shaders/sun_shadows.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/light_grid.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/ambient_occlusion.sh"
+            "${CMAKE_SOURCE_DIR}/game/shaders/particle_shading.sh"
+            "${CMAKE_SOURCE_DIR}/game/shaders/soft_particles.sh"
+            "${CMAKE_SOURCE_DIR}/game/shaders/soft_particles_vertex.sh"
+            "${CMAKE_SOURCE_DIR}/game/shaders/effect_ribbon.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/model_skin.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/model_static.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/outdoor_bmodel_lightmap.sh"
@@ -710,6 +714,15 @@ function(openyamm_configure_runtime_shaders)
         "${CMAKE_SOURCE_DIR}/game/shaders/fs_particle.sc"
         "fragment"
         "fs_particle.bin")
+    # Soft particles: the variants that fade against the world depth (soft_particles.sh).
+    openyamm_compile_bgfx_shader(
+        "${CMAKE_SOURCE_DIR}/game/shaders/vs_particle_soft.sc" "vertex" "vs_particle_soft.bin")
+    openyamm_compile_bgfx_shader(
+        "${CMAKE_SOURCE_DIR}/game/shaders/fs_particle_soft.sc" "fragment" "fs_particle_soft.bin")
+    openyamm_compile_bgfx_shader(
+        "${CMAKE_SOURCE_DIR}/game/shaders/vs_effect_ribbon_soft.sc" "vertex" "vs_effect_ribbon_soft.bin")
+    openyamm_compile_bgfx_shader(
+        "${CMAKE_SOURCE_DIR}/game/shaders/fs_effect_ribbon_soft.sc" "fragment" "fs_effect_ribbon_soft.bin")
     openyamm_compile_bgfx_shader(
         "${CMAKE_SOURCE_DIR}/game/shaders/vs_effect_ribbon.sc" "vertex" "vs_effect_ribbon.bin")
     openyamm_compile_bgfx_shader(
@@ -860,7 +873,9 @@ function(openyamm_configure_runtime_shaders)
         fs_indoor_textured_lit.bin
         vs_particle.bin
         fs_particle.bin
+        vs_particle_soft.bin fs_particle_soft.bin
         vs_effect_ribbon.bin fs_effect_ribbon.bin
+        vs_effect_ribbon_soft.bin fs_effect_ribbon_soft.bin
         vs_shield_dome.bin fs_shield_dome.bin
         vs_model_shield.bin fs_model_shield.bin
         vs_model.bin

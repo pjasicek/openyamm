@@ -378,3 +378,14 @@ plays and renders exactly as before.
   `world/source/effect_bindings.yml`.
 - **Checks:** `./build/tests/openyamm_unit_tests --test-case='*world missile*,*MM*s monster missiles*,*by object
   name*,*staged Hesper missiles*'` (`tests/WorldMissileTests.cpp`; the last runs only against a built Hesper stage).
+
+## Soft particles (2026-12-26, issue #236)
+
+`video.soft_particles` (Settings, Video; on in the High preset only, never on Android): particles, effect sprites and
+ribbons no longer end in a hard line where they meet a surface. Each camera-facing sprite stands for a ball
+(`softParticleThickness`), and the share of the ball in front of the solid world sets the opacity at a pixel
+(`soft_particles.sh`), so an impact flat against a wall still shows; a plain fade by distance made it vanish. The world's
+distances are a full-resolution copy (`SoftParticleDepthView`), independent of ambient occlusion, whose half-resolution
+copy left steps around edges. Sprites on a fixed plane or the ground, shield domes, weather and spell geometry do not
+fade. `render soft_particles on|off` switches it live. Cost at 1600x900 with 4x MSAA on an RTX 3060 Ti: 0.1 ms with no
+effects, about 0.27 ms with 20 overlapping explosions; about 0.025 ms of it is the depth copy.

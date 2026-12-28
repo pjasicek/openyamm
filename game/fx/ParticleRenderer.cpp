@@ -414,7 +414,8 @@ void ParticleRenderer::renderParticles(
            const bx::Vec3 &center,
            const bx::Vec3 &right,
            const bx::Vec3 &up,
-           uint32_t colorAbgr)
+           uint32_t colorAbgr,
+           float softThickness)
         {
             pVertices[0] = {
                 center.x - right.x - up.x,
@@ -422,7 +423,10 @@ void ParticleRenderer::renderParticles(
                 center.z - right.z - up.z,
                 0.0f,
                 1.0f,
-                colorAbgr
+                colorAbgr,
+                -1.0f,
+                -1.0f,
+                softThickness
             };
             pVertices[1] = {
                 center.x - right.x + up.x,
@@ -430,7 +434,10 @@ void ParticleRenderer::renderParticles(
                 center.z - right.z + up.z,
                 0.0f,
                 0.0f,
-                colorAbgr
+                colorAbgr,
+                -1.0f,
+                1.0f,
+                softThickness
             };
             pVertices[2] = {
                 center.x + right.x + up.x,
@@ -438,7 +445,10 @@ void ParticleRenderer::renderParticles(
                 center.z + right.z + up.z,
                 1.0f,
                 0.0f,
-                colorAbgr
+                colorAbgr,
+                1.0f,
+                1.0f,
+                softThickness
             };
             pVertices[3] = pVertices[0];
             pVertices[4] = pVertices[2];
@@ -448,7 +458,10 @@ void ParticleRenderer::renderParticles(
                 center.z + right.z - up.z,
                 1.0f,
                 1.0f,
-                colorAbgr
+                colorAbgr,
+                1.0f,
+                -1.0f,
+                softThickness
             };
         };
 
@@ -602,7 +615,10 @@ void ParticleRenderer::renderParticles(
         const size_t particleBatchIndex = batchIndex(particle.material, particle.blendMode);
         std::vector<WorldFxParticleVertex> &batch = batches[particleBatchIndex];
         WorldFxParticleVertex *pWrite = batch.data() + batchWriteOffsets[particleBatchIndex];
-        writeParticleQuad(pWrite, center, right, up, finalColorAbgr);
+        // A sprite lying on the ground is flat.
+        const float softThickness = particle.alignment == FxParticleAlignment::GroundAligned
+            ? 0.0f : softParticleThickness(halfWidth);
+        writeParticleQuad(pWrite, center, right, up, finalColorAbgr, softThickness);
         batchWriteOffsets[particleBatchIndex] += 6;
     }
     // Faded-out particles were counted but not written.
@@ -663,11 +679,12 @@ void ParticleRenderer::renderParticles(
             bgfx::setState(renderState);
             // Additive particles are light: they also draw into the bloom glow, with the same bindings.
             const bool glow = additiveBlend && resources.glowView() != UINT16_MAX;
-            bgfx::submit(viewId, resources.particleProgramHandle(), 0, glow ? BGFX_DISCARD_NONE : BGFX_DISCARD_ALL);
+            const bgfx::ProgramHandle program = resources.bindParticleProgram();
+            bgfx::submit(viewId, program, 0, glow ? BGFX_DISCARD_NONE : BGFX_DISCARD_ALL);
             if (glow)
             {
                 bgfx::setState(renderState);
-                bgfx::submit(resources.glowView(), resources.particleProgramHandle());
+                bgfx::submit(resources.glowView(), program);
                 resources.markGlowDrawn();
             }
         };

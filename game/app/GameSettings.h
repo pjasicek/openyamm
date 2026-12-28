@@ -371,6 +371,8 @@ struct GameSettings
     // Glow around flames, glow cards, emissive surfaces and spell effects (display-space bloom).
     bool bloom = true;
     int bloomStrength = 65;
+    // Spell and particle sprites fade out close to the surfaces behind them (#236); not on Android.
+    bool softParticles = false;
     bool cinematicGrading = true;
     int cinematicStrength = 60;
     // Contrast-adaptive sharpening of the 3D view, 0 (off) to 100; the interface is unaffected.
@@ -638,7 +640,7 @@ inline constexpr int MaxSoloWeaponScale = 100;
 
 // The settings profile version the current code writes. Desktop (up to 2) and Android (up to 4) had separate
 // sequences; from 5 on, both share one.
-inline constexpr uint32_t CurrentSettingsProfileVersion = 5;
+inline constexpr uint32_t CurrentSettingsProfileVersion = 6;
 
 std::optional<GameSettings> loadGameSettings(const std::filesystem::path &path, std::string &error);
 std::optional<std::string> getBakedLightingSetting(const GameSettings &settings, const std::string &name);

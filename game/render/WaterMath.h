@@ -19,6 +19,8 @@ namespace OpenYAMM::Game
 constexpr uint16_t FirstIndoorDebugPassView = 220;
 constexpr size_t IndoorDebugPassViews = 4;
 // Bloom (lighting plan, phase 7): emitters drawn again into a glow target, then reduced and blurred.
+// Soft particles (video.soft_particles): the solid world's distances, read by the transparencies after it.
+constexpr uint16_t SoftParticleDepthView = 226;
 constexpr uint16_t WorldGlowView = 227;
 constexpr uint16_t BloomDownsampleView = 228;
 constexpr uint16_t BloomBlurHorizontalView = 229;
@@ -75,7 +77,8 @@ constexpr bool uniqueGameViewIds()
         views[count++] = view;
     }
     for (uint16_t view : {SkyImageView, ActorPortraitView, ActorTalkPortraitView, MenuDesignView,
-             ReflectionHistoryColorView, ReflectionHistoryPositionView, AmbientOcclusionDepthView,
+             ReflectionHistoryColorView, ReflectionHistoryPositionView, SoftParticleDepthView,
+             AmbientOcclusionDepthView,
              AmbientOcclusionView, AmbientOcclusionBlurView, AmbientOcclusionCompositeView, WorldTransparentView,
              WorldGradingView, FirstPersonViewModelView, DebugImGuiView, LoadingReadbackView, LoadingOverlayView})
     {
@@ -270,7 +273,8 @@ inline WaterReflectionScissor waterReflectionBoundsScissor(const float *pViewPro
     return {uint16_t(left), uint16_t(top), uint16_t(right - left), uint16_t(bottom - top)};
 }
 
-constexpr std::array<uint16_t, FirstPersonViewModelView + 1> worldRenderViewOrder(bool grading, bool ambientOcclusion = false,
+// depthPasses: AO or soft particles; their passes and the transparencies follow the solid world (unused ones are empty).
+constexpr std::array<uint16_t, FirstPersonViewModelView + 1> worldRenderViewOrder(bool grading, bool depthPasses = false,
     bool bloom = false, bool reflections = false)
 {
     std::array<uint16_t, FirstPersonViewModelView + 1> order = {};
@@ -292,8 +296,9 @@ constexpr std::array<uint16_t, FirstPersonViewModelView + 1> worldRenderViewOrde
         order[index++] = view;
     }
     order[index++] = 1;
-    if (ambientOcclusion)
+    if (depthPasses)
     {
+        order[index++] = SoftParticleDepthView;
         for (uint16_t view = AmbientOcclusionDepthView; view <= WorldTransparentView; ++view)
         {
             order[index++] = view;
@@ -327,7 +332,8 @@ constexpr std::array<uint16_t, FirstPersonViewModelView + 1> worldRenderViewOrde
             && view != FirstPersonViewModelView
             && (view < FirstIndoorDebugPassView || view >= FirstIndoorDebugPassView + IndoorDebugPassViews)
             && (!grading || view != WorldGradingView)
-            && (!ambientOcclusion || view < AmbientOcclusionDepthView || view > WorldTransparentView)
+            && (!depthPasses || (view != SoftParticleDepthView
+                && (view < AmbientOcclusionDepthView || view > WorldTransparentView)))
             && (!bloom || view < WorldGlowView || view > BloomBlurVerticalView)
             && (!reflections || (view != ReflectionHistoryColorView && view != ReflectionHistoryPositionView)))
         {

@@ -1,10 +1,13 @@
 #pragma once
 
+#include "game/render/SoftParticleDepth.h"
+
 #include <bgfx/bgfx.h>
 
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -18,6 +21,10 @@ struct WorldFxParticleVertex
     float u;
     float v;
     uint32_t abgr;
+    // Soft particles: the place on the sprite (-1 to 1) and softParticleThickness(), 0 = a flat sprite.
+    float softX = 0.0f;
+    float softY = 0.0f;
+    float softThickness = 0.0f;
 
     static void init();
 
@@ -62,6 +69,17 @@ public:
     const WorldFxParticleTexture *findParticleTexture(const std::string &textureName) const;
     void addParticleTexture(WorldFxParticleTexture texture);
 
+    // Soft particles (CinematicGrading::softParticleDepth), or null: set once per frame before the effects draw.
+    void setSoftParticleDepth(const SoftParticleDepth *pDepth);
+    bool softParticles() const
+    {
+        return m_softDepth.has_value();
+    }
+    // The world depth and its uniforms, for a draw with one of the soft programs.
+    void bindSoftParticleDepth() const;
+    // Draws the particle vertices: the soft variant while soft particles are on. Binds what it needs.
+    bgfx::ProgramHandle bindParticleProgram() const;
+
     // Bloom (CinematicGrading::glowView): additive particles and effects draw again into this view, or UINT16_MAX.
     uint16_t glowView() const
     {
@@ -84,6 +102,11 @@ public:
     }
 
 private:
+    std::optional<SoftParticleDepth> m_softDepth;
+    bool m_softProgramAttempted = false;
+    bgfx::ProgramHandle m_softParticleProgramHandle = BGFX_INVALID_HANDLE;
+    bgfx::UniformHandle m_softDepthSampler = BGFX_INVALID_HANDLE;
+    bgfx::UniformHandle m_softScreenUniform = BGFX_INVALID_HANDLE;
     uint16_t m_glowView = UINT16_MAX;
     bool m_glowDrawn = false;
     bgfx::ProgramHandle m_particleProgramHandle = BGFX_INVALID_HANDLE;

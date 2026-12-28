@@ -5128,6 +5128,8 @@ void OutdoorRenderer::renderWorldPasses(OutdoorGameView &view, uint16_t viewWidt
     const uint16_t glowView = view.m_pPostProcessing != nullptr ? view.m_pPostProcessing->glowView() : UINT16_MAX;
     view.m_modelRenderer.setGlowView(glowView);
     view.m_worldFxRenderResources.setGlowView(glowView);
+    view.m_worldFxRenderResources.setSoftParticleDepth(
+        view.m_pPostProcessing != nullptr ? view.m_pPostProcessing->softParticleDepth() : nullptr);
     view.m_skyCameraPosition = {cameraPosition.x, cameraPosition.y, cameraPosition.z};
     syncLandShadePages(view);
     updateWeather(view, pAtmosphereState);

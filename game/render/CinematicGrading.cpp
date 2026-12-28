@@ -199,7 +199,7 @@ void CinematicGrading::destroyTargets()
     m_reflectionHistoryValid = false;
     // The composite shares the scene's colour attachment without owning it.
     for (bgfx::FrameBufferHandle handle : {m_aoCompositeFrameBuffer, m_aoBlurFrameBuffer,
-        m_aoFrameBuffer, m_aoDepthFrameBuffer, m_frameBuffer})
+        m_aoFrameBuffer, m_aoDepthFrameBuffer, m_softDepthFrameBuffer, m_frameBuffer})
     {
         if (bgfx::isValid(handle))
         {
@@ -210,24 +210,26 @@ void CinematicGrading::destroyTargets()
     m_aoBlurFrameBuffer = BGFX_INVALID_HANDLE;
     m_aoFrameBuffer = BGFX_INVALID_HANDLE;
     m_aoDepthFrameBuffer = BGFX_INVALID_HANDLE;
+    m_softDepthFrameBuffer = BGFX_INVALID_HANDLE;
     m_frameBuffer = BGFX_INVALID_HANDLE;
     m_width = 0;
     m_height = 0;
     m_samples = 0;
     m_aoTargets = false;
+    m_softTargets = false;
     m_aoMsaaDepth = false;
 }
 
 bool CinematicGrading::resize(uint16_t width, uint16_t height, bool ambientOcclusion, bool reflections,
-    uint8_t samples)
+    bool softParticles, uint8_t samples)
 {
     if (bgfx::isValid(m_frameBuffer) && width == m_width && height == m_height && ambientOcclusion == m_aoTargets
-        && reflections == m_reflectionTargets && samples == m_samples)
+        && reflections == m_reflectionTargets && softParticles == m_softTargets && samples == m_samples)
     {
         return true;
     }
-    // AO and reflections both read the world depth.
-    const bool sampledDepth = ambientOcclusion || reflections;
+    // AO, reflections and soft particles read the world depth.
+    const bool sampledDepth = ambientOcclusion || reflections || softParticles;
     destroyTargets();
     const uint64_t flags = BGFX_TEXTURE_RT | BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP;
     const uint64_t pointFlags = flags | BGFX_SAMPLER_MIN_POINT | BGFX_SAMPLER_MAG_POINT;
@@ -259,6 +261,15 @@ bool CinematicGrading::resize(uint16_t width, uint16_t height, bool ambientOcclu
         return false;
     }
     m_frameBuffer = bgfx::createFrameBuffer(2, attachments, true);
+    if (softParticles)
+    {
+        m_softDepthFrameBuffer = bgfx::createFrameBuffer(width, height, bgfx::TextureFormat::R32F, pointFlags);
+        if (!bgfx::isValid(m_softDepthFrameBuffer))
+        {
+            destroyTargets();
+            return false;
+        }
+    }
     if (ambientOcclusion)
     {
         const uint16_t halfWidth = uint16_t((width + 1) / 2);
@@ -295,6 +306,7 @@ bool CinematicGrading::resize(uint16_t width, uint16_t height, bool ambientOcclu
     m_samples = samples;
     m_aoTargets = ambientOcclusion;
     m_reflectionTargets = reflections;
+    m_softTargets = softParticles;
     m_aoMsaaDepth = msaaDepth;
     return bgfx::isValid(m_frameBuffer);
 }
@@ -321,12 +333,13 @@ void CinematicGrading::resetViews()
             bgfx::setViewFrameBuffer(view, BGFX_INVALID_HANDLE);
         }
     }
-    if (m_aoActive)
+    if (readsWorldDepth())
     {
         for (uint16_t view = AmbientOcclusionDepthView; view <= WorldTransparentView; ++view)
         {
             bgfx::setViewFrameBuffer(view, BGFX_INVALID_HANDLE);
         }
+        bgfx::setViewFrameBuffer(SoftParticleDepthView, BGFX_INVALID_HANDLE);
     }
     if (m_reflectionActive)
     {
@@ -335,15 +348,17 @@ void CinematicGrading::resetViews()
     }
     m_active = false;
     m_aoActive = false;
+    m_softActive = false;
     m_reflectionActive = false;
     m_reflectionPrepared = false;
-    m_aoPrepared = false;
+    m_depthPrepared = false;
     m_bloomActive = false;
     m_alphaToCoverage = false;
 }
 
 bool CinematicGrading::begin(int width, int height, bool enabled, int strength, bool ambientOcclusion, int aoStrength,
-    int sharpening, int antialiasing, bool bloom, int bloomStrength, bool reflections)
+    int sharpening, int antialiasing, bool bloom, int bloomStrength, bool reflections,
+    bool softParticles)
 {
     const bool grading = enabled && strength > 0;
     // Time Stop's screen needs the world in a target it can read, whatever the settings.
@@ -352,6 +367,7 @@ bool CinematicGrading::begin(int width, int height, bool enabled, int strength, 
     const bool sharpen = sharpening > 0;
     bool ao = ambientOcclusion && aoStrength > 0;
     bool reflect = reflections;
+    bool soft = softParticles;
     bool glow = bloom && bloomStrength > 0;
     uint8_t samples = antialiasing >= 4 ? 4 : antialiasing >= 2 ? 2 : 0;
 #if defined(__ANDROID__)
@@ -359,6 +375,7 @@ bool CinematicGrading::begin(int width, int height, bool enabled, int strength, 
     // highest video settings, which enable both.
     ao = false;
     reflect = false;
+    soft = false;
     samples = 0;
 #endif
     m_alphaToCoverage = false;
@@ -366,7 +383,8 @@ bool CinematicGrading::begin(int width, int height, bool enabled, int strength, 
     m_glowDrawn = false;
     m_reflectionActive = false;
     m_reflectionPrepared = false;
-    const bool nothing = !grading && !sharpen && !ao && !glow && !reflect && samples == 0 && !timeStop;
+    const bool nothing = !grading && !sharpen && !ao && !glow && !reflect && !soft && samples == 0
+        && !timeStop;
     if (nothing || width <= 0 || height <= 0 || m_failed
         || bgfx::getRendererType() == bgfx::RendererType::Noop)
     {
@@ -389,6 +407,18 @@ bool CinematicGrading::begin(int width, int height, bool enabled, int strength, 
             m_aoUnsupportedLogged = true;
         }
     }
+    if (soft)
+    {
+        constexpr uint16_t required = BGFX_CAPS_FORMAT_TEXTURE_2D | BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER;
+        const bgfx::Caps &caps = *bgfx::getCaps();
+        soft = (caps.formats[bgfx::TextureFormat::D32F] & required) == required
+            && (caps.formats[bgfx::TextureFormat::R32F] & required) == required;
+        if (!soft && !m_softUnsupportedLogged)
+        {
+            std::cerr << "Soft particles unavailable: sampled D32F and R32F render targets are required.\n";
+            m_softUnsupportedLogged = true;
+        }
+    }
     if (reflect)
     {
         constexpr uint16_t required = BGFX_CAPS_FORMAT_TEXTURE_2D | BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER;
@@ -408,31 +438,34 @@ bool CinematicGrading::begin(int width, int height, bool enabled, int strength, 
         // only, so anti-aliasing takes priority.
         const bgfx::RendererType::Enum renderer = bgfx::getRendererType();
         const bool depthResolve = renderer == bgfx::RendererType::OpenGL || renderer == bgfx::RendererType::OpenGLES;
-        if ((ao || reflect) && !depthResolve && supportedSamples(samples, bgfx::TextureFormat::D24S8) > 0)
+        if ((ao || reflect || soft) && !depthResolve && supportedSamples(samples, bgfx::TextureFormat::D24S8) > 0)
         {
             ao = false;
             reflect = false;
+            soft = false;
             if (!m_aoMsaaLogged)
             {
-                std::cerr << "Ambient occlusion and surface reflections are off while anti-aliasing is on: this "
-                             "renderer cannot resolve multisampled depth.\n";
+                std::cerr << "Ambient occlusion, surface reflections and soft particles are off while anti-aliasing is "
+                             "on: this renderer cannot resolve multisampled depth.\n";
                 m_aoMsaaLogged = true;
             }
         }
-        samples = supportedSamples(samples, ao || reflect ? bgfx::TextureFormat::D32F : bgfx::TextureFormat::D24S8);
+        samples = supportedSamples(samples,
+            ao || reflect || soft ? bgfx::TextureFormat::D32F : bgfx::TextureFormat::D24S8);
         if (samples == 0 && !m_msaaUnsupportedLogged)
         {
             std::cerr << "Anti-aliasing unavailable: multisampled RGBA8 and depth render targets are required.\n";
             m_msaaUnsupportedLogged = true;
         }
     }
-    if (!ao && !grading && !sharpen && !glow && !reflect && samples == 0 && !timeStop)
+    if (!ao && !grading && !sharpen && !glow && !reflect && !soft && samples == 0 && !timeStop)
     {
         destroyTargets();
         return false;
     }
-    if (!initialize() || ((ao || reflect) && !initializeAmbientOcclusion()) || (reflect && !initializeReflections())
-        || !resize(uint16_t(width), uint16_t(height), ao, reflect, samples))
+    if (!initialize() || ((ao || reflect || soft) && !initializeAmbientOcclusion())
+        || (reflect && !initializeReflections())
+        || !resize(uint16_t(width), uint16_t(height), ao, reflect, soft, samples))
     {
         shutdown();
         m_failed = true;
@@ -466,7 +499,8 @@ bool CinematicGrading::begin(int width, int height, bool enabled, int strength, 
         {-1.0f, -3.0f, 0.0f, 0.0f, flip ? -1.0f : 2.0f}
     };
     std::memcpy(m_vertices.data, vertices, sizeof(vertices));
-    const std::array<uint16_t, FirstPersonViewModelView + 1> order = worldRenderViewOrder(true, ao, glow, reflect);
+    const std::array<uint16_t, FirstPersonViewModelView + 1> order =
+        worldRenderViewOrder(true, ao || soft, glow, reflect);
     bgfx::setViewOrder(0, uint16_t(order.size()), order.data());
     bgfx::setViewFrameBuffer(0, m_frameBuffer);
     bgfx::setViewFrameBuffer(1, m_frameBuffer);
@@ -475,7 +509,8 @@ bool CinematicGrading::begin(int width, int height, bool enabled, int strength, 
     m_aoStrength = float(std::clamp(aoStrength, 0, 100)) / 100.0f;
     m_sharpening = float(std::clamp(sharpening, 0, 100)) / 100.0f;
     m_aoActive = ao;
-    m_aoPrepared = false;
+    m_softActive = soft;
+    m_depthPrepared = false;
     m_reflectionActive = reflect;
     m_bloomActive = glow;
     // 50 % matches the approved mock-up's glow.
@@ -505,7 +540,7 @@ void CinematicGrading::prepareWorldView(const float *pView, const float *pProjec
         bgfx::setViewMode(WorldGlowView, bgfx::ViewMode::Sequential);
         bgfx::setViewTransform(WorldGlowView, pView, pProjection);
     }
-    if (!m_aoActive && !m_reflectionActive)
+    if (!readsWorldDepth() && !m_reflectionActive)
     {
         return;
     }
@@ -520,7 +555,7 @@ void CinematicGrading::prepareWorldView(const float *pView, const float *pProjec
         m_frameCamera[3] = bgfx::getCaps()->originBottomLeft ? 1.0f : -1.0f;
         m_reflectionPrepared = true;
     }
-    if (!m_aoActive)
+    if (!readsWorldDepth())
     {
         return;
     }
@@ -529,28 +564,56 @@ void CinematicGrading::prepareWorldView(const float *pView, const float *pProjec
     m_ray[1] = 1.0f / pProjection[5];
     m_ray[2] = -pProjection[8] / (pProjection[11] * pProjection[0]);
     m_ray[3] = -pProjection[9] / (pProjection[11] * pProjection[5]);
-    bgfx::setViewName(WorldTransparentView, "World transparencies after AO");
+    bgfx::setViewName(WorldTransparentView, "World transparencies after depth");
     bgfx::setViewFrameBuffer(WorldTransparentView, m_frameBuffer);
     bgfx::setViewRect(WorldTransparentView, 0, 0, m_width, m_height);
     bgfx::setViewClear(WorldTransparentView, BGFX_CLEAR_NONE);
     bgfx::setViewMode(WorldTransparentView, bgfx::ViewMode::Sequential);
     bgfx::setViewTransform(WorldTransparentView, pView, pProjection);
-    m_aoPrepared = true;
+    if (m_softActive)
+    {
+        m_softDepth.linearDepth = bgfx::getTexture(m_softDepthFrameBuffer);
+        m_softDepth.screen[0] = 1.0f / m_width;
+        m_softDepth.screen[1] = 1.0f / m_height;
+        m_softDepth.screen[2] = bgfx::getCaps()->homogeneousDepth ? -1.0f : 0.0f;
+    }
+    m_depthPrepared = true;
 }
 
 uint16_t CinematicGrading::transparentView(uint16_t worldView) const
 {
-    return m_aoActive ? WorldTransparentView : worldView;
+    return readsWorldDepth() ? WorldTransparentView : worldView;
+}
+
+void CinematicGrading::setDepthUniforms() const
+{
+    const bgfx::Caps &caps = *bgfx::getCaps();
+    const float depthParams[] = {caps.homogeneousDepth ? 2.0f : 1.0f,
+        caps.homogeneousDepth ? -1.0f : 0.0f, caps.originBottomLeft ? 1.0f : -1.0f, 0.0f};
+    const float texel[] = {1.0f / m_width, 1.0f / m_height, 1.0f / uint16_t((m_width + 1) / 2),
+        1.0f / uint16_t((m_height + 1) / 2)};
+    bgfx::setUniform(m_aoInverseProjection, m_inverseProjection);
+    bgfx::setUniform(m_aoDepthParams, depthParams);
+    bgfx::setUniform(m_aoTexel, texel);
+}
+
+void CinematicGrading::submitSoftParticleDepth()
+{
+    bgfx::setViewName(SoftParticleDepthView, "Soft particle depth");
+    bgfx::setViewFrameBuffer(SoftParticleDepthView, m_softDepthFrameBuffer);
+    bgfx::setViewRect(SoftParticleDepthView, 0, 0, m_width, m_height);
+    bgfx::setViewClear(SoftParticleDepthView, BGFX_CLEAR_NONE);
+    setDepthUniforms();
+    bgfx::setTexture(0, m_depthSampler, bgfx::getTexture(m_frameBuffer, 1));
+    bgfx::setVertexBuffer(0, &m_vertices);
+    bgfx::setState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A);
+    bgfx::submit(SoftParticleDepthView, m_aoMsaaDepth ? m_aoDepthMsaaProgram : m_aoDepthProgram);
 }
 
 void CinematicGrading::submitAmbientOcclusion()
 {
     const uint16_t halfWidth = uint16_t((m_width + 1) / 2);
     const uint16_t halfHeight = uint16_t((m_height + 1) / 2);
-    const bgfx::Caps &caps = *bgfx::getCaps();
-    const float depthParams[] = {caps.homogeneousDepth ? 2.0f : 1.0f,
-        caps.homogeneousDepth ? -1.0f : 0.0f, caps.originBottomLeft ? 1.0f : -1.0f, 0.0f};
-    const float texel[] = {1.0f / m_width, 1.0f / m_height, 1.0f / halfWidth, 1.0f / halfHeight};
     // Short radius supplements baked illumination; distant geometry does not need contact shading.
     const float params[] = {36.0f, 0.12f, m_aoStrength, 4096.0f};
     const bgfx::FrameBufferHandle targets[] = {m_aoDepthFrameBuffer, m_aoFrameBuffer, m_aoBlurFrameBuffer,
@@ -566,11 +629,9 @@ void CinematicGrading::submitAmbientOcclusion()
         bgfx::setViewFrameBuffer(view, targets[pass]);
         bgfx::setViewRect(view, 0, 0, composite ? m_width : halfWidth, composite ? m_height : halfHeight);
         bgfx::setViewClear(view, BGFX_CLEAR_NONE);
+        setDepthUniforms();
         bgfx::setUniform(m_aoRay, m_ray);
-        bgfx::setUniform(m_aoInverseProjection, m_inverseProjection);
-        bgfx::setUniform(m_aoDepthParams, depthParams);
         bgfx::setUniform(m_aoParams, params);
-        bgfx::setUniform(m_aoTexel, texel);
         if (pass == 0 || composite)
         {
             bgfx::setTexture(0, m_depthSampler, bgfx::getTexture(m_frameBuffer, 1));
@@ -693,9 +754,13 @@ void CinematicGrading::submit(bgfx::FrameBufferHandle target)
     {
         return;
     }
-    if (m_aoActive && m_aoPrepared)
+    if (m_aoActive && m_depthPrepared)
     {
         submitAmbientOcclusion();
+    }
+    if (m_softActive && m_depthPrepared)
+    {
+        submitSoftParticleDepth();
     }
     // Without a glow draw this frame the glow view does not even clear: skip the chain and the composite.
     const bool bloom = m_bloomActive && m_glowDrawn;

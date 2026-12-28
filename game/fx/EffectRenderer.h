@@ -128,6 +128,8 @@ private:
     bool initializeRibbonProgram();
 
     bgfx::ProgramHandle m_ribbonProgram = BGFX_INVALID_HANDLE;
+    // The variant that fades against the world depth (soft particles).
+    bgfx::ProgramHandle m_ribbonSoftProgram = BGFX_INVALID_HANDLE;
     bgfx::UniformHandle m_ribbonParamsUniform = BGFX_INVALID_HANDLE;
     bgfx::UniformHandle m_ribbonScrollUniform = BGFX_INVALID_HANDLE;
     bgfx::VertexLayout m_ribbonLayout;

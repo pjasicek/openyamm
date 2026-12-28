@@ -24,6 +24,7 @@ constexpr GraphicsQualityOption GraphicsQualityOptions[] = {
     {"antialiasing", {"off", "off", "4x"}},
     {"ambient_occlusion", {"false", "false", "true"}},
     {"bloom", {"false", "true", "true"}},
+    {"soft_particles", {"false", "false", "true"}},
     {"model_shadow_quality", {"0", "0", "2"}},
     {"terrain_decorations", {"false", "true", "true"}},
     {"terrain_anisotropy", {"2x", "4x", "8x"}},
@@ -302,6 +303,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     if (id == "bloom")
     {
         return settings.bloom ? "true" : "false";
+    }
+    if (id == "soft_particles")
+    {
+        return settings.softParticles ? "true" : "false";
     }
     if (id == "bloom_strength")
     {
@@ -958,6 +963,15 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
             return false;
         }
         settings.bloom = value == "true";
+        return true;
+    }
+    if (id == "soft_particles")
+    {
+        if (value != "true" && value != "false")
+        {
+            return false;
+        }
+        settings.softParticles = value == "true";
         return true;
     }
     if (id == "mist")

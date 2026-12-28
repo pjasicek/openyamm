@@ -1,8 +1,10 @@
 #include "game/fx/WorldFxRenderResources.h"
 
 #include "engine/BgfxContext.h"
+#include "game/render/RuntimeShader.h"
 
 #include <algorithm>
+#include <iostream>
 #include <utility>
 
 namespace OpenYAMM::Game
@@ -15,11 +17,17 @@ void WorldFxParticleVertex::init()
         .add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
         .add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float)
         .add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Uint8, true)
+        .add(bgfx::Attrib::TexCoord1, 3, bgfx::AttribType::Float)
         .end();
 }
 
 void WorldFxRenderResources::reset()
 {
+    m_softDepth.reset();
+    m_softProgramAttempted = false;
+    m_softParticleProgramHandle = BGFX_INVALID_HANDLE;
+    m_softDepthSampler = BGFX_INVALID_HANDLE;
+    m_softScreenUniform = BGFX_INVALID_HANDLE;
     m_particleProgramHandle = BGFX_INVALID_HANDLE;
     m_particleParamsUniformHandle = BGFX_INVALID_HANDLE;
     m_textureSamplerHandle = BGFX_INVALID_HANDLE;
@@ -34,6 +42,19 @@ void WorldFxRenderResources::shutdown()
     {
         reset();
         return;
+    }
+
+    if (bgfx::isValid(m_softParticleProgramHandle))
+    {
+        bgfx::destroy(m_softParticleProgramHandle);
+    }
+
+    for (bgfx::UniformHandle handle : {m_softDepthSampler, m_softScreenUniform})
+    {
+        if (bgfx::isValid(handle))
+        {
+            bgfx::destroy(handle);
+        }
     }
 
     if (bgfx::isValid(m_particleProgramHandle))
@@ -67,6 +88,46 @@ bool WorldFxRenderResources::isReady() const
     return bgfx::isValid(m_particleProgramHandle)
         && bgfx::isValid(m_particleParamsUniformHandle)
         && bgfx::isValid(m_textureSamplerHandle);
+}
+
+void WorldFxRenderResources::setSoftParticleDepth(const SoftParticleDepth *pDepth)
+{
+    m_softDepth.reset();
+    if (pDepth == nullptr)
+    {
+        return;
+    }
+    if (!m_softProgramAttempted)
+    {
+        m_softProgramAttempted = true;
+        m_softParticleProgramHandle = loadRuntimeProgram("vs_particle_soft", "fs_particle_soft");
+        m_softDepthSampler = bgfx::createUniform("s_softDepth", bgfx::UniformType::Sampler);
+        m_softScreenUniform = bgfx::createUniform("u_softScreen", bgfx::UniformType::Vec4);
+        if (!bgfx::isValid(m_softParticleProgramHandle))
+        {
+            std::cerr << "Soft particles unavailable (vs/fs_particle_soft)\n";
+        }
+    }
+    if (bgfx::isValid(m_softParticleProgramHandle))
+    {
+        m_softDepth = *pDepth;
+    }
+}
+
+void WorldFxRenderResources::bindSoftParticleDepth() const
+{
+    bgfx::setTexture(1, m_softDepthSampler, m_softDepth->linearDepth);
+    bgfx::setUniform(m_softScreenUniform, m_softDepth->screen);
+}
+
+bgfx::ProgramHandle WorldFxRenderResources::bindParticleProgram() const
+{
+    if (!softParticles())
+    {
+        return m_particleProgramHandle;
+    }
+    bindSoftParticleDepth();
+    return m_softParticleProgramHandle;
 }
 
 bgfx::ProgramHandle WorldFxRenderResources::particleProgramHandle() const

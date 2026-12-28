@@ -4401,6 +4401,8 @@ void IndoorRenderer::render(
     const uint16_t glowView = m_pPostProcessing != nullptr ? m_pPostProcessing->glowView() : UINT16_MAX;
     m_modelRenderer.setGlowView(glowView);
     m_worldFxRenderResources.setGlowView(glowView);
+    m_worldFxRenderResources.setSoftParticleDepth(
+        m_pPostProcessing != nullptr ? m_pPostProcessing->softParticleDepth() : nullptr);
     const uint16_t transparentView = m_pPostProcessing != nullptr
         ? m_pPostProcessing->transparentView(MainViewId) : MainViewId;
     // Multisampled world target: decoration foliage writes alpha to coverage in its depth prepass (program loaded the
