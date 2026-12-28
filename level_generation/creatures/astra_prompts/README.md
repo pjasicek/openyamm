@@ -65,7 +65,7 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | [B07](mm6/B07_mm6_natm.md) `mm6_natm` | Cannibal man with spear and shield | Strong idea, weak anatomy in shoulders and knees. | 2 | 0 | installed 2026-12-25 (`mm6_natm_opus`), made by Claude instead of Astra; reduced and installed on the user's word |
 | [B08](mm6/B08_mm6_natf.md) `mm6_natf` | Cannibal woman with curved blade and long shield | Reads well from afar; face and hands are simple. | 2 | 0 | open |
 | [B09](mm6/B09_mm6_dwa1.md) `mm6_dwa1` | Dwarf | Good already; hands and beard are simple. | 2 | 1 | installed 2026-12-25 (`mm6_dwa1_opus`), made by Claude instead of Astra; reduced and installed on the user's word |
-| [B10](mm6/B10_mm6_mer1.md) `mm6_mer1` | Merchant | Rebuilt on the MM9 rig and fine from afar, but you hardly ever meet him. | 0 | 1 | open |
+| [B10](mm6/B10_mm6_mer1.md) `mm6_mer1` | Merchant | Rebuilt on the MM9 rig and fine from afar, but you hardly ever meet him. | 0 | 1 | installed 2026-12-27 (`mm6_mer1_astra`), Claude and Astra, lead F; accepted by the user, committed 2026-12-28 |
 
 ### MM6 C. Little to gain
 
@@ -150,9 +150,9 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | Prompt | Character | Today | Maps | Placed | State |
 |---|---|---|---:|---:|---|
 | [D01](mm7/D01_mm7_m246.md) `mm7_m246` | Goblin soldier | 122 placed by hand: you meet him constantly. Very noisy gold and green texture; hard to read. | 2 | 122 | installed 2026-12-23 (`mm7_m246_opus`), made by Claude instead of Astra on the LoMM `ORC` rig clips; reviewed by the user and committed 2026-12-23 |
-| [D02](mm7/D02_mm7_m470.md) `mm7_m470` | Ghoul | Good; laced leather suit, claws. | 6 | 0 | open |
-| [D03](mm7/D03_mm7_m438.md) `mm7_m438` | Zombie holding his own arm | Plain grey body, painted wounds. | 5 | 0 | open |
-| [D04](mm7/D04_mm7_m430.md) `mm7_m430` | Wight | Good: skull, rags, long robe. | 6 | 0 | open |
+| [D02](mm7/D02_mm7_m470.md) `mm7_m470` | Ghoul | Good; laced leather suit, claws. | 6 | 0 | installed 2026-12-27 (`mm7_m470_astra`), Claude and Astra, lead F; accepted by the user, committed 2026-12-28 |
+| [D03](mm7/D03_mm7_m438.md) `mm7_m438` | Zombie holding his own arm | Plain grey body, painted wounds. | 5 | 0 | installed 2026-12-27 (`mm7_m438_astra`), Claude and Astra, lead F; accepted by the user, committed 2026-12-28 |
+| [D04](mm7/D04_mm7_m430.md) `mm7_m430` | Wight | Good: skull, rags, long robe. | 6 | 0 | installed 2026-12-27 (`mm7_m430_astra`), Claude and Astra, lead F; accepted by the user, committed 2026-12-28 |
 | [D05](mm7/D05_mm7_m270.md) `mm7_m270` | Lich with staff | Good. | 4 | 0 | open |
 | [D06](mm7/D06_mm7_m398.md) `mm7_m398` | Skeleton warrior | Good: rotten armour, arrows in the back. | 5 | 0 | open |
 | [D07](mm7/D07_mm7_m254.md) `mm7_m254` | Golem | Good. Large smooth body. | 4 | 7 | open |
@@ -213,7 +213,7 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | [D03](mm8/D03_mm8_m480.md) `mm8_m480` | Troll peasant | Good. 28 placed by hand. | 0 | 28 | open |
 | [D04](mm8/D04_mm8_m488.md) `mm8_m488` | Minotaur villager | Flat kilt, smooth plastic body. | 0 | 10 | open |
 | [D05](mm8/D05_mm8_m436.md) `mm8_m436` | Ogre villager | Good body; hair like straw, hard green cloth. | 0 | 6 | open |
-| [D06](mm8/D06_mm8_m440.md) `mm8_m440` | Ogre warrior | Good. | 5 | 2 | open |
+| [D06](mm8/D06_mm8_m440.md) `mm8_m440` | Ogre warrior | Good. | 5 | 2 | installed 2026-12-27 (`mm8_m440_astra`), Claude and Astra, lead F; accepted by the user, committed 2026-12-28 |
 | [D07](mm8/D07_mm8_m540.md) `mm8_m540` | Ogre mage | Good. | 3 | 1 | open |
 | [D08](mm8/D08_mm8_m476.md) `mm8_m476` | Troll warrior | Good body; plain brown clothes. | 1 | 5 | open |
 | [D09](mm8/D09_mm8_m484.md) `mm8_m484` | Minotaur guard | Good. | 1 | 6 | open |

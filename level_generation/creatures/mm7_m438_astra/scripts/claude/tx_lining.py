@@ -1,0 +1,9 @@
+"""tx_lining.py: which triangles are insides (turned-in rims of trousers and band) that the player hardly sees: work/f2/lining.npy, True per triangle. A rim triangle looks away from the detailed cloth's outside."""
+from tx import *
+m = mesh('Body'); v, f, pt = m['v'], m['f'].astype(int), m['part']; h = np.load(F2 / 'hi.npz'); t = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); fn = unit(t); c = v[f].mean(1); lin = np.zeros(len(f), bool)
+leg = np.isin(pt[f], ('Seat', 'L trouser', 'R trouser')).all(1); out = c * [1, 1, 0]; ax = np.where(c[:, 2] > .83, 0, np.where(c[:, 0] > 0, .088, -.088)); out[:, 0] -= ax; out = unit(out); lin[leg] = (fn * out).sum(1)[leg] < -.25
+bd = (pt[f] == 'Band').all(1); q = c - [0, -.018, 0]; q[:, 2] = 0; lin[bd] = (fn * unit(q)).sum(1)[bd] < -.35; np.save(F2 / 'lining.npy', lin); print('insides', lin.sum(), 'trousers', (lin & leg).sum(), 'band', (lin & bd).sum())
+# skin patches behind the holes reach far under the cloth: what no ray from outside reaches (and lies more than 14 mm from what one does) gets little texture: work/f2/far.npy
+k = np.flatnonzero((pt[f] == 'Wounds').all(1)); T = Tree(v, f); rng = np.random.default_rng(2); b = rng.dirichlet([1, 1, 1], (len(k), 24)); q = np.einsum('kni,kij->knj', b, v[f[k]]).reshape(-1, 3); nn = np.repeat(fn[k], 24, 0); see = np.zeros(len(q), bool)
+for _ in range(24): d, _i, _h = T.ray(q + nn * .0008, unit(nn + unit(rng.normal(size=q.shape))), 1.); see |= ~np.isfinite(d)
+near = cKDTree(q[see]).query(q)[0].reshape(len(k), -1).min(1) < .014; far = np.zeros(len(f), bool); far[k] = ~near; ar = np.linalg.norm(t, axis=1) / 2 * 1e4; np.save(F2 / 'far.npy', far); print('patches behind holes', ar[k].sum().round(), 'cm2, seen', round(see.mean(), 3), 'far under the cloth', ar[far].sum().round(), 'cm2 in', far.sum(), 'triangles')

@@ -1,0 +1,8 @@
+"""spritepose.py out.png view(0|2|..) az clip width sprite:frame ... : sprite frame over the model frame, both to the same scale (standing height), feet on one line"""
+import sys; sys.path.insert(0,'/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m440_astra/scripts/claude'); a=sys.argv[1:]; sys.argv=['x']
+from posed import *; from tint import colours
+out,view,az,role,W=a[0],a[1],float(a[2]),a[3],float(a[4]); d=dict(np.load(P/'work/c/M440.npz')); col=np.vstack([colours(d['mat'],.45),np.tile([.5,.46,.42],(len(club('Standing',0)[1]),1))]); D=P.parent/'mm8_m440/native_variants'; h=430; H=1465.; s0=Image.open(D/f'm440sa{view}_441.png').convert('RGBA'); hb=s0.getbbox(); mm=H/(hb[3]-hb[1]); w=int(W/2400*560); top=[];low=[]; k=w/W
+for q in a[5:]:
+    n,i=q.split(':'); i=int(i); im=Image.open(D/f'm440{n}{view}_441.png').convert('RGBA'); c=im.crop(im.getbbox()); z=mm*k; c=c.resize((round(c.width*z),round(c.height*z)),0); t=Image.new('RGB',(w,h),(180,186,194)); t.paste(c,((w-c.width)//2,h-14-c.height),c); ImageDraw.Draw(t).text((5,4),f'sprite {n}{view}',fill=(200,0,0)); top.append(t)
+    v=pose(d,role,i); cv,cf=club(role,i); nr=np.vstack([fit.turned(d['n'],d['j'],d['w'],clip(role)[1][i]),normals(cv,cf)[0]]); r=np.radians(az); hx=A([np.cos(r),0,np.sin(r)]); al=np.vstack([v,cv]); m=al@hx; ce=hx*(m.max()+m.min())/2; ce[1]=(h/2-14)/k; g=draw(al,np.vstack([d['f'],cf+len(v)]),az,ce,W,(w,h),frgb=col,nrm=nr); ImageDraw.Draw(g).text((5,4),f'{role} {i/60:.2f} s',fill=(40,40,40)); low.append(g)
+S=Image.new('RGB',(w*len(top),h*2)); [S.paste(t,(w*i,0)) or S.paste(g,(w*i,h)) for i,(t,g) in enumerate(zip(top,low))]; S.save(out)

@@ -1,0 +1,8 @@
+"""uvcheck.py: atlas use, charts, fragments and stretch (p90) of the frozen layouts in work/uv2, visible faces only for the stretch."""
+from pathlib import Path; import numpy as np; from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc
+W = Path(__file__).resolve().parents[1] / 'work/uv2'
+for k in ('Head', 'Body', 'Club'):
+    q = np.load(W / f'{k}.npz'); v, F, uv = q['v'], q['f'], q['uv'].astype(float); key = np.round(np.c_[F.ravel(), uv.reshape(-1, 2) * 1e5]).astype(np.int64); _, i = np.unique(key, axis=0, return_inverse=True); i = i.ravel().reshape(-1, 3); n = i.max() + 1; g = coo_matrix((np.ones(len(F) * 2), (np.r_[i[:, 0], i[:, 1]], np.r_[i[:, 1], i[:, 2]])), (n, n)); m, l = cc(g, False); c = l[i[:, 0]]
+    e1, e2 = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]; a2 = abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]) / 2; a, b = v[F[:, 1]] - v[F[:, 0]], v[F[:, 2]] - v[F[:, 0]]; nx = np.linalg.norm(a, axis=1); X = a / nx[:, None]; bx = (b * X).sum(1); by = np.linalg.norm(b - X * bx[:, None], axis=1)
+    M = np.stack([np.stack([e1[:, 0], e2[:, 0]], 1), np.stack([e1[:, 1], e2[:, 1]], 1)], 1) @ np.linalg.inv(np.stack([np.stack([nx, bx], 1), np.stack([0 * nx, by], 1)], 1)); s = np.linalg.svd(M, compute_uv=False); st = s[:, 0] / np.maximum(s[:, 1], 1e-9); a3 = nx * by / 2; vis = ~q['hid'].astype(bool); o = np.argsort(st[vis]); w = np.cumsum(a3[vis][o]) / a3[vis].sum(); cnt = np.bincount(c)
+    print(f"{k}: use {a2.sum() * 100:.1f} %, charts {m}, in charts under 8 faces {a2[cnt[c] < 8].sum() / a2.sum() * 100:.2f} %, stretch p50 {st[vis][o][np.searchsorted(w, .5)]:.2f} p90 {st[vis][o][np.searchsorted(w, .9)]:.2f} (longer by shorter axis, by surface)")

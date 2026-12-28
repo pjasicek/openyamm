@@ -24,6 +24,24 @@ sections C and E included, and 66 others without a brief (ledger, "Other creatur
 6. After an install: change the State in `../astra_prompts/README.md`, run `../astra_prompts/build_ledger.py` and `cooked_check.py`.
 7. Commit and push only when the user asks; only our own files, `assets_source` first. Other sessions have uncommitted work in the same tree.
 
+**Lead F, started 2026-12-26 (Astra workers, asked for by the user; rules: [BATCH6_NOTES.md](BATCH6_NOTES.md); tasks and reviews: `lead_messages/<model>.md`).** CLAIMED: `mm6_mer1`, `mm7_m470`, `mm7_m430`, `mm7_m438`, `mm8_m440`, projects `<model>_astra/`.
+One Codex session per character, started and resumed with `leadf_run.sh`; id in the project README. Heavy jobs through `leadf_heavy.sh`. Nothing is installed or committed until the user says so.
+
+**Reviewers of lead F are Astra (user, 27 Dec: "make the reviewers be astra 6.3 xhigh"): `leadf_review.sh <model> <scope> <pass>`, all three scopes at once, same sessions resumed in the next pass. The workers stay Claude.**
+**27 Dec: taken over by a new lead F on account `claude3d` after the weekly limit stopped the old session.** Start from [leadf_resume_20261227.md](lead_messages/leadf_resume_20261227.md). One new Claude worker per character; ids in `work/leadf_agents_20261227.txt` (not tracked). Each worker first repeats the last build and gates, because files of 26 Dec 17:25 to 17:55 may be half written.
+
+| Project | State (lead F) |
+|---|---|
+| `mm6_mer1_astra` | **INSTALLED 27 Dec** on the user's word (body, held thing, three rows); cooked_check 3,419 ok, gait gates pass, viewer ok. Committed 28 Dec, not pushed. Way back: `mm6_mer1_astra/work/before_install/`. |
+| `mm7_m470_astra` | **INSTALLED 27 Dec** on the user's word (body, held thing, three rows); cooked_check 3,419 ok, gait gates pass, viewer ok. Committed 28 Dec, not pushed. Way back: `mm7_m470_astra/work/before_install/`. |
+| `mm7_m430_astra` | **INSTALLED 27 Dec** on the user's word (body, held thing, three rows); cooked_check 3,419 ok, gait gates pass, viewer ok. Committed 28 Dec, not pushed. Way back: `mm7_m430_astra/work/before_install/`. |
+| `mm7_m438_astra` | **INSTALLED 27 Dec** on the user's word (body, held thing, three rows); cooked_check 3,419 ok, gait gates pass, viewer ok. Committed 28 Dec, not pushed. Way back: `mm7_m438_astra/work/before_install/`. |
+| `mm8_m440_astra` | **INSTALLED 27 Dec** on the user's word (body, held thing, three rows); cooked_check 3,419 ok, gait gates pass, viewer ok. Committed 28 Dec, not pushed. Way back: `mm8_m440_astra/work/before_install/`. |
+
+Lead F, UV and paint check after acceptance (26 Dec, asked by the user; `texture_quality.py`, near level, body / head atlas use): mer1 70.8 / 70.9 %, m470 69.5 / 65.1, m430 63.3 / 65.3, m438 65.4 / 64.9, m440 61.6 / 67.6; newest accepted bodies 73 to 78 %. Gate is 65 % minimum, fragments at most 3 %: **m440 fails** (12.4 % fragments, 349 islands, near and far levels share one atlas), **m430 body fails** narrowly. Paint sources are 1254 px sheets with several views: the ogre is only 575 px tall there against about 920 texels in the atlas. The lead missed this at STOP B. Proposed: new UVs and larger paint sheets for m440, repack and robe repaint for m430, sharper repaint for m438; waits for the user.
+
+Lead F, overall quality against the ten Claude models of 25 Dec (same viewer, camera and light: `review_astra_vs_claude/{body,head,hand,back}.png`): the Astra five are behind, about one tier, the merchant two. Main cause: paint sources. Claude workers used 28 to 54 pictures per character (one view per picture, garments and hands apart, as BRIEF.md "Paint" asks), these five 3 to 8 sheets with several views each. The lead accepted them on numbers and own old-against-new boards without this comparison. Proposal, waits for the user: repaint all five with the full set of views.
+
 **Second batch of lead A: finished and installed 2026-12-24 07:52, accepted by the user and committed the same day, not pushed.** Distance versions and shadow meshes lightened and installed the same day, 09:51 (user: "yes then do the distance version"): [REDUCTION_BATCH2.md](REDUCTION_BATCH2.md). At the commit `git add -f` the `scripts/*.json` of all five projects, git ignores them. (lead A: the five characters named above; rules: [BATCH2_NOTES.md](BATCH2_NOTES.md); tasks and reviews: `lead_messages/<model>.md`).
 Another session (lead B) has `mm7_m294`, `mm8_m444`, `mm7_m226`, `mm8_m472`, `mm6_thf` and its own section. Installs, `cooked_check.py` and `build_ledger.py` are run by one
 session at a time, with a message to the other before and after.

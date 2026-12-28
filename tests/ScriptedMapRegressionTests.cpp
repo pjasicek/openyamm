@@ -9374,7 +9374,7 @@ TEST_CASE("mm8 Ogre actor bindings resolve merged monster ids and the fitted clu
         CHECK_EQ(entry["skin"].as<std::string>(), "m440_" + std::string(1, char('a' + id - 31)));
         REQUIRE_EQ(entry["attachments"].size(), 1);
         CHECK_EQ(entry["attachments"][0]["node"].as<std::string>(), "Club");
-        CHECK_EQ(entry["attachments"][0]["model"].as<std::string>(), "worlds/mm8/models/mm8_m440_club.glb");
+        CHECK_EQ(entry["attachments"][0]["model"].as<std::string>(), "worlds/mm8/models/mm8_m440_club_astra.glb");
         CHECK(entry["scale"].as<float>() == doctest::Approx(154.312274f));
         // The MM8 creature post-process (2026-10-21) retimed the impact to the club's contact.
         CHECK(entry["animation"]["events"]["attack_melee"]["impact"].as<float>() == doctest::Approx(0.955f));

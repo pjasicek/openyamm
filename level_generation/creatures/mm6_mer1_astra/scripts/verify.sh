@@ -1,0 +1,17 @@
+set -eu
+S="$(dirname "$0")"
+A="$(dirname "$S")/review/stopB2"
+G="$(dirname "$S")/ready/mm6_mer1.glb"
+export FINAL=1
+python3 "$S/wax_probe.py" > "$A/wax.txt"
+bash "$S/gaits.sh"
+python3 "$S/quick.py" > "$A/bend.txt"
+python3 "$S/probe.py" > "$A/probe.txt"
+python3 "$S/tables.py"
+python3 "$S/check_glb.py" "$G" "$S/../ready/mm6_mer1_club_astra.glb" > "$A/glb.txt"
+python3 "$S/scan.py" "$G" > "$A/scan.txt"
+python3 "$S/strike.py" mm6_mer1_astra mm6_mer1.glb mm6_mer1_club_astra.glb R 0.766667 Attack Club > "$A/strike.txt"
+python3 "$S/measures.py" > "$A/checks.log"
+python3 "$S/contacts.py"
+python3 "$S/wrists.py" > "$A/wrists.txt"
+python3 "$S/cuffsize.py" > "$A/cuffsize.txt"

@@ -2352,7 +2352,7 @@ actors:
   yaw_offset: -1.570796327
   skin: m440_a
   attachments:
-  - model: worlds/mm8/models/mm8_m440_club.glb
+  - model: worlds/mm8/models/mm8_m440_club_astra.glb
     node: Club
   animation:
     run: Jog
@@ -2383,7 +2383,7 @@ actors:
   yaw_offset: -1.570796327
   skin: m440_b
   attachments:
-  - model: worlds/mm8/models/mm8_m440_club.glb
+  - model: worlds/mm8/models/mm8_m440_club_astra.glb
     node: Club
   animation:
     run: Jog
@@ -2414,7 +2414,7 @@ actors:
   yaw_offset: -1.570796327
   skin: m440_c
   attachments:
-  - model: worlds/mm8/models/mm8_m440_club.glb
+  - model: worlds/mm8/models/mm8_m440_club_astra.glb
     node: Club
   animation:
     run: Jog

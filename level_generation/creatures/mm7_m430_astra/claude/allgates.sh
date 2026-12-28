@@ -1,0 +1,4 @@
+P=/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m430_astra; T=$P/work/tmp; B=$P/review/claude/gates; S=$P/review/claude/${1:-stopA3}; mkdir -p $S
+bash $P/claude/gates.sh all "Standing Walking Jog Sprint Running Attack Hit Fidget Death Dead"
+python3 -B $P/claude/chin.py > $B/chin.txt; python3 -B $P/claude/hairdepth.py > $B/hair_in_cloth.txt; python3 -B $P/claude/limbs.py > $P/review/claude/limbs.txt; python3 -B $P/claude/same_clips.py > $B/clips.txt; python3 -B $P/claude/lining.py > $B/lining.txt 2>&1; python3 -B $P/claude/cull.py | tail -9 > $B/cull.txt; cp $T/cull.png $S/as_the_game_draws_it.png
+python3 -B $P/claude/speed.py > $B/speed.txt; python3 -B $P/claude/openings.py > $B/openings.txt; python3 -B $P/claude/turned.py > $B/turned.txt; python3 -B $P/claude/floor.py > $B/floor.txt; echo GATES DONE

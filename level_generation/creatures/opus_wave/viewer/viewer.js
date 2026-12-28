@@ -9,8 +9,9 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 // ?set=batch2 and ?set=leadb show the ten characters of 24 December 2026 (build_batch2.py, build_leadb.py).
 // ?set=leadc shows lead C's five of the same day before the install (build_leadc.py).
 // ?set=leadd shows lead D's five of 25 December 2026 before the install (build_leadd.py).
+// ?set=leadf shows lead F's five of 27 December 2026 (build_leadf.py).
 const set = new URLSearchParams(location.search).get('set');
-const gaits = set === 'gaits', other = ['batch2', 'leadb', 'leadc', 'leadd', 'attackfix'].includes(set) ? set : undefined;
+const gaits = set === 'gaits', other = ['batch2', 'leadb', 'leadc', 'leadd', 'leadf', 'attackfix'].includes(set) ? set : undefined;
 const {DATA: ALL, ROLES} = await import(gaits ? './data_gaits.js' : other ? `./data_${other}.js` : './data.js');
 
 // ?only=mm7_m246,mm6_lch shows part of the list (used to split the automatic check).

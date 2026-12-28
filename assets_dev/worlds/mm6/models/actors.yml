@@ -4910,17 +4910,17 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.7251
-    run_stride_length: 2.0628
-    upper_body_root: Bip01 Spine1
+    stride_length: 1.35
+    run_stride_length: 1.65
+    upper_body_root: B_Spine1
     look:
-      nodes: [Bip01 Neck, Bip01 Head]
+      nodes: [B_Neck, B_Head]
       max_yaw_degrees: 25
       max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 0.321}
-      attack_ranged: {impact: 0.321}
-      cast: {impact: 0.321}
+      attack_melee: {impact: 0.567}
+      attack_ranged: {impact: 0.567}
+      cast: {impact: 0.567}
   clips:
     standing: Standing
     walking: Walk2
@@ -4932,7 +4932,7 @@ actors:
     fidget: Fidget
   skin: mer1_a
   attachments:
-  - model: worlds/mm6/models/mm6_mer1_club.glb
+  - model: worlds/mm6/models/mm6_mer1_club_astra.glb
     node: Club
 - descriptor: Merchant B
   model: worlds/mm6/models/mm6_mer1.glb
@@ -4942,17 +4942,17 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.7251
-    run_stride_length: 2.0628
-    upper_body_root: Bip01 Spine1
+    stride_length: 1.35
+    run_stride_length: 1.65
+    upper_body_root: B_Spine1
     look:
-      nodes: [Bip01 Neck, Bip01 Head]
+      nodes: [B_Neck, B_Head]
       max_yaw_degrees: 25
       max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 0.321}
-      attack_ranged: {impact: 0.321}
-      cast: {impact: 0.321}
+      attack_melee: {impact: 0.567}
+      attack_ranged: {impact: 0.567}
+      cast: {impact: 0.567}
   clips:
     standing: Standing
     walking: Walk2
@@ -4964,7 +4964,7 @@ actors:
     fidget: Fidget
   skin: mer1_b
   attachments:
-  - model: worlds/mm6/models/mm6_mer1_club.glb
+  - model: worlds/mm6/models/mm6_mer1_club_astra.glb
     node: Club
 - descriptor: Merchant C
   model: worlds/mm6/models/mm6_mer1.glb
@@ -4974,17 +4974,17 @@ actors:
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.7251
-    run_stride_length: 2.0628
-    upper_body_root: Bip01 Spine1
+    stride_length: 1.35
+    run_stride_length: 1.65
+    upper_body_root: B_Spine1
     look:
-      nodes: [Bip01 Neck, Bip01 Head]
+      nodes: [B_Neck, B_Head]
       max_yaw_degrees: 25
       max_pitch_degrees: 12
     events:
-      attack_melee: {impact: 0.321}
-      attack_ranged: {impact: 0.321}
-      cast: {impact: 0.321}
+      attack_melee: {impact: 0.567}
+      attack_ranged: {impact: 0.567}
+      cast: {impact: 0.567}
   clips:
     standing: Standing
     walking: Walk2
@@ -4996,7 +4996,7 @@ actors:
     fidget: Fidget
   skin: mer1_c
   attachments:
-  - model: worlds/mm6/models/mm6_mer1_club.glb
+  - model: worlds/mm6/models/mm6_mer1_club_astra.glb
     node: Club
 # MM6 Genie: native 199 px stand x 0.8 / 2.208 m; shared palette ramps and floating vortex.
 - descriptor: BGenie A

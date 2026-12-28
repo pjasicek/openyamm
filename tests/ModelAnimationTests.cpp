@@ -66,7 +66,7 @@ TEST_CASE("ModelAnimation mm8 Ogre keeps club motion and recovery in the cooked 
     AssetFileSystem assets;
     REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1));
     const ModelLoadResult body = GltfModelLoader().load(assets, "worlds/mm8/models/mm8_m440.glb");
-    const ModelLoadResult club = GltfModelLoader().load(assets, "worlds/mm8/models/mm8_m440_club.glb");
+    const ModelLoadResult club = GltfModelLoader().load(assets, "worlds/mm8/models/mm8_m440_club_astra.glb");
     REQUIRE_MESSAGE(body, body.error);
     REQUIRE_MESSAGE(club, club.error);
     const ModelAsset &asset = *body.asset;
@@ -83,9 +83,9 @@ TEST_CASE("ModelAnimation mm8 Ogre keeps club motion and recovery in the cooked 
     REQUIRE(attack);
     REQUIRE(death);
     REQUIRE(dead);
-    // The fastest tier has 0.5 s left after the native one-second attack wind-up.
-    constexpr float Impact = 26.0f / 30.0f;
-    CHECK(asset.clips[*attack].durationSeconds - Impact == doctest::Approx(0.5f));
+    // The swing lands at the impact time of the actor rows and keeps its recovery after it.
+    constexpr float Impact = 0.955f;
+    CHECK(asset.clips[*attack].durationSeconds == doctest::Approx(1.6f));
     ModelInstanceSystem instances;
     const ModelInstanceHandle handle = instances.create(body.asset);
     REQUIRE(instances.sample(handle, *attack, 0, {}));

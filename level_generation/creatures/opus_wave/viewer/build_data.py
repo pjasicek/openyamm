@@ -57,9 +57,11 @@ def seconds(document):
 
 
 def triangles(document):
-    main = next(m for m in document['meshes'] if (m.get('extras') or {}).get('openyamm_lods'))
-    index = [document['meshes'].index(main)] + main['extras']['openyamm_lods']
-    return [sum(document['accessors'][p['indices']]['count'] // 3 for p in document['meshes'][i]['primitives']) for i in index]
+    count = lambda i: sum(document['accessors'][p['indices']]['count'] // 3 for p in document['meshes'][i]['primitives'])
+    main = next((i for i, m in enumerate(document['meshes']) if (m.get('extras') or {}).get('openyamm_lods')), None)
+    if main is None:  # a candidate before its far levels are built: near level only
+        return [max(map(count, range(len(document['meshes']))))]
+    return [count(i) for i in [main] + document['meshes'][main]['extras']['openyamm_lods']]
 
 
 def side(model, path, bindings, find):

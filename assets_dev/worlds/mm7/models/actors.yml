@@ -731,8 +731,8 @@ actors:
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.862}
-      attack_ranged: {impact: 0.862}
+      attack_melee: {impact: 0.600}
+      attack_ranged: {impact: 0.600}
   clips:
     standing: Standing
     walking: Walking
@@ -743,7 +743,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m430_dagger.glb
+  - model: worlds/mm7/models/mm7_m430_dagger_astra.glb
     node: Dagger
 
 # Wraith (422), palette 112 white robe
@@ -765,8 +765,8 @@ actors:
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.862}
-      attack_ranged: {impact: 0.862}
+      attack_melee: {impact: 0.600}
+      attack_ranged: {impact: 0.600}
   clips:
     standing: Standing
     walking: Walking
@@ -777,7 +777,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m430_dagger.glb
+  - model: worlds/mm7/models/mm7_m430_dagger_astra.glb
     node: Dagger
 
 # Barrow Wight (423), palette 113 red robe
@@ -799,8 +799,8 @@ actors:
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.862}
-      attack_ranged: {impact: 0.862}
+      attack_melee: {impact: 0.600}
+      attack_ranged: {impact: 0.600}
   clips:
     standing: Standing
     walking: Walking
@@ -811,7 +811,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m430_dagger.glb
+  - model: worlds/mm7/models/mm7_m430_dagger_astra.glb
     node: Dagger
 
 # MM7 Lich (m270, descriptors 289-291), Claude rig-first project level_generation/creatures/mm7_m270_claude: skull,
@@ -923,9 +923,7 @@ actors:
   - model: worlds/mm7/models/mm7_m270_staff.glb
     node: Staff
 
-# MM7 Ghoul (m470, descriptors 454-456), Claude rig-first project level_generation/creatures/mm7_m470_claude:
-# one-skin body with rigid curled claws, planted zombie lunge cut after the reach; tiers recolour only the hair.
-# Native stand 198 px x 1.0 = 198 units over the 1.730 m Standing pose (all tiers 1.0).
+# MM7 Ghoul, descriptors 454-456, mm7_m470_astra. Hair uses palettes 511, 517 and 525.
 # Ghast (454), palette 511 ash-blond hair
 - descriptor: Ghoul A
   model: worlds/mm7/models/mm7_m470.glb
@@ -935,18 +933,18 @@ actors:
   animation:
     cast: Attack
     run: Running
-    stride_length: 1.741
-    run_stride_length: 1.8
+    stride_length: 1.55
+    run_stride_length: 2.21
     sprint: Sprint
-    sprint_stride_length: 3.9194
+    sprint_stride_length: 3.919
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 45
-      max_pitch_degrees: 25
+      max_yaw_degrees: 35
+      max_pitch_degrees: 15
     events:
-      attack_melee: {impact: 0.954}
-      attack_ranged: {impact: 0.954}
+      attack_melee: {impact: 0.63333}
+      attack_ranged: {impact: 0.63333}
   clips:
     standing: Standing
     walking: Walking
@@ -966,18 +964,18 @@ actors:
   animation:
     cast: Attack
     run: Running
-    stride_length: 1.741
-    run_stride_length: 1.8
+    stride_length: 1.55
+    run_stride_length: 2.21
     sprint: Sprint
-    sprint_stride_length: 3.9194
+    sprint_stride_length: 3.919
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 45
-      max_pitch_degrees: 25
+      max_yaw_degrees: 35
+      max_pitch_degrees: 15
     events:
-      attack_melee: {impact: 0.954}
-      attack_ranged: {impact: 0.954}
+      attack_melee: {impact: 0.63333}
+      attack_ranged: {impact: 0.63333}
   clips:
     standing: Standing
     walking: Walking
@@ -997,18 +995,18 @@ actors:
   animation:
     cast: Attack
     run: Running
-    stride_length: 1.741
-    run_stride_length: 1.8
+    stride_length: 1.55
+    run_stride_length: 2.21
     sprint: Sprint
-    sprint_stride_length: 3.9194
+    sprint_stride_length: 3.919
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 45
-      max_pitch_degrees: 25
+      max_yaw_degrees: 35
+      max_pitch_degrees: 15
     events:
-      attack_melee: {impact: 0.954}
-      attack_ranged: {impact: 0.954}
+      attack_melee: {impact: 0.63333}
+      attack_ranged: {impact: 0.63333}
   clips:
     standing: Standing
     walking: Walking
@@ -8546,8 +8544,8 @@ actors:
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 1.182}
-      attack_ranged: {impact: 1.182}
+      attack_melee: {impact: 0.600}
+      attack_ranged: {impact: 0.600}
   clips:
     standing: Standing
     walking: Walk2
@@ -8558,7 +8556,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m438_forearm.glb
+  - model: worlds/mm7/models/mm7_m438_forearm_astra.glb
     node: Sword
 
 # 428 Walking Dead, palette 119 pale grey
@@ -8579,8 +8577,8 @@ actors:
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 1.182}
-      attack_ranged: {impact: 1.182}
+      attack_melee: {impact: 0.600}
+      attack_ranged: {impact: 0.600}
   clips:
     standing: Standing
     walking: Walk2
@@ -8591,7 +8589,7 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m438_forearm.glb
+  - model: worlds/mm7/models/mm7_m438_forearm_astra.glb
     node: Sword
 
 # 429 Zombie, palette 123 black
@@ -8612,8 +8610,8 @@ actors:
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 1.182}
-      attack_ranged: {impact: 1.182}
+      attack_melee: {impact: 0.600}
+      attack_ranged: {impact: 0.600}
   clips:
     standing: Standing
     walking: Walk2
@@ -8624,5 +8622,5 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m438_forearm.glb
+  - model: worlds/mm7/models/mm7_m438_forearm_astra.glb
     node: Sword

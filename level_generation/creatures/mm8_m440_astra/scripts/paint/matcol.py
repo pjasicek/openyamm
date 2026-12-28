@@ -1,0 +1,19 @@
+"""Paint, step 5: material of every texel from the id bake (guarded by what the part may hold), repaired normals, flat colours for the renders. -> work/t/<atlas>_{mat.npz,flat.png,nor.png}"""
+from base import *
+from PIL import Image
+from scipy import ndimage
+Image.MAX_IMAGE_PIXELS = None; m = load(); MATS = json.loads((WD / 'mats.json').read_text()); part = lab = m['part'].astype(str); fmat = m['mat'].astype(str); h = np.load(WD / 'high.npz')
+COL = {k: v for k, v in json.loads((P / 'work/colors.json').read_text()).items()}; COL.update(Cord='4a3224', Skin='8a5c40', Breeches='2a2521', Strap='2c332d', Mail='3a3c42', Fur='6e4c30', Hide='4c382c', Green='3f6a34', Leather='5a3826', Oak='4c3525', Iron='3c3d42', Steel='7c8186', Horn='c9b48c')
+GROUP = {'Spike': ('Iron', 'Steel', 'Leather'), 'Vest': ('Strap', 'Brass'), 'Helmet': ('Steel', 'Iron', 'Brass'), 'Crest': ('Iron', 'Brass'), 'Greave': ('Steel', 'Brass'), 'Cuff': ('Steel', 'Brass'), 'Skirt': ('Mail', 'Leather'), 'Breast': ('Skin', 'Breeches'), 'Belly': ('Skin', 'Breeches'), 'Back': ('Skin', 'Breeches'), 'Hips': ('Skin', 'Breeches'), 'Cross band': ('Iron', 'Brass'), 'Leg': ('Skin', 'Breeches'), 'Eye': ('White', 'Amber', 'Dark'), 'Club head': ('Oak', 'Iron', 'Steel'), 'Club handle': ('Oak', 'Iron', 'Steel'), 'Buckle': ('Steel', 'Iron')}
+for w, S in ATL.items():
+    R = raster(w); own = R['face'] >= 0; f = np.maximum(R['face'], 0); names = MATS; mat = np.where(own, np.array([names.index(x) for x in fmat])[f], -1); fam = np.array([p.split('.')[0] for p in part]); im = np.asarray(Image.open(WD / f'{w}_id.png').convert('L').resize((2 * N, 2 * N), Image.NEAREST), int)[1::2, 1::2]; b = np.round(im / 8).astype(int) - 1; ok = own & (np.abs(im - 8 * (b + 1)) <= 1) & (b >= 0) & (b < len(MATS)); b = np.clip(b, 0, len(MATS) - 1)
+    has = np.zeros((len(part), len(MATS)), bool)
+    for g, ms in GROUP.items(): has[np.ix_(fam == g, [MATS.index(x) for x in ms if x in MATS])] = True
+    ok &= has[f, b]; mat = np.where(ok, b, mat);
+    if w == 'Gear':                                        # helmet: the rim's upper edge comes from the detailed mesh by direction, not from what the bake missed (jagged triangles)
+        k = (h['g'].astype(str) == 'Helmet') & (h['m'].astype(str) == 'Iron'); c = h['v'][h['f'][k]].reshape(-1, 3); q = own & (fam[f] == 'Helmet') & (lab[f] == 'Helmet'); X = R['pos'][q]; o = (c.min(0) + c.max(0)) / 2; an = lambda p: np.degrees(np.arctan2(p[:, 1] - o[1], p[:, 0] - o[0])) % 360
+        e = np.array([np.percentile(c[np.abs((an(c) - g + 180) % 360 - 180) < 6][:, 2], 97) for g in range(0, 360, 5)]); e = ndimage.gaussian_filter1d(e, 1.5, mode='wrap'); z = np.interp(an(X), np.arange(0, 365, 5), np.r_[e, e[0]]); br = mat[q] == names.index('Brass'); mat[q] = np.where(br, mat[q], np.where(X[:, 2] < z, names.index('Iron'), names.index('Steel'))); print('helmet rim edge', e.min().round(3), e.max().round(3))
+    np.savez(WD / f'{w}_mat.npz', mat=mat.astype('i2'))
+    near = tuple(ndimage.distance_transform_edt(~own, return_distances=False, return_indices=True)); pal = np.array([[int(COL.get(x, '888888')[i:i + 2], 16) for i in (0, 2, 4)] for x in MATS], 'u1'); Image.fromarray(pal[mat[near]]).save(WD / f'{w}_flat.png')
+    a = np.asarray(Image.open(WD / f'{w}_normal.png').convert('RGB'), 'f4') / 127.5 - 1; n = np.linalg.norm(a, axis=2); bad = ndimage.binary_dilation((n < .6) | (a[..., 2] < .12), iterations=2); i = ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True); g = a[tuple(i)]; s = np.stack([ndimage.gaussian_filter(g[..., c], 4) for c in range(3)], -1); a[bad] = s[bad]; Image.fromarray(((unit(a) * .5 + .5) * 255 + .5).clip(0, 255).astype('u1')).save(WD / f'{w}_nor.png')
+    print(w, {MATS[k]: int((mat == k).sum()) for k in np.unique(mat[own])}, 'normals repaired %.3f' % bad.mean())
