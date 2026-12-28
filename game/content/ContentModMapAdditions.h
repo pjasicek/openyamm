@@ -70,6 +70,10 @@ struct ContentModMapAdditionSet;
 
 uint64_t contentMapRevision(const std::vector<ContentModManifest> &mods, const std::string &file);
 uint64_t contentMapPlacements(const std::vector<ContentModMapAdditionSet> &sets, uint32_t firstChest);
+// What the sets add to a map that its saved state is numbered by: everything but entrances, sounds and decorations
+// nobody uses, with its event, group and place among the added decorations. 0 when there is nothing of the kind, so
+// that a state saved with a mod that only adds an entrance fits the map without it (game/maps/ModSaveChange.h).
+uint64_t contentMapBindings(const std::vector<ContentModMapAdditionSet> &sets);
 
 struct ContentModMapAddition
 {
@@ -170,6 +174,9 @@ struct ContentModMapAdditionSet
     // Each addition's actors' monster ids, one per point of contentModAdditionPoints (an actor's one, a spawn's each,
     // a family's tier by contentModSpawnTier); empty for the others. Filled with monsterIds.
     std::vector<std::vector<int16_t>> actorMonsterIds;
+    // Whether an addition is a decoration the party uses (a barrel, a crystal, a camp fire): the map's state keeps what
+    // is left of it by its place among them.
+    std::vector<bool> numberedDecorations;
 };
 
 // The additions of an operations file, or nullopt with the reason (its line first).

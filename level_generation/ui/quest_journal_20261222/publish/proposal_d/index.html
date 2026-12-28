@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quest journal: the book with ledger and atlas</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-all" viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+  <symbol id="g-done" viewBox="0 0 24 24"><path d="M4 13 10 19 20 5" fill="none" stroke="currentColor" stroke-width="3.4"/></symbol>
+  <symbol id="g-closed" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="g-unknown" viewBox="0 0 24 24"><path d="M12 5 19 12 12 19 5 12Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="g-place" viewBox="0 0 24 24"><path d="M3 11 12 4 21 11M6 10V20H18V10M10 20V14H14V20" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="g-quill" viewBox="0 0 24 24"><path d="M4 21C6 13 11 5 21 3 20 11 14 16 7 16M4 21 13 10" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="g-lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 6 6" stroke="currentColor" stroke-width="2.4"/></symbol>
+</svg>
+<div class="stage" id="stage">
+  <section class="journal" aria-label="Journal, quests">
+    <div class="rail" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true"><i class="top"></i><i class="bottom"></i><i class="left"></i><i class="right"></i><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+    <!-- The quest page: 518 x 456 logical units at (34, 12). Inside it 1 CSS px is 1 logical unit. -->
+    <div class="page" id="page">
+      <div class="lands" id="lands" role="tablist" aria-label="Land"></div>
+      <div class="leaf left">
+        <div class="views" id="views" role="tablist" aria-label="Left page"></div>
+        <div class="search">
+          <svg><use href="#g-lens"/></svg>
+          <input id="q" type="text" autocomplete="off" spellcheck="false" aria-label="Search the quests">
+          <button id="clear" type="button" aria-label="Clear the search" hidden><svg><use href="#g-closed"/></svg></button>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Show"></div>
+        <div class="scroll" id="list" tabindex="0" aria-label="Quests"></div>
+        <div class="bar" id="listbar"><i></i></div>
+        <div class="folio" id="folio"></div>
+      </div>
+      <div class="spine" aria-hidden="true"><i></i></div>
+      <div class="leaf right">
+        <div class="scroll entry" id="entry" aria-live="polite"></div>
+        <div class="bar" id="entrybar"><i></i></div>
+        <button class="ribbon" id="ribbon" type="button" hidden><i></i></button>
+      </div>
+      <div class="foldout" id="foldout" hidden></div>
+    </div>
+
+    <nav class="mainnav" aria-label="Journal view">
+      <button class="ob" type="button"><img src="../shared/art/journal-map.png" alt=""><span>Map</span></button>
+      <button class="ob" type="button" aria-pressed="true"><img src="../shared/art/journal-quests.png" alt=""><span>Quests</span></button>
+      <button class="ob" type="button"><img src="../shared/art/journal-story.png" alt=""><span>Story</span></button>
+      <button class="ob" type="button"><img src="../shared/art/journal-notes.png" alt=""><span>Notes</span></button>
+    </nav>
+    <button class="ob close" type="button"><span>Close</span></button>
+  </section>
+</div>
+<script src="../shared/data/quests.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

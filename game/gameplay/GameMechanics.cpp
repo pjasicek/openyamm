@@ -90,11 +90,6 @@ bool monsterHourOfPowerBoostsDamageResistance(CombatDamageType damageType)
     }
 }
 
-bool canTrainToNextLevel(const Character &character, const ExperienceRules &experienceRules)
-{
-    return static_cast<uint64_t>(character.experience) >= experienceRules.experienceForNextLevel(character.level);
-}
-
 std::string experienceInspectSubject(const Character &character)
 {
     return character.name.empty() ? Engine::tr("This character") : character.displayName();
@@ -2709,7 +2704,7 @@ CharacterSheetSummary GameMechanics::buildCharacterSheetSummary(
     summary.armorClass = makeSheetValue(std::max(0, armorBase), armorActual);
 
     // Like the attributes, the level counts the items in its base ("of Power") and shows what a well or a potion adds.
-    // Experience enough for more levels is not a bonus: canTrainToNextLevel tells it (GH-109).
+    // Experience enough for more levels is not a bonus: trainableLevels tells it (GH-109).
     summary.level = makeSheetValue(
         static_cast<int>(levelWithModifier(character.level, character.equippedLevelBonus)),
         static_cast<int>(levelWithModifier(character.level, character.levelModifier + character.equippedLevelBonus)));
@@ -2820,7 +2815,8 @@ CharacterSheetSummary GameMechanics::buildCharacterSheetSummary(
     }
 
     summary.experienceText = std::to_string(character.experience);
-    summary.canTrainToNextLevel = canTrainToNextLevel(character, experienceRules);
+    summary.trainableLevels = maximumTrainableLevelFromExperience(character, experienceRules) - character.level;
+    summary.canTrainToNextLevel = summary.trainableLevels > 0;
     summary.conditionText = resolveConditionText(character);
     summary.quickSpellText = character.quickSpellName.empty() ? Engine::tr("None")
                                                               : Engine::localize(character.quickSpellName, "spell");

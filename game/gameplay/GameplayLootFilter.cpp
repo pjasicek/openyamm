@@ -41,7 +41,7 @@ FilteredLoot filterDroppedLoot(
     const bool modFilter = generated && pParty && !pParty->modLootFilter.rules.empty()
         && (!pFilter || (pFilter->preset == RulesetLootFilterPreset::Off && !pFilter->goldKinds))
         && definition.value > 0 && definition.rarity == ItemRarity::Common && definition.setId.empty()
-        && definition.effectProfile.empty() && !definition.hasContentFlag("QuestItem") && item.artifactId == 0;
+        && definition.effectProfile.empty() && !ItemRules::sparedByLootFilter(definition) && item.artifactId == 0;
     std::optional<LootFilterFacts> facts;
     if (pFilter)
     {

@@ -1162,10 +1162,11 @@ std::vector<ScriptedEventTimerDefinition> scriptedEventTimerDefinitionsFromProgr
                 return;
             }
 
-            definitions.insert(
-                definitions.end(),
-                program->timerTriggers().begin(),
-                program->timerTriggers().end());
+            for (ScriptedEventTimerDefinition definition : program->timerTriggers())
+            {
+                definition.owner = program->eventOwner(definition.sourceEventId);
+                definitions.push_back(std::move(definition));
+            }
         };
 
     appendDefinitions(localProgram);

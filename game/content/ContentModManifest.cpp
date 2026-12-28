@@ -237,6 +237,13 @@ const ContentModIdRange *ContentModManifest::findIdRange(const std::string &doma
     return range != idRanges.end() ? &*range : nullptr;
 }
 
+std::optional<uint32_t> ContentModManifest::renumberedId(const std::string &domain, uint32_t id) const
+{
+    const auto block = std::ranges::find_if(renumbered, [&domain, id](const ContentModRenumbering &entry)
+        { return entry.domain == domain && entry.begin <= id && id <= entry.end; });
+    return block != renumbered.end() ? std::optional<uint32_t>(block->to + (id - block->begin)) : std::nullopt;
+}
+
 const ContentModBinding *ContentModManifest::findBinding(const std::string &kind) const
 {
     const auto binding = std::find_if(bindings.begin(), bindings.end(),
@@ -357,6 +364,84 @@ std::optional<std::string> canonicalContentIdDomain(const std::string &domain)
     return std::nullopt;
 }
 
+namespace
+{
+// `renumbered`, once the api, compatible_from and the id ranges are read.
+bool parseContentModRenumbering(const YAML::Node &node, ContentModManifest &manifest, std::string &errorMessage)
+{
+    const std::string domain = ContentModRenumberedDomain;
+    const std::string where = "renumbered." + domain;
+
+    if (manifest.apiMajor != 1 || manifest.apiMinor < 3)
+    {
+        errorMessage = "renumbered requires api 1.3";
+        return false;
+    }
+
+    if (!manifest.compatibleFrom)
+    {
+        errorMessage = "renumbered needs compatible_from: only saves of the releases it covers are renumbered";
+        return false;
+    }
+
+    if (!node.IsMap() || node.size() != 1 || !node[domain] || !node[domain].IsSequence() || node[domain].size() == 0
+        || node[domain].size() > 32)
+    {
+        errorMessage = "renumbered needs {" + domain + ": [{begin, end, to}]}: only NPC topics can be renumbered";
+        return false;
+    }
+
+    const ContentModIdRange *pRange = manifest.findIdRange(domain);
+
+    for (const YAML::Node &entry : node[domain])
+    {
+        ContentModRenumbering block;
+        block.domain = domain;
+
+        if (!entry.IsMap() || !checkKeys(entry, {"begin", "end", "to"}, "each of '" + where + "'", errorMessage)
+            || !entry["begin"] || !entry["end"] || !entry["to"] || !entry["begin"].IsScalar()
+            || !entry["end"].IsScalar() || !entry["to"].IsScalar()
+            || !parseWholeNumber(entry["begin"].Scalar(), block.begin)
+            || !parseWholeNumber(entry["end"].Scalar(), block.end)
+            || !parseWholeNumber(entry["to"].Scalar(), block.to) || block.begin == 0 || block.begin > block.end)
+        {
+            errorMessage = !errorMessage.empty() ? errorMessage
+                : where + " needs {begin, end, to}: the old block and what its first number is now, whole numbers "
+                    "from 1, begin not above end";
+            return false;
+        }
+
+        const std::string name = where + " " + std::to_string(block.begin) + "-" + std::to_string(block.end);
+
+        if (pRange == nullptr || block.to < pRange->begin || block.to > pRange->end
+            || block.end - block.begin > pRange->end - block.to)
+        {
+            errorMessage = name + " must end up inside the mod's own idRanges." + domain;
+            return false;
+        }
+
+        // A number that is both old and new could not be told apart in a save.
+        if (block.begin <= pRange->end && pRange->begin <= block.end)
+        {
+            errorMessage = name + " overlaps the mod's idRanges." + domain + ": move the whole block clear of the old "
+                "numbers";
+            return false;
+        }
+
+        if (std::ranges::any_of(manifest.renumbered, [&block](const ContentModRenumbering &other)
+                { return other.begin <= block.end && block.begin <= other.end; }))
+        {
+            errorMessage = name + " overlaps another block of 'renumbered'";
+            return false;
+        }
+
+        manifest.renumbered.push_back(std::move(block));
+    }
+
+    return true;
+}
+}
+
 std::optional<ContentModManifest> parseContentModManifest(
     const std::string &yamlText,
     const std::string &folderName,
@@ -378,7 +463,8 @@ std::optional<ContentModManifest> parseContentModManifest(
         static const std::set<std::string> KnownKeys = {"format", "id", "name", "version", "api", "save_schema",
             "author", "description", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",
             "translation_for", "writes_qbits", "aliases", "lua_api", "compatible_from", "map_state_revisions",
-            "settings", "endings", "replaces_events"};
+            "settings", "endings", "replaces_events", "defeats", "allow_add_to_save", "allow_remove_from_save",
+            "renumbered"};
 
         if (!checkKeys(root, KnownKeys, "mod.yml", errorMessage))
         {
@@ -461,7 +547,8 @@ std::optional<ContentModManifest> parseContentModManifest(
             for (const char *pKey :
                 {"save_schema", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",
                     "writes_qbits", "aliases", "lua_api", "compatible_from", "map_state_revisions",
-                    "settings", "endings", "replaces_events"})
+                    "settings", "endings", "replaces_events", "defeats", "allow_add_to_save",
+                    "allow_remove_from_save", "renumbered"})
             {
                 if (root[pKey])
                 {
@@ -493,6 +580,37 @@ std::optional<ContentModManifest> parseContentModManifest(
         {
             errorMessage = "settings and endings require api 1.1";
             return std::nullopt;
+        }
+
+        if (root["defeats"] && (manifest.apiMajor != 1 || manifest.apiMinor < 3))
+        {
+            errorMessage = "defeats requires api 1.3";
+            return std::nullopt;
+        }
+
+        for (const auto &[pKey, pAllowed] : {std::pair("allow_add_to_save", &manifest.allowAddToSave),
+                 std::pair("allow_remove_from_save", &manifest.allowRemoveFromSave)})
+        {
+            const YAML::Node allowed = root[pKey];
+
+            if (!allowed)
+            {
+                continue;
+            }
+
+            if (manifest.apiMajor != 1 || manifest.apiMinor < 3)
+            {
+                errorMessage = std::string(pKey) + " requires api 1.3";
+                return std::nullopt;
+            }
+
+            if (!allowed.IsScalar() || (allowed.Scalar() != "true" && allowed.Scalar() != "false"))
+            {
+                errorMessage = std::string(pKey) + " must be true or false";
+                return std::nullopt;
+            }
+
+            *pAllowed = allowed.Scalar() == "true";
         }
 
         if (const YAML::Node floor = root["compatible_from"])
@@ -875,6 +993,12 @@ std::optional<ContentModManifest> parseContentModManifest(
             }
         }
 
+        if (const YAML::Node renumbered = root["renumbered"];
+            renumbered && !parseContentModRenumbering(renumbered, manifest, errorMessage))
+        {
+            return std::nullopt;
+        }
+
         if (const YAML::Node bindings = root["bindings"])
         {
             if (!bindings.IsSequence())
@@ -1153,6 +1277,12 @@ std::optional<ContentModManifest> parseContentModManifest(
             }
         }
 
+        if (const YAML::Node defeats = root["defeats"];
+            defeats && !parseContentModDefeats(defeats, manifest, errorMessage))
+        {
+            return std::nullopt;
+        }
+
         if (const YAML::Node aliases = root["aliases"])
         {
             if (!aliases.IsMap())
@@ -1291,6 +1421,14 @@ std::vector<std::string> declaredContentModFiles(const ContentModManifest &manif
         if (ending.video)
         {
             files.push_back("assets/videos/" + ending.id + ".ogv");
+        }
+    }
+
+    for (const ContentModDefeat &defeat : manifest.defeats)
+    {
+        if (defeat.hasOwnVideo())
+        {
+            files.push_back(*defeat.video);
         }
     }
 

@@ -594,9 +594,9 @@ elements:
       notes: Approved section geometry; retain dynamic original content/formatting and semantic colour runs.
     - id: CharacterStatConditionValue
       anchor: top_left
-      offset_x: 155.208333
+      offset_x: 139.208333
       offset_y: 247.733334
-      width: 85
+      width: 101
       height: 18
       text:
         value: '{condition_value}'
@@ -622,9 +622,9 @@ elements:
       notes: Approved section geometry; retain dynamic original content/formatting and semantic colour runs.
     - id: CharacterStatQuickSpellValue
       anchor: top_left
-      offset_x: 155.208333
+      offset_x: 139.208333
       offset_y: 265.733334
-      width: 85
+      width: 101
       height: 18
       text:
         value: '{quick_spell_value}'

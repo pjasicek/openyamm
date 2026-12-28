@@ -126,13 +126,13 @@ steps:
   - assert:
       inventory_any_member: [{item_id: 14101, count: 1}]
 
-  # A save made without fc_trader (only the first mod in its record) is refused while fc_trader is on; the game in
-  # progress stays (P: greyed in the load list).
+  # A save whose record names only the first mod, though the party has fc_trader's quest bit: fc_trader cannot join it,
+  # and the game in progress stays (mod_set_change.py plays the loads that go on with other mods).
   - save_game: {name: first_mod_only, content_mods: [bloodmoon_isle]}
   - load_game:
       name: first_mod_only
       expect_failure: true
-      expect_status: "This save was made without the mod The moonstone trader"
+      expect_status: "The moonstone trader uses quest numbers this save uses already"
   - advance_runtime: {seconds: 0.5}
   - assert: {map: bloodmoonisle.odm, gold: 5000}
   - assert:

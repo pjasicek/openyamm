@@ -555,13 +555,35 @@ bool collectPrivateModFiles(
 
             std::error_code sizeError;
             const uintmax_t fileSize = std::filesystem::file_size(root / relativePath, sizeError);
-            modByteCount += sizeError ? 0 : fileSize;
 
-            if (sizeError || fileSize > modFileSizeLimit(relativePath) || modByteCount > ModTotalSizeLimit
-                || ++modFileCount > ModFileCountLimit)
+            if (sizeError)
             {
-                errorMessage = "content mod " + mod.id + ": " + relativePath + " cannot be read, or the mod is past "
-                    "its file count or size limits";
+                errorMessage = "content mod " + mod.id + ": " + relativePath + " cannot be read: "
+                    + sizeError.message();
+                return false;
+            }
+
+            if (const uintmax_t limit = modFileSizeLimit(relativePath); fileSize > limit)
+            {
+                errorMessage = "content mod " + mod.id + ": " + relativePath + " is larger than "
+                    + std::to_string(limit / (1024 * 1024)) + " MiB";
+                return false;
+            }
+
+            modByteCount += fileSize;
+
+            if (modByteCount > ModTotalSizeLimit)
+            {
+                errorMessage = "content mod " + mod.id + ": its files are larger than "
+                    + std::to_string(ModTotalSizeLimit / (1024 * 1024)) + " MiB together";
+                return false;
+            }
+
+            // The folder's cap: what ships is counted where the mod is read (contentModFolderFileProblem).
+            if (++modFileCount > ModFolderFileCountLimit)
+            {
+                errorMessage = "content mod " + mod.id + ": it holds more than "
+                    + std::to_string(ModFolderFileCountLimit) + " files";
                 return false;
             }
 

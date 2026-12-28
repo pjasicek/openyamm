@@ -4635,6 +4635,61 @@ bool appendContentModAdditions(
         sceneData.initialState.actors, sceneData.itemSources, sceneData.ambientSounds, error);
 }
 
+// Fills MapAssetInfo::contentModBaseIdentity: the map's entities from `firstEntity` on are the additions', in their
+// order.
+template<typename Map, typename Identity>
+void computeContentModBaseIdentity(
+    MapAssetInfo &assetInfo,
+    const Map &map,
+    const std::vector<ContentModMapAdditionSet> &sets,
+    const Identity &identity)
+{
+    std::vector<bool> simple;
+
+    for (const ContentModMapAdditionSet &set : sets)
+    {
+        for (const ContentModMapAddition &addition : set.additions)
+        {
+            const bool entrance =
+                addition.kind == ContentModMapAdditionDecoration || addition.kind == ContentModMapAdditionEntrance;
+
+            if (entrance || addition.kind == ContentModMapAdditionChest)
+            {
+                simple.push_back(entrance);
+            }
+        }
+    }
+
+    const bool any = std::ranges::any_of(sets,
+        [](const ContentModMapAdditionSet &set) { return !set.additions.empty(); });
+
+    if (!any || simple.size() > map.entities.size())
+    {
+        return;
+    }
+
+    if (std::ranges::find(simple, true) == simple.end())
+    {
+        assetInfo.contentModBaseIdentity = assetInfo.layoutIdentity;
+        assetInfo.contentModBaseEntities = uint32_t(map.entities.size());
+        return;
+    }
+
+    Map base = map;
+    const size_t firstEntity = map.entities.size() - simple.size();
+
+    for (size_t index = simple.size(); index-- > 0;)
+    {
+        if (simple[index])
+        {
+            base.entities.erase(base.entities.begin() + ptrdiff_t(firstEntity + index));
+        }
+    }
+
+    assetInfo.contentModBaseIdentity = identity(base);
+    assetInfo.contentModBaseEntities = uint32_t(base.entities.size());
+}
+
 size_t texturePixelBytes(const std::vector<OutdoorBitmapTexture> &textures)
 {
     size_t byteCount = 0;
@@ -5891,6 +5946,22 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
             {
                 assetInfo.outdoorLayoutFaceAttributes.push_back(face.attributes);
             }
+        }
+    }
+
+    if (companionLoadOptions.pContentAdditions != nullptr)
+    {
+        if (assetInfo.indoorMapData)
+        {
+            computeContentModBaseIdentity(assetInfo, *assetInfo.indoorMapData, *companionLoadOptions.pContentAdditions,
+                [&assetInfo](const IndoorMapData &map)
+                { return computeIndoorMapLayoutIdentity(map, assetInfo.indoorMapDeltaData); });
+        }
+        else if (assetInfo.outdoorMapData)
+        {
+            computeContentModBaseIdentity(assetInfo, *assetInfo.outdoorMapData,
+                *companionLoadOptions.pContentAdditions, [&assetInfo](const OutdoorMapData &map)
+                { return computeOutdoorMapLayoutIdentity(map, assetInfo.outdoorMapDeltaData); });
         }
     }
 

@@ -236,6 +236,45 @@ TEST_CASE("content mod cook: the rules allow cooked textures under cooked/androi
     std::filesystem::remove_all(root);
 }
 
+TEST_CASE("content mod files: the count limit is on what ships, not on the sources in the author's folder")
+{
+    const std::filesystem::path root = makeCookRoot();
+    const std::filesystem::path source = root / "lantern";
+    writeContentModTestFile(source / "mod.yml", cookedManifest("lantern"));
+    writeContentModTestFile(source / "tables" / "quests.yml", "- number: 150001\n  text: \"A quest\"\n");
+    std::string frames = "schema_version: 1\nframe_width: 118\nframe_height: 158\ncolumns: 8\nframes: [";
+
+    for (int index = 0; index < 100; ++index)
+    {
+        const std::string frame = "lantern_face" + std::to_string(100 + index);
+        frames += (index == 0 ? "" : ", ") + frame;
+        writeContentModTestFile(source / "assets" / "icons_x2" / (frame + ".png"), "frame");
+    }
+
+    // The manifest, the table, the atlas's list and frame 01 ship: four files, and as many others as the limit leaves.
+    writeContentModTestFile(source / "assets" / "icons_x2" / "faces_lantern_face.yml", frames + "]\n");
+
+    for (size_t index = 4; index < Engine::ModFileCountLimit; ++index)
+    {
+        writeContentModTestFile(source / "assets" / "fill" / (std::to_string(index) + ".txt"), "");
+    }
+
+    const std::string atLimit = Game::contentModFolderFileProblem(source);
+    CHECK_MESSAGE(atLimit.empty(), atLimit);
+    writeContentModTestFile(source / "assets" / "fill" / "more.txt", "");
+    const std::string over = Game::contentModFolderFileProblem(source);
+    CHECK_MESSAGE(over == "it ships 16385 files; a mod ships at most 16384", over);
+
+    // The game serves the folder with its sources.
+    std::filesystem::remove(source / "assets" / "fill" / "more.txt");
+    Engine::InstalledContentOptions options;
+    options.modsRoot = root;
+    Engine::AssetFileSystem fs;
+    REQUIRE(fs.initialize(root, root / "assets_dev", Engine::AssetScaleTier::X1, {}, "mm6", options));
+    CHECK(fs.setPrivateMods({{"lantern", {"tables/quests.yml"}, {"assets"}}}));
+    std::filesystem::remove_all(root);
+}
+
 TEST_CASE("content mod cook: a face atlas stands for the portrait frames it lists, and a release leaves them out")
 {
     using namespace OpenYAMM::Game;

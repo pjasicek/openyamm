@@ -31,9 +31,11 @@ add_executable(openyamm_unit_tests
     ContentModSelectionTests.cpp
     ContentModFormatTests.cpp
     ContentModLoaderTests.cpp
+    ContentModDefeatTests.cpp
     ContentModHandInTests.cpp
     ContentModMonsterTests.cpp
     ContentModMawTests.cpp
+    ContentModSetChangeTests.cpp
     ModsPageTests.cpp
     ModRegistryTests.cpp
     ContentModSoundTests.cpp
@@ -47,6 +49,7 @@ add_executable(openyamm_unit_tests
     ContentModArchiveTests.cpp
     ContentModLifecycleReviewTests.cpp
     FileReaderHardeningTests.cpp
+    SaveCharacterResistanceTests.cpp
     SaveReaderHardeningTests.cpp
     AssetReaderHardeningTests.cpp
     MapLayoutIdentityTests.cpp
@@ -334,6 +337,7 @@ add_executable(openyamm_unit_tests
     ../game/content/CompletionCertificates.cpp
     ../game/content/ContentManifest.cpp
     ../game/content/ContentModArchive.cpp
+    ../game/content/ContentModSetChange.cpp
     ../game/content/ModsFolderState.cpp
     ../game/content/NamedMods.cpp
     ../game/ui/ModsPageText.cpp
@@ -435,6 +439,7 @@ add_executable(openyamm_unit_tests
     ../game/maps/MapDecorationTextures.cpp
     ../game/maps/MapLayoutIdentity.cpp
     ../game/maps/MapStateCarryOver.cpp
+    ../game/maps/ModSaveChange.cpp
     ../game/maps/SaveGame.cpp
     ../game/indoor/IndoorTerrainSurface.cpp
     ../game/render/TerrainMaterialConfig.cpp

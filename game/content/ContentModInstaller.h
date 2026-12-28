@@ -39,7 +39,8 @@ inline constexpr uintmax_t ContentModTextFileLimit = 8u * 1024u * 1024u;
 
 // Why the files of a mod folder (`modRoot` holds its mod.yml) would not install as they are, or empty: the
 // installer's checks of every file (a link, a path or type it refuses, two names that differ only in case, a count
-// or size over its limit), for `oymap mod check` and the registry's CI.
+// or size over its limit; sources that `oymap mod zip` leaves out do not count), for `oymap mod check` and the
+// registry's CI.
 std::string contentModFolderFileProblem(const std::filesystem::path &modRoot);
 
 // Lower case letters, digits and underscores, and not a name the mods folder uses itself (engine, worlds).

@@ -44,7 +44,8 @@ VERSION_PATTERN = re.compile(r"^[0-9]+(\.[0-9]+){0,2}$")
 LANGUAGE_CATALOGUE = re.compile(r"^languages/[A-Za-z][A-Za-z0-9_-]{0,15}/text/mod\.po$")
 ADDON_LISTING_PICTURE = re.compile(r"^listing/[a-z0-9][a-z0-9_-]{0,63}\.png$")
 ADDON_FORBIDDEN_KEYS = ("compatible_from", "map_state_revisions", "save_schema", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",
-                        "writes_qbits", "aliases", "lua_api", "settings", "endings", "replaces_events")
+                        "writes_qbits", "aliases", "lua_api", "settings", "endings", "replaces_events", "defeats",
+                        "allow_add_to_save", "allow_remove_from_save", "renumbered")
 ADDON_FILE_LIMIT = 512
 
 

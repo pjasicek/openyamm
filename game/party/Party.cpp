@@ -801,16 +801,6 @@ std::string portraitTextureNameFromPictureId(uint32_t pictureId)
     return buffer;
 }
 
-std::string portraitTextureNameFromCharacterDollEntry(const CharacterDollEntry &entry)
-{
-    if (!entry.facePicturesPrefix.empty())
-    {
-        return entry.facePicturesPrefix + "01";
-    }
-
-    return entry.id > 0 ? portraitTextureNameFromPictureId(entry.id - 1) : std::string();
-}
-
 std::optional<uint32_t> tryParsePictureIdFromPortraitTextureName(const std::string &portraitTextureName)
 {
     if (portraitTextureName.size() < 6)
@@ -1167,7 +1157,7 @@ void applyCharacterIdentityFromDollTable(Character &member, const CharacterDollT
     if (!pEntry->facePicturesPrefix.empty()
         && toLowerCopy(member.portraitTextureName) == toLowerCopy(derivedTextureName))
     {
-        member.portraitTextureName = portraitTextureNameFromCharacterDollEntry(*pEntry);
+        member.portraitTextureName = characterPortraitTextureName(*pEntry);
     }
 }
 
@@ -1231,7 +1221,7 @@ void applyLichIdentity(Character &member, const CharacterDollTable *pCharacterDo
         : nullptr;
     member.portraitPictureId = member.characterDataId - 1;
     member.portraitTextureName = pLichEntry != nullptr
-        ? portraitTextureNameFromCharacterDollEntry(*pLichEntry)
+        ? characterPortraitTextureName(*pLichEntry)
         : portraitTextureNameFromPictureId(member.portraitPictureId);
     member.portraitState = PortraitId::Normal;
     member.portraitElapsedTicks = 0;
@@ -3257,6 +3247,16 @@ void Party::refreshIncapacitatedConditions()
         const bool preservationActive = hasCharacterBuff(memberIndex, CharacterBuffId::Preservation);
         updateMemberIncapacitatedCondition(m_members[memberIndex], preservationActive, m_gameMinutes);
     }
+}
+
+std::string characterPortraitTextureName(const CharacterDollEntry &entry)
+{
+    if (!entry.facePicturesPrefix.empty())
+    {
+        return entry.facePicturesPrefix + "01";
+    }
+
+    return entry.id > 0 ? portraitTextureNameFromPictureId(entry.id - 1) : std::string();
 }
 
 namespace
@@ -6141,6 +6141,37 @@ bool Party::hasRosterMember(uint32_t rosterId) const
     }
 
     return false;
+}
+
+const Character *Party::travellingRosterMember(uint32_t rosterId) const
+{
+    if (rosterId == 0)
+    {
+        return nullptr;
+    }
+
+    for (const Character &member : m_members)
+    {
+        if (member.rosterId == rosterId)
+        {
+            return &member;
+        }
+    }
+
+    if (!recruitmentLocked())
+    {
+        return nullptr;
+    }
+
+    for (const AdventurersInnMember &member : m_adventurersInnMembers)
+    {
+        if (member.character.rosterId == rosterId)
+        {
+            return &member.character;
+        }
+    }
+
+    return nullptr;
 }
 
 CampaignState &Party::campaign()

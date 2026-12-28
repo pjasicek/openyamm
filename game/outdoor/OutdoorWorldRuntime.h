@@ -705,6 +705,17 @@ public:
         uint64_t mapLayoutIdentity = 0;
         uint64_t modRevision = 0;
         uint64_t modPlacements = 0;
+        // For a save that goes on with other mods (game/maps/ModSaveChange.h). The identity and the number of
+        // decorations the map has without the entrances and decorations mods added (0: they added nothing, and
+        // mapLayoutIdentity is that identity), and what else they added (contentMapBindings, 0: nothing).
+        uint64_t modBaseIdentity = 0;
+        uint32_t modBaseEntities = 0;
+        uint64_t modBindings = 0;
+        // The number of the first chest mods added (MapAssetInfo::contentModFirstChest).
+        uint32_t modFirstChest = 0;
+        // The mods changed since the state was saved: mapLayoutIdentity is the map's without their entrances and
+        // decorations, and is compared with that when the map is entered. Never set in ordinary play.
+        bool modSetChanged = false;
         DoomfallOptions doomfall;
         // The number of players the monsters are sized for (MonsterRules::playerHealthFactor).
         uint8_t monsterHealthPlayerCount = 1;

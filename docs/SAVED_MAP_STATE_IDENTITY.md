@@ -135,6 +135,14 @@ A map may have a second state beside its own: an instance (`GameSession::mapInst
 `#` and the instance id, carries the same layout identity as the map and is judged and reset by the same rule, on its
 own: resetting the instance's state leaves the map's, and the other way round.
 
+## Mods added or removed
+
+Entrances and decorations a content mod adds count in the identity. A state saved with mods therefore also holds the
+identity without them (`modBaseIdentity`) and a hash of what else they added (`modBindings`). When a save goes on with
+other mods (`game/maps/ModSaveChange`), a state whose other additions are the same is marked `modSetChanged` and compared
+by the identity without entrances and decorations at its next entry; any other is reset as above. Entering the map
+clears the mark. See [the design](plans/MOD_ADD_REMOVE_SAVES.md).
+
 ## Saves without identities
 
 States in saves before version 160 read identity 0, unknown. They are kept for the MM6, MM7 and MM8 worlds, whose

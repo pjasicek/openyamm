@@ -36,10 +36,10 @@ steps:
         local lines = status()
         assert(string.find(lines, "Loaded with changed files of the mod The guide", 1, true), lines)
 
-  # Other differences still refuse: a save made without the mod.
+  # Other differences are not waved through: a save made without the mod asks first.
   - save_game: {name: without, content_mods: []}
   - load_game:
       name: without
       expect_failure: true
-      expect_status: "This save was made without the mod The guide; turn it off to load the save."
+      expect_status: "Confirm the change of mods in Load Adventure first"
   - console: {line: config set allow_changed_mods false}

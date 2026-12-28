@@ -1146,13 +1146,20 @@ def build_template():
     extract_layouts(template)
     extract_settings(template)
     extract_yaml(template)
-    # Only a context-free engine entry can replace a world's plain text (e.g. Maul the weapon vs. the name).
+    # Only a context-free engine entry can replace a world's plain text (e.g. Maul the weapon vs. the name), and an
+    # item's name only an engine text that names an item too (Whisper the sword vs. the NPC, issue #234).
     shared = template.domains["engine"]
     for domain, entries in template.domains.items():
         if domain != "engine":
             for key in [key for key, entry in entries.items() if key in shared and not entry.context]:
-                del entries[key]
+                if not names_item(entries[key]) or names_item(shared[key]):
+                    del entries[key]
     return template
+
+
+def names_item(entry):
+    """Whether one of the text's sources is an item table (items.txt, rnditems.txt, ...)."""
+    return any(re.search(r"data_tables/[^:]*items\.txt", str(reference)) for reference in entry.references)
 
 
 def cmd_extract(arguments):

@@ -676,19 +676,19 @@ std::string infusionElementName(CombatDamageType type)
     switch (type)
     {
         case CombatDamageType::Fire:
-            return Engine::tr("fire");
+            return Engine::trc("damage type", "fire");
         case CombatDamageType::Air:
-            return Engine::tr("air");
+            return Engine::trc("damage type", "air");
         case CombatDamageType::Water:
-            return Engine::tr("water");
+            return Engine::trc("damage type", "water");
         case CombatDamageType::Earth:
-            return Engine::tr("earth");
+            return Engine::trc("damage type", "earth");
         case CombatDamageType::Body:
-            return Engine::tr("body");
+            return Engine::trc("damage type", "body");
         case CombatDamageType::Light:
-            return Engine::tr("light");
+            return Engine::trc("damage type", "light");
         case CombatDamageType::Dark:
-            return Engine::tr("dark");
+            return Engine::trc("damage type", "dark");
         default:
             return {};
     }

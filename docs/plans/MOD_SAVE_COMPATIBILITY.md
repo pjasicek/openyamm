@@ -72,6 +72,9 @@ compatible_from: "0.2.2"
 If 0.2.4 shipped broken state, set the floor to 0.2.5 only if all saves from there are safe, including saves
 continued from 0.2.4. Otherwise withdraw the promise until repaired. Give independent forks distinct IDs.
 
+**Numbers that must move.** A newer release may give its NPC topics other numbers and name the old block in
+`renumbered` (content API 1.3, 2026-12-28): [when numbers clash](../modding/README.md#when-numbers-clash-or-a-block-is-full).
+
 **Two mods must work together.** Suppose Bridge requires The Exiles below 0.2.6. Installing The Exiles 0.2.7
 alone cannot upgrade that campaign. Explain the dependency and offer the original set. A compatible Bridge
 update can solve both in one step. Never silently omit a refused mod.

@@ -629,13 +629,14 @@ wells and cauldrons by `evt.ShareGift`). Open: promotions, food, the arena, Hesp
   (`Global_mm6_mmmerge.lua:316-320`), as does `MM7.CompletePromotion` (`promotedRewards`). One such event was found
   in MM6 and one in Xeen; the promotions add one grant per extra player of the class.
 
-### H12. Roster gates (inherited from the solo run)
+### H12. Roster gates (closed 2026-12-26)
 
-- **Read:** `HasPlayer` and `evt._IsNpcInParty` test the event's party's roster members (`EventRuntime.cpp:2382`,
-  `1666`), and a solo run takes nobody in (`GameplayDialogController.cpp:3950`).
-- **Examples:** Dyson Leyland, `mm8/events/maps/d19.lua:215-223`, `d22.lua:125-170`; Overdune Snapfinger,
-  `Global.lua:473`, `out03.lua:576`. MAW replaces these gates (`rulesets/maw/events/maps/d19_maw.lua`). Under
-  Standard co-op (CO-48) nobody can pass them. Not a co-op fault; listed so that a Standard play-test expects it.
+- **Read:** `HasPlayer` and `evt.CanPlayerAct` test the event's party's roster members
+  (`Party::travellingRosterMember`). A solo run takes nobody in, so there a companion waiting at the Adventurer's Inn
+  counts.
+- **Examples:** Dyson Leyland, `mm8/events/maps/d19.lua`, `d22.lua`; Overdune Snapfinger, `Global.lua` 42,
+  `out03.lua` 197. MAW replaces these gates (`rulesets/maw/events/maps/d19_maw.lua`). Under Standard co-op (CO-48)
+  nobody could pass them before.
 
 ### H13. Small ones
 

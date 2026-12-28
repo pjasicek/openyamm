@@ -35,7 +35,14 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 243;
+constexpr uint32_t SaveVersion = 245;
+// What a save needs to go on with other content mods (docs/plans/MOD_ADD_REMOVE_SAVES.md): the facts of each mod, the
+// maps' identities without them and their timers' owners, all behind the mods' record, and what is kept of removed
+// mods.
+constexpr uint32_t SaveVersionModSetChanges = 245;
+// Light, Dark, Physical and Magic (Energy) in every resistance and immunity set of a character; older saves lack them
+// and load them as none (GH-243).
+constexpr uint32_t SaveVersionHigherResistances = 244;
 // The quest bits once set and clear now, with the topic event that cleared each (CampaignState::clearedQuestBits), and
 // the party's bookmarks and notes on its quests (Party::questMarks). Older saves have neither: their finished quests
 // are told by their traces (CampaignState::questHistoryUntracked).
@@ -1664,6 +1671,10 @@ void writeValue(BinaryWriter &writer, const CharacterResistanceSet &value)
     writeValue(writer, value.mind);
     writeValue(writer, value.body);
     writeValue(writer, value.spirit);
+    writeValue(writer, value.light);
+    writeValue(writer, value.dark);
+    writeValue(writer, value.physical);
+    writeValue(writer, value.magic);
 }
 
 bool readValue(BinaryReader &reader, CharacterResistanceSet &value)
@@ -1674,7 +1685,10 @@ bool readValue(BinaryReader &reader, CharacterResistanceSet &value)
         && readValue(reader, value.earth)
         && readValue(reader, value.mind)
         && readValue(reader, value.body)
-        && readValue(reader, value.spirit);
+        && readValue(reader, value.spirit)
+        && (reader.version() < SaveVersionHigherResistances
+            || (readValue(reader, value.light) && readValue(reader, value.dark)
+                && readValue(reader, value.physical) && readValue(reader, value.magic)));
 }
 
 void writeValue(BinaryWriter &writer, const CharacterResistanceImmunitySet &value)
@@ -1686,6 +1700,10 @@ void writeValue(BinaryWriter &writer, const CharacterResistanceImmunitySet &valu
     writeValue(writer, value.mind);
     writeValue(writer, value.body);
     writeValue(writer, value.spirit);
+    writeValue(writer, value.light);
+    writeValue(writer, value.dark);
+    writeValue(writer, value.physical);
+    writeValue(writer, value.magic);
 }
 
 bool readValue(BinaryReader &reader, CharacterResistanceImmunitySet &value)
@@ -1696,7 +1714,10 @@ bool readValue(BinaryReader &reader, CharacterResistanceImmunitySet &value)
         && readValue(reader, value.earth)
         && readValue(reader, value.mind)
         && readValue(reader, value.body)
-        && readValue(reader, value.spirit);
+        && readValue(reader, value.spirit)
+        && (reader.version() < SaveVersionHigherResistances
+            || (readValue(reader, value.light) && readValue(reader, value.dark)
+                && readValue(reader, value.physical) && readValue(reader, value.magic)));
 }
 
 void writeValue(BinaryWriter &writer, const CharacterStatBonuses &value)
@@ -6311,28 +6332,293 @@ bool readBindings(BinaryReader &reader, std::vector<ContentIdAssignment> &entrie
 
 // The mod-only tail follows the snapshots in sorted key order, including each instance independently.
 // The keys and counts are already in the save. Co-op's standalone snapshot sections stay unchanged.
+template<typename States, typename Visit>
+bool visitMapsOf(States &states, Visit &visit)
+{
+    std::vector<std::string> keys;
+    for (const auto &[key, state] : states)
+    {
+        keys.push_back(key);
+    }
+    std::ranges::sort(keys);
+    for (const std::string &key : keys)
+    {
+        if (!visit(states.at(key)))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+template<typename Save, typename Visit>
+bool visitSavedMapStates(Save &save, Visit visit)
+{
+    return visitMapsOf(save.outdoorWorldStates, visit) && visitMapsOf(save.indoorSceneStates, visit);
+}
+
 template<typename Save, typename Visit>
 bool visitModMapStates(Save &save, Visit visit)
 {
-    const auto visitMaps = [&](auto &states)
+    return visit(save.outdoorWorld) && visitMapsOf(save.outdoorWorldStates, visit)
+        && visit(save.indoorScene) && visitMapsOf(save.indoorSceneStates, visit);
+}
+
+void writeFacts(BinaryWriter &writer, const SavedContentModFacts &facts)
+{
+    writeValue(writer, facts.mod);
+    writeValue(writer, facts.name);
+    writeValue(writer, facts.allowRemove);
+    writeValue(writer, uint32_t(facts.ranges.size()));
+    for (const ContentModIdRange &range : facts.ranges)
     {
-        std::vector<std::string> keys;
-        for (const auto &[key, state] : states)
+        writeValue(writer, range.domain);
+        writeValue(writer, range.begin);
+        writeValue(writer, range.end);
+    }
+    writeValue(writer, uint32_t(facts.maps.size()));
+    for (const SavedContentModFacts::Map &map : facts.maps)
+    {
+        writeValue(writer, map.file);
+        writeValue(writer, map.canonicalId);
+        writeValue(writer, map.worldId);
+    }
+    writeValue(writer, uint32_t(facts.mapStateRevisions.size()));
+    for (const auto &[file, revision] : facts.mapStateRevisions)
+    {
+        writeValue(writer, file);
+        writeValue(writer, revision);
+    }
+    writeValue(writer, uint32_t(facts.itemNames.size()));
+    for (const auto &[itemId, name] : facts.itemNames)
+    {
+        writeValue(writer, itemId);
+        writeValue(writer, name);
+    }
+}
+
+// The number of entries that follow: every one takes four bytes or more, so a damaged count is refused before
+// anything is allocated for it.
+bool readEntryCount(BinaryReader &reader, uint32_t &count)
+{
+    return readValue(reader, count) && count <= reader.remainingBytes() / sizeof(uint32_t);
+}
+
+template<typename Entry, typename Read>
+bool readEntries(BinaryReader &reader, std::vector<Entry> &entries, Read read)
+{
+    uint32_t count = 0;
+    if (!readEntryCount(reader, count))
+    {
+        return false;
+    }
+    entries.clear();
+    for (uint32_t index = 0; index < count; ++index)
+    {
+        if (!read(entries.emplace_back()))
         {
-            keys.push_back(key);
+            return false;
         }
-        std::ranges::sort(keys);
-        for (const std::string &key : keys)
+    }
+    return true;
+}
+
+bool readFacts(BinaryReader &reader, SavedContentModFacts &facts)
+{
+    if (!readValue(reader, facts.mod) || !readValue(reader, facts.name) || !readValue(reader, facts.allowRemove)
+        || !readEntries(reader, facts.ranges, [&reader](ContentModIdRange &range)
+            {
+                return readValue(reader, range.domain) && readValue(reader, range.begin)
+                    && readValue(reader, range.end);
+            })
+        || !readEntries(reader, facts.maps, [&reader](SavedContentModFacts::Map &map)
+            {
+                return readValue(reader, map.file) && readValue(reader, map.canonicalId)
+                    && readValue(reader, map.worldId);
+            }))
+    {
+        return false;
+    }
+    uint32_t count = 0;
+    if (!readEntryCount(reader, count))
+    {
+        return false;
+    }
+    for (uint32_t index = 0; index < count; ++index)
+    {
+        std::string file;
+        if (!readValue(reader, file) || !readValue(reader, facts.mapStateRevisions[file]))
         {
-            if (!visit(states.at(key)))
+            return false;
+        }
+    }
+    if (!readEntryCount(reader, count))
+    {
+        return false;
+    }
+    for (uint32_t index = 0; index < count; ++index)
+    {
+        uint32_t itemId = 0;
+        if (!readValue(reader, itemId) || !readValue(reader, facts.itemNames[itemId]))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+// A state's own part of the mods' tail. A timer is listed only when a mod owns it.
+template<typename State>
+void writeModSetState(BinaryWriter &writer, const State &state)
+{
+    writeValue(writer, state.modBaseIdentity);
+    writeValue(writer, state.modBaseEntities);
+    writeValue(writer, state.modBindings);
+    writeValue(writer, state.modFirstChest);
+    writeValue(writer, state.modSetChanged);
+    writeValue(writer, uint32_t(std::ranges::count_if(state.timers,
+        [](const ScriptedEventTimerState &timer) { return !timer.definition.owner.empty(); })));
+    for (size_t index = 0; index < state.timers.size(); ++index)
+    {
+        if (!state.timers[index].definition.owner.empty())
+        {
+            writeValue(writer, uint32_t(index));
+            writeValue(writer, state.timers[index].definition.owner);
+            writeValue(writer, state.timers[index].ownerOrdinal);
+        }
+    }
+}
+
+template<typename State>
+bool readModSetState(BinaryReader &reader, State &state)
+{
+    uint32_t count = 0;
+    if (!readValue(reader, state.modBaseIdentity) || !readValue(reader, state.modBaseEntities)
+        || !readValue(reader, state.modBindings) || !readValue(reader, state.modFirstChest)
+        || !readValue(reader, state.modSetChanged)
+        || !readValue(reader, count) || count > state.timers.size())
+    {
+        return false;
+    }
+    for (uint32_t entry = 0; entry < count; ++entry)
+    {
+        uint32_t index = 0;
+        if (!readValue(reader, index) || index >= state.timers.size()
+            || !readValue(reader, state.timers[index].definition.owner)
+            || !readValue(reader, state.timers[index].ownerOrdinal))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+void writeDormantMods(BinaryWriter &writer, const std::vector<DormantContentMod> &mods)
+{
+    writeValue(writer, uint32_t(mods.size()));
+    for (const DormantContentMod &kept : mods)
+    {
+        writeSavedContentMods(writer, {kept.mod});
+        writeFacts(writer, kept.facts);
+        writeValue(writer, uint32_t(kept.items.size()));
+        for (const DormantContentMod::Item &item : kept.items)
+        {
+            writeValue(writer, item.item);
+            writeValue(writer, item.ownerId);
+            writeValue(writer, item.ownerName);
+            writeValue(writer, item.itemName);
+        }
+        writeValue(writer, uint32_t(kept.looks.size()));
+        for (const DormantContentMod::Look &look : kept.looks)
+        {
+            writeValue(writer, look.voice);
+            writeValue(writer, look.memberId);
+            writeValue(writer, look.memberName);
+            writeValue(writer, look.characterDataId);
+            writeValue(writer, look.portraitPictureId);
+            writeValue(writer, look.portraitTextureName);
+            writeValue(writer, look.innPictureId);
+            writeValue(writer, look.voiceId);
+            writeValue(writer, look.substituteCharacterDataId);
+            writeValue(writer, look.substituteVoiceId);
+        }
+        writeValue(writer, uint32_t(kept.npcOverrides.size()));
+        for (const DormantContentMod::NpcOverride &change : kept.npcOverrides)
+        {
+            writeValue(writer, change.kind);
+            writeValue(writer, change.npcId);
+            writeValue(writer, change.slot);
+            writeValue(writer, change.value);
+        }
+        writeValue(writer, uint32_t(kept.timers.size()));
+        for (const DormantContentMod::MapTimers &timers : kept.timers)
+        {
+            writeValue(writer, timers.mapKey);
+            writeValue(writer, uint32_t(timers.timers.size()));
+            for (const ScriptedEventTimerState &timer : timers.timers)
+            {
+                writeValue(writer, timer);
+                writeValue(writer, timer.definition.owner);
+                writeValue(writer, timer.ownerOrdinal);
+            }
+        }
+        writeValue(writer, kept.mapStatesVersion);
+        writeValue(writer, kept.mapStates);
+        writeValue(writer, uint32_t(kept.mapRevisions.size()));
+        for (const DormantContentMod::MapRevision &revision : kept.mapRevisions)
+        {
+            writeValue(writer, revision.file);
+            writeValue(writer, revision.mod);
+            writeValue(writer, revision.revision);
+        }
+    }
+}
+
+bool readDormantMods(BinaryReader &reader, std::vector<DormantContentMod> &mods)
+{
+    return readEntries(reader, mods, [&reader](DormantContentMod &kept)
+        {
+            std::vector<SavedContentMod> mod;
+            if (!readSavedContentMods(reader, mod) || mod.size() != 1 || !readFacts(reader, kept.facts))
             {
                 return false;
             }
-        }
-        return true;
-    };
-    return visit(save.outdoorWorld) && visitMaps(save.outdoorWorldStates)
-        && visit(save.indoorScene) && visitMaps(save.indoorSceneStates);
+            kept.mod = std::move(mod.front());
+            return readEntries(reader, kept.items, [&reader](DormantContentMod::Item &item)
+                    {
+                        return readValue(reader, item.item) && readValue(reader, item.ownerId)
+                            && readValue(reader, item.ownerName) && readValue(reader, item.itemName);
+                    })
+                && readEntries(reader, kept.looks, [&reader](DormantContentMod::Look &look)
+                    {
+                        return readValue(reader, look.voice) && readValue(reader, look.memberId) && readValue(reader, look.memberName)
+                            && readValue(reader, look.characterDataId) && readValue(reader, look.portraitPictureId)
+                            && readValue(reader, look.portraitTextureName) && readValue(reader, look.innPictureId)
+                            && readValue(reader, look.voiceId)
+                            && readValue(reader, look.substituteCharacterDataId)
+                            && readValue(reader, look.substituteVoiceId);
+                    })
+                && readEntries(reader, kept.npcOverrides, [&reader](DormantContentMod::NpcOverride &change)
+                    {
+                        return readValue(reader, change.kind) && readValue(reader, change.npcId)
+                            && readValue(reader, change.slot) && readValue(reader, change.value);
+                    })
+                && readEntries(reader, kept.timers, [&reader](DormantContentMod::MapTimers &timers)
+                    {
+                        return readValue(reader, timers.mapKey)
+                            && readEntries(reader, timers.timers, [&reader](ScriptedEventTimerState &timer)
+                                {
+                                    return readValue(reader, timer) && readValue(reader, timer.definition.owner)
+                                        && readValue(reader, timer.ownerOrdinal);
+                                });
+                    })
+                && readValue(reader, kept.mapStatesVersion) && readValue(reader, kept.mapStates)
+                && readEntries(reader, kept.mapRevisions, [&reader](DormantContentMod::MapRevision &revision)
+                    {
+                        return readValue(reader, revision.file) && readValue(reader, revision.mod)
+                            && readValue(reader, revision.revision);
+                    });
+        });
 }
 
 bool readContentModRecord(BinaryReader &reader, GameSaveData &save)
@@ -6352,6 +6638,19 @@ bool readContentModRecord(BinaryReader &reader, GameSaveData &save)
         {
             return false;
         }
+
+        if (reader.version() >= SaveVersionModSetChanges
+            && (!readEntries(reader, record.facts,
+                    [&reader](SavedContentModFacts &facts) { return readFacts(reader, facts); })
+                || !visitModMapStates(save, [&](auto &state) { return readModSetState(reader, state); })))
+        {
+            return false;
+        }
+    }
+
+    if (reader.version() >= SaveVersionModSetChanges && !readDormantMods(reader, save.dormantMods))
+    {
+        return false;
     }
 
     const std::string problem = contentModSaveRecordProblem(record);
@@ -6427,7 +6726,18 @@ void writeValue(BinaryWriter &writer, const GameSaveData &value)
                 writeValue(writer, state.modPlacements);
                 return true;
             });
+        writeValue(writer, uint32_t(value.contentMods.facts.size()));
+        for (const SavedContentModFacts &facts : value.contentMods.facts)
+        {
+            writeFacts(writer, facts);
+        }
+        visitModMapStates(value, [&](const auto &state)
+            {
+                writeModSetState(writer, state);
+                return true;
+            });
     }
+    writeDormantMods(writer, value.dormantMods);
 }
 
 // A MAW game's state; the party's part of it goes to the party.
@@ -7613,7 +7923,8 @@ std::optional<GameSaveData> decodeGameSaveData(const std::vector<uint8_t> &bytes
         return std::nullopt;
     }
 
-    if (!decoded || reader.failed())
+    // Something left over: a count was damaged, and what it hid would be gone with the next save.
+    if (!decoded || reader.failed() || (version >= SaveVersionModSetChanges && reader.remainingBytes() != 0))
     {
         error = "save data is corrupted";
         return std::nullopt;
@@ -7690,6 +8001,47 @@ std::vector<uint8_t> encodeGame(const GameSaveData &data)
 std::optional<GameSaveData> decodeGame(std::span<const uint8_t> bytes, std::string &error)
 {
     return decodeGameSaveData(std::vector<uint8_t>(bytes.begin(), bytes.end()), error);
+}
+
+std::vector<uint8_t> encodeMapStates(const GameSaveData &states)
+{
+    BinaryWriter writer;
+    writeValue(writer, states.outdoorWorldStates);
+    writeValue(writer, states.indoorSceneStates);
+    visitSavedMapStates(states, [&writer](const auto &state)
+        {
+            writeValue(writer, state.modRevision);
+            writeValue(writer, state.modPlacements);
+            writeModSetState(writer, state);
+            return true;
+        });
+    return writer.bytes();
+}
+
+bool decodeMapStates(const std::vector<uint8_t> &bytes, uint32_t version, GameSaveData &states)
+{
+    if (version < SaveVersionModSetChanges || version > SaveVersion)
+    {
+        return false;
+    }
+
+    BinaryReader reader(bytes);
+    reader.setVersion(version);
+
+    try
+    {
+        return readValue(reader, states.outdoorWorldStates) && readValue(reader, states.indoorSceneStates)
+            && visitSavedMapStates(states, [&reader](auto &state)
+                {
+                    return readValue(reader, state.modRevision) && readValue(reader, state.modPlacements)
+                        && readModSetState(reader, state);
+                })
+            && !reader.failed() && reader.remainingBytes() == 0;
+    }
+    catch (const std::exception &)
+    {
+        return false;
+    }
 }
 
 std::vector<uint8_t> encodeCharacters(const Party::Snapshot &party)

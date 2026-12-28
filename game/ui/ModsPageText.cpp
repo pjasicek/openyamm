@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cstring>
+#include <iterator>
 #include <optional>
 
 namespace OpenYAMM::Game
@@ -255,6 +256,167 @@ std::string contentModLoadRefusalText(const std::vector<SavedContentModCheck> &c
     }
 
     return {};
+}
+
+std::string contentModChangeProblemText(const ContentModSetChange::Problem &problem, const ModNameLookup &nameOf)
+{
+    const std::string mod = nameOf(problem.mod);
+
+    switch (problem.kind)
+    {
+    case ContentModChangeProblem::OtherRelease:
+        return problem.savedVersion == problem.currentVersion
+            ? Engine::tr("This save was made with other files of the mod {mod} {version}.",
+                {{"mod", mod}, {"version", problem.savedVersion}})
+            : Engine::tr("This save needs the mod {mod} {version}; {current} is on.",
+                {{"mod", mod}, {"version", problem.savedVersion}, {"current", problem.currentVersion}});
+    case ContentModChangeProblem::Order:
+        return Engine::tr("This save's mods were on in another order.");
+    case ContentModChangeProblem::Refused:
+        return Engine::tr("The game could not start {mod}. See Mods for the reason; turn it off there to go on "
+            "without it.", {{"mod", mod}});
+    case ContentModChangeProblem::AddForbidden:
+        return Engine::tr("{mod} needs a new game: its author does not allow adding it to a save.", {{"mod", mod}});
+    case ContentModChangeProblem::RemoveForbidden:
+        return Engine::tr("{mod} must stay on: its author does not allow removing it from a save.", {{"mod", mod}});
+    case ContentModChangeProblem::OldSave:
+        return Engine::tr("This save is from an older version of the game. Turn {mod} on, load it and save once; "
+            "after that it can go on without the mod.", {{"mod", mod}});
+    case ContentModChangeProblem::Reserved:
+        return Engine::tr("{mod} uses numbers this save keeps for {other}, which was removed from it. Turn one of "
+            "the two off.", {{"mod", mod}, {"other", nameOf(problem.other)}});
+    case ContentModChangeProblem::OtherReturn:
+        return Engine::tr("This save keeps things of {mod} {version}, and {current} cannot take them over. Install "
+            "{version}, or turn the mod off.",
+            {{"mod", mod}, {"version", problem.savedVersion}, {"current", problem.currentVersion}});
+    case ContentModChangeProblem::NumberUsed:
+        return Engine::tr("{mod} uses quest numbers this save uses already. Turn it off.", {{"mod", mod}});
+    }
+
+    return {};
+}
+
+std::string contentModChangeNotes(
+    const ContentModSetChange &change,
+    const ModSaveChangeReport &report,
+    const ModNameLookup &nameOf,
+    const std::function<std::string(const std::string &file)> &mapName)
+{
+    static constexpr size_t Shown = 6;
+    std::string notes;
+    const auto line = [&notes](const std::string &text) { notes += text + "\n"; };
+    // "Ring of the Moon, Silver Key x2 and 3 more".
+    const auto list = [](const std::vector<std::string> &names)
+    {
+        std::string text;
+
+        for (size_t index = 0; index < std::min(names.size(), Shown); ++index)
+        {
+            text += (text.empty() ? "" : ", ") + names[index];
+        }
+
+        const uint64_t more = names.size() - std::min(names.size(), Shown);
+        return more == 0 ? text
+                         : Engine::trn("{list} and {count} more", "{list} and {count} more", more,
+                               {{"list", text}, {"count", int64_t(more)}});
+    };
+    const auto items = [&list](const std::vector<ModSaveChangeReport::Item> &entries)
+    {
+        std::vector<std::string> names;
+
+        for (const ModSaveChangeReport::Item &item : entries)
+        {
+            names.push_back(Engine::localizeKnown(item.name)
+                + (item.count > 1 ? " x" + std::to_string(item.count) : std::string()));
+        }
+
+        return list(names);
+    };
+
+    const auto mods = [&list, &nameOf](const std::vector<std::string> &ids)
+    {
+        std::vector<std::string> names;
+        std::ranges::transform(ids, std::back_inserter(names), nameOf);
+        return list(names);
+    };
+
+    if (!change.removed.empty())
+    {
+        line(Engine::tr("No longer on: {mods}.", {{"mods", mods(change.removed)}}));
+    }
+
+    if (report.movedTo)
+    {
+        line(Engine::tr("You are on a map of {mod}, so you continue in {map}.",
+            {{"mod", nameOf(report.leftMod)}, {"map", mapName(report.movedTo->mapFileName)}}));
+    }
+
+    if (!report.storedItems.empty())
+    {
+        line(Engine::tr("Put away until the mod is back: {items}.", {{"items", items(report.storedItems)}}));
+    }
+
+    if (!report.changedPortraits.empty())
+    {
+        line(Engine::tr("New portrait or voice: {names}.", {{"names", list(report.changedPortraits)}}));
+    }
+
+    if (!report.dismissedFollowers.empty())
+    {
+        line(Engine::tr("These followers leave: {names}.", {{"names", list(report.dismissedFollowers)}}));
+    }
+
+    if (report.questsPutAway)
+    {
+        line(Engine::tr("Quests of a removed mod pause until it is back."));
+    }
+
+    if (report.beaconsCleared)
+    {
+        line(Engine::tr("Beacons on a removed mod's maps are lost."));
+    }
+
+    std::vector<std::string> added;
+    std::ranges::copy_if(change.added, std::back_inserter(added), [&change](const std::string &id)
+        { return std::ranges::find(change.returning, id) == change.returning.end(); });
+
+    if (!added.empty())
+    {
+        line(Engine::tr("New to this save: {mods}.", {{"mods", mods(added)}}));
+    }
+
+    if (!change.returning.empty())
+    {
+        line(Engine::tr("Back, with what this save kept of them: {mods}.", {{"mods", mods(change.returning)}}));
+    }
+
+    if (!report.returningItems.empty())
+    {
+        line(Engine::tr("You get back: {items}.", {{"items", items(report.returningItems)}}));
+    }
+
+    if (!change.updated.empty())
+    {
+        line(Engine::tr("Newer versions: {mods}.", {{"mods", mods(change.updated)}}));
+    }
+
+    if (!report.resetMaps.empty())
+    {
+        std::vector<std::string> maps;
+        std::ranges::transform(report.resetMaps, std::back_inserter(maps), mapName);
+        // Every one: what the player loses is never "and 3 more".
+        std::string all;
+
+        for (const std::string &map : maps)
+        {
+            all += (all.empty() ? "" : ", ") + map;
+        }
+
+        line(Engine::tr("These maps start afresh, and what you left there is lost: {maps}.",
+            {{"maps", all}}));
+    }
+
+    return notes;
 }
 
 ModsDialogText modInstalledText(const std::string &name, bool updated, bool enabled)

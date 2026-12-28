@@ -419,7 +419,7 @@ std::string EvtProgram::opcodeName(EvtOpcode opcode)
         case EvtOpcode::RemoveItems: return "RemoveItems";
         case EvtOpcode::SpecialJump: return "SpecialJump";
         case EvtOpcode::IsTotalBountyHuntingAwardInRange: return "IsTotalBountyHuntingAwardInRange";
-        case EvtOpcode::IsNpcInParty: return "IsNPCInParty";
+        case EvtOpcode::CanPlayerAct: return "CanPlayerAct";
         case EvtOpcode::Invalid: break;
     }
 
@@ -941,7 +941,7 @@ bool EvtProgram::parseInstruction(const std::vector<uint8_t> &record, EvtInstruc
             }
             break;
 
-        case EvtOpcode::IsNpcInParty:
+        case EvtOpcode::CanPlayerAct:
             if (const std::optional<uint32_t> value = tryReadU32(2))
             {
                 instruction.value1 = *value;

@@ -302,7 +302,7 @@ void NewGameScreen::drawCharacterCreation(float deltaSeconds)
     m_help = {};
     const bool wasEditing = m_state.nameEditing;
 
-    if (m_escapePressed && !modalOpen())
+    if (m_escapePressed && !modalOpen() && m_startDialog == StartDialog::None)
     {
         m_escapePressed = false;
 
@@ -326,9 +326,17 @@ void NewGameScreen::drawCharacterCreation(float deltaSeconds)
         endNameEditing(true);
     }
 
-    m_returnPressed = false;
-    m_escapePressed = false;
-    const bool input = m_sheetPopup == SheetPopup::None && !modalOpen();
+    // "Saved." stays until the next click.
+    m_startSaved = m_startSaved && !leftMouseJustPressed();
+
+    // The naming dialog reads its own Enter and Escape.
+    if (m_startDialog == StartDialog::None)
+    {
+        m_returnPressed = false;
+        m_escapePressed = false;
+    }
+
+    const bool input = m_sheetPopup == SheetPopup::None && m_startDialog == StartDialog::None && !modalOpen();
     drawCreationHeader();
     drawCreationRoster(input);
     drawCreationIdentity(input);
@@ -370,8 +378,16 @@ void NewGameScreen::drawCharacterCreation(float deltaSeconds)
     case SheetPopup::StartingAlone:
         drawStartingAlonePopup();
         break;
+    case SheetPopup::ReadyParties:
+        drawReadyParties();
+        break;
     case SheetPopup::None:
         break;
+    }
+
+    if (m_startDialog != StartDialog::None)
+    {
+        drawStartDialog();
     }
 
     drawConfirmation();
@@ -436,12 +452,12 @@ void NewGameScreen::drawCreationRoster(bool input)
 
         drawSolidRect(portrait, 0xff10110au);
 
-        if (const CharacterDollEntry *pEntry = characterEntryForState(state))
+        if (const CharacterDollEntry *pEntry = characterEntryForState(state); pEntry != nullptr && !state.lostPortrait)
         {
             drawTexture(portraitTextureNameForEntry(*pEntry), portrait);
         }
 
-        outline(portrait, PortraitEdge);
+        outline(portrait, state.lostPortrait ? WarnText : PortraitEdge);
 
         // The selected adventurer's portrait opens the portrait grid.
         const bool portraitHover = selected && input && !godLich && pointerInside(portrait);
@@ -457,9 +473,21 @@ void NewGameScreen::drawCreationRoster(bool input)
         const float textWidth = card.x + card.width - textX - 30 * u;
         sheetText({textX, card.y + (lowCards ? 4 : 7) * u, textWidth, 26 * u}, state.name, "menu_arrus", 20, NameText);
         const std::string className = classNameForState(state);
-        drawTexture(classIconTextureName(className), {textX, card.y + (lowCards ? 30 : 36) * u, 20 * u, 20 * u});
-        sheetText({textX + 24 * u, card.y + (lowCards ? 28 : 34) * u, textWidth + 4 * u, 24 * u},
-                  Engine::localize(displayClassName(className), "class"), "fondamento", 17, ClassText);
+
+        if (state.lostClassName.empty())
+        {
+            drawTexture(classIconTextureName(className), {textX, card.y + (lowCards ? 30 : 36) * u, 20 * u, 20 * u});
+            sheetText({textX + 24 * u, card.y + (lowCards ? 28 : 34) * u, textWidth + 4 * u, 24 * u},
+                      Engine::localize(displayClassName(className), "class"), "fondamento", 17, ClassText);
+        }
+        else
+        {
+            sheetText({textX, card.y + (lowCards ? 28 : 34) * u, textWidth + 28 * u, 24 * u},
+                      Engine::tr("was {class}",
+                          {{"class", Engine::localize(displayClassName(state.lostClassName), "class")}}),
+                      "fondamento", 17, RaceText);
+        }
+
         const CharacterDollEntry *pEntry = characterEntryForState(state);
         const bool female = pEntry != nullptr && pEntry->defaultSex == 1;
         sheetText({textX, card.y + (lowCards ? 52 : 60) * u, card.x + card.width - textX - 6 * u, 18 * u},
@@ -493,7 +521,9 @@ void NewGameScreen::drawCreationRoster(bool input)
             }
 
             sheetText(status,
-                      parts.empty() ? Engine::tr("needs a name")
+                      state.lostPortrait ? Engine::tr("choose a portrait")
+                      : !state.lostClassName.empty() ? Engine::tr("choose a class")
+                      : parts.empty() ? Engine::tr("needs a name")
                                     : Engine::tr("{left} to go", {{"left", joinedNames(parts, " · ")}}),
                       "menu_lucida", 13, WarnText);
         }
@@ -759,7 +789,7 @@ void NewGameScreen::drawCreationIdentity(bool input)
 
     sheetText({nameRect.x + 10 * u, nameRect.y, nameRect.width - 20 * u, nameRect.height},
               m_state.nameEditing ? m_state.nameEditBuffer + "_" : m_state.name, "menu_arrus", 23, NameText);
-    setTextEditing(m_state.nameEditing);
+    setTextEditing(m_state.nameEditing || m_startDialog != StartDialog::None);
 
     const Rect classRect = designRect("CharacterCreationClassValue");
     const bool classEnabled = input && !godLich && !selectedCandidate().availableClassIds.empty();
@@ -770,17 +800,28 @@ void NewGameScreen::drawCreationIdentity(bool input)
         openSheetPopup(SheetPopup::Class);
     }
 
-    drawTexture(classIconTextureName(selectedClassName()),
-                {classRect.x + 10 * u, classRect.y + (classRect.height - 34 * u) / 2, 34 * u, 34 * u});
-    sheetText({classRect.x + 54 * u, classRect.y, classRect.width - 90 * u, classRect.height},
-              Engine::localize(displayClassName(selectedClassName()), "class"), "fondamento", 27,
-              pointerInside(classRect) && classEnabled
-                  ? HoverEdge : 0xffa6d5ecu);
+    if (m_state.lostClassName.empty())
+    {
+        drawTexture(classIconTextureName(selectedClassName()),
+                    {classRect.x + 10 * u, classRect.y + (classRect.height - 34 * u) / 2, 34 * u, 34 * u});
+        sheetText({classRect.x + 54 * u, classRect.y, classRect.width - 90 * u, classRect.height},
+                  Engine::localize(displayClassName(selectedClassName()), "class"), "fondamento", 27,
+                  pointerInside(classRect) && classEnabled
+                      ? HoverEdge : 0xffa6d5ecu);
+    }
+    else
+    {
+        outline(classRect, WarnText);
+        sheetText({classRect.x + 14 * u, classRect.y, classRect.width - 50 * u, classRect.height},
+                  Engine::tr("Choose a class"), "fondamento", 27, WarnText);
+    }
+
     drawTextureColor("hud_x2/menus/omenu_chevron_down.png",
                      {classRect.x + classRect.width - 28 * u, classRect.y + classRect.height / 2 - 5 * u, 15 * u,
                       10 * u}, ChevronColour);
 
-    if (rightMouseDown() && input && pointerInside(classRect) && m_pGameData != nullptr)
+    if (rightMouseDown() && input && pointerInside(classRect) && m_pGameData != nullptr
+        && m_state.lostClassName.empty())
     {
         if (const ClassInspectEntry *pHelp = m_pGameData->characterInspectTable().getClass(selectedClassName()))
         {
@@ -1014,6 +1055,15 @@ void NewGameScreen::drawCreationSkills(bool input, float deltaSeconds)
     // Header: the title again over the panel, picks, the legend and the two tables.
     label("CharacterCreationSkillsTitle", Engine::tr("Skills"));
     const Rect title = designRect("CharacterCreationSkillsTitle");
+
+    if (!m_state.lostClassName.empty())
+    {
+        m_hoverSkill.clear();
+        m_hoverSkillSeconds = 0;
+        sheetText(panel, Engine::tr("The skills come with the class."), "menu_lucida", 16, RaceText, 0);
+        return;
+    }
+
     float x = title.x + sheetTextWidth(Engine::tr("Skills"), "fondamento", 25) + 12 * u;
     const size_t required = requiredSkillCount(m_state);
 
@@ -1311,7 +1361,7 @@ void NewGameScreen::drawCreationDoll(bool input)
     drawSolidRect(box, 0xff0d1110u);
     const Hotspot dollInput = hotspot("doll", box, input && !godLich);
 
-    if (const CharacterDollEntry *pEntry = selectedCharacterEntry())
+    if (const CharacterDollEntry *pEntry = selectedCharacterEntry(); pEntry != nullptr && !m_state.lostPortrait)
     {
         const std::string compositeKey = std::to_string(pEntry->id) + ":" + pEntry->bodyAsset;
 
@@ -1405,7 +1455,16 @@ bool NewGameScreen::drawCreationFooter(bool input)
 
         const std::string name = state.name.empty() ? Engine::tr("An adventurer") : state.name;
 
-        if (needs.empty())
+        if (state.lostPortrait)
+        {
+            pending = Engine::tr("{name} needs a portrait", {{"name", name}});
+        }
+        else if (!state.lostClassName.empty())
+        {
+            pending = Engine::tr("{name} needs a class that {continent} offers",
+                {{"name", name}, {"continent", Engine::localizeKnown(m_selectedContinent.name)}});
+        }
+        else if (needs.empty())
         {
             pending = Engine::tr("{name} needs a name", {{"name", name}});
         }
@@ -1429,7 +1488,36 @@ bool NewGameScreen::drawCreationFooter(bool input)
             : Engine::tr("{pending}. ({count} not ready)", {{"pending", pending}, {"count", m_partySize - ready}});
     }
 
-    label("CharacterCreationReadiness", message);
+    if (m_startSaved && m_state.statusMessage.empty())
+    {
+        label("CharacterCreationReadiness", Engine::tr("Saved. Find it under New Game, Saved Starts."), OkText);
+    }
+    else
+    {
+        label("CharacterCreationReadiness", message);
+    }
+
+    if (!m_readyParties.empty() && !isGodLichSelected())
+    {
+        // Gold while nobody has touched the screen: the quick way for a new player.
+        const bool fresh = m_partyFresh && !partyChanged();
+
+        if (button("ready-parties", designRect("CharacterCreationReadyPartyButton"), "",
+                fresh ? "button_primary" : "button_quiet", input))
+        {
+            openSheetPopup(SheetPopup::ReadyParties);
+        }
+
+        label("CharacterCreationReadyPartyButton", Engine::tr("Ready-made party…"), fresh ? 0xfface4ffu : 0);
+    }
+
+    if (!m_startsFolder.empty() && !isGodLichSelected()
+        && action("CharacterCreationSaveStartButton", input && ready == m_partySize))
+    {
+        endNameEditing(true);
+        saveActivePartyState();
+        openStartDialog(StartDialog::Save, suggestedStartName(currentStart()));
+    }
 
     if (action("CharacterCreationConfirmButton", input && (ready == m_partySize || isGodLichSelected())))
     {
@@ -2274,7 +2362,7 @@ void NewGameScreen::drawClassPicker()
         sheetText({card.x + 56 * u, card.y + 6 * u, 260 * u, 32 * u}, shownClass, "fondamento", 24,
                   previewed ? HoverEdge : TitleText);
 
-        if (classIds[index] == m_state.selectedClassId)
+        if (classIds[index] == m_state.selectedClassId && m_state.lostClassName.empty())
         {
             sheetText({card.x + 56 * u + sheetTextWidth(shownClass, "fondamento", 24) + 8 * u, card.y + 6 * u,
                        100 * u, 32 * u},
@@ -2327,7 +2415,7 @@ void NewGameScreen::drawClassPicker()
         ClassInfoPanel::classContent(m_pGameData->characterInspectTable(), previewName);
     ClassInfoPanel::drawTitle(canvas, content, panelX, Y + 92, 360);
     const std::string &previewClass = content.name;
-    const bool keep = m_classPreviewId == m_state.selectedClassId;
+    const bool keep = m_classPreviewId == m_state.selectedClassId && m_state.lostClassName.empty();
 
     if (button("class-choose", sheetRect(panelX + panelWidth - 250, Y + 96, 250, 40),
                keep ? Engine::tr("Keep {class}", {{"class", previewClass}})
@@ -2337,6 +2425,7 @@ void NewGameScreen::drawClassPicker()
         if (!keep)
         {
             m_state.selectedClassId = m_classPreviewId;
+            m_state.lostClassName.clear();
             refreshSkillChoices(true);
         }
 
@@ -2432,7 +2521,8 @@ void NewGameScreen::drawPartyBoard()
             const CreationState &state = slot == m_activePartySlot ? m_state : m_partyStates[slot];
             const float cx = left + SkillColumn + slot * memberColumn + memberColumn / 2;
 
-            if (const CharacterDollEntry *pEntry = characterEntryForState(state))
+            if (const CharacterDollEntry *pEntry = characterEntryForState(state);
+                pEntry != nullptr && !state.lostPortrait)
             {
                 const Rect thumb = sheetRect(cx - 18, y, 36, 46);
                 drawTexture(portraitTextureNameForEntry(*pEntry), thumb);
@@ -2440,8 +2530,10 @@ void NewGameScreen::drawPartyBoard()
             }
 
             sheetText(sheetRect(cx - memberColumn / 2, y + 48, memberColumn, 18),
-                      Engine::localize(displayClassName(members[slot].className), "class"), "menu_lucida", 11,
-                      0xff92abb2u, 0);
+                      members[slot].className.empty()
+                          ? Engine::tr("choose a class")
+                          : Engine::localize(displayClassName(members[slot].className), "class"),
+                      "menu_lucida", 11, members[slot].className.empty() ? WarnText : 0xff92abb2u, 0);
         }
 
         sheetText(sheetRect(left + halfWidth - PartyColumn, y + 30, PartyColumn, 18), upperCase(Engine::tr("Party")),

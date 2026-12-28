@@ -14190,8 +14190,8 @@ void IndoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSeconds
             {
                 aiState.moveDirectionX = 0.0f;
                 aiState.moveDirectionY = 0.0f;
-                aiState.velocityX = 0.0f;
-                aiState.velocityY = 0.0f;
+                aiState.velocityX = aiState.pushed ? aiState.velocityX : 0.0f;
+                aiState.velocityY = aiState.pushed ? aiState.velocityY : 0.0f;
                 aiState.velocityZ = 0.0f;
                 aiState.animationTimeTicks += actorTickDelta;
                 aiState.actionSeconds = std::max(0.0f, aiState.actionSeconds - deltaSeconds);
@@ -14221,8 +14221,9 @@ void IndoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSeconds
             aiState.motionState = ActorAiMotionState::Standing;
             aiState.moveDirectionX = 0.0f;
             aiState.moveDirectionY = 0.0f;
-            aiState.velocityX = 0.0f;
-            aiState.velocityY = 0.0f;
+            // A push goes on until it is spent (the physics steps below).
+            aiState.velocityX = aiState.pushed ? aiState.velocityX : 0.0f;
+            aiState.velocityY = aiState.pushed ? aiState.velocityY : 0.0f;
             // A body in the air keeps its fall (K-24, the physics step below): only one standing stops.
             aiState.velocityZ = aiState.grounded ? 0.0f : aiState.velocityZ;
             aiState.attackImpactTriggered = false;
@@ -14359,7 +14360,7 @@ void IndoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSeconds
     // A falling body falls whoever's turn it is (K-24), at the real-time pace: a living walker in the air (dropped from
     // a broken slab, put there by evt.SetMapActorPosition's in-air form) and a corpse come down while the turns of
     // others run, in as many fixed physics steps as real time takes for the frame's time (lane D: one step a frame
-    // made a drop last 4.5 s against under one).
+    // made a drop last 4.5 s against under one). A pushed monster (pushActor) is thrown back at once too.
     m_turnBasedFallAccumulatorSeconds = std::min(m_turnBasedFallAccumulatorSeconds + deltaSeconds,
         MaxAccumulatedActorUpdateSeconds * m_gameSpeed);
 
@@ -14375,10 +14376,11 @@ void IndoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSeconds
             const MonsterTable::MonsterStatsEntry *pStats =
                 m_pMonsterTable != nullptr ? m_pMonsterTable->findStatsById(aiState.monsterId) : nullptr;
 
-            if (aiState.grounded || aiState.anchored || indoorActorIsTerminalCorpse(actor, aiState)
+            if ((aiState.grounded && !aiState.pushed) || aiState.anchored
+                || indoorActorIsTerminalCorpse(actor, aiState) || actorTimeStopped(actorIndex)
                 || aiState.motionState == ActorAiMotionState::Dead || aiState.motionState == ActorAiMotionState::Dying
                 || (actor.attributes & static_cast<uint32_t>(EvtActorAttribute::Invisible)) != 0
-                || indoorActorCanUseFlyingPhysics(pStats, actor, aiState))
+                || (!aiState.pushed && indoorActorCanUseFlyingPhysics(pStats, actor, aiState)))
             {
                 continue;
             }

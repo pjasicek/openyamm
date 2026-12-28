@@ -6,11 +6,21 @@
 #include <cctype>
 #include <cstdlib>
 #include <optional>
+#include <string_view>
 
 namespace OpenYAMM::Game
 {
 namespace
 {
+constexpr size_t OptionalColumnsBegin = 125;
+constexpr std::string_view SpellsSuffix = " spells";
+
+struct NamedColumn
+{
+    std::string skillName;
+    size_t column = 0;
+};
+
 std::string trimCopy(const std::string &value)
 {
     size_t start = 0;
@@ -124,21 +134,38 @@ bool RosterTable::loadFromRows(
     const ClassSkillTable *pClassSkillTable)
 {
     m_entries.clear();
-    std::vector<std::string> skillColumns;
-    std::vector<std::string> spellColumns;
+    std::vector<NamedColumn> skillColumns;
+    std::vector<NamedColumn> spellColumns;
 
     if (rows.size() > 1)
     {
         const std::vector<std::string> &headerRow = rows[1];
 
-        for (size_t columnIndex = 22; columnIndex < headerRow.size(); columnIndex += 2)
+        for (size_t columnIndex = 22; columnIndex < 100 && columnIndex < headerRow.size(); columnIndex += 2)
         {
-            skillColumns.push_back(canonicalSkillName(headerRow[columnIndex]));
+            skillColumns.push_back({canonicalSkillName(headerRow[columnIndex]), columnIndex});
         }
 
         for (size_t columnIndex = 100; columnIndex <= 111 && columnIndex < headerRow.size(); ++columnIndex)
         {
-            spellColumns.push_back(canonicalSkillName(headerRow[columnIndex]));
+            spellColumns.push_back({canonicalSkillName(headerRow[columnIndex]), columnIndex});
+        }
+
+        // Optional columns after the original's: "<Skill>" over a mastery and a level cell, "<School> spells" over a
+        // count. A row may end before them.
+        for (size_t columnIndex = OptionalColumnsBegin; columnIndex < headerRow.size(); ++columnIndex)
+        {
+            const std::string name = trimCopy(headerRow[columnIndex]);
+
+            if (name.ends_with(SpellsSuffix))
+            {
+                spellColumns.push_back(
+                    {canonicalSkillName(name.substr(0, name.size() - SpellsSuffix.size())), columnIndex});
+            }
+            else if (!name.empty())
+            {
+                skillColumns.push_back({canonicalSkillName(name), columnIndex});
+            }
         }
     }
 
@@ -212,12 +239,12 @@ bool RosterTable::loadFromRows(
         }
         entry.level = std::max<uint32_t>(1, entry.level);
 
-        for (size_t skillIndex = 0; skillIndex < skillColumns.size(); ++skillIndex)
+        for (const NamedColumn &skillColumn : skillColumns)
         {
-            const size_t masteryColumn = 22 + skillIndex * 2;
+            const size_t masteryColumn = skillColumn.column;
             const size_t levelColumn = masteryColumn + 1;
 
-            if (levelColumn >= row.size() || skillColumns[skillIndex].empty())
+            if (levelColumn >= row.size() || skillColumn.skillName.empty())
             {
                 continue;
             }
@@ -231,17 +258,17 @@ bool RosterTable::loadFromRows(
             }
 
             CharacterSkill skill = {};
-            skill.name = skillColumns[skillIndex];
+            skill.name = skillColumn.skillName;
             skill.level = level;
             skill.mastery = mastery;
             entry.skills[skill.name] = std::move(skill);
         }
 
-        for (size_t spellIndex = 0; spellIndex < spellColumns.size(); ++spellIndex)
+        for (const NamedColumn &spellColumn : spellColumns)
         {
-            const size_t columnIndex = 100 + spellIndex;
+            const size_t columnIndex = spellColumn.column;
 
-            if (columnIndex >= row.size() || spellColumns[spellIndex].empty())
+            if (columnIndex >= row.size() || spellColumn.skillName.empty())
             {
                 continue;
             }
@@ -253,7 +280,7 @@ bool RosterTable::loadFromRows(
                 continue;
             }
 
-            entry.knownSpellCounts[spellColumns[spellIndex]] = knownSpellCount;
+            entry.knownSpellCounts[spellColumn.skillName] = knownSpellCount;
         }
 
         if (row.size() > 113)

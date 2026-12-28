@@ -657,14 +657,35 @@ void LoadGameScreen::requestLoad()
                                        : Engine::tr("Unable to load this save. Check its required content packages.");
         }
     };
-    if (m_selectedIndex < m_slots.size() && contentModsRefuse(m_slots[m_selectedIndex]))
+    if (m_selectedIndex < m_slots.size() && changeAvailable(m_slots[m_selectedIndex]))
+    {
+        requestChangedLoad(m_slots[m_selectedIndex], load);
+    }
+    else if (m_selectedIndex < m_slots.size() && contentModsRefuse(m_slots[m_selectedIndex]))
     {
         const SaveSlotSummary &slot = m_slots[m_selectedIndex];
         std::string notes;
+        // Mods that were only added or removed are no reason: what else differs is said.
+        const ContentModSetChange change =
+            m_contentMods.pMounted != nullptr ? modSetChange(slot) : ContentModSetChange();
+        const bool changesSet = change.changesSet();
+
+        if (changesSet && change.problem && change.problem->kind != ContentModChangeProblem::OtherRelease)
+        {
+            notes = contentModChangeProblemText(*change.problem,
+                [this](const std::string &id) { return modName(id); }) + "\n";
+        }
+
         bool order = false;
         for (const SavedContentModCheck &check : contentModChecks(slot))
         {
             if (check.status == SavedContentModStatus::Same || (order && check.status == SavedContentModStatus::Order))
+            {
+                continue;
+            }
+            if (changesSet
+                && (check.status == SavedContentModStatus::NotOn || check.status == SavedContentModStatus::NotInSave
+                    || check.status == SavedContentModStatus::Order))
             {
                 continue;
             }
@@ -1586,6 +1607,7 @@ void LoadGameScreen::drawScreen(float deltaSeconds)
                 const bool missing = std::any_of(checks.begin(), checks.end(),
                     [](const SavedContentModCheck &check) { return check.status == SavedContentModStatus::NotOn; });
                 const std::string badge = upgradeAvailable(slot) ? Engine::tr("Update available")
+                    : changeAvailable(slot)              ? Engine::tr("Mods changed")
                     : !refused ? Engine::trn("{count} mod", "{count} mods",
                                                          uint64_t(slot.contentMods.size()),
                                                          {{"count", int64_t(slot.contentMods.size())}})
@@ -2138,9 +2160,101 @@ bool LoadGameScreen::upgradeAvailable(const SaveSlotSummary &slot) const
         *m_contentMods.pMounted);
 }
 
+ContentModSetChange LoadGameScreen::modSetChange(const SaveSlotSummary &slot) const
+{
+    ContentModSetFacts facts;
+    facts.pMounted = m_contentMods.pMounted;
+    facts.refused = m_contentMods.refused;
+    return judgeContentModSetChange(slot.contentMods, m_contentMods.current, facts);
+}
+
+bool LoadGameScreen::changeAvailable(const SaveSlotSummary &slot) const
+{
+    if (m_saveAction || m_contentMods.pMounted == nullptr || !m_contentMods.previewChange
+        || slot.contentMods == m_contentMods.current)
+    {
+        return false;
+    }
+
+    const ContentModSetChange change = modSetChange(slot);
+    // A mod whose author bars it from a save may have been in this one before: the save itself says.
+    return change.changesSet()
+        && (!change.problem || change.problem->kind == ContentModChangeProblem::AddForbidden);
+}
+
+void LoadGameScreen::requestChangedLoad(
+    const SaveSlotSummary &slot,
+    const std::function<void(const std::string &)> &load)
+{
+    std::string error;
+    const std::string digest = Engine::sha256File(slot.path).value_or("");
+    std::optional<GameSaveData> data = loadGameDataFromPath(slot.path, error, digest);
+
+    if (digest.empty() || !data || data->contentMods.mods != slot.contentMods)
+    {
+        m_error = Engine::tr("The save changed or could not be read. Reopen Load Adventure.");
+        return;
+    }
+
+    const ModChangePreview preview = m_contentMods.previewChange(std::move(*data));
+    const bool blocked = !preview.problem.empty();
+    std::vector<std::string> choices = {blocked ? Engine::tr("Close") : Engine::tr("Cancel")};
+    int loadChoice = -1;
+    int restoreChoice = -1;
+
+    if (!blocked)
+    {
+        loadChoice = int(choices.size());
+        choices.push_back(Engine::tr("Back up and load"));
+    }
+
+    if (!m_contentMods.modsRoot.empty() && !slot.contentMods.empty())
+    {
+        restoreChoice = int(choices.size());
+        choices.push_back(Engine::tr("Restore originals"));
+    }
+
+    std::string body = blocked
+        ? preview.problem
+        : Engine::tr("This save was made with other mods. You can continue with the ones you have now. "
+              "We'll keep a backup of the original save.");
+
+    if (m_fromGameplay && !blocked)
+    {
+        body += "\n" + (m_loadWarning.empty()
+            ? Engine::tr("Unsaved progress in the current adventure will be lost.")
+            : Engine::localizeKnown(m_loadWarning));
+    }
+
+    confirm(blocked ? Engine::tr("This save can't go on with these mods") : Engine::tr("Your mods have changed"), body,
+        choices, [this, load, digest, loadChoice, restoreChoice, path = slot.path](int choice)
+        {
+            if (m_selectedIndex >= m_slots.size() || m_slots[m_selectedIndex].path != path)
+            {
+                return;
+            }
+
+            // Escape chooses nothing.
+            if (choice < 0)
+            {
+                return;
+            }
+
+            if (choice == loadChoice)
+            {
+                load(digest);
+            }
+            else if (choice == restoreChoice)
+            {
+                requestRestore(m_slots[m_selectedIndex]);
+            }
+        });
+    setModalNotes(preview.notes);
+}
+
 bool LoadGameScreen::contentModsRefuse(const SaveSlotSummary &slot) const
 {
-    if (m_saveAction || upgradeAvailable(slot))
+    if (m_saveAction || upgradeAvailable(slot) || changeAvailable(slot))
     {
         return false;
     }
@@ -2178,10 +2292,12 @@ void LoadGameScreen::drawContentMods(const SaveSlotSummary &slot, float y)
     const float unit = designScale();
     const std::vector<SavedContentModCheck> checks = contentModChecks(slot);
     const bool refused = contentModsRefuse(slot);
-    textInRect(canvasRect(Left, y, Width, 9), Engine::Utf8::upper(Engine::tr("Mods this save needs")), "menu_lucida",
-        8.32f, 0xff84b0c2u);
+    // A save that may go on with other mods does not need its own.
+    const std::string heading =
+        changeAvailable(slot) ? Engine::tr("Mods of this save") : Engine::tr("Mods this save needs");
+    textInRect(canvasRect(Left, y, Width, 9), Engine::Utf8::upper(heading), "menu_lucida", 8.32f, 0xff84b0c2u);
 
-    if ((refused || upgradeAvailable(slot)) && m_contentMods.openMods)
+    if ((refused || upgradeAvailable(slot) || changeAvailable(slot)) && m_contentMods.openMods)
     {
         const float scale = unit * 9.6f / std::max(1, fontHeight("fondamento"));
         const auto buttonWidth = [&](const std::string &text)

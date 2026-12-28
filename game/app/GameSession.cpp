@@ -357,6 +357,11 @@ void GameSession::clear()
     m_currentMapLayoutIdentity = 0;
     m_currentModRevision = 0;
     m_currentModPlacements = 0;
+    m_currentModBaseIdentity = 0;
+    m_currentModBaseEntities = 0;
+    m_currentModBindings = 0;
+    m_currentModFirstChest = 0;
+    m_dormantMods.clear();
     m_currentIndoorPlacedActorCount = 0;
     m_namedGlobalVars.clear();
     m_gameMinutes = 9.0f * 60.0f;
@@ -2701,10 +2706,12 @@ void GameSession::updateGameplay(
         {
             pWorldRuntime->updateTurnBasedPausedActorAnimations(deltaSeconds);
 
-            // A turn's volley flies while the monsters wait.
+            // A turn's volley flies while the monsters wait. What a monster's death brings (a Broodlord's Broodlings)
+            // comes at once too, also when no other monster is left to take a turn; the rules' timers stand still.
             if (!gameplayWorldPaused)
             {
                 m_playerCommands.updateMissileVolleys(deltaSeconds);
+                gameRulesFor(pWorldRuntime->party()).monsters.updateMonsters(*pWorldRuntime, 0.0f);
             }
         }
 
@@ -4045,6 +4052,11 @@ void GameSession::captureOutdoorRuntimeState(
     normalizedWorldSnapshot.mapLayoutIdentity = m_currentMapLayoutIdentity;
     normalizedWorldSnapshot.modRevision = m_currentModRevision;
     normalizedWorldSnapshot.modPlacements = m_currentModPlacements;
+    normalizedWorldSnapshot.modBaseIdentity = m_currentModBaseIdentity;
+    normalizedWorldSnapshot.modBaseEntities = m_currentModBaseEntities;
+    normalizedWorldSnapshot.modBindings = m_currentModBindings;
+    normalizedWorldSnapshot.modFirstChest = m_currentModFirstChest;
+    normalizedWorldSnapshot.modSetChanged = false;
     normalizedWorldSnapshot.doomfall = m_mapDoomfall;
     if (normalizedWorldSnapshot.eventRuntimeState)
     {
@@ -4077,6 +4089,11 @@ void GameSession::captureIndoorRuntimeState(
     normalizedSnapshot.mapLayoutIdentity = m_currentMapLayoutIdentity;
     normalizedSnapshot.modRevision = m_currentModRevision;
     normalizedSnapshot.modPlacements = m_currentModPlacements;
+    normalizedSnapshot.modBaseIdentity = m_currentModBaseIdentity;
+    normalizedSnapshot.modBaseEntities = m_currentModBaseEntities;
+    normalizedSnapshot.modBindings = m_currentModBindings;
+    normalizedSnapshot.modFirstChest = m_currentModFirstChest;
+    normalizedSnapshot.modSetChanged = false;
     normalizedSnapshot.doomfall = m_mapDoomfall;
     normalizedSnapshot.placedActorCount = m_currentIndoorPlacedActorCount;
     if (normalizedSnapshot.eventRuntimeState)
@@ -4095,8 +4112,99 @@ void GameSession::setCurrentMapLayoutIdentity(uint64_t identity, uint32_t indoor
 {
     m_currentModRevision = modRevision;
     m_currentModPlacements = modPlacements;
+    m_currentModBaseIdentity = 0;
+    m_currentModBaseEntities = 0;
+    m_currentModBindings = 0;
+    m_currentModFirstChest = 0;
     m_currentMapLayoutIdentity = identity;
     m_currentIndoorPlacedActorCount = indoorPlacedActorCount;
+}
+
+void GameSession::setCurrentMapModAdditions(uint64_t baseIdentity, uint32_t baseEntities, uint64_t bindings,
+    uint32_t firstChest)
+{
+    m_currentModBaseIdentity = baseIdentity;
+    m_currentModBaseEntities = baseEntities;
+    m_currentModBindings = bindings;
+    m_currentModFirstChest = firstChest;
+}
+
+const std::vector<DormantContentMod> &GameSession::dormantMods() const
+{
+    return m_dormantMods;
+}
+
+std::pair<size_t, size_t> GameSession::returnDormantItems(const ContentModSaveRecord &current)
+{
+    size_t returned = 0;
+    size_t waiting = 0;
+
+    if (!m_partyState || m_dormantMods.empty())
+    {
+        return {returned, waiting};
+    }
+
+    Party &party = *m_partyState;
+
+    for (DormantContentMod &kept : m_dormantMods)
+    {
+        const SavedContentModFacts *pFacts = current.findFacts(kept.mod.id);
+
+        if (pFacts == nullptr || party.itemTable() == nullptr)
+        {
+            continue;
+        }
+
+        std::erase_if(kept.items, [&party, &returned, &kept, pFacts](const DormantContentMod::Item &entry)
+            {
+                const uint32_t itemId = entry.item.objectDescriptionId;
+                const ItemDefinition *pItem = party.itemTable()->get(itemId);
+
+                // A newer release gave the number up: the item is no more, whoever has the number now.
+                if (pItem == nullptr || (kept.facts.owns("items", itemId) && !pFacts->owns("items", itemId)))
+                {
+                    std::cerr << "Load: " << kept.mod.id << " no longer has " << entry.itemName
+                              << ", kept in this save; it is dropped\n";
+                    return true;
+                }
+
+                size_t owner = 0;
+
+                for (size_t index = 0; index < party.memberCount(); ++index)
+                {
+                    const Character &member = *party.member(index);
+
+                    if (entry.ownerId != 0 ? member.statsMemberId == entry.ownerId : member.name == entry.ownerName)
+                    {
+                        owner = index;
+                        break;
+                    }
+                }
+
+                InventoryItem item = entry.item;
+                item.width = pItem->inventoryWidth;
+                item.height = pItem->inventoryHeight;
+                item.gridX = 0;
+                item.gridY = 0;
+
+                if (!party.tryGrantInventoryItemStartingAt(owner, item))
+                {
+                    return false;
+                }
+
+                ++returned;
+                return true;
+            });
+        waiting += kept.items.size();
+    }
+
+    // A mod that is on keeps nothing here but what still waits for room.
+    std::erase_if(m_dormantMods, [&current](const DormantContentMod &kept)
+        {
+            return kept.empty()
+                && current.findFacts(kept.mod.id) != nullptr;
+        });
+    return {returned, waiting};
 }
 
 void GameSession::discardMapState(const std::string &mapFileName, bool partyInside)
@@ -4170,6 +4278,7 @@ std::optional<GameSaveData> GameSession::buildSaveData() const
     {
         saveData.contentMods = m_pDataRepository->contentModSaveRecord(saveData);
     }
+    saveData.dormantMods = m_dormantMods;
 
     if (m_outdoorPartyState && m_currentOutdoorWorldState)
     {
@@ -4238,6 +4347,7 @@ void GameSession::restoreFromSaveData(const GameSaveData &saveData)
     m_currentSceneKind = saveData.currentSceneKind;
     m_currentMapFileName = saveData.mapFileName;
     m_mapInstanceId = saveData.mapInstanceId;
+    m_dormantMods = saveData.dormantMods;
     m_gameMinutes = std::max(0.0f, saveData.savedGameMinutes);
     // The ruleset and its state come before the party: restoring the party works out the members' maximum hit and
     // spell points under them and clamps the saved ones to those (under Standard's they would lose what MAW adds).

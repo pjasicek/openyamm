@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Level row, full size</title>
+<meta name="claude:search" content="One full-size 1600x900 mockup of the OpenYAMM character sheet, showing a variant of the Level row that marks trainable levels. Opened from the Level row mockups viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root { color-scheme: dark; } body { margin: 0; background: #0b1112; overflow: auto; } canvas { display: block; }</style>
+</head><body><canvas id="mock" width="1600" height="900"></canvas>
+<script src="mock.js"></script>
+<script>
+{
+  const show = () => {
+    const [variant, state] = location.hash.slice(1).split('-');
+    drawMock(document.getElementById('mock'), VARIANTS[variant] ? variant : 'a', STATES[state] ? state : 'two')
+      .then(() => { document.body.dataset.ready = location.hash; });
+  };
+  addEventListener('hashchange', show);
+  show();
+}
+</script></body></html>

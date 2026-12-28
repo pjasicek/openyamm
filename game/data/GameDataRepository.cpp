@@ -1,6 +1,7 @@
 #include "game/data/GameDataRepository.h"
 
 #include "game/data/GameDataLoader.h"
+#include "game/maps/ModSaveChange.h"
 #include "game/maps/SaveGame.h"
 
 #include <set>
@@ -663,6 +664,32 @@ ContentModSaveRecord GameDataRepository::contentModSaveRecord(const GameSaveData
             }
         }
     }
+
+    // What the save needs to go on without a mod: the maps it ships, and the names of its items the party holds.
+    const std::vector<uint32_t> itemIds = partyItemIds(save);
+
+    for (SavedContentModFacts &facts : record.facts)
+    {
+        for (SavedContentModFacts::Map &map : facts.maps)
+        {
+            if (const MapStatsEntry *pMap = mapStats().findByFileName(map.file))
+            {
+                map.canonicalId = pMap->canonicalId;
+                map.worldId = pMap->worldId;
+            }
+        }
+
+        for (const uint32_t itemId : itemIds)
+        {
+            const ItemDefinition *pItem = facts.owns("items", itemId) ? itemTable().get(itemId) : nullptr;
+
+            if (pItem != nullptr)
+            {
+                facts.itemNames.emplace(itemId, pItem->name);
+            }
+        }
+    }
+
     return record;
 }
 } // namespace OpenYAMM::Game

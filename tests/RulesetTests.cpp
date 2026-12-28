@@ -769,15 +769,17 @@ size_t findValue(const std::vector<uint8_t> &bytes, const T &value)
 // Saves from version 175 end the summary block with the playthrough id and the time played up to the save (an empty
 // string and 0 in these saves); older ones keep the id before the statistics timeline, at the save's end. Moves the
 // id back and cuts the time, the first step for a save then stamped with an older version.
-// Saves before version 236 do not record content mods: cuts the numbers' count (none) that ends the save since
-// version 237 (SaveIndoorResetCarryCuts::erase already cut the mods' count that ends the summary).
+// Saves before version 236 do not record content mods: cuts the two counts (none) that end the save, the numbers' since
+// version 237 and the removed mods' since 245 (SaveIndoorResetCarryCuts::erase already cut the mods' count that ends the
+// summary).
 void eraseEmptyContentModRecord(std::vector<uint8_t> &bytes)
 {
-    REQUIRE(bytes.size() >= sizeof(uint32_t));
-    const size_t offset = bytes.size() - sizeof(uint32_t);
+    constexpr size_t Size = 2 * sizeof(uint32_t);
+    REQUIRE(bytes.size() >= Size);
+    const size_t offset = bytes.size() - Size;
     REQUIRE(std::all_of(bytes.begin() + static_cast<std::ptrdiff_t>(offset), bytes.end(),
         [](uint8_t value) { return value == 0; }));
-    eraseBytes(bytes, offset, sizeof(uint32_t));
+    eraseBytes(bytes, offset, Size);
 }
 
 void moveSummaryPlaythroughToLegacyPlace(std::vector<uint8_t> &bytes)

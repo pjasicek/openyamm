@@ -169,6 +169,7 @@ add_library(openyamm_game STATIC
     content/CompletionCertificates.cpp
     content/ContentManifest.cpp
     content/ContentModArchive.cpp
+    content/ContentModSetChange.cpp
     content/ModsFolderState.cpp
     mods/ModRegistry.cpp
     mods/ModRegistryClient.cpp
@@ -177,6 +178,7 @@ add_library(openyamm_game STATIC
     content/WorldDecorations.cpp
     content/RulesetDefinition.cpp
     content/RulesetOptions.cpp
+    content/StartParty.cpp
     items/InventoryItemUseRuntime.cpp
     items/AlchemyBenchRuntime.cpp
     items/PotionUpkeep.cpp
@@ -374,6 +376,7 @@ add_library(openyamm_game STATIC
     tables/PortraitFrameTable.cpp
     tables/RaceStartingStatsTable.cpp
     tables/RosterTable.cpp
+    maps/ModSaveChange.cpp
     maps/SaveGame.cpp
     scenario/ScenarioHeadlessCommand.cpp
     scenario/ScenarioRuntimeDriver.cpp
@@ -466,6 +469,7 @@ add_library(openyamm_game STATIC
     ui/screens/LoadingOverlayScreen.cpp
     ui/screens/NewGameScreen.cpp
     ui/screens/NewGameScreenPartySheet.cpp
+    ui/screens/NewGameScreenStarts.cpp
     ui/screens/PartyCreationSheet.cpp
     ui/screens/WinGameScreen.cpp
     scene/IndoorSceneRuntime.cpp

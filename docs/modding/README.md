@@ -6,7 +6,11 @@ command below from the core's root unless it says otherwise; `<mod repo>` is the
 
 ## Check support in this build
 
-Use the game and Map Studio from the same checkout. This guide describes v3.30.
+Use the game and Map Studio from the same checkout. This guide describes v3.30 and what comes after it.
+v3.30 lacks `api: "1.3"` and what needs it: `defeats`, where a defeated party wakes
+([Maps](MAPS.md#where-a-defeated-party-wakes)), and `renumbered`, new numbers for old saves
+([below](#when-numbers-clash-or-a-block-is-full)). It also refuses a mod over 1 GiB unpacked
+or 4096 files; later versions take 4 GiB and 16384 files.
 v3.29 lacks `api: "1.2"` and what needs it: the title, place and link fields of `quests`
 ([Tables](TABLES.md)), a target's hit points in the damage hook, `evt.GetMapActorHp`, `evt.SetMapActorHp`,
 `evt.ReviveMapActor`, `evt.QuestGold`, `evt.ShareGift`, `evt.LearnSpell`, `ReputationInCurrentLocation`, a price
@@ -53,7 +57,9 @@ patchable fields and attachment slots. See [Tables](TABLES.md) for the operation
   their own, [HOUSES_AND_NPCS.md](HOUSES_AND_NPCS.md)), `hand_ins` (check QBits and an item,
   take it, reward item, gold, experience, set QBits, all or nothing), `kill_credits`.
 - Travel: new destinations (`transport_locations`) attached to the game's boats and stables; walking over an edge
-  of the mod's outdoor map onto another of its maps (`map_navigation`, [MAPS.md](MAPS.md#the-edge-of-an-outdoor-map)).
+  of the mod's outdoor map onto another of its maps (`map_navigation`, [MAPS.md](MAPS.md#the-edge-of-an-outdoor-map));
+  where a party defeated on its maps wakes, by QBits, and the movie shown (`defeats`,
+  [MAPS.md](MAPS.md#where-a-defeated-party-wakes)).
 - New monsters: `monster_stats`, `monster_descriptors`, `monster_drops`, the mod's own 3D models and sounds
   (`actor_models`, `actor_sounds` bindings), relations, modifiers, shields and Lua behaviours
   ([MONSTERS.md](MONSTERS.md)).
@@ -163,7 +169,9 @@ Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod 
    declares for that record's lookup, so the declared blocks are all the numbers a mod takes, which is what the
    registry's allocation list compares. A changed field of a shipped row (a patch) needs no block. Declare a domain
    only when the mod has records in it: the game keeps a declared block from every other mod even while it is empty,
-   so two mods with the same unused block cannot be on together. When a record needs a new
+   so two mods with the same unused block cannot be on together. Leave a big mod room to grow, topics above all: a
+   mod has one block for each lookup, and after a release it can hardly move
+   ([when numbers clash or a block is full](#when-numbers-clash-or-a-block-is-full)). When a record needs a new
    domain, `$O mod ids $M/mods/$ID <domain>... --allocations ../allocations.json` adds its block to `mod.yml` (domains:
    maps, qbits, npcs, npc_topics, npc_texts, houses, items, transport_locations, monsters, decorations, sprites,
    sounds, music, roster, characters, player_bits, awards, autonotes, npc_greetings, transitions, house_movies,
@@ -231,7 +239,8 @@ Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod 
 9. **Check.** `$O mod check $M/mods/$ID --assets $A --mods $M/mods --scenario $M/output/check.yml --allocations
    ../allocations.json` must say `clean`. It checks structure and selected references (the listing is
    checked by `mod zip`, step 12), and warns where the mod's numbers overlap another published mod's (change them
-   before the first release; after it they are the mod's for good). Then run the scenario it wrote, by the absolute
+   before the first release; after it saves hold them:
+   [when numbers clash or a block is full](#when-numbers-clash-or-a-block-is-full)). Then run the scenario it wrote, by the absolute
    path the check prints: the run holds exactly the mod and the mods it requires (`output/check_mods/` and the
    folders it names), starts a new game, loads every map the mod touches, saves, loads the save and checks again:
    `./build/game/openyamm --headless-run-scenario $M/output/check.yml --scenario-no-color`.
@@ -255,7 +264,7 @@ Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod 
     `studio/<project>/bake/` was deleted, comes out of the mod and `pack.sh` exits with status 1 naming the
     `bake.sh` command; bake, then `pack.sh` again until it exits with 0), then steps 9 and 10 again, so that the final
     checks test exactly what is released. Then `$O mod zip $M/mods/$ID --out $M/dist`: it runs the installer's file
-    checks, the game's reader and the listing's checks, refuses a half or stale cook and an archive over the registry's 512 MiB,
+    checks, the game's reader and the listing's checks, refuses a half or stale cook and an archive over the registry's 2 GiB,
     and writes `dist/$ID-<version>.zip` with its SHA-256 (a face atlas's frames after the first stay out, as in the
     game's own packs). The same files always give the same bytes.
 13. **Release.** Commit and push `$M`, then
@@ -280,8 +289,8 @@ true`): a save whose mods differ only by a mod at the same `version` and `save_s
 with a log line and the status line "Loaded with changed files of the mod <name>: what the edit removed may be
 missing." The risk is that: a record, map event or QBit the edit removed or renumbered is still named by the save
 (an item in a pack, a follower, a quest's state, a map's saved state), and shows as missing or wrong until a new game.
-A version its `compatible_from` does not cover, another save schema, a mod turned off or added, another order and every co-op session still refuse. It is
-for authors only: never ask players to turn it on; raise `version` (and `save_schema` when old saves cannot work)
+A version its `compatible_from` does not cover, another save schema, another order and every co-op session still
+refuse, and it does not combine with a mod turned off or added. It is for authors only: never ask players to turn it on; raise `version` (and `save_schema` when old saves cannot work)
 instead.
 
 ## Updating a mod
@@ -299,7 +308,8 @@ map_state_revisions:
 ```
 
 This promises a direct load from every release starting with 0.2.2 in schema 1. Keep all old IDs and their
-meanings, even when you stop dropping an item. Increase the schema and withdraw the promise when campaign
+meanings, even when you stop dropping an item. Only NPC topics can move
+([when numbers clash](#when-numbers-clash-or-a-block-is-full)). Increase the schema and withdraw the promise when campaign
 data needs conversion. Changes to sound, dialogue and balance normally need only a new version.
 
 A local revision starts at 1. Raise it when a saved map variable, timer or placement changes meaning, including
@@ -318,6 +328,69 @@ With both release folders in their source trees under `mods/`, Studio compares t
 `studio/<project>/ids.lock.yml` files too. ZIPs omit those locks. Check warnings for new overlays, moved
 placements and changes to the quest flags awarded for kills. Review scripts, shared maps and timer order.
 Play an old save before publishing. See [save compatibility](../plans/MOD_SAVE_COMPATIBILITY.md) for examples.
+
+## When numbers clash or a block is full
+
+The game never turns two mods on together whose blocks of one lookup overlap, and the registry refuses the release. It
+happens when a mod grows past its block into numbers another mod has. Extending `end` is only safe after a look at
+`allocations.json` **and** at the open submissions of the
+[registry](https://github.com/pjasicek/openyamm-mods/pulls): the list holds published releases only, and an update
+that waits there may already claim the space.
+
+1. **Not released yet, or no save to keep:** choose other numbers and change them everywhere.
+2. **Room beside the block:** extend it (`end`, or `begin` downwards). No number changes, so saves go on.
+3. **Released, no room, NPC topics:** move the whole block and tell the game with `renumbered` (below).
+4. **Released, no room, any other lookup** (items, QBits, maps, NPCs, ...): saves hold those numbers in too many places,
+   and the game cannot renumber them. Ask the other mod's author first, if theirs is the one not yet published. Else
+   raise `save_schema`, drop `compatible_from` and say in the release notes that the version needs a new game.
+
+A released number that is simply gone makes every older save refuse to load, whatever `compatible_from` says ("restore
+the_exiles which supplied npc_topics 61201").
+
+**Moving the topics.** A mod has one `npc_topics` block, so all its topics move, not only those that clash. Keep the
+distances: take the same amount off every number. For example, topics 61201-61576 that become 60201-60576:
+
+```yaml
+version: "1.6.0"
+api: "1.3"                    # OpenYAMM after v3.30
+save_schema: 1                # unchanged
+compatible_from: "0.5.0"      # needed: only saves of these releases are renumbered
+idRanges:
+  npc_topics: {begin: 60201, end: 60999}
+renumbered:
+  npc_topics:
+    - {begin: 61201, end: 61576, to: 60201}   # the old block, and what its first number is now
+```
+
+- Pick the new block by hand, clear of the two lists above and of the old block, with room for every number moved and
+  more to come (`oymap mod ids` only fills in a block `mod.yml` lacks). Taken by the game: 1-10099, 40000-49999 (Xeen),
+  50000-50999 (Hesper) and 62000-64999 (the engine). `oymap mod check --allocations` confirms it.
+- Change the numbers everywhere: `tables/npc_topics.yml`, the `topics` of the attach files, `hand_ins`, `aliases`,
+  and in Lua every `RegisterGlobalEvent`, `SetNPCTopic` and `dialogue_topic`. `text` numbers are `npc_texts`, another
+  lookup: they stay.
+- The game renumbers what it keeps itself. A topic number your script stored with `mod.set` or in a variable is yours to
+  convert.
+- Keep the entry in every later release, for as long as `compatible_from` covers a release with the old numbers. A mod
+  that moves again adds a second entry and points the first at the newest numbers.
+- `oymap mod check --against <old release>` names each old topic without a record under its new number. Then load a save
+  of the old release and talk to an NPC of the mod.
+
+## Adding and removing a mod in a save
+
+Players can turn your mod on in a save made without it, and off in one made with it. The game asks first and keeps a
+copy of the save. Without the mod its items, maps, followers and timers are put away, and they return with it. Its
+quest bits stay in the save.
+
+- `new_game` hooks do not run for a mod added later: set up on `map_enter` or `RegisterMapOnLoadEvent`, guarded by a
+  quest bit or `mod.get`.
+- Set `allow_add_to_save: false` when the mod only works from a new game.
+- Set `allow_remove_from_save: false` when it changes the game's own quests (`replaces_events`, `writes_qbits`) and
+  leaving would strand one: the game cannot undo what a script did. `oymap mod check` reminds you.
+- Both need `api: "1.3"`.
+- A shipped map to which the mod adds only entrances and plain decorations keeps its saved state. One with its chests,
+  items, monsters or decorations the party uses (barrels, crystals, camp fires) starts afresh.
+- What a script changed on NPCs that are not the mod's own, such as a topic it hid, stays changed without the mod. Set
+  it back yourself or do not allow the removal.
 
 ## What only the author does
 

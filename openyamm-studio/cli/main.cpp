@@ -117,7 +117,7 @@ const Command Commands[] = {
         "_ModText/tr texts of its Lua, never run). map-number: a free map number from the mod's or the world's range. "
         "new: a mod repository laid out for a modder (docs/modding/README.md), with number blocks only for "
         "--domains. zip: the release ZIP, its bytes a function of the mod's files alone, after the installer's and "
-        "the listing's checks, at most the registry's 512 MiB",
+        "the listing's checks, at most the registry's 2 GiB",
         OpenYAMM::Studio::runMod},
     {"status", "status <project> [--json]",
         "the project's revision, edits made outside the tool, and its history", OpenYAMM::Studio::runStatus},

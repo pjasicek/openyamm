@@ -13,6 +13,7 @@ namespace OpenYAMM::Game
 class ClassSkillTable;
 class GameDataRepository;
 struct CharacterDollEntry;
+struct MergedCharacterSelectionContinent;
 struct MergedRaceSkillOverride;
 
 // Rules behind the party creation sheet (approach C2 of level_generation/ui/party_creation_study_20261101): what the
@@ -104,6 +105,8 @@ struct RaceStatRule
 };
 
 RaceStatRule raceRuleForBaseStat(int baseStatValue);
+// How far below the race's starting value an attribute can go.
+inline constexpr int CreationMinimumStatOffset = 2;
 std::array<RaceStatRule, CreationStatCount> raceRulesForData(
     const GameDataRepository *pGameData, const std::string &raceName, const std::array<int, CreationStatCount> &baseStats);
 // A race as the sheet names it, in the interface language ("DarkElf" as "Dark Elf").
@@ -161,4 +164,6 @@ CreationPartyCoverage creationPartyCoverage(const CreationReach &reachOf,
 std::string portraitTextureNameForEntry(const CharacterDollEntry &entry);
 // The class's menu icon; a class without an icon of its own shows the icon of the line it comes from.
 std::string classIconTextureName(const std::string &className);
+// The class with the continent's own caster class for another's: Jadame's Priest and Necromancer for Cleric and Sorcerer.
+uint32_t startingCasterClassId(uint32_t classId, const MergedCharacterSelectionContinent &continent);
 } // namespace OpenYAMM::Game

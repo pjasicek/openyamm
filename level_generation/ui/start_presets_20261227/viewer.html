@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Saved starts mockups</title>
+<meta name="claude:search" content="Review page for two proposed additions to OpenYAMM's New Game: ready-made parties for newcomers and saved starts for people who begin many games. Pick a screen to see a live, clickable 1600x900 mockup in the game's dark carved stone and brass style, with real portraits, classes and skills. Below it are the decisions, the seven parties with their points and skills, and the captures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: Fondamento; src: url(assets/fonts/Fondamento-Regular.ttf); }
+:root { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #0b1112; color: #eadfc6; font: 16px/1.55 system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: Fondamento, serif; font-weight: normal; margin: 0; }
+header { padding: 18px 24px 14px; border-bottom: 1px solid #3d453b; }
+h1 { font-size: 36px; line-height: 1.1; color: #efe0bc; }
+header p { margin: 4px 0 0; color: #b9bfb3; max-width: 85ch; }
+main { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 22px; padding: 18px 24px 40px; max-width: 1700px; margin: auto; }
+nav h3 { font-size: 20px; color: #d8bb7c; margin: 14px 0 4px; }
+nav h3:first-child { margin-top: 0; }
+nav button { display: block; width: 100%; min-height: 44px; text-align: left; padding: 8px 12px; border: 1px solid transparent; background: none; color: #cfd2c4; font: 15px/1.35 system-ui, sans-serif; cursor: pointer; }
+nav button:hover { background: #b8a25d16; }
+nav button[aria-current=true] { border-color: #a28d5e; background: #a18a4430; color: #f5dfae; }
+:focus-visible { outline: 2px solid #f0d7a2; outline-offset: 2px; }
+.frame { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #5d5640; background: #04090b; }
+.frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.bar { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; margin-top: 12px; }
+.bar label { display: flex; align-items: center; gap: 8px; min-height: 44px; color: #9fdcea; cursor: pointer; }
+.bar input { width: 20px; height: 20px; accent-color: #7fd6e8; }
+h2 { font-size: 27px; line-height: 1.2; color: #efe0bc; }
+section h3 { font-size: 22px; color: #e8d1a4; margin-top: 18px; }
+a { color: #e3c98f; }
+#about { margin: 4px 0 0; max-width: 75ch; }
+section { margin-top: 34px; }
+section p, section li { margin: 8px 0; max-width: 78ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 40px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; margin-top: 8px; font-size: 15px; }
+th { text-align: left; font-weight: 600; color: #d8bb7c; }
+th, td { padding: 7px 18px 7px 0; border-bottom: 1px solid #2c3531; vertical-align: top; }
+td.n { white-space: nowrap; } td img { vertical-align: middle; }
+.caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+.caps a { color: #cfd2c4; font-size: 14px; text-decoration: none; }
+.caps img { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #3d453b; margin-bottom: 4px; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; } header { padding: 14px 16px; }
+  nav { order: 2; display: flex; flex-wrap: wrap; gap: 4px; } nav h3 { width: 100%; } nav button { width: auto; flex: 1 1 150px; border-color: #3d453b; } }
+</style></head>
+<body>
+<header><h1>Ready-made parties and saved starts</h1><p>Mockups for New Game, 27 December 2026. Nothing is built yet. The screens are live: click through them as in the game. </p></header>
+<main>
+  <nav id="nav" aria-label="Screens and states"></nav>
+  <div>
+    <div class="frame"><iframe id="live" title="Live mockup"></iframe></div>
+    <div class="bar"><h2 id="label"></h2><a id="full" target="_blank" rel="noopener">Open full size</a><a id="cap" target="_blank" rel="noopener">Capture</a><label><input type="checkbox" id="marks">Outline what is new</label></div>
+    <p id="about"></p>
+    <section><h2>How it works</h2><ul>
+      <li><b>Ready-made parties</b>, on the party screen: pick a row, and the party is filled in. Everything can still be changed. In Standard, a row warns when a class is not promoted on the chosen continent.</li>
+      <li><b>Saved starts</b>, on the continent screen: continent, rules, scenario and the whole party. Three clicks to play.</li>
+      <li>Heroes get random names from the game's own list, as today. The names shown here come from that list.</li></ul></section>
+    <section><h2>The seven parties</h2><p>Attributes a class does not use are lowered by 2, the most the game allows, and the points returned go to the ones it does. Every hero ends with 0 points left and picks two skills; a script checks this against the game's tables. The parties have not been played yet.</p><div id="parties"></div></section>
+    <section><h2>All captures</h2><div class="caps" id="caps"></div></section>
+  </div>
+</main>
+<script src="data.js"></script><script src="heroes.js"></script><script src="mock.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const screens = Object.values(MOCK.SCREENS);
+  const all = Object.assign({}, ...screens.map(s => s.states));
+  $('nav').innerHTML = screens.map(s => `<h3>${s.title}</h3>` + Object.entries(s.states).filter(([, v]) => !v.hidden).map(([k, v]) => `<button data-key="${k}">${v.label}</button>`).join('')).join('');
+  $('caps').innerHTML = screens.map(s => Object.entries(s.states).filter(([, v]) => !v.hidden).map(([k, v]) => `<a href="captures/${k}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="captures/${k}.jpg" alt="">${v.label}</a>`).join('')).join('');
+  const STAT = ['Might', 'Intellect', 'Personality', 'Endurance', 'Accuracy', 'Speed', 'Luck'];
+  const row = (p, h) => {
+    const d = HEROES[`${p.ruleset}:${h.pc}:${h.cls}`], skill = id => d.skills.find(s => s[0] === id)[1];
+    return `<tr><td class="n"><img src="assets/classes/${h.cls.toLowerCase()}.png" alt="" width="28" height="28"> ${d.className}</td><td class="n">${d.race}</td><td>${h.add.map((v, i) => v ? `${STAT[i]} ${v > 0 ? '+' : '−'}${Math.abs(v)}` : '').filter(Boolean).join(', ')}</td><td>${h.picks.map(skill).join(', ')}</td></tr>`;
+  };
+  $('parties').innerHTML = PARTIES.map(p => `<h3>${p.ruleset === 'maw' ? 'MAW' : 'Standard'} ${p.id.slice(3)}${p.tag ? ` · ${p.tag}` : ''}</h3><div class="scroll"><table><tr><th>Class</th><th>Race</th><th>Points</th><th>Skills</th></tr>${p.heroes.map(h => row(p, h)).join('')}</table></div>`).join('');
+  const show = key => {
+    $('label').textContent = all[key].label;
+    $('about').textContent = all[key].about;
+    $('full').href = `mock.html#${key}`;
+    $('cap').href = `captures/${key}.jpg`;
+    for (const b of $('nav').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.key === key);
+    if (location.hash.slice(1) !== key) history.replaceState(null, '', `#${key}`);
+  };
+  const mark = () => $('live').contentWindow.postMessage({ marks: $('marks').checked }, '*');
+  const pick = key => { const k = all[key] ? key : 'enroth-std4'; $('live').src = `mock.html#${k}`; show(k); };
+  $('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.key); });
+  $('marks').addEventListener('change', mark);
+  addEventListener('message', e => { if (e.source === $('live').contentWindow && all[e.data?.mock]) { show(e.data.mock); mark(); } });
+  addEventListener('hashchange', () => pick(location.hash.slice(1)));
+  pick(location.hash.slice(1));
+}
+</script></body></html>

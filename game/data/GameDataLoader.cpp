@@ -1281,6 +1281,7 @@ void GameDataLoader::setContentMods(std::vector<ContentModManifest> mods)
             {
                 m_contentModSaveRecord.owners.push_back({claim.domain, mod.id, claim.id});
             }
+            m_contentModSaveRecord.facts.push_back(savedContentModFacts(mod));
         }
     }
 }
@@ -3390,6 +3391,55 @@ bool GameDataLoader::bindContentModMaps(const Engine::AssetFileSystem &assetFile
         return found->second ? &*found->second : nullptr;
     };
 
+    // Where a party defeated on the mods' maps wakes (mod.yml `defeats`): the map, the place on it and the movie exist.
+    for (const std::string &problem : contentModDefeatProblems(m_contentMods,
+             [this](const std::string &file) { return m_mapStats.findByFileName(file) != nullptr; },
+             [&assetFileSystem](const std::string &stem)
+             {
+                 const std::vector<std::string> movies = assetFileSystem.enumerate("Videos/Cutscenes");
+                 return std::any_of(movies.begin(), movies.end(),
+                     [&stem](const std::string &movie) { return toLowerCopy(movie) == stem + ".ogv"; });
+             }))
+    {
+        problems.push_back(problem);
+    }
+
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        for (size_t index = 0; index < mod.defeats.size(); ++index)
+        {
+            const ContentModDefeat &defeat = mod.defeats[index];
+            const MapStatsEntry *pWakeMap = m_mapStats.findByFileName(defeat.wakeMap);
+
+            if (pWakeMap == nullptr)
+            {
+                continue;
+            }
+
+            const auto &[x, y, z] = defeat.position;
+            const std::string place = mod.id + " mod.yml: defeats rule " + std::to_string(index + 1) + ": ["
+                + std::to_string(x) + ", " + std::to_string(y) + ", " + std::to_string(z) + "] ";
+
+            if (defeat.wakeMap.ends_with(".odm"))
+            {
+                if (std::abs(x) > ContentModOutdoorTerrainLimit || std::abs(y) > ContentModOutdoorTerrainLimit)
+                {
+                    problems.push_back(place + "lies outside the terrain of " + defeat.wakeMap);
+                }
+            }
+            else if (const IndoorMapData *pGeometry = indoorGeometry(*pWakeMap); pGeometry == nullptr)
+            {
+                problems.push_back(place + "could not be checked: the geometry of " + defeat.wakeMap
+                    + " could not be read");
+            }
+            else if (!MapAssetLoader::findContentModAdditionSector(*pGeometry, x, y, z))
+            {
+                problems.push_back(place + "lies in no sector of " + defeat.wakeMap + ": the party wakes on a floor "
+                    "of the map");
+            }
+        }
+    }
+
     for (const ContentModManifest &mod : m_contentMods)
     {
         for (const ContentModMapEntry &map : mod.maps)
@@ -3559,6 +3609,11 @@ bool GameDataLoader::bindContentModMaps(const Engine::AssetFileSystem &assetFile
                 }
 
                 set.decorationIds.push_back(decorationId.value_or(0));
+                const DecorationEntry *pDecoration =
+                    addition.kind == ContentModMapAdditionDecoration && decorationId
+                    ? decorations->resolveMapDecoration(*decorationId, addition.decoration).pEntry : nullptr;
+                set.numberedDecorations.push_back(pDecoration != nullptr
+                    && resolveInteractiveDecorationBindingSpec(*pDecoration, addition.decoration).has_value());
                 set.monsterIds.push_back(0);
                 set.actorMonsterIds.emplace_back();
 
@@ -5598,7 +5653,7 @@ bool GameDataLoader::preflightContentMods(
     AdventureScenario scenario,
     std::vector<std::string> &problems, const GameSaveData *pSave) const
 {
-    if (m_contentMods.empty())
+    if (m_contentMods.empty() && pSave == nullptr)
     {
         return true;
     }

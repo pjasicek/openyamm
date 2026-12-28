@@ -291,6 +291,9 @@ TEST_CASE("content mod saves: the summary of version 237 names the mods, and a s
         bytes.erase(bytes.begin() + std::ptrdiff_t(*it));
     }
 
+    // Remove what version 245 added: the count of the mods' facts, both current scenes' part (GameSaveData has them
+    // always) and the count of removed mods.
+    bytes.resize(bytes.size() - 2 * sizeof(uint32_t) - 2 * (2 * sizeof(uint64_t) + 3 * sizeof(uint32_t) + 1));
     // Remove the v238 fixed owner count and the two pairs of map signatures.
     bytes.resize(bytes.size() - sizeof(uint32_t) - 4 * sizeof(uint64_t));
     const uint32_t previous = 237;

@@ -668,3 +668,11 @@ RegisterGlobalNpcEnterHook(65304, "MMerge Enroth path topics", function(context)
         end
     end
 end)
+
+-- Magical liquid: magic resistance is Mind, Body and Spirit here (MM6.AddMagicResistance in mm6_common.lua, #231).
+ReplaceGlobalEvent(1735, nil, function()
+    evt.StatusText("+1 Mind, Body and Spirit resistance permanent")
+    MM6.AddMagicResistance(1)
+    SetAutonote(491) -- Magical liquid.
+    evt.ChangeEvent(1730)
+end)

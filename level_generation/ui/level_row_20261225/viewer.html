@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Level row mockups</title>
+<meta name="claude:search" content="Review page for the Level row of the OpenYAMM character sheet: three ways to show how many levels a character can train, next to today's v3.30 row and the older v3.29 one. Compare the rows, then pick a variant and a state to see the live 1600x900 screen. Dark carved stone game style.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #0b1112; color: #eadfc6; font: 16px/1.55 system-ui, sans-serif; overflow-x: clip; }
+main { max-width: 1240px; margin: auto; padding: 24px 16px 48px; }
+h1 { font-size: 34px; line-height: 1.1; margin: 0; }
+h2 { font-size: 22px; margin: 36px 0 8px; }
+p { margin: 6px 0; max-width: 70ch; }
+.states, .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; align-items: center; }
+button { min-height: 44px; padding: 8px 14px; border: 1px solid #4a4f42; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+button:hover { background: #b8a25d1c; }
+button[aria-pressed=true] { border-color: #c5a866; background: #a18a4440; }
+:focus-visible { outline: 2px solid #f0d7a2; outline-offset: 2px; }
+#rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+#rows button { padding: 0 0 10px; text-align: left; display: flex; flex-direction: column; }
+#rows canvas { display: block; width: 100%; }
+#rows b, #rows span { padding: 0 12px; }
+#rows b { margin-top: 8px; }
+#rows span { color: #bfc3b5; }
+#screen { display: block; width: 100%; border: 1px solid #5d5640; }
+a { color: #e3c98f; }
+.caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.caps a { font-size: 14px; text-decoration: none; color: #cfd2c4; }
+.caps img { display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 4px; }
+</style></head>
+<body><main>
+<h1>Level row mockups</h1>
+<p>How the character sheet can show the levels you can train, without making them look like levels you have.</p>
+<div class="states" id="states" role="group" aria-label="State"></div>
+<div id="rows"></div>
+<h2 id="label"></h2>
+<p id="about"></p>
+<canvas id="screen" width="1600" height="900"></canvas>
+<div class="bar"><a id="full" target="_blank" rel="noopener">Open full size</a><span id="fit"></span></div>
+<h2>Captures</h2>
+<div class="caps" id="caps"></div>
+<p>The backgrounds are captures of the v3.30 game with test parties. With the well, only the Level row changes here; in the game hit points would rise too. The level 1000 Experience number is cut short exactly as the game draws it today.</p>
+</main>
+<script src="mock.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  let variant = 'a', state = 'two';
+  $('states').innerHTML = Object.entries(STATES).map(([id, s]) => `<button id="state-${id}">${s.name}</button>`).join('');
+  $('rows').innerHTML = Object.entries(VARIANTS).map(([id, v]) =>
+    `<button id="row-${id}"><canvas></canvas><b>${v.name}</b><span>${v.about}</span></button>`).join('');
+  const captures = Object.keys(VARIANTS).flatMap(v => Object.keys(STATES).map(s => [v, s]));
+  $('caps').innerHTML = captures.map(([v, s]) => `<a href="captures/${v}-${s}.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="captures/${v}-${s}.jpg">${VARIANTS[v].name}, ${STATES[s].name.toLowerCase()}</a>`).join('');
+
+  async function show() {
+    for (const id in STATES) $('state-' + id).setAttribute('aria-pressed', id === state);
+    for (const id in VARIANTS) {
+      const button = $('row-' + id);
+      button.setAttribute('aria-pressed', id === variant);
+      const whole = document.createElement('canvas');
+      await drawMock(whole, id, state);
+      const crop = button.querySelector('canvas');
+      const [x, y, w, h] = STATES[state].popup ? [200, 0, 800, 430] : [678, 116, 372, 118];
+      crop.width = w; crop.height = h;
+      crop.getContext('2d').drawImage(whole, x, y, w, h, 0, 0, w, h);
+    }
+    const { free } = await drawMock($('screen'), variant, state);
+    $('label').textContent = `${VARIANTS[variant].name}, ${STATES[state].name.toLowerCase()}`;
+    $('about').textContent = VARIANTS[variant].about;
+    $('full').href = `mock.html#${variant}-${state}`;
+    $('fit').textContent = free === null ? '' : free < 0 ? `Runs ${-free} px into the label.` : `${free} px free between the label and the number.`;
+    document.body.dataset.ready = `${variant}-${state}`;
+  }
+  for (const id in STATES) $('state-' + id).onclick = () => { state = id; show(); };
+  for (const id in VARIANTS) $('row-' + id).onclick = () => { variant = id; show(); };
+  show();
+}
+</script></body></html>

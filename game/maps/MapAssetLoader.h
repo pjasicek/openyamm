@@ -297,6 +297,10 @@ struct MapAssetInfo
     // The number of the first chest the content mods' chest additions took (MapLootContainerSource::containerId), the
     // others following in order: what their handlers open (contentModMapAdditionsLua).
     uint32_t contentModFirstChest = 0;
+    // The identity and the number of decorations the map has without the entrances and decorations content mods added;
+    // 0 when mods added nothing to it.
+    uint64_t contentModBaseIdentity = 0;
+    uint32_t contentModBaseEntities = 0;
     std::optional<OutdoorWeatherProfile> outdoorWeatherProfile;
     std::optional<ScriptedEventProgram> localEventProgram;
     std::optional<ScriptedEventProgram> globalEventProgram;

@@ -234,6 +234,26 @@ elements:
       align_y: middle
       scale: 0.64
       pad_x: 0.0
+  - id: ContinentSelectionSavedStartsButton
+    anchor: top_left
+    offset_x: 628.2667
+    offset_y: 83.2
+    width: 133.3333
+    height: 26.6667
+    z_index: 10
+    visible: true
+    interactive: true
+    asset:
+      default: hud_x2/menus/omenu_button_small_default.png
+    text:
+      value: Saved starts…
+      font: fondamento
+      color: '#e8d1a4'
+      align_x: center
+      align_y: middle
+      scale: 0.4
+      pad_x: 0.0
+    notes: In place of the step text once there is a saved start (saves/starts).
   - id: ContinentSelectionCancelButton
     anchor: top_left
     offset_x: 91.7333

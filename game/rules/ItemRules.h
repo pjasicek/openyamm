@@ -249,6 +249,9 @@ public:
     virtual std::optional<LootFilterFacts> lootFilterFacts(
         const InventoryItem &item,
         const ItemDefinition &itemDefinition) const;
+    // Items no loot filter takes, whatever its rules: quest items (QuestItem in items.txt) and the ordinary scrolls a
+    // quest asks for (LootFilterKeep), which stay plain loot in every other way.
+    static bool sparedByLootFilter(const ItemDefinition &definition);
     // The drops the filter saw this session, for its window's trial of another preset; none without a filter.
     virtual RecentLootDrops *recentLootDrops() const;
     // The gold a filtered item turns into.

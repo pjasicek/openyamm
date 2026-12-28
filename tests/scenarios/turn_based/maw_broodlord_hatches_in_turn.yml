@@ -1,0 +1,31 @@
+# A Broodlord killed on the party's turn as the last monster hatched only once turn-based combat ended (Discord,
+# 2026-12-26): the rules that watch for deaths ran only while monsters acted (TB-23).
+id: turn_based.maw_broodlord_hatches_in_turn
+title: "Turn-based under MAW: a Broodlord killed as the last monster hatches its three Broodlings at once"
+world: mm6
+mode: faithful
+tags: [turn_based, maw, regression]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Lancer, class: Champion, level: 60, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -8928, y: -11319, z: 161, boss_affix: 15}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack, report: true}}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {turn_based: {active: true, report: true}}
+  - assert: {actor_count: {monster_id: 195, boss: true, min: 3, max: 3}}
+  # The Broodlings join the fight.
+  - turn_based_turns: {count: 2}
+  - assert: {turn_based: {active: true, report: true}}

@@ -4487,8 +4487,9 @@ bool updateTurnBasedActorWaitingPresentation(
     actor.aiState = OutdoorWorldRuntime::ActorAiState::Standing;
     actor.moveDirectionX = 0.0f;
     actor.moveDirectionY = 0.0f;
-    actor.velocityX = 0.0f;
-    actor.velocityY = 0.0f;
+    // A push goes on until it is spent (the physics steps of updateTurnBasedPausedActorAnimations).
+    actor.velocityX = actor.pushed ? actor.velocityX : 0.0f;
+    actor.velocityY = actor.pushed ? actor.velocityY : 0.0f;
     actor.velocityZ = 0.0f;
     actor.attackImpactTriggered = false;
 
@@ -9256,8 +9257,8 @@ void OutdoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSecond
             {
                 actor.moveDirectionX = 0.0f;
                 actor.moveDirectionY = 0.0f;
-                actor.velocityX = 0.0f;
-                actor.velocityY = 0.0f;
+                actor.velocityX = actor.pushed ? actor.velocityX : 0.0f;
+                actor.velocityY = actor.pushed ? actor.velocityY : 0.0f;
                 actor.velocityZ = 0.0f;
                 actor.animationTimeTicks += actorTickDelta;
                 actor.actionSeconds = std::max(0.0f, actor.actionSeconds - deltaSeconds);
@@ -9303,7 +9304,8 @@ void OutdoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSecond
 
     // A falling body falls whoever's turn it is, at the real-time pace, as indoors (K-24) and in the original, whose
     // turn-based mode runs the actors' physics in every stage (OY-255): a walker that ran off a roof or a ledge and the
-    // corpse of a flyer come down; nobody walks or flies.
+    // corpse of a flyer come down; nobody walks or flies. A pushed monster (pushActor: Force Wave, Thunderclap) is
+    // thrown back at once too.
     m_turnBasedFallAccumulatorSeconds = std::min(m_turnBasedFallAccumulatorSeconds + deltaSeconds,
         MaxAccumulatedActorUpdateSeconds * m_gameSpeed);
 
@@ -9315,8 +9317,8 @@ void OutdoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSecond
         {
             MapActorState &actor = m_mapActors[actorIndex];
 
-            if (!actor.movementStateInitialized || !actor.movementState.airborne || actor.isInvisible
-                || outdoorActorIsTerminalCorpse(actor) || actorTimeStopped(actor))
+            if (!actor.movementStateInitialized || (!actor.movementState.airborne && !actor.pushed)
+                || actor.isInvisible || outdoorActorIsTerminalCorpse(actor) || actorTimeStopped(actor))
             {
                 continue;
             }
@@ -9324,16 +9326,24 @@ void OutdoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSecond
             const MonsterTable::MonsterStatsEntry *pStats =
                 m_pMonsterTable != nullptr ? m_pMonsterTable->findStatsById(actor.monsterId) : nullptr;
 
-            if (pStats == nullptr || pStats->canFly)
+            if (pStats == nullptr || (pStats->canFly && !actor.pushed))
             {
                 continue;
             }
 
             // The paused presentation above stands the actor still every frame; its fall goes on at the speed the last
-            // step left it with, straight down.
-            actor.velocityX = 0.0f;
-            actor.velocityY = 0.0f;
-            actor.velocityZ = actor.movementState.verticalVelocity;
+            // step left it with, straight down unless a push carries it.
+            if (!actor.pushed)
+            {
+                actor.velocityX = 0.0f;
+                actor.velocityY = 0.0f;
+            }
+
+            if (!pStats->canFly)
+            {
+                actor.velocityZ = actor.movementState.verticalVelocity;
+            }
+
             applyOutdoorActorPhysicsStep(actorIndex, *pStats, inactiveActorMask);
         }
 

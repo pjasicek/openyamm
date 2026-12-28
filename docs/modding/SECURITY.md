@@ -12,7 +12,8 @@ a read or write outside a buffer. This page says what holds that line and the ru
 - **Allowed file types and caps**, defined once in `engine/ModFileRules.h` (`ModFileExtensions`: yml, lua, blv, odm,
   lighting, lamps, landshade, nav, render, po, png, wav, glb, oytex, txt, md; and mp3 only directly in
   `assets/music/`, at most 24 MiB, and ogv only directly in `assets/videos/`, at most 64 MiB.
-  A mod can contain up to 4096 files, 256 MiB a file, 1 GiB in total,
+  A mod can ship up to 16384 files (a cooked texture is two), 256 MiB a file, 4 GiB in total; its source folder may
+  hold 32768, as the portrait frames and master PNGs `oymap mod zip` leaves out do not count as shipped;
   declared text files at most 8 MiB, `ContentModTextFileLimit`). The installer
   (`game/content/ContentModInstaller.*`), the folder reader (`readContentModFolder`, so a folder copied in by hand
   meets the same rules) and the private folder serving all refuse anything else.

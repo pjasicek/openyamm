@@ -5291,7 +5291,7 @@ end
     return true;
 }
 
-// party_defeat: {wait_seconds, knock_out, expect_map}: the fight goes on until the party is down (knock_out: every
+// party_defeat: {wait_seconds, knock_out, expect_map, expect_movie}: the fight goes on until the party is down (knock_out: every
 // member falls at once), then the game's defeat
 // (world.yml partyDeath: MM9 wakes the party in Arslegard).
 bool runPartyDefeat(
@@ -5305,10 +5305,11 @@ bool runPartyDefeat(
     }
 
     std::string destination;
+    std::string movie;
     std::string failure;
 
     if (!context.runtimeDriver->defeatParty(step.payload["wait_seconds"].as<float>(60.0f),
-            step.payload["knock_out"].as<bool>(false), destination, failure))
+            step.payload["knock_out"].as<bool>(false), destination, movie, failure))
     {
         failures.push_back(stepLocation(step) + ": " + failure);
         syncContextFromRuntime(context);
@@ -5333,6 +5334,14 @@ bool runPartyDefeat(
     {
         failures.push_back(stepLocation(step) + (gameOver ? ": the defeat was a game over" : ": the party woke on "
             + context.runtimeDriver->currentMapFileName() + ", expected a game over"));
+        return false;
+    }
+
+    if (const YAML::Node expectedMovie = step.payload["expect_movie"];
+        expectedMovie && lowerAscii(expectedMovie.as<std::string>()) != lowerAscii(movie))
+    {
+        failures.push_back(stepLocation(step) + ": the defeat's movie was '" + movie + "', expected '"
+            + expectedMovie.as<std::string>() + "'");
         return false;
     }
 
@@ -11861,7 +11870,8 @@ bool runLoadGame(
     // expect_failure: the load must be refused; the game in progress stays (audit STD3-1).
     const bool expectFailure = step.payload.IsMap() && step.payload["expect_failure"].as<bool>(false);
     const bool loaded = context.runtimeDriver->loadGameFromPath(path, failure,
-        step.payload.IsMap() && step.payload["approve_mod_upgrade"].as<bool>(false));
+        step.payload.IsMap() && (step.payload["approve_mod_upgrade"].as<bool>(false)
+            || step.payload["approve_mod_changes"].as<bool>(false)));
 
     // expect_status: the refusal must give this reason (the status line's text), so a damaged save or another
     // failure cannot pass for the refusal a scenario means.

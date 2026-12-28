@@ -1,0 +1,56 @@
+# A content mod's own defeat rules (mod.yml `defeats`, game/content/ContentModDefeats.h): fixtures/content_defeat turns on
+# fc_fall, a new MM7 map (a copy of the Arena's geometry) with three rules. The first whose QBits hold decides where a
+# party defeated there wakes and which movie plays; on a map of the game the continent's death map stays.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_defeat.yml --scenario-no-color
+id: mods.content_defeat
+title: "Content mods: a defeat on a mod's map wakes the party where the mod says, by QBits, with the mod's movie"
+world: mm7
+mode: faithful
+tags: [mods, travel]
+mods:
+  fixture: fixtures/content_defeat
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_fall 1.0.0: on, content mod"}
+
+  # No QBit: the mod's own map, no movie.
+  - load_map: {map: fc_fall.blv}
+  - advance_runtime: {seconds: 0.5}
+  - set_pose: {map: fc_fall.blv, x: 3849, y: 5000, z: 1, yaw_degrees: 0}
+  - party_defeat: {knock_out: true, wait_seconds: 5, expect_map: fc_fall.blv, expect_movie: ""}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: fc_fall.blv, party_position: {x: 3849, y: 5770, radius: 64}}
+  - assert: {condition: {name: unconscious, present: false, member_index: 0}}
+
+  # The first rule's QBit, across a save and a load: Evenmorn, the mod's own movie.
+  - setup_shortcut: {kind: set_qbit, id: 145001}
+  - save_game: {name: town_lost}
+  - load_game: {name: town_lost}
+  - advance_runtime: {seconds: 0.5}
+  - party_defeat:
+      knock_out: true
+      wait_seconds: 5
+      expect_map: out09.odm
+      expect_movie: "@mods/fc_fall/assets/videos/fc_fall"
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: out09.odm, party_position: {x: 8700, y: -3176, radius: 64}}
+
+  # The bit the first rule wants clear: the second rule, a cutscene of the game.
+  - setup_shortcut: {kind: set_qbit, id: 145002}
+  - load_map: {map: fc_fall.blv}
+  - advance_runtime: {seconds: 0.5}
+  - party_defeat:
+      knock_out: true
+      wait_seconds: 5
+      expect_map: out09.odm
+      expect_movie: Videos/Cutscenes/7losegame
+  - advance_runtime: {seconds: 0.5}
+
+  # On a map of the game the mod's rules do nothing: Emerald Island while its contest is unfinished.
+  - party_defeat:
+      knock_out: true
+      wait_seconds: 5
+      expect_map: 7out01.odm
+      expect_movie: Videos/Cutscenes/7losegame

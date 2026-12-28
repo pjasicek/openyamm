@@ -230,6 +230,39 @@ flatter land or turn it along the slope.
   picture with a dark band and a slot there: `examples/mods/bloodmoon_isle/source/make_loading.py`). `oymap mod
   check` and the game refuse a row that breaks a rule.
 
+## Where a defeated party wakes
+
+Without a rule of its own, a party defeated on a mod's map wakes on the death map of the map's continent (New Sorpigal,
+Harmondale, ...). `defeats` in `mod.yml` (`api: "1.3"`, after v3.30) gives the mod's own new maps another place, by QBits
+if wanted, and another movie:
+
+```yaml
+defeats:
+  # Once the town has fallen (and is not retaken): the camp, with the mod's own movie.
+  - maps: [exiles_town.odm, exiles_castle.blv]
+    wake: {map: exiles_camp.odm, at: [1200, -3400, 96], facing: 90}
+    video: assets/videos/exiles_fall.ogv
+    qbits: [150010]
+    not_qbits: [150011]
+  # Any other defeat on a map of the mod: the town, with the movie its continent shows.
+  - wake: {map: exiles_town.odm, at: [512, 2048, 160]}
+```
+
+- The rules are read in order; the first that lists the map and whose QBits hold wins (every one of `qbits` set, every
+  one of `not_qbits` clear; any QBit may be asked, 1 to 16 in each list). So the general rule goes last. When none
+  holds, the continent's death map stays. At most 64 rules.
+- `maps`: the mod's own new maps; left out, all of them. A shipped map keeps its own death map.
+- `wake`: a map of the mod, of a mod it requires or of the game. Indoors the point lies on a floor of a sector; `facing`
+  is in degrees, 0 = east, counter-clockwise.
+- `video`: a movie of the mod (`assets/videos/<name>.ogv`, the limits of an
+  [ending's movie](OPTIONS_AND_ENDINGS.md#ending-presentation)), a cutscene of the game by its name (`7losegame`), or
+  `none`. Left out, the movie the defeat would show without the rule.
+- What a defeat costs stays the game's and the ruleset's. A party under Guardian Angel still wakes at its last temple.
+
+`oymap mod check` and the game refuse a wake map or cutscene that does not exist; the game also checks the point. Test
+it with the scenario step `party_defeat: {knock_out: true, expect_map: ..., expect_movie: ...}`
+(`tests/scenarios/mods/content_defeat.yml`).
+
 ## Play and test
 
 Install the build into a mount folder and play the project's `playtest.yml` headless (form:

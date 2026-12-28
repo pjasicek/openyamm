@@ -379,6 +379,11 @@ std::optional<LootFilterFacts> ItemRules::lootFilterFacts(const InventoryItem &,
     return std::nullopt;
 }
 
+bool ItemRules::sparedByLootFilter(const ItemDefinition &definition)
+{
+    return definition.hasContentFlag("QuestItem") || definition.hasContentFlag("LootFilterKeep");
+}
+
 RecentLootDrops *ItemRules::recentLootDrops() const
 {
     return nullptr;

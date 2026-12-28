@@ -404,7 +404,7 @@ bool scaffoldMod(const ModScaffoldRequest &request, ModScaffoldResult &result, s
 // `out` a folder or empty (the current folder): <out>/<id>-<version>.zip. An archive over ModZipMaxBytes, the most
 // the registry takes (openyamm-mods tools/registry_lib.py MAX_ZIP_BYTES), is refused and nothing is written
 // (`maxBytes` lower only in tests).
-constexpr uintmax_t ModZipMaxBytes = uintmax_t(512) * 1024 * 1024;
+constexpr uintmax_t ModZipMaxBytes = uintmax_t(2) * 1024 * 1024 * 1024;
 
 struct ModZipResult
 {

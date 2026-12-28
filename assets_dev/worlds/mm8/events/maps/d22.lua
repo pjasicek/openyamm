@@ -126,7 +126,7 @@ RegisterEvent(5, nil, function()
             evt.SetFacetBit(5, FacetBits.IsSecret, 0)
             return
         end
-        if evt._IsNpcInParty(34) then
+        if evt.CanPlayerAct(34) then
             if IsQBitSet(QBit(28)) then -- Bring the Nightshade Brazier to the Necromancers' Guild leader, Sandro. The Brazier is in the Temple of the Sun. - Given and taken by Sandro (area 6). Taken when Qbit 27 set.
                 evt.SetFacetBit(5, FacetBits.IsSecret, 1)
                 return
@@ -142,7 +142,7 @@ RegisterEvent(5, nil, function()
                 evt.SetFacetBit(5, FacetBits.IsSecret, 0)
                 return
             end
-            if evt._IsNpcInParty(34) then
+            if evt.CanPlayerAct(34) then
                 if IsQBitSet(QBit(28)) then -- Bring the Nightshade Brazier to the Necromancers' Guild leader, Sandro. The Brazier is in the Temple of the Sun. - Given and taken by Sandro (area 6). Taken when Qbit 27 set.
                     evt.SetFacetBit(5, FacetBits.IsSecret, 1)
                     return
@@ -158,7 +158,7 @@ RegisterEvent(5, nil, function()
             evt.SetFacetBit(5, FacetBits.IsSecret, 0)
             return
         end
-        if evt._IsNpcInParty(34) then
+        if evt.CanPlayerAct(34) then
             if IsQBitSet(QBit(28)) then -- Bring the Nightshade Brazier to the Necromancers' Guild leader, Sandro. The Brazier is in the Temple of the Sun. - Given and taken by Sandro (area 6). Taken when Qbit 27 set.
                 evt.SetFacetBit(5, FacetBits.IsSecret, 1)
                 return
@@ -167,7 +167,7 @@ RegisterEvent(5, nil, function()
         evt.SetFacetBit(5, FacetBits.IsSecret, 0)
         return
     elseif HasPlayer(34) then -- Dyson Leyland
-        if evt._IsNpcInParty(34) then
+        if evt.CanPlayerAct(34) then
             if IsQBitSet(QBit(28)) then -- Bring the Nightshade Brazier to the Necromancers' Guild leader, Sandro. The Brazier is in the Temple of the Sun. - Given and taken by Sandro (area 6). Taken when Qbit 27 set.
                 evt.SetFacetBit(5, FacetBits.IsSecret, 1)
                 return

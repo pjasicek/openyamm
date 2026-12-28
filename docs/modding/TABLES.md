@@ -58,6 +58,8 @@ you change. The game checks those values after the active ruleset and earlier ch
 A stale expectation fails. Two mods writing the same field conflict unless the later mod requires the earlier
 one, names it in `supersedes` and expects its value. Use `attach` for a free slot in a topic list or route.
 See [houses and NPCs](HOUSES_AND_NPCS.md) and [the composition rules](../NAMED_MODS.md#content-mods-format-2-as-built-so-far).
+Released numbers stay. For a full block or a clash with another mod, see
+[when numbers clash](README.md#when-numbers-clash-or-a-block-is-full).
 
 ## Adding records
 

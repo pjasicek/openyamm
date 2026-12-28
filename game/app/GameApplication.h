@@ -36,6 +36,7 @@
 #include "game/debug/VideoCapture.h"
 #include "game/debug/ScreenshotTour.h"
 #include "game/debug/MenuInputTour.h"
+#include "game/maps/ModSaveChange.h"
 #include "game/maps/SaveGame.h"
 #include "game/scene/IMapSceneRuntime.h"
 #include "game/ui/screens/LoadGameScreen.h"
@@ -275,9 +276,26 @@ private:
     std::optional<MapStartDestination> resolveContinentStartDestination(uint32_t continentId) const;
     std::optional<uint32_t> activeWorldContinentId() const;
     void applyMapStartDestination(const MapStartDestination &destination);
+    // Where a party goes on that stood on a map of a removed mod: where a defeat in the world would leave it.
+    ModSaveReturnPlace returnPlaceOfWorld(const std::string &worldId, const GameSaveData &save) const;
+    // What it takes for the save to go on with the mods that are on; none when they are the save's, when only their
+    // releases differ, or in a co-op session.
+    std::optional<ContentModSetChange> contentModSetChange(const GameSaveData &save) const;
+    std::vector<std::string> refusedContentMods() const;
+    ModSaveChangeReport changeSaveContentMods(GameSaveData &save, const ContentModSetChange &change) const;
+    std::string savedContentModName(const GameSaveData &save, const std::string &id) const;
     std::string resolvePartyDefeatRespawnMapFileName() const;
     MapStartDestination resolvePartyDefeatRespawnDestination() const;
+    // The defeat's movie: its folder and its name without extension; an empty name plays none.
+    struct PartyDefeatCutscene
+    {
+        std::string directory;
+        std::string stem;
+    };
+    PartyDefeatCutscene resolvePartyDefeatCutscene() const;
     std::string resolvePartyDefeatCutsceneStem() const;
+    // The content mod's rule (mod.yml `defeats`) for a defeat here; in an Arena, on the map the party came from.
+    std::optional<ContentModDefeatMatch> partyDefeatModRule() const;
     bool worldPartyDeathApplies() const;
     // world.yml partyDeath `when`: no condition holds, so the defeat is lost (MM9: LoseGame, then the autosave).
     bool partyDefeatIsLost() const;
@@ -312,7 +330,7 @@ private:
     // (contentModSaveMismatch), or a save of another ruleset under which they do not compose. The English detail is
     // for the log; pPlayerText receives the player's sentence (ModsPageText.h). Changes nothing.
     std::string contentModLoadProblem(const GameSaveData &saveData, std::string *pPlayerText = nullptr,
-        bool upgrade = false) const;
+        bool upgrade = false, bool otherMods = false) const;
     // A mod's name for the player, by id (its id when it is not installed).
     std::string contentModName(const std::string &id) const;
     // A co-op session between games (game/coop/CoopSession.h): the frame's part of it, and what the host sends a

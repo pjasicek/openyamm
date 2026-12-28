@@ -132,6 +132,59 @@ uint64_t contentMapRevision(const std::vector<ContentModManifest> &mods, const s
     return changed ? hash.identity() : 0;
 }
 
+uint64_t contentMapBindings(const std::vector<ContentModMapAdditionSet> &sets)
+{
+    LayoutHasher hash(5);
+    uint32_t entity = 0;
+    uint32_t chest = 0;
+    bool bound = false;
+
+    for (const ContentModMapAdditionSet &set : sets)
+    {
+        for (size_t index = 0; index < set.additions.size(); ++index)
+        {
+            const ContentModMapAddition &addition = set.additions[index];
+
+            if (addition.kind == ContentModMapAdditionAmbientSound)
+            {
+                continue;
+            }
+
+            const bool numbered = index < set.numberedDecorations.size() && set.numberedDecorations[index];
+
+            if ((addition.kind == ContentModMapAdditionDecoration || addition.kind == ContentModMapAdditionEntrance)
+                && !numbered)
+            {
+                ++entity;
+                continue;
+            }
+
+            bound = true;
+            hash.add(set.mod);
+            hash.add(addition.id);
+            hash.add(addition.kind);
+            hash.add(uint64_t(index < set.eventIds.size() ? set.eventIds[index] : 0));
+            hash.add(uint64_t(index < set.groupIds.size() ? set.groupIds[index] : 0));
+
+            if (addition.kind == ContentModMapAdditionChest)
+            {
+                hash.add(uint64_t(entity++));
+                hash.add(uint64_t(chest++));
+            }
+            else if (numbered)
+            {
+                ++entity;
+            }
+            else if (index < set.actorMonsterIds.size())
+            {
+                hash.addList(set.actorMonsterIds[index]);
+            }
+        }
+    }
+
+    return bound ? hash.identity() : 0;
+}
+
 uint64_t contentMapPlacements(const std::vector<ContentModMapAdditionSet> &sets, uint32_t firstChest)
 {
     LayoutHasher hash(4);

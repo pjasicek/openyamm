@@ -9,6 +9,7 @@
 #include "game/events/EventRuntime.h"
 #include "game/events/ScriptedEventProgram.h"
 #include "game/party/Party.h"
+#include "game/party/SpellIds.h"
 #include "game/maps/SaveGame.h"
 #include "game/content/RulesetDefinition.h"
 #include "tests/ContentModsTestSupport.h"
@@ -21,6 +22,7 @@
 #include <iterator>
 #include <optional>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -207,6 +209,54 @@ TEST_CASE("content mod characters: a portrait on a game body and its adventurer 
     CHECK(pAdventurer->skills.at("Bow").mastery == SkillMastery::Expert);
     // The game's adventurers are still there.
     CHECK(loader.getRosterTable().get(1) != nullptr);
+}
+
+TEST_CASE("content mod characters: an adventurer has the skills newer than MM8's, with API 1.3")
+{
+    const std::string roster =
+        "- {number: 7001, name: Ysolde, class: Ranger, picture: 7000, voice: 52, level: 30, bow_mastery: E,\n"
+        "   bow_level: 5, fire_mastery: B, fire_level: 2, fire_spells: 3, runes_mastery: E, runes_level: 8,\n"
+        "   fury_mastery: B, fury_level: 3, summoning_mastery: M, summoning_level: 12, arcane_mastery: E,\n"
+        "   arcane_level: 6, arcane_spells: 4, dominion_mastery: G, dominion_level: 20, dominion_spells: 1}\n";
+    OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+    CharacterModFixture fixture;
+    ContentModManifest mod = fixture.mount(assetFileSystem, modTexts(Portrait, roster));
+    CHECK(textContains(contentModTableProblem(mod), "needs content API 1.3 or later"));
+    mod.apiMinor = 3;
+    CHECK(contentModTableProblem(mod).empty());
+
+    GameDataLoader loader;
+    loader.setContentMods({mod});
+    REQUIRE_MESSAGE(loader.loadCommonForGameplay(assetFileSystem), joined(loader.contentModProblems()));
+    const RosterEntry *pAdventurer = loader.getRosterTable().get(Adventurer);
+    REQUIRE(pAdventurer != nullptr);
+    CHECK(pAdventurer->skills.size() == 7);
+
+    Party party = partyOf(loader, 1);
+    REQUIRE(party.recruitRosterMember(*pAdventurer));
+    const Character &member = *party.member(1);
+    const std::vector<std::tuple<std::string, uint32_t, SkillMastery>> skills = {
+        {"Bow", 5, SkillMastery::Expert}, {"FireMagic", 2, SkillMastery::Normal}, {"Runes", 8, SkillMastery::Expert},
+        {"Fury", 3, SkillMastery::Normal}, {"Summoning", 12, SkillMastery::Master},
+        {"ArcaneMagic", 6, SkillMastery::Expert}, {"Dominion", 20, SkillMastery::Grandmaster}};
+
+    for (const auto &[name, level, mastery] : skills)
+    {
+        CAPTURE(name);
+        const CharacterSkill *pSkill = member.findSkill(name);
+        REQUIRE(pSkill != nullptr);
+        CHECK(pSkill->level == level);
+        CHECK(pSkill->mastery == mastery);
+    }
+
+    CHECK(member.knowsSpell(spellIdValue(SpellId::ArcaneMissiles) - 2));
+    CHECK_FALSE(member.knowsSpell(spellIdValue(SpellId::ArcaneMissiles)));
+
+    // The game's own adventurers read as before.
+    const RosterEntry *pShipped = loader.getRosterTable().get(1);
+    REQUIRE(pShipped != nullptr);
+    CHECK(pShipped->skills.contains("Staff"));
+    CHECK_FALSE(pShipped->skills.contains("Runes"));
 }
 
 TEST_CASE("content mod characters: wrong layers, faces, pictures, classes and recruits are refused before a game")

@@ -1,5 +1,7 @@
 #include "game/events/ScriptedEventTimer.h"
 
+#include "game/events/ModLuaApi.h"
+
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -188,6 +190,29 @@ bool sameScriptedEventTimerIdentity(
     return left.registrationIndex == right.registrationIndex;
 }
 
+bool isModObserverTimer(const ScriptedEventTimerDefinition &definition)
+{
+    return definition.sourceEventId >= ModLuaObserverEventFirst && definition.sourceEventId <= ModLuaObserverEventLast;
+}
+
+namespace
+{
+// The definition's place among its owner's observer timers of its scope, from 1, by event number: the order the mod's
+// script made them in.
+uint32_t observerTimerOrdinal(
+    const std::vector<ScriptedEventTimerDefinition> &definitions,
+    const ScriptedEventTimerDefinition &definition)
+{
+    return 1 + uint32_t(std::ranges::count_if(definitions, [&definition](const ScriptedEventTimerDefinition &other)
+        {
+            return isModObserverTimer(other) && other.scope == definition.scope && other.owner == definition.owner
+                && (other.sourceEventId < definition.sourceEventId
+                    || (other.sourceEventId == definition.sourceEventId
+                        && other.registrationIndex < definition.registrationIndex));
+        }));
+}
+}
+
 std::vector<ScriptedEventTimerState> reconcileScriptedEventTimers(
     const std::vector<ScriptedEventTimerState> &savedStates,
     const std::vector<ScriptedEventTimerDefinition> &definitions,
@@ -207,8 +232,14 @@ std::vector<ScriptedEventTimerState> reconcileScriptedEventTimers(
         {
             for (size_t savedIndex = 0; savedIndex < savedStates.size(); ++savedIndex)
             {
-                if (!usedSavedStates[savedIndex]
-                    && sameScriptedEventTimerIdentity(savedStates[savedIndex].definition, definition))
+                const ScriptedEventTimerState &saved = savedStates[savedIndex];
+                const bool same = saved.ownerOrdinal == 0
+                    ? sameScriptedEventTimerIdentity(saved.definition, definition)
+                    : isModObserverTimer(definition) && saved.definition.scope == definition.scope
+                        && saved.definition.owner == definition.owner
+                        && saved.ownerOrdinal == observerTimerOrdinal(definitions, definition);
+
+                if (!usedSavedStates[savedIndex] && same)
                 {
                     matchedIndex = savedIndex;
                     break;
@@ -238,6 +269,7 @@ std::vector<ScriptedEventTimerState> reconcileScriptedEventTimers(
 
         ScriptedEventTimerState state = savedStates[matchedIndex];
         state.definition = definition;
+        state.ownerOrdinal = 0;
         if (state.migratedFromLegacySave)
         {
             state.nextAlarmGameMinutes =

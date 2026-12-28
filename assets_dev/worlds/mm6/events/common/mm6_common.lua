@@ -443,6 +443,28 @@ MM6.Shrines = {
     },
 }
 
+-- MM6's other magic resistance rewards, which MMerge converted to fire (permanent) or water (temporary), raise Mind,
+-- Body and Spirit as the Shrine of Magic does (#231).
+function MM6.AddMagicResistance(amount)
+    AddValue(MindResistance, amount)
+    AddValue(BodyResistance, amount)
+    AddValue(SpiritResistance, amount)
+end
+
+-- Raises the temporary bonuses below `amount` to it; false when none was.
+function MM6.RaiseTemporaryMagicResistance(amount)
+    local raised = false
+
+    for _, bonus in ipairs({MindResistanceBonus, BodyResistanceBonus, SpiritResistanceBonus}) do
+        if not IsAtLeast(bonus, amount) then
+            SetValue(bonus, amount)
+            raised = true
+        end
+    end
+
+    return raised
+end
+
 function MM6.PrayAtShrine(shrine)
     if not IsAtLeast(MonthIs, shrine.month) then
         evt.StatusText(MM6.ShrinePrayMessage)

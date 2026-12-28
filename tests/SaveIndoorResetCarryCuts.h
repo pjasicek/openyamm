@@ -181,8 +181,57 @@ inline void eraseSharedPouch(const OpenYAMM::Game::GameSaveData &save, std::vect
     bytes.erase(bytes.begin() + std::ptrdiff_t(cuts.front()), bytes.begin() + std::ptrdiff_t(cuts.back() + 1));
 }
 
+// Version 244 added Light, Dark, Physical and Magic to each character's four resistance sets and two immunity sets
+// (zero in a test's save).
+inline std::vector<size_t> higherResistanceOffsets(const OpenYAMM::Game::GameSaveData &save)
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData marked = save;
+    size_t characterCount = 0;
+    const auto markCharacter = [&characterCount](Character &character)
+    {
+        for (CharacterResistanceSet *pSet : {&character.baseResistances, &character.permanentBonuses.resistances,
+                 &character.temporaryEventBonuses.resistances, &character.magicalBonuses.resistances})
+        {
+            pSet->light = pSet->dark = pSet->physical = pSet->magic = int(SummoningSpellMarker);
+        }
+        for (CharacterResistanceImmunitySet *pSet : {&character.permanentImmunities, &character.magicalImmunities})
+        {
+            pSet->light = pSet->dark = pSet->physical = pSet->magic = true;
+        }
+        ++characterCount;
+    };
+    for (Character &member : marked.party.members)
+    {
+        markCharacter(member);
+    }
+    for (AdventurersInnMember &innMember : marked.party.adventurersInnMembers)
+    {
+        markCharacter(innMember.character);
+    }
+    for (Mm9PartyHireling &hireling : marked.party.mm9Hirelings)
+    {
+        markCharacter(hireling.character);
+    }
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> changed = serialize(marked);
+    REQUIRE_EQ(plain.size(), changed.size());
+    std::vector<size_t> cuts;
+    for (size_t i = 0; i < plain.size(); ++i)
+    {
+        if (plain[i] != changed[i])
+        {
+            REQUIRE_EQ(plain[i], 0);
+            cuts.push_back(i);
+        }
+    }
+    REQUIRE_EQ(cuts.size(), characterCount * (4 * 4 * sizeof(int32_t) + 2 * 4 * sizeof(bool)));
+    return cuts;
+}
+
 // Version 231 added every buff's display spell (PartyBuffState::displaySpellId; zero in a test's save): the party's
-// buffs, the members' and the MM9 hirelings'. A save older than it lacks version 234's row and 241's pouch too.
+// buffs, the members' and the MM9 hirelings'. A save older than it lacks version 234's row, 241's pouch and
+// 244's resistances too.
 inline std::vector<size_t> buffDisplaySpellOffsets(const OpenYAMM::Game::GameSaveData &save)
 {
     using namespace OpenYAMM::Game;
@@ -223,6 +272,8 @@ inline std::vector<size_t> buffDisplaySpellOffsets(const OpenYAMM::Game::GameSav
     cuts.insert(cuts.end(), rowCuts.begin(), rowCuts.end());
     const std::vector<size_t> pouchCuts = sharedPouchOffsets(save);
     cuts.insert(cuts.end(), pouchCuts.begin(), pouchCuts.end());
+    const std::vector<size_t> resistanceCuts = higherResistanceOffsets(save);
+    cuts.insert(cuts.end(), resistanceCuts.begin(), resistanceCuts.end());
     std::sort(cuts.begin(), cuts.end());
     return cuts;
 }

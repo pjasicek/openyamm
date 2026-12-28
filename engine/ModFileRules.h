@@ -20,10 +20,14 @@ namespace OpenYAMM::Engine
 // every length, count and offset it takes from the file and is fuzzed (tests/fuzz/).
 inline constexpr std::array<std::string_view, 16> ModFileExtensions = {"yml", "lua", "blv", "odm", "lighting", "lamps",
     "landshade", "nav", "render", "po", "png", "wav", "glb", "oytex", "txt", "md"};
-// The most files one mod holds, the largest file and the most bytes in all.
-inline constexpr size_t ModFileCountLimit = 4096;
+// The most files one mod ships, the largest file and the most bytes in all. A cooked texture is two files (desktop and
+// cooked/android/). The registry's CI holds the same numbers (openyamm-mods, tools/registry_lib.py).
+inline constexpr size_t ModFileCountLimit = 16384;
+// The most files an author's mod folder holds, counting the sources `oymap mod zip` leaves out (the portrait frames of
+// a face atlas, the PNGs of cooked pictures), which do not count against ModFileCountLimit.
+inline constexpr size_t ModFolderFileCountLimit = 2 * ModFileCountLimit;
 inline constexpr uintmax_t ModFileSizeLimit = 256u * 1024u * 1024u;
-inline constexpr uintmax_t ModTotalSizeLimit = 1024u * 1024u * 1024u;
+inline constexpr uintmax_t ModTotalSizeLimit = uintmax_t(4) * 1024u * 1024u * 1024u;
 // A mod's music tracks (its `music` table, docs/modding/AUDIO.md): MP3 files directly in assets/music/, read by the
 // game's MP3 demuxer and decoder only (game/audio/MusicStream.cpp), each at most ModMusicFileSizeLimit (about eleven
 // minutes at 256 kbit/s; the largest track the game ships is 12.2 MiB).

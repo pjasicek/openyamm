@@ -37,6 +37,9 @@
         "save_schema",
         "compatible_from",
         "map_state_revisions",
+        "renumbered",
+        "allow_add_to_save",
+        "allow_remove_from_save",
         "requires",
         "translation_for"
       ]
@@ -52,7 +55,7 @@
         "bindings",
         "writes_qbits",
         "replaces_events",
-        "aliases", "settings", "endings"
+        "aliases", "settings", "endings", "defeats"
       ]
     ]
   ],
@@ -85,6 +88,16 @@
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+$"
     },
+    "allow_add_to_save": {
+      "description": "API 1.3. Whether a save made without the mod may go on with it; true when left out. Set it to false when the mod only works from a new game.",
+      "type": "boolean",
+      "default": true
+    },
+    "allow_remove_from_save": {
+      "description": "API 1.3. Whether a save made with the mod may go on without it; true when left out. Set it to false when the mod changes the game's own quests in a way that cannot be undone.",
+      "type": "boolean",
+      "default": true
+    },
     "compatible_from": {
       "description": "API 1.1. The oldest earlier release whose saves this release accepts within the same schema.",
       "type": "string",
@@ -95,6 +108,30 @@
       "type": "object",
       "propertyNames": {"pattern": "^[^A-Z/\\\\]+\\.(blv|odm)$"},
       "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 4294967295}
+    },
+    "renumbered": {
+      "description": "API 1.3, with compatible_from. Blocks of NPC topic numbers that earlier releases used and what the first number of each is now, so that their saves go on. The old block lies clear of the mod's idRanges, the new one inside it.",
+      "type": "object",
+      "required": ["npc_topics"],
+      "additionalProperties": false,
+      "properties": {
+        "npc_topics": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "required": ["begin", "end", "to"],
+            "additionalProperties": false,
+            "x-flow": true,
+            "properties": {
+              "begin": {"type": "integer", "minimum": 1},
+              "end": {"type": "integer", "minimum": 1},
+              "to": {"type": "integer", "minimum": 1}
+            }
+          }
+        }
+      }
     },
     "save_schema": {
       "description": "The version of what this mod writes into a save: raise it when a release changes the meaning of its stored ids or variables. Every mod but a translation add-on declares it.",
@@ -406,6 +443,43 @@
         }
       }
     },
+    "defeats": {
+      "description": "API 1.3. Where a party defeated on the mod's own new maps wakes, and the movie before it. The first rule that lists the map and whose QBits hold wins; with none, the continent's death map.",
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["wake"],
+        "properties": {
+          "maps": {
+            "description": "The mod's own new maps the rule is for; left out, all of them.",
+            "type": "array", "minItems": 1, "uniqueItems": true,
+            "items": {"type": "string", "pattern": "\\.([Oo][Dd][Mm]|[Bb][Ll][Vv])$"}
+          },
+          "wake": {
+            "type": "object", "additionalProperties": false, "required": ["map", "at"],
+            "properties": {
+              "map": {
+                "description": "A map of the mod, of a mod it requires or of the game.",
+                "type": "string", "pattern": "\\.([Oo][Dd][Mm]|[Bb][Ll][Vv])$"
+              },
+              "at": {
+                "type": "array", "minItems": 3, "maxItems": 3, "x-flow": true,
+                "items": {"type": "integer", "minimum": -32767, "maximum": 32767, "x-unit": "map"}
+              },
+              "facing": {
+                "description": "Degrees, 0 = east (+x), counter-clockwise.",
+                "type": "integer", "minimum": -359, "maximum": 359, "x-unit": "deg"
+              }
+            }
+          },
+          "video": {
+            "description": "The mod's own movie (assets/videos/<name>.ogv), a cutscene of the game by its name without extension, or none. Left out: the movie the defeat would show without the rule.",
+            "type": "string", "pattern": "^(assets/videos/[A-Za-z0-9_-]+\\.ogv|[A-Za-z0-9_-]+)$"
+          },
+          "qbits": {"description": "Every one of these QBits is set.", "$ref": "#/$defs/defeatQBits"},
+          "not_qbits": {"description": "Every one of these QBits is clear.", "$ref": "#/$defs/defeatQBits"}
+        }
+      }
+    },
     "aliases": {
       "description": "Names the mod's scripts give its own numbers (mod.item(\"seal\") for 14002), by id domain: {items: {seal: 14002}}. A domain needs the mod's idRanges entry, and each number lies in that range. Names are lower case letters, digits and underscores.",
       "type": "object",
@@ -543,6 +617,10 @@
     }
   },
   "$defs": {
+    "defeatQBits": {
+      "type": "array", "minItems": 1, "maxItems": 16, "x-flow": true,
+      "items": {"type": "integer", "minimum": 1, "maximum": 999999, "x-unit": "index"}
+    },
     "idRange1000": {
       "allOf": [{"$ref": "#/$defs/idRange65535"}, {"properties": {
         "begin": {"maximum": 1000}, "end": {"maximum": 1000}

@@ -6680,7 +6680,7 @@ TEST_CASE("overdune quest completion unlocks roster join")
 
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> localEventProgram = loadSyntheticMapEventProgram(
         "evt.map[1] = function()\n"
-        "    if evt._IsNpcInParty(4) then\n"
+        "    if evt.CanPlayerAct(4) then\n"
         "        evt.SimpleMessage(\"Overdune active\")\n"
         "    else\n"
         "        evt.SimpleMessage(\"Overdune missing\")\n"
@@ -6699,6 +6699,112 @@ TEST_CASE("overdune quest completion unlocks roster join")
         &harness.party()));
     REQUIRE_FALSE(rosterCheckState.messages.empty());
     CHECK_EQ(rosterCheckState.messages.back(), "Overdune active");
+}
+
+TEST_CASE("Alvar's guildhouse hears Overdune only when he travels along and can act")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
+    Party &party = harness.party();
+    const RosterEntry *pOverdune = gameData.rosterTable.get(OverduneRosterId);
+    REQUIRE(pOverdune != nullptr);
+    const std::filesystem::path assets = std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev";
+    std::string luaSource;
+
+    for (const char *pPath : {
+        "engine/scripts/common/event_support.lua",
+        "worlds/mm8/events/common/mm8_common.lua",
+        "worlds/mm8/events/maps/out03.lua"})
+    {
+        const std::vector<uint8_t> bytes = readBinaryFileBytes(assets / pPath);
+        luaSource.append(bytes.begin(), bytes.end());
+        luaSource += "\n\n";
+    }
+
+    std::string error;
+    const std::optional<ScriptedEventProgram> alvar = ScriptedEventProgram::loadFromLuaText(
+        luaSource,
+        "@events/maps/out03.lua",
+        ScriptedEventScope::Map,
+        error);
+    REQUIRE_MESSAGE(alvar.has_value(), error.c_str());
+
+    party.campaign().setQuestBit(25, true);
+    party.campaign().setQuestBit(60, true);
+
+    std::string expectedText;
+    bool reported = false;
+
+    SUBCASE("waiting at the inn: no witness yet")
+    {
+        REQUIRE(party.addAdventurersInnMember(*pOverdune, 0));
+        expectedText = "But where is my eyewitness?";
+    }
+
+    SUBCASE("in the sixth slot")
+    {
+        for (uint32_t rosterId : {3u, 7u, 8u, 9u})
+        {
+            if (party.members().size() < 5)
+            {
+                REQUIRE(party.recruitRosterMember(*gameData.rosterTable.get(rosterId)));
+            }
+        }
+
+        REQUIRE(party.recruitRosterMember(*pOverdune));
+        REQUIRE_EQ(party.members().size(), 6u);
+        REQUIRE_EQ(party.members()[5].rosterId, OverduneRosterId);
+
+        SUBCASE("able to act: the report is given")
+        {
+            reported = true;
+        }
+
+        SUBCASE("poisoned but able to act: the report is given")
+        {
+            REQUIRE(party.applyMemberCondition(5, CharacterCondition::PoisonSevere));
+            reported = true;
+        }
+
+        SUBCASE("dead: he must be healed first")
+        {
+            party.member(5)->conditions.set(static_cast<size_t>(CharacterCondition::Dead));
+            expectedText = "look at the poor Troll!";
+        }
+
+        SUBCASE("unconscious: he must be healed first")
+        {
+            party.member(5)->health = 0;
+            expectedText = "look at the poor Troll!";
+        }
+    }
+
+    SUBCASE("a solo hero cannot take him along: waiting at the inn is enough")
+    {
+        PartySeed seed;
+        seed.members.resize(1);
+        party.seed(seed);
+        party.campaign().setQuestBit(25, true);
+        party.setSoloRun(true);
+        REQUIRE(party.addAdventurersInnMember(*pOverdune, 0));
+        reported = true;
+    }
+
+    if (!reported)
+    {
+        REQUIRE(harness.executeGlobalEvent(42));
+        REQUIRE_FALSE(harness.eventRuntimeState().messages.empty());
+        const std::string &text = harness.eventRuntimeState().messages.back();
+        CHECK_MESSAGE(text.find(expectedText) != std::string::npos, text);
+    }
+
+    EventRuntimeState state = {};
+    EventRuntime runtime = {};
+    REQUIRE(runtime.executeEventById(alvar, std::nullopt, 197, state, &party));
+    CHECK_EQ(party.campaign().hasQuestBit(59), reported);
+    CHECK_EQ(party.campaign().hasQuestBit(13), reported);
+    CHECK_EQ(party.campaign().hasQuestBit(25), !reported);
 }
 
 TEST_CASE("actual roster join rohani full party")

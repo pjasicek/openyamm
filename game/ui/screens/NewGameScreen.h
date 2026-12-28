@@ -2,6 +2,7 @@
 
 #include "game/app/NewGameOptions.h"
 #include "game/content/RulesetDefinition.h"
+#include "game/content/StartParty.h"
 #include "game/data/GameDataRepository.h"
 #include "game/party/Party.h"
 #include "game/party/SpeechIds.h"
@@ -12,6 +13,7 @@
 #include <SDL3/SDL.h>
 
 #include <array>
+#include <filesystem>
 #include <functional>
 #include <map>
 #include <memory>
@@ -25,6 +27,7 @@ namespace OpenYAMM::Game
 {
 class GameAudioSystem;
 class MawRules;
+struct ContentModManifest;
 struct GameRules;
 
 class NewGameScreen : public MenuDesignScreen
@@ -74,6 +77,9 @@ public:
     ~NewGameScreen() override;
 
     AppMode mode() const override;
+    // Where the starts are kept (savedStartFolder) and the content mods of this start of the game; without it the
+    // screen keeps none and offers none.
+    void configureSavedStarts(std::filesystem::path folder, const std::vector<ContentModManifest> *pMods);
     void prepareForFirstFrame();
     void onEnter() override;
     void onExit() override;
@@ -88,6 +94,7 @@ public:
     enum class FlowStage
     {
         ContinentSelection,
+        SavedStarts,
         CharacterCreation
     };
 
@@ -117,6 +124,10 @@ public:
         bool nameTyped = false;
         std::string nameEditBuffer;
         std::string statusMessage;
+        // A saved start's hero whose class or portrait is not offered here: the class they had (English), and whether
+        // a new portrait has to be chosen. They are not ready until the player chooses; nothing is put in its place.
+        std::string lostClassName;
+        bool lostPortrait = false;
     };
 
     // The party creation sheet's popups (approach C2, level_generation/ui/party_creation_study_20261101).
@@ -129,6 +140,7 @@ public:
         MasteryTable,
         PartyBoard,
         StartingAlone,
+        ReadyParties,
     };
 
     // How a party of one starts (issue #218): open to companions, a solo run, or MAW's one-hero challenge.
@@ -153,6 +165,7 @@ public:
     // Whether the continent can start a game: its selection row, its start map (continent_settings.txt death map 1)
     // and that map in its world's package.
     bool continentOffered(const std::string &continentKey) const;
+    bool continentOffered(const std::string &continentKey, const RulesetSelection &ruleset) const;
     // A continent card's start line: the chosen scenario layer's own (LayerDefinition::cardCaptions), else the card's.
     std::string continentCardCaption(const MergedCharacterSelectionContinent &continent);
     void drawCharacterCreation(float deltaSeconds);
@@ -235,9 +248,82 @@ public:
     // The rows that choose it, below the button that adds an adventurer; true when one was clicked.
     bool drawAloneStyles(const Rect &roster, float top, bool input);
     void drawStartingAlonePopup();
+
+    // Ready-made parties and saved starts (NewGameScreenStarts.cpp;
+    // level_generation/ui/start_presets_20261227/README.md).
+    enum class StartDialog
+    {
+        None,
+        Save,
+        Keep,
+        Rename,
+    };
+    struct BuiltHero
+    {
+        CreationState state;
+        // Whether everything the start names is there: portrait, class, attributes and skills.
+        bool whole = false;
+    };
+    // The heroes as party creation would make them on the chosen continent, under m_aloneStyle.
+    // swapCasters: the continent's own caster class stands in for another's, as in the portrait defaults.
+    std::vector<BuiltHero> buildStartHeroes(const std::vector<StartMember> &members, bool swapCasters);
+    void setPartyStates(std::vector<BuiltHero> heroes);
+    // The ready-made parties whose every hero can be made here, those without a promotion warning first.
+    void rebuildReadyParties();
+    // The party's classes that Standard's quests do not promote on the chosen continent.
+    std::vector<std::string> unpromotedClasses(const std::vector<BuiltHero> &heroes) const;
+    std::string promotionWarning(const std::vector<std::string> &classNames) const;
+    void drawReadyParties();
+    void useReadyParty(size_t index);
+    // Whether the player changed something since the screen opened or a ready-made party filled it.
+    bool partyChanged() const;
+    void rememberUnchangedParty();
+    const MergedCharacterSelectionContinent *findContinent(const std::string &key) const;
+    std::string continentShortName(const std::string &key, const std::string &fallback) const;
+    NewGameOptions creationOptions() const;
+    SavedStart currentStart() const;
+    void keepLastStart();
+    void loadSavedStarts();
+    void openSavedStarts();
+    // Why a start cannot begin as it is (a missing mod, ruleset, continent or portrait) and what to do; empty when it
+    // can.
+    struct StartProblem
+    {
+        std::string text;
+        std::string advice;
+    };
+    StartProblem savedStartProblem(const SavedStart &start) const;
+    std::string savedStartLine(const SavedStart &start) const;
+    // The start's rules, when its ruleset is installed and still offers its options.
+    bool rulesOffered(const RulesetSelection &ruleset) const;
+    void drawSavedStarts();
+    void drawSavedStartDetails(const SavedStart &start, const StartProblem &problem, bool input);
+    void askToDeleteStart(const SavedStart &start);
+    void replaceParty(size_t readyIndex);
+    // Writes the start under its name, over the one that has it, and shows it in the list.
+    void storeStart(SavedStart start);
+    // Opens party creation on the start's continent under its rules with its party; false with a message when that
+    // cannot be done.
+    bool openSavedStart(const SavedStart &start, const std::string &continentKey);
+    void applySavedStart(const SavedStart &start);
+    void beginSavedStart(const SavedStart &start);
+    void changeSavedStart(const SavedStart &start);
+    // The strip over the continent cards while a saved start looks for its continent; true when its button drops
+    // the party.
+    bool drawComingStart();
+    void openStartDialog(StartDialog dialog, const std::string &name);
+    void closeStartDialog();
+    void drawStartDialog();
+    void commitStartDialog(const std::string &name);
+    std::string suggestedStartName(const SavedStart &start) const;
+    // "MAW · Hell difficulty · Free progression", or a ruleset's name alone when it has no options.
+    std::string rulesLine(const RulesetSelection &ruleset, const std::string &fallbackName) const;
+
     size_t candidateCount() const;
     const CreationCandidate &candidateAt(size_t candidateIndex) const;
     void beginNameEditing();
+    // Desktop: the window sends typed text (phones follow textInputActive).
+    void startTextInput();
     void endNameEditing(bool commitEdit);
     void deleteNameEditCharacter();
     void resetNameBackspaceRepeat();
@@ -359,6 +445,30 @@ public:
     float m_hoverSkillSeconds = 0;
     float m_frameSeconds = 0;
     CreationHelp m_help;
+    std::filesystem::path m_startsFolder;
+    const std::vector<ContentModManifest> *m_pStartMods = nullptr;
+    std::optional<ReadyPartyTable> m_readyPartyTable;
+    // Indices into m_readyPartyTable, in the order they are shown.
+    std::vector<size_t> m_readyParties;
+    // The previewed party: a position in m_readyParties, and its heroes.
+    size_t m_readySelection = 0;
+    std::vector<std::vector<BuiltHero>> m_readyHeroes;
+    std::vector<CreationState> m_unchangedParty;
+    // Nobody has touched the screen yet, not even a ready-made party.
+    bool m_partyFresh = false;
+    std::vector<SavedStart> m_starts;
+    // Of each start, found when the list is read.
+    std::vector<StartProblem> m_startProblems;
+    size_t m_startSelection = 0;
+    float m_startsScroll = 0;
+    // The start Change… takes through the continent screen, and the rules chosen before it.
+    std::optional<SavedStart> m_comingStart;
+    RulesetSelection m_rulesetBeforeChange;
+    std::unordered_map<std::string, RulesetOptions> m_rulesetOptionsBeforeChange;
+    StartDialog m_startDialog = StartDialog::None;
+    std::string m_startName;
+    // The party screen's "Saved." message, shown until something else is said.
+    bool m_startSaved = false;
     bool m_escapePressed = false;
     bool m_returnPressed = false;
 };

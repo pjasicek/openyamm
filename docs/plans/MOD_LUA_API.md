@@ -1608,7 +1608,7 @@ display values or language-independent data.
 | Stable | `evt.GetPartyMemberCount() -> int` | Current party size. |
 | Stable | `evt.GetCurrentPlayerIndex() -> i or -1` | Active slot. Recheck after the composition changes. |
 | Stable | `evt.GetPartyMemberName(i) -> string or nil` | Display name only. Missing member gives nil. |
-| Stable | `evt.CanPlayerAct(rosterId) -> bool` | Takes a roster ID. False for an absent hero. |
+| Stable | `evt.CanPlayerAct(rosterId) -> bool` | Takes a roster ID. False for an absent hero (absent as in `HasPlayer`). |
 | Stable | `evt.GetClassId(name) -> id or -1` | Resolve the active class table. |
 | Stable | `evt.GetClassName(id) -> string` | Class key, empty for an unknown class. |
 | Stable | `evt.GetClassDisplayName(class) -> string` | Display only. Accept a class ID or name. |
@@ -1871,7 +1871,7 @@ display values or language-independent data.
 | Internal | `evt._PressAnyKey(event, step)` | Exported continuation. |
 | Internal | `evt._RandomJump(event, step, targets) -> step` | Exported control flow. |
 | Internal | `evt._SpecialJump(horizontal, vertical)` | Encoded velocity. |
-| Internal | `evt._IsNpcInParty(rosterId) -> bool` | Legacy roster implementation. |
+| Internal | `evt._IsNpcInParty(rosterId) -> bool` | Same test as `HasPlayer`; older exports only, the exporter writes `evt.CanPlayerAct`. |
 
 ## Argument records
 
@@ -1945,7 +1945,7 @@ direct quest bindings take a QBit ID and avoid that ambiguity.
 | Stable-ish | `GiveItem(...)` | See `evt.GiveItem`. |
 | Stable-ish | `eventSupport.anyQBitSet(qbits) -> bool` | Test a list of bits. Rebuild over direct bit reads before exposing. |
 | Internal | `eventSupport.tryRecoverLostItem(entries) -> bool` | Recovery heuristics and hardwired dialogue. |
-| Stable | `HasPlayer(rosterId) -> bool` | Test active roster membership. |
+| Stable | `HasPlayer(rosterId) -> bool` | Test active roster membership. A hero at the inn counts only in Solo and Lone hero runs, which cannot take anyone along. |
 | Internal | `IsPlayerBitSet(bitId) -> bool` | Member bit selector with implicit target. |
 | Internal | `SetPlayerBit(bitId)` | Member bit selector with implicit target. |
 | Internal | `ClearPlayerBit(bitId)` | Member bit selector with implicit target. |

@@ -509,6 +509,25 @@ std::string portraitTextureNameForEntry(const CharacterDollEntry &entry)
     return buffer;
 }
 
+uint32_t startingCasterClassId(uint32_t classId, const MergedCharacterSelectionContinent &continent)
+{
+    // Only these two caster families vary by starting continent; other choices remain unrestricted.
+    const auto offers = [&continent](uint32_t id)
+    {
+        return std::find(continent.availableClassIds.begin(), continent.availableClassIds.end(), id)
+            != continent.availableClassIds.end();
+    };
+    if (classId == 4 || classId == 5) // Cleric / Priest
+    {
+        return offers(5) ? 5 : 4;
+    }
+    if (classId == 42 || classId == 44) // Sorcerer / Necromancer
+    {
+        return offers(44) ? 44 : 42;
+    }
+    return classId;
+}
+
 std::string classIconTextureName(const std::string &className)
 {
     static const std::unordered_map<std::string, std::string> BorrowedIcons = {

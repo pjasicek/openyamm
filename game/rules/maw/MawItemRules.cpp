@@ -3392,8 +3392,9 @@ std::optional<LootFilterFacts> MawItemRules::lootFilterFacts(
 {
     // Items without a price (the blasters, Wetsuit, quest artifacts) are never filtered; MAW's chest filter sold the
     // Control Center's blasters for nothing (DEVIATIONS 182). Nor are quest items MAW prices (Ebonest, the Lich Jar),
-    // flagged QuestItem in items.txt: a weapons filter turned Ebonest into 20,000 gold in its chest.
-    if (itemDefinition.value <= 0 || itemDefinition.hasContentFlag("QuestItem"))
+    // flagged QuestItem in items.txt: a weapons filter turned Ebonest into 20,000 gold in its chest. Nor the scrolls a
+    // quest asks for: Strict sold the Cure Disease scrolls placed on Dagger Wound for the Yellow Fever quest.
+    if (itemDefinition.value <= 0 || sparedByLootFilter(itemDefinition))
     {
         return std::nullopt;
     }

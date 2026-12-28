@@ -77,7 +77,7 @@ enum class EvtOpcode : uint8_t
     RemoveItems = 65,
     SpecialJump = 66,
     IsTotalBountyHuntingAwardInRange = 67,
-    IsNpcInParty = 68
+    CanPlayerAct = 68
 };
 
 struct LegacyTimerDescriptor

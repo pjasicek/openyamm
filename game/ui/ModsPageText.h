@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game/content/ContentModSelection.h"
+#include "game/maps/ModSaveChange.h"
 
 #include <functional>
 #include <string>
@@ -42,6 +43,17 @@ std::string savedContentModStatusText(const SavedContentModCheck &check, Install
 // Why a save cannot be loaded with the mods that are on, for the player: the first problem in a sentence, or empty
 // when every check is Same.
 std::string contentModLoadRefusalText(const std::vector<SavedContentModCheck> &checks, const ModNameLookup &nameOf);
+
+// Why a save cannot go on after mods were added to or removed from the list, in a sentence or two with the way out.
+std::string contentModChangeProblemText(const ContentModSetChange::Problem &problem, const ModNameLookup &nameOf);
+
+// What becomes of a save that goes on with other mods, a line each: which mods and what happens. `mapName` names a
+// map by its file.
+std::string contentModChangeNotes(
+    const ContentModSetChange &change,
+    const ModSaveChangeReport &report,
+    const ModNameLookup &nameOf,
+    const std::function<std::string(const std::string &file)> &mapName);
 
 struct ModsDialogText
 {

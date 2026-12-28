@@ -1745,6 +1745,64 @@ std::vector<SavedContentMod> savedContentModsAcceptingChangedFiles(
     return accepted;
 }
 
+bool SavedContentModFacts::owns(std::string_view domain, uint32_t id) const
+{
+    return id != 0 && std::ranges::any_of(ranges, [domain, id](const ContentModIdRange &range)
+        { return range.domain == domain && range.begin <= id && id <= range.end; });
+}
+
+const SavedContentModFacts::Map *SavedContentModFacts::findMap(const std::string &map) const
+{
+    const std::string wanted = lowerAscii(map);
+    const auto found = std::ranges::find_if(maps, [&wanted](const Map &entry)
+        { return lowerAscii(entry.file) == wanted || lowerAscii(entry.canonicalId) == wanted; });
+    return !wanted.empty() && found != maps.end() ? &*found : nullptr;
+}
+
+SavedContentModFacts savedContentModFacts(const ContentModManifest &mod)
+{
+    SavedContentModFacts facts;
+    facts.mod = mod.id;
+    facts.name = mod.name;
+    facts.allowRemove = mod.allowRemoveFromSave.value_or(true);
+    facts.ranges = mod.idRanges;
+    facts.mapStateRevisions = mod.mapStateRevisions;
+
+    for (const ContentIdClaim &claim : contentModFixedClaims(mod))
+    {
+        if (!facts.owns(claim.domain, claim.id))
+        {
+            facts.ranges.push_back({claim.domain, claim.id, claim.id});
+        }
+    }
+
+    for (const ContentModMapEntry &map : mod.maps)
+    {
+        if (map.kind == ContentModMapKindNew)
+        {
+            facts.maps.push_back({lowerAscii(map.file), {}, map.world});
+        }
+    }
+
+    return facts;
+}
+
+const SavedContentModFacts *ContentModSaveRecord::findFacts(const std::string &mod) const
+{
+    const auto found = std::ranges::find(facts, mod, &SavedContentModFacts::mod);
+    return found != facts.end() ? &*found : nullptr;
+}
+
+bool contentModReleaseTakesOver(const SavedContentMod &old, const SavedContentMod &now,
+    const std::vector<ContentModManifest> &mounted)
+{
+    const auto mod = std::ranges::find(mounted, now.id, &ContentModManifest::id);
+    const std::optional<ContentModVersion> version = parseContentModVersion(old.version);
+    return old.id == now.id && old.saveSchema && old.saveSchema == now.saveSchema && mod != mounted.end()
+        && mod->compatibleFrom && version && *version >= *mod->compatibleFrom && *version < mod->version
+        && mod->versionText == now.version && mod->saveSchema == now.saveSchema;
+}
+
 bool contentModUpgradeAvailable(const std::vector<SavedContentMod> &saved,
     const std::vector<SavedContentMod> &current, const std::vector<ContentModManifest> &mounted)
 {
@@ -1757,16 +1815,7 @@ bool contentModUpgradeAvailable(const std::vector<SavedContentMod> &saved,
     {
         const SavedContentMod &old = saved[i];
         const SavedContentMod &now = current[i];
-        if (old == now)
-        {
-            continue;
-        }
-
-        const auto mod = std::ranges::find(mounted, now.id, &ContentModManifest::id);
-        const std::optional<ContentModVersion> version = parseContentModVersion(old.version);
-        if (old.id != now.id || !old.saveSchema || old.saveSchema != now.saveSchema || mod == mounted.end()
-            || !mod->compatibleFrom || !version || *version < *mod->compatibleFrom || *version >= mod->version
-            || mod->versionText != now.version || mod->saveSchema != now.saveSchema)
+        if (old != now && !contentModReleaseTakesOver(old, now, mounted))
         {
             return false;
         }

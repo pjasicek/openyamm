@@ -404,7 +404,7 @@ Note bit	Autonote Text	Category	Owner
 403	10 Points of temporary intellect and personality from the west fountain at Castle Newton.	Stat	Enroth
 404	5 Points of temporary fire, electricity, cold, and poison resistance from the east fountain at Castle Newton.	Stat	Enroth
 405	20 Points of temporary fire, electricity, cold, and poison resistance from the southwest fountain in the Eel Infested Waters.	Stat	Enroth
-406	20 Points of temporary magic resistance from the southeast fountain in the Eel Infested Waters.	Stat	Enroth
+406	20 Points of temporary Mind, Body and Spirit resistance from the southeast fountain in the Eel Infested Waters.	Stat	Enroth
 407	10 Points of temporary accuracy from the west fountain at Castle Ironfist.	Stat	Enroth
 408	10 Points of temporary speed from the east fountain at Castle Ironfist.	Stat	Enroth
 409	10 Hit points restored from the fountain in the Arena.	Stat	Enroth
@@ -428,13 +428,13 @@ Note bit	Autonote Text	Category	Owner
 427	10 Points of permanent might, accuracy, speed, endurance, personality, intellect, and luck from the fountain on the south island in Dragonsand.	Stat	Enroth
 428	50 Hit points restored from fountain on the northwest island in Dragonsand.	Stat	Enroth
 429	50 Points of temporary luck from the well in the north of Blackshire.	Stat	Enroth
-430	5 Points of permanent magic resistance from the well in the southeast of Blackshire.	Stat	Enroth
+430	5 Points of permanent Mind, Body and Spirit resistance from the well in the southeast of Blackshire.	Stat	Enroth
 431	5 Points of permanent intellect and personality from the fountain north of the Temple of the Snake.	Stat	Enroth
-432	30 Points of temporary magic resistance from the fountain in the south side of Blackshire.	Stat	Enroth
+432	30 Points of temporary Mind, Body and Spirit resistance from the fountain in the south side of Blackshire.	Stat	Enroth
 433	50 Spell points restored from the central fountain in Blackshire.	Stat	Enroth
 434	5000 Experience and minus 5000 gold from the southern well in the town of Kriegspire.	Stat	Enroth
 435	30 Temporary levels from the western well in the town of Kriegspire.	Stat	Enroth
-436	10 Points of permanent magic resistance from the fountain north of the Dragon Tower in the town of Kriegspire.	Stat	Enroth
+436	10 Points of permanent Mind, Body and Spirit resistance from the fountain north of the Dragon Tower in the town of Kriegspire.	Stat	Enroth
 437	40 Points of temporary armor class from the fountain outside of Castle Kriegspire.	Stat	Enroth
 438	5 Points of permanent fire, electricity, cold, and poison resistance from the fountain northwest of the Superior Temple of Baa.	Stat	Enroth
 439	Unnatural aging cured at fountain to the east of Hermit's Isle.	misc	Enroth
@@ -489,7 +489,7 @@ Note bit	Autonote Text	Category	Owner
 488	Frosty liquid grants Cold Resistance.	misc	Enroth
 489	Shocking liquid grants Electricity Resistance.	misc	Enroth
 490	Noxious liquid grants Poison Resistance.	misc	Enroth
-491	Magical liquid grants Magic Resistance.	misc	Enroth
+491	Magical liquid grants Mind, Body and Spirit resistance.	misc	Enroth
 492	Brought Power Stone to Fredrick Talimere.	misc	Jadame
 493	Blackmailed the Wererat Smugglers.	Misc	Jadame
 494	Delivered Dadeross' Letter to Elgar Fellmoon.	Misc	Jadame

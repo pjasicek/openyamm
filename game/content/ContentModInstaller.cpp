@@ -1,5 +1,8 @@
 #include "game/content/ContentModInstaller.h"
 
+#include "game/content/ContentModCharacters.h"
+#include "game/content/ContentModMedia.h"
+
 #include <physfs.h>
 #include <yaml-cpp/yaml.h>
 
@@ -185,17 +188,60 @@ std::string entryProblem(const std::string &path)
     return {};
 }
 
-// Checks the listed files of an input together (case-duplicates, counts and sizes) after each one alone.
-bool checkEntries(const std::vector<InstallEntry> &entries, std::string &errorMessage)
+// How many of a mod folder's files (listFolder) `oymap mod zip` ships: all but the portrait frames a face atlas covers
+// and the PNG sources of cooked pictures.
+size_t shippedFileCount(const std::vector<InstallEntry> &entries)
+{
+    std::vector<std::string> paths;
+    std::map<std::string, const InstallEntry *> byKey;
+
+    for (const InstallEntry &entry : entries)
+    {
+        paths.push_back(entry.path);
+        byKey.emplace(contentModPathKey(entry.path), &entry);
+    }
+
+    const auto readText = [&byKey](const std::string &path)
+    {
+        const auto found = byKey.find(contentModPathKey(path));
+
+        if (found == byKey.end() || found->second->size > ContentModTextFileLimit)
+        {
+            return std::string();
+        }
+
+        const std::string &source = found->second->source;
+        return readFileText(std::filesystem::path(std::u8string(source.begin(), source.end()))).value_or("");
+    };
+    const std::set<std::string> frames = contentModFaceAtlasFramesLeftOut(paths, readText);
+    const std::set<std::string> sources =
+        contentModCookedSourcesLeftOut(readText(NamedModManifestFileName), paths, readText);
+    return size_t(std::count_if(paths.begin(), paths.end(),
+        [&frames, &sources](const std::string &path)
+        {
+            const std::string key = contentModPathKey(path);
+            return !frames.contains(key) && !sources.contains(key);
+        }));
+}
+
+// Checks the listed files of an input together (case-duplicates, counts and sizes) after each one alone. `isFolder`:
+// they are a folder's, whose sources that do not ship are not counted; an archive's files all count.
+bool checkEntries(const std::vector<InstallEntry> &entries, bool isFolder, std::string &errorMessage)
 {
     std::map<std::string, std::string> keys;
     uintmax_t total = 0;
 
+    // The sources are only looked for when the plain count is over the limit.
     if (entries.size() > Engine::ModFileCountLimit)
     {
-        errorMessage = "it holds " + std::to_string(entries.size()) + " files; a mod holds at most "
-            + std::to_string(Engine::ModFileCountLimit);
-        return false;
+        const size_t count = isFolder ? shippedFileCount(entries) : entries.size();
+
+        if (count > Engine::ModFileCountLimit)
+        {
+            errorMessage = std::string(isFolder ? "it ships " : "it holds ") + std::to_string(count)
+                + " files; a mod ships at most " + std::to_string(Engine::ModFileCountLimit);
+            return false;
+        }
     }
 
     for (const InstallEntry &entry : entries)
@@ -305,9 +351,10 @@ bool listFolder(const std::filesystem::path &folder, std::vector<InstallEntry> &
 
         found.push_back({path, entry->file_size(typeError), pathText(entry->path())});
 
-        if (found.size() > Engine::ModFileCountLimit)
+        if (found.size() > Engine::ModFolderFileCountLimit)
         {
-            errorMessage = "it holds more than " + std::to_string(Engine::ModFileCountLimit) + " files";
+            errorMessage = "it holds more than " + std::to_string(Engine::ModFolderFileCountLimit)
+                + " files, its sources included";
             return false;
         }
     }
@@ -587,6 +634,11 @@ public:
     const std::vector<InstallEntry> &entries() const
     {
         return m_entries;
+    }
+
+    bool isArchive() const
+    {
+        return m_zip;
     }
 
     void setEntries(std::vector<InstallEntry> entries)
@@ -1317,7 +1369,7 @@ std::string contentModFolderFileProblem(const std::filesystem::path &modRoot)
         return errorMessage;
     }
 
-    return checkEntries(entries, errorMessage) ? std::string() : errorMessage;
+    return checkEntries(entries, true, errorMessage) ? std::string() : errorMessage;
 }
 
 bool isValidNamedModId(const std::string &id)
@@ -1732,7 +1784,7 @@ bool stageContentMod(
     }
 
     // 2. Every file checked before anything is written.
-    if (!checkEntries(entries, errorMessage))
+    if (!checkEntries(entries, !input.isArchive(), errorMessage))
     {
         return false;
     }

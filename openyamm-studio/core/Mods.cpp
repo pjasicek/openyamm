@@ -5358,6 +5358,33 @@ void checkModMedia(const ModCheckRequest &request, const std::filesystem::path &
                 || gameHas("videos/Transitions/" + stem + ".ogv");
         });
     report.problems.insert(report.problems.end(), links.begin(), links.end());
+    const std::vector<std::string> defeats = Game::contentModDefeatProblems(selected,
+        [&](const std::string &file)
+        {
+            return std::any_of(shipped.begin(), shipped.end(), [&](const auto &map) { return map.second == file; });
+        },
+        [&](const std::string &stem)
+        {
+            std::error_code listError;
+
+            for (std::filesystem::directory_iterator world(request.assetRoot / "worlds", listError), end;
+                 !listError && world != end; world.increment(listError))
+            {
+                std::error_code movieError;
+
+                for (std::filesystem::directory_iterator movie(world->path() / "videos" / "Cutscenes", movieError),
+                     last; !movieError && movie != last; movie.increment(movieError))
+                {
+                    if (lowerCopy(movie->path().filename().string()) == stem + ".ogv")
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        });
+    report.problems.insert(report.problems.end(), defeats.begin(), defeats.end());
 
     // Its tracks.
     std::map<uint32_t, std::string> trackOwners;
@@ -5916,7 +5943,10 @@ void checkSaveCompatibility(const ModCheckRequest &request, const Game::ContentM
     for (const Game::ContentModIdRange &range : old->idRanges)
     {
         const auto *pNow = mod.findIdRange(range.domain);
-        if (!pNow || pNow->begin > range.begin || pNow->end < range.end)
+        // Below, each record of a block that moved must have its new number.
+        const bool moved = std::ranges::any_of(mod.renumbered, [&range](const Game::ContentModRenumbering &block)
+            { return block.domain == range.domain && block.begin <= range.end && range.begin <= block.end; });
+        if (!moved && (!pNow || pNow->begin > range.begin || pNow->end < range.end))
         {
             report.problems.push_back("keep the reserved " + range.domain + " range from " + old->versionText);
         }
@@ -5928,10 +5958,12 @@ void checkSaveCompatibility(const ModCheckRequest &request, const Game::ContentM
     }
     for (const Game::ContentIdClaim &claim : Game::contentModFixedClaims(*old))
     {
-        if (!claims.contains({claim.domain, claim.id}))
+        const uint32_t now = mod.renumberedId(claim.domain, claim.id).value_or(claim.id);
+        if (!claims.contains({claim.domain, now}))
         {
             report.problems.push_back("restore " + claim.domain + " " + std::to_string(claim.id)
-                + " owned by " + old->id);
+                + " owned by " + old->id
+                + (now != claim.id ? ": `renumbered` makes it " + std::to_string(now) + ", which is no record" : ""));
         }
     }
 
@@ -6370,6 +6402,14 @@ void checkModScriptPrograms(const std::filesystem::path &assetRoot, const std::v
         }
     }
 
+    // A save may go on without the mod unless it says otherwise, and what it did to the game's own quests stays done.
+    if (const Game::ContentModManifest &own = mods.back().manifest;
+        !own.allowRemoveFromSave && (!own.replacesEvents.empty() || !own.writesQBits.empty()))
+    {
+        report.warnings.push_back("the mod changes the game's quests (replaces_events or writes_qbits), and a save can "
+            "go on without it: say allow_remove_from_save: false if that would leave a quest stuck, or true if not");
+    }
+
     const auto addErrors = [&](const std::vector<std::string> &modErrors, const std::string &place)
     {
         for (const std::string &modError : modErrors)
@@ -6623,6 +6663,7 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
     // A file the game does not serve: neither declared nor in assets/ or a translation's folder (the listing and
     // read-me files are the registry's).
     const std::vector<std::string> declared = Game::declaredContentModFiles(mod);
+    std::set<std::string> videos;
     for (const Game::ContentModEnding &ending : mod.endings)
     {
         const std::string picture = "assets/endings/" + ending.id + ".png";
@@ -6638,13 +6679,23 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
         }
         if (ending.video)
         {
-            const std::string file = "assets/videos/" + ending.id + ".ogv";
-            std::string bytes;
-            if (!readBytes(folder / file, bytes)
-                || !Engine::validModVideo({reinterpret_cast<const uint8_t *>(bytes.data()), bytes.size()}))
-            {
-                report.problems.push_back(file + " needs a single Ogg Theora video with optional Vorbis audio");
-            }
+            videos.insert("assets/videos/" + ending.id + ".ogv");
+        }
+    }
+    for (const Game::ContentModDefeat &defeat : mod.defeats)
+    {
+        if (defeat.hasOwnVideo())
+        {
+            videos.insert(*defeat.video);
+        }
+    }
+    for (const std::string &file : videos)
+    {
+        std::string bytes;
+        if (!readBytes(folder / file, bytes)
+            || !Engine::validModVideo({reinterpret_cast<const uint8_t *>(bytes.data()), bytes.size()}))
+        {
+            report.problems.push_back(file + " needs a single Ogg Theora video with optional Vorbis audio");
         }
     }
     // Studio's own file beside a new map, for the audit of the installed map (core/OutdoorModelCopies.h).

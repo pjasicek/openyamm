@@ -162,7 +162,7 @@ enum class LegacyLuaOperation
     AcknowledgeMessage,
     SpecialJump,
     IsTotalBountyHuntingAwardInRange,
-    IsNpcInParty,
+    CanPlayerAct,
     Unknown,
 };
 
@@ -1748,7 +1748,7 @@ LegacyLuaOperation mapOperation(EvtOpcode opcode, LegacyEventVersion version)
                 : LegacyLuaOperation::AcknowledgeMessage;
         case EvtOpcode::SpecialJump: return LegacyLuaOperation::SpecialJump;
         case EvtOpcode::IsTotalBountyHuntingAwardInRange: return LegacyLuaOperation::IsTotalBountyHuntingAwardInRange;
-        case EvtOpcode::IsNpcInParty: return LegacyLuaOperation::IsNpcInParty;
+        case EvtOpcode::CanPlayerAct: return LegacyLuaOperation::CanPlayerAct;
         case EvtOpcode::Invalid: break;
     }
 
@@ -2704,7 +2704,7 @@ bool isReadableCompareOperation(LegacyLuaOperation operation)
         case LegacyLuaOperation::IsActorKilled:
         case LegacyLuaOperation::CheckSeason:
         case LegacyLuaOperation::IsTotalBountyHuntingAwardInRange:
-        case LegacyLuaOperation::IsNpcInParty:
+        case LegacyLuaOperation::CanPlayerAct:
             return true;
 
         default:
@@ -3342,7 +3342,7 @@ std::vector<uint8_t> collectSuccessorSteps(
         case LegacyLuaOperation::IsActorKilled:
         case LegacyLuaOperation::CheckSeason:
         case LegacyLuaOperation::IsTotalBountyHuntingAwardInRange:
-        case LegacyLuaOperation::IsNpcInParty:
+        case LegacyLuaOperation::CanPlayerAct:
         {
             std::vector<uint8_t> successors;
 
@@ -3625,13 +3625,13 @@ bool formatReadableConditionInstruction(
             comment = std::nullopt;
             return true;
 
-        case LegacyLuaOperation::IsNpcInParty:
+        case LegacyLuaOperation::CanPlayerAct:
             if (instruction.arguments.empty())
             {
                 return false;
             }
 
-            condition = "evt._IsNpcInParty(" + std::to_string(instruction.arguments[0]) + ")";
+            condition = "evt.CanPlayerAct(" + std::to_string(instruction.arguments[0]) + ")";
             comment = std::nullopt;
             return true;
 
@@ -4413,7 +4413,7 @@ bool summarizeSimpleBranchArm(
             || instruction.operation == LegacyLuaOperation::IsActorKilled
             || instruction.operation == LegacyLuaOperation::CheckSeason
             || instruction.operation == LegacyLuaOperation::IsTotalBountyHuntingAwardInRange
-            || instruction.operation == LegacyLuaOperation::IsNpcInParty)
+            || instruction.operation == LegacyLuaOperation::CanPlayerAct)
         {
             summary.continuation = *significantStep;
             return true;
@@ -6760,7 +6760,7 @@ bool emitReadableBlock(
             || instruction.operation == LegacyLuaOperation::IsActorKilled
             || instruction.operation == LegacyLuaOperation::CheckSeason
             || instruction.operation == LegacyLuaOperation::IsTotalBountyHuntingAwardInRange
-            || instruction.operation == LegacyLuaOperation::IsNpcInParty)
+            || instruction.operation == LegacyLuaOperation::CanPlayerAct)
         {
             if (tryEmitReadableOptionalPrelude(stream, event, steps, currentStep, lookups, indentLevel, visited))
             {
@@ -9235,12 +9235,12 @@ void emitNormalInstruction(
             }
             break;
 
-        case LegacyLuaOperation::IsNpcInParty:
+        case LegacyLuaOperation::CanPlayerAct:
             if (!instruction.arguments.empty() && instruction.jumpTargetStep)
             {
                 emitIndentedLineWithComment(
                     stream,
-                    "if evt._IsNpcInParty(" + std::to_string(instruction.arguments[0]) + ") then return "
+                    "if evt.CanPlayerAct(" + std::to_string(instruction.arguments[0]) + ") then return "
                     + std::to_string(*instruction.jumpTargetStep) + " end",
                     std::nullopt,
                     2);
@@ -9467,7 +9467,7 @@ std::vector<uint8_t> collectCompactLabelTargets(
             case LegacyLuaOperation::IsActorKilled:
             case LegacyLuaOperation::CheckSeason:
             case LegacyLuaOperation::IsTotalBountyHuntingAwardInRange:
-            case LegacyLuaOperation::IsNpcInParty:
+            case LegacyLuaOperation::CanPlayerAct:
                 if (instruction.jumpTargetStep && instruction.jumpTargetStep != nextStep)
                 {
                     addCompactLabelTarget(labelTargets, steps, *instruction.jumpTargetStep);
@@ -11034,7 +11034,7 @@ bool tryEmitCompactCfgNormalEventFunction(
             case LegacyLuaOperation::IsActorKilled:
             case LegacyLuaOperation::CheckSeason:
             case LegacyLuaOperation::IsTotalBountyHuntingAwardInRange:
-            case LegacyLuaOperation::IsNpcInParty:
+            case LegacyLuaOperation::CanPlayerAct:
                 if (!emitCompactConditionalTransfer(stream, instruction, steps, nextStep, lookups, 1))
                 {
                     return false;

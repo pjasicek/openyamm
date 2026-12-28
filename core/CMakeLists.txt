@@ -27,6 +27,7 @@ add_library(openyamm_core STATIC
     ../game/content/ContentModBehaviors.cpp
     ../game/content/ContentModManifest.cpp
     ../game/content/ContentModCharacters.cpp
+    ../game/content/ContentModDefeats.cpp
     ../game/content/ContentModHandIns.cpp
     ../game/content/ContentModInstaller.cpp
     ../game/content/ContentModListing.cpp

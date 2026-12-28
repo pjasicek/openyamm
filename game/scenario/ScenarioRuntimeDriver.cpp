@@ -422,7 +422,7 @@ struct ScenarioGameApplicationAccess
     // wipe recorded, the world's death destination (world.yml partyDeath), its consequences and the respawn. A lost
     // defeat (world.yml partyDeath `when`: MM9's game over) loads nothing here, never the player's own autosave:
     // destination says "game over" and the party stays where it fell.
-    static bool runPartyDefeat(GameApplication &application, std::string &destination)
+    static bool runPartyDefeat(GameApplication &application, std::string &destination, std::string &movie)
     {
         if (!application.shouldTriggerPartyDefeat())
         {
@@ -438,6 +438,8 @@ struct ScenarioGameApplicationAccess
         }
 
         const GameApplication::MapStartDestination respawn = application.resolvePartyDefeatRespawnDestination();
+        const GameApplication::PartyDefeatCutscene cutscene = application.resolvePartyDefeatCutscene();
+        movie = cutscene.stem.empty() ? std::string() : cutscene.directory + "/" + cutscene.stem;
         destination = respawn.mapFileName;
         application.m_pendingPartyDefeatRespawnMapFileName = respawn.mapFileName;
         application.m_pendingPartyDefeatRespawnStart = respawn.start;
@@ -1918,7 +1920,8 @@ bool ScenarioRuntimeDriver::killHostilesNear(
     return true;
 }
 
-bool ScenarioRuntimeDriver::defeatParty(float waitSeconds, bool knockOut, std::string &destination, std::string &failure)
+bool ScenarioRuntimeDriver::defeatParty(float waitSeconds, bool knockOut, std::string &destination, std::string &movie,
+    std::string &failure)
 {
     // knockOut: every member falls unconscious at once (a playthrough that does not test combat); else the fight goes
     // on until nobody in the party can act, as in play.
@@ -1951,7 +1954,7 @@ bool ScenarioRuntimeDriver::defeatParty(float waitSeconds, bool knockOut, std::s
         return false;
     }
 
-    if (!ScenarioGameApplicationAccess::runPartyDefeat(m_application, destination))
+    if (!ScenarioGameApplicationAccess::runPartyDefeat(m_application, destination, movie))
     {
         failure = "the party's defeat did not respawn it";
         return false;

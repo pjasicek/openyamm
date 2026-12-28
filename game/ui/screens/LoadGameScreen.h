@@ -1,6 +1,8 @@
 #pragma once
 
 #include "game/content/ContentModSelection.h"
+#include "game/content/ContentModSetChange.h"
+#include "game/maps/SaveGame.h"
 #include "game/ui/ModsPageText.h"
 #include "game/data/GameDataRepository.h"
 #include "game/party/PlaythroughStatistics.h"
@@ -67,11 +69,22 @@ class LoadGameScreen : public MenuDesignScreen
     // On the title menu's Load screen, a greyed save offers Restore mods (ContentModArchive.h): the mods folder is
     // switched to the save's mods, versions and order from the releases kept in it (the mod registry by exact version
     // when one is kept nowhere and the player asks), then `restart`.
+    struct ModChangePreview
+    {
+        // Why the save cannot go on with the mods that are on; empty when it can.
+        std::string problem;
+        // What will happen, a line each.
+        std::string notes;
+    };
     struct ContentMods
     {
         std::vector<SavedContentMod> current;
         const std::vector<ContentModManifest> *pMounted = nullptr;
         std::filesystem::path selectPath;
+        // The mods the enabled list names and this start refused.
+        std::vector<std::string> refused;
+        // What becomes of a save whose mods are not those that are on, worked out on a copy of it.
+        std::function<ModChangePreview(GameSaveData save)> previewChange;
         std::unordered_map<std::string, std::string> names;
         std::unordered_map<std::string, InstalledModState> installed;
         std::function<std::string()> lastLoadRefusal;
@@ -211,6 +224,11 @@ class LoadGameScreen : public MenuDesignScreen
     // The list from the saves read so far, reading only those that are new or changed.
     void refreshSaveSlots();
     bool upgradeAvailable(const SaveSlotSummary &slot) const;
+    // Mods were added to or removed from the list since the save was made, and it may go on with them
+    // (docs/plans/MOD_ADD_REMOVE_SAVES.md). By the lists alone: the save itself is read when it is loaded.
+    bool changeAvailable(const SaveSlotSummary &slot) const;
+    ContentModSetChange modSetChange(const SaveSlotSummary &slot) const;
+    void requestChangedLoad(const SaveSlotSummary &slot, const std::function<void(const std::string &)> &load);
     bool tryLoadSelectedSlot(const std::string &digest);
     void cancel();
 

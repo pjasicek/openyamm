@@ -52,7 +52,7 @@
 # `behavior` lists, in the same fields, the functions of `self` in a mod's actor behaviour (mod.yml bindings:
 # behaviors; game/content/ContentModBehaviors.h): name `self:<function>`, kind action or query, without the self
 # argument in its forms. A behaviour script has `library`, Behavior and these, and none of `entries`.
-api: "1.2"
+api: "1.3"
 # Optional features a script can test with mod.supports(feature, revision): the highest revision this game has.
 # A change a script may depend on raises its feature's revision, or adds a feature at revision 1; `since` stays the
 # API version. Revisions: observers 2 adds map_enter's `cause`; questions 1 is evt.AskQuestion; player_bits 1 is

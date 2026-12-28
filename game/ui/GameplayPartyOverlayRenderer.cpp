@@ -1846,6 +1846,8 @@ struct SplitCharacterStatValue
     // Text before the value the rules add (MAW: a resistance's share of hits taken off); with it the row shows the
     // actual value alone, as MAW's does.
     std::string prefixText;
+    // Green text after the base value: the levels training can still give.
+    std::string suffixText;
 };
 
 struct QuickReferenceRow
@@ -2122,6 +2124,12 @@ bool tryGetSplitCharacterStatValue(
     if (normalizedLayoutId == "characterstatlevelvalue")
     {
         value = makeSplitCharacterStatValue(summary.level);
+
+        if (summary.trainableLevels > 0)
+        {
+            value.suffixText = " +" + std::to_string(summary.trainableLevels);
+        }
+
         return true;
     }
 
@@ -7194,7 +7202,11 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
             continue;
         }
 
-        context.submitHudTexturedQuad(*texture, resolved->x, resolved->y, resolved->width, resolved->height);
+        // The divider sits above the footer, which a temporary enchantment's Duration line joins above Value (#232).
+        const float dividerRise =
+            toLowerCopy(pLayout->id) == "iteminspectvaluedivider" ? std::round(durationHeight) : 0.0f;
+        context.submitHudTexturedQuad(
+            *texture, resolved->x, resolved->y - dividerRise, resolved->width, resolved->height);
     }
 
     const std::optional<uint32_t> nameColor = itemRules.nameColor(resolvedItemState);
@@ -10397,7 +10409,8 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
         [&context](
             const UiLayoutManager::LayoutElement &layout,
             const GameplayResolvedHudLayoutElement &resolved,
-            const SplitCharacterStatValue &value)
+            const SplitCharacterStatValue &value,
+            float availableWidth)
         {
             const std::optional<GameplayHudFontHandle> font = context.findHudFont(layout.fontName);
 
@@ -10420,11 +10433,24 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             const bool showBase = value.prefixText.empty();
             const std::string separatorText = showBase ? " / " : "";
             const std::string baseText = showBase ? value.baseText : "";
+            const float unscaledWidth =
+                context.measureHudTextWidth(*font, value.prefixText)
+                + context.measureHudTextWidth(*font, value.actualText)
+                + context.measureHudTextWidth(*font, separatorText)
+                + context.measureHudTextWidth(*font, baseText)
+                + context.measureHudTextWidth(*font, value.suffixText);
+
+            // A value too long for its row shrinks rather than run into the label.
+            if (unscaledWidth * fontScale > availableWidth && availableWidth > 0.0f)
+            {
+                fontScale = std::max(fontScale * 0.5f, availableWidth / unscaledWidth);
+            }
+
             const float prefixWidth = showBase ? 0.0f : context.measureHudTextWidth(*font, value.prefixText) * fontScale;
             const float actualWidth = context.measureHudTextWidth(*font, value.actualText) * fontScale;
             const float separatorWidth = context.measureHudTextWidth(*font, separatorText) * fontScale;
             const float baseWidth = context.measureHudTextWidth(*font, baseText) * fontScale;
-            const float totalWidth = prefixWidth + actualWidth + separatorWidth + baseWidth;
+            const float totalWidth = unscaledWidth * fontScale;
             const float labelHeightPixels = static_cast<float>(font->fontHeight) * fontScale;
             float textX = resolved.x + layout.textPadX * resolved.scale;
             float textY = resolved.y + layout.textPadY * resolved.scale;
@@ -10476,6 +10502,14 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                 textX += separatorWidth;
                 context.renderHudFontLayer(*font, font->shadowLayer(), baseText, textX, textY, fontScale);
                 context.renderHudFontLayer(*font, baseLayer, baseText, textX, textY, fontScale);
+                textX += baseWidth;
+            }
+
+            if (!value.suffixText.empty())
+            {
+                context.renderHudFontLayer(*font, font->shadowLayer(), value.suffixText, textX, textY, fontScale);
+                context.renderHudFontLayer(*font, context.hudFontMainLayer(*font, GameplayUiSkin::Bonus),
+                    value.suffixText, textX, textY, fontScale);
             }
         };
 
@@ -11232,6 +11266,16 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                     context, layoutForRender, label, resolved->width / resolved->scale - 2, resolved->scale, 0.5f);
             }
 
+            // Billions of experience and long conditions and spells ("Protection from Magic", #233) shrink to the
+            // value's width; cut there, they lost their end.
+            if (normalizedLayoutId == "characterstatexperiencevalue"
+                || normalizedLayoutId == "characterstatconditionvalue"
+                || normalizedLayoutId == "characterstatquickspellvalue")
+            {
+                layoutForRender.textScale = fittedTextScale(
+                    context, layoutForRender, label, resolved->width / resolved->scale - 1, resolved->scale, 0.5f);
+            }
+
             SplitCharacterStatValue splitValue = {};
 
             if (tryGetSplitCharacterStatValue(normalizedLayoutId, summary, splitValue))
@@ -11248,7 +11292,28 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                     splitValue.actualColorAbgr =
                         cut->second.raisedByItem ? GameplayUiSkin::Bonus : layoutForRender.textColorAbgr;
                 }
-                renderSplitCharacterStatLabel(layoutForRender, *resolved, splitValue);
+                // Only the level's added text can reach the label: it has the row up to the label's own text.
+                float availableWidth = std::numeric_limits<float>::max();
+                const UiLayoutManager::LayoutElement *pLevelLabel =
+                    splitValue.suffixText.empty() ? nullptr : context.findHudLayoutElement("CharacterStatLevelLabel");
+
+                if (pLevelLabel != nullptr)
+                {
+                    const std::optional<GameplayResolvedHudLayoutElement> levelLabel = context.resolveHudLayoutElement(
+                        pLevelLabel->id, width, height, pLevelLabel->width, pLevelLabel->height);
+
+                    if (levelLabel)
+                    {
+                        constexpr float LabelGap = 6.0f;
+                        const float labelTextWidth =
+                            context.measureHudTextWidth(pLevelLabel->fontName, pLevelLabel->labelText)
+                            * pLevelLabel->textScale;
+                        availableWidth = resolved->x + resolved->width - levelLabel->x
+                            - (labelTextWidth + LabelGap) * levelLabel->scale;
+                    }
+                }
+
+                renderSplitCharacterStatLabel(layoutForRender, *resolved, splitValue, availableWidth);
             }
             else
             {

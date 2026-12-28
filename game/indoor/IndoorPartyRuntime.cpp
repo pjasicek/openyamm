@@ -534,6 +534,18 @@ void IndoorPartyRuntime::update(
         m_movementState.verticalVelocity = std::max(m_movementState.verticalVelocity, m_pendingImpulseVelocityZ);
         m_jumpCarryVelocityX = m_pendingImpulseVelocityX;
         m_jumpCarryVelocityY = m_pendingImpulseVelocityY;
+
+        // A body on a floor loses its climb in the movement step, so the launch leaves the floor here: a Puller's hit
+        // slid the party one step (seven units) instead of throwing it.
+        if (m_pendingImpulseVelocityZ > 0.0f && m_movementState.grounded)
+        {
+            m_movementState.grounded = false;
+            m_movementState.supportFaceIndex = static_cast<size_t>(-1);
+            m_movementState.landedThisFrame = false;
+            m_movementState.fallStartZ = m_movementState.footZ;
+            m_movementState.fallDistance = 0.0f;
+        }
+
         m_pendingImpulseVelocityX = 0.0f;
         m_pendingImpulseVelocityY = 0.0f;
         m_pendingImpulseVelocityZ = 0.0f;
@@ -661,6 +673,23 @@ void IndoorPartyRuntime::update(
             false,
             false,
             PartyGravityPerSecond);
+        // A throw stopped by a monster or a wall is spent: pressed on, it held the party in the air against it.
+        const float carrySquared = m_jumpCarryVelocityX * m_jumpCarryVelocityX
+            + m_jumpCarryVelocityY * m_jumpCarryVelocityY;
+
+        if (carrySquared > 0.0f && !m_movementState.grounded)
+        {
+            constexpr float StoppedShare = 0.1f;
+            const float carried = (m_movementState.x - previousMovementState.x) * m_jumpCarryVelocityX
+                + (m_movementState.y - previousMovementState.y) * m_jumpCarryVelocityY;
+
+            if (carried < carrySquared * IndoorMovementStepSeconds * StoppedShare)
+            {
+                m_jumpCarryVelocityX = 0.0f;
+                m_jumpCarryVelocityY = 0.0f;
+            }
+        }
+
         // Walked down a shore, off a quay or fallen from any height onto water that carries the party.
         if (waterWalk && m_swimInput.vertical >= 0)
         {

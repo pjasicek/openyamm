@@ -1,0 +1,279 @@
+/* The book with ledger and atlas. Frame, rail, buttons, search and map box follow ../journal_trainers_20261105 (approved Carved Obsidian). */
+@font-face{font-family:NativeBook2;src:url(../shared/art/fonts/book2.ttf)}
+@font-face{font-family:NativeAutonote;src:url(../shared/art/fonts/autonote.ttf)}
+@font-face{font-family:NativeCreate;src:url(../shared/art/fonts/create.ttf)}
+@font-face{font-family:NativeSmallnum;src:url(../shared/art/fonts/smallnum.ttf)}
+@font-face{font-family:"Obsidian Fondamento";src:url(../shared/art/fonts/fondamento.ttf)}
+:root{
+  color-scheme:dark;
+  --brass:#d9bd88; --ink:#e5dcc7; --heading:#e4c793; --dim:#b3a98f;
+  --gold:#f0c24b; --grey:#c3c6c4; --done:#93b184; --shut:#cf7a5f; --unmet:#9a937f; --marker:#ff5a3c; --ribbon:#8f2f24;
+  --display:NativeBook2,Georgia,serif; --body:NativeAutonote,Georgia,serif; --label:NativeCreate,Georgia,serif;
+  --button:"Obsidian Fondamento",Georgia,serif;
+  --stone:url(../shared/art/stone.jpg);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#080f0a}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:0}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;
+  background:linear-gradient(#0c140eed,#0c140eed),var(--stone) center/550px auto}
+.journal{position:absolute;left:200px;top:0;width:1200px;height:900px;isolation:isolate;color:var(--ink);
+  background:linear-gradient(100deg,#142019d9,#101a12eb 70%,#101810e0),var(--stone) 0 0/550px auto;
+  box-shadow:0 0 70px #000,inset 0 0 80px #0009}
+.rail{position:absolute;right:0;top:8px;bottom:8px;width:157px;border-left:2px solid #a58f6073;
+  background:linear-gradient(90deg,#090f0ba8,#121b14a0),var(--stone) center/550px auto;box-shadow:inset 4px 0 7px #0009}
+.frame{position:absolute;inset:0;pointer-events:none;z-index:20;--c:58px;--t:90.5366px}
+.frame i{position:absolute;background-size:100% 100%;background-repeat:no-repeat}
+.tl,.tr,.bl,.br{width:var(--c);height:var(--c)}
+.tl{left:0;top:0;background-image:url(../shared/art/frame/frame-tl.png)}
+.tr{right:0;top:0;background-image:url(../shared/art/frame/frame-tr.png)}
+.bl{left:0;bottom:0;background-image:url(../shared/art/frame/frame-bl.png)}
+.br{right:0;bottom:0;background-image:url(../shared/art/frame/frame-br.png)}
+.frame .top,.frame .bottom{left:var(--c);right:var(--c);height:var(--c);background-repeat:repeat-x;background-size:var(--t) var(--c)}
+.frame .top{top:0;background-image:url(../shared/art/frame/frame-top.png)}
+.frame .bottom{bottom:0;background-image:url(../shared/art/frame/frame-bottom.png)}
+.frame .left,.frame .right{top:var(--c);bottom:var(--c);width:var(--c);background-repeat:repeat-y;background-size:var(--c) var(--t)}
+.frame .left{left:0;background-image:url(../shared/art/frame/frame-left.png)}
+.frame .right{right:0;background-image:url(../shared/art/frame/frame-right.png)}
+
+.ob{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #9d875b;
+  background:linear-gradient(#354033b8,#10180edb),var(--stone) center/280px auto;color:#e8d1a4;
+  font:400 25px/1.1 var(--button);padding:0;
+  box-shadow:inset 0 0 0 2px #172015,inset 0 3px 0 2px #d9c49652,inset 0 -3px 0 2px #0008,1px 3px 4px #0009}
+.ob:hover{border-color:#cdb27a;color:#ffe7b8}
+.ob[aria-pressed=true]{border-color:#d2b370;color:#ffe3a8;
+  background:linear-gradient(#7b65314d,#44351bc9),var(--stone) center/280px auto;
+  box-shadow:inset 0 0 0 2px #2e2b19,inset 0 0 0 3px #baa16b83}
+.ob:disabled{opacity:.42;cursor:default}
+.ob span{pointer-events:none;text-shadow:0 1px 0 #36280e,0 2px 1px #000}
+.mainnav{position:absolute;right:24px;top:45px;display:flex;flex-direction:column;gap:32px;width:126px}
+.mainnav .ob{width:126px;height:150px;flex-direction:column}
+.mainnav img{width:96px;height:96px;object-fit:contain}
+.close{position:absolute;left:1050px;top:803px;width:126px;height:56px}
+
+/* ---------- The quest page. One CSS px here is one logical unit (640 x 480 journal); --l is one stage pixel. ---------- */
+.page{position:absolute;left:34px;top:12px;width:518px;height:456px;zoom:1.875;--l:.54px}
+.page .ob{font-size:13px;gap:4px;border-width:var(--l);
+  box-shadow:inset 0 0 0 1px #172015,inset 0 1.5px 0 1px #d9c49652,inset 0 -1.5px 0 1px #0008,.5px 1.5px 2px #0009}
+.page .ob[aria-pressed=true]{box-shadow:inset 0 0 0 1px #2e2b19,inset 0 0 0 1.5px #baa16b83}
+.page .ob span{text-shadow:0 .5px 0 #36280e,0 1px .5px #000}
+
+/* Status glyphs, the same everywhere: ringed gold ? = ready, plain grey ? = open, tick, cross, lozenge = not met. */
+.gl{position:relative;display:inline-block;flex:none;width:14px;height:14px;color:var(--unmet)}
+.gl svg{display:block;width:100%;height:100%}
+.gl.done{color:var(--done)}.gl.closed{color:var(--shut)}.gl.all{color:var(--brass)}
+.gl.ready{border:1px solid var(--gold);border-radius:50%}
+.gl.ready:before,.gl.active:before{content:"";position:absolute;inset:0;background:url(../shared/art/quest-marker.png) 0 0/100% 100%;background-blend-mode:multiply;
+  -webkit-mask:url(../shared/art/quest-marker.png) 0 0/100% 100%;mask:url(../shared/art/quest-marker.png) 0 0/100% 100%}
+.gl.ready:before{inset:1px;background-color:#ffc933}.gl.active:before{background-color:#d6dad8}
+
+.lands{position:absolute;left:0;top:4px;width:518px;height:26px;display:flex;gap:4px}
+.lands .ob{flex:1 1 auto;min-width:0;padding:0 5px;white-space:nowrap}
+.lands b{font:400 11px/1 var(--label);color:var(--dim)}
+.lands .ob[aria-pressed=true] b{color:var(--heading)}
+.lands .gl{width:13px;height:13px}
+.lands.small .ob{font-size:11px;gap:3px;padding:0 3px}
+.lands.bare .ob{font-size:11px;gap:3px;padding:0 2px}.lands.bare b{display:none}
+
+/* Two leaves on a spine; the thin lines outside are the pages below. */
+.leaf{position:absolute;top:35px;height:415px;border:var(--l) solid #8f7d5670;background:linear-gradient(#212d2499,#161f1899),var(--stone) 0 0/293px auto}
+.leaf.left{left:0;width:250px;box-shadow:-2px 2px 0 -.5px #131b14,-2.5px 2.5px 0 -.5px #8f7d5659,-4px 4px 0 -1px #131b14,-4.5px 4.5px 0 -1px #8f7d5640}
+.leaf.right{left:262px;width:252px;background-position:0 0,-37px -48px;
+  box-shadow:2px 2px 0 -.5px #131b14,2.5px 2.5px 0 -.5px #8f7d5659,4px 4px 0 -1px #131b14,4.5px 4.5px 0 -1px #8f7d5640}
+.leaf:after{content:"";position:absolute;top:0;bottom:0;width:18px;pointer-events:none}
+.leaf.left:after{right:0;background:linear-gradient(90deg,#0000,#0009)}
+.leaf.right:after{left:0;background:linear-gradient(270deg,#0000,#0009)}
+.spine{position:absolute;left:250px;top:33px;width:12px;height:419px;background:linear-gradient(90deg,#050906,#1d261d 30%,#2c3529 50%,#1d261d 70%,#050906)}
+.spine:before,.spine:after,.spine i{content:"";position:absolute;left:2px;right:2px;height:4px;background:linear-gradient(#d9bd88,#7b6236);box-shadow:0 1px 1px #000}
+.spine:before{top:28px}.spine:after{bottom:28px}.spine i{top:208px}
+
+.views{position:absolute;left:7px;top:6px;width:236px;height:24px;display:flex;gap:4px}
+.views .ob{width:116px;white-space:nowrap}
+.search{position:absolute;left:7px;top:34px;width:236px;height:24px}
+.search input{width:100%;height:24px;padding:0 6px 1px 24px;border:var(--l) solid #9f8d6385;border-radius:0;
+  background:linear-gradient(#0b130dee,#101a12f2);color:var(--ink);font:12px/1 var(--label);box-shadow:inset 0 0 0 1px #050d0899,inset 0 1.5px 3px #000a}
+.search input:focus{outline:none;border-color:#d2b370}
+.search input:not(:placeholder-shown){padding-right:24px}
+.search input::placeholder{color:#a0967c;opacity:1}
+.search>svg{position:absolute;left:7px;top:6px;width:12px;height:12px;color:#bfa772;pointer-events:none}
+.search button{position:absolute;right:0;top:0;width:24px;height:24px;border:0;background:none;color:#cdb27a;padding:6px}
+.search button svg{width:12px;height:12px;display:block}
+.filters{position:absolute;left:7px;top:62px;width:236px;height:24px;display:flex;gap:4px}
+.filters .ob{width:44px;gap:4px}
+.filters b{font:400 12px/1 var(--label)}
+.filters .gl{width:13px;height:13px}
+
+.scroll{position:absolute;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.leaf.left .scroll{left:7px;top:62px;width:228px;height:328px}
+.log .leaf.left .scroll{top:90px;height:300px}
+.bar{position:absolute;width:6px;background:#0a110c;border:var(--l) solid #6f61437a;touch-action:none}
+.bar i{position:absolute;left:0;right:0;background:linear-gradient(90deg,#cdb27a,#7b6236)}
+.leaf.left .bar{left:237px;top:62px;height:328px;z-index:2}
+.log .leaf.left .bar{top:90px;height:300px}
+.folio{position:absolute;left:7px;top:391px;width:236px;height:23px;border-top:var(--l) solid #8f7d5659;text-align:center;font:11px/22px var(--label);color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folio.on{color:var(--heading)}
+
+/* Left page rows: 22 high, 32 with a second line. */
+.sec{display:flex;align-items:baseline;gap:6px;padding:7px 2px 2px;font:12px/1.1 var(--label);color:var(--heading);border-bottom:var(--l) solid #a58f6066;margin-bottom:1px}
+.sec:first-child{padding-top:2px}
+.sec.gold{color:var(--gold)}
+.sec em{font-style:normal;color:var(--dim);font-size:11px;margin-left:auto;white-space:nowrap}
+.row{position:relative;display:grid;grid-template-columns:14px 1fr auto;column-gap:5px;align-items:center;width:100%;min-height:22px;
+  padding:2px 3px 3px;border:var(--l) solid transparent;background:none;text-align:left}
+.row .t{font:13px/1.08 var(--body);color:var(--ink);overflow-wrap:anywhere}
+.row .p{grid-column:2/4;display:flex;font:11px/1.15 var(--label);color:var(--dim);white-space:pre}
+.row .p>span:first-child{overflow:hidden;text-overflow:ellipsis}
+.row .p>span+span{flex:none}
+.row.two{min-height:32px}
+.row.two .gl{grid-row:1/3;align-self:center}
+.row:hover{border-color:#b39a6699;background:#c9a85e1c}
+.row.done .t,.row.closed .t{color:#bdb69f}
+.row.closed .t{text-decoration:line-through;text-decoration-color:#cf7a5fcc;text-decoration-thickness:1px}
+.row.unknown .t{color:var(--unmet)}
+.row.sel{border-color:#d2b370;background:linear-gradient(90deg,#c9a85e45,#c9a85e1a)}
+.row.sel .t,.row.sel .p{color:var(--ink)}
+.row u{width:7px;height:13px;background:var(--ribbon);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);margin-right:1px}
+.many{display:grid;grid-template-columns:repeat(5,44px);gap:0 2px}
+.many .row{grid-template-columns:14px 1fr;column-gap:3px;padding:2px 2px 3px}
+/* A place: name, its best mark, done/total, and the brass line of what is done. */
+.place{position:relative;display:grid;grid-template-columns:9px 1fr auto auto auto;column-gap:5px;align-items:center;width:100%;min-height:24px;margin-bottom:2px;
+  padding:1px 4px 3px 3px;border:var(--l) solid #8f7d5659;background:linear-gradient(#2b362c,#18211a);text-align:left;font:12px/1.08 var(--label);color:var(--heading)}
+.place[aria-expanded=true]{position:sticky;top:0;z-index:1}
+.place:hover{border-color:#cdb27a}
+.place.sel{border-color:#d2b370;background:linear-gradient(90deg,#5a5135,#363728)}
+.place:before{content:"";width:0;height:0;border-left:6px solid var(--brass);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.place[aria-expanded=true]:before{border-top:6px solid var(--brass);border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:0}
+.place .gl{width:12px;height:12px}
+.place small{font:11px/1 var(--label);color:var(--gold);white-space:nowrap}
+.place small:before{content:"";display:inline-block;width:5px;height:5px;margin:0 4px 1px 0;background:var(--gold);transform:rotate(45deg)}
+.place b{font:400 11px/1 var(--label);color:var(--ink);white-space:nowrap}
+.meter{position:absolute;left:0;bottom:0;height:2px;background:#c39f5c}
+.hush{padding:14px 7px;font:13px/1.25 var(--body);color:var(--dim)}
+.hush .ob{margin-top:8px;height:24px;padding:0 10px}
+mark{background:#c9a85e66;color:inherit}
+
+/* Right page: a column of blocks, 230 wide, 5 apart. */
+.leaf.right .scroll{left:11px;top:0;width:230px;height:414px;padding:7px 0 5px}
+.leaf.right .bar{right:1px;top:42px;height:369px;z-index:2}
+.entry.fit{display:flex;flex-direction:column;gap:5px}
+.entry.fit>*{flex:none}
+.entry h2{margin:0;padding-right:26px;font:400 18px/1.02 var(--display);color:var(--heading);text-shadow:0 1px 1px #000;overflow-wrap:anywhere}
+.entry h2.long{font-size:15px}
+.stat{display:flex;align-items:center;gap:4px;font:12px/1.1 var(--label);color:var(--dim);margin-top:-1px}
+.stat.ready{color:var(--gold)}.stat.active{color:var(--grey)}.stat.done{color:var(--done)}.stat.closed{color:var(--shut)}
+.stat em{font-style:normal;color:var(--dim)}
+.entry p{margin:0;font:13px/1.14 var(--body);color:var(--ink);overflow-wrap:break-word}
+.entry .quiet{color:var(--dim);font-size:12px}
+/* A person: a row across the page, above the map. The brass edge marks the one the map shows. */
+.person{position:relative;display:flex;align-items:center;gap:5px;width:100%;min-height:28px;padding:1px 0 1px 3px;border-left:2px solid #8f7d5659;background:#0a110c59}
+.person.on{border-left-color:var(--brass)}
+.person img{flex:none;display:block;width:24px;height:28px;object-fit:cover;object-position:50% 20%;border:var(--l) solid #a68f63;background:#0a110c}
+.who{flex:1 1 0;min-width:0;padding:1px 0;border:0;background:none;text-align:left}
+button.who:hover strong{color:#ffe7b8}
+.who span{display:block;font:13px/1.08 var(--body)}
+.who i{font:normal 11px/1.1 var(--label);color:var(--heading);margin-right:2px}
+.who strong{font:400 13px/1.08 var(--body);color:var(--ink)}
+.who em{display:block;margin-top:1px;font:normal 11px/1.12 var(--label);color:var(--dim)}
+/* The fold button stands beside the name, so that the place has the whole second line. */
+.talks .who span{padding-right:56px}
+.talk{position:absolute;right:0;top:0;height:17px;display:flex;align-items:center;gap:4px;padding:0 5px;border:0;background:none;font:11px/1 var(--label);color:var(--brass)}
+.talk:after{content:"";border-top:5px solid;border-left:3.5px solid transparent;border-right:3.5px solid transparent}
+.talk[aria-expanded=true]:after{transform:rotate(180deg)}
+.talk:hover{color:#ffe7b8;background:#c9a85e1c}
+.says{margin-top:-3px;padding:4px 5px 5px;border:var(--l) solid #8f7d5640;border-top:0;background:#0a110c73}
+.entry .says p{font-size:12px;color:#d6ccb2}
+.says p+p{margin-top:4px}
+.spot{display:block;width:100%;min-height:22px;padding:2px 3px 3px;border:var(--l) solid transparent;border-left:2px solid #8f7d5659;background:none;text-align:left}
+button.spot:hover{border-color:#b39a66}
+.spot.on{border-left-color:var(--brass)}
+.spot i{display:block;font:normal 11px/1.1 var(--label);color:var(--heading)}
+.spot strong{display:block;font:400 12px/1.08 var(--body);color:var(--ink)}
+.spot em{display:block;font:normal 11px/1.12 var(--label);color:var(--dim);overflow-wrap:anywhere}
+
+/* A map window: the square map is as wide as the window and shifted up or down to its mark. */
+.mini{position:relative;display:block;padding:0;overflow:hidden;background:#040704;border:var(--l) solid #a68f63;box-shadow:0 0 0 1.5px #090f0b,0 0 0 2px #9c89613b}
+.mini:hover{border-color:#ffe3a8}
+.mini>div{position:absolute;left:0}
+/* Some map pictures carry a stray light line on their edge: half a percent is cropped. */
+.mini img,.sheet img{position:absolute;left:-.5%;top:-.5%;width:101%;height:101%;display:block}
+.mini .lens{position:absolute;right:0;bottom:0;width:18px;height:18px;padding:3px;background:#0b120d;border:var(--l) solid #a68f63;color:var(--brass)}
+.mini .lens svg{width:12px;height:12px;display:block}
+.nameplate{position:absolute;left:4px;bottom:4px;padding:2px 5px;font:11px/1.1 var(--label);color:var(--heading);background:#0b120dee;border:var(--l) solid #b39a66}
+.tailpiece{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:.5}
+.tailpiece img{display:block}
+.tailpiece .emblem{width:64px;height:64px}
+.tailpiece .rule{width:130px;height:4px}
+
+.facts{display:flex;flex-direction:column;gap:2px;font:11px/1.16 var(--label);color:var(--ink)}
+.facts i{font-style:normal;color:var(--heading);margin-right:4px}
+.tale>h3,.pick>h3{margin:0 0 2px;font:400 11px/1.1 var(--label);color:var(--heading)}
+.beads{display:flex;align-items:center}
+.bead{flex:none;width:22px;height:22px;padding:4px;border:var(--l) solid #8f7d5659;background:#0a110c;line-height:0}
+.bead:hover{border-color:#ffe3a8}
+.bead.sel{border:1px solid #d2b370;background:#c9a85e3a;padding:3.5px}
+.beads s{flex:0 1 14px;height:1.5px;background:#a58f60}
+.tale small{display:block;margin-top:3px;font:11px/1.14 var(--label);color:var(--dim)}
+.steps{display:flex;flex-direction:column}
+.steps .row:not(:last-child):after{content:"";position:absolute;left:9.5px;top:18px;height:7px;width:1px;background:#a58f60}
+.pair{display:grid;grid-template-columns:107px 16px 107px;align-items:stretch;margin-bottom:3px}
+.pair>em{align-self:center;text-align:center;font:normal 11px/1 var(--label);color:var(--dim)}
+.plaque{display:grid;grid-template-columns:13px 1fr;gap:4px;align-items:center;min-height:28px;padding:2px 4px;text-align:left;border:var(--l) solid #8f7d5673;
+  background:linear-gradient(#2b362c99,#131b1499);font:11px/1.06 var(--body);color:var(--ink)}
+.plaque .gl{width:13px;height:13px}
+.plaque:hover{border-color:#ffe3a8}
+.plaque.sel{border-color:#d2b370;background:linear-gradient(#c9a85e4a,#c9a85e1f)}
+.plaque.closed{color:#b3a98f}
+.note{display:grid;grid-template-columns:14px 1fr;gap:5px;align-items:center;width:100%;min-height:24px;margin-top:auto!important;padding:3px;border:0;
+  border-top:var(--l) solid #8f7d5673;background:none;text-align:left;font:12px/1.12 var(--button);color:#f0dcae}
+.measure .note{margin-top:0!important}
+.note svg{width:13px;height:13px;color:var(--brass)}
+.note.none{color:var(--dim)}
+button.note:hover{color:#ffe7b8;background:#c9a85e14}
+.note textarea{width:100%;height:33px;padding:2px 4px;resize:none;border:var(--l) solid #9f8d63;border-radius:0;background:#0a110c;font:12px/1.15 var(--button);color:#f0dcae}
+.tally{display:grid;grid-template-columns:14px 1fr auto;gap:5px 6px;align-items:center;font:13px/1.1 var(--body);margin:3px 0}
+.tally span:nth-child(3n){font:12px/1 var(--label);color:var(--heading)}
+
+/* The bookmark hangs from the page's top edge: an outline until the quest is marked. */
+.ribbon{position:absolute;right:7px;top:-3px;width:24px;height:38px;padding:0 3.5px;border:0;background:none;z-index:3}
+.ribbon i{display:block;position:relative;width:17px;height:33px;background:#a58f60;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.ribbon i:after{content:"";position:absolute;inset:0 1px 1.5px;background:#1a241c;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
+.ribbon:hover i{background:#ffe3a8}
+.ribbon[aria-pressed=true] i:after{background:linear-gradient(90deg,#6d2119,#b0402f 25%,#8f2f24 60%,#6d2119)}
+
+/* The region map folds out over both pages. */
+.foldout{position:absolute;left:-3px;top:33px;width:521px;height:421px;z-index:6;border:var(--l) solid #a58f60;background:linear-gradient(#1b261ef2,#121a14f5),var(--stone) 0 0/293px auto}
+.sheet{position:absolute;left:7px;top:7px;width:406px;height:406px;overflow:hidden;background:#040704;outline:var(--l) solid #a68f63;touch-action:none;cursor:grab}
+.sheet>div{position:absolute;left:0;top:0;width:406px;height:406px}
+.side{position:absolute;left:421px;top:7px;width:93px;height:406px;display:flex;flex-direction:column;gap:5px}
+.side h4{margin:0;padding-bottom:3px;border-bottom:var(--l) solid #a58f6066;font:400 12px/1.1 var(--label);color:var(--heading)}
+.side h3{margin:0;font:400 13px/1.08 var(--body);color:var(--ink);overflow-wrap:anywhere}
+.side .stat{font-size:11px;align-items:flex-start}
+.side p{margin:0;font:11px/1.15 var(--label);color:var(--dim)}
+.side .ob{width:93px;height:26px;flex:none}
+.side .ob.first{margin-top:auto}
+
+.pin{position:absolute;width:0;height:0;z-index:2}
+.pin .gl{position:absolute;left:-8px;top:-8px;width:16px;height:16px}
+.pin:before{content:"";position:absolute;left:-12px;top:-12px;width:22px;height:22px;border-radius:50%;background:#0b120d;border:1px solid var(--marker)}
+.pin:after{content:"";position:absolute;left:-17px;top:-17px;width:32px;height:32px;border-radius:50%;border:1px solid var(--marker);opacity:.8;animation:ping 1.6s ease-out infinite}
+.pin.giver:before{left:-8px;top:-8px;width:14px;height:14px;border-color:#fff4d6}
+.pin.giver:after{display:none}
+.pin.giver .gl{left:-5px;top:-5px;width:10px;height:10px;color:#fff4d6}
+@keyframes ping{from{transform:scale(.7);opacity:1}to{transform:scale(1.2);opacity:0}}
+.still .pin:after{animation:none}
+.pinlabel{position:absolute;z-index:3;padding:2px 5px;white-space:nowrap;font:12px/1 var(--label);color:var(--ink);background:#0b120df2;border:var(--l) solid #b39a66}
+/* The other quests of the region: a plate with the mark, and a number when several share a door. */
+.tag{position:absolute;display:flex;align-items:center;justify-content:center;gap:2px;width:18px;height:18px;margin:-9px 0 0 -9px;padding:0;
+  background:#0b120df0;border:var(--l) solid #cdb27a;font:11px/1 var(--label);color:var(--ink);z-index:1}
+.tag.multi{width:30px;margin-left:-15px}
+.tag .gl{width:12px;height:12px}
+.tag.turn{width:auto;min-width:30px;height:16px;margin:17px 0 0 -15px;z-index:3;border-color:var(--marker)}
+button.tag:hover{border-color:#ffe3a8;background:#2b362c}
+.lead{position:absolute;height:1px;margin-top:-.5px;background:#ffe3a8;transform-origin:0 50%}
+@media (prefers-reduced-motion:reduce){.pin:after{animation:none}}

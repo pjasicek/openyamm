@@ -1023,7 +1023,9 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
                     gameRulesFor(pStatParty).skills.statTooltip(*pStatParty, *pCharacter, row.pStatName, overlay.body);
             }
 
-            if (std::string_view(row.pStatName) == "Experience")
+            const bool levelRow = std::string_view(row.pStatName) == "Level";
+
+            if (levelRow || std::string_view(row.pStatName) == "Experience")
             {
                 const std::string supplement = GameMechanics::buildExperienceInspectSupplement(
                     *pCharacter,
@@ -1031,7 +1033,7 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
 
                 if (!supplement.empty())
                 {
-                    overlay.body += "\n" + supplement;
+                    overlay.body += (levelRow ? "\n\n" : "\n") + supplement;
                 }
             }
 

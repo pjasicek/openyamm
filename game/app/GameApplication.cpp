@@ -1792,7 +1792,7 @@ std::string judgeSavedMapStateOnEntry(
     GameSession &session,
     const MapAssetInfo &mapAssetInfo,
     bool loadingSave,
-    MapProgressCarry &carry, uint64_t revision, uint64_t placements, bool &layoutReset)
+    MapProgressCarry &carry, uint64_t revision, uint64_t placements, uint64_t bindings, bool &layoutReset)
 {
     layoutReset = false;
     carry = {};
@@ -1830,13 +1830,22 @@ std::string judgeSavedMapStateOnEntry(
         return {};
     }
 
+    // A state from before the mods changed is numbered by the map without their entrances and decorations
+    // (ModSaveChange.h).
+    const bool modSetChanged =
+        pOutdoorSnapshot != nullptr ? pOutdoorSnapshot->modSetChanged : pIndoorSnapshot->modSetChanged;
+    const uint64_t layoutIdentity = modSetChanged && mapAssetInfo.contentModBaseIdentity != 0
+        ? mapAssetInfo.contentModBaseIdentity
+        : mapAssetInfo.layoutIdentity;
     const SavedMapStateVerdict verdict =
-        judgeSavedMapState(savedIdentity, mapAssetInfo.layoutIdentity, mapAssetInfo.map.worldId);
+        judgeSavedMapState(savedIdentity, layoutIdentity, mapAssetInfo.map.worldId);
     const std::string &fileName = mapAssetInfo.map.fileName;
 
     const auto compatible = [&](const auto &state)
     {
-        return state.modRevision == revision && (!state.modPlacements || state.modPlacements == placements);
+        return state.modRevision == revision && (!state.modPlacements || state.modPlacements == placements)
+            && (!state.modSetChanged || state.modBindings == bindings)
+            && (!state.modSetChanged || bindings == 0 || state.modFirstChest == mapAssetInfo.contentModFirstChest);
     };
     const bool localFits = pOutdoorSnapshot ? compatible(*pOutdoorSnapshot) : compatible(*pIndoorSnapshot);
     if (localFits && verdict == SavedMapStateVerdict::Keep)
@@ -7717,7 +7726,8 @@ void GameApplication::registerDebugConsoleCommands()
                 {"deco_sprites", &layers.decorationSprites}, {"actors", &layers.actors},
                 {"creature_models", &layers.creatureModels}, {"effects", &layers.effects},
                 {"foliage", &m_renderFoliage}, {"instancing", &m_renderInstancing}, {"shadows", &m_settings.shadows},
-                {"ao", &m_settings.ambientOcclusion}, {"grading", &m_settings.cinematicGrading},
+                {"ao", &m_settings.ambientOcclusion}, {"soft_particles", &m_settings.softParticles},
+                {"grading", &m_settings.cinematicGrading},
                 {"model_lods", &m_settings.modelLods}, {"lightmaps", &m_settings.lightmaps},
                 {"creature_outlines", &m_settings.creatureOutlines},
                 {"light_grid", &m_settings.lightGridEnabled},
@@ -13820,8 +13830,9 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
         contentMapRevision(m_gameDataLoader.contentMods(), toLowerCopy(selectedMap->map.fileName));
     const uint64_t placements = contentMapPlacements(m_gameDataLoader.contentMapAdditions(selectedMap->map.fileName),
         selectedMap->contentModFirstChest);
+    const uint64_t bindings = contentMapBindings(m_gameDataLoader.contentMapAdditions(selectedMap->map.fileName));
     m_mapStateResetNotice = judgeSavedMapStateOnEntry(m_gameSession, *selectedMap, m_loadingSavedGameRuntime,
-        mapProgressCarry, revision, placements, m_lastMapLayoutReset);
+        mapProgressCarry, revision, placements, bindings, m_lastMapLayoutReset);
     m_lastMapLoadResetState = !m_mapStateResetNotice.empty();
     putSavedStateOnNewGround(m_gameSession, *selectedMap, m_loadingSavedGameRuntime);
     // Check the old layout with the density it was built with. Only a fresh population uses the new sliders.
@@ -13844,6 +13855,9 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
     m_gameSession.setMapDoomfall(mutators);
     m_gameSession.setCurrentMapLayoutIdentity(
         selectedMap->layoutIdentity, uint32_t(indoorPlacedActorCount(*selectedMap)), revision, placements);
+    m_gameSession.setCurrentMapModAdditions(
+        selectedMap->contentModBaseIdentity, selectedMap->contentModBaseEntities, bindings,
+        selectedMap->contentModFirstChest);
     // The map's cinematics (<stem>.cinematics.yml beside it), before its load events run: they may start one.
     m_gameSession.stopCinematics();
     m_gameSession.setMapCinematics(loadMapCinematics(*selectedMap));
@@ -15783,7 +15797,7 @@ void GameApplication::prepareGameplayRendering()
             width, height, m_settings.cinematicGrading, m_settings.cinematicStrength,
             m_settings.ambientOcclusion, m_settings.ambientOcclusionStrength, m_settings.sharpening,
             m_settings.antialiasing, m_settings.bloom, m_settings.bloomStrength,
-            m_settings.surfaceMaterials && m_settings.surfaceReflections);
+            m_settings.surfaceMaterials && m_settings.surfaceReflections, m_settings.softParticles);
         if (m_pMapSceneRuntime->kind() == SceneKind::Outdoor)
         {
             m_outdoorGameView.render(width, height, idleInput, 0.0f, true);
@@ -16697,6 +16711,8 @@ std::optional<GameSaveData> GameApplication::buildCoopWorldState(PlayerId guest,
     worldState->indoorScene.worldRuntime.activeCorpseView.reset();
     worldState->heldInventoryItemActive = false;
     worldState->heldInventoryItem = {};
+    // What the save keeps of removed mods is the host's; a guest's copy with it would double it.
+    worldState->dormantMods.clear();
     // A guest has no save and no playthrough of the host's world.
     worldState->playthroughId.clear();
     worldState->playthroughTimeline.clear();
@@ -17410,6 +17426,120 @@ bool GameApplication::quickLoadFromPath(const std::filesystem::path &path, bool 
     return loadSaveData(*saveData, initializeView, &path, approvedDigest);
 }
 
+ModSaveReturnPlace GameApplication::returnPlaceOfWorld(const std::string &worldId, const GameSaveData &save) const
+{
+    const std::vector<WorldManifest> *pWorlds = m_gameDataLoader.loadedWorldManifests();
+    const WorldManifest *pWorld = &m_activeWorldManifest;
+
+    if (pWorlds != nullptr)
+    {
+        const auto found = std::ranges::find_if(*pWorlds,
+            [&worldId](const WorldManifest &world) { return normalizeWorldId(world.id) == normalizeWorldId(worldId); });
+        pWorld = found != pWorlds->end() ? &*found : pWorld;
+    }
+
+    const std::unordered_set<uint32_t> &bits = save.party.campaign.questBits;
+    const auto holds = [&bits](const WorldPartyDeathCondition &condition)
+    {
+        const auto isSet = [&bits](uint32_t bit) { return bits.contains(bit); };
+        return std::ranges::all_of(condition.qbits, isSet) && std::ranges::none_of(condition.notQbits, isSet);
+    };
+
+    // Before its conditions hold, the place would skip the party ahead in the world's story (MM9's Arslegard).
+    if (!pWorld->partyDeath.mapFileName.empty()
+        && (pWorld->partyDeath.when.empty() || std::ranges::any_of(pWorld->partyDeath.when, holds)))
+    {
+        return {toLowerCopy(pWorld->partyDeath.mapFileName),
+            std::array<int32_t, 3>{pWorld->partyDeath.position[0], pWorld->partyDeath.position[1],
+                pWorld->partyDeath.position[2]},
+            pWorld->partyDeath.directionYawUnits};
+    }
+
+    const std::string start = pWorld->start.mapFileName.empty() ? DefaultStartupMapFile : pWorld->start.mapFileName;
+    const MapStatsEntry *pStart = m_gameDataLoader.getMapStats().findByFileName(start);
+    const MergedContinentSettingEntry *pContinent =
+        pStart != nullptr ? m_gameDataLoader.findMergedContinentSettingsForMap(*pStart) : nullptr;
+
+    if (pContinent != nullptr)
+    {
+        // As a defeat has it: the second death map once the party has left the world's first region.
+        const bool second = (pStart->worldId == "mm7" && bits.contains(EmeraldIslandFinishedQBit))
+            || (pStart->worldId == "mm8" && bits.contains(RavenshoreVisitedQBit));
+        const std::string first = normalizedDeathMapName(pContinent->deathMap1);
+        const std::string other = normalizedDeathMapName(pContinent->deathMap2);
+
+        if (second && m_gameDataLoader.getMapStats().findByFileName(other) != nullptr)
+        {
+            return {other, std::array<int32_t, 3>{pContinent->deathMap2X, pContinent->deathMap2Y,
+                pContinent->deathMap2Z}, pContinent->deathMap2Direction};
+        }
+
+        if (m_gameDataLoader.getMapStats().findByFileName(first) != nullptr)
+        {
+            return {first, std::array<int32_t, 3>{pContinent->deathMap1X, pContinent->deathMap1Y,
+                pContinent->deathMap1Z}, pContinent->deathMap1Direction};
+        }
+    }
+
+    return {toLowerCopy(start), std::nullopt, 0};
+}
+
+std::optional<ContentModSetChange> GameApplication::contentModSetChange(const GameSaveData &save) const
+{
+    const std::vector<SavedContentMod> &current = m_gameDataLoader.contentModSaveRecord().mods;
+
+    // Nearly every load: the save's mods are those that are on.
+    if (save.contentMods.mods == current
+        || (m_pCoopSession && (m_pCoopSession->hosting() || m_pCoopSession->joining() || m_pCoopSession->joined())))
+    {
+        return std::nullopt;
+    }
+
+    ContentModSetFacts facts;
+    facts.pMounted = &m_gameDataLoader.contentMods();
+    facts.refused = refusedContentMods();
+    facts.pRecord = &save.contentMods;
+    facts.pDormant = &save.dormantMods;
+    facts.pQuestBits = &save.party.campaign.questBits;
+    ContentModSetChange change = judgeContentModSetChange(save.contentMods.mods, current, facts);
+    // A mere update is contentModUpgradeAvailable's to judge, but for the numbers the save keeps for a removed mod.
+    const bool reserved = change.problem && change.problem->kind == ContentModChangeProblem::Reserved;
+    return change.changesSet() || reserved ? std::optional<ContentModSetChange>(std::move(change)) : std::nullopt;
+}
+
+std::vector<std::string> GameApplication::refusedContentMods() const
+{
+    std::vector<std::string> refused;
+
+    for (const NamedModEntry &entry : m_namedModCatalog.mods)
+    {
+        if (entry.state == NamedModState::Refused
+            && std::ranges::find(m_namedModCatalog.enabledIds, entry.id) != m_namedModCatalog.enabledIds.end())
+        {
+            refused.push_back(entry.id);
+        }
+    }
+
+    return refused;
+}
+
+ModSaveChangeReport GameApplication::changeSaveContentMods(GameSaveData &save, const ContentModSetChange &change) const
+{
+    const ContentModSaveRecord current = m_gameDataRepository.contentModSaveRecord(save);
+    ModSaveChangeContext context;
+    context.pCurrent = &current;
+    context.pMounted = &m_gameDataLoader.contentMods();
+    context.pMaps = &m_gameDataLoader.getMapStats();
+    context.pItems = &m_gameDataLoader.getItemTable();
+    context.pPortraits = &m_gameDataLoader.getCharacterDollTable();
+    context.pPackageSchemas = &m_gameDataLoader.getLoadedContentPackageSchemas();
+    context.bindings = [this](const std::string &map)
+    { return contentMapBindings(m_gameDataLoader.contentMapAdditions(map)); };
+    context.returnPlace = [this](const std::string &worldId, const GameSaveData &party)
+    { return returnPlaceOfWorld(worldId, party); };
+    return applyModSaveChange(save, change, context);
+}
+
 std::string GameApplication::contentModName(const std::string &id) const
 {
     const NamedModEntry *pEntry = m_namedModCatalog.find(id);
@@ -17422,8 +17552,16 @@ std::string GameApplication::contentModName(const std::string &id) const
     return pEntry != nullptr && pEntry->manifest ? pEntry->manifest->name : id;
 }
 
+std::string GameApplication::savedContentModName(const GameSaveData &save, const std::string &id) const
+{
+    // A mod that is no longer installed is named by the save.
+    const std::string name = contentModName(id);
+    const SavedContentModFacts *pFacts = name == id ? save.contentMods.findFacts(id) : nullptr;
+    return pFacts != nullptr && !pFacts->name.empty() ? pFacts->name : name;
+}
+
 std::string GameApplication::contentModLoadProblem(const GameSaveData &saveData, std::string *pPlayerText,
-    bool upgrade) const
+    bool upgrade, bool otherMods) const
 {
     std::string playerText;
     const std::string problem = [&]() -> std::string
@@ -17469,7 +17607,8 @@ std::string GameApplication::contentModLoadProblem(const GameSaveData &saveData,
             m_commonGameDataLoaded && (m_gameDataLoader.activeRuleset().id != saveData.ruleset.id
                 || m_gameDataLoader.activeScenario() != saveData.ruleset.options.scenario);
 
-        if ((!switchesRuleset && !upgrade) || m_gameDataLoader.contentMods().empty() || !m_pAssetFileSystem)
+        if ((!switchesRuleset && !upgrade && !otherMods)
+            || (m_gameDataLoader.contentMods().empty() && !otherMods) || !m_pAssetFileSystem)
         {
             return {};
         }
@@ -17545,13 +17684,55 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
     // only those of the mods it was made with (docs/NAMED_MODS.md).
     m_lastLoadRefusal.clear();
     std::string playerText;
+
+    // A newer release of a mod may number its records otherwise: everything below reads the save by today's numbers.
+    if (const size_t renumbered = pPath != nullptr ? renumberSavedMods(*saveData,
+            m_gameDataLoader.contentModSaveRecord().mods, m_gameDataLoader.contentMods()) : 0;
+        renumbered != 0)
+    {
+        std::cout << "Load: " << renumbered << " NPC topics of the save's mods have new numbers\n";
+    }
+
+    // Other mods than the save was made with: once the player agreed, the save is changed to go on with them, before
+    // anything below looks at it (docs/plans/MOD_ADD_REMOVE_SAVES.md).
+    const std::optional<ContentModSetChange> modChange =
+        pPath != nullptr ? contentModSetChange(*saveData) : std::optional<ContentModSetChange>();
+    std::optional<ModSaveReturnPlace> returnPlace;
+
+    if (modChange && !changedModsRefusal().empty())
+    {
+        m_lastLoadRefusal = changedModsRefusal();
+        return fail(m_lastLoadRefusal, false);
+    }
+
+    if (modChange && modChange->problem)
+    {
+        std::cerr << "Load refused: " << modChange->problemText() << '\n';
+        cancelLoadingOverlay();
+        GAMEPLAY_DEBUG_TRACE(
+            "load_game_failed path=\"" + path.string() + "\" reason=\"" + modChange->problemText() + "\"");
+        m_lastLoadRefusal = contentModChangeProblemText(*modChange->problem, [saveData, this](const std::string &id)
+            { return savedContentModName(*saveData, id); });
+        reportQuickSaveStatus(m_lastLoadRefusal);
+        return false;
+    }
+
+    if (modChange && !approvedDigest.empty())
+    {
+        const ModSaveChangeReport report = changeSaveContentMods(*saveData, *modChange);
+        returnPlace = report.movedTo;
+        std::cout << "Load: the save goes on with other mods: " << modChange->added.size() << " added, "
+                  << modChange->removed.size() << " removed\n";
+    }
+
     const bool upgrade = pPath && (!m_pCoopSession || (!m_pCoopSession->hosting() && !m_pCoopSession->joining()
         && !m_pCoopSession->joined())) && contentModUpgradeAvailable(saveData->contentMods.mods,
             m_gameDataLoader.contentModSaveRecord().mods, m_gameDataLoader.contentMods());
-    if (upgrade && approvedDigest.empty())
+    if ((upgrade || modChange) && approvedDigest.empty())
     {
         cancelLoadingOverlay();
-        m_lastLoadRefusal = Engine::tr("Confirm the mod update in Load Adventure first.");
+        m_lastLoadRefusal = modChange ? Engine::tr("Confirm the change of mods in Load Adventure first.")
+                                      : Engine::tr("Confirm the mod update in Load Adventure first.");
         reportQuickSaveStatus(m_lastLoadRefusal);
         if (initializeView && bgfx::getRendererType() != bgfx::RendererType::Noop)
         {
@@ -17563,7 +17744,8 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
         return false;
     }
 
-    if (const std::string problem = contentModLoadProblem(*saveData, &playerText, upgrade); !problem.empty())
+    if (const std::string problem = contentModLoadProblem(*saveData, &playerText, upgrade, modChange.has_value());
+        !problem.empty())
     {
         // The English detail in the log and the trace, the player's sentence for the status and the menus (B13).
         std::cerr << "Load refused: " << problem << '\n';
@@ -17657,7 +17839,7 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
             return fail("the " + saveRuleset->name + " ruleset does not play in world " + pSaveMap->worldId, false);
         }
 
-        if (upgrade && !protectSave(path, approvedDigest, error, "saves"))
+        if ((upgrade || modChange) && !protectSave(path, approvedDigest, error, "saves"))
         {
             m_lastLoadRefusal = Engine::tr("The save changed or its backup failed. Check free space and try again.");
             return fail(m_lastLoadRefusal, false);
@@ -17713,6 +17895,9 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
     }
 
     m_gameSession.restoreFromSaveData(*saveData);
+    const size_t waitingItems = pPath != nullptr
+        ? m_gameSession.returnDormantItems(m_gameDataLoader.contentModSaveRecord()).second
+        : 0;
 
     if (pPath != nullptr)
     {
@@ -17770,6 +17955,15 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
 
     m_gameSession.restoreHeldInventoryItemFromSaveData(*saveData);
 
+    if (returnPlace && returnPlace->position)
+    {
+        const std::array<int32_t, 3> &position = *returnPlace->position;
+        applyMapStartDestination({
+            .mapFileName = returnPlace->mapFileName,
+            .start = DebugMapJumpStart{position[0], position[1], position[2], returnPlace->directionYawUnits},
+        });
+    }
+
     reachLoadingProgress(LoadingSessionFraction);
     completeLoadingOverlay();
     GAMEPLAY_DEBUG_TRACE(
@@ -17789,6 +17983,15 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
         pEventRuntimeState != nullptr && !changedModsWarning.empty())
     {
         pEventRuntimeState->statusMessages.push_back(changedModsWarning);
+    }
+
+    if (EventRuntimeState *pEventRuntimeState = m_gameplayController.eventRuntimeState();
+        pEventRuntimeState != nullptr && waitingItems > 0)
+    {
+        pEventRuntimeState->statusMessages.push_back(Engine::trn(
+            "{count} item of a returned mod found no room. Make room, save and load to get it.",
+            "{count} items of returned mods found no room. Make room, save and load to get them.",
+            waitingItems, {{"count", int64_t(waitingItems)}}));
     }
 
     return true;
@@ -18482,6 +18685,32 @@ void GameApplication::openLoadGameScreen(bool returnToGameplayMenu, const std::s
     {
         contentMods.pMounted = &m_gameDataLoader.contentMods();
     }
+    contentMods.refused = refusedContentMods();
+    contentMods.previewChange = [this](GameSaveData save)
+    {
+        LoadGameScreen::ModChangePreview preview;
+        renumberSavedMods(save, m_gameDataLoader.contentModSaveRecord().mods, m_gameDataLoader.contentMods());
+
+        if (const std::optional<ContentModSetChange> change = contentModSetChange(save))
+        {
+            const auto name = [this, names = save](const std::string &id) { return savedContentModName(names, id); };
+
+            if (change->problem)
+            {
+                preview.problem = contentModChangeProblemText(*change->problem, name);
+                return preview;
+            }
+
+            const ModSaveChangeReport report = changeSaveContentMods(save, *change);
+            preview.notes = contentModChangeNotes(*change, report, name, [this](const std::string &file)
+                {
+                    const MapStatsEntry *pMap = m_gameDataLoader.getMapStats().findByFileName(file);
+                    return pMap != nullptr ? Engine::localizeMapName(pMap->name, pMap->fileName) : file;
+                });
+        }
+
+        return preview;
+    };
     const NamedModCatalog folder = readNamedModCatalog(m_pAssetFileSystem->installedContentOptions().modsRoot);
 
     for (const NamedModEntry &entry : folder.mods)
@@ -18580,7 +18809,7 @@ void GameApplication::openNewGameScreen(const std::string &source)
         {
             openMainMenuScreen();
         });
-
+    pScreen->configureSavedStarts(savedStartFolder(), &m_gameDataLoader.contentMods());
 
     if (!m_mainMenuChildScreensPrepared)
     {
@@ -19447,7 +19676,7 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
                 m_cinematicGrading.begin(width, height, m_settings.cinematicGrading, m_settings.cinematicStrength,
                     m_settings.ambientOcclusion, m_settings.ambientOcclusionStrength, m_settings.sharpening,
                     m_settings.antialiasing, m_settings.bloom, m_settings.bloomStrength,
-                    m_settings.surfaceMaterials && m_settings.surfaceReflections);
+                    m_settings.surfaceMaterials && m_settings.surfaceReflections, m_settings.softParticles);
                 pWorldRuntime->renderWorld(width, height, backgroundInput, worldFrameSeconds);
                 m_cinematicGrading.submit();
                 m_gameSession.renderGameplayUi(width, height);
@@ -19690,7 +19919,7 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
         m_cinematicGrading.begin(width, height, m_settings.cinematicGrading, m_settings.cinematicStrength,
             m_settings.ambientOcclusion, m_settings.ambientOcclusionStrength, m_settings.sharpening,
             m_settings.antialiasing, m_settings.bloom, m_settings.bloomStrength,
-            m_settings.surfaceMaterials && m_settings.surfaceReflections);
+            m_settings.surfaceMaterials && m_settings.surfaceReflections, m_settings.softParticles);
         // A screenshot tour holds gameplay; the indoor renderer's own simulation step must not run the clock,
         // timers or face triggers under it either (outdoors the world has no such step).
         m_indoorRenderer.setWorldTimeHeld(screenshotTourActive);
@@ -20964,24 +21193,24 @@ bool GameApplication::processPendingPartyDefeat()
     }
 
     m_gameSession.playthroughStatistics().recordPartyWipe();
-    std::string cutsceneStem;
+    PartyDefeatCutscene cutscene = {PartyDefeatCutsceneDirectory, {}};
 
     if (partyDefeatIsLost())
     {
         m_pendingPartyDefeatReloadAutosave = true;
         const std::string &movie = m_activeWorldManifest.partyDeath.otherwiseMovie;
-        cutsceneStem = movie.empty() ? std::string() : resolveEventMovieStem(*m_pAssetFileSystem, movie);
+        cutscene.stem = movie.empty() ? std::string() : resolveEventMovieStem(*m_pAssetFileSystem, movie);
     }
     else
     {
         const MapStartDestination respawnDestination = resolvePartyDefeatRespawnDestination();
         m_pendingPartyDefeatRespawnMapFileName = respawnDestination.mapFileName;
         m_pendingPartyDefeatRespawnStart = respawnDestination.start;
-        cutsceneStem = resolvePartyDefeatCutsceneStem();
+        cutscene = resolvePartyDefeatCutscene();
     }
 
     // No movie (MM9's wake in Arslegard): straight on.
-    if (cutsceneStem.empty())
+    if (cutscene.stem.empty())
     {
         finishPartyDefeat();
         return true;
@@ -20990,8 +21219,8 @@ bool GameApplication::processPendingPartyDefeat()
     std::unique_ptr<CutsceneVideoScreen> pScreen = std::make_unique<CutsceneVideoScreen>(
         *m_pAssetFileSystem,
         &m_gameAudioSystem,
-        PartyDefeatCutsceneDirectory,
-        cutsceneStem,
+        cutscene.directory,
+        cutscene.stem,
         m_screenManager.currentMode());
     m_screenManager.setActiveScreen(std::move(pScreen));
     return true;
@@ -21603,6 +21832,21 @@ GameApplication::MapStartDestination GameApplication::resolvePartyDefeatRespawnD
         }
     }
 
+    // A content mod's own rule for its maps (mod.yml `defeats`) comes before the world's and the continent's.
+    if (const std::optional<ContentModDefeatMatch> rule = partyDefeatModRule())
+    {
+        const ContentModDefeat &defeat = *rule->pDefeat;
+        return MapStartDestination{
+            .mapFileName = defeat.wakeMap,
+            .start = DebugMapJumpStart{
+                .x = defeat.position[0],
+                .y = defeat.position[1],
+                .z = defeat.position[2],
+                .directionYawUnits = contentModYawUnits(defeat.facingDegrees),
+            },
+        };
+    }
+
     // A world's own death destination (world.yml partyDeath) for a defeat in one of its maps.
     if (worldPartyDeathApplies())
     {
@@ -21730,6 +21974,44 @@ std::string GameApplication::partyDefeatContinentMapFileName() const
     return toLowerCopy(m_gameSession.currentMapFileName());
 }
 
+std::optional<ContentModDefeatMatch> GameApplication::partyDefeatModRule() const
+{
+    if (m_pMapSceneRuntime == nullptr)
+    {
+        return std::nullopt;
+    }
+
+    const CampaignState &campaign = m_pMapSceneRuntime->party().campaign();
+    return findContentModDefeat(m_gameDataLoader.contentMods(), partyDefeatContinentMapFileName(),
+        [&campaign](uint32_t qbit) { return campaign.hasQuestBit(qbit); });
+}
+
+GameApplication::PartyDefeatCutscene GameApplication::resolvePartyDefeatCutscene() const
+{
+    const std::optional<ContentModDefeatMatch> rule = partyDefeatModRule();
+
+    if (!rule || !rule->pDefeat->video || m_pAssetFileSystem == nullptr)
+    {
+        return {PartyDefeatCutsceneDirectory, resolvePartyDefeatCutsceneStem()};
+    }
+
+    const std::string &video = *rule->pDefeat->video;
+
+    if (video == ContentModDefeatNoVideo)
+    {
+        return {};
+    }
+
+    if (rule->pDefeat->hasOwnVideo())
+    {
+        const std::filesystem::path file = video;
+        return {Engine::AssetFileSystem::privateModPath(rule->pMod->id, file.parent_path().generic_string()),
+            file.stem().string()};
+    }
+
+    return {PartyDefeatCutsceneDirectory, resolveEventMovieStem(*m_pAssetFileSystem, video)};
+}
+
 std::string GameApplication::resolvePartyDefeatCutsceneStem() const
 {
     if (m_pAssetFileSystem == nullptr)
@@ -21778,7 +22060,8 @@ bool GameApplication::partyDefeatIsLost() const
 {
     const WorldPartyDeathDefinition &worldDeath = m_activeWorldManifest.partyDeath;
 
-    if (!worldPartyDeathApplies() || worldDeath.when.empty() || m_pMapSceneRuntime == nullptr)
+    if (!worldPartyDeathApplies() || worldDeath.when.empty() || m_pMapSceneRuntime == nullptr
+        || partyDefeatModRule())
     {
         return false;
     }

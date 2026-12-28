@@ -165,7 +165,12 @@ the console's `mods` list.
   the log `Load refused: the save's map <map> is not installed`. Switching the mod on again and restarting loads it.
   (Before this change such a load replaced the game in progress and then failed to build the map.)
 
-Saves do not record which mods were on; a save made with a mod loads without it as described.
+A save does not record which format 1 mods were on; one made with such a mod loads without it as described.
+
+A save **does** record its content mods (format 2). It can go on when some were added or removed since: the Load
+screen says what will happen, keeps a copy of the save, moves a party off a removed mod's map and puts the mod's items
+away until it is back. `allow_add_to_save: false` and `allow_remove_from_save: false` in `mod.yml` (API 1.3) forbid
+it. Rules and code: [Switching content mods in an existing adventure](plans/MOD_ADD_REMOVE_SAVES.md).
 
 ## Scenarios
 
@@ -211,8 +216,8 @@ one is on.
   (`contentModServedFiles`, package EF2-D) for the mount, the save's fingerprint and the installer: a file named twice
   (a script declared under `assets/`, a new map's companion such as `maps/<stem>.lua` also declared as a script) is
   served once, so a folder the installer accepts no longer puts the selection aside at the start. The unrestricted `setNamedMods` refuses
-  a format 2 folder. The installer's file rules (`engine/ModFileRules.h`: the allowed types, 4096 files, 256 MiB a
-  file, 1 GiB a mod) hold at load too: `readContentModFolder` refuses a folder copied in by hand that breaks them,
+  a format 2 folder. The installer's file rules (`engine/ModFileRules.h`: the allowed types, 16384 files, 256 MiB a
+  file, 4 GiB a mod) hold at load too: `readContentModFolder` refuses a folder copied in by hand that breaks them,
   and the private folder serves no file of another type. Every reader a mod's files reach is bounds-checked and
   fuzzed ([mod security](modding/SECURITY.md)).
 - **Cooked models.** `tools/install_model.py --mod <mod folder> <source.glb>` cooks a GLB from the author's own
@@ -331,6 +336,15 @@ one is on.
   before content mods load as before while none is on. A save of another ruleset is refused when the mods that are
   on do not compose under it (`GameApplication::contentModLoadProblem`); a co-op guest's load is checked before it
   leaves its session.
+- **Renumbered topics** (`renumbered: {npc_topics: [{begin, end, to}]}`, API 1.3;
+  [for authors](modding/README.md#when-numbers-clash-or-a-block-is-full)). `renumberSavedMods`
+  (`game/maps/ModSaveChange.cpp`) runs on the save as read, before anything judges it, in `GameApplication::loadSaveData`
+  and the Load screen's preview. For a mod whose release in the save the mounted one takes over
+  (`contentModReleaseTakesOver`), or one put away that is back, it changes the numbers the save says are that mod's
+  (`ContentModSaveRecord::owners`, `SavedContentModFacts::ranges`), so another mod that took the old numbers keeps
+  them. A save holds topic numbers in: the owners and facts, `npcTopicOverrides` (campaign and every map state), the
+  open dialogue offer, `clearedQuestBits` and what `dormantMods` keep. A new saved field that names a topic must be
+  added there. Other lookups are refused: their numbers are in far more places.
 - **Items no table defines** (a map or script names a number the mod never added). A map loads without those its
   monsters carry or that lie on its floor, and a save's load takes them off its maps, corpses, events' gifts to
   monsters and NPCs (`dropUndefinedMapItems`, `dropUndefinedWorldItems`), each with a log line. One the party owns
@@ -521,6 +535,12 @@ one is on.
   and a texture outside `engine/rendering/sky/` are refused. The game reads and checks the files at start beside the
   selection's preflight: a file that cannot be read, is refused or keeps the library from loading puts the selection
   aside with the reason, naming the mod. The outdoor sky gets the texts from the game (`SkyRenderer` reads no mod).
+- **Defeats** (`defeats` in `mod.yml`, API 1.3; `game/content/ContentModDefeats.{h,cpp}`): where a party defeated on the
+  mod's own new maps wakes and the movie shown, the first rule for the map whose QBits hold
+  ([format](modding/MAPS.md#where-a-defeated-party-wakes)). `GameApplication::partyDefeatModRule` asks after Guardian
+  Angel's temple and before `world.yml` `partyDeath`, `deathPoints` and the continent's death maps; in an Arena it asks
+  for the map the party came from. A rule that holds also means the defeat is not MM9's game over.
+  `contentModDefeatProblems` checks maps and cutscenes for the loader and `oymap mod check`; the loader checks the point.
 - **Item flags, item effects and kill credits.** An item's `content_flags` takes only the flags the item code reads
   (`contentModItemContentFlags`: QuestItem, NoRandom, NoShop, NoDrop, EquipWithoutSkill, SkillLearning,
   ExtraProjectileAtGrandmaster, ScatterBlaster), joined by `|`. `item_effects` (append, one row per own item: signed
@@ -563,7 +583,9 @@ one is on.
   `oymap mod check` warns) or a game row's prefix. `roster` (`roster.txt`, append and patch, `engine:roster/<n>`) adds
   an adventurer inside `idRanges roster` (the game's are 1-52, Xeen's 401-499): name, a class of the game, `picture` =
   a portrait's number - 1, level, stats, resistances, `<skill>_mastery` (B, E, M, G) and `<skill>_level`,
-  `<school>_spells`, `item1`-`item10` (game items below 1000), `blurb`, and `unlock_qbit` (a QBit of its own that
+  `<school>_spells` (the skills newer than MM8's, such as Runes, Fury, Summoning and Arcane, since API 1.3: optional
+  columns after the original's, which `RosterTable` finds by the header of `roster.txt`),
+  `item1`-`item10` (game items below 1000), `blurb`, and `unlock_qbit` (a QBit of its own that
   sends it to the Adventurer's Inn). A hand-in's `recruit: <roster number>` (the mod's adventurer or a required
   mod's) brings the adventurer in through the game's own recruit once the hand-in succeeds
   (`EventRuntimeState::pendingRosterRecruit`, taken by `GameplayDialogController`'s `recruitRosterAdventurer`, the
@@ -694,8 +716,8 @@ one is on.
   exactly one root `mod.yml`, at the top or under its one folder (`__MACOSX/` and `.DS_Store` are ignored). Refused
   before anything is written: absolute paths, `..`, backslashes and drives, two names that differ only in case,
   links and special files, a type outside `ContentModFileExtensions` (yml, lua, blv, odm, lighting, lamps,
-  landshade, nav, render, po, png, wav, glb, oytex, txt, md), more than 4096 files, a file over 256 MiB (an MP3
-  over 24 MiB), 1 GiB in all, ZIP64, encrypted or multi-disk archives. Then the files go to `mods/.staging/<id>-<n>/`, the game's reader
+  landshade, nav, render, po, png, wav, glb, oytex, txt, md), more than 16384 files, a file over 256 MiB (an MP3
+  over 24 MiB), 4 GiB in all, ZIP64, encrypted or multi-disk archives. Then the files go to `mods/.staging/<id>-<n>/`, the game's reader
   (`readContentModFolder`) checks a format 2 mod there, every file its manifest declares (tables, map operations,
   new maps, scripts, bindings: what the game mounts) included, and renames publish it under a journal
   (`mods/.staging/<id>.publish`): the older `mods/.previous/<id>` out, `mods/<id>` to `mods/.previous/<id>`, the

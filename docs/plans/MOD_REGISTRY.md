@@ -266,6 +266,9 @@ map numbers overlap another mod's in the proposed registry (the list plus releas
 the publish build refuses a release not in the signed index yet that overlaps any other (two submissions checked
 against the same list and merged one after the other). A modder can read it before choosing `idRanges`.
 
+A published mod that must leave a block keeps its old numbers in the list (its older releases stay installable) and names
+the move in `renumbered` ([when numbers clash](../modding/README.md#when-numbers-clash-or-a-block-is-full)).
+
 Not covered: fixed records a mod adds outside its declared `idRanges` (the game allows most of them,
 `ContentModSelection.cpp`). The registry reads only ranges and `map_stats` numbers; covering the rest needs Studio to
 export each release's actual claims (see the RX2 notes in `modding_finish/paused/RX_STATE.md`).

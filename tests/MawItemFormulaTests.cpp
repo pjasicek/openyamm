@@ -628,6 +628,16 @@ TEST_CASE("MAW loot filter facts and shop rerolls")
     questSpear.value = 20000;
     questSpear.contentFlags = {"QuestItem"};
     CHECK_FALSE(items.lootFilterFacts(item, questSpear).has_value());
+    // Strict takes scrolls, but not one a quest asks for (Cure Disease on Dagger Wound): items.txt flags it.
+    ItemDefinition scroll;
+    scroll.equipStat = "Sscroll";
+    scroll.value = 150;
+    InventoryItem scrollItem;
+    REQUIRE(items.lootFilterFacts(scrollItem, scroll).has_value());
+    CHECK(evaluateLootFilter(*items.lootFilter(), *items.lootFilterFacts(scrollItem, scroll), 30)
+        == LootFilterVerdict::Gold);
+    scroll.contentFlags = {"LootFilterKeep"};
+    CHECK_FALSE(items.lootFilterFacts(scrollItem, scroll).has_value());
     CHECK(standardItemRules().lootFilter() == nullptr);
     CHECK_FALSE(standardItemRules().lootFilterFacts(item, sword).has_value());
 

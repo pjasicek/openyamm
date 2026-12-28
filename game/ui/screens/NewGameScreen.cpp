@@ -47,7 +47,6 @@ constexpr uint32_t DebugGodLichLearningLevel = 20;
 constexpr uint32_t CharacterCreationVoicePreviewSpeakerKey = 0x43525650u;
 constexpr int32_t UndeadRaceId = 6;
 constexpr int StartingBonusPool = 15;
-constexpr int MinimumStatOffset = 2;
 constexpr float NameBackspaceInitialRepeatDelaySeconds = 0.35f;
 constexpr float NameBackspaceRepeatIntervalSeconds = 0.065f;
 constexpr size_t MaximumOptionalSkillSelections = 2;
@@ -266,25 +265,6 @@ const MergedCharacterSelectionContinent *findNewGameContinent(
     return nullptr;
 }
 
-uint32_t startingCasterClassId(uint32_t classId, const MergedCharacterSelectionContinent &continent)
-{
-    // Only these two caster families vary by starting continent; other choices remain unrestricted.
-    const auto offers = [&continent](uint32_t id)
-    {
-        return std::find(continent.availableClassIds.begin(), continent.availableClassIds.end(), id)
-            != continent.availableClassIds.end();
-    };
-    if (classId == 4 || classId == 5) // Cleric / Priest
-    {
-        return offers(5) ? 5 : 4;
-    }
-    if (classId == 42 || classId == 44) // Sorcerer / Necromancer
-    {
-        return offers(44) ? 44 : 42;
-    }
-    return classId;
-}
-
 void equipDebugGodLichItem(Character &character, const ItemTable *pItemTable, const DebugEquipmentItem &equipmentItem)
 {
     if (pItemTable == nullptr)
@@ -435,6 +415,7 @@ void NewGameScreen::prepareForFirstFrame()
     loadDesign("gameplay/continent_selection");
     loadDesign("gameplay/character_creation");
     loadDesign("gameplay/ruleset_rules");
+    loadDesign("gameplay/saved_starts");
     preloadLayoutAssets(m_designLayouts);
 }
 
@@ -446,7 +427,10 @@ void NewGameScreen::onEnter()
     m_characterCreationInitialized = false;
     m_selectedContinent = {};
     m_rulesPage = RulesPage::Closed;
+    m_comingStart.reset();
+    closeStartDialog();
     loadRulesets();
+    loadSavedStarts();
 }
 
 void NewGameScreen::initializeCharacterCreationForSelectedContinent()
@@ -480,6 +464,11 @@ void NewGameScreen::initializeCharacterCreationForSelectedContinent()
     ensurePartyStates();
     saveActivePartyState();
     m_characterCreationInitialized = true;
+    m_sheetPopup = SheetPopup::None;
+    m_startSaved = false;
+    rebuildReadyParties();
+    rememberUnchangedParty();
+    m_partyFresh = true;
 }
 
 void NewGameScreen::onExit()
@@ -496,6 +485,25 @@ void NewGameScreen::handleSdlEvent(const SDL_Event &event)
     if (event.type == SDL_EVENT_KEY_UP && event.key.key == SDLK_BACKSPACE)
     {
         resetNameBackspaceRepeat();
+        return;
+    }
+
+    if (m_startDialog != StartDialog::None)
+    {
+        if (event.type == SDL_EVENT_TEXT_INPUT && event.text.text != nullptr)
+        {
+            Engine::Utf8::appendPrintable(m_startName, event.text.text, SavedStartNameLength);
+        }
+        else if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_BACKSPACE && !m_startName.empty())
+        {
+            Engine::Utf8::popBack(m_startName);
+        }
+        else if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat)
+        {
+            m_escapePressed = m_escapePressed || event.key.key == SDLK_ESCAPE;
+            m_returnPressed = m_returnPressed || event.key.key == SDLK_RETURN || event.key.key == SDLK_KP_ENTER;
+        }
+
         return;
     }
 
@@ -518,7 +526,7 @@ void NewGameScreen::handleSdlEvent(const SDL_Event &event)
         return;
     }
 
-    if (m_stage == FlowStage::ContinentSelection)
+    if (m_stage != FlowStage::CharacterCreation)
     {
         if (event.key.key == SDLK_ESCAPE)
         {
@@ -554,7 +562,7 @@ void NewGameScreen::handleSdlEvent(const SDL_Event &event)
         case SDLK_4:
         case SDLK_5:
         case SDLK_6:
-            if (!m_state.nameEditing && !isGodLichSelected())
+            if (!m_state.nameEditing && !isGodLichSelected() && m_sheetPopup == SheetPopup::None && !modalOpen())
             {
                 const size_t slotIndex = static_cast<size_t>(event.key.key - SDLK_1);
 
@@ -1010,7 +1018,7 @@ void NewGameScreen::setAloneStyle(AloneStyle style)
 
 bool NewGameScreen::textInputActive() const
 {
-    return m_state.nameEditing;
+    return m_state.nameEditing || m_startDialog != StartDialog::None;
 }
 
 void NewGameScreen::beginNameEditing()
@@ -1023,6 +1031,11 @@ void NewGameScreen::beginNameEditing()
     resetNameBackspaceRepeat();
     m_state.nameEditing = true;
     m_state.nameEditBuffer = m_state.name;
+    startTextInput();
+}
+
+void NewGameScreen::startTextInput()
+{
 #if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
     SDL_Window *pWindow = SDL_GetKeyboardFocus();
 
@@ -1360,7 +1373,7 @@ bool NewGameScreen::tryDecreaseStat(StatId statId)
         amount = rules[index].droppedStep;
     }
 
-    if (currentValue - amount < baseValue - MinimumStatOffset)
+    if (currentValue - amount < baseValue - CreationMinimumStatOffset)
     {
         return false;
     }
@@ -1511,6 +1524,11 @@ const GameRules &NewGameScreen::creationRules()
 CreationSkillReach NewGameScreen::ruledSkillReach(
     const std::string &className, uint32_t raceId, const std::string &skill)
 {
+    if (className.empty())
+    {
+        return {};
+    }
+
     const CreationSkillReach reach = creationSkillReach(m_pGameData->classSkillTable(), className, raceId, skill);
     Character character = {};
     character.className = className;
@@ -1821,6 +1839,12 @@ void NewGameScreen::confirmCreation()
 
     for (size_t slotIndex = 0; !godLichParty && slotIndex < m_partySize; ++slotIndex)
     {
+        if (!m_partyStates[slotIndex].lostClassName.empty() || m_partyStates[slotIndex].lostPortrait)
+        {
+            switchActivePartySlot(slotIndex);
+            return;
+        }
+
         if (trimCopy(m_partyStates[slotIndex].name).empty())
         {
             switchActivePartySlot(slotIndex);
@@ -1902,14 +1926,25 @@ void NewGameScreen::confirmCreation()
             }
         }
 
-        NewGameOptions options = {};
-        options.continentId = m_selectedContinent.id;
-        options.preserveDebugLoadout = godLichParty;
-        options.ruleset = m_ruleset;
-        options.ruleset.options.soloRun = soloRunChosen() && !godLichParty;
-        options.loneHero = m_aloneStyle == AloneStyle::LoneHero && m_partySize == 1 && !godLichParty;
-        m_continueAction(characters, options);
+        if (!godLichParty)
+        {
+            keepLastStart();
+        }
+
+        m_continueAction(characters, creationOptions());
     }
+}
+
+NewGameOptions NewGameScreen::creationOptions() const
+{
+    const bool godLichParty = isGodLichSelected();
+    NewGameOptions options = {};
+    options.continentId = m_selectedContinent.id;
+    options.preserveDebugLoadout = godLichParty;
+    options.ruleset = m_ruleset;
+    options.ruleset.options.soloRun = soloRunChosen() && !godLichParty;
+    options.loneHero = m_aloneStyle == AloneStyle::LoneHero && m_partySize == 1 && !godLichParty;
+    return options;
 }
 
 void NewGameScreen::cancelCreation()
@@ -2011,6 +2046,14 @@ std::string rulesetOptionsSummary(const RulesetOptions &options)
     return summary;
 }
 } // namespace
+
+std::string NewGameScreen::rulesLine(const RulesetSelection &ruleset, const std::string &fallbackName) const
+{
+    const auto definition = std::find_if(m_rulesets.begin(), m_rulesets.end(),
+        [&ruleset](const RulesetDefinition &candidate) { return candidate.id == ruleset.id; });
+    const std::string name = Engine::localizeKnown(definition != m_rulesets.end() ? definition->name : fallbackName);
+    return ruleset.isStandard() ? name : name + " · " + rulesetOptionsSummary(ruleset.options);
+}
 
 void NewGameScreen::loadRulesets()
 {
@@ -2691,6 +2734,11 @@ std::string NewGameScreen::continentCardCaption(const MergedCharacterSelectionCo
 
 bool NewGameScreen::continentOffered(const std::string &continentKey) const
 {
+    return continentOffered(continentKey, m_ruleset);
+}
+
+bool NewGameScreen::continentOffered(const std::string &continentKey, const RulesetSelection &ruleset) const
+{
     if (m_pGameData == nullptr)
     {
         return false;
@@ -2707,7 +2755,7 @@ bool NewGameScreen::continentOffered(const std::string &continentKey) const
     }
 
     // A scenario played on one continent (Mandate of the Hive: Enroth) leaves the other cards greyed out.
-    const std::string_view scenarioContinent = adventureScenarioContinent(m_ruleset.options.scenario);
+    const std::string_view scenarioContinent = adventureScenarioContinent(ruleset.options.scenario);
     if (!scenarioContinent.empty() && scenarioContinent != continentKey)
     {
         return false;
@@ -2720,7 +2768,8 @@ bool NewGameScreen::continentOffered(const std::string &continentKey) const
     // (MAW's `worlds`), stays on screen, greyed out.
     const MapStatsEntry *pMap = m_pGameData->mapStats().findByFileName(startMap);
     const auto rulesetIt = std::find_if(m_rulesets.begin(), m_rulesets.end(),
-                                        [this](const RulesetDefinition &ruleset) { return ruleset.id == m_ruleset.id; });
+                                        [&ruleset](const RulesetDefinition &candidate)
+                                        { return candidate.id == ruleset.id; });
     return pMap != nullptr && isWorldPackageMounted(assetFileSystem(), pMap->worldId)
         && assetFileSystem().exists("worlds/" + pMap->worldId + "/maps/" + startMap)
         && (rulesetIt == m_rulesets.end() || rulesetIt->supportsWorld(pMap->worldId));
@@ -2736,7 +2785,28 @@ void NewGameScreen::drawContinentSelection(float deltaSeconds)
     }
     loadDesign("gameplay/continent_selection");
     beginDesign("ContinentSelection");
+    const bool offerStarts = !m_starts.empty() && !m_comingStart;
+
+    if (offerStarts)
+    {
+        hideDesignElement("ContinentSelectionStep");
+    }
+
     drawDesign();
+
+    if (offerStarts && action("ContinentSelectionSavedStartsButton"))
+    {
+        openSavedStarts();
+        return;
+    }
+
+    if (m_comingStart && drawComingStart())
+    {
+        // The cards move back under the pointer: nothing else is read from this click.
+        m_comingStart.reset();
+        return;
+    }
+
     // Escape closes an open message (drawConfirmation), not the screen.
     if (modalOpen())
     {
@@ -2763,12 +2833,21 @@ void NewGameScreen::drawContinentSelection(float deltaSeconds)
                      {
                          return pLeft->cardOrder < pRight->cardOrder;
                      });
-    const Rect band = designRect("ContinentSelectionCards");
+    Rect band = designRect("ContinentSelectionCards");
+
+    if (m_comingStart)
+    {
+        // Below the strip that says which party is coming.
+        const float bottom = sheetRect(0, 745, 0, 0).y;
+        band.y = sheetRect(0, 374, 0, 0).y;
+        band.height = bottom - band.y;
+    }
+
     const Rect card = designRect("ContinentSelectionCardButton");
     const float gap = designRect("ContinentSelectionCardGap").width;
     const float count = float(cards.size());
     const float rowWidth = count * card.width + std::max(0.0f, count - 1) * gap;
-    const float cardScale = rowWidth > 0 ? std::min(1.0f, band.width / rowWidth) : 1.0f;
+    const float cardScale = rowWidth > 0 ? std::min({1.0f, band.width / rowWidth, band.height / card.height}) : 1.0f;
     const float rowX = band.x + (band.width - rowWidth * cardScale) / 2;
     const float rowY = band.y + (band.height - card.height * cardScale) / 2;
     for (size_t index = 0; index < cards.size(); ++index)
@@ -2804,6 +2883,17 @@ void NewGameScreen::drawContinentSelection(float deltaSeconds)
     if (action("ContinentSelectionCancelButton") || m_escapePressed)
     {
         m_escapePressed = false;
+
+        if (m_comingStart)
+        {
+            // Back to the list, with the rules as they were before the start was taken along.
+            m_comingStart.reset();
+            m_ruleset = m_rulesetBeforeChange;
+            m_rulesetOptions = m_rulesetOptionsBeforeChange;
+            m_stage = FlowStage::SavedStarts;
+            return;
+        }
+
         cancelCreation();
         return;
     }
@@ -2825,7 +2915,15 @@ void NewGameScreen::drawContinentSelection(float deltaSeconds)
     }
     if (!chosenContinent.empty())
     {
-        selectContinent(chosenContinent);
+        if (m_comingStart)
+        {
+            const SavedStart start = *m_comingStart;
+            openSavedStart(start, chosenContinent);
+        }
+        else
+        {
+            selectContinent(chosenContinent);
+        }
     }
     drawConfirmation();
 }
@@ -2833,7 +2931,7 @@ void NewGameScreen::drawContinentSelection(float deltaSeconds)
 bool NewGameScreen::stateComplete(const CreationState &state) const
 {
     return isGodLichState(state)
-        || (!trimCopy(state.name).empty()
+        || (!trimCopy(state.name).empty() && state.lostClassName.empty() && !state.lostPortrait
             && (m_allowIncompleteCharacterCreation
                 || (bonusPoolForState(state) <= 0
                     && state.selectedOptionalSkills.size() >= requiredSkillCount(state))));
@@ -2852,7 +2950,8 @@ std::array<RaceStatLine, CreationStatCount> NewGameScreen::raceStatLinesForState
 CreationPartyMember NewGameScreen::creationPartyMember(const CreationState &state) const
 {
     CreationPartyMember member;
-    member.className = classNameForState(state);
+    // A hero whose class is still to be chosen brings no skills to the party.
+    member.className = state.lostClassName.empty() ? classNameForState(state) : std::string();
     member.raceId = candidateForState(state).raceId;
     member.fixedSkills = state.defaultSkills;
     member.optionalSkills = state.optionalSkills;
@@ -2876,6 +2975,7 @@ void NewGameScreen::chooseCandidateForActiveSlot(size_t candidateIndex)
 {
     endNameEditing(true);
     const uint32_t previousClassId = m_state.selectedClassId;
+    const std::string lostClassName = m_state.lostClassName;
     const std::string typedName = m_state.nameTyped ? m_state.name : std::string();
     resetStateForCandidate(candidateIndex);
 
@@ -2890,6 +2990,23 @@ void NewGameScreen::chooseCandidateForActiveSlot(size_t candidateIndex)
     if (!isGodLichSelected())
     {
         m_state.selectedClassId = classIdNear(previousClassId, selectedCandidate().availableClassIds, 1);
+
+        // A class still waited for comes back with a portrait whose race offers it, and is waited for otherwise.
+        if (!lostClassName.empty())
+        {
+            const std::optional<uint32_t> lostClassId = m_pGameData->classSkillTable().classIdForName(lostClassName);
+            const std::vector<uint32_t> &offered = selectedCandidate().availableClassIds;
+
+            if (lostClassId && std::find(offered.begin(), offered.end(), *lostClassId) != offered.end())
+            {
+                m_state.selectedClassId = *lostClassId;
+            }
+            else
+            {
+                m_state.lostClassName = lostClassName;
+            }
+        }
+
         refreshSkillChoices(false);
     }
 
@@ -2934,6 +3051,12 @@ void NewGameScreen::drawScreen(float deltaSeconds)
     if (m_stage == FlowStage::ContinentSelection)
     {
         drawContinentSelection(deltaSeconds);
+        return;
+    }
+
+    if (m_stage == FlowStage::SavedStarts)
+    {
+        drawSavedStarts();
         return;
     }
 

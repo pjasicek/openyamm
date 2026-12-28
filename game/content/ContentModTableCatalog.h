@@ -209,13 +209,15 @@ inline constexpr size_t ContentModCharacterBodyColumn = 9;
 inline constexpr size_t ContentModCharacterHeadColumn = 10;
 inline constexpr size_t ContentModCharacterFacePrefixColumn = 19;
 inline constexpr size_t ContentModCharacterWorldColumn = 25;
-inline constexpr size_t ContentModRosterColumnCount = 125;
+// The original's 125 columns, then the optional ones: 18 skills of two cells and five spell counts.
+inline constexpr size_t ContentModRosterColumnCount = 166;
 inline constexpr size_t ContentModRosterClassColumn = 2;
 inline constexpr size_t ContentModRosterPictureColumn = 4;
 inline constexpr size_t ContentModRosterVoiceColumn = 5;
 inline constexpr size_t ContentModRosterFirstSkillColumn = 22;
 inline constexpr size_t ContentModRosterUnlockQBitColumn = 112;
 inline constexpr size_t ContentModRosterFirstItemColumn = 113;
+inline constexpr size_t ContentModRosterFirstOptionalColumn = 125;
 // The doll layer cells of a character_data row: background, body, head, the hands (CharacterDollTable).
 inline constexpr std::array<size_t, 9> ContentModCharacterLayerColumns = {8, 9, 10, 11, 12, 13, 14, 17, 18};
 // The number of a character_data or roster key; nullopt for another key.

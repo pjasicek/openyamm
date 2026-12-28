@@ -154,7 +154,12 @@ that brings her into the party once the cult's pact is broken.
    Ranger, Archer, Cleric, ...), `picture` = the portrait's number − 1 (7001 → 7000), `level`, stats, skills as
    `<skill>_mastery` (B, E, M, G) and `<skill>_level` (`bow_mastery: E`, `bow_level: 5`), spells per school
    (`fire_spells: 3`), `item1` … `item10` (game items below 1000, plus 1000 per enchantment level) and the `blurb` the
-   Adventurer's Inn shows. Every field, its range and its meaning: `rosterModTable` in
+   Adventurer's Inn shows. With `api: "1.3"` (after v3.30) also the newer skills, `<skill>_mastery` and
+   `<skill>_level` alike: `runes`, `fury`, `summoning`, `arcane`, `throwing`, `energy_guns`, `energy_blades`,
+   `shield_tech`, `hacking`, `cover`, `mana_shield`, `enlightenment`, `retaliation`, `implants`, `hellfire`, `void`,
+   `brood`, `dominion`. Runes, Fury and Summoning know their abilities from the mastery; the others with spells take a
+   count (`arcane_spells: 4`, also `hellfire`, `void`, `brood`, `dominion`). A skill the active ruleset or world does
+   not use (MAW's Cover in Standard) does nothing there. Every field, its range and its meaning: `rosterModTable` in
    `game/content/ContentModTableCatalog.cpp`.
 5. **The recruit** (`tables/hand_ins.yml`): a hand-in with `recruit: <roster number>` on an NPC's topic. When its
    requirements are met (`requires_qbits`, items, gold, as any hand-in) the adventurer joins through the game's own

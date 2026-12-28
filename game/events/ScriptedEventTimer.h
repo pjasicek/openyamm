@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <string>
 #include <vector>
 
 namespace OpenYAMM::Game
@@ -52,6 +53,8 @@ struct ScriptedEventTimerDefinition
     int startSecond = 0;
     double intervalGameMinutes = 0.0;
     double initialDelayGameMinutes = 0.0;
+    // The content mod whose script registered it (ScriptedEventProgram::eventOwner); empty for the game's own.
+    std::string owner;
 };
 
 struct ScriptedEventTimerState
@@ -65,6 +68,10 @@ struct ScriptedEventTimerState
     double migratedRemainingGameMinutes = 0.0;
     // Stopped by evt.StopTimer until evt.StartTimer; saved with the map's timers.
     bool stopped = false;
+    // Set when a save goes on with other mods (game/maps/ModSaveChange.h), for the timers of mod.on observers, whose
+    // event numbers depend on which mods are on: the timer is its owner's nth observer timer of its scope, from 1, and
+    // is matched by that when the map is next entered. 0: matched by its number, as always.
+    uint32_t ownerOrdinal = 0;
 };
 
 double legacyTimerGameMinutesFromTicks(int64_t legacyTicks);
@@ -73,6 +80,9 @@ int64_t legacyTimerTicksFromGameMinutes(double gameMinutes);
 bool sameScriptedEventTimerIdentity(
     const ScriptedEventTimerDefinition &left,
     const ScriptedEventTimerDefinition &right);
+
+// Whether the timer belongs to a mod.on observer, which gets its event number when the scripts load.
+bool isModObserverTimer(const ScriptedEventTimerDefinition &definition);
 
 std::vector<ScriptedEventTimerState> reconcileScriptedEventTimers(
     const std::vector<ScriptedEventTimerState> &savedStates,

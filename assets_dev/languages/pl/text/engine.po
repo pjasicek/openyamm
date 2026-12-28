@@ -108596,7 +108596,7 @@ msgstr "Stan:"
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/character.yml:616
 msgid "Quick Spell:"
-msgstr "Szybkie zaklęcie:"
+msgstr "Szybki czar:"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/character_creation.yml:122

@@ -47,6 +47,7 @@ struct GameRules;
 struct MonsterKillReward;
 struct ItemDefinition;
 class CharacterDollTable;
+struct CharacterDollEntry;
 class ClassMultiplierTable;
 class JournalQuestTable;
 struct RosterEntry;
@@ -59,6 +60,9 @@ struct Mm9HirelingPassives;
 class HiveMindTable;
 class Mm9HirelingTable;
 enum class Mm9HirelingKind : uint8_t;
+
+// The first face picture of a player portrait, as a new character gets it.
+std::string characterPortraitTextureName(const CharacterDollEntry &entry);
 
 struct LloydBeacon
 {
@@ -1150,7 +1154,11 @@ public:
     bool takeAdventurersInnItem(size_t innIndex, EquipmentSlot slot);
     bool dismissMemberToAdventurersInn(size_t memberIndex);
     bool replaceMemberWithRosterEntry(size_t memberIndex, const RosterEntry &rosterEntry);
+    // Whether the roster character is in the party or waiting at the Adventurer's Inn.
     bool hasRosterMember(uint32_t rosterId) const;
+    // The roster character travelling with the party, or null. While recruitment is locked (Solo, Lone hero) nobody can
+    // leave the inn, so a companion waiting there counts as travelling along.
+    const Character *travellingRosterMember(uint32_t rosterId) const;
     bool hasAward(uint32_t awardId) const;
     bool hasAward(size_t memberIndex, uint32_t awardId) const;
     void addAward(uint32_t awardId);

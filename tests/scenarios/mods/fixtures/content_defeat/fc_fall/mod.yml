@@ -1,0 +1,29 @@
+format: 2
+id: fc_fall
+name: The long fall
+version: "1.0.0"
+api: "1.3"
+save_schema: 1
+worlds: [mm7]
+idRanges:
+  maps: {begin: 9695, end: 9695}
+  qbits: {begin: 145001, end: 145009}
+tables:
+  - {table: map_stats, append: tables/maps.yml}
+  - {table: bolster_maps, append: tables/bolster_maps.yml}
+maps:
+  - {world: mm7, file: fc_fall.blv, kind: new}
+defeats:
+  # Once the town is lost: Evenmorn, with the mod's own movie.
+  - maps: [fc_fall.blv]
+    wake: {map: out09.odm, at: [8700, -3176, 32], facing: 90}
+    video: assets/videos/fc_fall.ogv
+    qbits: [145001]
+    not_qbits: [145002]
+  # Later still: the same place, a cutscene of the game.
+  - wake: {map: out09.odm, at: [8700, -3176, 32]}
+    video: 7losegame
+    qbits: [145002]
+  # Until then: the mod's own map, without a movie.
+  - wake: {map: fc_fall.blv, at: [3849, 5770, 1], facing: 90}
+    video: none

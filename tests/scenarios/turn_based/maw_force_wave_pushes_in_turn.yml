@@ -1,0 +1,44 @@
+# Force Wave hurt the monsters but left them where they stood (Discord, 2026-12-26): a monster waiting for the party's
+# turn lost its push on the next frame (TB-24). The indoor half checks the same rule in a BLV map.
+id: turn_based.maw_force_wave_pushes_in_turn
+title: "Turn-based under MAW: Force Wave throws monsters back at once, outdoors and indoors"
+world: mm6
+mode: faithful
+tags: [turn_based, arcane, regression]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ilsa, class: Sorcerer, level: 30, skills: [{name: ArcaneMagic, level: 4, mastery: 1}], spells: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11439, z: 160}
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11199, z: 160}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack, report: true}}
+  - assert: {actor_visible: {actor_index: last-1, report_state: true}}
+  - cast_spell: {member_index: 0, spell_id: 134, skill: 10, mastery: 4}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {turn_based: {active: true, stage: attack}}
+  - assert: {actor_visible: {actor_index: last-1, far: {x: -9728, y: -11319, min_distance: 550}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last, far: {x: -9728, y: -11319, min_distance: 550}}}
+  - press_action: combat
+  - load_map: {map: d05.blv}
+  - damage_actor: {all: true, amount: 1000000}
+  - set_pose: {map: d05.blv, x: 2500, y: 2460, z: -1056, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - spawn_actor: {monster_id: 66, x: 2750, y: 2460, z: -1056}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack, report: true}}
+  - assert: {actor_visible: {actor_index: last, report_state: true}}
+  - cast_spell: {member_index: 0, spell_id: 134, skill: 10, mastery: 4}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {turn_based: {active: true, stage: attack}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 2500, y: 2460, min_distance: 550}, report_state: true}}

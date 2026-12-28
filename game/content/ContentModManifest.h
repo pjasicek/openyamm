@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game/content/ContentModDefeats.h"
+
 #include <array>
 #include <compare>
 #include <cstdint>
@@ -21,7 +23,7 @@ inline constexpr const char *ContentModAssetFolder = "assets";
 // The content contract this build implements. A mod's `api: "<major>.<minor>"` needs this major and a minor that is
 // not above this one.
 inline constexpr uint32_t ContentModApiMajor = 1;
-inline constexpr uint32_t ContentModApiMinor = 2;
+inline constexpr uint32_t ContentModApiMinor = 3;
 // The longest mod id (isValidContentModId): the game, the schema and Map Studio's check share it.
 inline constexpr size_t ContentModIdMaxLength = 48;
 
@@ -125,6 +127,8 @@ struct ContentModIdRange
     std::string domain;
     uint32_t begin = 0;
     uint32_t end = 0;
+
+    bool operator==(const ContentModIdRange &) const = default;
 };
 
 // `bindings`: a structured file of the mod that one of the game's typed readers reads beside the game's own files of
@@ -204,6 +208,18 @@ struct ContentModEnding
     bool video = false;
 };
 
+// `renumbered` (API 1.3): a block of numbers that earlier releases of the mod used and what its first one is now, so
+// that saves of those releases go on (renumberSavedMods). Only NPC topics: few places of a save hold their numbers.
+inline constexpr const char *ContentModRenumberedDomain = "npc_topics";
+
+struct ContentModRenumbering
+{
+    std::string domain;
+    uint32_t begin = 0;
+    uint32_t end = 0;
+    uint32_t to = 0;
+};
+
 struct ContentModManifest
 {
     std::string id;
@@ -218,6 +234,11 @@ struct ContentModManifest
     uint32_t saveSchema = 0;
     std::optional<ContentModVersion> compatibleFrom;
     std::map<std::string, uint32_t> mapStateRevisions;
+    // Whether a save made without the mod may go on with it, and one made with it without it
+    // (docs/plans/MOD_ADD_REMOVE_SAVES.md). Both may unless mod.yml says otherwise; empty: it says nothing.
+    std::optional<bool> allowAddToSave;
+    std::optional<bool> allowRemoveFromSave;
+    std::vector<ContentModRenumbering> renumbered;
     std::vector<std::string> worlds;
     std::vector<ContentModRequirement> requirements;
     std::vector<ContentModTableEntry> tables;
@@ -231,6 +252,7 @@ struct ContentModManifest
     std::vector<ContentModAlias> aliases;
     std::vector<ContentModSetting> settings;
     std::vector<ContentModEnding> endings;
+    std::vector<ContentModDefeat> defeats;
     ContentModLuaApiRequirement luaApi;
     std::vector<ContentModIdRange> idRanges;
     std::vector<ContentModBinding> bindings;
@@ -251,6 +273,8 @@ struct ContentModManifest
     bool requiresMod(const std::string &modId) const;
     // The declared range of a canonical domain, or null.
     const ContentModIdRange *findIdRange(const std::string &domain) const;
+    // What `renumbered` makes of an earlier release's number, or nothing when it names no such number.
+    std::optional<uint32_t> renumberedId(const std::string &domain, uint32_t id) const;
     // The binding file of a kind, or null.
     const ContentModBinding *findBinding(const std::string &kind) const;
 };

@@ -26,6 +26,18 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(set(domains["engine"]), {("player name", "Maul"), ("player name", "Jade")})
             self.assertIn(("", "Maul"), domains["mm9"])
 
+    def test_a_world_item_keeps_its_name_beside_an_engine_text_that_is_no_item(self):
+        source = l10n.Template()
+        source.add("engine", "Whisper", "assets_dev/engine/data_tables/npc.txt:103")
+        source.add("engine", "Dagger", "assets_dev/engine/data_tables/items.txt:20")
+        source.add("engine", "Exit", "game/ui/Menu.cpp:1")
+        source.add("xeen", "Whisper", "assets_dev/worlds/xeen/data_tables/items.txt:234")
+        source.add("xeen", "Dagger", "assets_dev/worlds/xeen/data_tables/items.txt:12")
+        source.add("xeen", "Exit", "assets_dev/worlds/xeen/events/maps/a.lua:1")
+        extractors = [name for name in dir(l10n) if name.startswith("extract_")]
+        with patch.multiple(l10n, Template=lambda: source, **{name: lambda template: None for name in extractors}):
+            self.assertEqual(set(l10n.build_template().domains["xeen"]), {("", "Whisper")})
+
     def test_release_checks_live_text_and_context(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as log:
             root = Path(folder)

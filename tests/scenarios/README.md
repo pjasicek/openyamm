@@ -208,10 +208,11 @@ waits until a door stops moving (a click on a moving door does nothing; monsters
 themselves), clicks it if it is shut and waits until it stands open, killing enemies in its swing meanwhile;
 `loot_chest(event_id)` opens a chest and takes all, clicking again when a trap the party cannot disarm went off and
 left it shut.
-`party_defeat: {wait_seconds, knock_out, expect_map, expect_game_over}` waits until nobody can act (`knock_out`: every
+`party_defeat: {wait_seconds, knock_out, expect_map, expect_movie, expect_game_over}` waits until nobody can act (`knock_out`: every
 member falls at once), then runs the game's defeat and respawn; a defeat the world counts as lost (world.yml
 `partyDeath` `when`, MM9's game over) loads nothing headless (never the player's autosave), prints `DEFEAT game over`
-and passes only with `expect_game_over: true` (`mm9/defeat_arslegard_rule.yml`). `walk_to` goes on after a teleport
+and passes only with `expect_game_over: true` (`mm9/defeat_arslegard_rule.yml`). `expect_movie` is the
+movie the game would show, `<folder>/<name>` without extension, `""` for none (`mods/content_defeat.yml`). `walk_to` goes on after a teleport
 on the same map (a move over 512 in one frame, or a same-map move event) from the route point nearest to where the
 party landed, so via points on the pad and the arrival as the target walk through a teleporter; when a friendly actor
 holds the party up it goes round it, waits for it or backs off instead of counting the spot as stuck. `setup_shortcut: {kind: immortal, value}` is the Immortal cheat for the
@@ -314,6 +315,10 @@ A scenario must explicitly approve an author-supported update with
 `load_game: {path: /path/to/save.oysav, approve_mod_upgrade: true}`. Without approval the game refuses the
 load and keeps the current party. Run `python3 tests/scenarios/mods/mod_save_upgrade.py` for repeated launches
 on the same saves, or pass one ruleset such as `maw:solo` to check only that mode.
+
+A save whose mods were added to or removed since needs `approve_mod_changes: true` the same way. Run
+`python3 tests/scenarios/mods/mod_set_change.py` (or with `standard` or `maw`) for those launches, and
+`python3 tests/scenarios/mods/mod_renumber.py` for a mod whose released topics move (`renumbered`).
 
 A scenario plays the game's own content: no mods and no language pack, whatever the user data's `mods/` folder holds.
 

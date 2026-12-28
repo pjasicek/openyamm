@@ -338,15 +338,54 @@ struct SavedContentMod
     bool operator==(const SavedContentMod &other) const = default;
 };
 
+// What a save remembers of one of its mods so that it can go on without it, when nothing of the mod may be installed
+// (docs/plans/MOD_ADD_REMOVE_SAVES.md). From save version 245.
+struct SavedContentModFacts
+{
+    struct Map
+    {
+        // Lower case.
+        std::string file;
+        // The key of its saved state (MapStatsEntry::canonicalId).
+        std::string canonicalId;
+        std::string worldId;
+
+        bool operator==(const Map &) const = default;
+    };
+
+    std::string mod;
+    std::string name;
+    bool allowRemove = true;
+    // The numbers that are its own: its idRanges, and the records it adds outside them.
+    std::vector<ContentModIdRange> ranges;
+    // The new maps it ships.
+    std::vector<Map> maps;
+    std::map<std::string, uint32_t> mapStateRevisions;
+    // The English names of its items the party holds, for the player's list when it is gone.
+    std::map<uint32_t, std::string> itemNames;
+
+    bool operator==(const SavedContentModFacts &) const = default;
+    bool owns(std::string_view domain, uint32_t id) const;
+    // By file name or canonical id, whatever the case.
+    const Map *findMap(const std::string &map) const;
+};
+
 struct ContentModSaveRecord
 {
     std::vector<SavedContentMod> mods;
     std::vector<ContentIdAssignment> assignments;
     // Fixed records use the owning mod id as key. Absent before save version 238.
     std::vector<ContentIdAssignment> owners;
+    // One per mod, in their order; empty before save version 245.
+    std::vector<SavedContentModFacts> facts;
 
+    const SavedContentModFacts *findFacts(const std::string &mod) const;
     bool operator==(const ContentModSaveRecord &other) const = default;
 };
+
+// What a save records of the mod for a time without it; the canonical ids of its maps and the item names are the
+// save's to add (GameDataRepository::contentModSaveRecord).
+SavedContentModFacts savedContentModFacts(const ContentModManifest &mod);
 
 // The most a save may record, so that a damaged file cannot make the reader allocate without end. The selection puts
 // no more gameplay mods on than this (resolveContentModSelection).
@@ -363,6 +402,10 @@ std::string contentModSaveRecordProblem(const ContentModSaveRecord &record);
 // or reorder. A save from before content mods records none, and continues while none is on. The numbers bound to
 // symbolic records must be the same too: no game assigns any yet (assignContentIds is not called), so a save that
 // carries some was not written by this game and is refused.
+// Whether the mod on now (`now`, whose manifest is among `mounted`) takes saves of the older release `old` over: its
+// compatible_from covers it, with the same save schema.
+bool contentModReleaseTakesOver(const SavedContentMod &old, const SavedContentMod &now,
+    const std::vector<ContentModManifest> &mounted);
 bool contentModUpgradeAvailable(const std::vector<SavedContentMod> &saved,
     const std::vector<SavedContentMod> &current, const std::vector<ContentModManifest> &mounted);
 std::string contentModSaveMismatch(const ContentModSaveRecord &saved, const ContentModSaveRecord &current,

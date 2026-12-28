@@ -97,6 +97,9 @@ is what most of the "3 attacks" and "party turn, enemy turn" reports describe.
 | TB-20 | high | fixed | a hidden monster frozen mid-attack stalled every group of monster actions | `hidden_attack.yml` |
 | TB-21 | medium | fixed | a flying party could not rise, sink or land in TB (OY-654) | `fly_up_down.yml` |
 | TB-22 | medium | fixed | outdoors a falling body hung in the air for the whole of the party's turn (OY-255) | `falling_bodies_land.yml` |
+| TB-23 | medium | fixed | a Broodlord killed as the last monster hatched only when TB ended | `maw_broodlord_hatches_in_turn.yml` |
+| TB-24 | medium | fixed | Force Wave and other pushes hurt monsters but did not move them | `maw_force_wave_pushes_in_turn.yml` |
+| TB-25 | medium | fixed | indoors a Puller's hit moved the party seven units, in real time too | `maw_puller_pulls_indoors.yml` |
 
 ### TB-1: one press acts for two members
 
@@ -337,6 +340,28 @@ a walker that ran off a roof stood in the air until its next action, and a flyer
 few units below where it died. Falling now runs at the real-time pace while the actors are held, as indoors (Kore K-24):
 only living, non-flying bodies already in the air and corpses, straight down. Walking, flying and decisions stay held,
 so nobody gains ground. A paralysed flyer keeps its height, as in real time.
+
+### TB-23: deaths waited for the monsters' turn
+
+`updateMonsters`, which finds a dead Broodlord and hatches its Broodlings (and calls a dimension map's summons on
+death), ran only on frames in which monsters act. With another monster left the Broodlings came late; with none left
+they came only when TB ended (Discord, 2026-12-26). `GameSession` now runs it with a zero step while the monsters are
+held too: deaths count at once, the rules' timers still move only with the turn.
+
+### TB-24: a push was lost
+
+`pushActor` gives a monster one impulse that its physics steps spend. While the monsters are held,
+`updateTurnBasedPausedActorAnimations` zeroed every monster's velocity each frame and stepped only falling bodies, so
+Force Wave, Thunderclap and MAW's dragon bites hurt and staggered but moved nobody (Discord, 2026-12-26). A pushed
+monster now keeps its velocity and gets physics steps until the push is spent, indoors and outdoors.
+
+### TB-25: an indoor launch never left the floor
+
+A Puller's hit was reported as doing nothing in TB until TB ended. Outdoors it works in TB, in melee, at range and on a
+flying party (TB-18). Indoors it moved the party one step, about seven units, in real time as well: the movement step
+clears the climb of a body on a floor, so the launch landed at once. `IndoorPartyRuntime::update` now takes the party
+off the floor when an impulse with a climb starts; `evt.Jump` indoors goes the same way. A throw that a monster or a
+wall stops ends there and the party drops, or it would hang in the air pressed against the boss.
 
 ## Scenario support
 

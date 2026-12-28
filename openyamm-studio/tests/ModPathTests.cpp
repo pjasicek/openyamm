@@ -143,6 +143,59 @@ TEST_CASE("mod path: compare two releases, including ordered placements and rese
     std::filesystem::remove_all(root);
 }
 
+TEST_CASE("mod path: a release that renumbered its topics is compared by their new numbers")
+{
+    const auto root = pathScratch("renumbered");
+    ModCheckRequest check;
+    check.assetRoot = OPENYAMM_DEV_ASSETS_DIR;
+    check.against = root / "old/mods/mr_ferry";
+    check.modFolder = root / "new/mods/mr_ferry";
+    std::filesystem::create_directories(check.against.parent_path());
+    std::filesystem::create_directories(check.modFolder.parent_path());
+    std::filesystem::copy(PathRepository / "tests/scenarios/mods/fixtures/mr_topic_travel/mr_ferry",
+        check.against, std::filesystem::copy_options::recursive);
+    std::filesystem::copy(check.against, check.modFolder, std::filesystem::copy_options::recursive);
+    const auto replaceAll = [](const std::filesystem::path &path, const std::string &from, const std::string &to)
+    {
+        std::string text = readPathFile(path);
+
+        for (size_t at = text.find(from); at != std::string::npos; at = text.find(from, at + to.size()))
+        {
+            text.replace(at, from.size(), to);
+        }
+
+        writePathFile(path, text);
+    };
+
+    // Every topic number moves down by 1000 (61111-61119 is the fixture's block).
+    for (const auto &file : std::filesystem::recursive_directory_iterator(check.modFolder))
+    {
+        if (file.is_regular_file())
+        {
+            replaceAll(file.path(), "6111", "6011");
+        }
+    }
+
+    const auto manifest = check.modFolder / "mod.yml";
+    replaceAll(manifest, "1.0.0", "1.0.1");
+    ModCheckReport report;
+    std::string error;
+    replaceAll(manifest, "api: \"1.0\"", "api: \"1.3\"");
+    const std::string text = readPathFile(manifest) + "\ncompatible_from: '1.0.0'\n";
+    writePathFile(manifest, text);
+    REQUIRE_MESSAGE(checkContentMod(check, report, error), error);
+    CHECK(anyLine(report.problems, "restore npc_topics"));
+    CHECK(anyLine(report.problems, "reserved npc_topics"));
+    writePathFile(manifest, text + "renumbered: {npc_topics: [{begin: 61111, end: 61119, to: 60111}]}\n");
+    REQUIRE_MESSAGE(checkContentMod(check, report, error), error);
+    CHECK_FALSE_MESSAGE(anyLine(report.problems, "npc_topics"), joined(report.problems));
+    // One number off: the old topic has no record any more.
+    writePathFile(manifest, text + "renumbered: {npc_topics: [{begin: 61111, end: 61111, to: 60119}]}\n");
+    REQUIRE_MESSAGE(checkContentMod(check, report, error), error);
+    CHECK(anyLine(report.problems, "which is no record"));
+    std::filesystem::remove_all(root);
+}
+
 TEST_CASE("mod path: a mod adds to a map of the mod it requires, resolved from the whole dependency set")
 {
     const ModCheckReport report = checkTrader();
@@ -480,7 +533,7 @@ TEST_CASE("mod path: mod zip refuses an archive over the registry's cap and writ
     }
 
     writePathFile(folder / "assets" / "noise.txt", noise);
-    CHECK(ModZipMaxBytes == uintmax_t(512) * 1024 * 1024);
+    CHECK(ModZipMaxBytes == uintmax_t(2) * 1024 * 1024 * 1024);
     ModZipResult result;
     std::string error;
     CHECK_FALSE(zipMod(folder, root / "dist", result, error, 100000));

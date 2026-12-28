@@ -316,7 +316,9 @@ public:
     // Lets the world run until nobody in the party can act (at most waitSeconds; knockOut: every member falls at
     // once), then the game's defeat: the respawn at the world's death destination (its movie skipped); `destination`
     // is the map it woke on.
-    bool defeatParty(float waitSeconds, bool knockOut, std::string &destination, std::string &failure);
+    // `movie`: the one the game would show first (<folder>/<name>), or empty.
+    bool defeatParty(float waitSeconds, bool knockOut, std::string &destination, std::string &movie,
+        std::string &failure);
     // Why a player could not save now (a dialogue, a chest, a cinematic or a map move in progress), empty when
     // they could.
     std::string saveBlockedReason();

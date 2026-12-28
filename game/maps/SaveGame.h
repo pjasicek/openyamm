@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game/content/ContentModSelection.h"
+#include "game/content/ContentModSetChange.h"
 #include "game/content/RulesetOptions.h"
 #include "game/scene/IndoorSceneRuntime.h"
 #include "game/scene/SceneKind.h"
@@ -53,6 +54,9 @@ struct GameSaveData
     // The content mods (mod.yml format 2) the game was played with, and the numbers bound to their records; empty in
     // saves without them and in saves older than them.
     ContentModSaveRecord contentMods;
+    // What it keeps of the mods that were taken out of it, until they are back (docs/plans/MOD_ADD_REMOVE_SAVES.md).
+    // Empty in every save whose mods never changed.
+    std::vector<DormantContentMod> dormantMods;
     RulesetSelection ruleset;
     // Root of the game's random streams (game/rules/RandomStreams.h); 0 in saves older than the streams.
     uint64_t randomRootSeed = 0;

@@ -1,0 +1,29 @@
+id: rulesets.maw_loot_filter_quest_scrolls
+title: "MAW loot filter - Strict leaves the Cure Disease scrolls of the Yellow Fever quest in Dagger Wound's chests"
+world: mm8
+mode: faithful
+tags: [rulesets, maw, loot_filter]
+steps:
+  # Aislen gives three of the six scrolls (373) the huts need; chests 4, 5, 6, 8 and 10 hold one each (as does chest
+  # 3, with Fredrick Talimere in the party).
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset:
+        id: maw
+        progression: horizontal
+        loot_filter: strict
+  - execute_event: {id: 85}
+  - assert:
+      item_visible: {scene_kind: outdoor, chest_id: 4, item_id: 373, source: chest}
+  - execute_event: {id: 86}
+  - assert:
+      item_visible: {scene_kind: outdoor, chest_id: 5, item_id: 373, source: chest}
+  - execute_event: {id: 87}
+  - assert:
+      item_visible: {scene_kind: outdoor, chest_id: 6, item_id: 373, source: chest}
+  - execute_event: {id: 89}
+  - assert:
+      item_visible: {scene_kind: outdoor, chest_id: 8, item_id: 373, source: chest}
+  - execute_event: {id: 91}
+  - assert:
+      item_visible: {scene_kind: outdoor, chest_id: 10, item_id: 373, source: chest}

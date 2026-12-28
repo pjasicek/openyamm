@@ -1720,24 +1720,6 @@ int resolveCharacterMajorConditionValue(const Character &member)
     return 0;
 }
 
-bool activePartyHasRosterMember(const Party *pParty, uint32_t rosterId)
-{
-    if (pParty == nullptr || rosterId == 0)
-    {
-        return false;
-    }
-
-    for (const Character &member : pParty->members())
-    {
-        if (member.rosterId == rosterId)
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-
 int32_t readCharacterVariableValue(const Character &member, uint32_t rawId)
 {
     switch (static_cast<EvtVariable>(rawId & 0xFFFFu))
@@ -2482,7 +2464,7 @@ int32_t EventRuntime::getVariableValue(
             return 0;
         }
 
-        return pParty->hasRosterMember(variable.index) ? static_cast<int32_t>(variable.index) : 0;
+        return pParty->travellingRosterMember(variable.index) != nullptr ? static_cast<int32_t>(variable.index) : 0;
     }
 
     if (variable.kind == VariableKind::Food)
@@ -10524,9 +10506,9 @@ int luaIsTotalBountyInRange(lua_State *pLuaState)
 
 int luaIsNpcInParty(lua_State *pLuaState)
 {
-    lua_pushboolean(
-        pLuaState,
-        activePartyHasRosterMember(readableParty(pLuaState), static_cast<uint32_t>(luaL_checkinteger(pLuaState, 1))));
+    const Party *pParty = readableParty(pLuaState);
+    const uint32_t rosterId = static_cast<uint32_t>(luaL_checkinteger(pLuaState, 1));
+    lua_pushboolean(pLuaState, pParty != nullptr && pParty->travellingRosterMember(rosterId) != nullptr);
     return 1;
 }
 
@@ -12365,18 +12347,9 @@ int luaCanPlayerAct(lua_State *pLuaState)
         return 1;
     }
 
-    const int rosterId = static_cast<int>(luaL_checkinteger(pLuaState, 1));
-
-    for (const Character &member : pParty->members())
-    {
-        if (member.rosterId == rosterId)
-        {
-            lua_pushboolean(pLuaState, GameMechanics::canAct(member));
-            return 1;
-        }
-    }
-
-    lua_pushboolean(pLuaState, 0);
+    const uint32_t rosterId = static_cast<uint32_t>(luaL_checkinteger(pLuaState, 1));
+    const Character *pCompanion = pParty->travellingRosterMember(rosterId);
+    lua_pushboolean(pLuaState, pCompanion != nullptr && GameMechanics::canAct(*pCompanion));
     return 1;
 }
 

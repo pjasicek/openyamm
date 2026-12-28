@@ -53,11 +53,11 @@ steps:
       map: oute3.odm
       ruleset: {id: mmerge}
   - assert: {gold: 1500}
-  # A save made without fc_warden: refused while it is on, before any of its numbers is read.
+  # A save made without fc_warden asks before it goes on with it, before any of its numbers is read.
   - load_game:
       name: without_warden
       expect_failure: true
-      expect_status: "This save was made without the mod First change, the warden"
+      expect_status: "Confirm the change of mods in Load Adventure first"
   - assert:
       map: oute3.odm
       ruleset: {id: mmerge}

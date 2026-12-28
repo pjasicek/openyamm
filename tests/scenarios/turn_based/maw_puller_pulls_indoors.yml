@@ -1,0 +1,31 @@
+# Indoors a Puller boss's hit slid the party one movement step, about seven units, in real time and in turn-based combat
+# (found on the Discord report of 2026-12-26): a body on a floor lost the launch's climb and landed at once. Outdoors
+# the same blow throws the party hundreds of units (maw_puller_pulls_in_turn.yml).
+id: turn_based.maw_puller_pulls_indoors
+title: "Turn-based under MAW, indoors: a Puller boss's hit throws the party towards it"
+world: mm8
+mode: faithful
+tags: [turn_based, regression, maw]
+steps:
+  - new_game_flow:
+      start_map: d05.blv
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Lich, level: 5, skills: [], equipment: {}}
+  - set_pose: {map: d05.blv, x: 2500, y: 2460, z: -1056, yaw_degrees: 0}
+  - advance_runtime: {seconds: 0.5}
+  - damage_actor: {all: true, amount: 1000000}
+  - setup_shortcut: {kind: immortal, value: true}
+  - spawn_actor: {monster_id: 202, x: 3500, y: 2460, z: -1056, boss_affix: 11}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: combat
+  - turn_based_turns: {count: 4}
+  - advance_runtime: {seconds: 2}
+  # Thrown against the boss, the party has dropped to the floor (z -1056) and does not hang in the air.
+  - assert: {turn_based: {active: true}}
+  - console: {line: loc}
+  - assert: {party_position: {x: 3500, y: 2460, radius: 600, z_max: -1050}}

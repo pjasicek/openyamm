@@ -220,7 +220,7 @@ RegisterEvent(15, "Door", function()
             evt.FaceAnimation(FaceAnimation.DoorLocked)
             return
         end
-        if not evt._IsNpcInParty(34) then
+        if not evt.CanPlayerAct(34) then
             evt.SetNPCGreeting(45, 0) -- Guard greeting cleared
             if not IsAtLeast(Invisible, 0) then
                 evt.SpeakNPC(45) -- Guard
@@ -837,7 +837,7 @@ RegisterEvent(131, nil, function()
     if not IsQBitSet(QBit(26)) then return end -- Find the skeleton transformer in the Shadowspire Necromancers' Guild. Destroy it and return to Oskar Tyre. - Given and taken by Oskar Tyre (area 7). Taken when Qbit 29 set.
     if not HasPlayer(34) then return end -- Dyson Leyland
     if not IsAtLeast(MapVar(21), 15) then return end
-    if evt._IsNpcInParty(34) then
+    if evt.CanPlayerAct(34) then
         SetQBit(QBit(27)) -- Skeleton Transformer Destroyed.
         evt.ShowMovie("\"skeltrans\"", true)
         evt.SetFacetBit(30, FacetBits.Untouchable, 1)

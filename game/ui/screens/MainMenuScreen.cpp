@@ -1710,9 +1710,15 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
         {
             break;
         }
-        if (listedGroups.contains(pItem->labelText))
+        // The layout's heading is in the interface language already, the catalogue's groups are English.
+        const auto listed = std::find_if(listedGroups.begin(), listedGroups.end(),
+            [&id, pItem](const std::string &name)
+            {
+                return Engine::localizeKnown(name, "ui:" + id) == pItem->labelText;
+            });
+        if (listed != listedGroups.end())
         {
-            label(id, pItem->labelText, 0, (pItem->labelText == "Preferences" ? preferenceHeadingOffset : 0) - m_scroll);
+            label(id, pItem->labelText, 0, (*listed == "Preferences" ? preferenceHeadingOffset : 0) - m_scroll);
         }
     }
     for (const Setting &setting : m_settings)

@@ -692,7 +692,7 @@ std::string EventIrProgram::operationName(EventIrOperation operation)
         case EventIrOperation::PressAnyKey: return "PressAnyKey";
         case EventIrOperation::SpecialJump: return "SpecialJump";
         case EventIrOperation::IsTotalBountyHuntingAwardInRange: return "IsTotalBountyHuntingAwardInRange";
-        case EventIrOperation::IsNpcInParty: return "IsNpcInParty";
+        case EventIrOperation::CanPlayerAct: return "CanPlayerAct";
         case EventIrOperation::Unknown: break;
     }
 

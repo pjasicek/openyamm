@@ -574,7 +574,7 @@ RegisterEvent(197, "Merchant Guildhouse", function()
         evt.EnterHouse(773) -- Merchant Guildhouse
         return
     elseif HasPlayer(4) then -- Overdune Snapfinger
-        if evt._IsNpcInParty(4) then
+        if evt.CanPlayerAct(4) then
             evt.ShowMovie("\"overrept\"", true)
             evt.SetNPCTopic(5, 0, 43) -- Bastian Loudrin topic 0: Quest
             evt.SetNPCGreeting(5, 15) -- Bastian Loudrin greeting: We have identified those we believe would join an alliance to stand against the crisis. These are: the Minotaurs of Ravage Roaming, the Clerics of the Temple of the Sun in Murmurwoods, the Dragons of Garrote Gorge, the Necromancers' Guild in Shadowspire, and Charles Quixote's Dragon hunting camp in Garrote Gorge.Now none of us believe that you can get all of them to work together, but with us and the Trolls already with the alliance, it should suffice if three of the five join us.Perhaps you should begin by speaking with Sahil Ittalle who lives at the north end of the town. He is our guild's historian and the best person to brief you on our potential allies' various dispositions.

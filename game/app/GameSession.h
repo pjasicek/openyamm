@@ -666,6 +666,15 @@ public:
     // stamp them on that map's state (docs/SAVED_MAP_STATE_IDENTITY.md).
     void setCurrentMapLayoutIdentity(uint64_t identity, uint32_t indoorPlacedActorCount = 0,
         uint64_t modRevision = 0, uint64_t modPlacements = 0);
+    // What the content mods added to the map, for a save that goes on with others (ModSaveChange.h); all 0 without.
+    // Called after setCurrentMapLayoutIdentity, which clears it.
+    void setCurrentMapModAdditions(uint64_t baseIdentity, uint32_t baseEntities, uint64_t bindings,
+        uint32_t firstChest);
+    // What the game keeps of the mods that were taken out of it (GameSaveData::dormantMods).
+    const std::vector<DormantContentMod> &dormantMods() const;
+    // Gives the party back what the game kept of its mods that are on again: each item to who had it, else to anyone
+    // with room; what finds none waits for the next load. Returns the number given and the number that waits.
+    std::pair<size_t, size_t> returnDormantItems(const ContentModSaveRecord &current);
     // Drops a map's saved state (doors, mechanisms, actors, chests, items on the ground, map and decoration
     // variables, timers): the map starts from its initial state when it is next built. With partyInside (a save made
     // in that map is being loaded) the party's saved place and camera there go too, so the party starts at the map's
@@ -857,6 +866,11 @@ private:
     uint64_t m_currentMapLayoutIdentity = 0;
     uint64_t m_currentModRevision = 0;
     uint64_t m_currentModPlacements = 0;
+    uint64_t m_currentModBaseIdentity = 0;
+    uint32_t m_currentModBaseEntities = 0;
+    uint64_t m_currentModBindings = 0;
+    uint32_t m_currentModFirstChest = 0;
+    std::vector<DormantContentMod> m_dormantMods;
     uint32_t m_currentIndoorPlacedActorCount = 0;
     std::unordered_map<std::string, int32_t> m_namedGlobalVars;
     float m_gameMinutes = 9.0f * 60.0f;

@@ -1775,13 +1775,23 @@ constexpr std::array<const char *, 39> RosterSkills = {"staff", "sword", "dagger
 // The magic schools whose known spell counts follow, from column 100.
 constexpr std::array<const char *, 12> RosterSpellSchools = {"fire", "air", "water", "earth", "spirit", "mind", "body",
     "light", "dark", "dark_elf", "vampire", "dragon"};
+// The skills newer than MM8's, two cells each from ContentModRosterFirstOptionalColumn, then the spell counts of the
+// newer schools whose spells are learned one by one, as roster.txt's header names them. Fury, Runes and Summoning know
+// theirs from the mastery.
+constexpr std::array<const char *, 18> RosterOptionalSkills = {"arcane", "summoning", "fury", "runes", "throwing",
+    "energy_guns", "energy_blades", "shield_tech", "hacking", "cover", "mana_shield", "enlightenment", "retaliation",
+    "implants", "hellfire", "void", "brood", "dominion"};
+constexpr std::array<const char *, 5> RosterOptionalSpellSchools = {"arcane", "hellfire", "void", "brood", "dominion"};
+static_assert(ContentModRosterFirstOptionalColumn + RosterOptionalSkills.size() * 2 + RosterOptionalSpellSchools.size()
+    == ContentModRosterColumnCount);
 }
 
 ContentModTableDescriptor rosterModTable()
 {
     // roster.txt (RosterTable::loadFromRows): a title row, the header, then number, name, class, birth year, picture,
     // voice, experience, level, seven stats, six resistances, skill points, 39 skills of two cells, twelve spell counts,
-    // the QBit that sends the adventurer to the Adventurer's Inn, ten items, the blurb, an end mark.
+    // the QBit that sends the adventurer to the Adventurer's Inn, ten items, the blurb, an end mark, the optional
+    // columns.
     NumberedTable spec{"roster", "engine/data_tables/roster.txt", "roster", 1, ContentModRosterColumnCount, "roster",
         65535, "The adventurer's number: fixed, inside the mod's idRanges roster, clear of the game's (1-50, Xeen "
         "401-499). A hand-in's recruit names it; the party keeps it while the adventurer travels with it."};
@@ -1840,6 +1850,31 @@ ContentModTableDescriptor rosterModTable()
     }
 
     fields.push_back(displayText("blurb", 123, false, "What the Adventurer's Inn says about it."));
+    // The optional columns came with API 1.3; an older game refuses them.
+    const size_t firstOptionalField = fields.size();
+
+    for (size_t skill = 0; skill < RosterOptionalSkills.size(); ++skill)
+    {
+        const std::string name = RosterOptionalSkills[skill];
+        const size_t column = ContentModRosterFirstOptionalColumn + skill * 2;
+        fields.push_back(textField(name + "_mastery", column, "B, E, M or G: its mastery of " + name + " (with " + name
+            + "_level)."));
+        fields.push_back(integerField(name + "_level", column + 1, 0, 100, "Its level of " + name + "; 0 unlearned."));
+    }
+
+    for (size_t school = 0; school < RosterOptionalSpellSchools.size(); ++school)
+    {
+        const std::string name = RosterOptionalSpellSchools[school];
+        fields.push_back(integerField(name + "_spells", ContentModRosterFirstOptionalColumn
+            + RosterOptionalSkills.size() * 2 + school, 0, 11, "How many spells of the " + name
+            + " school it knows, first ones first."));
+    }
+
+    for (size_t field = firstOptionalField; field < fields.size(); ++field)
+    {
+        fields[field].sinceApiMinor = 3;
+    }
+
     return numberedTable(spec, fields);
 }
 

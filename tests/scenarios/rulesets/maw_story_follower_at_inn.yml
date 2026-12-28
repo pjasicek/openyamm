@@ -1,0 +1,38 @@
+# MAW never needs the story character in the party (OY-179); the Standard counterpart is
+# standard_story_follower_at_inn.yml.
+id: rulesets.maw_story_follower_at_inn
+title: "Ruleset - MAW: the Necromancers' Guild's inner door opens while Dyson Leyland waits at the Adventurer's Inn"
+world: mm8
+mode: faithful
+tags: [rulesets, mm8, quest, party]
+steps:
+  - new_game_flow:
+      start_map: d19.blv
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        members:
+          - {name: Ariel, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+          - {name: Brom, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+          - {name: Cela, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+          - {name: Dain, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+          - {name: Eira, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+          - {name: Finn, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - setup_shortcut: {kind: set_qbit, id: 26, value: true}
+  # The party is full, so Dyson accepts and waits at the Adventurer's Inn.
+  - speak_npc: {source_id: 11}
+  - select_topic: {action_id: 97}
+  - select_topic: {action_id: 98}
+  - select_topic: {match_label: "Join"}
+  - select_topic: {match_label: "Yes"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, text_contains: "Adventurer's Inn"}}
+  - play_lua:
+      source: |
+        assert(not string.find(party(), "Dyson"), party())
+  - press_action: {action: cancel_dialog}
+  - execute_event: {id: 15}
+  - wait_until:
+      timeout_runtime_seconds: 30
+      assert:
+        mechanism: {id: 5, state: open}

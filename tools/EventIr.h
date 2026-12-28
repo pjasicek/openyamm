@@ -76,7 +76,7 @@ enum class EventIrOperation
     PressAnyKey,
     SpecialJump,
     IsTotalBountyHuntingAwardInRange,
-    IsNpcInParty,
+    CanPlayerAct,
 };
 
 struct EventIrInstruction

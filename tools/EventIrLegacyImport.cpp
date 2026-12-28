@@ -341,7 +341,7 @@ EventIrOperation mapOperation(EvtOpcode opcode)
         case EvtOpcode::PressAnyKey: return EventIrOperation::PressAnyKey;
         case EvtOpcode::SpecialJump: return EventIrOperation::SpecialJump;
         case EvtOpcode::IsTotalBountyHuntingAwardInRange: return EventIrOperation::IsTotalBountyHuntingAwardInRange;
-        case EvtOpcode::IsNpcInParty: return EventIrOperation::IsNpcInParty;
+        case EvtOpcode::CanPlayerAct: return EventIrOperation::CanPlayerAct;
         default: return EventIrOperation::Unknown;
     }
 }

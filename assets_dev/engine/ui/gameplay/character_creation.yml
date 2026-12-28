@@ -390,11 +390,49 @@ elements:
       align_y: middle
       scale: 0.43333
       pad_x: 0.0
+  - id: CharacterCreationReadyPartyButton
+    anchor: top_left
+    offset_x: 105.6
+    offset_y: 437.3333
+    width: 126.9333
+    height: 23.4667
+    z_index: 10
+    visible: true
+    interactive: true
+    asset:
+      default: hud_x2/menus/omenu_button_quiet_default.png
+    text:
+      value: Ready-made party…
+      font: fondamento
+      color: '#cbc5af'
+      align_x: center
+      align_y: middle
+      scale: 0.38333
+      pad_x: 0.0
+  - id: CharacterCreationSaveStartButton
+    anchor: top_left
+    offset_x: 598.4
+    offset_y: 437.3333
+    width: 87.4667
+    height: 23.4667
+    z_index: 10
+    visible: true
+    interactive: true
+    asset:
+      default: hud_x2/menus/omenu_button_small_default.png
+    text:
+      value: Save start…
+      font: fondamento
+      color: '#e8d1a4'
+      align_x: center
+      align_y: middle
+      scale: 0.38333
+      pad_x: 0.0
   - id: CharacterCreationReadiness
     anchor: top_left
-    offset_x: 160.0
+    offset_x: 237.8667
     offset_y: 437.3333
-    width: 533.3333
+    width: 353.0667
     height: 23.4667
     z_index: 10
     visible: true

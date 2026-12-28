@@ -146,7 +146,8 @@ earlier studies. Read it before changing the look or layout of any UI screen.
 - The party creation screen is the user-chosen **C2** layout (2026-11-01): a roster rail, an identity/attributes/race
   strip, the learnable skills in three columns coloured by best mastery (grey Normal, white Expert, turquoise Master,
   gold Grandmaster) and a full-height paperdoll, with portrait/voice/class pickers, a mastery table and a party board;
-  no skill planner. Start with the [party creation study](../../level_generation/ui/party_creation_study_20261101/README.md)
+  no skill planner. Ready-made parties and saved starts (2026-12-27):
+  [design and code](../../level_generation/ui/start_presets_20261227/README.md). Start with the [party creation study](../../level_generation/ui/party_creation_study_20261101/README.md)
   and its native implementation notes.
 - Potions and scrolls in play: the [basebar popups](../../level_generation/ui/potion_scroll_popups_20261102/README.md)
   (2026-11-02): the frame's end ornaments carry carved sockets (socket v2), whose scroll (left) and potion (right)

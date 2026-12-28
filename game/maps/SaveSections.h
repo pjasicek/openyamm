@@ -27,6 +27,11 @@ std::optional<GameSaveData> decodeGame(std::span<const uint8_t> bytes, std::stri
 // campaign by itself.
 std::vector<uint8_t> encodeCharacters(const Party::Snapshot &party);
 bool decodeCharacters(std::span<const uint8_t> bytes, Party::Snapshot &party);
+// The saved map states of a save alone (outdoorWorldStates and indoorSceneStates), with what the mods' tail holds of
+// them: what a save keeps of a removed mod's maps (DormantContentMod::mapStates). `version` is the saveVersion() that
+// encoded them.
+std::vector<uint8_t> encodeMapStates(const GameSaveData &states);
+bool decodeMapStates(const std::vector<uint8_t> &bytes, uint32_t version, GameSaveData &states);
 std::vector<uint8_t> encodeCampaign(const CampaignState::Snapshot &campaign);
 bool decodeCampaign(std::span<const uint8_t> bytes, CampaignState::Snapshot &campaign);
 

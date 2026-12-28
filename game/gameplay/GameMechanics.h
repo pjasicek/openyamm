@@ -257,6 +257,8 @@ struct CharacterSheetSummary
     std::optional<CharacterSheetValue> age;
     std::string experienceText;
     bool canTrainToNextLevel = false;
+    // How many levels the experience is already enough for, which training still has to give.
+    uint32_t trainableLevels = 0;
     std::string conditionText;
     std::string quickSpellText;
     CharacterCombatSummary combat = {};

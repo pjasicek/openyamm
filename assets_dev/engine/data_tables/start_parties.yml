@@ -1,0 +1,189 @@
+# The ready-made parties of party creation (level_generation/ui/start_presets_20261227/README.md; the user, 2026-12-27).
+# A party is offered under its ruleset where every one of its heroes can be made (NewGameScreen::rebuildReadyParties).
+#
+# character: the portrait (character_data.txt). stats: changes to the race's starting attributes, all 15 points spent.
+# skills: the two picks. skills_as: the picks where the continent makes the class another (Jadame: Cleric to Priest,
+# Sorcerer to Necromancer). Heroes get random names. games: whose promotion quests the party's classes have.
+version: 1
+
+# Where Standard's quests promote a class that is not promoted everywhere, by continent key: a party with one that the
+# chosen continent does not promote says so. Sources: worlds/mm6/events/Global_mm6_mmmerge.lua,
+# worlds/mm7/events/Global_mm7_mmmerge.lua, worlds/mm8/events/Global_mm8_promotions.lua,
+# worlds/mm9/events/common/mm9_common.lua, worlds/xeen/events/common/xeen_common.lua.
+promotions:
+  Paladin: [enroth, antagarich, chedian, xeen]
+  Thief: [antagarich, chedian, xeen]
+  Troll: [jadame, chedian, xeen]
+  Minotaur: [jadame, chedian, xeen]
+  Dragon: [jadame, chedian, xeen]
+
+parties:
+  - id: standard_1
+    ruleset: mmerge
+    games: MM8
+    members:
+      - character: 56
+        class: Knight
+        stats: {might: 16, intellect: -2, personality: -2, endurance: 5, speed: 8}
+        skills: [Bow, RepairItem]
+      - character: 23
+        class: Troll
+        stats: {might: 16, intellect: -2, personality: -2, endurance: 16, accuracy: 1}
+        skills: [LeatherArmor, Bodybuilding]
+      - character: 21
+        class: Minotaur
+        stats: {might: 16, intellect: -2, endurance: 6, accuracy: 2}
+        skills: [ChainArmor, DisarmTraps]
+      - character: 65
+        class: Cleric
+        stats: {might: -2, intellect: -2, personality: 14, endurance: 12, luck: 1}
+        skills: [SpiritMagic, Merchant]
+      - character: 63
+        class: Sorcerer
+        stats: {might: -2, intellect: 14, personality: -2, endurance: 12, luck: 1}
+        skills: [AirMagic, IdentifyItem]
+        skills_as: {Necromancer: [FireMagic, AirMagic]}
+  - id: standard_2
+    ruleset: mmerge
+    games: MM8
+    members:
+      - character: 25
+        class: Dragon
+        stats: {might: 1, personality: -2, endurance: 10, accuracy: 6}
+        skills: [Regeneration, Learning]
+      - character: 26
+        class: Dragon
+        stats: {might: 1, personality: -2, endurance: 10, accuracy: 6}
+        skills: [Regeneration, Learning]
+      - character: 72
+        class: Dragon
+        stats: {might: 1, personality: -2, endurance: 10, accuracy: 6}
+        skills: [Perception, Learning]
+      - character: 65
+        class: Cleric
+        stats: {might: -2, intellect: -2, personality: 14, endurance: 12, luck: 1}
+        skills: [SpiritMagic, Merchant]
+      - character: 63
+        class: Sorcerer
+        stats: {might: -2, intellect: 14, personality: -2, endurance: 12, luck: 1}
+        skills: [AirMagic, IdentifyItem]
+        skills_as: {Necromancer: [FireMagic, AirMagic]}
+  - id: standard_3
+    ruleset: mmerge
+    games: MM7
+    members:
+      - character: 58
+        class: Knight
+        stats: {might: 16, intellect: -2, personality: -2, endurance: 5, speed: 8}
+        skills: [Bow, RepairItem]
+      - character: 62
+        class: Paladin
+        stats: {might: 16, intellect: -2, personality: 1, endurance: 16}
+        skills: [Shield, LeatherArmor]
+      - character: 57
+        class: Thief
+        stats: {might: 16, intellect: -2, personality: -2, endurance: 5, speed: 8}
+        skills: [DisarmTraps, IdentifyItem]
+      - character: 65
+        class: Cleric
+        stats: {might: -2, intellect: -2, personality: 14, endurance: 12, luck: 1}
+        skills: [SpiritMagic, Merchant]
+      - character: 63
+        class: Sorcerer
+        stats: {might: -2, intellect: 14, personality: -2, endurance: 12, luck: 1}
+        skills: [AirMagic, WaterMagic]
+        skills_as: {Necromancer: [FireMagic, AirMagic]}
+  - id: standard_4
+    ruleset: mmerge
+    games: MM6, MM7
+    members:
+      - character: 56
+        class: Knight
+        stats: {might: 16, intellect: -2, personality: -2, endurance: 5, speed: 8}
+        skills: [Bow, RepairItem]
+      - character: 59
+        class: Knight
+        stats: {might: 16, intellect: -2, personality: -2, endurance: 5, speed: 8}
+        skills: [Bow, ChainArmor]
+      - character: 62
+        class: Paladin
+        stats: {might: 16, intellect: -2, personality: 1, endurance: 16}
+        skills: [Shield, LeatherArmor]
+      - character: 65
+        class: Cleric
+        stats: {might: -2, intellect: -2, personality: 14, endurance: 12, luck: 1}
+        skills: [SpiritMagic, Merchant]
+      - character: 63
+        class: Sorcerer
+        stats: {might: -2, intellect: 14, personality: -2, endurance: 12, luck: 1}
+        skills: [AirMagic, IdentifyItem]
+        skills_as: {Necromancer: [FireMagic, AirMagic]}
+  - id: maw_1
+    ruleset: maw
+    members:
+      - character: 26
+        class: Dragon
+        stats: {might: 18, intellect: -2, personality: -2, endurance: 18, accuracy: 18, speed: 3}
+        skills: [Regeneration, Perception]
+      - character: 75
+        class: Dragon
+        stats: {might: 18, intellect: -2, personality: -2, endurance: 18, accuracy: 18, speed: 3}
+        skills: [Regeneration, IdentifyMonster]
+      - character: 17
+        class: DarkElf
+        stats: {might: -2, intellect: -2, personality: 6, endurance: 2, accuracy: 16, speed: 3}
+        skills: [DisarmTraps, IdentifyItem]
+      - character: 20
+        class: Cleric
+        stats: {might: -2, intellect: -2, personality: 14, endurance: 4, accuracy: -2, speed: 3}
+        skills: [SpiritMagic, Meditation]
+      - character: 35
+        class: Sorcerer
+        stats: {might: -2, intellect: 4, personality: 14, endurance: 2, accuracy: -2}
+        skills: [AirMagic, WaterMagic]
+  - id: maw_2
+    ruleset: maw
+    members:
+      - character: 56
+        class: Barbarian
+        stats: {might: 16, intellect: -2, personality: -2, endurance: 5, speed: 8}
+        skills: [Armsmaster, Bodybuilding]
+      - character: 22
+        class: DeathKnight
+        stats: {might: 16, intellect: -2, personality: -2, endurance: 8, speed: 2}
+        skills: [WaterMagic, BodyMagic]
+      - character: 24
+        class: Jarl
+        stats: {might: 16, intellect: -2, personality: -2, endurance: 16, accuracy: 1}
+        skills: [PlateArmor, RepairItem]
+      - character: 20
+        class: Cleric
+        stats: {might: -2, intellect: -2, personality: 14, endurance: 4, accuracy: -2, speed: 3}
+        skills: [SpiritMagic, Meditation]
+      - character: 35
+        class: Sorcerer
+        stats: {might: -2, intellect: 4, personality: 14, endurance: 2, accuracy: -2}
+        skills: [AirMagic, IdentifyItem]
+  - id: maw_3
+    ruleset: maw
+    members:
+      - character: 17
+        class: Marksman
+        stats: {might: -2, intellect: -2, endurance: 4, accuracy: 16, speed: 5}
+        skills: [ChainArmor, DisarmTraps]
+      - character: 18
+        class: Marksman
+        stats: {might: -2, intellect: -2, endurance: 4, accuracy: 16, speed: 5}
+        skills: [ChainArmor, Perception]
+      - character: 19
+        class: Marksman
+        stats: {might: -2, intellect: -2, endurance: 4, accuracy: 16, speed: 5}
+        skills: [ChainArmor, Meditation]
+      - character: 20
+        class: Cleric
+        stats: {might: -2, intellect: -2, personality: 14, endurance: 4, accuracy: -2, speed: 3}
+        skills: [SpiritMagic, Meditation]
+      - character: 35
+        class: Sorcerer
+        stats: {might: -2, intellect: 4, personality: 14, endurance: 2, accuracy: -2}
+        skills: [AirMagic, IdentifyItem]
