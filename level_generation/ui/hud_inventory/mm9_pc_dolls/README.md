@@ -108,3 +108,12 @@ and male lich, MM7 elf men and dwarves, and the MM9 men, dwarves and male liches
 - **Changed layers:** `pc21lhd`, `pc21lhu`, `pc22lhd` and `pc22lhu` got their top 3 rows filled, because a see-through
   line crossed the upper arm. Repeat this if new versions of these files arrive.
 - The `9pc22` folder holds PC52's files.
+
+## Contributed trolls and lizardfolk (2026-12-28)
+
+- **`OpenYAMM-3.28-troll-remaster-23-24-images.zip`**: replaces MM8's two trolls, rows 23 and 24: the dolls of
+  2026-12-23, all 112 faces and the guild pictures `npc1042` and `npc1041`. Its faces are named `trm23-` and `trm24-`;
+  they are installed as `pc23-` and `pc24-`. Row 24's body moves back to 41, −51, the layout its doll was drawn on.
+- **`OpenYAMM-3.30-lizardfolk-dolls-85-88.zip`**: new layers for rows 85–88 (`lzm3`, `lzf3`, `lzm4`, `lzf4`) with the
+  same body positions, and the backgrounds of its patch: `xeenbghf` for row 85 and `6backdol` for row 87.
+- **`OpenYAMM-3.27-portraits-v2.zip`**: already installed (e4803f7efc); all 336 frames are identical.

@@ -22,7 +22,7 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 21	2	20	20	0	x	47	-62	backdol3	pc21bod	none	pc21LHd	pc21LHu	pc21LHo	pc21RHb	pc07lwp1	pc21lhu	pc21RHd	pc21RHu	pc21-	0	0	1044	3		mm8
 22	2	20	21	0	x	48	-54	backdol3	pc22bod	none	pc22LHd	pc22LHu	pc22LHo	pc22RHb	pc18la2b	pc22lhu	pc22RHd	pc22RHu	pc22-	0	0	1043	3		mm8
 23	3	38	22	0	x	43	-43	backdol4	pc23bod	none	pc23LHd	pc23LHu	pc23LHo	pc23RHb	pc07lwp1	pc23lhu	pc23RHd	pc23RHu	pc23-	0	0	1042	4		mm8
-24	3	38	23	0	x	43	-43	backdol4	pc24bod	none	pc24LHd	pc24LHu	pc24LHo	pc24RHb	pc07lwp1	pc24lhu	pc24RHd	pc24RHu	pc24-	0	0	1041	4		mm8
+24	3	38	23	0	x	41	-51	backdol4	pc24bod	none	pc24LHd	pc24LHu	pc24LHo	pc24RHb	pc07lwp1	pc24lhu	pc24RHd	pc24RHu	pc24-	0	0	1041	4		mm8
 25	5	10	24	0	x	0	0	pc25bod	pc25bod	none	none	none	none	none	none	none	none	none	pc25-	0	137	1040	5		mm8
 26	5	10	25	0	x	0	0	pc26bod	pc26bod	none	none	none	none	none	none	none	none	none	pc26-	0	137	1039	5		mm8
 27	0	45	26	0	-	30	-33	backdolm	pc27bod	none	pc27LHo	pc27LHu	pc27lhd	pc27RHb	pc07lwp1	pc27lhu	pc27RHd	pc27RHu	pc27-	0	0	1038	6	Lich male	mm8
@@ -82,9 +82,9 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 82	1	16	100	1	x	58	-63	backdoll	lzf2bod	none	lzf2lhd	lzf2lhu	lzf2lho	lzf2rhb	none	lzf2lhu	lzf2rhd	lzf2rhu	lzf2-	0	0	8046	11	Lizardfolk female 2	
 83	2	20	7	1	x	48	-54	backdol3	mnf1bod	none	mnf1lhd	mnf1lhu	mnf1lho	mnf1rhb	none	mnf1lhu	mnf1rhd	mnf1rhu	mnf1-	0	0	8047	3	Minotaur female	
 84	2	20	5	1	x	48	-54	backdol3	mnf2bod	none	mnf2lhd	mnf2lhu	mnf2lho	mnf2rhb	none	mnf2lhu	mnf2rhd	mnf2rhu	mnf2-	0	0	8048	3	Minotaur elder female	
-85	0	16	97	0	x	26	-32	backdolm	lzm3bod	none	lzm3lhd	lzm3lhu	lzm3lho	lzm3rhb	none	lzm3lhu	lzm3rhd	lzm3rhu	lzm3-	0	0	8049	11	Lizardfolk male 3	
+85	0	16	97	0	x	26	-32	xeenbghf	lzm3bod	none	lzm3lhd	lzm3lhu	lzm3lho	lzm3rhb	none	lzm3lhu	lzm3rhd	lzm3rhu	lzm3-	0	0	8049	11	Lizardfolk male 3	
 86	1	16	99	1	x	58	-47	backdolm	lzf3bod	none	lzf3lhd	lzf3lhu	lzf3lho	lzf3rhb	none	lzf3lhu	lzf3rhd	lzf3rhu	lzf3-	0	0	8051	11	Lizardfolk female 3	
-87	0	16	98	0	x	25	-36	backdoll	lzm4bod	none	lzm4lhd	lzm4lhu	lzm4lho	lzm4rhb	none	lzm4lhu	lzm4rhd	lzm4rhu	lzm4-	0	0	8050	11	Lizardfolk male 4	
+87	0	16	98	0	x	25	-36	6backdol	lzm4bod	none	lzm4lhd	lzm4lhu	lzm4lho	lzm4rhb	none	lzm4lhu	lzm4rhd	lzm4rhu	lzm4-	0	0	8050	11	Lizardfolk male 4	
 88	1	16	100	1	x	58	-52	backdoll	lzf4bod	none	lzf4lhd	lzf4lhu	lzf4lho	lzf4rhb	none	lzf4lhu	lzf4rhd	lzf4rhu	lzf4-	0	0	8052	11	Lizardfolk female 4	
 89	1	4	38	1	x	60	-47	6backdol	grlebod	none	grlelhd	grlelhu	grlelho	grlerhb	none	grlelhu	grlerhd	grlerhu	girle	0	0	1587	0	MM6 girl 5 (NPC 157 Heather Mitchell)	
 9001	0	4	90	0	x	30	-33	backdolm	9pc01bod	none	9pc01lho	9pc01lhu	9pc01lhd	9pc01rhb	pc07lwp1	9pc01lhu	9pc01rhd	9pc01rhu	9pc01-	0	0	9101	0	MM9 PC01 human male	mm9

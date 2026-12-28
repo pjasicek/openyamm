@@ -569,7 +569,8 @@ a slightly better way. Work in `work/men_mm6/male<m>/`, layers in its `layers_ow
    - `men_mm6/own_outline.py`: the figure along Qwen's own outline; inside the hair and jaw line the portrait's face.
      Qwen's hair, ears, neck and collar stay: the whole portrait laid over them showed as a double jaw and double ears.
    - `men_mm6/build.sh`: cut into layers, body edge under the arm (`vest_edge.py`), raised arm (`sword_arm.py`), joins,
-     `elbow_stub.py`, `check_doll.py`.
+     `elbow_stub.py`, `check_doll.py`. malee also gets `sword_bracer.py`: Qwen's pose C lost the copper ornament of
+     his bracer, so the raised arm (rhu) takes the hanging arm's (lhu) (added after the merge of PR #245).
 3. maleb is older than `align.py`; his head is the portrait alone and his arms are moved by hand. His pose C:
    `python men_mm6/parts_c.py`, `men_mm6/flat_backdrop.py` on `test_q/qC_s1.png` into `final/C2_s1.png`,
    `python men_mm6/pose_c.py b 1`. Then `python men_mm6/own_outline.py b work/men_mm6/maleb/test_q/q_s1.png` and

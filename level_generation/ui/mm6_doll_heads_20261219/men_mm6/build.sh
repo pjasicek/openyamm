@@ -19,4 +19,7 @@ python men_mm6/sword_arm.py $m $L
 python men_mm6/vest_edge.py $m $L --again
 python underlap.py $r $L $L/$bod.png | tail -1  # the soft outline reopens pixels the arms hide (maleh's elbow)
 python men_mm6/elbow_stub.py $m $L
+if [ $m = e ]; then  # Qwen painted malee's sword bracer plain: it takes the hanging arm's
+  python men_mm6/sword_bracer.py $L/maleelhu.png $L/maleerhu.png $L/maleerhu.png
+fi
 python check_doll.py $r $L --sheet $W/check_$m.png $CHECK
