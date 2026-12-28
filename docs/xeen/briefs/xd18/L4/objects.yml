@@ -722,7 +722,7 @@ decorations:
     decoration: torch01
     at: [512, -2700]
     height: 224
-  - id: deco:urn
+  - id: deco:urn_brass
     room: room:tax_hall
     decoration: dec97
     at: [1536, -3632]

@@ -166,7 +166,7 @@ decorations:
     height: 480                  # footprint 671 x 912 units
     yaw: facing
     collision: model             # a shell with both arches open: scripts/tent_collision.py (OY-864)
-    # Outdoors only (not in indoor_decorations): D09's camp has its two tents across its doors and over its chest.
+    # Indoors (D09's camp) it is smaller, below: at 480 it does not fit between the camp's four doors.
     collision_model: worlds/hesper/models/collision/hh_brood_tent.gltf
     row: {hint: Brood tent, radius: 0, height: 480, light: {radius: 260, color: [255, 120, 40]}}
   - &brood_tent_burnt
@@ -178,6 +178,12 @@ decorations:
     collision_model: worlds/hesper/models/collision/hh_brood_tent.gltf
     row: {hint: Burnt brood tent, radius: 0, height: 480}
 indoor_decorations:
+  - name: hh_brood_tent           # D09's camp: 391 x 532 units, in the corners clear of the doors
+    model: worlds/hesper/models/hh_brood_tent.glb
+    height: 280
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_brood_tent.gltf
   - *ichor_cask
   - *cask_might
   - *cask_intellect

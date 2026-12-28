@@ -543,6 +543,7 @@ def objects():
     # them and held the Nobles' bodies back; tests/body_fit.py). Lane BZ (2026-11-28): the gallery bowls off the
     # wing doors, ledge_2 off the Guard Stair, and the stair bowls (they stood on the flights) up beside the
     # towers' doors (tests/deco_clearance.py).
+    # The dais's two flank the head of its stair: between the thrones they shut the walk to the treasury.
     bowls = [('portico_s1', 'portico', [-400, -380], ff), ('portico_s2', 'portico', [400, -380], ff),
              ('portico_n1', 'portico', [-400, 150], ff), ('portico_n2', 'portico', [400, 150], ff),
              ('bridge_n', 'petitions', [-300, 2450], ff), ('bridge_n2', 'petitions', [300, 2450], ff),
@@ -550,7 +551,7 @@ def objects():
              ('pet_3', 'petitions', [-500, 3500], ff), ('pet_4', 'petitions', [500, 3500], ff),
              ('circle_1', 'court', [-900, 4300], bright), ('circle_2', 'court', [900, 4300], bright),
              ('circle_3', 'court', [-900, 5300], bright), ('circle_4', 'court', [900, 5300], bright),
-             ('dais_w', 'court', [-380, 5950], bright), ('dais_e', 'court', [380, 5950], bright),
+             ('dais_w', 'court', [-480, 5665], bright), ('dais_e', 'court', [480, 5665], bright),
              ('treasury_1', 'treasury', [-600, 6400], ff), ('treasury_2', 'treasury', [600, 6400], ff),
              ('vault', 'crown_vault', [400, 7700], ff),
              ('wgal_1', 'west_gallery', [-2208, 2968], ff), ('wgal_2', 'west_gallery', [-1900, 3150], ff),
@@ -559,7 +560,7 @@ def objects():
              ('bower_1', 'ssekh', [-3450, 5200], ff), ('bower_2', 'ssekh', [-2400, 6050], ff),
              ('venom', 'venom', [-3720, 5800], ff),
              ('egal_1', 'east_gallery', [2208, 2968], ff), ('egal_2', 'east_gallery', [1900, 3150], ff),
-             ('guard_1', 'guard_hall', [2750, 2500], ff), ('guard_2', 'guard_hall', [3950, 2500], ff),
+             ('guard_1', 'guard_hall', [3130, 2490], ff), ('guard_2', 'guard_hall', [3950, 2500], ff),
              ('guard_3', 'guard_hall', [3060, 3790], ff), ('guard_4', 'guard_hall', [3950, 3780], ff),
              ('cham_1', 'chamberlain', [3200, 4050], ff), ('cham_2', 'chamberlain', [3200, 4720], ff),
              ('xith_1', 'xith', [2380, 5200], ff), ('xith_2', 'xith', [2380, 6050], ff),
@@ -587,13 +588,14 @@ def objects():
         x, y = {0: (440, 4440), 5: (1100, 3740)}.get(k, (x, y))
         decorations.append({'id': f'deco:fire_pit_{k + 1}', 'room': 'room:mraal_pit', 'at': [x, y],
                             'floor_height': -768, 'decoration': ff})
-    # Trophies of eaten worlds: great beast skulls along the banquet and guard halls' walls.
-    for k, (rm, at, f) in enumerate((('banquet', [-3950, 2900], 0), ('banquet', [-2740, 2900], 180),
-                                     ('guard_hall', [2740, 2900], 0), ('guard_hall', [3950, 2900], 180))):
+    # Trophies of eaten worlds: beast skulls against the banquet and guard halls' walls, clear of
+    # their doors.
+    for k, (rm, at, f) in enumerate((('banquet', [-3876, 2880], 0), ('banquet', [-2812, 2620], 180),
+                                     ('guard_hall', [2812, 2620], 0), ('guard_hall', [3876, 2840], 180))):
         decorations.append({'id': f'deco:trophy_{k + 1}', 'room': 'room:' + rm, 'at': at,
                             'decoration': 'hh_beast_skull_large', 'facing': f})
-    decorations += [{'id': 'deco:den_skull_1', 'room': 'room:mraal_den', 'at': [640, 3200],
-                     'decoration': 'hh_beast_skull_large', 'facing': 270},
+    decorations += [{'id': 'deco:den_skull_1', 'room': 'room:mraal_den', 'at': [240, 3050],
+                     'decoration': 'hh_beast_skull_large', 'facing': 315},
                     {'id': 'deco:pool_black', 'room': 'room:cistern', 'at': [-1450, 4100], 'decoration': 'hh_ichor_pool'}]
     casks = [('petitions', 'room:petitions', [-1000, 2480], 'personality'),
              ('vault', 'room:crown_vault', [-400, 7700], 'luck'),
@@ -695,7 +697,7 @@ def objects():
         {'id': 'spawn:portico', 'room': 'room:portico', 'at': [0, 0], 'slot': 2},
         {'id': 'spawn:petitions', 'room': 'room:petitions', 'at': [0, 2900], 'slot': 2},
         {'id': 'spawn:wgal', 'room': 'room:west_gallery', 'at': [-1936, 3072], 'slot': 1},
-        {'id': 'spawn:banquet_1', 'room': 'room:banquet', 'at': [-3800, 2700], 'slot': 1},
+        {'id': 'spawn:banquet_1', 'room': 'room:banquet', 'at': [-3580, 2560], 'slot': 1},
         {'id': 'spawn:banquet_2', 'room': 'room:banquet', 'at': [-2900, 3300], 'slot': 1},
         {'id': 'spawn:egal', 'room': 'room:east_gallery', 'at': [1984, 3072], 'slot': 1},
         {'id': 'spawn:guard', 'room': 'room:guard_hall', 'at': [3344, 2800], 'slot': 3},
@@ -704,8 +706,8 @@ def objects():
         {'id': 'spawn:bower', 'room': 'room:ssekh', 'at': [-2600, 5300], 'slot': 1},
         {'id': 'spawn:xith', 'room': 'room:xith', 'at': [3200, 6000], 'slot': 1},
         {'id': 'spawn:treasury', 'room': 'room:treasury', 'at': [0, 6800], 'slot': 3},
-        {'id': 'spawn:den', 'room': 'room:mraal_den', 'at': [300, 3100], 'slot': 2},
-        {'id': 'spawn:kitchen', 'room': 'room:banquet', 'at': [-2800, 2600], 'slot': 2},
+        {'id': 'spawn:den', 'room': 'room:mraal_den', 'at': [900, 2900], 'slot': 2},
+        {'id': 'spawn:kitchen', 'room': 'room:banquet', 'at': [-3100, 3050], 'slot': 2},
     ]
     wc, gz, sc, bc = 'hh_war_coffer', 'hh_hoard_gizzard', 'hh_spoils_cage', 'hh_breach_cache'
     chests = [

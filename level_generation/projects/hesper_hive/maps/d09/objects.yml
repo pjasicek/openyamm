@@ -461,11 +461,11 @@ spawns:
     slot: 1
   - id: spawn:camp_n
     room: room:camp
-    at: [-1700, 450]
+    at: [-2400, 420]
     slot: 2
   - id: spawn:camp_s
     room: room:camp
-    at: [-1700, -450]
+    at: [-2400, -420]
     slot: 2
   - id: spawn:falls_descent
     room: room:falls_descent
@@ -673,7 +673,7 @@ decorations:
   - id: deco:fire_camp_1
     room: room:camp
     decoration: hh_horn_fire_bowl
-    at: [-1692, 0]
+    at: [-1840, 0]
   - id: deco:fire_camp_2
     room: room:camp
     decoration: hh_horn_fire_bowl
@@ -681,7 +681,7 @@ decorations:
   - id: deco:fire_camp_3
     room: room:camp
     decoration: hh_horn_fire_bowl
-    at: [-1792, 616]
+    at: [-2450, -650]
   - id: deco:fire_larder
     room: room:larder
     decoration: hh_horn_fire_bowl
@@ -753,8 +753,8 @@ decorations:
   - id: deco:skull_exit
     room: room:mouth
     decoration: hh_beast_skull_large
-    at: [-260, -300]
-    facing: 200
+    at: [-230, -270]
+    facing: 90
   - id: deco:skull_larder
     room: room:larder
     decoration: hh_beast_skull
@@ -778,12 +778,12 @@ decorations:
   - id: deco:tent_n
     room: room:camp
     decoration: hh_brood_tent
-    at: [-2350, 500]
+    at: [-1640, 545]
     facing: 270
   - id: deco:tent_s
     room: room:camp
     decoration: hh_brood_tent
-    at: [-2350, -520]
+    at: [-1640, -545]
     facing: 90
   - id: deco:vent_1
     room: room:vents

@@ -3,11 +3,14 @@
 with a ring two thirds up and a bulbous foot; `mushrm02` a fat orange cap with pale warts, domed almost to a sphere,
 on a thick stem whose swollen foot is dark with soil; `mushrm03` a red fly agaric with white dots, a white skirt
 under the cap and a bulb at the foot; `mushrm05` two flat brown parasols on thin stems that rise from one foot and
-lean apart, the left cap lower and in front. Caps are bodies of revolution with a slightly wavy rim (noise), the
-undersides gills (or the cap skin where the cap curls under); stems are tubes swept along gently curved paths with
-a radius profile (foot bulb, ring swelling). Built per level (cap sides 32 / 16 / 10). COLOR_0: occlusion x tints to
-the sprite's measured region colours (measure.py), the stems darkening toward the soil.
-Writes work/<prop>_export.glb. Usage: blender --background --python build_mushrooms.py -- mushrm01|02|03|05"""
+lean apart, the left cap lower and in front; `mushrm04` nine pale bell caps, brown at the apex, on thin stems that
+spread from one foot; `mushrm06` a globe of overlapping scales, dark under and pale on top, on a thick stem;
+`mushrm07` a warty cone, dark brown on top and buff at the rim, on a leaning pale stem with a ring.
+Caps are bodies of revolution with a slightly wavy rim (noise), the undersides gills (or the cap skin where the cap
+curls under); stems are tubes swept along gently curved paths with a radius profile (foot bulb, ring swelling). Built
+per level (cap sides 32 / 16 / 10). COLOR_0: occlusion x tints to the sprite's measured region colours (measure.py),
+the stems darkening toward the soil.
+Writes work/<prop>_export.glb. Usage: blender --background --python build_mushrooms.py -- mushrm01|02|03|04|05|06|07"""
 import math
 import os
 import sys
@@ -84,9 +87,67 @@ SPECS = {
         ],
     },
 }
+
+
+def bell(x, y, z, r, h, foot):
+    """One of mushrm04's mushrooms: rim centre, rim radius, cap height and the stem's foot (x, y)."""
+    fx, fy = foot
+    return {'stem': [(fx, fy, 0), (fx + (x - fx) * 0.25, fy + (y - fy) * 0.3, z * 0.3),
+                     (fx + (x - fx) * 0.65, fy + (y - fy) * 0.7, z * 0.68), (x, y, z + h * 0.3)],
+            'radius': [(0, 0.045), (0.12, 0.034), (0.4, 0.024), (1.0, 0.02)],
+            'cap': (x, y, z), 'tilt': (-0.25 * x, -0.25 * y),
+            'top': [(r, 0.0), (r * 0.93, h * 0.2), (r * 0.76, h * 0.46), (r * 0.52, h * 0.74), (r * 0.26, h * 0.94),
+                    (0.0, h)],
+            'underside': [(r, 0.0), (r * 0.6, h * 0.12), (0.02, h * 0.3)]}
+
+
+SPECS['mushrm04'] = {
+    'height': 122, 'cap_texture': 'capfibre', 'under': 'gills',
+    'targets': {'Cap': (216, 190, 154), 'Gills': (112, 92, 70), 'Stem': (172, 140, 100)},
+    'soil': (0.0, 0.12, 0.7), 'detail': {'cap': (14, 9, 6), 'stem': (6, 4, 3), 'cap_rings': (5, 3, 2),
+                                         'under_rings': (1, 1, 1), 'steps': (6, 4, 2)},
+    # colours up the cap (fraction of its height): pale rim, brown apex
+    'cap_colours': [(0.0, (216, 190, 154)), (0.45, (206, 172, 128)), (0.75, (178, 118, 62)), (1.0, (138, 78, 34))],
+    'mushrooms': [
+        bell(0.0, 0.1, 0.76, 0.145, 0.19, (-0.03, 0.02)), bell(0.26, 0.05, 0.8, 0.13, 0.2, (0.03, 0.03)),
+        bell(-0.2, -0.06, 0.625, 0.12, 0.155, (-0.05, -0.02)), bell(0.33, 0.24, 0.645, 0.085, 0.13, (0.05, 0.05)),
+        bell(0.17, -0.12, 0.575, 0.09, 0.145, (0.02, -0.02)), bell(0.06, 0.3, 0.537, 0.08, 0.12, (0.0, 0.06)),
+        bell(0.02, -0.17, 0.43, 0.075, 0.12, (-0.01, -0.05)), bell(0.27, -0.26, 0.414, 0.1, 0.15, (0.05, -0.05)),
+        bell(0.45, 0.02, 0.463, 0.145, 0.19, (0.07, 0.0))],
+}
+SPECS['mushrm06'] = {
+    'height': 82, 'cap_texture': 'capscale', 'under': 'gills',
+    'targets': {'Cap': (212, 180, 147), 'Gills': (74, 52, 34), 'Stem': (160, 122, 90)},
+    'soil': (0.02, 0.22, 0.4), 'detail': {'cap_rings': (9, 5, 3)},
+    'cap_colours': [(0.0, (104, 74, 50)), (0.15, (150, 114, 84)), (0.5, (184, 150, 118)), (1.0, (212, 180, 147))],
+    'mushrooms': [{
+        'stem': [(0, 0, 0), (0.005, 0, 0.15), (0.01, 0, 0.3), (0.0, 0, 0.5)],
+        'radius': [(0, 0.12), (0.08, 0.135), (0.2, 0.105), (0.35, 0.08), (1.0, 0.075)],
+        'cap': (0.0, 0.0, 0.47), 'tilt': (0.02, 0.0),
+        'top': [(0.2, 0.0), (0.262, 0.05), (0.288, 0.14), (0.285, 0.24), (0.255, 0.34), (0.2, 0.43), (0.13, 0.495),
+                (0.06, 0.525), (0.0, 0.53)],
+        'underside': [(0.2, 0.0), (0.15, -0.015), (0.1, -0.012), (0.07, 0.0)],
+    }],
+}
+SPECS['mushrm07'] = {
+    'height': 66, 'cap_texture': 'capwarty', 'under': 'gills',
+    'targets': {'Cap': (216, 168, 124), 'Gills': (170, 150, 128), 'Stem': (186, 172, 150)},
+    'soil': (0.0, 0.14, 0.45),
+    'cap_colours': [(0.0, (216, 178, 142)), (0.2, (209, 152, 104)), (0.45, (160, 104, 62)), (0.75, (100, 70, 50)),
+                    (1.0, (68, 52, 44))],
+    'mushrooms': [{
+        'stem': [(0.0, 0, 0), (-0.015, 0, 0.18), (-0.05, 0, 0.38), (-0.08, 0, 0.58)],
+        'radius': [(0, 0.09), (0.1, 0.1), (0.25, 0.08), (0.7, 0.056), (1.0, 0.05)],
+        'cap': (-0.08, 0.0, 0.54), 'tilt': (0.04, 0.02),
+        'top': [(0.355, 0.0), (0.365, 0.025), (0.345, 0.08), (0.3, 0.17), (0.235, 0.27), (0.155, 0.37), (0.07, 0.44),
+                (0.0, 0.46)],
+        'underside': [(0.355, 0.0), (0.25, -0.02), (0.13, -0.035), (0.05, -0.03)],
+        'ring': [(0.058, 0.485), (0.082, 0.455), (0.098, 0.415)],
+    }],
+}
 SPEC = SPECS[PROP]
 H = cl.u(SPEC['height'])
-SEED = {'mushrm01': 1.0, 'mushrm02': 2.0, 'mushrm03': 3.0, 'mushrm05': 5.0}[PROP]
+SEED = float(PROP[-1])
 
 
 def interpolate(table, x):
@@ -174,14 +235,20 @@ def build(level):
     if len(SPEC['mushrooms']) > 1:
         cap_sides = (22, 12, 8)[level]
         stem_sides = (9, 6, 4)[level]
+    detail = SPEC.get('detail', {})
+    cap_sides = detail.get('cap', (cap_sides,) * 3)[level]
+    stem_sides = detail.get('stem', (stem_sides,) * 3)[level]
+    stem_steps = detail.get('steps', (16, 8, 4))[level]
+    cap_rings = detail.get('cap_rings', (6, 4, 2))[level]
+    under_rings = detail.get('under_rings', (3, 2, 1))[level]
     parts = []
     for k, mushroom in enumerate(SPEC['mushrooms']):
-        parts.append(stem(f'stem{k}', mushroom, stem_sides, (16, 8, 4)[level], mats['Stem']))
-        parts.append(cap_surface(f'cap{k}', mushroom, mushroom['top'], mats['Cap'], cap_sides, (6, 4, 2)[level], k))
+        parts.append(stem(f'stem{k}', mushroom, stem_sides, stem_steps, mats['Stem']))
+        parts.append(cap_surface(f'cap{k}', mushroom, mushroom['top'], mats['Cap'], cap_sides, cap_rings, k))
         under = mats.get('Gills', mats['Cap'])
         # the underside runs stem to rim so that its faces look down
         parts.append(cap_surface(f'under{k}', mushroom, list(reversed(mushroom['underside'])), under, cap_sides,
-                                 (3, 2, 1)[level], k))
+                                 under_rings, k))
         if 'ring' in mushroom and level < 2:
             parts.append(ring_skirt(f'ring{k}', mushroom, mats.get('Ring', mats['Stem']), stem_sides + 2, k))
     return pl.join(f'mushroom{level}', parts)
@@ -200,8 +267,21 @@ print('TINTS', tints)
 
 
 def shade(name, co):
-    """Stems darken toward the soil; brown parasol caps darken toward their centre (the sprites' dark crowns)."""
+    """Stems darken toward the soil; brown parasol caps darken toward their centre (the sprites' dark crowns);
+    `cap_colours` caps take their colour by height."""
     soil = SPEC.get('soil')
+    if name == 'Cap' and 'cap_colours' in SPEC:
+        def distance(m):
+            top = m['top'][-1][1]
+            return (co / H - Vector(m['cap']) - Vector((0, 0, top / 2))).length / max(top, m['top'][0][0])
+
+        mushroom = min(SPEC['mushrooms'], key=distance)
+        tx, ty = mushroom['tilt']
+        local = co / H - Vector(mushroom['cap'])
+        up = (local.z - local.x * tx - local.y * ty) / mushroom['top'][-1][1]
+        target = cl.linear(SPEC['targets']['Cap'])
+        return tuple(interpolate([(at, cl.linear(rgb)[i] / target[i]) for at, rgb in SPEC['cap_colours']],
+                                 min(1.0, max(0.0, up))) for i in range(3))
     if name == 'Cap' and SPEC['cap_texture'] == 'capbrown':
         caps = [(Vector(m['cap']) * H, m['top'][0][0] * H) for m in SPEC['mushrooms']]
         centre, rim = min(caps, key=lambda c: (Vector((co.x, co.y)) - c[0].xy).length)

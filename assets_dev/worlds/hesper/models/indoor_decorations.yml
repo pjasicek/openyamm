@@ -43,6 +43,7 @@ decorations:
 - {name: hh_vdl_tusk_336, model: worlds/hesper/models/hh_vdl_tusk.glb, height: 336, yaw: facing}
 - {name: hh_vdl_tusk_360, model: worlds/hesper/models/hh_vdl_tusk.glb, height: 360, yaw: facing}
 - {name: hh_vdl_ward_cage, model: worlds/hesper/models/hh_vdl_ward_cage.glb, height: 560, yaw: facing, collision: model, collision_model: worlds/hesper/models/collision/hh_ward_cage.gltf}
+- {name: hh_brood_tent, model: worlds/hesper/models/hh_brood_tent.glb, height: 280, yaw: facing, collision: model, collision_model: worlds/hesper/models/collision/hh_brood_tent.gltf}
 - name: hh_ichor_cask
   model: worlds/hesper/models/hh_ichor_cask.glb
   parts: [worlds/hesper/models/hh_ichor_cask_split.glb]
@@ -373,3 +374,7 @@ decorations:
   collision_model: worlds/hesper/models/collision/hh_ancient_console.gltf}
 - {name: hh_ward_heart, model: worlds/hesper/models/hh_ward_heart.glb, height: 128, yaw: facing}
 - {name: hh_imp_vent_dead, model: worlds/hesper/models/hh_imp_vent_dead.glb, height: 38, yaw: facing}
+- {name: hh_fire_bowl_bright, model: worlds/hesper/models/hh_horn_fire_bowl.glb, height: 240, yaw: facing, collision: model,
+  collision_model: worlds/hesper/models/collision/hh_horn_fire_bowl.gltf}
+- {name: hh_beast_skull_large, model: worlds/hesper/models/hh_beast_skull.glb, height: 176, yaw: facing, collision: model,
+  collision_model: worlds/hesper/models/collision/hh_beast_skull.gltf}

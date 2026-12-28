@@ -73,7 +73,7 @@ end, "Exit Dragon Cave")
 
 -- evt:grate
 RegisterEvent(12, "Grate", function()
-    if not (IsQBitSet(QBit(118101))) then
+    if not (evt.HasQuestBit(118101)) then
         evt.StatusText("A heavy grate, set deep in the rock behind the dais. It does not move.", 6)
         return
     end
@@ -90,13 +90,13 @@ end, "Door")
 RegisterEvent(14, "Inner door", function()
     evt.SetDoorState(2, DoorAction.Open)
     evt.SetDoorState(3, DoorAction.Open)
-    SetQBit(QBit(118100))
+    evt.SetQuestBit(118100)
     XeenQuests.hook("q-c25.inner_door")
 end, "Inner door")
 
 -- evt:inner_load
 RegisterEvent(15, nil, function()
-    if not (IsQBitSet(QBit(118100))) then
+    if not (evt.HasQuestBit(118100)) then
         return
     end
     evt.SetDoorState(2, DoorAction.Open)
@@ -113,13 +113,13 @@ RegisterEvent(16, nil, function()
     end
     evt.SetDoorState(1, DoorAction.Open)
     SetValue(MapVar(1), 1)
-    SetQBit(QBit(118101))
+    evt.SetQuestBit(118101)
     evt.StatusText("The Dragon King is dead. Behind the dais the grate grinds up into the rock.", 6)
 end, nil)
 
 -- evt:king_load
 RegisterEvent(17, nil, function()
-    if not (IsQBitSet(QBit(118101))) then
+    if not (evt.HasQuestBit(118101)) then
         return
     end
     evt.SetDoorState(1, DoorAction.Open)

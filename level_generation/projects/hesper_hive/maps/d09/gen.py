@@ -602,13 +602,14 @@ def form(rs, ops):
 def objects():
     ff = 'hh_horn_fire_bowl'
     decorations = [
-        {'id': 'deco:skull_exit', 'room': 'room:mouth', 'at': [-260, -300], 'decoration': 'hh_beast_skull_large',
-         'facing': 200},
+        {'id': 'deco:skull_exit', 'room': 'room:mouth', 'at': [-230, -270], 'decoration': 'hh_beast_skull_large',
+         'facing': 90},
         {'id': 'deco:skull_mouth', 'room': 'room:mouth', 'at': [-420, 330], 'decoration': 'hh_beast_skull',
          'facing': 140},
         {'id': 'deco:shards_mouth', 'room': 'room:mouth', 'at': [-1100, -320], 'decoration': 'hh_glass_shards'},
-        {'id': 'deco:tent_n', 'room': 'room:camp', 'at': [-2350, 500], 'decoration': 'hh_brood_tent', 'facing': 270},
-        {'id': 'deco:tent_s', 'room': 'room:camp', 'at': [-2350, -520], 'decoration': 'hh_brood_tent', 'facing': 90},
+        # (The two east corners: every wall has a door, and the chest stands in the north-west corner.)
+        {'id': 'deco:tent_n', 'room': 'room:camp', 'at': [-1640, 545], 'decoration': 'hh_brood_tent', 'facing': 270},
+        {'id': 'deco:tent_s', 'room': 'room:camp', 'at': [-1640, -545], 'decoration': 'hh_brood_tent', 'facing': 90},
         {'id': 'deco:palisade_n', 'room': 'room:camp', 'at': [-1960, 520], 'decoration': 'hh_horn_palisade',
          'facing': 90},
         {'id': 'deco:palisade_s', 'room': 'room:camp', 'at': [-1960, -520], 'decoration': 'hh_horn_palisade',
@@ -640,7 +641,7 @@ def objects():
                             'decoration': 'hh_hot_scoria'})
     for key, c in NESTS.items():
         decorations.append({'id': f'deco:eggs_{key}', 'room': 'room:roost', 'at': list(c), 'decoration': 'hh_hot_scoria'})
-    bowls = [('camp_1', 'camp', [-1692, 0]), ('camp_2', 'camp', [-2500, 0]), ('camp_3', 'camp', [-1792, 616]),
+    bowls = [('camp_1', 'camp', [-1840, 0]), ('camp_2', 'camp', [-2500, 0]), ('camp_3', 'camp', [-2450, -650]),
              ('watch_1', 'watch', [-2732, 1466]), ('watch_2', 'watch', [-1680, 1650]),
              ('seep_fire', 'seep', [-2350, -3880]), ('watch_3', 'watch', [-2780, 1250]), ('watch_4', 'watch', [-1708, 1320]), ('watch_5', 'watch', [-2200, 1650]),
              ('larder', 'larder', [-1440, 1420]),
@@ -757,8 +758,8 @@ def objects():
                          'monster': hell('B'), 'group': 96, 'hostile': True, 'facing': 's'})
     spawns = [
         {'id': 'spawn:mouth', 'room': 'room:mouth', 'at': [-1150, 250], 'slot': 2},
-        {'id': 'spawn:camp_n', 'room': 'room:camp', 'at': [-1700, 450], 'slot': 2},
-        {'id': 'spawn:camp_s', 'room': 'room:camp', 'at': [-1700, -450], 'slot': 2},
+        {'id': 'spawn:camp_n', 'room': 'room:camp', 'at': [-2400, 420], 'slot': 2},
+        {'id': 'spawn:camp_s', 'room': 'room:camp', 'at': [-2400, -420], 'slot': 2},
         {'id': 'spawn:hub', 'room': 'room:hub', 'at': [-4300, 900], 'slot': 1},
         {'id': 'spawn:warren_tunnel', 'room': 'room:warren_tunnel', 'at': [-4256, 2300], 'slot': 1},
         # Discord 2026-12-04 (save5): the larder and midden spawns stood under the skulls' low overhang (their

@@ -508,7 +508,7 @@ chests:
 spawns:
   - id: spawn:banquet_1
     room: room:banquet
-    at: [-3800, 2700]
+    at: [-3580, 2560]
     slot: 1
   - id: spawn:banquet_2
     room: room:banquet
@@ -524,7 +524,7 @@ spawns:
     slot: 2
   - id: spawn:den
     room: room:mraal_den
-    at: [300, 3100]
+    at: [900, 2900]
     slot: 2
   - id: spawn:egal
     room: room:east_gallery
@@ -536,7 +536,7 @@ spawns:
     slot: 3
   - id: spawn:kitchen
     room: room:banquet
-    at: [-2800, 2600]
+    at: [-3100, 3050]
     slot: 2
   - id: spawn:oubliette
     room: room:oubliette
@@ -824,8 +824,8 @@ decorations:
   - id: deco:den_skull_1
     room: room:mraal_den
     decoration: hh_beast_skull_large
-    at: [640, 3200]
-    facing: 270
+    at: [240, 3050]
+    facing: 315
   - id: deco:fang_e1
     room: room:bridge
     decoration: hh_vdl_tusk_176
@@ -965,11 +965,11 @@ decorations:
   - id: deco:fire_dais_e
     room: room:court
     decoration: hh_fire_bowl_bright
-    at: [380, 5950]
+    at: [480, 5665]
   - id: deco:fire_dais_w
     room: room:court
     decoration: hh_fire_bowl_bright
-    at: [-380, 5950]
+    at: [-480, 5665]
   - id: deco:fire_den_1
     room: room:mraal_den
     decoration: hh_horn_fire_bowl
@@ -989,7 +989,7 @@ decorations:
   - id: deco:fire_guard_1
     room: room:guard_hall
     decoration: hh_horn_fire_bowl
-    at: [2750, 2500]
+    at: [3130, 2490]
   - id: deco:fire_guard_2
     room: room:guard_hall
     decoration: hh_horn_fire_bowl
@@ -1395,22 +1395,22 @@ decorations:
   - id: deco:trophy_1
     room: room:banquet
     decoration: hh_beast_skull_large
-    at: [-3950, 2900]
+    at: [-3876, 2880]
     facing: 0
   - id: deco:trophy_2
     room: room:banquet
     decoration: hh_beast_skull_large
-    at: [-2740, 2900]
+    at: [-2812, 2620]
     facing: 180
   - id: deco:trophy_3
     room: room:guard_hall
     decoration: hh_beast_skull_large
-    at: [2740, 2900]
+    at: [2812, 2620]
     facing: 0
   - id: deco:trophy_4
     room: room:guard_hall
     decoration: hh_beast_skull_large
-    at: [3950, 2900]
+    at: [3876, 2840]
     facing: 180
 exits:
   - id: exit:door

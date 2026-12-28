@@ -11,6 +11,10 @@
   the ledges, perches and bridges keep their heights; the Matriarch's perches (V-W) are untouched (her shore perch is
   at the north end). Jump test (H-55 style, in playtest.yml): a running jump west over the shore and one north from
   the overlook both end on the overlook.
+- **The camp's tents (2026-12-28, issue #258's audit).** The two tents were never bound indoors, so nobody saw that
+  they stood across doors and over the chest. They are bound at 280 high (`hh_kit2_claude/binding.yml`) and stand in
+  the two east corners; the spawns and a fire bowl moved west. Open: both palisades stand nearly black (the south one
+  did before; the north one lost the bowl beside it). `tools/check_decorations.py` finds such unbound props.
 - Lake at -896 (the plan's -1280 hid it under the ledges' edge); bridge arches shallow (216 over the lake) so a party
   that falls can wade under every bridge to the Slag Tunnel.
 - Room outlines and heights moved by at most 64 onto the 128 tiling grid (links unchanged); Crown Passage and the

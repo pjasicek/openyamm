@@ -245,7 +245,8 @@ Worlds and content
 
 Tools, research and release
 
-- Releases, packaging, self-updater: [Releases](packaging/RELEASE.md), [Incremental updates](packaging/UPDATER_PLAN.md)
+- Releases (with the checks to run when preparing one), packaging, self-updater: [Releases](packaging/RELEASE.md),
+  [Incremental updates](packaging/UPDATER_PLAN.md)
 - Original MM8 behavior (pathing, collision, AI, timing): Rizin on `docs/reverse_engineering/mm8_orig/MM8-Rel.exe`, starting with the
   [MM8 Rizin Guide](docs/reverse_engineering/RIZIN_GUIDE.md); preserve `docs/reverse_engineering/mm8_orig/` and match hashes before reusing addresses.
   Outdoor rendering: [investigation](docs/reverse_engineering/OUTDOOR_RENDERING.md) and

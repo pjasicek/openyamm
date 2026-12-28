@@ -106,6 +106,12 @@ The publish job (`packaging/publish_release.py`):
 
 ## Making a release
 
+Before the first step, when a release is being prepared (by hand; nothing runs these on a build or in CI):
+
+- `python3 tools/lighting/stale_bakes.py --check`: no lighting bake older than its sources;
+- `python3 tools/check_decorations.py`: no placed or script-shown decoration that the game would not draw (about 15
+  seconds). Fix what it lists in the manifest, the map's own project or the placed name.
+
 1. Test it on the staging site: Actions → Packages → Run workflow on `main`, version `X.Y`. Point a test
    installation at it with `[updates] url=https://jasicek.net/openyamm-staging/updates/` in its `settings.ini`, or
    extract the small package from `https://jasicek.net/openyamm-staging/downloads/X.Y/` and set the same line before

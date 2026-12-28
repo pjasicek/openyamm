@@ -2414,8 +2414,8 @@ decorations:
     facing: 0
   - id: deco:skull_court
     room: room:court
-    decoration: hh_beast_skull_large
-    at: [-3328, 3800]
+    decoration: hh_beast_skull
+    at: [-3328, 3960]
     facing: 90
   - id: deco:skull_marrow1
     room: room:marrow

@@ -39,7 +39,8 @@ decorations:
     collision_model: worlds/hesper/models/collision/hh_beast_skull.gltf
     collision_scatter: true
     row: {hint: Giant beast skull, radius: 0, height: 700}
-  - name: hh_fire_bowl_bright      # a brazier that lights a landmark's door or focal point
+  - &fire_bowl_bright
+    name: hh_fire_bowl_bright      # a brazier that lights a landmark's door or focal point
     model: worlds/hesper/models/hh_horn_fire_bowl.glb
     height: 240
     yaw: facing
@@ -67,3 +68,11 @@ decorations:
     collision: model
     collision_model: worlds/hesper/models/collision/hh_rib_arch.gltf
     row: {hint: Leviathan rib, radius: 0, height: 2000}
+indoor_decorations:
+  - *fire_bowl_bright             # D12's court
+  - name: hh_beast_skull_large    # indoors a trophy 440 wide (D09, D12): at 700 it is 1,750 wide, more than the rooms hold
+    model: worlds/hesper/models/hh_beast_skull.glb
+    height: 176
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_beast_skull.gltf

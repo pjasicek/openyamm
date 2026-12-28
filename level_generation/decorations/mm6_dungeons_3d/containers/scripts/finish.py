@@ -26,6 +26,9 @@ FINISH = {
     'mushrm02': {'output': 'mm6_deco_mushrm02.glb', 'budget': SACK, 'materials': {}},
     'mushrm03': {'output': 'mm6_deco_mushrm03.glb', 'budget': SACK, 'materials': {}},
     'mushrm05': {'output': 'mm6_deco_mushrm05.glb', 'budget': SACK, 'materials': {}},
+    'mushrm04': {'output': 'mm6_deco_mushrm04.glb', 'budget': [2200, 900, 400], 'materials': {}},
+    'mushrm06': {'output': 'mm6_deco_mushrm06.glb', 'budget': SACK, 'materials': {}},
+    'mushrm07': {'output': 'mm6_deco_mushrm07.glb', 'budget': SACK, 'materials': {}},
     'crysdisc': {'output': 'mm6_deco_crysdisc.glb', 'budget': [800, 400, 160], 'materials': {}},
 }
 

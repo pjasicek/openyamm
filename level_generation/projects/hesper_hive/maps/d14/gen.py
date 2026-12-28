@@ -845,7 +845,7 @@ def objects():
          'facing': 90},
         {'id': 'deco:skull_marrow2', 'room': 'room:marrow', 'at': [6464, 1504], 'decoration': 'hh_beast_skull',
          'facing': 200},
-        {'id': 'deco:skull_court', 'room': 'room:court', 'at': [-3328, 3800], 'decoration': 'hh_beast_skull_large',
+        {'id': 'deco:skull_court', 'room': 'room:court', 'at': [-3328, 3960], 'decoration': 'hh_beast_skull',
          'facing': 90},
     ]
     casks = [('ore', 'ore_store', [-3500, -4900], 'might'), ('hollow', 'hollow', [-4200, -2300], 'intellect'),

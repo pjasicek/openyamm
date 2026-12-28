@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Procedural, tileable textures for the dungeon containers batch (containers/textures/): burlap (sacks), suede (the
 tied pouch), rope, straw litter (trash heap mound), rust, rag, crockery, mushroom caps (brown speckled, orange with
-white warts, red with white dots), gills, stem and crystal. Every map is built from periodic (FFT-filtered) noise or
+white warts, red with white dots, pale fibrous,
+overlapping scales, buff with warts), gills, stem and crystal. Every map is built from periodic (FFT-filtered) noise or
 wrap-around drawing, so it repeats seamlessly. Per material: <name>_basecolor.png (sRGB), <name>_normal.png (OpenGL
 tangent space from a height field), <name>_mr.png (G roughness, B metal). Colours are neutral-ish mid tones; the
 build scripts tint them to the native sprites through COLOR_0. Usage: make_textures.py"""
@@ -256,3 +257,40 @@ rings_n = noise(beta=1.4, scale=(1.0, 0.1))
 height = rings_n * 0.5 + noise(beta=1.0) * 0.5
 colour = mix(rings_n * 0.7 + noise(beta=2.0) * 0.3, (150, 120, 90), (226, 204, 168))
 save('endgrain', colour, height, 2.0, 0.8)
+
+# ------------------------------------------------------------ caps of mushrm04, 06 and 07 (2026-12-28; last, so the
+# generator's sequence for the maps above stays as it was)
+# Pale bell cap: fine fibres running from the apex to the rim (along v).
+fibres = noise(beta=1.2, scale=(4.0, 0.12))
+fibres = np.clip((fibres - 0.5) * 1.6 + 0.5, 0, 1)
+height = fibres
+colour = mix(fibres * 0.8 + noise(beta=2.2) * 0.2, (190, 168, 136), (250, 240, 220))
+save('capfibre', colour, height, 3.0, 0.8)
+
+# Scaled cap: 6 rows of 8 overlapping scales per repeat, tips toward the rim (image down); each row lies over the next.
+rows, columns = 6, 8
+height = np.zeros((N, N))
+tone = np.zeros((N, N))
+ragged = (noise(beta=1.6) - 0.5) * 0.35
+for row in range(rows, -3, -1):
+    for column in range(columns):
+        shift, width = rng.uniform(-0.14, 0.14), rng.uniform(0.54, 0.7)
+        dx = ((x * columns - column - 0.5 * (row % 2) - shift + 0.5 * columns) % columns - 0.5 * columns) / width
+        t = (y * rows - row) / rng.uniform(1.6, 2.1)
+        level = rng.uniform(0.6, 1.0)
+        inside = (t >= 0) & (np.abs(dx) < 1) & (t < 1.0 - 0.5 * np.abs(dx) ** 2.2 + ragged * 0.4)
+        height = np.where(inside, 0.15 + 0.85 * t, height)
+        tone = np.where(inside, np.clip((t - 0.35) / 0.55, 0, 1) * level, tone)
+height = wrap_blur(height, 0.8)
+colour = mix(wrap_blur(tone, 0.8) * 0.85 + noise(beta=1.2) * 0.15, (66, 42, 24), (252, 228, 196))
+save('capscale', colour, height, 7.0, 0.9)
+
+# Warty cap: buff skin with small raised pale warts and dark pores.
+warts = np.clip(blobs(90, (3, 11), soft=1.5) * 1.5 - noise(beta=1.4) * 0.5, 0, 1)
+pores = blobs(420, (0.8, 2.4), soft=0.8)
+skin = noise(beta=2.0)
+height = warts * 0.8 + skin * 0.1
+colour = mix(skin, (212, 166, 124), (244, 206, 166))
+colour = colour * (1 - pores[..., None] * 0.65)
+colour = colour * (1 - warts[..., None]) + mix(noise(beta=1.0), (236, 226, 206), (254, 250, 240)) * warts[..., None]
+save('capwarty', colour, height, 5.0, 0.65)

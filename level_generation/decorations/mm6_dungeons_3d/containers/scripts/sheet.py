@@ -32,7 +32,7 @@ def tile(path, background=(96, 100, 110)):
     return canvas.convert('RGB')
 
 
-native = os.path.join(REPO, 'assets_dev', 'engine', 'decorations_x2', sprite)
+native = sorted(glob.glob(os.path.join(REPO, 'assets_legacy', 'decorations_x2_*', sprite)))[0]
 views = sorted(glob.glob(os.path.join(out, 'lod0_y*.png')))
 levels = sorted(glob.glob(os.path.join(out, 'level*_y*.png')))
 rows = [([native] + views, ['native ' + sprite, 'LOD0 front', 'LOD0 three-quarter', 'LOD0 side']),

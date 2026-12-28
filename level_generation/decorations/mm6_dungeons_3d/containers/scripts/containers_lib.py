@@ -67,7 +67,8 @@ def tint_for(m, target_srgb, gain=1.0):
 
 
 def colourise(obj, tints, shade=None):
-    """COLOR_0 (already holding occlusion) x tints[material name]; shade(name, co) -> extra factor per vertex."""
+    """COLOR_0 (already holding occlusion) x tints[material name]; shade(name, co) -> extra factor per vertex
+    (a number, or one per channel)."""
     me = obj.data
     names = [m.name for m in me.materials]
     attr = me.color_attributes['Color']
@@ -78,9 +79,10 @@ def colourise(obj, tints, shade=None):
     for index, name in owner.items():
         factor = tints.get(name, (1.0, 1.0, 1.0))
         extra = shade(name, me.vertices[index].co) if shade else 1.0
+        extra = extra if isinstance(extra, tuple) else (extra,) * 3
         c = attr.data[index].color
-        attr.data[index].color = (c[0] * factor[0] * extra, c[1] * factor[1] * extra, c[2] * factor[2] * extra,
-                                  c[3])
+        attr.data[index].color = (c[0] * factor[0] * extra[0], c[1] * factor[1] * extra[1],
+                                  c[2] * factor[2] * extra[2], c[3])
 
 
 # ---------------------------------------------------------------- geometry

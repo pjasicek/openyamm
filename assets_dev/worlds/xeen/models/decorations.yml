@@ -195,3 +195,30 @@ decorations:
     height: 230
     yaw: facing
     yaw_offset: -1.570796327
+  # MM6-MM8 decorations no other world places outdoors, so the engine's outdoor manifest does not name them (and naming
+  # them there would make every world's outdoor bakes stale). Issue #258, 2026-12-28: D2's crystals and mushrooms and
+  # X5's smallest giants' stone were never drawn. Crystal heights as in engine/models/indoor_decorations.yml; the
+  # mushrooms' are their native sprites' (level_generation/decorations/mm6_dungeons_3d/containers/README.md).
+  - name: crclstr
+    model: engine/models/mm6_deco_crclstr.glb
+    height: 128
+  - name: crys5
+    model: engine/models/mm6_deco_crys5.glb
+    height: 77
+  - name: crys6
+    model: engine/models/mm6_deco_crys6.glb
+    height: 98
+  - name: mushrm04
+    model: engine/models/mm6_deco_mushrm04.glb
+    height: 122
+  - name: mushrm06
+    model: engine/models/mm6_deco_mushrm06.glb
+    height: 82
+  - name: mushrm07
+    model: engine/models/mm6_deco_mushrm07.glb
+    height: 66
+  # rock67 is rock68's rune stone with other flowers on it: the same model and height (engine decorations.yml).
+  - name: rock67
+    model: engine/models/mm8_deco_rock68.glb
+    height: 91
+    z_offset: -1

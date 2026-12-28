@@ -17,6 +17,9 @@ frame, so no binding needs `still: true`.
 | `mm6_deco_mushrm02.glb` | `mushrm02` (6) | 1016 / 316 / 106 | 0.9 MB | 87 |
 | `mm6_deco_mushrm03.glb` | `mushrm03` (3) | 1464 / 596 / 106 | 1.0 MB | 79 |
 | `mm6_deco_mushrm05.glb` | `mushrm05` (2) | 1352 / 472 / 152 | 1.3 MB | 88 |
+| `mm6_deco_mushrm04.glb` | `mushrm04` (Xeen D2: 5) | 2106 / 891 / 396 | 1.2 MB | 122 |
+| `mm6_deco_mushrm06.glb` | `mushrm06` (Xeen D2: 4) | 1208 / 348 / 126 | 1.0 MB | 82 |
+| `mm6_deco_mushrm07.glb` | `mushrm07` (Xeen D2: 2) | 1336 / 516 / 106 | 1.0 MB | 66 |
 | `mm6_deco_crysdisc.glb` | `crysdisc` (5) | 470 / 234 / 100 | 0.3 MB | 6 (by width, see below) |
 
 Rebuild one model: `scripts/review.sh <build script> <prop> <x2 sprite file>` (build, review renders, sheet), then
@@ -68,6 +71,9 @@ overwrite an installed GLB this batch did not install itself (`work/installed.tx
 - Mushrooms (`build_mushrooms.py`): caps are bodies of revolution with a slightly waved rim (top skin and a
   separate downward-facing gill or skin underside), stems tubes swept along curved paths with a radius profile
   (foot bulb, ring swelling), `mushrm01`/`mushrm03` a ring skirt.
+- `mushrm04`, `mushrm06`, `mushrm07` (2026-12-28, issue #258): no MM6-MM8 map places them, so they had no model until
+  Xeen's D2 did; bound in `worlds/xeen/models/decorations.yml` only. Their caps are coloured by height (`cap_colours`);
+  the grass blades at the sprites' feet are omitted. Installed with `tools/install_model.py <glb> --engine`.
 - Crystal disk (`build_crysdisc.py`): thin violet-grey rim lathe holding a flat-shaded faceted crystal dome (convex
   hull of turned facet rings).
 

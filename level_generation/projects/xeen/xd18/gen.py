@@ -535,7 +535,7 @@ for i, (rid, at) in enumerate(TORCHES, 1):
     objects['decorations'].append(d)
     objects['lights'].append(light(f'light:torch_{i:02d}', f'room:{rid}', list(at), 256, 800, FIRE_C))
 objects['decorations'] += [
-    {'id': 'deco:urn', 'room': 'room:tax_hall', 'decoration': 'dec97', 'at': [1536, -3632], 'floor_height': F0 + 104,
+    {'id': 'deco:urn_brass', 'room': 'room:tax_hall', 'decoration': 'dec97', 'at': [1536, -3632], 'floor_height': F0 + 104,
      'notes': "The brass urn on the counter's sill."},
     {'id': 'deco:knight', 'room': 'room:last', 'decoration': 'dec05', 'at': [2720, -4736], 'floor_height': F0 + 24,
      'notes': "The knight's remains."},
