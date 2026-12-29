@@ -45,7 +45,7 @@ msgstr "Un esemplare eccellente!"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:674
 msgid "+1 Mind, Body and Spirit resistance permanent"
-msgstr "+1 Resistenza permanente a Mente, Corpo e Spirito"
+msgstr "+1 alle resistenze a Mente, Corpo e Spirito (permanente)"
 
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:15 assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:444 assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
@@ -363,7 +363,7 @@ msgstr "Crollo!"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/6d05_magic_resistance.lua:7
 msgid "The bones feel weird (+5 Mind, Body and Spirit resistance permanent)"
-msgstr "Strane ossa… (+5 resistenza permanente a Mente, Corpo e Spirito)"
+msgstr "Strane ossa… (+5 permanenti alle resistenze a Mente, Corpo e Spirito)"
 
 #: assets_dev/worlds/mm6/events/maps/6d06.lua:202 assets_dev/worlds/mm6/events/maps/6d06.lua:205 assets_dev/worlds/mm6/events/maps/6d09.lua:105
 #: assets_dev/worlds/mm6/events/maps/6d09.lua:108 assets_dev/worlds/mm6/events/maps/6d09.lua:176 assets_dev/worlds/mm6/events/maps/6d09.lua:179
@@ -1583,12 +1583,12 @@ msgstr "Blackshire guard hostility fixup"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/outb2_magic_resistance.lua:11 assets_dev/worlds/mm6/events/maps/outb2_magic_resistance.lua:3
 msgid "+5 Mind, Body and Spirit resistance permanent"
-msgstr "+5 Resistenza permanente a Mente, Corpo e Spirito"
+msgstr "+5 alle resistenze a Mente, Corpo e Spirito (permanente)"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/outb2_magic_resistance.lua:22 assets_dev/worlds/mm6/events/maps/outb2_magic_resistance.lua:4
 msgid "+30 Mind, Body and Spirit resistance temporary"
-msgstr "+30 Resistenza temporanea a Mente, Corpo e Spirito"
+msgstr "+30 alle resistenze a Mente, Corpo e Spirito (temporanea)"
 
 #: assets_dev/worlds/mm6/events/maps/outb3.lua:142
 msgid "+10 Elemental resistance permanent."
@@ -1922,7 +1922,7 @@ msgstr "+20 di resistenza alla Magia temporanea"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/oute1_magic_resistance.lua:3 assets_dev/worlds/mm6/events/maps/oute1_magic_resistance.lua:7
 msgid "+20 Mind, Body and Spirit resistance temporary"
-msgstr "+20 Resistenza temporanea a Mente, Corpo e Spirito"
+msgstr "+20 alle resistenze a Mente, Corpo e Spirito (temporanea)"
 
 #: assets_dev/worlds/mm6/events/maps/oute2.lua:178
 msgid "Welcome to Misty Islands"
