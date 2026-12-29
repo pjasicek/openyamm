@@ -4245,7 +4245,7 @@ msgstr ""
 msgid ""
 "20 Points of temporary Mind, Body and Spirit resistance from the southeast fountain in the Eel Infested Waters."
 msgstr ""
-"20 punti temporanei di resistenza a Mente, Corpo e Spirito dalla fontana sud est nelle Eel Infested Waters."
+"La fontana a sud-est delle Eel Infested Waters aumenta temporaneamente di 20 punti le resistenze a Mente, Corpo e Spirito."
 
 #: assets_dev/engine/data_tables/english/autonote.txt:408
 msgid ""
@@ -4395,7 +4395,7 @@ msgstr "50 punti temporanei di fortuna dal pozzo nel nord di Blackshire."
 msgid ""
 "5 Points of permanent Mind, Body and Spirit resistance from the well in the southeast of Blackshire."
 msgstr ""
-"5 punti permanenti di resistenza a Mente, Corpo e Spirito dal pozzo nel sud est di Blackshire."
+"Il pozzo a sud-est di Blackshire aumenta permanentemente di 5 punti le resistenze a Mente, Corpo e Spirito."
 
 #: assets_dev/engine/data_tables/english/autonote.txt:432
 msgid ""
@@ -4410,7 +4410,7 @@ msgstr ""
 msgid ""
 "30 Points of temporary Mind, Body and Spirit resistance from the fountain in the south side of Blackshire."
 msgstr ""
-"30 punti temporanei di resistenza a Mente, Corpo e Spirito dalla fontana sul lato sud di Blackshire."
+"La fontana nella zona sud di Blackshire aumenta temporaneamente di 30 punti le resistenze a Mente, Corpo e Spirito."
 
 #: assets_dev/engine/data_tables/english/autonote.txt:434
 msgid "50 Spell points restored from the central fountain in Blackshire."
@@ -4433,7 +4433,7 @@ msgstr "30 livelli temporanei dal pozzo ovest della città di Kriegspire."
 msgid ""
 "10 Points of permanent Mind, Body and Spirit resistance from the fountain north of the Dragon Tower in the town of Kriegspire."
 msgstr ""
-"10 punti permanenti di resistenza a Mente, Corpo e Spirito dalla fontana a nord della Torre dei Draghi di Kriegspire."
+"La fontana a nord della Torre dei Draghi di Kriegspire aumenta permanentemente di 10 punti le resistenze a Mente, Corpo e Spirito."
 
 #: assets_dev/engine/data_tables/english/autonote.txt:438
 msgid ""
@@ -93878,7 +93878,7 @@ msgstr "Predefinito"
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/character_creation.yml:424
 msgid "Save start…"
-msgstr "Salva inizio…"
+msgstr "Salva partenza…"
 
 #: assets_dev/engine/ui/gameplay/character_creation.yml:460 assets_dev/engine/ui/gameplay/saved_starts.yml:209
 msgid "Begin Adventure"
@@ -93908,7 +93908,7 @@ msgstr "01 · Continente   /   02 · Gruppo"
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/continent_selection.yml:249
 msgid "Saved starts…"
-msgstr "Inizi salvati…"
+msgstr "Partenze salvate…"
 
 #: assets_dev/engine/ui/gameplay/continent_selection.yml:356
 msgid "Rules…"
@@ -94076,7 +94076,8 @@ msgstr "Salva partita"
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/saved_starts.yml:133
 msgid "A new adventure with a party and rules you have used before."
-msgstr "Una nuova avventura con un gruppo e regole che hai già usato."
+msgstr ""
+"Inizia una nuova avventura con lo stesso gruppo e le stesse regole di una partita precedente."
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/saved_starts.yml:190
@@ -94086,7 +94087,7 @@ msgstr "Modifica…"
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/saved_starts.yml:96
 msgid "Saved Starts"
-msgstr "Inizi salvati"
+msgstr "Partenze salvate"
 
 #: assets_dev/engine/ui/gameplay/settings_audio.yml:134 assets_dev/engine/ui/gameplay/settings_controls.yml:134 assets_dev/engine/ui/gameplay/settings_game.yml:134
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:134 assets_dev/engine/ui/gameplay/settings_gameplay.yml:299 assets_dev/engine/ui/gameplay/settings_interface.yml:134
@@ -95178,7 +95179,7 @@ msgstr "Particelle sfumate"
 msgid ""
 "Spell effects and smoke blend into walls and ground without hard edges."
 msgstr ""
-"Gli effetti degli incantesimi e il fumo si fondono con pareti e terreno, senza bordi netti."
+"Il fumo e gli effetti degli incantesimi si fondono gradualmente con le pareti e il terreno."
 
 #: assets_dev/engine/ui/gameplay/settings_video.yml:2138 assets_dev/engine/ui/menu/settings_catalog.yml:675
 msgid "Cinematic colour"
@@ -96489,7 +96490,7 @@ msgstr "Le mod attive sono incompatibili con {ruleset}."
 # machine translation (Claude), review
 #: game/app/GameApplication.cpp:17734
 msgid "Confirm the change of mods in Load Adventure first."
-msgstr "Prima conferma la modifica delle mod in «Carica avventura»."
+msgstr "Prima conferma le modifiche alle mod in «Carica avventura»."
 
 # machine translation (Claude), review
 #: game/app/GameApplication.cpp:17735
@@ -111727,7 +111728,7 @@ msgstr "Quando hai salvato, le mod erano attive in un ordine diverso."
 msgid ""
 "The game could not start {mod}. See Mods for the reason; turn it off there to go on without it."
 msgstr ""
-"Impossibile avviare {mod}. Trovi il motivo in «Mod»; disattivala lì per proseguire senza."
+"Impossibile avviare {mod}. Apri «Mod» per scoprire il motivo o disattivarla e proseguire senza di essa."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:279
@@ -111748,49 +111749,49 @@ msgstr ""
 msgid ""
 "This save is from an older version of the game. Turn {mod} on, load it and save once; after that it can go on without the mod."
 msgstr ""
-"Questo salvataggio proviene da una versione precedente del gioco. Attiva {mod}, caricalo e salva una volta; poi potrai proseguire senza la mod."
+"Il salvataggio risale a una versione precedente del gioco. Attiva {mod}, carica la partita e salvala di nuovo. Poi potrai proseguire senza la mod."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:286
 msgid ""
 "{mod} uses numbers this save keeps for {other}, which was removed from it. Turn one of the two off."
 msgstr ""
-"{mod} usa numeri che questo salvataggio riserva a {other}, che è stata rimossa. Disattiva una delle due."
+"{mod} usa identificativi riservati in questo salvataggio a {other}, rimossa in precedenza. Disattiva una delle due mod."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:289
 msgid ""
 "This save keeps things of {mod} {version}, and {current} cannot take them over. Install {version}, or turn the mod off."
 msgstr ""
-"Questo salvataggio conserva elementi di {mod} {version} che la {current} non può riprendere. Installa la {version} o disattiva la mod."
+"La versione {current} non può recuperare i dati di {mod} {version} presenti nel salvataggio. Installa la versione {version} o disattiva la mod."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:293
 msgid "{mod} uses quest numbers this save uses already. Turn it off."
 msgstr ""
-"{mod} usa numeri di missione già in uso in questo salvataggio. Disattivala."
+"{mod} usa identificativi di missioni già presenti in questo salvataggio. Disattivala."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:320
 msgid "{list} and {count} more"
 msgid_plural "{list} and {count} more"
-msgstr[0] "{list} e un altro ({count})"
+msgstr[0] "{list} e {count} in più"
 msgstr[1] "{list} e altri {count}"
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:345
 msgid "No longer on: {mods}."
-msgstr "Non più attive: {mods}."
+msgstr "Mod disattivate: {mods}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:350
 msgid "You are on a map of {mod}, so you continue in {map}."
-msgstr "Ti trovi su una mappa di {mod}, quindi proseguirai da: {map}."
+msgstr "Ti trovi su una mappa di {mod}. Riprenderai la partita da {map}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:356
 msgid "Put away until the mod is back: {items}."
-msgstr "In deposito finché la mod non torna attiva: {items}."
+msgstr "Oggetti messi da parte fino alla riattivazione della mod: {items}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:361
@@ -111800,13 +111801,13 @@ msgstr "Nuovo ritratto o nuova voce: {names}."
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:366
 msgid "These followers leave: {names}."
-msgstr "Questi seguaci se ne vanno: {names}."
+msgstr "Seguaci che lasceranno il gruppo: {names}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:371
 msgid "Quests of a removed mod pause until it is back."
 msgstr ""
-"Le missioni di una mod rimossa restano in sospeso finché non torna attiva."
+"Le missioni delle mod rimosse restano in sospeso fino alla loro riattivazione."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:376
@@ -111816,17 +111817,17 @@ msgstr "I Segnali di Lloyd sulle mappe di una mod rimossa andranno persi."
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:385
 msgid "New to this save: {mods}."
-msgstr "Nuove per questo salvataggio: {mods}."
+msgstr "Mod aggiunte al salvataggio: {mods}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:390
 msgid "Back, with what this save kept of them: {mods}."
-msgstr "Di nuovo attive, con quanto ne conservava questo salvataggio: {mods}."
+msgstr "Mod riattivate con i dati conservati nel salvataggio: {mods}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:395
 msgid "You get back: {items}."
-msgstr "Riavrai: {items}."
+msgstr "Oggetti restituiti: {items}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:400
@@ -111837,7 +111838,7 @@ msgstr "Versioni più recenti: {mods}."
 #: game/ui/ModsPageText.cpp:415
 msgid "These maps start afresh, and what you left there is lost: {maps}."
 msgstr ""
-"Queste mappe ripartono da zero e ciò che vi hai lasciato andrà perso: {maps}."
+"Le seguenti mappe verranno ripristinate e perderai tutto ciò che vi hai lasciato: {maps}."
 
 # machine translation (Claude), review
 #: game/ui/ModsPageText.cpp:426
@@ -112779,7 +112780,7 @@ msgstr ""
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2229
 msgid "This save can't go on with these mods"
-msgstr "Questo salvataggio non può proseguire con queste mod"
+msgstr "Impossibile proseguire la partita con queste mod"
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2229
@@ -112789,7 +112790,7 @@ msgstr "Le tue mod sono cambiate"
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2297
 msgid "Mods of this save"
-msgstr "Mod di questo salvataggio"
+msgstr "Mod associate al salvataggio"
 
 # machine translation (Claude), review
 #: game/ui/screens/LoadGameScreen.cpp:2297
@@ -114854,12 +114855,12 @@ msgstr "Un avventuriero"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:1460
 msgid "{name} needs a portrait"
-msgstr "{name}: serve un ritratto"
+msgstr "Scegli un ritratto per {name}"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:1464
 msgid "{name} needs a class that {continent} offers"
-msgstr "{name}: serve una classe disponibile su {continent}"
+msgstr "Per {name} scegli una classe disponibile in {continent}"
 
 #: game/ui/screens/NewGameScreenPartySheet.cpp:1469
 #, python-brace-format
@@ -114888,12 +114889,12 @@ msgstr "{pending}. ({count} non pronti)"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:1493
 msgid "Saved. Find it under New Game, Saved Starts."
-msgstr "Salvato. Lo trovi in «Nuova partita», «Inizi salvati»."
+msgstr "Partenza salvata. La trovi in «Nuova partita», «Partenze salvate»."
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/character_creation.yml:405 game/ui/screens/NewGameScreenPartySheet.cpp:1511
 msgid "Ready-made party…"
-msgstr "Gruppo pronto…"
+msgstr "Gruppo predefinito…"
 
 #: game/ui/screens/NewGameScreenPartySheet.cpp:1591
 msgid "Fixed starting skill"
@@ -115191,12 +115192,12 @@ msgstr "Doppio"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:716
 msgid "Training points"
-msgstr "Addestramento"
+msgstr "Punti di addestramento"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:717
 msgid "Recovery time"
-msgstr "Recupero"
+msgstr "Tempo di recupero"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:718
@@ -115273,7 +115274,7 @@ msgstr "Luogo iniziale"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1084
 msgid "The difficulty can never be lowered."
-msgstr "La difficoltà non può mai essere ridotta."
+msgstr "Non potrai mai ridurre la difficoltà."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1085
@@ -115293,7 +115294,7 @@ msgstr "Difficoltà {difficulty} · Densità {density} · Boss {bosses}"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1099
 msgid "XP and gold not scaled"
-msgstr "PE e oro non adattati"
+msgstr "PE e oro senza variazioni di scala"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1108
@@ -115310,7 +115311,8 @@ msgstr "Nessun compagno."
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1202
 msgid "Some choices are not offered here. Look over: {names}"
-msgstr "Alcune scelte non sono disponibili qui. Controlla: {names}"
+msgstr ""
+"Alcune opzioni non sono disponibili qui. Verifica le scelte per {names}."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1257
@@ -115320,7 +115322,7 @@ msgstr "Senza il gruppo"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1260
 msgid "Starting from “{start}”"
-msgstr "Partendo da «{start}»"
+msgstr "Partenza da «{start}»"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1275
@@ -115350,7 +115352,7 @@ msgstr "Rinomina «{start}»"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1337
 msgid "Another start has this name."
-msgstr "Un altro inizio ha già questo nome."
+msgstr "Un’altra partenza ha già questo nome."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1338
@@ -115360,31 +115362,31 @@ msgstr "Rinomina"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1342
 msgid "Keep this start"
-msgstr "Conserva questo inizio"
+msgstr "Conserva questa partenza"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1343
 msgid ""
 "The last start is replaced each time you begin an adventure. A named one stays until you delete it."
 msgstr ""
-"L'ultimo inizio viene sostituito ogni volta che cominci un'avventura. Se gli dai un nome, resta finché non lo elimini."
+"Ogni nuova avventura sostituisce l’ultima partenza. Se le dai un nome, la conserverai finché non la elimini."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1349
 msgid "Save this start"
-msgstr "Salva questo inizio"
+msgstr "Salva questa partenza"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1350
 msgid ""
 "Keeps the continent, the rules and the whole party for another new game."
 msgstr ""
-"Conserva il continente, le regole e tutto il gruppo per un'altra nuova partita."
+"Conserva il continente, le regole e l’intero gruppo per una nuova partita."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1413
 msgid "A start with this name is already kept."
-msgstr "Esiste già un inizio con questo nome."
+msgstr "Hai già salvato una partenza con questo nome."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1413
@@ -115394,7 +115396,7 @@ msgstr "Sostituire «{start}»?"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1435
 msgid "The start could not be saved"
-msgstr "Impossibile salvare l'inizio"
+msgstr "Impossibile salvare la partenza"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:1455
@@ -115405,7 +115407,7 @@ msgstr "Eliminare «{start}»?"
 #: game/ui/screens/NewGameScreenStarts.cpp:1456
 msgid "Adventures begun from it and their saves are not touched."
 msgstr ""
-"Le avventure iniziate da qui e i loro salvataggi non verranno toccati."
+"Le avventure già iniziate da questa partenza e i relativi salvataggi resteranno intatti."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:437
@@ -115430,7 +115432,7 @@ msgstr "{classes}: promozione solo su {places}"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:475
 msgid "Ready-made parties"
-msgstr "Gruppi pronti"
+msgstr "Gruppi predefiniti"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:530
@@ -115460,8 +115462,8 @@ msgstr "Sostituire il gruppo?"
 #: game/ui/screens/NewGameScreenStarts.cpp:625
 msgid "The {count} adventurer you made will be removed."
 msgid_plural "The {count} adventurers you made will be removed."
-msgstr[0] "{count} avventuriero creato da te verrà rimosso."
-msgstr[1] "I {count} avventurieri che hai creato verranno rimossi."
+msgstr[0] "Verrà rimosso l’avventuriero che hai creato ({count})."
+msgstr[1] "Verranno rimossi tutti gli avventurieri che hai creato ({count})."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:793
@@ -115471,27 +115473,28 @@ msgstr "Richiede la mod {mod}"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:794
 msgid "Turn the mod on in Mods, or choose Change to go on without it."
-msgstr "Attiva la mod in «Mod» o scegli «Modifica» per proseguire senza."
+msgstr ""
+"Attiva la mod in «Mod» oppure scegli «Modifica» per giocare senza di essa."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:800
 msgid "Its rules are not offered: {ruleset}"
-msgstr "Le sue regole non sono disponibili: {ruleset}"
+msgstr "Regole non disponibili: {ruleset}"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:802
 msgid "Choose Change to play it under other rules."
-msgstr "Scegli «Modifica» per giocarlo con altre regole."
+msgstr "Scegli «Modifica» per giocare con altre regole."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:807
 msgid "{continent} cannot be chosen"
-msgstr "{continent} non può essere scelto"
+msgstr "Impossibile selezionare {continent}"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:809
 msgid "Choose Change for another continent."
-msgstr "Scegli «Modifica» per un altro continente."
+msgstr "Premi «Modifica» per cambiare continente."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:822
@@ -115501,7 +115504,7 @@ msgstr "Manca il ritratto di {name}"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:823
 msgid "Choose Change to pick another portrait."
-msgstr "Scegli «Modifica» per scegliere un altro ritratto."
+msgstr "Premi «Modifica» per scegliere un altro ritratto."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:828
@@ -115511,17 +115514,17 @@ msgstr "Manca la classe {class}"
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:829
 msgid "Choose Change to pick another class."
-msgstr "Scegli «Modifica» per scegliere un'altra classe."
+msgstr "Premi «Modifica» per scegliere un’altra classe."
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:83
 msgid "Last start"
-msgstr "Ultimo inizio"
+msgstr "Ultima partenza"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:988
 msgid "Keep it, with a name…"
-msgstr "Conserva con un nome…"
+msgstr "Salva con nome…"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenStarts.cpp:998
