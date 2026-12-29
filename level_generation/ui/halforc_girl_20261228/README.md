@@ -23,7 +23,8 @@ when she opens her mouth. `girlb` herself is unchanged.
   parting → `source/portrait_master.png`.
 - `doll_green.py`: girlb's layers with green skin; the outfit is cut out by hand. `doll_head.py`,
   `prompts/doll_neck.txt`, `on_doll.sh`: the portrait as the doll's head; Qwen (seed 2, denoise 0.9) joins hair, neck
-  and shoulders.
+  and shoulders. `on_doll.sh` lays it on at 108 % (`../mm6_doll_heads_20261219/head_size.py`, 2026-12-29): from crown
+  to chin it had 70 pixels, the other MM6 women have 74 to 82.
 - `expressions.py`: every frame in words, and which frames are put together by numbers. `portrait_paint.py`: Qwen
   paints the frames from the master. `teeth.py`: the upper teeth of mouths that open only a little. `brow.py`: frame
   52 and raised brows. `skin_tone.py`: the master's green and the light of her irises in every frame. `eyes.py`: the

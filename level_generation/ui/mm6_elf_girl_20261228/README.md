@@ -24,7 +24,9 @@ earrings. Chosen on 2026-12-28 from ten seeds with different faces (seed 8). `gi
   from the hair, headband and ears, so the head stands still between frames.
 - `doll_front_in.py`, `prompts/doll_front.md`, `doll_front.py`: the doll's head looking straight ahead. The portrait
   master is set on the first doll painting's shoulders, Qwen (seed 3) joins hair and neck, and the painting is laid on
-  girla's body layer. The light on the temple gets the cheek's tone: at doll size it was a grey line.
+  girla's body layer. The light on the temple gets the cheek's tone: at doll size it was a grey line. Before that
+  `../mm6_doll_heads_20261219/head_size.py` makes the head 108 % (2026-12-29): from crown to chin it had 69 pixels, the
+  other MM6 women have 74 to 82, and under broad plate armour it looked too small.
 - `helms.py`: the doll under every helm. `contact.py`: contact sheets.
 - `install.py`: copies layers and frames, makes the guild picture and inserts the character row.
 - `dolls/girlf/` (in git, added with `git add -f`): the chosen Qwen paintings as they came, for a later resolution:
@@ -37,7 +39,9 @@ earrings. Chosen on 2026-12-28 from ten seeds with different faces (seed 8). `gi
 ```
 python master_in.py                                             # then prompts/crown.md with qwen_edit.py
 python doll_front_in.py source/doll_front_in.png                # then prompts/doll_front.md with qwen_edit.py, seed 3
-python doll_front.py dolls/girlf/qwen_doll_head_front.png dolls/grlfbod.png
+python ../mm6_doll_heads_20261219/head_size.py dolls/girlf/qwen_doll_head_front.png source/doll_front_108.png 1.08 \
+    --eyes 483,465.75 --chin 766.8 --base 936
+python doll_front.py source/doll_front_108.png dolls/grlfbod.png
 python portrait_paint.py work/p                                 # about 25 s a frame
 python portrait_frames.py work/master.png work/p frames
 python install.py doll portraits
@@ -49,7 +53,8 @@ level_generation/ui/mm6_doll_heads_20261219/all_poses.sh 90 out.png       # five
 
 - Only the body layer is new; the arms are girla's. The ear tips stand up to eight pixels outside girla's outline, which
   `check_doll.py` reports as "outside" and which is wanted.
-- All helms sit right without rows in `complex_item_picture_offsets.txt`: the eyes are where the first `girla` had them.
+- All helms sit right without rows in `complex_item_picture_offsets.txt`: the eyes are where the first `girla` had
+  them, and the head was scaled about them.
 - A second picture beside the master brings its own woman along: 31, 33 and 35 painted over girla's frames lost the elf's
   face, an ear or the long hair. Every frame is an edit of the master or of a finished frame; another angle of view is
   asked for as the camera's place (`TILT`).
