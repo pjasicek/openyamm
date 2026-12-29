@@ -26,7 +26,8 @@ way.
   nothing). Table: `doll_types.txt` (slots worn, hand points).
 - **Equipment art**: `<item Pic File><suffix>.png` per doll type (below). Tables: `complex_item_pictures.txt` (X/Y
   per type t0–t5), `complex_item_picture_offsets.txt` (exceptions per portrait).
-- **Expressions**: which frame each event shows and for how long: `face_animations.txt`, `portrait_frame_data.txt`.
+- **Expressions**: which frame each event shows, for how long and which face fits: [portrait frames](PORTRAIT_FRAMES.md)
+  (tables `face_animations.txt`, `portrait_frame_data.txt`).
 - **Voice**: a voice set id in `character_data.txt` `Def voice`; sound ids per event and set in
   `character_voices.txt`.
 - **Creation and recruits**: race and class choices in `character_selection.yml`; recruitable adventurers in
@@ -66,7 +67,7 @@ nothing is uploaded. It has three tabs:
 - **PC portraits** (`#portraits`): download an example's starter ZIP, paint 56 frames (118 × 158) or one sheet of
   7 × 8 cells without gaps (826 × 1264), drop them back ("Choose PNGs"; a drop on a tile sets that slot), play the
   idle and speech loops, filter missing slots. "Export my ZIP" holds only your art and a checklist of what is missing.
-  Slot meanings: `tools/pc_art/frames.txt` (texture numbers 01–56, one per line).
+  Slot meanings: [portrait frames](PORTRAIT_FRAMES.md); the tool's own tips are in `tools/pc_art/frames.txt`.
 - **Paperdolls** (`#paperdolls`): download `openyamm_paperdolls.zip` (about 18 MB: bodies, masks, a fitted example
   per body), paint each layer at the example's own size, drop them. Views: Inspect, Assembly, Mask, Differences,
   Joins; "Try on game items" and "Show all on my doll" dress your doll in every fitted armour, helm, belt, boots
@@ -129,7 +130,7 @@ a face of her own on the game's MM7 woman `7pc07`, an adventurer of the roster, 
 that brings her into the party once the cult's pact is broken.
 
 1. **Numbers.** Declare `idRanges` `characters` (the portrait, a `character_data` number) and `roster` (the
-   adventurer). The game's portraits are 1–89, 5001–5024 and 9001–9059; its adventurers 1–52 and Xeen's 401–499.
+   adventurer). The game's portraits are 1–91, 5001–5024 and 9001–9059; its adventurers 1–52 and Xeen's 401–499.
    `oymap mod new` proposes free ranges.
 2. **The face.** 56 frames of 118 × 158 (transparent) in the mod's `assets/icons_x2/`, named
    `<mod>_<name>01.png` … `<mod>_<name>56.png` (`bloodmoon_isle_hunter01.png`): the icon lookup finds them by name,
