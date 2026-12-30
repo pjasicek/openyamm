@@ -1,6 +1,20 @@
 include_guard(GLOBAL)
 include(FetchContent)
 
+# Fails the configure step, not the build, when the asset tools' Python modules are missing.
+function(openyamm_check_python_modules)
+    execute_process(
+        COMMAND "${Python3_EXECUTABLE}" -c "import yaml, PIL, numpy, scipy.ndimage"
+        RESULT_VARIABLE result
+        ERROR_VARIABLE error)
+    if (NOT result EQUAL 0)
+        message(FATAL_ERROR
+            "${Python3_EXECUTABLE} lacks a Python module the asset tools need (PyYAML, Pillow, NumPy, SciPy).\n"
+            "Install them, or choose another interpreter with -DPython3_EXECUTABLE=...\n"
+            "${error}")
+    endif()
+endfunction()
+
 # Portable Zstandard support is shared by the runtime container reader and host cooker.
 set(ZSTD_BUILD_PROGRAMS OFF CACHE BOOL "" FORCE)
 set(ZSTD_BUILD_TESTS OFF CACHE BOOL "" FORCE)
@@ -18,6 +32,7 @@ set_property(DIRECTORY "${openyamm_zstd_SOURCE_DIR}/build/cmake" PROPERTY EXCLUD
 
 if (NOT CMAKE_CROSSCOMPILING)
     find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
+    openyamm_check_python_modules()
     # Build just the portable encoders, without etcpak's application, Tracy or native CPU flags.
     FetchContent_Declare(openyamm_etcpak
         URL https://codeload.github.com/wolfpld/etcpak/tar.gz/3d716e1550023dc5ff8b602636af8b76584e0b66
